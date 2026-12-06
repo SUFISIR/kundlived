@@ -149,7 +149,10 @@ nav a {
 nav a:hover { color: var(--moon); }
 
 @media (max-width: 34rem) {
-  nav a:nth-child(n+2) { display: none; }
+  /* View tabs must stay reachable on phones (tabbed UI upgrade); the
+     old rule hid every nav link after the first, which assumed plain
+     anchor navigation. The header wraps instead (see below). */
+  nav a:nth-child(n+2):not(.view-tab) { display: none; }
 }
 
 /* HERO */
@@ -1360,3 +1363,116 @@ svg { max-width: 100%; }
 
 /* Phase 3 mobile fix: clip the decorative orrery orbit at small widths */
 .hero { overflow-x: clip; }
+
+/* ==================================================================
+   Tabbed UI upgrade — sticky header, view tabs, result sub-tabs,
+   compact mobile hero. Same v2+v3 tokens; nothing recoloured.
+   ================================================================== */
+
+/* Sticky header: navigation + language toggle always one tap away */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background: rgba(9, 7, 20, 0.85);
+}
+
+/* Primary nav links as view-tab pills */
+nav a.view-tab {
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  padding: var(--s1) var(--s3);
+  transition: color 0.15s var(--ease), background 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+
+nav a.view-tab:hover { border-color: var(--line); }
+
+nav a.view-tab.active {
+  background: var(--marigold);
+  border-color: var(--marigold);
+  color: #1a1405;
+  font-weight: 700;
+}
+
+nav a.view-tab.active:hover { color: #1a1405; }
+
+/* View + sub-tab visibility (sections stay in the DOM).
+   !important is required: .result-section.on sets display:block with
+   higher specificity than a single class, and print rules below need
+   to win back visibility deterministically. */
+.tab-hidden { display: none !important; }
+.result-tab-hidden { display: none !important; }
+
+/* Result sub-tab bar — segmented pills in the v3 .seg language */
+.result-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: var(--s5) 0 var(--s2);
+}
+
+.result-tabs [role="tab"] {
+  font: 600 var(--fs-small) var(--body);
+  background: var(--field);
+  color: var(--mist);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 0.5rem 1rem;
+  min-height: 40px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.result-tabs [role="tab"]:hover { color: var(--moon); border-color: var(--line-strong); }
+
+.result-tabs [role="tab"].active {
+  background: var(--marigold);
+  border-color: var(--marigold);
+  color: var(--night);
+  font-weight: 700;
+}
+
+/* Compact mobile hero: the decorative orrery and the marketing copy
+   collapse away and the intake form rises above the fold on small
+   screens — Date, Time, Place and Generate need no scrolling. */
+@media (max-width: 62rem) {
+  .orrery-stage { display: none; }
+  .eyebrow, .lead { display: none; }
+  .hero {
+    gap: var(--s3);
+    padding: var(--s1) 0 var(--s6);
+  }
+  .hero h1 {
+    font-size: clamp(1.75rem, 8.5vw, 2.3rem);
+    margin-bottom: var(--s3);
+  }
+  .site-header { padding: var(--s3) 0 var(--s2); }
+  .logo b { font-size: 1.4rem; }
+  .logo span { font-size: 0.95rem; }
+  nav a.view-tab { padding: var(--s1) var(--s2); }
+  .intake-card {
+    gap: var(--s3);
+    padding: var(--s4);
+  }
+  /* Paired fields stay side-by-side on phones instead of stacking,
+     which is what pushed Generate below the fold */
+  .intake-card .form-row { grid-template-columns: 1fr 1fr; }
+  .intake-card input, .intake-card select {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    min-height: 42px;
+  }
+}
+
+/* Print: the folio must contain EVERYTHING again — force-show all
+   tab-hidden result groups and the (screen-hidden) Matching/Daily
+   views, exactly as the page printed before the tabbed UI. #method
+   (.promises) stays print-hidden, as before. */
+@media print {
+  #matching.tab-hidden, #daily.tab-hidden { display: block !important; }
+  #result.tab-hidden.on { display: block !important; }
+  .result-tab-hidden { display: block !important; }
+  .result-tabs { display: none !important; }
+}

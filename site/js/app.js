@@ -600,6 +600,8 @@ async function computeFromForm(fromSample = false) {
 }
 
 function renderAll(chart) {
+  if (currentView !== "calculator") setView("calculator", { scroll: false });
+  setResultTab("core");
   $("result").hidden = false;
   $("result").classList.add("on"); // v3 CSS shows the section via .on
   const meta = lastMeta;
@@ -909,6 +911,8 @@ $("langToggle").addEventListener("click", () => { lang = lang === "hi" ? "en" : 
 // ---------- sample fallback (only if the engine itself fails) ----------
 function renderSampleFallback() {
   // v3 reference dataset (29 May 1996, 16:59 IST, Hisar), labelled as sample.
+  if (currentView !== "calculator") setView("calculator", { scroll: false });
+  setResultTab("core");
   $("result").hidden = false;
   $("result").classList.add("on");
   $("sourceBadge").textContent = "Sample data";
@@ -927,6 +931,82 @@ function renderSampleFallback() {
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js").catch(() => { /* offline support is best-effort */ });
 }
+
+// ---------- view tabs (tabbed UI upgrade) ----------
+// The four primary nav links act as views: Calculator (#top hero +
+// #result), Matching, Daily, Method. Non-active sections stay in the
+// DOM and are only hidden with .tab-hidden, so every existing element
+// lookup keeps working. The "#chart=" share hash is NOT a view: it is
+// ignored by the router and never overwritten by tab navigation.
+const VIEW_HASH = { calculator: "#top", matching: "#matching", daily: "#daily", method: "#method" };
+const viewSections = {
+  calculator: () => [$("top"), $("result")],
+  matching: () => [$("matching")],
+  daily: () => [$("daily")],
+  method: () => [$("method")],
+};
+let currentView = "calculator";
+function viewFromHash(h) {
+  if (!h || h.startsWith("#chart=")) return null; // share links are not views
+  if (h === "#matching") return "matching";
+  if (h === "#daily") return "daily";
+  if (h === "#method") return "method";
+  if (h === "#top" || h === "#result") return "calculator";
+  return null;
+}
+function setView(view, { scroll = true, updateHash = true } = {}) {
+  if (!viewSections[view]) return;
+  currentView = view;
+  for (const [name, get] of Object.entries(viewSections)) {
+    for (const el of get()) if (el) el.classList.toggle("tab-hidden", name !== view);
+  }
+  document.querySelectorAll("[data-view]").forEach((a) => {
+    const on = a.dataset.view === view;
+    a.classList.toggle("active", on);
+    a.setAttribute("aria-selected", String(on));
+  });
+  if (updateHash && !location.hash.startsWith("#chart=")) {
+    const target = VIEW_HASH[view];
+    if (location.hash !== target) history.pushState(null, "", target);
+  }
+  if (scroll) document.querySelector("main").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+document.querySelectorAll("[data-view]").forEach((a) => {
+  a.addEventListener("click", (e) => { e.preventDefault(); setView(a.dataset.view); });
+});
+window.addEventListener("hashchange", () => {
+  const v = viewFromHash(location.hash);
+  if (v && v !== currentView) setView(v, { updateHash: false });
+});
+
+// ---------- result sub-tabs (tabbed UI upgrade) ----------
+// Groups of sections inside #result shown one at a time; everything
+// stays in the DOM (.result-tab-hidden only). Print CSS force-shows
+// every group so the PDF/print folio still contains the full report.
+const RTAB_GROUPS = {
+  core: () => [document.querySelector("#result .panchang-strip"), document.querySelector("#result .workspace-grid")],
+  vargas: () => [$("advancedSection")],
+  dosha: () => [$("doshaSection"), $("sadesatiSection"), $("remediesSection"), $("babySection")],
+  kp: () => [$("sensitivitySection"), $("kpSection"), $("compareSection")],
+};
+let currentRTab = "core";
+function setResultTab(name) {
+  if (!RTAB_GROUPS[name]) return;
+  currentRTab = name;
+  for (const [key, get] of Object.entries(RTAB_GROUPS)) {
+    for (const el of get()) if (el) el.classList.toggle("result-tab-hidden", key !== name);
+  }
+  document.querySelectorAll("[data-rtab]").forEach((b) => {
+    const on = b.dataset.rtab === name;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", String(on));
+  });
+}
+document.querySelectorAll("[data-rtab]").forEach((b) => {
+  b.addEventListener("click", () => setResultTab(b.dataset.rtab));
+});
+setResultTab("core");
+setView(viewFromHash(location.hash) || "calculator", { scroll: false, updateHash: false });
 
 // ---------- init: query params (share links, 6.9) ----------
 updatePill();
