@@ -198,12 +198,22 @@
           </div>
         </div>
 
+        <!-- SYSTEM SWITCHER (wireframe Zone A) -->
+        <div class="system-switcher no-print" role="tablist" aria-label="Astrology system">
+          <button type="button" role="tab" data-system-pill="classical" aria-selected="true" class="active">Classical (BPHS)</button>
+          <button type="button" role="tab" data-system-pill="kp" aria-selected="false">KP &amp; Cuspal Interlinks</button>
+          <button type="button" role="tab" data-system-pill="bnn" aria-selected="false">Bhrigu Nandi Nadi</button>
+          <button type="button" role="tab" data-system-pill="lalkitab" aria-selected="false">Lal Kitab</button>
+        </div>
+        <div class="system-banner" id="lkBanner" hidden>Lal Kitab is a 20th-century system (1939–1952, Pt. Roop Chand Joshi) — not classical BPHS. Its section below follows the 1952 (Urdu) edition rules and is kept fully separate from the classical results.</div>
+
         <!-- RESULT SUB-TABS (tabbed UI upgrade) -->
         <div class="result-tabs no-print" role="tablist" aria-label="Result sections">
           <button type="button" role="tab" data-rtab="core" aria-selected="true" class="active" data-i18n="rtabCore">Core Chart</button>
           <button type="button" role="tab" data-rtab="vargas" aria-selected="false" data-i18n="rtabVargas">Vargas &amp; Strengths</button>
           <button type="button" role="tab" data-rtab="dosha" aria-selected="false" data-i18n="rtabDosha">Dosha &amp; Guidance</button>
           <button type="button" role="tab" data-rtab="kp" aria-selected="false" data-i18n="rtabKp">KP &amp; Tools</button>
+          <button type="button" role="tab" data-rtab="more" aria-selected="false" data-i18n="rtabMore">More Systems</button>
         </div>
 
         <!-- PANCHANG & KEY ATTRIBUTES STRIP -->
@@ -438,6 +448,38 @@
             <div id="compareResult"></div>
           </div>
         </div>
+
+        <!-- BNN (Stage C) — separate system, data only -->
+        <div class="section-block sys-sec" id="bnnSection" data-system="bnn">
+          <h2>Bhrigu Nandi Nadi — Sambandha Data</h2>
+          <div class="panel">
+            <p class="note-text"><strong>System label:</strong> Bhrigu Nandi Nadi as revived in the modern Nadi tradition (R.G. Rao). This section shows <strong>data only</strong> — which grahas are linked by trinal (1/5/9) and adjacent (2/12) sambandha, the degree order, and which natal grahas today's slow transits touch. No ready-made predictions are attached; interpretation traditions differ and are not stated as fact.</p>
+            <div class="grid-2">
+              <div><div class="panel-head"><h3>Trinal clusters (1/5/9)</h3></div><div id="bnnTrinal"></div></div>
+              <div><div class="panel-head"><h3>Adjacent clusters (2/12)</h3></div><div id="bnnAdjacent"></div></div>
+            </div>
+            <div class="panel-head" style="margin-top:1rem"><h3>Degree order (Nadi degree sequence)</h3></div>
+            <div id="bnnDegreeOrder"></div>
+            <div class="panel-head" style="margin-top:1rem"><h3>Slow-planet transit triggers (today)</h3></div>
+            <div id="bnnTriggers"></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Two grahas are in trinal sambandha when their signs are 1st, 5th or 9th from each other, and in 2/12 sambandha when their signs are adjacent — counted from each graha's own sign, using the verified sidereal positions of this chart. A transit trigger is recorded when transiting Jupiter, Saturn or Rahu stands in a sign holding 1/5/9 or 2/12 sambandha to a natal graha; a degree contact is flagged when the transit degree is within 1° of the natal graha's degree in a trinal sign. All of it is sign/degree arithmetic on the chart above — verifiable by hand.</p>
+            </details>
+          </div>
+        </div>
+
+        <!-- MIDPOINTS (Stage C) — Western method, labelled -->
+        <div class="section-block sys-sec" id="midpointsSection" data-system="classical">
+          <h2>Midpoints &amp; Harmonics</h2>
+          <div class="panel">
+            <p class="note-text"><strong>System label:</strong> Midpoints are a <strong>Western technique</strong> (Ebertin / Cosmobiology), shown here as pure longitude arithmetic — not a BPHS method. Note: <strong>harmonics are the same mathematics as varga charts</strong> — the H<i>n</i> harmonic chart places each graha at (longitude × n) mod 360, which is exactly the divisional mapping the Vargas tab shows in sign form.</p>
+            <p id="sunMoonMidpoint"></p>
+            <div class="table-scroll"><table class="kv-table" id="midpointsTable"></table></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Midpoint of A and B = A + (shorter arc from A to B)/2, mod 360 — the Ebertin convention (for the exactly antipodal Rahu/Ketu pair both arc midpoints are equidistant; the forward one from Rahu is printed). All 45 pairs of the 10 points (Lagna + 9 grahas) are computed from this chart's verified sidereal longitudes.</p>
+            </details>
+          </div>
+        </div>
       </section>
 
       <!-- MATCHING (Phase 5a + 6.14) -->
@@ -484,12 +526,38 @@
           <button class="btn-primary" type="button" id="matchBtn"><span>Match the Kundlis</span></button>
           <span class="note-text" id="matchStatus" role="status"></span>
         </div>
+        <div class="kv-actions no-print" id="matchModeRow" hidden>
+          <span class="setting-label">Mode:</span>
+          <div class="seg" role="group" aria-label="Matching mode">
+            <button type="button" id="modeAshtakoota" aria-pressed="true">36-Point Milan</button>
+            <button type="button" id="modeSynastry" aria-pressed="false">Full Synastry &amp; Composite</button>
+          </div>
+        </div>
         <div class="panel" id="matchResultPanel" hidden>
           <div class="panel-head"><h3>Ashtakoota Score</h3><span class="score-big" id="matchScore"></span></div>
           <div class="table-scroll"><table class="kv-table" id="matchTable"></table></div>
           <p class="note-text" id="matchVariantNote"></p>
           <div class="panel-head" style="margin-top:1rem"><h3>Deeper comparison (beyond the score)</h3></div>
           <div id="deepCompareBlock"></div>
+        </div>
+        <div class="panel" id="synastryPanel" hidden>
+          <div class="panel-head"><h3>Synastry &amp; Composite (Western method)</h3></div>
+          <p class="note-text"><strong>System label:</strong> Synastry is a Western technique and is shown <strong>separately</strong> — it does not change the Ashtakoota score above. Orb table used (printed openly): Conjunction 0° ± 8° · Opposition 180° ± 8° · Trine 120° ± 6° · Square 90° ± 6° · Sextile 60° ± 4°. Aspects are computed on sidereal (Lahiri) longitudes from both charts.</p>
+          <div class="panel-head"><h3>Planet-to-planet aspects (closest first)</h3></div>
+          <div class="table-scroll"><table class="kv-table" id="synastryTable"></table></div>
+          <div class="grid-2">
+            <div><div class="panel-head"><h3>Girl's grahas in Boy's houses</h3></div><div id="overlayAB"></div></div>
+            <div><div class="panel-head"><h3>Boy's grahas in Girl's houses</h3></div><div id="overlayBA"></div></div>
+          </div>
+          <div class="panel-head" style="margin-top:1rem"><h3>Composite chart (midpoint chart)</h3></div>
+          <p class="note-text">Each composite point is the shorter-arc midpoint of the two charts' same graha — the standard composite method.</p>
+          <div class="grid-2">
+            <div class="chart-frame" id="compositeHolder"></div>
+            <div class="table-scroll"><table class="kv-table" id="compositeTable"></table></div>
+          </div>
+          <details class="math-source"><summary>Show Math &amp; Source</summary>
+            <p>Aspect = the pair's smaller-arc separation matched against the orb table above; orb shown is the exact distance from the exact angle. House overlays count whole-sign houses from the other chart's Lagna. Composite midpoint = A + (shorter arc A→B)/2 mod 360, the same midpoint arithmetic as the Midpoints section.</p>
+          </details>
         </div>
       </section>
 

@@ -15,6 +15,7 @@ import { gunMilan, deepCompare } from "./matching.js";
 import { computeKP } from "./kp.js";
 import { gocharToday, dailyPanchanga, sadeSati, dailyRashifal, MOON_TRANSIT_THEMES } from "./daily.js";
 import { dayTimings, taraBala, chandraBala, bhadraWindows, panchakaPeriod, panchakaRahitha, monthlyRiseSet, sankrantiCalendar } from "./dailyplus.js";
+import { computeMidpoints, computeBNN, computeSynastry, computeComposite } from "./systems.js";
 import { doshaChecks, timeSensitivity, padaSyllable, PADA_SYLLABLES, ayanamsaValue, pratyantarsOf, combustInfo, yuddhaPairs, vargottamaGrahas } from "./features.js";
 import { compareWithApi, auditNoteText } from "./reconcile.js";
 import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, HI } from "./i18n.js";
@@ -433,6 +434,8 @@ function renderAdvanced(chart, adv) {
   $("chalitTable").innerHTML = ct + "</tbody>" +
     `<p class="note-text">Cusps: ` + adv.bhavaChalit.houses.map((h) => `B${h.house} ${signName(h.rasi)} ${fmtDMS(h.cusp % 30)}`).join(" · ") + `</p>`;
 
+  renderSystems(chart);
+
   // Shadbala
   const compNames = [["sthana", "Sthana"], ["kaala", "Kaala"], ["dig", "Dig"], ["cheshta", "Cheshta"], ["naisargika", "Naisargika"], ["drik", "Drik"]];
   let sh = `<thead><tr><th>Graha</th>${compNames.map(([, n]) => `<th>${n}</th>`).join("")}<th>Virupas</th><th>Rupas</th><th>Min</th><th>Ratio</th></tr></thead><tbody>`;
@@ -668,6 +671,37 @@ function fmtHours(h) {
   const x = ((h % 24) + 24) % 24;
   const hh = Math.floor(x), mm = Math.floor((x - hh) * 60 + 1e-9);
   return `${pad2(hh)}:${pad2(mm)}${day > 0 ? ` (+${day}d)` : day < 0 ? ` (${day}d)` : ""}`;
+}
+
+// Stage C systems: BNN data + Midpoints (separate labelled systems).
+function renderSystems(chart) {
+  // Midpoints
+  const mp = computeMidpoints(chart);
+  const fmtAbs = (abs) => `${signName(Math.floor(abs / 30))} ${fmtDMS(abs % 30)}`;
+  $("sunMoonMidpoint").innerHTML = `Sun/Moon midpoint: <strong>${fmtAbs(mp.sunMoon)}</strong> — the most-used midpoint in the Ebertin system.`;
+  let mt = `<thead><tr><th>Pair</th><th>Midpoint</th></tr></thead><tbody>`;
+  for (const r of mp.rows) mt += `<tr><td>${esc(r.a)} / ${esc(r.b)}</td><td>${fmtAbs(r.mid)}</td></tr>`;
+  $("midpointsTable").innerHTML = mt + "</tbody>";
+
+  // BNN with today's slow transits
+  let transitSigns = null;
+  try {
+    if (lastEngineRef && lastInput) {
+      const gc = gocharToday(lastEngineRef, lastInput.tzOffsetMinutes);
+      transitSigns = gc.rows.filter((r) => ["Jupiter", "Saturn", "Rahu"].includes(r.name))
+        .map((r) => ({ name: r.name, sign: r.sign, deg: r.degree }));
+    }
+  } catch { transitSigns = null; }
+  const bnn = computeBNN(chart, transitSigns);
+  const clusterHtml = (rows) => `<table class="kv-table"><tbody>` + rows.map((r) =>
+    `<tr><td>${planetName(r.graha)}</td><td>${r.linked.length ? r.linked.map((n) => planetName(n)).join(", ") : "—"}</td></tr>`).join("") + `</tbody></table>`;
+  $("bnnTrinal").innerHTML = clusterHtml(bnn.trinal);
+  $("bnnAdjacent").innerHTML = clusterHtml(bnn.adjacent);
+  $("bnnDegreeOrder").innerHTML = `<p>` + bnn.degreeOrder.map((g) => `${planetName(g.name)} ${fmtDMS(g.deg)} (${signName(g.sign)})`).join(" → ") + `</p>`;
+  $("bnnTriggers").innerHTML = bnn.triggers.length
+    ? bnn.triggers.map((t) => `<p><strong>${planetName(t.transit)}</strong> transiting ${signName(t.sign)} ${fmtDMS(t.deg)}: ` +
+      (t.hits.length ? t.hits.map((h) => `${planetName(h.natal)} (${h.relation === 1 ? "same sign" : h.relation + "th from transit"})${h.degreeContact ? " · degree contact ≤1°" : ""}`).join("; ") : "no natal graha in sambandha signs") + `</p>`).join("")
+    : `<p class="note-text">Transit data unavailable.</p>`;
 }
 
 // Full varga explorer (Stage B): picker + chart + sign table.
@@ -930,6 +964,18 @@ function readPerson(prefix) {
   const [hh, mm] = tv.split(":").map(Number);
   return { year: y, month: mo, day: d, hour: hh, minute: mm, tzOffsetMinutes: parseInt($(prefix + "-tz").value, 10), lat, lon, nodeType: "mean" };
 }
+// Matching mode toggle: Ashtakoota (classical) vs Synastry (Western) —
+// two separate systems, never blended into one score.
+function setMatchMode(mode) {
+  const syn = mode === "synastry";
+  $("matchResultPanel").hidden = syn;
+  $("synastryPanel").hidden = !syn;
+  $("modeAshtakoota").setAttribute("aria-pressed", String(!syn));
+  $("modeSynastry").setAttribute("aria-pressed", String(syn));
+}
+$("modeAshtakoota")?.addEventListener("click", () => setMatchMode("ashtakoota"));
+$("modeSynastry")?.addEventListener("click", () => setMatchMode("synastry"));
+
 $("matchBtn").addEventListener("click", async () => {
   const status = $("matchStatus");
   const gIn = readPerson("g"), bIn = readPerson("b");
@@ -956,6 +1002,27 @@ $("matchBtn").addEventListener("click", async () => {
     const mStatus = (m) => !m.present ? "not present" : m.effective ? "present, no cancellation found" : "present but cancelled (" + m.cancellations[0] + ")";
     const mangalNote = { topic: "Mangal Dosha comparison", text: `Girl: ${mStatus(gm2)}. Boy: ${mStatus(bm2)}. Classical matching texts give weight to both partners carrying a similar Mangal status; the cancellations listed in each chart's own Dosha section apply here too.` };
     $("deepCompareBlock").innerHTML = [...notes, mangalNote].map((n) => `<p><strong>${esc(n.topic)}:</strong> ${esc(n.text)}</p>`).join("");
+
+    // Synastry + Composite (Stage C) — separate Western-method panel.
+    const syn = computeSynastry(gChart, bChart);
+    let st = `<thead><tr><th>Girl's point</th><th>Boy's point</th><th>Aspect</th><th>Orb</th></tr></thead><tbody>`;
+    for (const h of syn.aspects.slice(0, 40)) {
+      st += `<tr><td>${esc(h.a)}</td><td>${esc(h.b)}</td><td>${esc(h.aspect)}</td><td class="num">${h.orb.toFixed(2)}°</td></tr>`;
+    }
+    $("synastryTable").innerHTML = st + "</tbody>" + (syn.aspects.length > 40 ? `<p class="note-text">Showing the 40 closest of ${syn.aspects.length} aspects within orb.</p>` : "");
+    const overlayHtml = (rows) => `<table class="kv-table"><tbody>` + rows.map((r) => `<tr><td>${planetName(r.graha)}</td><td>House ${r.house}</td></tr>`).join("") + `</tbody></table>`;
+    $("overlayAB").innerHTML = overlayHtml(syn.aInB);
+    $("overlayBA").innerHTML = overlayHtml(syn.bInA);
+    const comp = computeComposite(gChart, bChart);
+    const occ = {};
+    const addOcc = (sign, label) => { (occ[sign] ??= []).push(label); };
+    for (const p of comp.points) addOcc(p.sign, p.name === "Lagna" ? "As" : (gChart.grahas.find((g) => g.name === p.name)?.abbr ?? p.name));
+    $("compositeHolder").innerHTML = renderChartSvg(state.style, { lagnaSign: comp.lagnaSign, occupants: occ, label: "Composite", bindus: null });
+    let cpt = `<thead><tr><th>Point</th><th>Composite position</th></tr></thead><tbody>`;
+    for (const p of comp.points) cpt += `<tr><td>${esc(p.name)}</td><td>${signName(p.sign)} ${fmtDMS(p.deg)}</td></tr>`;
+    $("compositeTable").innerHTML = cpt + "</tbody>";
+    $("matchModeRow").hidden = false;
+    setMatchMode("ashtakoota");
     status.textContent = "";
     $("matchResultPanel").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (err) {
@@ -1228,13 +1295,24 @@ const RTAB_GROUPS = {
   vargas: () => [$("advancedSection")],
   dosha: () => [$("doshaSection"), $("sadesatiSection"), $("remediesSection"), $("babySection")],
   kp: () => [$("sensitivitySection"), $("kpSection"), $("compareSection")],
+  more: () => [...document.querySelectorAll("#result .sys-sec")],
 };
 let currentRTab = "core";
+// System switcher (wireframe): within the "more" group, sections carry
+// a data-system tag; the switcher filters them so systems never mix.
+let sysFilter = null; // null | "classical" | "bnn" | "lalkitab"
 function setResultTab(name) {
   if (!RTAB_GROUPS[name]) return;
   currentRTab = name;
   for (const [key, get] of Object.entries(RTAB_GROUPS)) {
-    for (const el of get()) if (el) el.classList.toggle("result-tab-hidden", key !== name);
+    for (const el of get()) {
+      if (!el) continue;
+      let hide = key !== name;
+      if (!hide && key === "more" && sysFilter) {
+        hide = el.dataset.system !== sysFilter;
+      }
+      el.classList.toggle("result-tab-hidden", hide);
+    }
   }
   document.querySelectorAll("[data-rtab]").forEach((b) => {
     const on = b.dataset.rtab === name;
@@ -1242,6 +1320,21 @@ function setResultTab(name) {
     b.setAttribute("aria-selected", String(on));
   });
 }
+function applySystem(sys) {
+  document.querySelectorAll("[data-system-pill]").forEach((b) => {
+    const on = b.dataset.systemPill === sys;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", String(on));
+  });
+  $("lkBanner").hidden = sys !== "lalkitab";
+  if (sys === "kp") { sysFilter = null; setResultTab("kp"); }
+  else if (sys === "bnn") { sysFilter = "bnn"; setResultTab("more"); }
+  else if (sys === "lalkitab") { sysFilter = "lalkitab"; setResultTab("more"); }
+  else { sysFilter = "classical"; setResultTab(currentRTab === "more" ? "more" : "core"); }
+}
+document.querySelectorAll("[data-system-pill]").forEach((b) => {
+  b.addEventListener("click", () => applySystem(b.dataset.systemPill));
+});
 document.querySelectorAll("[data-rtab]").forEach((b) => {
   b.addEventListener("click", () => setResultTab(b.dataset.rtab));
 });

@@ -206,6 +206,15 @@ try {
   await ev(`(() => { const s = document.getElementById('vargaPicker'); s.value = '24'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
   log("Stage B: varga picker switches to D24",
     (await ev(`document.querySelector('#vargaFullTable thead').textContent`)).includes("D24"));
+  await click('[data-system-pill="bnn"]');
+  log("Stage C: BNN pill shows BNN section, hides Midpoints (system filter)",
+    (await vis("#bnnSection")) === true && (await vis("#midpointsSection")) === false &&
+    (await ev(`document.querySelectorAll('#bnnTrinal tbody tr').length`)) === 9);
+  await click('[data-system-pill="lalkitab"]');
+  log("Stage C: Lal Kitab pill shows the provenance banner",
+    (await ev(`document.getElementById('lkBanner').hidden`)) === false);
+  await click('[data-system-pill="classical"]');
+  await click('[data-rtab="core"]');
   await click('[data-view="daily"]');
   await waitFor(`document.querySelectorAll('#horaTable tbody tr').length === 24`, 30000, "hora table");
   log("Daily: Hora table has 24 rows, Choghadiya 16 rows",
@@ -234,6 +243,14 @@ try {
   await click("#matchBtn");
   await waitFor("!document.getElementById('matchResultPanel').hidden && document.getElementById('matchScore').textContent.trim().length > 0", 30000, "match result");
   log("Matching Pair in UI produces a score", true, await ev(`document.getElementById('matchScore').textContent.trim()`));
+  await click("#modeSynastry");
+  log("Stage C: Synastry mode swaps panels and renders aspects + composite",
+    (await vis("#synastryPanel")) === true && (await vis("#matchResultPanel")) === false &&
+    (await ev(`document.querySelectorAll('#synastryTable tbody tr').length`)) > 0 &&
+    (await ev(`document.querySelector('#compositeHolder svg') !== null`)) === true);
+  await click("#modeAshtakoota");
+  log("Stage C: Ashtakoota mode restores the classical panel",
+    (await vis("#matchResultPanel")) === true && (await vis("#synastryPanel")) === false);
 
   // ---------- D. Hindi toggle translates tabs ----------
   await click('[data-view="calculator"]');

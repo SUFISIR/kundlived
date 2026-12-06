@@ -155,4 +155,5 @@ Object.assign(HI, {
   rtabVargas: "वर्ग व बल",
   rtabDosha: "दोष व मार्गदर्शन",
   rtabKp: "के.पी. व उपकरण",
+  rtabMore: "अन्य पद्धतियाँ",
 });

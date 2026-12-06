@@ -1101,6 +1101,11 @@ details.math-source summary { cursor: pointer; font-weight: 600; font-size: .88r
 details.math-source p { font-size: .88rem; line-height: 1.55; }
 .quick-card p { margin: .25rem 0; }
 tr.row-now td { background: rgba(255, 184, 28, .12); font-weight: 600; }
+.system-switcher { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 .8rem; }
+.system-switcher button { border: 1px solid #3a3358; background: transparent; color: inherit; border-radius: 999px; padding: .38rem .85rem; font: inherit; font-size: .88rem; cursor: pointer; }
+.system-switcher button.active { background: #ffb81c; color: #171130; border-color: #ffb81c; font-weight: 700; }
+.system-banner { border: 1px solid #ffb81c; border-radius: .6rem; padding: .55rem .8rem; margin: 0 0 .8rem; font-size: .9rem; }
+.system-banner[hidden] { display: none; }
 .mini-form { display: grid; gap: var(--s3); }
 .mini-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
 .score-big { font-family: var(--display); font-size: 2.6rem; color: var(--marigold); }
