@@ -1087,6 +1087,20 @@ td.num { font-variant-numeric: tabular-nums; }
 .table-scroll { overflow-x: auto; }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); }
 @media (max-width: 52rem) { .grid-2 { grid-template-columns: 1fr; } }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--s5); }
+@media (max-width: 52rem) { .grid-3 { grid-template-columns: 1fr; } }
+.grid-3 > *, .grid-2 > * { min-width: 0; }
+
+/* Stage A+: active profile pill, Show Math & Source, quick cards */
+.profile-pill { display: inline-flex; align-items: center; gap: .5rem; margin-left: auto; padding: .3rem .6rem; border: 1px solid var(--hatch-widget-border, #3a3358); border-radius: 999px; font-size: .82rem; max-width: 100%; }
+.profile-pill[hidden] { display: none; }
+.profile-dot { width: .55rem; height: .55rem; border-radius: 50%; background: #ffb81c; flex: none; }
+.profile-change { padding: .1rem .4rem; font-size: .8rem; }
+details.math-source { margin-top: 1rem; border-top: 1px dashed #3a3358; padding-top: .6rem; }
+details.math-source summary { cursor: pointer; font-weight: 600; font-size: .88rem; }
+details.math-source p { font-size: .88rem; line-height: 1.55; }
+.quick-card p { margin: .25rem 0; }
+tr.row-now td { background: rgba(255, 184, 28, .12); font-weight: 600; }
 .mini-form { display: grid; gap: var(--s3); }
 .mini-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
 .score-big { font-family: var(--display); font-size: 2.6rem; color: var(--marigold); }

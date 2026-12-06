@@ -129,10 +129,10 @@ export const HI = {
 
 // Keys for the integrated v2+v3 page structure (added at Phase 4 integration).
 Object.assign(HI, {
-  navCalculator: "कैलकुलेटर",
-  navMatching: "कुंडली मिलान",
-  navDaily: "दैनिक",
-  navMethod: "विधि",
+  navCalculator: "कुंडली",
+  navMatching: "मिलान",
+  navDaily: "दैनिक व मुहूर्त",
+  navMethod: "गाइड व विधि",
   pageTitle: "आपका आकाश, ठीक वह पल जब आप <em>आए।</em>",
   privacyNote: "एक पारदर्शी वैदिक जन्म कुंडली — हर खगोलीय सेटिंग पत्रे पर ही छपी हुई। कोई साइन-अप नहीं, कोई पेवॉल नहीं, कुछ भी संग्रहीत नहीं — आपकी जन्म जानकारी इस डिवाइस से बाहर नहीं जाती।",
   fullName: "पूरा नाम <small>(वैकल्पिक)</small>",

@@ -712,6 +712,76 @@ function computeAshtakavarga(positions) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Prastara Ashtakavarga + Sodhya Pinda — mirror of PyJHora            */
+/* ashtakavarga.get_ashtaka_varga (prastara part) and sodhaya_pindas   */
+/* (BPHS Ch. 67–69: Trikona + Ekadhipatya Shodhana, then Pinda).       */
+/* Rasimana multipliers: PyJHora's default set is the ALTERNATE set    */
+/* (Virgo = 5), not PVR's (Virgo = 6) — printed on the page.            */
+/* ------------------------------------------------------------------ */
+const RASIMANA = [7, 10, 8, 4, 10, 5, 7, 8, 9, 5, 11, 12]; // alternate set (PyJHora default)
+const GRAHAMANA = [5, 5, 8, 5, 10, 7, 5];
+const EKADHIPATYA_PAIRS = [[2, [0, 7]], [3, [2, 5]], [4, [8, 11]], [5, [1, 6]], [6, [9, 10]]]; // planet -> its two signs
+
+function computeAshtakavargaDetail(positions, bav) {
+  const p2h = pToH(positions);
+  const signOf = (op) => (op === 7 ? p2h["L"] : p2h[op]);
+  // Prastara: prastara[p][op][r] = 1 when contributor op gives a bindu
+  // to planet p's BAV in sign r (same adjusted dict as the BAV above).
+  const dict = JSON.parse(JSON.stringify(ASHTAKA_DICT));
+  const addIfMissing = (row, v) => { if (!row.includes(v)) { row.push(v); row.sort((a, b) => a - b); } };
+  const removeIfPresent = (row, v) => { const i = row.indexOf(v); if (i >= 0) row.splice(i, 1); };
+  addIfMissing(dict["1"][1], 9); removeIfPresent(dict["1"][2], 9);
+  addIfMissing(dict["1"][4], 2); removeIfPresent(dict["1"][4], 12);
+  addIfMissing(dict["5"][2], 4); removeIfPresent(dict["5"][2], 5);
+  const prastara = Array.from({ length: 8 }, () => Array.from({ length: 8 }, () => Array(12).fill(0)));
+  for (let p = 0; p <= 7; p++) {
+    for (let op = 0; op <= 7; op++) {
+      for (const o of dict[String(p)][op]) prastara[p][op][mod12(o - 1 + signOf(op))] = 1;
+    }
+  }
+  // Trikona Shodhana (rows Sun..Saturn only)
+  const sodhita = bav.map((row) => row.slice());
+  for (let p = 0; p <= 6; p++) {
+    for (let r = 0; r < 4; r++) {
+      const a = r, b = r + 4, c = r + 8;
+      if (sodhita[p][a] === 0 || sodhita[p][b] === 0 || sodhita[p][c] === 0) continue;
+      if (sodhita[p][a] === sodhita[p][b] && sodhita[p][b] === sodhita[p][c]) {
+        sodhita[p][a] = 0; sodhita[p][b] = 0; sodhita[p][c] = 0;
+      } else {
+        const mn = Math.min(sodhita[p][a], sodhita[p][b], sodhita[p][c]);
+        sodhita[p][a] -= mn; sodhita[p][b] -= mn; sodhita[p][c] -= mn;
+      }
+    }
+  }
+  // Ekadhipatya Shodhana (PyJHora V4.8.9 rules incl. the equal-value case)
+  const occupied = new Set(positions.map((p) => p.sign));
+  for (let p = 0; p <= 6; p++) {
+    for (const [, [r1, r2]] of EKADHIPATYA_PAIRS) {
+      const o1 = occupied.has(r1), o2 = occupied.has(r2);
+      if (sodhita[p][r1] === 0 || sodhita[p][r2] === 0) continue;
+      if (o1 && o2) continue;
+      if (!o1 && !o2) {
+        if (sodhita[p][r1] !== sodhita[p][r2]) {
+          const mn = Math.min(sodhita[p][r1], sodhita[p][r2]);
+          sodhita[p][r1] = mn; sodhita[p][r2] = mn;
+        } else { sodhita[p][r1] = 0; sodhita[p][r2] = 0; }
+      } else if (o1) {
+        sodhita[p][r2] = sodhita[p][r2] <= sodhita[p][r1] ? 0 : sodhita[p][r1];
+      } else {
+        sodhita[p][r1] = sodhita[p][r1] <= sodhita[p][r2] ? 0 : sodhita[p][r2];
+      }
+    }
+  }
+  const raasiPindas = [], grahaPindas = [], sodhyaPindas = [];
+  for (let p = 0; p <= 6; p++) {
+    raasiPindas.push(sodhita[p].reduce((s, v, r) => s + v * RASIMANA[r], 0));
+    grahaPindas.push(Array.from({ length: 7 }, (_, rp) => GRAHAMANA[rp] * sodhita[p][p2h[rp]]).reduce((a, b) => a + b, 0));
+    sodhyaPindas.push(raasiPindas[p] + grahaPindas[p]);
+  }
+  return { prastara, sodhitaBav: sodhita, raasiPindas, grahaPindas, sodhyaPindas, rasimana: RASIMANA };
+}
+
+/* ------------------------------------------------------------------ */
 /* Vimsopaka Bala — mirror of charts._vimsopaka_bala_of_planets        */
 /* ------------------------------------------------------------------ */
 const VIMSOPAKA_SCORES = [5, 7, 10, 15, 18];
@@ -1029,6 +1099,7 @@ export function computeAdvanced(engine, chart) {
   const shadbala = computeShadbala(ctx);
   const bhavaBala = computeBhavaBala(ctx, shadbala.totalsVirupas);
   const ashtakavarga = computeAshtakavarga(positions);
+  const ashtakavargaDetail = computeAshtakavargaDetail(positions, ashtakavarga.bav);
   const karakas = charaKarakas(positions);
   const akPlanet = karakas[0].planet;
   const akEntry = vargas[9].find((p) => p.id === akPlanet);
@@ -1037,7 +1108,7 @@ export function computeAdvanced(engine, chart) {
 
   return {
     positions, vargas,
-    shadbala, bhavaBala, ashtakavarga,
+    shadbala, bhavaBala, ashtakavarga, ashtakavargaDetail,
     vimsopaka: {
       shadvarga: vimsopaka(positions, vargas, cr, VIMSOPAKA_SHAD),
       saptavarga: vimsopaka(positions, vargas, cr, VIMSOPAKA_SAPTA),

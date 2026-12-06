@@ -14,6 +14,7 @@ import { computeAdvanced, PLANET_NAMES, KARAKA_NAMES } from "./advanced.js";
 import { gunMilan, deepCompare } from "./matching.js";
 import { computeKP } from "./kp.js";
 import { gocharToday, dailyPanchanga, sadeSati, dailyRashifal, MOON_TRANSIT_THEMES } from "./daily.js";
+import { dayTimings, taraBala, chandraBala, bhadraWindows, panchakaPeriod, panchakaRahitha, monthlyRiseSet, sankrantiCalendar } from "./dailyplus.js";
 import { doshaChecks, timeSensitivity, padaSyllable, PADA_SYLLABLES, ayanamsaValue, pratyantarsOf, combustInfo, yuddhaPairs, vargottamaGrahas } from "./features.js";
 import { compareWithApi, auditNoteText } from "./reconcile.js";
 import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, HI } from "./i18n.js";
@@ -105,6 +106,33 @@ wirePlace("placeInput", "latInput", "lonInput", "tzSelect", updatePill);
 wirePlace("g-place", "g-lat", "g-lon", "g-tz");
 wirePlace("b-place", "b-lat", "b-lon", "b-tz");
 wirePlace("d-place", "d-lat", "d-lon", "d-tz");
+
+// Stage A inits: Bala birth-star/sign selects, prastara picker, profile
+// pill change button, monthly table button.
+{
+  const nakSel = $("tbBirthNak"), signSel = $("tbBirthSign");
+  if (nakSel && !nakSel.options.length) {
+    nakSel.innerHTML = NAKSHATRAS.map((_, i) => `<option value="${i}">${nakName(i)}</option>`).join("");
+    signSel.innerHTML = SIGNS.map((_, i) => `<option value="${i}">${signName(i)}</option>`).join("");
+  }
+  const balaChanged = () => { if (lastDailyCtx) renderDaily(); };
+  nakSel?.addEventListener("change", balaChanged);
+  signSel?.addEventListener("change", balaChanged);
+  $("prastaraSelect")?.addEventListener("change", renderPrastara);
+  $("profileChangeBtn")?.addEventListener("click", () => {
+    if (currentView !== "calculator") setView("calculator", { scroll: false });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    $("nameInput")?.focus({ preventScroll: true });
+  });
+  $("monthBtn")?.addEventListener("click", async () => {
+    if (!lastDailyCtx) return;
+    const v = $("monthInput").value;
+    if (!v) return;
+    const [yy, mm2] = v.split("-").map(Number);
+    const engine = await getEngine();
+    renderMonthlySankranti(engine, lastDailyCtx.place, yy, mm2);
+  });
+}
 $("latInput").addEventListener("input", () => { selectedIanaTz = null; });
 $("lonInput").addEventListener("input", () => { selectedIanaTz = null; });
 $("tzSelect").addEventListener("change", updatePill);
@@ -410,6 +438,20 @@ function renderAdvanced(chart, adv) {
   av += `<tr><td><strong>SAV</strong></td>${adv.ashtakavarga.sav.map((v) => `<td class="num"><strong>${v}</strong></td>`).join("")}</tr>`;
   $("ashtakavargaTable").innerHTML = av + "</tbody>" + `<p class="note-text">Sarvashtakavarga total: ${adv.ashtakavarga.savTotal} (classical total 337).</p>`;
 
+  // Prastara Ashtakavarga + Sodhya Pinda (Stage A3)
+  const det = adv.ashtakavargaDetail;
+  const pSel = $("prastaraSelect");
+  if (pSel && !pSel.options.length) {
+    pSel.innerHTML = [...PLANET_NAMES.slice(0, 7), "Lagna"].map((n, i) => `<option value="${i}">${n === "Lagna" ? "Lagna" : planetName(n)}</option>`).join("");
+  }
+  renderPrastara();
+  let pin = `<thead><tr><th>Graha</th><th>Rasi Pinda</th><th>Graha Pinda</th><th>Sodhya Pinda</th></tr></thead><tbody>`;
+  for (let p = 0; p < 7; p++) {
+    pin += `<tr><td>${planetName(PLANET_NAMES[p])}</td><td class="num">${det.raasiPindas[p]}</td><td class="num">${det.grahaPindas[p]}</td><td class="num"><strong>${det.sodhyaPindas[p]}</strong></td></tr>`;
+  }
+  $("pindaTable").innerHTML = pin + "</tbody>" +
+    `<p class="note-text">Shodhita (post-Shodhana) BAV is the working behind these pindas; Rasimana set used: alternate [7,10,8,4,10,5,7,8,9,5,11,12] (PyJHora default). Full method under “Show Math &amp; Source” below the Prastara table.</p>`;
+
   // Vimsopaka
   let vm = `<thead><tr><th>Graha</th><th>Shadvarga score</th><th>Saptavarga score</th></tr></thead><tbody>`;
   for (let p = 0; p < 9; p++) {
@@ -588,6 +630,7 @@ async function computeFromForm(fromSample = false) {
       placeStr: $("placeInput").value.trim() || "Manual coordinates",
       lat, lon, tz: input.tzOffsetMinutes,
     };
+    syncProfile(input, chart);
     renderAll(chart);
     cloudCrossCheck(input);
     status.textContent = fromSample ? "Sample birth data calculated live on this device." : "";
@@ -596,6 +639,51 @@ async function computeFromForm(fromSample = false) {
     renderSampleFallback();
   } finally {
     btn.disabled = false;
+  }
+}
+
+const pad2 = (n) => String(n).padStart(2, "0");
+function fmtHours(h) {
+  if (h === null || h === undefined || !Number.isFinite(h)) return "—";
+  const day = Math.floor(h / 24);
+  const x = ((h % 24) + 24) % 24;
+  const hh = Math.floor(x), mm = Math.floor((x - hh) * 60 + 1e-9);
+  return `${pad2(hh)}:${pad2(mm)}${day > 0 ? ` (+${day}d)` : day < 0 ? ` (${day}d)` : ""}`;
+}
+
+// Prastara grid for the planet selected in #prastaraSelect (Stage A3).
+function renderPrastara() {
+  if (!lastAdv) return;
+  const det = lastAdv.ashtakavargaDetail;
+  const p = parseInt($("prastaraSelect")?.value ?? "0", 10);
+  const contrib = [...PLANET_NAMES.slice(0, 7), "Lagna"];
+  let html = `<thead><tr><th>Contributor ↓</th>${SIGNS.map((_, i) => `<th>${signName(i).slice(0, 3)}</th>`).join("")}</tr></thead><tbody>`;
+  for (let op = 0; op < 8; op++) {
+    html += `<tr><td>${op < 7 ? planetName(contrib[op]) : "Lagna"}</td>${det.prastara[p][op].map((v) => `<td class="num">${v ? "•" : ""}</td>`).join("")}</tr>`;
+  }
+  html += `<tr><td><strong>BAV total</strong></td>${lastAdv.ashtakavarga.bav[p].map((v) => `<td class="num"><strong>${v}</strong></td>`).join("")}</tr>`;
+  $("prastaraTable").innerHTML = html + "</tbody>";
+}
+
+// Active-profile sync (wireframe): the header pill shows the loaded
+// person; Compatibility Person A and the Daily Bala defaults follow it.
+// Everything stays on this device — the pill is display state only.
+function syncProfile(input, chart) {
+  const name = $("nameInput").value.trim() || "Chart";
+  const dob = `${input.day} ${MONTHS[input.month - 1]} ${input.year} · ${pad2(input.hour)}:${pad2(input.minute)}`;
+  const place = $("placeInput").value.trim() || "Manual coordinates";
+  $("profilePillText").textContent = `${name} • ${dob} • ${place}`;
+  $("profilePill").hidden = false;
+  $("g-date").value = `${input.year}-${pad2(input.month)}-${pad2(input.day)}`;
+  $("g-time").value = `${pad2(input.hour)}:${pad2(input.minute)}`;
+  $("g-place").value = $("placeInput").value;
+  $("g-lat").value = input.lat;
+  $("g-lon").value = input.lon;
+  $("g-tz").value = String(input.tzOffsetMinutes);
+  const moon = chart.grahas.find((g) => g.name === "Moon");
+  if (moon) {
+    $("tbBirthNak").value = String(moon.nakshatra.index);
+    $("tbBirthSign").value = String(moon.sign);
   }
 }
 
@@ -865,11 +953,125 @@ async function renderDaily() {
     $("gocharTheme").textContent = MOON_TRANSIT_THEMES[gc.moonSign];
     const rf = dailyRashifal(engine, place.tzOffsetMinutes);
     $("rashifalGrid").innerHTML = rf.rows.map((r) => `<div class="rf-card"><b>${signName(SIGNS_SAFE(r.sign))}</b>${esc(r.text.replace(/^For .*? Moon sign: /, ""))}</div>`).join("");
+    await renderDailyPlus(engine, place, y, mo, d, dp);
     status.textContent = "";
   } catch (err) {
     status.textContent = `Daily section failed: ${err.message}`;
   }
 }
+// ---------- daily plus (Stage A: Hora/Choghadiya/Trikalam, Bala,
+// Bhadra, Panchaka, Muhurta Shuddhi, monthly table, Sankranti) ----------
+let lastDailyCtx = null;
+async function renderDailyPlus(engine, place, y, mo, d, dp) {
+  lastDailyCtx = { place, y, mo, d };
+  const t = dayTimings(engine, place, y, mo, d);
+  const bw = bhadraWindows(engine, place, y, mo, d);
+  const jd0Ut = engine.swe.julday(y, mo, d, 0) - place.tzOffsetMinutes / 1440;
+  const bwHours = bw.map((w) => ({ start: (w.startJd - jd0Ut) * 24, end: (w.endJd - jd0Ut) * 24, startDate: w.start.dateISO, endDate: w.end.dateISO }));
+  // "Now" at the selected place, only meaningful for today's date there.
+  const nowUtcH = Date.now() / 3600000;
+  const nowLocal = new Date((nowUtcH * 3600 + place.tzOffsetMinutes * 60) * 1000);
+  const isToday = nowLocal.getUTCFullYear() === y && nowLocal.getUTCMonth() + 1 === mo && nowLocal.getUTCDate() === d;
+  const nowH = nowLocal.getUTCHours() + nowLocal.getUTCMinutes() / 60;
+  const segAt = (segs, h) => segs.find((s) => h >= s.start && h < s.end) || null;
+
+  if (t.polar) {
+    const note = `<p class="note-text">No sunrise or sunset on this date at this latitude (polar day/night) — Hora, Choghadiya and Rahu Kaal are undefined for this day. Panchanga, transits and the Bala/Bhadra/Panchaka checks below still apply.</p>`;
+    $("dailyHoraNow").innerHTML = note; $("dailyChogNow").innerHTML = note; $("dailyRahuCard").innerHTML = note;
+    $("horaTable").innerHTML = ""; $("choghadiyaTable").innerHTML = ""; $("trikalamBlock").innerHTML = "";
+    $("shuddhiBlock").innerHTML = `<p class="note-text">Muhurta Shuddhi needs sunrise-based segments, which do not exist on a polar day/night date.</p>`;
+  } else {
+    const horaNow = isToday ? segAt(t.hora, nowH < t.sunrise ? nowH + 24 : nowH) : null;
+    const chogNow = isToday ? segAt(t.choghadiya, nowH < t.sunrise ? nowH + 24 : nowH) : null;
+    $("dailyHoraNow").innerHTML = horaNow
+      ? `<p><strong>${esc(horaNow.lordName)} Hora</strong> · ${fmtHours(horaNow.start)}–${fmtHours(horaNow.end)}${horaNow.good ? " · benefic lord" : ""}</p>`
+      : `<p class="note-text">${isToday ? "—" : "Pick today's date to see the current hora."} Day's first hora: ${esc(t.hora[0].lordName)} from ${fmtHours(t.sunrise)}.</p>`;
+    $("dailyChogNow").innerHTML = chogNow
+      ? `<p><strong>${esc(chogNow.name)}</strong> · ${fmtHours(chogNow.start)}–${fmtHours(chogNow.end)} · ${chogNow.good ? "favourable" : "avoid for new starts"}</p>`
+      : `<p class="note-text">${isToday ? "—" : "Pick today's date to see the current choghadiya."} Day starts with ${esc(t.choghadiya[0].name)} at ${fmtHours(t.sunrise)}.</p>`;
+    const rk = t.trikalam.rahu;
+    const inRk = isToday && nowH >= rk.start && nowH < rk.end;
+    $("dailyRahuCard").innerHTML = `<p><strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong>${inRk ? " · <strong>running now</strong>" : ""}</p><p class="note-text">Traditionally avoided for starting new ventures. Yamaganda ${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)} · Gulika ${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</p>`;
+
+    let hh = `<thead><tr><th>Hora</th><th>Lord</th><th>Start</th><th>End</th><th></th></tr></thead><tbody>`;
+    t.hora.forEach((s, i) => { hh += `<tr${horaNow === s ? ' class="row-now"' : ""}><td>${i + 1}${s.night ? " (night)" : ""}</td><td>${esc(s.lordName)}</td><td class="num">${fmtHours(s.start)}</td><td class="num">${fmtHours(s.end)}</td><td>${s.good ? "benefic" : ""}</td></tr>`; });
+    $("horaTable").innerHTML = hh + "</tbody>";
+    let ch = `<thead><tr><th>Choghadiya</th><th>Type</th><th>Start</th><th>End</th><th></th></tr></thead><tbody>`;
+    t.choghadiya.forEach((s, i) => { ch += `<tr${chogNow === s ? ' class="row-now"' : ""}><td>${i + 1}${s.night ? " (night)" : ""}</td><td>${esc(s.name)}</td><td class="num">${fmtHours(s.start)}</td><td class="num">${fmtHours(s.end)}</td><td>${s.good ? "favourable" : "avoid"}</td></tr>`; });
+    $("choghadiyaTable").innerHTML = ch + "</tbody>";
+    $("trikalamBlock").innerHTML = `<p class="note-text">Trikalam today — Rahu Kaal <strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong> · Yamaganda <strong>${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)}</strong> · Gulika Kaal <strong>${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</strong>. Each lasts 1/8 of the day length.</p>`;
+  }
+
+  // Tara / Chandra Bala from the profile (or manual) birth star + sign.
+  const birthNak = parseInt($("tbBirthNak").value || "0", 10);
+  const birthSign = parseInt($("tbBirthSign").value || "0", 10);
+  const tb = taraBala(birthNak, dp.nakshatra.index);
+  $("taraBlock").innerHTML = `<div class="panel-head"><h3>Tara Bala</h3></div>
+    <p>From your birth star <strong>${nakName(birthNak)}</strong> to today's <strong>${nakName(dp.nakshatra.index)}</strong>: count ${tb.count} → <strong>${esc(tb.name)}</strong> (${esc(tb.quality)}) — ${tb.good ? "favourable" : "not favourable"} today.</p>`;
+  const cb = chandraBala(birthSign, dp.moonSign);
+  $("chandraBlock").innerHTML = `<div class="panel-head"><h3>Chandra Bala</h3></div>
+    <p>Transit Moon is in the <strong>${cb.house}${["st", "nd", "rd"][cb.house - 1] || "th"}</strong> house from your birth Moon sign (${signName(birthSign)}) — ${cb.favourable ? "favourable (houses 1, 3, 6, 7, 10, 11)" : "not in the favourable set (1, 3, 6, 7, 10, 11)"} today.</p>`;
+
+  // Bhadra
+  $("bhadraBlock").innerHTML = `<div class="panel-head"><h3>Bhadra (Vishti Karana)</h3></div>` +
+    (bwHours.length
+      ? bwHours.map((w) => `<p><strong>${fmtHours(w.start)}</strong> (${esc(w.startDate)}) → <strong>${fmtHours(w.end)}</strong> (${esc(w.endDate)}) — traditionally avoided for auspicious starts.</p>`).join("")
+      : `<p>No Bhadra (Vishti) period on this date.</p>`);
+
+  // Panchaka period
+  const pk = panchakaPeriod(engine, place, y, mo, d);
+  $("panchakaBlock").innerHTML = `<div class="panel-head"><h3>Panchaka</h3></div>` +
+    (pk.active
+      ? `<p><strong>Panchaka is running</strong> (Moon in Aquarius–Pisces). Started ${esc(pk.start.dateISO)} ${fmtHours(pk.start.hours)} · ends ${esc(pk.end.dateISO)} ${fmtHours(pk.end.hours)}.</p>`
+      : `<p>Not in Panchaka. Next period: ${esc(pk.start.dateISO)} ${fmtHours(pk.start.hours)} → ${esc(pk.end.dateISO)} ${fmtHours(pk.end.hours)}.</p>`);
+
+  // Panchaka Rahitha windows
+  const pr = panchakaRahitha(engine, place, y, mo, d);
+  if (pr.polar) {
+    $("rahithaBlock").innerHTML = `<div class="panel-head"><h3>Panchaka Rahitha (rising-sign windows)</h3></div><p class="note-text">Needs a sunrise — undefined on this polar date.</p>`;
+  } else {
+    let rh = `<div class="panel-head"><h3>Panchaka Rahitha (rising-sign windows)</h3></div><div class="table-scroll"><table class="kv-table"><thead><tr><th>Lagna</th><th>Start</th><th>End</th><th>Remainder</th></tr></thead><tbody>`;
+    for (const w of pr.windows) {
+      rh += `<tr><td>${signName(w.sign)}</td><td class="num">${fmtHours(w.start)}</td><td class="num">${fmtHours(w.end)}</td><td>${w.bad ? `<strong>${w.remainder} — ${esc(w.bad)} Panchaka</strong>` : `${w.remainder} — rahitha (clear)`}</td></tr>`;
+    }
+    $("rahithaBlock").innerHTML = rh + "</tbody></table></div>";
+  }
+
+  // Muhurta Shuddhi (Addition: classical filters over today's segments)
+  if (!t.polar) {
+    const overlaps = (a, b, c, d2) => a < d2 && c < b;
+    const clean = (c) => c.good && !overlaps(c.start, c.end, t.trikalam.rahu.start, t.trikalam.rahu.end) && !bwHours.some((w) => overlaps(c.start, c.end, w.start, w.end));
+    const daySegs = t.choghadiya.filter((c) => !c.night);
+    const winList = (segs) => segs.length ? segs.slice(0, 4).map((c) => `${esc(c.name)} ${fmtHours(c.start)}–${fmtHours(c.end)}`).join(" · ") : "No qualifying window today";
+    const travel = daySegs.filter(clean);
+    const business = daySegs.filter((c) => clean(c) && ["Labha", "Amrit", "Shubha"].includes(c.name));
+    const griha = daySegs.filter(clean);
+    $("shuddhiBlock").innerHTML = `
+      <div class="grid-3">
+        <div><h4>Travel start</h4><p class="note-text">Filter: favourable Choghadiya, outside Rahu Kaal and Bhadra${tb.good ? "; Tara Bala favourable ✓" : "; Tara Bala not favourable today — extra caution"}${pk.active ? "; Panchaka running — classical texts advise postponing long journeys where possible" : ""}.</p><p>${winList(travel)}</p></div>
+        <div><h4>Business / venture start</h4><p class="note-text">Filter: Labha, Amrit or Shubha Choghadiya, outside Rahu Kaal and Bhadra.</p><p>${winList(business)}</p></div>
+        <div><h4>Griha Pravesh</h4><p class="note-text">Filter: favourable Choghadiya, outside Rahu Kaal and Bhadra${cb.favourable ? "; Chandra Bala favourable ✓" : "; Chandra Bala not favourable today"}${pk.active ? "; Panchaka running — traditionally avoided for house entry" : ""}.</p><p>${winList(griha)}</p></div>
+      </div>`;
+  }
+
+  renderMonthlySankranti(engine, place, y, mo);
+}
+
+function renderMonthlySankranti(engine, place, y, mo) {
+  const rows = monthlyRiseSet(engine, place, y, mo);
+  let mt = `<thead><tr><th>Day</th><th>Sunrise</th><th>Sunset</th><th>Moonrise</th><th>Moonset</th></tr></thead><tbody>`;
+  for (const r of rows) {
+    mt += `<tr><td>${r.day}</td><td class="num">${fmtHours(r.sunrise)}</td><td class="num">${fmtHours(r.sunset)}</td><td class="num">${fmtHours(r.moonrise)}</td><td class="num">${fmtHours(r.moonset)}</td></tr>`;
+  }
+  $("monthTable").innerHTML = mt + "</tbody>";
+  $("monthInput").value = `${y}-${pad2(mo)}`;
+  const cal = sankrantiCalendar(engine, y, place.tzOffsetMinutes);
+  $("sankrantiYear").textContent = String(y);
+  let st = `<thead><tr><th>Ingress into</th><th>Date</th><th>Time (local)</th></tr></thead><tbody>`;
+  for (const c of cal) st += `<tr><td>${signName(c.sign)}</td><td>${esc(c.dateISO)}</td><td class="num">${fmtHours(c.hours)}</td></tr>`;
+  $("sankrantiTable").innerHTML = st + "</tbody>";
+}
+
 $("dailyForm").addEventListener("submit", (e) => { e.preventDefault(); renderDaily(); });
 { const n = new Date(); $("d-date").value = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; }
 

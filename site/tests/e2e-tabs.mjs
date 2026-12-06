@@ -183,6 +183,39 @@ try {
     (await vis("#top")) === true && (await vis("#matching")) === false &&
     (await vis("#result .workspace-grid")) === true && (await vis("#advancedSection")) === false);
 
+  // ---------- B2. Stage A: profile pill sync + Daily panels + Math&Source ----------
+  log("profile pill visible after generation with place text",
+    (await vis("#profilePill")) === true &&
+    (await ev(`document.getElementById('profilePillText').textContent`)).includes("Hisar"));
+  log("profile pill syncs Compatibility Person A (girl form = active profile)",
+    (await ev(`document.getElementById('g-date').value`)) === "1996-05-29" &&
+    (await ev(`document.getElementById('g-time').value`)) === "16:59" &&
+    (await ev(`document.getElementById('g-lat').value`)) === "29.1492");
+  log("profile pill syncs Daily Bala birth star/sign selects",
+    (await ev(`document.getElementById('tbBirthNak').options.length`)) === 27 &&
+    (await ev(`document.getElementById('tbBirthSign').options.length`)) === 12);
+  await click('[data-rtab="vargas"]');
+  log("Prastara table renders 9 rows (8 contributors + BAV total)",
+    (await ev(`document.querySelectorAll('#prastaraTable tbody tr').length`)) === 9 &&
+    (await ev(`document.querySelectorAll('#pindaTable tbody tr').length`)) === 7);
+  await click('[data-view="daily"]');
+  await waitFor(`document.querySelectorAll('#horaTable tbody tr').length === 24`, 30000, "hora table");
+  log("Daily: Hora table has 24 rows, Choghadiya 16 rows",
+    (await ev(`document.querySelectorAll('#choghadiyaTable tbody tr').length`)) === 16);
+  log("Daily: quick cards + shuddhi + monthly + sankranti filled",
+    (await ev(`document.getElementById('dailyRahuCard').textContent.trim().length`)) > 10 &&
+    (await ev(`document.getElementById('shuddhiBlock').textContent`)).includes("Travel") &&
+    (await ev(`document.querySelectorAll('#monthTable tbody tr').length`)) >= 28 &&
+    (await ev(`document.querySelectorAll('#sankrantiTable tbody tr').length`)) === 12);
+  log("Daily: Tara/Bhadra/Panchaka/Rahitha blocks filled",
+    (await ev(`document.getElementById('taraBlock').textContent`)).includes("Tara Bala") &&
+    (await ev(`document.getElementById('panchakaBlock').textContent.trim().length`)) > 10 &&
+    (await ev(`document.querySelectorAll('#rahithaBlock tbody tr').length`)) === 12);
+  await ev(`(() => { const dts = document.querySelectorAll('details.math-source'); dts.forEach((d) => { d.open = true; }); return dts.length; })()`);
+  log("Show Math & Source toggles exist and open", (await ev(`document.querySelectorAll('details.math-source').length`)) >= 3);
+  await click('[data-view="calculator"]');
+  await click('[data-rtab="core"]');
+
   // ---------- C. Matching in the UI ----------
   await click('[data-view="matching"]');
   await ev(`(() => {
