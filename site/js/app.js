@@ -24,7 +24,7 @@ import remediesData from "./remedies.json" with { type: "json" };
 // see render.yaml + DEPLOY.md). While this is empty, the site runs purely
 // on the on-device engine and the audit note says the cloud cross-check
 // is not switched on. Spec: docs/live-backend-task.md ---
-const KUNDLI_API_URL = "";
+const KUNDLI_API_URL = "https://kundlived-api.onrender.com";
 
 const $ = (id) => document.getElementById(id);
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
