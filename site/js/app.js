@@ -18,6 +18,7 @@ import { gocharToday, dailyPanchanga, sadeSati, dailyRashifal, MOON_TRANSIT_THEM
 import { dayTimings, taraBala, chandraBala, bhadraWindows, panchakaPeriod, panchakaRahitha, monthlyRiseSet, sankrantiCalendar, sunriseHours, sunsetHours } from "./dailyplus.js";
 import { nextEclipses, solarUpagrahas, timeUpagrahas, specialLagnas, sahams, avasthas } from "./skypack.js";
 import { lkPlacements, lkStatus, lkRin, lkCyclePeriods } from "./lalkitab.js";
+import { acgData, COAST, lifeWeather } from "./visuals.js";
 import { computeMidpoints, computeBNN, computeSynastry, computeComposite } from "./systems.js";
 import { doshaChecks, bhangaChecks, timeSensitivity, padaSyllable, PADA_SYLLABLES, ayanamsaValue, pratyantarsOf, combustInfo, yuddhaPairs, vargottamaGrahas } from "./features.js";
 import { yoginiDasha, charaDasha, kalachakraDasha, sudarshanaChakra, argala } from "./dashas.js";
@@ -726,7 +727,78 @@ function renderDashas(chart, adv) {
   renderVarshaphal();
   renderDeep(chart);
   renderLalKitab(chart);
+  renderLifeWeather();
 }
+
+const ACG_COLORS = { Sun: "#FFB81C", Moon: "#B8C4E8", Mars: "#FF6B5E", Mercury: "#7ED492", Jupiter: "#FFA94D", Venus: "#FF8FC7", Saturn: "#9BA3B4", Rahu: "#C39BFF", Ketu: "#D9C08A" };
+const acgEnabled = new Set(["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"]);
+function renderAstro() {
+  const info = $("astroProfileText");
+  if (!lastChart || !lastEngineRef) { info.textContent = "Generate a chart on the Kundli tab first — the map uses the active profile."; return; }
+  info.textContent = `${lastInput.name || "Chart"} · ${lastInput.day}/${lastInput.month}/${lastInput.year} · ${lastInput.placeName || ""} — lines for the birth moment, drawn for every latitude where the graha rises/sets.`;
+  const filters = $("acgFilters");
+  if (!filters.dataset.built) {
+    filters.dataset.built = "1";
+    filters.innerHTML = Object.keys(ACG_COLORS).map((n) => `<label class="field" style="flex-direction:row;align-items:center;gap:.3rem"><input type="checkbox" data-acg="${n}" checked> <span style="color:${ACG_COLORS[n]}">●</span> ${n}</label>`).join("");
+    filters.addEventListener("change", (e) => {
+      const n = e.target.dataset.acg; if (!n) return;
+      if (e.target.checked) acgEnabled.add(n); else acgEnabled.delete(n);
+      renderAstro();
+    });
+  }
+  const data = acgData(lastEngineRef, lastChart);
+  const W = 720, H = 360, X = (lon) => (lon + 180) / 360 * W, Y = (lat) => (90 - lat) / 180 * H;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#0B0820;border-radius:8px" role="img" aria-label="Astrocartography map">`;
+  for (let lon = -150; lon <= 150; lon += 30) svg += `<line x1="${X(lon)}" y1="0" x2="${X(lon)}" y2="${H}" stroke="#2A2350" stroke-width="0.5"/>`;
+  for (let lat = -60; lat <= 60; lat += 30) svg += `<line x1="0" y1="${Y(lat)}" x2="${W}" y2="${Y(lat)}" stroke="#2A2350" stroke-width="0.5"/>`;
+  for (const poly of COAST) svg += `<path d="M${poly.map(([lon, lat]) => `${X(lon).toFixed(1)},${Y(lat).toFixed(1)}`).join(" L")} Z" fill="#1D1842" stroke="#4A4385" stroke-width="0.7"/>`;
+  const line = (pts, color, kind, name) => {
+    let d = "", prev = null;
+    for (const pt of pts) {
+      if (prev !== null && Math.abs(pt.lon - prev) > 180) d += " M";
+      else if (prev !== null) d += " L";
+      else d += "M";
+      d += `${X(pt.lon).toFixed(1)},${Y(pt.lat).toFixed(1)}`;
+      prev = pt.lon;
+    }
+    return `<path d="${d}" fill="none" stroke="${color}" stroke-width="1.6" opacity="0.9" style="cursor:pointer" data-acgline="${name} ${kind}"><title>${name} ${kind}</title></path>`;
+  };
+  for (const p of data.planets) {
+    if (!acgEnabled.has(p.name)) continue;
+    const c = ACG_COLORS[p.name];
+    svg += `<line x1="${X(p.mc)}" y1="0" x2="${X(p.mc)}" y2="${H}" stroke="${c}" stroke-width="1.6" opacity="0.9" style="cursor:pointer" data-acgline="${p.name} MC ${p.mc.toFixed(1)}"><title>${p.name} MC ${p.mc.toFixed(1)}°</title></line>`;
+    svg += `<line x1="${X(p.ic)}" y1="0" x2="${X(p.ic)}" y2="${H}" stroke="${c}" stroke-width="1" stroke-dasharray="4 3" opacity="0.7" style="cursor:pointer" data-acgline="${p.name} IC ${p.ic.toFixed(1)}"><title>${p.name} IC ${p.ic.toFixed(1)}°</title></line>`;
+    svg += line(p.ascCurve, c, "ASC", p.name) + line(p.dscCurve, c, "DSC", p.name);
+    svg += `<text x="${X(p.mc) + 3}" y="14" fill="${c}" font-size="10">${p.name} MC</text>`;
+  }
+  $("acgMap").innerHTML = svg + "</svg>";
+  $("acgMap").querySelectorAll("[data-acgline]").forEach((el) => el.addEventListener("click", () => {
+    const [name, kind, val] = el.dataset.acgline.split(" ");
+    const p = data.planets.find((x) => x.name === name);
+    $("acgInfo").textContent = val !== undefined
+      ? `${name} ${kind} line at longitude ${val}° (constant at all latitudes). RA ${p.ra.toFixed(2)}°, Dec ${p.dec.toFixed(2)}°.`
+      : `${name} ${kind} curve — the graha on the ${kind === "ASC" ? "rising" : "setting"} horizon at each latitude. RA ${p.ra.toFixed(2)}°, Dec ${p.dec.toFixed(2)}°.`;
+  }));
+}
+
+function renderLifeWeather() {
+  if (!lastChart || !lastAdv || !lastEngineRef) return;
+  const years = Number($("lwYears").value || 3);
+  const rows = lifeWeather(lastEngineRef, lastChart, lastAdv, years);
+  if (!rows.length) { $("lwChart").innerHTML = `<p class="muted">No dasha coverage for the coming period.</p>`; return; }
+  const W = 720, H = 180, pad = 26;
+  const X = (i) => pad + i * (W - 2 * pad) / Math.max(1, rows.length - 1);
+  const Y = (s) => H - pad - s / 100 * (H - 2 * pad);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="Life Weather curve">`;
+  svg += `<line x1="${pad}" y1="${Y(50)}" x2="${W - pad}" y2="${Y(50)}" stroke="#4A4385" stroke-dasharray="3 3"/><text x="2" y="${Y(50) + 3}" fill="#9BA3B4" font-size="9">50</text>`;
+  svg += `<polyline fill="none" stroke="#FFB81C" stroke-width="2" points="${rows.map((r, i) => `${X(i).toFixed(1)},${Y(r.score).toFixed(1)}`).join(" ")}"/>`;
+  rows.forEach((r, i) => { if (r.month === 1 || i === 0) svg += `<text x="${X(i)}" y="${H - 6}" fill="#9BA3B4" font-size="9">${r.year}</text>`; });
+  $("lwChart").innerHTML = svg + "</svg>";
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  $("lwTable").innerHTML = `<thead><tr><th>Month</th><th>Mahadasha</th><th>Antardasha</th><th>Index</th></tr></thead><tbody>`
+    + rows.map((r) => `<tr><td>${MONTHS[r.month - 1]} ${r.year}</td><td>${planetName(r.maha)}</td><td>${r.antar ? planetName(r.antar) : "—"}</td><td class="num">${r.score.toFixed(1)}</td></tr>`).join("") + "</tbody>";
+}
+$("lwYears").addEventListener("change", renderLifeWeather);
 
 function renderLalKitab(chart) {
   const { byKhana } = lkPlacements(chart);
@@ -1399,12 +1471,13 @@ if ("serviceWorker" in navigator) {
 // DOM and are only hidden with .tab-hidden, so every existing element
 // lookup keeps working. The "#chart=" share hash is NOT a view: it is
 // ignored by the router and never overwritten by tab navigation.
-const VIEW_HASH = { calculator: "#top", matching: "#matching", daily: "#daily", method: "#method" };
+const VIEW_HASH = { calculator: "#top", matching: "#matching", daily: "#daily", method: "#method", astro: "#astro" };
 const viewSections = {
   calculator: () => [$("top"), $("result")],
   matching: () => [$("matching")],
   daily: () => [$("daily")],
   method: () => [$("method")],
+  astro: () => [$("astro")],
 };
 let currentView = "calculator";
 function viewFromHash(h) {
@@ -1412,6 +1485,7 @@ function viewFromHash(h) {
   if (h === "#matching") return "matching";
   if (h === "#daily") return "daily";
   if (h === "#method") return "method";
+  if (h === "#astro") return "astro";
   if (h === "#top" || h === "#result") return "calculator";
   return null;
 }
@@ -1430,6 +1504,7 @@ function setView(view, { scroll = true, updateHash = true } = {}) {
     const target = VIEW_HASH[view];
     if (location.hash !== target) history.pushState(null, "", target);
   }
+  if (view === "astro") renderAstro();
   if (scroll) document.querySelector("main").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 document.querySelectorAll("[data-view]").forEach((a) => {

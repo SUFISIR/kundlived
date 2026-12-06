@@ -247,6 +247,15 @@ try {
     (await ev(`document.querySelectorAll('#sahamTable tbody tr').length`)) >= 20 &&
     (await ev(`document.querySelectorAll('#specialLagnaTable tbody tr').length`)) === 9 &&
     (await ev(`document.querySelectorAll('#avasthaTable tbody tr').length`)) === 7);
+  log("Stage I: life weather renders 36 rows + curve",
+    (await ev(`document.querySelectorAll('#lwTable tbody tr').length`)) === 36 &&
+    (await ev(`document.querySelector('#lwChart svg polyline') !== null`)) === true);
+  await click('[data-view="astro"]');
+  log("Stage I: astrocartography view shows map with lines + profile text",
+    (await vis("#astro")) === true &&
+    (await ev(`document.querySelectorAll('#acgMap svg line, #acgMap svg path').length`)) > 20 &&
+    (await ev(`document.getElementById('astroProfileText').textContent`)).includes("29/5/1996"));
+  await click('[data-view="calculator"]');
   await click('[data-rtab="core"]');
   await click('[data-view="daily"]');
   await waitFor(`document.querySelectorAll('#horaTable tbody tr').length === 24`, 30000, "hora table");

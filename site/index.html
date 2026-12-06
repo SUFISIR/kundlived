@@ -37,6 +37,7 @@
         <a href="#top" class="view-tab" role="tab" aria-selected="true" data-view="calculator" data-i18n="navCalculator">Kundli</a>
         <a href="#daily" class="view-tab" role="tab" aria-selected="false" data-view="daily" data-i18n="navDaily">Daily &amp; Muhurta</a>
         <a href="#matching" class="view-tab" role="tab" aria-selected="false" data-view="matching" data-i18n="navMatching">Compatibility</a>
+        <a href="#astro" class="view-tab" role="tab" aria-selected="false" data-view="astro" data-i18n="navAstro">Astrocartography</a>
         <a href="#method" class="view-tab" role="tab" aria-selected="false" data-view="method" data-i18n="navMethod">More / Guides</a>
         <button type="button" class="btn-ghost lang-toggle" id="langToggle" aria-label="Switch language">हिंदी</button>
       </nav>
@@ -498,6 +499,22 @@
           </div>
         </div>
 
+        <div class="section-block sys-sec" id="lifeWeatherSection" data-system="classical">
+          <h2>Life Weather — KundliVed modern index</h2>
+          <div class="panel">
+            <p class="note-text"><strong>System label:</strong> Life Weather is a <strong>KundliVed modern index — not a classical method</strong>. It blends three verified inputs (running Vimshottari periods, natal Sarvashtakavarga, Jupiter/Saturn transits) with the exact formula printed below, so anyone can recompute every point. It is a visualisation aid, not a prediction.</p>
+            <div class="kv-actions no-print">
+              <label class="field"><span class="field-label">Years ahead</span>
+                <select id="lwYears"><option value="1">1 year</option><option value="3" selected>3 years</option><option value="5">5 years</option></select></label>
+            </div>
+            <div id="lwChart"></div>
+            <div class="table-scroll"><table class="kv-table" id="lwTable"></table></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>For each month (sampled on the 15th): LW = clamp( 50 + 1.2 × (SAV of the sign occupied by the running Mahadasha lord − 28) + 0.6 × (SAV of the sign occupied by the Antardasha lord − 28) + 0.8 × (SAV of transit Jupiter's sign − 28) + 0.4 × (SAV of transit Saturn's sign − 28), 0, 100 ). SAV = the natal chart's Sarvashtakavarga bindus per sign (total 337; mean ≈ 28). Dasha boundaries are the chart's verified Vimshottari periods; transit signs are computed with the same Swiss engine and Lahiri ayanamsa.</p>
+            </details>
+          </div>
+        </div>
+
         <div class="section-block sys-sec" id="lalkitabSection" data-system="lalkitab">
           <h2>Lal Kitab — fixed-house chart</h2>
           <div class="panel">
@@ -789,6 +806,24 @@
           <div class="panel-head"><h3>Daily Rashifal — all 12 Moon signs</h3></div>
           <p class="note-text">General classical themes from today's actual transits. These are tendencies, not promises — no site can honestly guarantee outcomes.</p>
           <div class="rashifal-grid" id="rashifalGrid"></div>
+        </div>
+      </section>
+
+      <!-- ASTROCARTOGRAPHY (Stage I) -->
+      <section class="promises tab-hidden" id="astro">
+        <div class="section-intro">
+          <p class="folio-kicker">Astrocartography</p>
+          <h2>Where each graha stood on the horizon &amp; meridian</h2>
+          <p class="note-text">Pure astronomical projection from the active profile's birth moment: for every graha, the meridians where it culminated (MC) or anti-culminated (IC), and the curves where it was rising (ASC) or setting (DSC). <strong>Lines and angularity data only</strong> — this site makes no claim that any place is lucky or unlucky for anyone. Coastline is a schematic backdrop.</p>
+          <p class="muted" id="astroProfileText">Generate a chart on the Kundli tab first — the map uses the active profile.</p>
+        </div>
+        <div class="panel">
+          <div class="kv-actions no-print" id="acgFilters"></div>
+          <div id="acgMap"></div>
+          <p class="muted" id="acgInfo">Click a line for its data.</p>
+          <details class="math-source"><summary>Show Math &amp; Source</summary>
+            <p>For each graha: apparent equatorial coordinates (RA, Dec) from the Swiss Ephemeris at the birth moment (UT), and GMST at that moment. MC longitude = RA − GMST (constant at all latitudes); IC = MC + 180°. ASC/DSC curves: at latitude φ, cos H = −tan φ · tan Dec; ASC longitude = RA − H − GMST, DSC = RA + H − GMST; where |tan φ · tan Dec| &gt; 1 the graha never rises/sets at that latitude and the curve stops. Verified in the build suite by re-deriving RA/Dec from ecliptic coordinates and brute-forcing horizon altitudes to ~0°.</p>
+          </details>
         </div>
       </section>
 
