@@ -13,6 +13,7 @@ import { renderChartSvg } from "./charts.js";
 import { computeAdvanced, PLANET_NAMES, KARAKA_NAMES, VARGA_FACTORS, VARGA_NAMES } from "./advanced.js";
 import { gunMilan, deepCompare } from "./matching.js";
 import { computeKP } from "./kp.js";
+import { significators, rulingPlanets, cuspalInterlinks } from "./kpdeep.js";
 import { gocharToday, dailyPanchanga, sadeSati, dailyRashifal, MOON_TRANSIT_THEMES } from "./daily.js";
 import { dayTimings, taraBala, chandraBala, bhadraWindows, panchakaPeriod, panchakaRahitha, monthlyRiseSet, sankrantiCalendar } from "./dailyplus.js";
 import { computeMidpoints, computeBNN, computeSynastry, computeComposite } from "./systems.js";
@@ -590,6 +591,29 @@ function renderKP(kp) {
     kp.planets.map((p) => `<tr><td>${planetName(p.name)}</td><td>${signName(p.sign)} ${fmtDMS(p.degree)}</td><td>${nakName(NAKSHATRAS.indexOf(p.nakshatra))}</td><td>${p.starLord}</td><td>${p.subLord}</td></tr>`).join("") + `</tbody>`;
   $("kpCuspTable").innerHTML = `<thead><tr><th>Cusp</th><th>Longitude</th><th>Nakshatra</th><th>Star lord</th><th>Sub lord</th></tr></thead><tbody>` +
     kp.cusps.map((c) => `<tr><td>${c.house}</td><td>${signName(c.sign)} ${fmtDMS(c.degree)}</td><td>${nakName(NAKSHATRAS.indexOf(c.nakshatra))}</td><td>${c.starLord}</td><td>${c.subLord}</td></tr>`).join("") + `</tbody>`;
+  renderKPDeep(kp);
+}
+
+// Stage E: KP deep panels (in the More tab, shown by the KP system pill).
+function renderKPDeep(kp) {
+  // Ruling Planets for *now* at the birth place.
+  const tz = lastInput.tzOffsetMinutes;
+  const nowLocal = new Date(Date.now() + tz * 60000);
+  const nowInput = { year: nowLocal.getUTCFullYear(), month: nowLocal.getUTCMonth() + 1, day: nowLocal.getUTCDate(), hour: nowLocal.getUTCHours(), minute: nowLocal.getUTCMinutes(), second: nowLocal.getUTCSeconds(), lat: lastInput.lat, lon: lastInput.lon, tzOffsetMinutes: tz };
+  const rp = rulingPlanets(lastEngineRef, nowInput);
+  $("rpTable").innerHTML = `<thead><tr><th>Ruling Planet role</th><th>Planet</th></tr></thead><tbody>` +
+    rp.map((r) => `<tr><td>${esc(r.role)}</td><td>${planetName(r.planet)}</td></tr>`).join("") + `</tbody>`;
+  const sig = significators(kp);
+  const fmtList = (a) => (a.length ? a.map((n) => planetName(n)).join(", ") : "—");
+  $("sigTable").innerHTML = `<thead><tr><th>Bhava</th><th>Lord</th><th>A (in star of occupants)</th><th>B (occupants)</th><th>C (in star of lord)</th><th>D (lord)</th></tr></thead><tbody>` +
+    sig.map((r) => `<tr><td>${r.house}</td><td>${planetName(r.lord)}</td><td>${fmtList(r.A)}</td><td>${fmtList(r.B)}</td><td>${fmtList(r.C)}</td><td>${planetName(r.D[0])}</td></tr>`).join("") + `</tbody>`;
+  const il = cuspalInterlinks(kp);
+  $("interlinkTable").innerHTML = `<thead><tr><th>Cusp</th><th>Sign lord</th><th>Star lord</th><th>Sub lord</th><th>Sub-sub lord</th></tr></thead><tbody>` +
+    il.cusps.map((c) => `<tr><td>${c.house}</td><td>${planetName(c.signLord)}</td><td>${planetName(c.starLord)}</td><td>${planetName(c.subLord)}</td><td>${planetName(c.ssl)}</td></tr>`).join("") + `</tbody>`;
+  const shared = Object.entries(il.groups).filter(([, hs]) => hs.length > 1);
+  $("sslGroups").innerHTML = shared.length
+    ? "Cusps sharing a sub-sub lord (interlinks): " + shared.map(([p, hs]) => `<strong>${planetName(p)}</strong> → cusps ${hs.join(", ")}`).join(" · ")
+    : "Cusps sharing a sub-sub lord: none in this chart.";
 }
 
 // ---------- compare tool (6.2) ----------

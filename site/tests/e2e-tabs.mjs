@@ -213,6 +213,12 @@ try {
   await click('[data-system-pill="lalkitab"]');
   log("Stage C: Lal Kitab pill shows the provenance banner",
     (await ev(`document.getElementById('lkBanner').hidden`)) === false);
+  await click('[data-system-pill="kp"]');
+  log("Stage E: KP pill shows KP-deep (RP 7 rows, significators 12, interlinks 12)",
+    (await vis("#kpSection")) === true &&
+    (await ev(`document.querySelectorAll('#rpTable tbody tr').length`)) === 7 &&
+    (await ev(`document.querySelectorAll('#sigTable tbody tr').length`)) === 12 &&
+    (await ev(`document.querySelectorAll('#interlinkTable tbody tr').length`)) === 12);
   await click('[data-system-pill="classical"]');
   log("Stage D: dasha pack tables render (Yogini 24 / Chara 12 / Argala 12)",
     (await ev(`document.querySelectorAll('#yoginiTable tbody tr').length`)) === 24 &&
