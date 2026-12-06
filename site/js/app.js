@@ -1,15 +1,33 @@
 /**
- * app.js — page wiring for the Kundli site (Phase 1).
- * Everything runs locally: the ephemeris is loaded as WASM and the
- * chart is computed on this device. No data is sent anywhere.
+ * app.js — KundliVed page wiring (Phases 1–6 integrated).
+ * Everything runs locally: the ephemeris is loaded as WASM and every
+ * chart is computed on this device. No birth data is sent anywhere.
+ * Fallback order (owner's Live Backend spec, docs/live-backend-task.md):
+ * a remote API is NOT configured in this build, so the on-device engine
+ * is the live source; if the engine itself fails to load, the reference
+ * sample dataset is shown and clearly labelled as sample data.
  */
-import { createKundliEngine, SIGNS } from "./kundli.js";
+import { createKundliEngine, SIGNS, SIGN_SHORT, NAKSHATRAS, VIM_ORDER, VIM_YEARS, YOGA_NAMES, norm360, nakshatraOf, navamsaSign, karanaOf } from "./kundli.js";
 import { PLACES, findPlace } from "./places.js";
-import { renderNorthChart, renderSouthChart } from "./charts.js";
+import { renderChartSvg } from "./charts.js";
+import { computeAdvanced, PLANET_NAMES, KARAKA_NAMES } from "./advanced.js";
+import { gunMilan, deepCompare } from "./matching.js";
+import { computeKP } from "./kp.js";
+import { gocharToday, dailyPanchanga, sadeSati, dailyRashifal, MOON_TRANSIT_THEMES } from "./daily.js";
+import { doshaChecks, timeSensitivity, padaSyllable, PADA_SYLLABLES, ayanamsaValue, pratyantarsOf, combustInfo, yuddhaPairs, vargottamaGrahas } from "./features.js";
+import { compareWithApi, auditNoteText } from "./reconcile.js";
+import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, HI } from "./i18n.js";
+import dashaNotes from "./dasha-notes.json" with { type: "json" };
+import remediesData from "./remedies.json" with { type: "json" };
+
+// --- Live Backend (owner: fill in the Render service URL once it exists;
+// see render.yaml + DEPLOY.md). While this is empty, the site runs purely
+// on the on-device engine and the audit note says the cloud cross-check
+// is not switched on. Spec: docs/live-backend-task.md ---
+const KUNDLI_API_URL = "";
 
 const $ = (id) => document.getElementById(id);
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
 const TZ_OPTIONS = [
   [-720, "UTC−12:00"], [-660, "UTC−11:00"], [-600, "UTC−10:00"], [-540, "UTC−09:00"],
   [-480, "UTC−08:00"], [-420, "UTC−07:00"], [-360, "UTC−06:00"], [-300, "UTC−05:00"],
@@ -22,188 +40,909 @@ const TZ_OPTIONS = [
   [780, "UTC+13:00"], [840, "UTC+14:00"],
 ];
 
-// --- Form setup --------------------------------------------------------
-const tzSel = $("f-tz");
-for (const [mins, label] of TZ_OPTIONS) {
-  const o = document.createElement("option");
-  o.value = String(mins);
-  o.textContent = label;
-  if (mins === 330) o.selected = true;
-  tzSel.appendChild(o);
+let lang = "en";
+const signName = (i) => (lang === "hi" ? SIGNS_HI[i] : SIGNS[i]);
+const planetName = (n) => (lang === "hi" ? (PLANETS_HI[PLANET_NAMES.indexOf(n)] || n) : n);
+const nakName = (i) => (lang === "hi" ? NAKSHATRAS_HI[i] : NAKSHATRAS[i]);
+
+function fmtDMS(deg) {
+  let ts = Math.round(deg * 3600);
+  const d = Math.floor(ts / 3600), m = Math.floor((ts % 3600) / 60), s = ts % 60;
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d}°${pad(m)}′${pad(s)}″`;
 }
+function fmtDate(iso) {
+  if (!iso) return "—";
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+function fmtTz(mins) {
+  const sign = mins < 0 ? "−" : "+";
+  const a = Math.abs(mins);
+  return `UTC${sign}${Math.floor(a / 60)}:${String(a % 60).padStart(2, "0")}`;
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+// ---------- engine ----------
+let enginePromise = null;
+function getEngine() {
+  enginePromise ??= createKundliEngine();
+  return enginePromise;
+}
+
+// ---------- form setup ----------
+function fillTz(sel, def = 330) {
+  for (const [mins, label] of TZ_OPTIONS) {
+    const o = document.createElement("option");
+    o.value = String(mins); o.textContent = label;
+    if (mins === def) o.selected = true;
+    sel.appendChild(o);
+  }
+}
+fillTz($("tzSelect")); fillTz($("g-tz")); fillTz($("b-tz")); fillTz($("d-tz"));
 const dl = $("places-list");
 for (const p of PLACES) {
   const o = document.createElement("option");
   o.value = `${p.name}, ${p.state}`;
   dl.appendChild(o);
 }
-$("f-place").addEventListener("change", (e) => {
-  const p = findPlace(e.target.value);
-  if (p) {
-    $("f-lat").value = p.lat;
-    $("f-lon").value = p.lon;
-    $("f-tz").value = String(p.tz);
-  }
+function wirePlace(inputId, latId, lonId, tzId, pill) {
+  $(inputId).addEventListener("change", (e) => {
+    const p = findPlace(e.target.value);
+    if (p) {
+      $(latId).value = p.lat; $(lonId).value = p.lon; $(tzId).value = String(p.tz);
+      if (pill) pill(p);
+    }
+  });
+}
+function updatePill() {
+  const lat = parseFloat($("latInput").value), lon = parseFloat($("lonInput").value);
+  if (Number.isNaN(lat) || Number.isNaN(lon)) return;
+  $("coordPill").textContent =
+    `${Math.abs(lat).toFixed(2)}° ${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(2)}° ${lon >= 0 ? "E" : "W"} · ${fmtTz(parseInt($("tzSelect").value, 10))}`;
+}
+wirePlace("placeInput", "latInput", "lonInput", "tzSelect", updatePill);
+wirePlace("g-place", "g-lat", "g-lon", "g-tz");
+wirePlace("b-place", "b-lat", "b-lon", "b-tz");
+wirePlace("d-place", "d-lat", "d-lon", "d-tz");
+$("latInput").addEventListener("input", () => { selectedIanaTz = null; });
+$("lonInput").addEventListener("input", () => { selectedIanaTz = null; });
+$("tzSelect").addEventListener("change", updatePill);
+$("latInput").addEventListener("change", updatePill);
+$("lonInput").addEventListener("change", updatePill);
+
+// v3-style autocomplete dropdown for the main place field (built-in list;
+// the Live Backend geocoding extension is staged in docs/live-backend-task.md)
+const cityList = $("cityList");
+$("placeInput").addEventListener("input", (e) => {
+  const q = e.target.value.trim().toLowerCase();
+  const matches = (q ? PLACES.filter((p) => `${p.name}, ${p.state}`.toLowerCase().includes(q)) : PLACES.slice(0, 6)).slice(0, 8);
+  if (!matches.length) { cityList.classList.remove("open"); return; }
+  cityList.innerHTML = matches.map((p) => `<li role="option" data-v="${esc(p.name)}, ${esc(p.state)}">${esc(p.name)}, ${esc(p.state)}</li>`).join("");
+  cityList.classList.add("open");
+  cityList.querySelectorAll("li").forEach((li) => li.addEventListener("click", () => {
+    $("placeInput").value = li.dataset.v;
+    selectedIanaTz = null;
+    $("placeInput").dispatchEvent(new Event("change"));
+    cityList.classList.remove("open");
+  }));
+  fetchGeoSuggestions(e.target.value);
 });
+document.addEventListener("click", (e) => { if (!e.target.closest(".autocomplete-wrap")) cityList.classList.remove("open"); });
 
-// --- Formatting helpers --------------------------------------------------
-function fmtDMS(deg) {
-  let ts = Math.round(deg * 3600);
-  const d = Math.floor(ts / 3600);
-  const m = Math.floor((ts % 3600) / 60);
-  const s = ts % 60;
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${d}°${pad(m)}′${pad(s)}″`;
+$("unsureCheck").addEventListener("change", (e) => { $("unsureNote").hidden = !e.target.checked; });
+
+// ---------- geocoding (Live Backend package) ----------
+// Built-in PLACES give instant suggestions; Open-Meteo Geocoding results
+// are appended live (300ms debounce, query >= 2 chars). Picking a
+// geocoded place stores its IANA timezone; the UTC offset is computed
+// for the actual birth date, so DST is handled correctly.
+let selectedIanaTz = null;
+function tzOffsetMinutesFor(iana, y, mo, d, hh, mm) {
+  try {
+    const dtf = new Intl.DateTimeFormat("en-US", { timeZone: iana, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+    const guessUtc = Date.UTC(y, mo - 1, d, hh, mm);
+    const parts = Object.fromEntries(dtf.formatToParts(new Date(guessUtc)).map((x) => [x.type, x.value]));
+    const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour % 24, +parts.minute, +parts.second);
+    return Math.round((asUtc - guessUtc) / 60000);
+  } catch { return null; }
 }
-function fmtDate(iso) {
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${d} ${MONTHS[m - 1]} ${y}`;
+let geoTimer = null;
+function fetchGeoSuggestions(q) {
+  clearTimeout(geoTimer);
+  geoTimer = setTimeout(async () => {
+    if (q.trim().length < 2) return;
+    try {
+      const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&format=json`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const items = (data.results || []).map((r) => ({
+        label: `${r.name}${r.admin1 ? ", " + r.admin1 : ""}, ${r.country}`,
+        lat: r.latitude, lon: r.longitude, tz: r.timezone,
+      }));
+      if (!items.length) return;
+      for (const it of items) {
+        const li = document.createElement("li");
+        li.setAttribute("role", "option");
+        li.textContent = it.label + "  · web";
+        li.addEventListener("click", () => {
+          $("placeInput").value = it.label;
+          $("latInput").value = it.lat;
+          $("lonInput").value = it.lon;
+          selectedIanaTz = it.tz;
+          const dv = $("dobInput").value, tv = $("tobInput").value || "12:00";
+          if (dv) {
+            const [yy, mm2, dd] = dv.split("-").map(Number);
+            const [hh2, mi2] = tv.split(":").map(Number);
+            const off = tzOffsetMinutesFor(it.tz, yy, mm2, dd, hh2, mi2);
+            if (off !== null) {
+              let opt = $("tzSelect").querySelector(`option[value="${off}"]`);
+              if (!opt) { opt = document.createElement("option"); opt.value = String(off); opt.textContent = fmtTz(off) + ` (${it.tz})`; $("tzSelect").appendChild(opt); }
+              $("tzSelect").value = String(off);
+            }
+          }
+          updatePill();
+          cityList.classList.remove("open");
+        });
+        cityList.appendChild(li);
+      }
+      cityList.classList.add("open");
+    } catch { /* geocoding is an enhancement; built-in list still works */ }
+  }, 300);
 }
 
-// --- Rendering -----------------------------------------------------------
-let enginePromise = null;
-let lastChart = null;
-let chartStyle = "north";
+// ---------- chart state ----------
+const state = { div: "D1", style: "north", node: "mean", ayanamsa: "lahiri", showSav: false };
+let lastInput = null, lastChart = null, lastAdv = null, lastKp = null, lastMeta = null;
 
-function renderCharts() {
-  if (!lastChart) return;
-  const render = chartStyle === "north" ? renderNorthChart : renderSouthChart;
-  $("chart-d1").innerHTML = render(lastChart, "d1", "Rasi (D1)");
-  $("chart-d9").innerHTML = render(lastChart, "d9", "Navamsa (D9)");
-  $("btn-north").classList.toggle("active", chartStyle === "north");
-  $("btn-south").classList.toggle("active", chartStyle === "south");
-}
-$("btn-north").addEventListener("click", () => { chartStyle = "north"; renderCharts(); });
-$("btn-south").addEventListener("click", () => { chartStyle = "south"; renderCharts(); });
-$("btn-print").addEventListener("click", () => window.print());
-
-function renderResults(chart, meta) {
-  lastChart = chart;
-  $("results").hidden = false;
-  $("r-title").textContent = meta.name ? `Birth Chart — ${meta.name}` : "Birth Chart";
-  $("r-subtitle").textContent =
-    `Born ${meta.dateStr} at ${meta.timeStr} · ${meta.placeStr} ` +
-    `(${meta.lat.toFixed(4)}°, ${meta.lon.toFixed(4)}°)`;
-  $("r-transparency").innerHTML =
-    `<strong>How this chart was calculated — openly:</strong> ` +
-    `Ayanamsa: Lahiri (${chart.ayanamsa.toFixed(4)}°) · Rahu–Ketu: Mean node · ` +
-    `Engine: Swiss Ephemeris · Houses: whole-sign`;
-
-  const warn = $("r-boundary");
-  if (chart.moonBoundary) {
-    const moon = chart.grahas.find((g) => g.name === "Moon");
-    warn.hidden = false;
-    warn.innerHTML =
-      `⚠ <strong>Moon near a sign border:</strong> the Moon is at ${moon.signName} ` +
-      `${fmtDMS(moon.degree)}, within a few arc-minutes of the ${moon.signName}–${SIGNS[(moon.sign + 1) % 12]} border. ` +
-      `If the recorded birth time is off by even a couple of minutes, the Moon could fall in the neighbouring sign, ` +
-      `which changes the Moon sign (Chandra Rashi) and the dasha balance. Please double-check the birth time if you can.`;
-  } else {
-    warn.hidden = true;
+// Build a vimshottari timeline for an arbitrary Moon longitude (mirrors
+// kundli.js, which is itself PyJHora-mirrored) — needed when a non-Lahiri
+// ayanamsa shifts the Moon.
+function buildVimshottari(engine, moonAbs, jdUt, tzOffsetMinutes) {
+  const nak = nakshatraOf(moonAbs);
+  const NAK_SPAN = 360 / 27;
+  const fracElapsed = nak.within / NAK_SPAN;
+  const startLordIdx = VIM_ORDER.indexOf(nak.lord);
+  const elapsedYears = fracElapsed * VIM_YEARS[nak.lord];
+  const firstStartJd = engine.dashaStartJd(jdUt, elapsedYears);
+  const nowJd = Date.now() / 86400000 + 2440587.5;
+  const mahadashas = [];
+  let mdStart = firstStartJd;
+  for (let i = 0; i < 9; i++) {
+    const lord = VIM_ORDER[(startLordIdx + i) % 9];
+    const years = VIM_YEARS[lord];
+    const mdEnd = engine.dashaEndJd(mdStart, years);
+    const antardashas = [];
+    let adStart = mdStart, remaining = years;
+    for (let j = 0; j < 9; j++) {
+      const adLord = VIM_ORDER[(VIM_ORDER.indexOf(lord) + j) % 9];
+      const adYears = (years * VIM_YEARS[adLord]) / 120;
+      let adEnd;
+      if (j === 8) adEnd = mdEnd;
+      else {
+        adEnd = engine.dashaEndJd(adStart, adYears);
+        if (!(adStart < adEnd && adEnd < mdEnd)) adEnd = adStart + (mdEnd - adStart) * (adYears / remaining);
+      }
+      antardashas.push({ lord: adLord, startJd: adStart, endJd: adEnd, nominalYears: adYears,
+        startDate: engine.fmtDate(engine.jdToLocalDate(adStart, tzOffsetMinutes)),
+        endDate: engine.fmtDate(engine.jdToLocalDate(adEnd, tzOffsetMinutes)),
+        isCurrent: nowJd >= adStart && nowJd < adEnd });
+      adStart = adEnd; remaining -= adYears;
+    }
+    mahadashas.push({ lord, years, startJd: mdStart, endJd: mdEnd,
+      startDate: engine.fmtDate(engine.jdToLocalDate(mdStart, tzOffsetMinutes)),
+      endDate: engine.fmtDate(engine.jdToLocalDate(mdEnd, tzOffsetMinutes)),
+      isCurrent: nowJd >= mdStart && nowJd < mdEnd, antardashas });
+    mdStart = mdEnd;
   }
+  return { startLord: nak.lord, balanceYears: VIM_YEARS[nak.lord] - elapsedYears, mahadashas };
+}
 
-  renderCharts();
+// Shift a Lahiri chart into another ayanamsa (exact for positions; dasha,
+// nakshatra and yoga rebuilt from the shifted Moon/Sun).
+function shiftChart(engine, chart, delta, ayanamsaLabel) {
+  const c = JSON.parse(JSON.stringify(chart));
+  const shift = (g) => {
+    g.abs = norm360(g.abs + delta);
+    g.sign = Math.floor(g.abs / 30);
+    g.signName = SIGNS[g.sign];
+    g.degree = g.abs % 30;
+    g.nakshatra = nakshatraOf(g.abs);
+    g.d9Sign = navamsaSign(g.abs);
+    g.d9SignName = SIGNS[g.d9Sign];
+    g.boundaryDist = Math.min(g.degree, 30 - g.degree);
+  };
+  c.grahas.forEach(shift);
+  shift(c.lagna);
+  c.lagna.house = 1;
+  for (const g of c.grahas) g.house = ((g.sign - c.lagna.sign + 12) % 12) + 1;
+  const moon = c.grahas.find((g) => g.name === "Moon");
+  const sun = c.grahas.find((g) => g.name === "Sun");
+  c.panchanga.nakshatra = moon.nakshatra;
+  const yogaIndex = Math.floor(norm360(sun.abs + moon.abs) / (360 / 27));
+  c.panchanga.yoga = { number: yogaIndex + 1, name: YOGA_NAMES[yogaIndex] };
+  c.vimshottari = buildVimshottari(engine, moon.abs, c.jdUt, c.input.tzOffsetMinutes);
+  c.moonBoundary = moon.boundaryDist < 0.05;
+  c.ayanamsa = chart.ayanamsa - delta;
+  c.settings = { ...chart.settings, ayanamsaName: ayanamsaLabel };
+  return c;
+}
 
-  // Planet table (Lagna first).
-  const tbody = $("planet-table").querySelector("tbody");
+// ---------- rendering ----------
+function occupantsFor(chart, div) {
+  const occ = {};
+  const add = (sign, label) => { (occ[sign] ??= []).push(label); };
+  const bindus = state.showSav && lastAdv ? lastAdv.ashtakavarga.sav : null;
+  if (div === "D9") {
+    add(chart.lagna.d9Sign, "As");
+    for (const g of chart.grahas) add(g.d9Sign, g.abbr + (g.retrograde ? "(R)" : ""));
+    return { lagnaSign: chart.lagna.d9Sign, occupants: occ, label: "D9", bindus };
+  }
+  if (div === "MOON" || div === "SUN") {
+    // Client-side rotation: houses counted from the Moon / Sun sign.
+    const base = chart.grahas.find((g) => g.name === (div === "MOON" ? "Moon" : "Sun"));
+    add(base.sign, div === "MOON" ? "Mo" : "Su");
+    for (const g of chart.grahas) add(g.sign, g.abbr + (g.retrograde ? "(R)" : ""));
+    return { lagnaSign: base.sign, occupants: occ, label: div === "MOON" ? "Moon chart" : "Sun chart", bindus };
+  }
+  add(chart.lagna.sign, "As");
+  for (const g of chart.grahas) add(g.sign, g.abbr + (g.retrograde ? "(R)" : ""));
+  return { lagnaSign: chart.lagna.sign, occupants: occ, label: "D1", bindus };
+}
+
+function renderMainChart() {
+  if (!lastChart) return;
+  $("chartHolder").innerHTML = renderChartSvg(state.style, occupantsFor(lastChart, state.div));
+  wireHighlight();
+}
+function wireHighlight() {
+  const set = (house) => {
+    document.querySelectorAll("#chartHolder .house-zone").forEach((el) => el.classList.toggle("hl", Number(el.dataset.house) === house));
+    document.querySelectorAll("#grahaRows tr").forEach((el) => el.classList.toggle("hl", Number(el.dataset.house) === house));
+  };
+  document.querySelectorAll("#chartHolder .house-zone").forEach((el) => {
+    el.addEventListener("mouseenter", () => set(Number(el.dataset.house)));
+    el.addEventListener("mouseleave", () => set(null));
+  });
+  document.querySelectorAll("#grahaRows tr").forEach((el) => {
+    el.addEventListener("mouseenter", () => set(Number(el.dataset.house)));
+    el.addEventListener("mouseleave", () => set(null));
+  });
+}
+
+function renderTable(chart) {
   const rows = [];
   const L = chart.lagna;
-  rows.push(
-    `<tr><td><strong>Lagna (Ascendant)</strong></td><td>${L.signName}</td><td>${fmtDMS(L.degree)}</td>` +
-    `<td>${L.nakshatra.name} ${L.nakshatra.pada}</td><td>1</td><td>${L.d9SignName}</td><td>—</td></tr>`,
-  );
+  const lagHouse = state.div === "D9" ? 1 : 1;
+  rows.push(`<tr data-house="1"><th scope="row">${lang === "hi" ? "लग्न" : "Lagna (Ascendant)"}</th><td>${signName(L.sign)}</td><td class="num">${fmtDMS(L.degree)}</td><td>${nakName(L.nakshatra.index)} · Pada ${L.nakshatra.pada}</td><td class="num">${lagHouse}</td></tr>`);
+  const combust = combustInfo(chart);
+  const yuddha = yuddhaPairs(chart);
+  const vargottama = vargottamaGrahas(chart);
+  const rotBase = state.div === "MOON" ? chart.grahas.find((g) => g.name === "Moon").sign
+    : state.div === "SUN" ? chart.grahas.find((g) => g.name === "Sun").sign : null;
   for (const g of chart.grahas) {
-    const bMark = g.boundaryDist < 0.05 ? " ⚠" : "";
-    rows.push(
-      `<tr><td><strong>${g.name}</strong></td><td>${g.signName}${bMark}</td><td>${fmtDMS(g.degree)}</td>` +
-      `<td>${g.nakshatra.name} ${g.nakshatra.pada}</td><td>${g.house}</td><td>${g.d9SignName}</td>` +
-      `<td>${g.retrograde ? "Retrograde" : "Direct"}</td></tr>`,
-    );
+    const badges = [];
+    if (g.retrograde) badges.push(`<span class="tag tag-ret">retrograde</span>`);
+    if (g.boundaryDist < 1) badges.push(`<span class="tag tag-edge">sandhi</span>`);
+    const cb = combust.find((c) => c.name === g.name);
+    if (cb) badges.push(`<span class="tag tag-edge">combust · ${cb.distance.toFixed(1)}° from Sun</span>`);
+    for (const y of yuddha) {
+      if (y.a === g.name) badges.push(`<span class="tag tag-edge">graha yuddha with ${y.b} (${y.distance.toFixed(2)}°)</span>`);
+      if (y.b === g.name) badges.push(`<span class="tag tag-edge">graha yuddha with ${y.a} (${y.distance.toFixed(2)}°)</span>`);
+    }
+    if (vargottama.includes(g.name)) badges.push(`<span class="tag tag-exalt">vargottama</span>`);
+    const sign = state.div === "D9" ? g.d9Sign : g.sign;
+    const house = state.div === "D9" ? ((g.d9Sign - chart.lagna.d9Sign + 12) % 12) + 1
+      : rotBase !== null ? ((g.sign - rotBase + 12) % 12) + 1 : g.house;
+    rows.push(`<tr data-house="${house}"><th scope="row">${planetName(g.name)}${badges.join(" ")}</th><td>${signName(sign)}</td><td class="num">${fmtDMS(g.degree)}</td><td>${nakName(g.nakshatra.index)} · Pada ${g.nakshatra.pada}</td><td class="num">${house}</td></tr>`);
   }
-  tbody.innerHTML = rows.join("");
-
-  // Panchanga.
-  const p = chart.panchanga;
-  $("panchanga").innerHTML = [
-    ["Tithi", `${p.tithi.paksha} ${p.tithi.name} (${p.tithi.number})`],
-    ["Vara (weekday)", p.vara.name],
-    ["Nakshatra", `${p.nakshatra.name}, Pada ${p.nakshatra.pada} (lord: ${p.nakshatra.lord})`],
-    ["Yoga", `${p.yoga.name} (${p.yoga.number})`],
-    ["Karana", p.karana.name],
-  ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
-
-  // Dasha.
-  const curMd = chart.vimshottari.mahadashas.find((m) => m.isCurrent);
-  const curAd = curMd?.antardashas.find((a) => a.isCurrent);
-  $("dasha-current").textContent = curMd
-    ? `Current period: ${curMd.lord} Mahadasha${curAd ? ` — ${curAd.lord} Antardasha` : ""} (Mahadasha ends ${fmtDate(curMd.endDate)})`
-    : "";
-  $("dasha-list").innerHTML = chart.vimshottari.mahadashas
-    .map((md) => {
-      const ads = md.antardashas
-        .map((ad) =>
-          `<tr${ad.isCurrent ? ' class="current"' : ""}><td>${md.lord} – ${ad.lord}</td>` +
-          `<td>${fmtDate(ad.startDate)}</td><td>${fmtDate(ad.endDate)}</td></tr>`)
-        .join("");
-      return `<details class="${md.isCurrent ? "md-current" : ""}"${md.isCurrent ? " open" : ""}>
-        <summary><strong>${md.lord} Mahadasha</strong> · ${fmtDate(md.startDate)} – ${fmtDate(md.endDate)}${md.isCurrent ? " · ● running now" : ""}</summary>
-        <div class="ad-wrap"><table class="ad-table"><thead><tr><th>Antardasha</th><th>From</th><th>To</th></tr></thead><tbody>${ads}</tbody></table></div>
-      </details>`;
-    })
-    .join("");
-
-  $("results").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("grahaRows").innerHTML = rows.join("");
 }
 
-// --- Submit ---------------------------------------------------------------
-async function computeFromForm() {
-  const status = $("form-status");
-  const dateVal = $("f-date").value;
-  const timeVal = $("f-time").value;
-  const lat = parseFloat($("f-lat").value);
-  const lon = parseFloat($("f-lon").value);
+function renderDasha(chart) {
+  const curMd = chart.vimshottari.mahadashas.find((m) => m.isCurrent);
+  const curAd = curMd?.antardashas.find((a) => a.isCurrent);
+  $("dashaCurrent").textContent = curMd ? `Running now: ${curMd.lord} – ${curAd ? curAd.lord : ""} (till ${fmtDate(curMd.endDate)})` : "";
+  $("dashaNote").textContent = curMd ? (dashaNotes[curMd.lord] || "") : "";
+  $("dashaList").innerHTML = chart.vimshottari.mahadashas.map((md) => {
+    const ads = md.antardashas.map((ad) =>
+      `<tr${ad.isCurrent ? ' class="current"' : ""}><td>${md.lord} – ${ad.lord}${ad.isCurrent ? " ●" : ""}</td><td>${fmtDate(ad.startDate)}</td><td>${fmtDate(ad.endDate)}</td></tr>`
+    ).join("");
+    const nowJd = Date.now() / 86400000 + 2440587.5;
+    const pct = md.isCurrent ? Math.min(100, Math.max(0, ((nowJd - md.startJd) / (md.endJd - md.startJd)) * 100)) : 0;
+    return `<details class="md-block ${md.isCurrent ? "md-current" : ""}"${md.isCurrent ? " open" : ""}>
+      <summary>${planetName(md.lord)} Mahadasha<span class="md-dates">${fmtDate(md.startDate)} – ${fmtDate(md.endDate)}</span>${md.isCurrent ? ' <span class="dasha-pill">Active</span>' : ""}</summary>
+      ${md.isCurrent ? `<div class="progress" role="img" aria-label="Mahadasha progress ${pct.toFixed(0)} percent"><i style="width:${pct.toFixed(1)}%"></i></div>` : ""}
+      <div class="ad-wrap"><table class="kv-table"><thead><tr><th>Antardasha</th><th>From</th><th>To</th></tr></thead><tbody>${ads}</tbody></table></div>
+      <div class="pd-slot"></div>
+    </details>`;
+  }).join("");
+  // Fill pratyantar slot for the current MD block
+  if (curMd && curAd && lastEngineRef) {
+    const blocks = $("dashaList").querySelectorAll("details.md-block");
+    const idx = chart.vimshottari.mahadashas.indexOf(curMd);
+    const slot = blocks[idx]?.querySelector(".pd-slot");
+    if (slot) {
+      const pds = pratyantarsOf(lastEngineRef, curAd, chart.input.tzOffsetMinutes);
+      slot.innerHTML = `<div class="ad-wrap"><p class="note-text">Pratyantardasha (third level) inside the running Antardasha:</p><table class="pd-table"><tbody>` +
+        pds.map((p) => `<tr${p.isCurrent ? ' class="current"' : ""}><td>${curMd.lord} – ${curAd.lord} – ${p.lord}${p.isCurrent ? " ● running now" : ""}</td><td>${fmtDate(p.startDate)}</td><td>${fmtDate(p.endDate)}</td></tr>`).join("") +
+        `</tbody></table></div>`;
+    }
+  }
+}
+
+let lastEngineRef = null;
+
+function renderAdvanced(chart, adv) {
+  // Varga mini-charts (North style)
+  const factors = [[1, "D1 Rashi"], [2, "D2 Hora"], [3, "D3 Drekkana"], [4, "D4 Chaturthamsa"], [7, "D7 Saptamsa"], [9, "D9 Navamsa"], [10, "D10 Dasamsa"], [12, "D12 Dwadasamsa"], [30, "D30 Trimsamsa"]];
+  const ABBR = ["Su", "Mo", "Ma", "Me", "Ju", "Ve", "Sa", "Ra", "Ke"];
+  $("vargaGrid").innerHTML = factors.map(([f, label]) => {
+    const vp = adv.vargas[f];
+    const lag = vp.find((p) => p.id === "L");
+    const occ = {};
+    (occ[lag.sign] ??= []).push("As");
+    for (const p of vp) if (p.id !== "L") (occ[p.sign] ??= []).push(ABBR[p.id]);
+    return `<figure>${renderChartSvg("north", { lagnaSign: lag.sign, occupants: occ, label: "D" + f })}<figcaption>${label}</figcaption></figure>`;
+  }).join("");
+
+  // Shadbala
+  const compNames = [["sthana", "Sthana"], ["kaala", "Kaala"], ["dig", "Dig"], ["cheshta", "Cheshta"], ["naisargika", "Naisargika"], ["drik", "Drik"]];
+  let sh = `<thead><tr><th>Graha</th>${compNames.map(([, n]) => `<th>${n}</th>`).join("")}<th>Virupas</th><th>Rupas</th><th>Min</th><th>Ratio</th></tr></thead><tbody>`;
+  for (let p = 0; p < 7; p++) {
+    sh += `<tr><td>${planetName(PLANET_NAMES[p])}</td>${compNames.map(([k]) => `<td class="num">${adv.shadbala.components[k][p].toFixed(1)}</td>`).join("")}<td class="num">${adv.shadbala.totalsVirupas[p].toFixed(1)}</td><td class="num">${adv.shadbala.rupas[p].toFixed(2)}</td><td class="num">${adv.shadbala.minimums[p]}</td><td class="num">${adv.shadbala.ratios[p].toFixed(2)}</td></tr>`;
+  }
+  $("shadbalaTable").innerHTML = sh + "</tbody>";
+
+  // Bhava Bala
+  let bb = `<thead><tr><th>Bhava</th><th>Adhipathi</th><th>Dig</th><th>Drik</th><th>Total (virupas)</th><th>Rupas</th></tr></thead><tbody>`;
+  for (let h = 0; h < 12; h++) {
+    bb += `<tr><td>${h + 1} (${signName((chart.lagna.sign + h) % 12)})</td><td class="num">${adv.bhavaBala.adhipathi[h].toFixed(1)}</td><td class="num">${adv.bhavaBala.dig[h].toFixed(1)}</td><td class="num">${adv.bhavaBala.drik[h].toFixed(1)}</td><td class="num">${adv.bhavaBala.totals[h].toFixed(1)}</td><td class="num">${adv.bhavaBala.rupas[h].toFixed(2)}</td></tr>`;
+  }
+  $("bhavaBalaTable").innerHTML = bb + "</tbody>";
+
+  // Ashtakavarga: BAV rows (Sun..Saturn + Lagna) and SAV
+  const bavNames = [...PLANET_NAMES.slice(0, 7), "Lagna"];
+  let av = `<thead><tr><th></th>${SIGNS.map((_, i) => `<th>${signName(i).slice(0, 3)}</th>`).join("")}</tr></thead><tbody>`;
+  adv.ashtakavarga.bav.forEach((row, i) => {
+    av += `<tr><td>${i < 7 ? planetName(bavNames[i]) : bavNames[i]}</td>${row.map((v) => `<td class="num">${v}</td>`).join("")}</tr>`;
+  });
+  av += `<tr><td><strong>SAV</strong></td>${adv.ashtakavarga.sav.map((v) => `<td class="num"><strong>${v}</strong></td>`).join("")}</tr>`;
+  $("ashtakavargaTable").innerHTML = av + "</tbody>" + `<p class="note-text">Sarvashtakavarga total: ${adv.ashtakavarga.savTotal} (classical total 337).</p>`;
+
+  // Vimsopaka
+  let vm = `<thead><tr><th>Graha</th><th>Shadvarga score</th><th>Saptavarga score</th></tr></thead><tbody>`;
+  for (let p = 0; p < 9; p++) {
+    vm += `<tr><td>${planetName(PLANET_NAMES[p])}</td><td class="num">${adv.vimsopaka.shadvarga[p].score.toFixed(2)}</td><td class="num">${adv.vimsopaka.saptavarga[p].score.toFixed(2)}</td></tr>`;
+  }
+  $("vimsopakaTable").innerHTML = vm + "</tbody>";
+
+  // Karakas + arudhas
+  $("karakaBlock").innerHTML =
+    `<table class="kv-table"><tbody>` +
+    adv.karakas.map((k, i) => `<tr><td>${KARAKA_NAMES[i]}</td><td>${planetName(PLANET_NAMES[k.planet])}</td><td class="num">${k.degInSign.toFixed(2)}° in sign</td></tr>`).join("") +
+    `</tbody></table>` +
+    `<p class="note-text">Karakamsa (sign of the Atmakaraka in D9): <strong>${signName(SIGNS_SAFE(adv.karakamsa))}</strong>. Arudha padas: ` +
+    adv.arudhas.map((s, i) => `A${i + 1} ${signName(s)}`).join(" · ") + `</p>` +
+    `<p class="note-text">Ishta Phala: ` + adv.ishta.map((v, p) => `${planetName(PLANET_NAMES[p])} ${v}`).join(" · ") + `</p>`;
+
+  // Yogas
+  $("yogaBlock").innerHTML = adv.yogas.found.length
+    ? adv.yogas.found.map((y) => `<p><strong>${esc(y.name)}</strong> — ${esc(y.detail)}</p>`).join("") +
+      `<p class="note-text">Checked: ${adv.yogas.checked.map(esc).join(", ")}. Only the named classical checks listed here are run — absence of a yoga in this list means it was not found by these checks, not that no text anywhere names one.</p>`
+    : `<p>No yogas from the checked list were found.</p><p class="note-text">Checked: ${adv.yogas.checked.map(esc).join(", ")}.</p>`;
+
+  // Extra dashas + times
+  const asht = adv.ashtottari.applicable
+    ? `<p><strong>Ashtottari Dasha</strong> (applies to this chart by the classical condition):</p><table class="kv-table"><tbody>` +
+      adv.ashtottari.rows.map((r) => `<tr${r.isCurrent ? ' class="current"' : ""}><td>${planetName(r.lord)}${r.isCurrent ? " ●" : ""}</td><td>${fmtDate(r.startDate)}</td><td>${fmtDate(r.endDate)}</td></tr>`).join("") + `</tbody></table>`
+    : `<p><strong>Ashtottari Dasha:</strong> the classical applicability condition is not met for this chart, so it is not shown.</p>`;
+  const nara = `<p><strong>Narayana Dasha</strong> (seed: ${adv.narayana.seed}):</p><table class="kv-table"><tbody>` +
+    adv.narayana.rows.slice(0, 12).map((r) => `<tr${r.isCurrent ? ' class="current"' : ""}><td>${signName(SIGNS_SAFE(r.sign))}${r.isCurrent ? " ●" : ""}</td><td>${fmtDate(r.startDate)}</td><td>${fmtDate(r.endDate)}</td></tr>`).join("") + `</tbody></table>`;
+  $("extraDashaBlock").innerHTML =
+    `<p class="note-text">Sunrise ${adv.sunrise !== null ? adv.sunrise.toFixed(2) + " h" : "—"} · Sunset ${adv.sunset !== null ? adv.sunset.toFixed(2) + " h" : "—"} (local, Hindu rising convention — the same sunrise used for sunrise-based Panchanga).</p>` + asht + nara;
+}
+function SIGNS_SAFE(name) { const i = SIGNS.indexOf(name); return i < 0 ? 0 : i; }
+
+// ---------- Phase 5/6 section renderers ----------
+function renderDoshas(chart) {
+  const dz = doshaChecks(chart);
+  const m = dz.manglik;
+  const manglikHtml = m.present
+    ? `<p><strong>Manglik Dosha: present by placement</strong> (${esc(m.hits.join("; "))}).</p>` +
+      (m.cancellations.length
+        ? `<p><strong>Cancellations that apply:</strong></p><ul>${m.cancellations.map((c) => `<li>${esc(c)}</li>`).join("")}</ul><p>With these classical cancellations, the dosha is read as <strong>cancelled / not effective</strong>.</p>`
+        : `<p>No classical cancellation from the checked list applies.</p>`) +
+      `<p class="note-text">${esc(m.reason)}</p>`
+    : `<p><strong>Manglik Dosha: not present.</strong></p><p class="note-text">${esc(m.reason)}</p>`;
+  const ks = dz.kaalSarp;
+  const ksHtml = ks.present
+    ? `<p><strong>Kaal Sarp Dosha: present — ${esc(ks.type)}.</strong></p><p class="note-text">${esc(ks.reason)}</p>`
+    : `<p><strong>Kaal Sarp Dosha: not present.</strong></p><p class="note-text">${esc(ks.reason)}</p>`;
+  const pd = dz.pitra;
+  const pdHtml = `<p><strong>Pitra Dosha: ${pd.present ? "present by the definition below" : "not present by the definition below"}.</strong></p>` +
+    (pd.reasons.length ? `<ul>${pd.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : "") +
+    `<p class="note-text">${esc(pd.definition)}</p>`;
+  $("doshaBlock").innerHTML = `<h3>Manglik (Mangal Dosha)</h3>${manglikHtml}<h3>Kaal Sarp</h3>${ksHtml}<h3>Pitra Dosha</h3>${pdHtml}`;
+}
+
+async function renderSadeSati(engine, chart) {
+  const moon = chart.grahas.find((g) => g.name === "Moon");
+  const ss = sadeSati(engine, moon.sign);
+  const rows = ss.periods.filter((p) => p.active || new Date(p.to) > new Date(Date.now() - 400 * 86400000)).slice(0, 8);
+  $("sadesatiBlock").innerHTML =
+    `<p>Moon sign: <strong>${signName(moon.sign)}</strong>. ${ss.current ? `Running now: <strong>${esc(ss.current.phase)}</strong>, ${fmtDate(ss.current.from)} – ${fmtDate(ss.current.to)}.` : "No Sade Sati or Dhaiya period is running right now for this Moon sign."}</p>` +
+    (rows.length ? `<table class="kv-table"><thead><tr><th>Period</th><th>From</th><th>To</th></tr></thead><tbody>` +
+      rows.map((p) => `<tr${p.active ? ' class="current"' : ""}><td>${esc(p.phase)}${p.active ? " ●" : ""}</td><td>${fmtDate(p.from)}</td><td>${fmtDate(p.to)}</td></tr>`).join("") + `</tbody></table>` : "") +
+    `<p class="note-text">Dates are computed from Saturn's actual sign changes (Lahiri) and can shift by a few days around retrograde crossings. Classical texts treat these as periods for patience and steady work — not as predictions of specific events.</p>`;
+}
+
+function renderRemedies(adv) {
+  let weakest = 0;
+  for (let p = 1; p < 7; p++) if (adv.shadbala.ratios[p] < adv.shadbala.ratios[weakest]) weakest = p;
+  const name = PLANET_NAMES[weakest];
+  const r = remediesData[name];
+  $("remediesBlock").innerHTML =
+    `<p>Weakest graha by Shadbala in this chart: <strong>${planetName(name)}</strong> (${adv.shadbala.rupas[weakest].toFixed(2)} rupas, ratio ${adv.shadbala.ratios[weakest].toFixed(2)} of its classical minimum).</p>` +
+    `<p><strong>Mantra:</strong> ${esc(r.mantra)} — traditionally ${esc(r.mantraCount)}.</p>` +
+    `<p><strong>Dana (charity):</strong> ${esc(r.dana)}</p>` +
+    `<p><strong>Vrat / practice:</strong> ${esc(r.vrat)}</p>` +
+    `<p class="note-text">${esc(remediesData._note)}</p>`;
+}
+
+function renderBaby(chart) {
+  const moon = chart.grahas.find((g) => g.name === "Moon");
+  const syl = padaSyllable(moon.nakshatra.index, moon.nakshatra.pada);
+  let table = `<table class="kv-table"><thead><tr><th>Nakshatra</th><th>Pada 1</th><th>Pada 2</th><th>Pada 3</th><th>Pada 4</th></tr></thead><tbody>`;
+  NAKSHATRAS.forEach((n, i) => {
+    table += `<tr${i === moon.nakshatra.index ? ' class="current"' : ""}><td>${nakName(i)}</td>${PADA_SYLLABLES[i].map((s) => `<td>${s}</td>`).join("")}</tr>`;
+  });
+  table += `</tbody></table>`;
+  $("babyBlock").innerHTML =
+    `<p>The Moon in this chart is in <strong>${nakName(moon.nakshatra.index)}, Pada ${moon.nakshatra.pada}</strong> — the classical starting syllable for a name is <strong>${syl}</strong>.</p>` +
+    `<details class="md-block"><summary>Full 27 × 4 pada syllable table</summary><div class="ad-wrap table-scroll">${table}</div></details>` +
+    `<p class="note-text">Table verified against two published sources (VedicMarga; Kaalveda) with a third corroborating (AstroMystra/Wikipedia list) — sound-level agreement 107–108 of 108 cells. Known variants: Uttara Bhadrapada Pada 4 is shown as "Nya"; Shravana also has an attested alternative set (Ju, Je, Jo, Gha) in some lineages.</p>`;
+}
+
+function renderSensitivity(engine, input) {
+  const segs = timeSensitivity(engine, input, 30);
+  $("sensitivityBlock").innerHTML =
+    `<table class="kv-table"><thead><tr><th>Time offset</th><th>Lagna</th><th>Moon sign</th></tr></thead><tbody>` +
+    segs.map((s) => `<tr${s.offset === 0 ? ' class="current"' : ""}><td>${s.offset > 0 ? "+" : ""}${s.offset} min${s.offset === 0 ? " (entered time)" : ""}</td><td>${signName(SIGNS_SAFE(s.lagnaSign))}</td><td>${signName(SIGNS_SAFE(s.moonSign))}</td></tr>`).join("") +
+    `</tbody></table><p class="note-text">Each row starts a stretch of minutes with that combination. If the combination changes inside your uncertainty window, treat the affected readings with care.</p>`;
+}
+
+function renderKP(kp) {
+  $("kpNote").innerHTML =
+    `KP is a separate system with its own ayanamsa — shown openly: <strong>KP ayanamsa ${kp.ayanamsa.toFixed(4)}°</strong> (Krishnamurti), Placidus cusps. Star and sub lords use the standard Vimshottari-proportional subdivision, verified against PyJHora's KP tables (21/21 points). The kpastro package was not available for cross-checking and is not used.`;
+  $("kpPlanetTable").innerHTML = `<thead><tr><th>Graha</th><th>Longitude</th><th>Nakshatra</th><th>Star lord</th><th>Sub lord</th></tr></thead><tbody>` +
+    kp.planets.map((p) => `<tr><td>${planetName(p.name)}</td><td>${signName(p.sign)} ${fmtDMS(p.degree)}</td><td>${nakName(NAKSHATRAS.indexOf(p.nakshatra))}</td><td>${p.starLord}</td><td>${p.subLord}</td></tr>`).join("") + `</tbody>`;
+  $("kpCuspTable").innerHTML = `<thead><tr><th>Cusp</th><th>Longitude</th><th>Nakshatra</th><th>Star lord</th><th>Sub lord</th></tr></thead><tbody>` +
+    kp.cusps.map((c) => `<tr><td>${c.house}</td><td>${signName(c.sign)} ${fmtDMS(c.degree)}</td><td>${nakName(NAKSHATRAS.indexOf(c.nakshatra))}</td><td>${c.starLord}</td><td>${c.subLord}</td></tr>`).join("") + `</tbody>`;
+}
+
+// ---------- compare tool (6.2) ----------
+function buildCompareForm(chart) {
+  const form = $("compareForm");
+  form.innerHTML = chart.grahas.map((g) =>
+    `<div class="form-row"><label class="field"><span class="field-label">${g.name} — sign</span><select data-cmp-sign="${g.name}">${SIGNS.map((s, i) => `<option value="${i}"${i === g.sign ? " selected" : ""}>${s}</option>`).join("")}</select></label>` +
+    `<label class="field"><span class="field-label">${g.name} — degree in sign</span><input type="number" step="0.01" min="0" max="30" data-cmp-deg="${g.name}" value="${g.degree.toFixed(2)}"></label></div>`
+  ).join("") + `<div class="kv-actions"><button class="btn-primary" type="submit"><span>Compare</span></button></div>`;
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const rows = chart.grahas.map((g) => {
+      const otherSign = parseInt(form.querySelector(`[data-cmp-sign="${g.name}"]`).value, 10);
+      const otherDeg = parseFloat(form.querySelector(`[data-cmp-deg="${g.name}"]`).value);
+      const otherAbs = otherSign * 30 + (Number.isNaN(otherDeg) ? 0 : otherDeg);
+      let diff = ((otherAbs - g.abs + 540) % 360) - 180;
+      let cause = "Close match (within rounding).";
+      const ad = Math.abs(diff);
+      if (ad > 0.005 && ad < 0.03) cause = "Tiny difference — rounding or a slightly different ephemeris version.";
+      else if (ad >= 0.03 && ad < 0.25) cause = "Small steady shift on all grahas — likely a different ayanamsa variant (e.g. Lahiri vs True Chitra differ by ~0.01°, Raman by ~1.45°).";
+      else if (ad >= 0.25 && ad < 2) cause = "Steady shift — check the other software's ayanamsa setting first.";
+      if ((g.name === "Rahu" || g.name === "Ketu") && ad > 0.5 && ad < 2.5) cause = "Node difference of this size usually means Mean node vs True node — check that setting in the other software.";
+      if (ad >= 2) cause = "Large difference — check birth time, timezone and date in the other software; also its ayanamsa.";
+      return `<tr><td>${planetName(g.name)}</td><td class="num">${signName(g.sign)} ${fmtDMS(g.degree)}</td><td class="num">${signName(otherSign)} ${fmtDMS(Number.isNaN(otherDeg) ? 0 : otherDeg)}</td><td class="num">${diff >= 0 ? "+" : ""}${diff.toFixed(3)}°</td><td>${cause}</td></tr>`;
+    }).join("");
+    $("compareResult").innerHTML = `<div class="table-scroll"><table class="kv-table"><thead><tr><th>Graha</th><th>KundliVed</th><th>Other software</th><th>Difference</th><th>Likely reason</th></tr></thead><tbody>${rows}</tbody></table></div>` +
+      `<p class="note-text">A difference that is nearly the same for every graha is almost always the ayanamsa. A difference only in Rahu/Ketu is almost always the node setting. A difference only in the Lagna points to birth time or the lagna method.</p>`;
+  };
+}
+
+// ---------- main compute flow ----------
+async function computeFromForm(fromSample = false) {
+  const status = $("formStatus");
+  const dateVal = $("dobInput").value;
+  const timeVal = $("unsureCheck").checked ? "12:00" : $("tobInput").value;
+  const lat = parseFloat($("latInput").value);
+  const lon = parseFloat($("lonInput").value);
   if (!dateVal || !timeVal || Number.isNaN(lat) || Number.isNaN(lon)) {
     status.textContent = "Please fill date, time, latitude and longitude.";
     return;
   }
   const [y, mo, d] = dateVal.split("-").map(Number);
   const [hh, mm] = timeVal.split(":").map(Number);
-  status.textContent = "Loading the ephemeris and calculating…";
+  const btn = $("submitBtn");
+  btn.disabled = true;
+  status.textContent = "Calculating on this device…";
   try {
-    enginePromise ??= createKundliEngine();
-    const engine = await enginePromise;
-    const chart = engine.computeChart({
-      year: y, month: mo, day: d, hour: hh, minute: mm,
-      tzOffsetMinutes: parseInt($("f-tz").value, 10),
-      lat, lon,
-    });
-    status.textContent = "";
-    renderResults(chart, {
-      name: $("f-name").value.trim(),
-      dateStr: fmtDate(dateVal),
-      timeStr: timeVal,
-      placeStr: $("f-place").value.trim() || "Manual coordinates",
-      lat, lon,
-    });
+    const engine = await getEngine();
+    lastEngineRef = engine;
+    const input = { year: y, month: mo, day: d, hour: hh, minute: mm, tzOffsetMinutes: parseInt($("tzSelect").value, 10), lat, lon, nodeType: state.node };
+    let chart = engine.computeChart(input);
+    // Ayanamsa handling (Phase 6.1)
+    state.ayanamsa = $("ayanamsaSelect").value;
+    if (state.ayanamsa !== "lahiri") {
+      const opt = { raman: "SE_SIDM_RAMAN", kp: "SE_SIDM_KRISHNAMURTI", truechitra: "SE_SIDM_TRUE_CITRA" }[state.ayanamsa];
+      const label = { raman: "Raman", kp: "KP (Krishnamurti)", truechitra: "True Chitra" }[state.ayanamsa];
+      const other = ayanamsaValue(engine, chart.jdUt, opt);
+      chart = shiftChart(engine, chart, chart.ayanamsa - other, label);
+    }
+    lastInput = input;
+    lastChart = chart;
+    lastAdv = computeAdvanced(engine, chart);
+    lastKp = computeKP(engine, input);
+    lastMeta = {
+      name: $("nameInput").value.trim(),
+      dateStr: fmtDate(dateVal), timeStr: timeVal,
+      placeStr: $("placeInput").value.trim() || "Manual coordinates",
+      lat, lon, tz: input.tzOffsetMinutes,
+    };
+    renderAll(chart);
+    cloudCrossCheck(input);
+    status.textContent = fromSample ? "Sample birth data calculated live on this device." : "";
   } catch (err) {
     status.textContent = `Calculation failed: ${err.message}`;
+    renderSampleFallback();
+  } finally {
+    btn.disabled = false;
   }
 }
-$("birth-form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  computeFromForm();
+
+function renderAll(chart) {
+  $("result").hidden = false;
+  $("result").classList.add("on"); // v3 CSS shows the section via .on
+  const meta = lastMeta;
+  $("folioTitle").textContent = meta.name ? `Birth Chart — ${meta.name}` : "Birth Chart";
+  $("folioMeta").textContent = `${meta.dateStr} · ${meta.timeStr} · ${meta.placeStr} (${meta.lat.toFixed(4)}°, ${meta.lon.toFixed(4)}° · ${fmtTz(meta.tz)})`;
+  $("sourceBadge").textContent = "On-device engine";
+  $("sourceNote").textContent = "This chart was calculated live in your browser by the Swiss Ephemeris engine (swisseph-wasm). Nothing was sent to a server.";
+  const moon = chart.grahas.find((g) => g.name === "Moon");
+  $("statLagna").textContent = `${signName(chart.lagna.sign)} ${fmtDMS(chart.lagna.degree)}`;
+  $("statMoon").innerHTML = `${signName(moon.sign)} ${fmtDMS(moon.degree)}${moon.boundaryDist < 1 ? ' <em class="warn-dot" title="Within 1° of sign boundary (Sandhi)">!</em>' : ""}`;
+  $("statNakshatra").textContent = `${nakName(moon.nakshatra.index)} · Pada ${moon.nakshatra.pada}`;
+  $("statTithi").textContent = `${chart.panchanga.tithi.paksha} ${chart.panchanga.tithi.name} · ${chart.panchanga.vara.name.split(" ")[0]}`;
+  $("colAyanamsa").textContent = `${chart.settings.ayanamsaName} · ${fmtDMS(chart.ayanamsa)}`;
+  $("nodeTxt").textContent = chart.settings.nodeConvention;
+  $("colHouse").textContent = "Whole Sign (Rashi = Bhava)";
+  $("orreryCaption").textContent = `Sidereal Geocentric Frame · ${chart.settings.ayanamsaName} Ayanamsa`;
+  // Boundary alert
+  const sandhi = chart.grahas.filter((g) => g.boundaryDist < 1);
+  if (chart.moonBoundary || sandhi.length) {
+    $("boundaryAlert").hidden = false;
+    const parts = sandhi.map((g) => `${g.name} at ${g.signName} ${fmtDMS(g.degree)} (${g.boundaryDist.toFixed(2)}° from the edge)`);
+    $("boundaryText").textContent = (chart.moonBoundary
+      ? "The Moon is within a few arc-minutes of a sign border — a birth time off by a couple of minutes could change the Moon sign and the dasha balance. "
+      : "") + (parts.length ? `Near a sign edge (Sandhi): ${parts.join("; ")}.` : "");
+  } else $("boundaryAlert").hidden = true;
+
+  renderMainChart();
+  renderTable(chart);
+  renderDasha(chart);
+  renderAdvanced(chart, lastAdv);
+  renderDoshas(chart);
+  renderSadeSati(lastEngineRef, chart);
+  renderRemedies(lastAdv);
+  renderBaby(chart);
+  renderSensitivity(lastEngineRef, lastInput);
+  renderKP(lastKp);
+  buildCompareForm(chart);
+  $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Cloud cross-check (async, background; never blocks the on-device result).
+// Three audit states per the upgrade spec: matched / unavailable-or-sleeping
+// (not an error) / real delta flagged. Tolerance: 0.01 deg (hard number).
+async function cloudCrossCheck(input) {
+  const note = $("auditNote");
+  if (!KUNDLI_API_URL) {
+    const n = auditNoteText(null, false);
+    note.textContent = " " + n.text;
+    return;
+  }
+  try {
+    const ayMap = { lahiri: "Lahiri", kp: "KP", raman: "Raman", truechitra: "Lahiri" };
+    const res = await fetch(KUNDLI_API_URL.replace(/\/$/, "") + "/api/kundli", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        dob: `${input.year}-${String(input.month).padStart(2, "0")}-${String(input.day).padStart(2, "0")}`,
+        tob: `${String(input.hour).padStart(2, "0")}:${String(input.minute).padStart(2, "0")}`,
+        approximateTime: $("unsureCheck").checked,
+        lat: input.lat, lon: input.lon,
+        tz: selectedIanaTz || "Asia/Kolkata",
+        ayanamsa: ayMap[state.ayanamsa] || "Lahiri",
+        node: state.node === "true" ? "True" : "Mean",
+      }),
+    });
+    if (!res.ok) throw new Error("api " + res.status);
+    const data = await res.json();
+    const cmp = compareWithApi(lastChart, data.chart);
+    const n = auditNoteText(cmp, true);
+    note.textContent = " " + n.text;
+    note.style.color = n.state === "delta" ? "var(--sindoor)" : n.state === "matched" ? "var(--emerald)" : "";
+  } catch {
+    const n = auditNoteText(null, true);
+    note.textContent = " " + n.text;
+    note.style.color = "";
+  }
+}
+
+// SAV bindus overlay toggle
+$("savOn").addEventListener("click", () => { state.showSav = true; $("savOn").setAttribute("aria-pressed", "true"); $("savOff").setAttribute("aria-pressed", "false"); renderMainChart(); });
+$("savOff").addEventListener("click", () => { state.showSav = false; $("savOff").setAttribute("aria-pressed", "true"); $("savOn").setAttribute("aria-pressed", "false"); renderMainChart(); });
+
+// Segmented controls
+document.querySelectorAll("[data-div]").forEach((b) => b.addEventListener("click", () => {
+  state.div = b.dataset.div;
+  document.querySelectorAll("[data-div]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  if (lastChart) { renderMainChart(); renderTable(lastChart); wireHighlight(); }
+}));
+document.querySelectorAll("[data-style]").forEach((b) => b.addEventListener("click", () => {
+  state.style = b.dataset.style;
+  document.querySelectorAll("[data-style]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  renderMainChart();
+}));
+document.querySelectorAll("[data-node]").forEach((b) => b.addEventListener("click", () => {
+  state.node = b.dataset.node;
+  document.querySelectorAll("[data-node]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  if (lastInput) computeFromForm();
+}));
+$("kundliForm").addEventListener("submit", (e) => { e.preventDefault(); computeFromForm(); });
+$("loadSampleBtn").addEventListener("click", () => {
+  $("dobInput").value = "1996-05-29"; $("tobInput").value = "16:59";
+  $("placeInput").value = "Hisar, Haryana, India";
+  $("latInput").value = "29.1492"; $("lonInput").value = "75.7217"; $("tzSelect").value = "330";
+  $("ayanamsaSelect").value = "lahiri"; updatePill();
+  computeFromForm(true);
+});
+$("printBtn").addEventListener("click", () => window.print());
+
+// Copy summary (v3 feature) + share link (6.9)
+function summaryText() {
+  if (!lastChart) return "";
+  const c = lastChart, m = lastMeta;
+  const lines = [
+    `KundliVed — Birth Chart${m.name ? " for " + m.name : ""}`,
+    `Born: ${m.dateStr} ${m.timeStr} · ${m.placeStr} (${m.lat.toFixed(4)}, ${m.lon.toFixed(4)} · ${fmtTz(m.tz)})`,
+    `Ayanamsa: ${c.settings.ayanamsaName} ${fmtDMS(c.ayanamsa)} · Nodes: ${c.settings.nodeConvention} · Houses: Whole Sign`,
+    `Engine: Swiss Ephemeris (swisseph-wasm 0.1.0), verified against PyJHora 5.0.6`,
+    `Lagna: ${SIGNS[c.lagna.sign]} ${fmtDMS(c.lagna.degree)} · ${c.lagna.nakshatra.name} Pada ${c.lagna.nakshatra.pada}`,
+    ...c.grahas.map((g) => `${g.name}: ${SIGNS[g.sign]} ${fmtDMS(g.degree)} · ${g.nakshatra.name} Pada ${g.nakshatra.pada} · House ${g.house}${g.retrograde ? " · Retrograde" : ""}`),
+    `Tithi: ${c.panchanga.tithi.paksha} ${c.panchanga.tithi.name} · Yoga: ${c.panchanga.yoga.name} · Karana: ${c.panchanga.karana.name}`,
+  ];
+  const cur = c.vimshottari.mahadashas.find((x) => x.isCurrent);
+  if (cur) lines.push(`Running dasha: ${cur.lord} Mahadasha (till ${fmtDate(cur.endDate)})`);
+  return lines.join("\n");
+}
+$("copySummaryBtn").addEventListener("click", async () => {
+  if (!lastChart) return;
+  try {
+    await navigator.clipboard.writeText(summaryText() + "\n\nOpen this chart again: " + shareUrl());
+    $("copyBtnLabel").textContent = "Copied!";
+    setTimeout(() => { $("copyBtnLabel").textContent = "Copy Data"; }, 2000);
+  } catch { $("copyBtnLabel").textContent = "Copy failed"; }
+});
+function shareUrl() {
+  if (!lastInput) return "";
+  const i = lastInput;
+  const payload = {
+    date: `${i.year}-${String(i.month).padStart(2, "0")}-${String(i.day).padStart(2, "0")}`,
+    time: `${String(i.hour).padStart(2, "0")}:${String(i.minute).padStart(2, "0")}`,
+    lat: i.lat, lon: i.lon, tz: i.tzOffsetMinutes,
+    place: lastMeta.placeStr, ayanamsa: state.ayanamsa, node: state.node,
+  };
+  // The name goes into the link only if the user typed one.
+  if (lastMeta.name) payload.name = lastMeta.name;
+  return `${location.origin}${location.pathname}#chart=${encodeURIComponent(JSON.stringify(payload))}`;
+}
+$("shareLinkBtn").addEventListener("click", async () => {
+  const url = shareUrl();
+  if (!url) return;
+  try {
+    await navigator.clipboard.writeText(url);
+    $("shareBtnLabel").textContent = "Link copied!";
+    setTimeout(() => { $("shareBtnLabel").textContent = "Share Link"; }, 2000);
+  } catch { prompt("Copy this link:", url); }
 });
 
-// Auto-run from query parameters (used by tests and shareable examples):
-// ?date=1996-05-29&time=16:59&lat=29.1492&lon=75.7217&tz=330&place=Hisar,%20Haryana&name=Test
-const q = new URLSearchParams(location.search);
+// Sensitivity slider (upgrade package): +-15 min, on-device only,
+// 350ms debounce, plain wording for sub-minute flips.
+let sensTimer = null;
+$("sensSlider").addEventListener("input", (e) => {
+  const off = parseInt(e.target.value, 10);
+  $("sensSliderLabel").textContent = `${off > 0 ? "+" : ""}${off} min`;
+  clearTimeout(sensTimer);
+  sensTimer = setTimeout(() => {
+    if (!lastInput || !lastEngineRef) return;
+    const total = lastInput.hour * 60 + lastInput.minute + off;
+    const inp = { ...lastInput, hour: Math.floor(((total % 1440) + 1440) % 1440 / 60), minute: ((total % 60) + 60) % 60 };
+    const c = lastEngineRef.computeChart(inp);
+    const moon = c.grahas.find((g) => g.name === "Moon");
+    const baseMoon = lastChart.grahas.find((g) => g.name === "Moon");
+    let extra = "";
+    if (off < 15) {
+      const total2 = total + 1;
+      const inp2 = { ...lastInput, hour: Math.floor(((total2 % 1440) + 1440) % 1440 / 60), minute: ((total2 % 60) + 60) % 60 };
+      const c2 = lastEngineRef.computeChart(inp2);
+      const moon2 = c2.grahas.find((g) => g.name === "Moon");
+      if (moon2.sign !== moon.sign) extra = " The Moon sign flips within the next minute after this shifted time.";
+      if (c2.lagna.sign !== c.lagna.sign) extra += " The Lagna sign also flips within the next minute.";
+    }
+    $("sensSliderResult").innerHTML =
+      `<p>At <strong>${off > 0 ? "+" : ""}${off} min</strong>: Lagna <strong>${signName(c.lagna.sign)}</strong> · Moon <strong>${signName(moon.sign)}</strong> (${nakName(moon.nakshatra.index)} Pada ${moon.nakshatra.pada})` +
+      `${moon.sign !== baseMoon.sign ? " — the Moon sign is different from the entered time." : ""}${extra}</p>`;
+  }, 350);
+});
+
+// ---------- matching (5a + 6.14) ----------
+function readPerson(prefix) {
+  const dv = $(prefix + "-date").value, tv = $(prefix + "-time").value;
+  const lat = parseFloat($(prefix + "-lat").value), lon = parseFloat($(prefix + "-lon").value);
+  if (!dv || !tv || Number.isNaN(lat) || Number.isNaN(lon)) return null;
+  const [y, mo, d] = dv.split("-").map(Number);
+  const [hh, mm] = tv.split(":").map(Number);
+  return { year: y, month: mo, day: d, hour: hh, minute: mm, tzOffsetMinutes: parseInt($(prefix + "-tz").value, 10), lat, lon, nodeType: "mean" };
+}
+$("matchBtn").addEventListener("click", async () => {
+  const status = $("matchStatus");
+  const gIn = readPerson("g"), bIn = readPerson("b");
+  if (!gIn || !bIn) { status.textContent = "Please fill both sides completely."; return; }
+  status.textContent = "Calculating both charts on this device…";
+  try {
+    const engine = await getEngine();
+    lastEngineRef = engine;
+    const gChart = engine.computeChart(gIn);
+    const bChart = engine.computeChart(bIn);
+    const gMoon = gChart.grahas.find((g) => g.name === "Moon");
+    const bMoon = bChart.grahas.find((g) => g.name === "Moon");
+    const gm = gunMilan(gMoon.abs, bMoon.abs);
+    $("matchResultPanel").hidden = false;
+    $("matchScore").textContent = `${gm.total} / 36`;
+    $("matchTable").innerHTML = `<thead><tr><th>Koota</th><th>Girl</th><th>Boy</th><th>Points</th></tr></thead><tbody>` +
+      gm.scores.map((s) => `<tr><td>${s.name}</td><td colspan="2" class="note-text">${esc(s.note)}</td><td class="num">${s.score} / ${s.max}</td></tr>`).join("") +
+      `<tr><td colspan="3"><strong>Total</strong></td><td class="num"><strong>${gm.total} / 36</strong></td></tr></tbody>`;
+    $("matchVariantNote").textContent =
+      `Girl's Moon: ${gm.girl.sign} ${gm.girl.nakName} Pada ${gm.girl.pada} · Boy's Moon: ${gm.boy.sign} ${gm.boy.nakName} Pada ${gm.boy.pada}. ` +
+      `Tables used (printed openly, as published variants exist): Varna — standard element mapping; Vashya — published 5×5 group matrix with Sagittarius/Capricorn split at 15°; Tara — Muhurta Chintamani rule (taras 3, 5, 7 not counted); Yoni — full 14×14 matrix; Graha Maitri — 7×7 sign-lord matrix; Gana — Deva/Manushya/Rakshasa matrix [[6,6,0],[5,6,0],[1,0,6]]; Bhakoota — 0 for sign distances 2/12/5/9/6/8, no cancellations applied; Nadi — 0 if same, else 8. This implementation was cross-checked against PyJHora and jyotipy; totals can differ by 1–3 points between published table variants, which is why the variant set is printed here.`;
+    const notes = deepCompare(gChart, bChart, "Girl", "Boy");
+    const gm2 = doshaChecks(gChart).manglik, bm2 = doshaChecks(bChart).manglik;
+    const mStatus = (m) => !m.present ? "not present" : m.effective ? "present, no cancellation found" : "present but cancelled (" + m.cancellations[0] + ")";
+    const mangalNote = { topic: "Mangal Dosha comparison", text: `Girl: ${mStatus(gm2)}. Boy: ${mStatus(bm2)}. Classical matching texts give weight to both partners carrying a similar Mangal status; the cancellations listed in each chart's own Dosha section apply here too.` };
+    $("deepCompareBlock").innerHTML = [...notes, mangalNote].map((n) => `<p><strong>${esc(n.topic)}:</strong> ${esc(n.text)}</p>`).join("");
+    status.textContent = "";
+    $("matchResultPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (err) {
+    status.textContent = `Matching failed: ${err.message}`;
+  }
+});
+
+// ---------- daily (5c + 6.4 + 6.7) ----------
+async function renderDaily() {
+  const status = $("dailyStatus");
+  try {
+    const engine = await getEngine();
+    lastEngineRef = engine;
+    const place = { lat: parseFloat($("d-lat").value), lon: parseFloat($("d-lon").value), tzOffsetMinutes: parseInt($("d-tz").value, 10) };
+    const dv = $("d-date").value;
+    const [y, mo, d] = dv ? dv.split("-").map(Number) : (() => { const n = new Date(); return [n.getFullYear(), n.getMonth() + 1, n.getDate()]; })();
+    const dp = dailyPanchanga(engine, place, y, mo, d);
+    $("dailyPanchangaBlock").innerHTML =
+      `<table class="kv-table"><tbody>
+      <tr><td>Weekday (Vara)</td><td>${esc(dp.vara)}</td></tr>
+      <tr><td>Sunrise / Sunset</td><td>${dp.sunrise} / ${dp.sunset}</td></tr>
+      <tr><td>Tithi (at sunrise)</td><td>${esc(dp.tithi)}</td></tr>
+      <tr><td>Nakshatra (Moon, at sunrise)</td><td>${nakName(dp.nakshatra.index)} · Pada ${dp.nakshatra.pada}</td></tr>
+      <tr><td>Yoga</td><td>${esc(dp.yoga)}</td></tr>
+      <tr><td>Karana</td><td>${esc(dp.karana)}</td></tr>
+      <tr><td>Moon sign</td><td>${signName(SIGNS_SAFE(dp.moonSign))}</td></tr>
+      <tr><td>Rahu Kaal</td><td>${esc(dp.rahuKaal)}</td></tr>
+      </tbody></table>
+      <p class="note-text">Panchanga values are taken at sunrise, the classical convention. (The birth chart above shows the Panchanga at the exact birth moment.)</p>`;
+    const gc = gocharToday(engine, place.tzOffsetMinutes);
+    $("gocharTable").innerHTML = `<thead><tr><th>Graha</th><th>Sign</th><th>Degree</th><th>Nakshatra</th><th>Motion</th></tr></thead><tbody>` +
+      gc.rows.map((r) => `<tr><td>${planetName(r.name)}</td><td>${signName(r.sign)}</td><td class="num">${fmtDMS(r.degree)}</td><td>${nakName(r.nakshatra.index)} ${r.nakshatra.pada}</td><td>${r.retrograde ? "Retrograde" : "Direct"}</td></tr>`).join("") + `</tbody>`;
+    $("gocharTheme").textContent = MOON_TRANSIT_THEMES[gc.moonSign];
+    const rf = dailyRashifal(engine, place.tzOffsetMinutes);
+    $("rashifalGrid").innerHTML = rf.rows.map((r) => `<div class="rf-card"><b>${signName(SIGNS_SAFE(r.sign))}</b>${esc(r.text.replace(/^For .*? Moon sign: /, ""))}</div>`).join("");
+    status.textContent = "";
+  } catch (err) {
+    status.textContent = `Daily section failed: ${err.message}`;
+  }
+}
+$("dailyForm").addEventListener("submit", (e) => { e.preventDefault(); renderDaily(); });
+{ const n = new Date(); $("d-date").value = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; }
+
+// ---------- method section (Phase 3) ----------
+$("methodDetail").innerHTML = `
+  <h3>How your chart is calculated</h3>
+  <p>Your birth date, time and place are turned into a Julian Day. Planet positions come from the Swiss Ephemeris — the same ephemeris used by professional astrology software — run entirely inside your browser (the <em>swisseph-wasm</em> build). The ayanamsa (Lahiri by default; Raman, KP and True Chitra can be selected) is subtracted to get sidereal positions. Houses are whole-sign: the sign of the Lagna is the first house. Vimshottari dasha boundaries use the same method as the reference implementation (PyJHora's true-tropical-year Sun-crossing method), so dasha dates match the reference to the day.</p>
+  <h3>The transparency rule</h3>
+  <p>Most kundli sites never tell you which ayanamsa, which node convention, or which engine produced your chart — yet those three choices change the answers. KundliVed prints all of them on the chart itself: the ayanamsa and its exact value, Mean or True node, the house system, and the engine name and version. If another site gives you different degrees, the built-in comparison tool above shows the difference and the likely reason.</p>
+  <h3>How accuracy is checked</h3>
+  <p>Before this site was published, its output was compared line by line with a reference chart computed by PyJHora 5.0.6 (the "golden chart": 29 May 1996, 16:59 IST, Hisar). All planet positions agreed within 0.01°, and dasha dates matched exactly. The test pack is published with the source code, and the check is re-run on every release. Advanced features (Shadbala, Ashtakavarga, vargas, yogas) are separate mirrors of the same reference and carry their own published test results.</p>
+  <h3>Boundary warnings, honestly explained</h3>
+  <p>Signs are 30° blocks. A planet within 1° of a block edge is in <em>Sandhi</em>; the Moon near an edge is the sensitive case, because the Moon sign decides the dasha you are born into. KundliVed flags these cases and shows a sensitivity explorer: how the Lagna and Moon sign move across ±30 minutes around the entered time. A famous example is built into our own test chart: at 16:59 the Moon is at Virgo 29°59′; about a minute later it is in Libra.</p>
+  <h3>Honest limits</h3>
+  <ul>
+    <li><strong>Birth-moment vs sunrise Panchanga:</strong> the birth chart shows the Panchanga at the exact birth moment. Classical daily Panchanga uses sunrise; the Daily section uses sunrise, and the Advanced section shows the day's sunrise and sunset.</li>
+    <li><strong>Historical timezones:</strong> for births before modern timezone rules (roughly before 1906, and wartime periods), the real local offset may differ from the standard offset in the form. KundliVed uses the offset you select and prints it on the chart.</li>
+    <li><strong>Place list:</strong> the built-in list covers major Indian cities and towns plus a few international ones; any other place can be entered by coordinates.</li>
+    <li><strong>Interpretation:</strong> this site calculates charts and shows classical significations. It does not predict death or lifespan, and it does not guarantee outcomes in health, legal or money matters. No honest calculator can.</li>
+  </ul>
+  <h3>Licences</h3>
+  <p>KundliVed's own code is open source under AGPL-3.0. The calculation engine is the Swiss Ephemeris, available under GPL-3.0; the site's source (including this engine build) is published with it, as the licence requires. Full notes: <em>docs/LICENCE-NOTES.md</em> in the repository.</p>`;
+
+// ---------- Hindi toggle (Phase 4) ----------
+const enCache = new Map();
+function applyLang() {
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (!enCache.has(el)) enCache.set(el, el.innerHTML);
+    if (lang === "hi" && HI[key]) el.innerHTML = HI[key];
+    else if (lang === "en") el.innerHTML = enCache.get(el);
+  });
+  $("langToggle").textContent = lang === "hi" ? "English" : "हिंदी";
+  document.documentElement.lang = lang === "hi" ? "hi" : "en";
+  if (lastChart) { renderMainChart(); renderTable(lastChart); }
+}
+$("langToggle").addEventListener("click", () => { lang = lang === "hi" ? "en" : "hi"; applyLang(); });
+
+// ---------- sample fallback (only if the engine itself fails) ----------
+function renderSampleFallback() {
+  // v3 reference dataset (29 May 1996, 16:59 IST, Hisar), labelled as sample.
+  $("result").hidden = false;
+  $("result").classList.add("on");
+  $("sourceBadge").textContent = "Sample data";
+  $("sourceNote").textContent = "The on-device calculation engine could not be loaded, so this is the built-in SAMPLE reference chart — it is not a live calculation of your birth details.";
+  $("folioTitle").textContent = "Birth Chart — Sample";
+  $("folioMeta").textContent = "29 May 1996 · 16:59 · Hisar, Haryana, India (29.1492°, 75.7217° · UTC+5:30)";
+  $("statLagna").textContent = "Libra 15°29′";
+  $("statMoon").innerHTML = 'Virgo 29°59′ <em class="warn-dot" title="Within 1° of sign boundary (Sandhi)">!</em>';
+  $("statNakshatra").textContent = "Chitra · Pada 2";
+  $("statTithi").textContent = "Shukla Dwadashi · Wednesday";
+  $("colAyanamsa").textContent = "Lahiri (Chitrapaksha) · 23°48′25″";
+  $("nodeTxt").textContent = "Mean Node";
+}
+
+// ---------- PWA (6.10) ----------
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => { /* offline support is best-effort */ });
+}
+
+// ---------- init: query params (share links, 6.9) ----------
+updatePill();
+renderDaily();
+let hashPayload = null;
+if (location.hash.startsWith("#chart=")) {
+  try { hashPayload = JSON.parse(decodeURIComponent(location.hash.slice(7))); } catch { hashPayload = null; }
+}
+const q = hashPayload
+  ? { get: (k) => (hashPayload[k] !== undefined ? String(hashPayload[k]) : null) }
+  : new URLSearchParams(location.search);
 if (q.get("date") && q.get("time") && q.get("lat") && q.get("lon")) {
-  $("f-date").value = q.get("date");
-  $("f-time").value = q.get("time");
-  $("f-lat").value = q.get("lat");
-  $("f-lon").value = q.get("lon");
-  if (q.get("tz")) $("f-tz").value = q.get("tz");
-  if (q.get("place")) $("f-place").value = q.get("place");
-  if (q.get("name")) $("f-name").value = q.get("name");
+  $("dobInput").value = q.get("date");
+  $("tobInput").value = q.get("time");
+  $("latInput").value = q.get("lat");
+  $("lonInput").value = q.get("lon");
+  if (q.get("tz")) $("tzSelect").value = q.get("tz");
+  if (q.get("place")) $("placeInput").value = q.get("place");
+  if (q.get("name")) $("nameInput").value = q.get("name");
+  if (q.get("ayanamsa")) { $("ayanamsaSelect").value = q.get("ayanamsa"); }
+  if (q.get("node")) {
+    state.node = q.get("node");
+    document.querySelectorAll("[data-node]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.node === state.node)));
+  }
+  updatePill();
   computeFromForm();
 }

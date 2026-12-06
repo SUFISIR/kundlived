@@ -1,111 +1,530 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KundliVed — Free Vedic Birth Chart (Lahiri)</title>
-<meta name="description" content="Make your Vedic kundli (birth chart) free: D1 and D9 charts, planet positions, Panchanga and Vimshottari dasha, calculated privately in your browser with the Swiss Ephemeris and Lahiri ayanamsa.">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="KundliVed — Precision Vedic birth chart (Kundli) calculator with transparent Ayanamsa, North/South/East Indian charts, Navamsa (D9), Vimshottari Dasha, matching and daily Panchanga. Calculated in your browser; birth data never leaves your device.">
+  <meta name="theme-color" content="#090714">
+  <title>KundliVed — Precision Vedic Birth Chart &amp; Ephemeris</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<header class="site-header">
-  <h1>KundliVed</h1>
-  <p class="tagline">Your Vedic birth chart, calculated privately in your own browser.</p>
-  <p class="privacy-note">🔒 Private by design: your birth details never leave this device. Nothing is sent to or stored on any server.</p>
-</header>
+  <div class="cosmos-bg" aria-hidden="true"></div>
 
-<main>
-  <section class="card" id="form-card">
-    <h2>Enter birth details</h2>
-    <form id="birth-form" novalidate>
-      <div class="grid">
-        <label>Name (optional, shown on the report)
-          <input type="text" id="f-name" autocomplete="off" placeholder="e.g. Rohit Sharma">
-        </label>
-        <label>Date of birth
-          <input type="date" id="f-date" required>
-        </label>
-        <label>Time of birth
-          <input type="time" id="f-time" required>
-        </label>
-        <label>Place of birth (start typing — major Indian towns are listed)
-          <input type="text" id="f-place" list="places-list" autocomplete="off" placeholder="e.g. Hisar, Haryana">
-          <datalist id="places-list"></datalist>
-        </label>
-        <label>Latitude (decimal, +N / −S)
-          <input type="number" id="f-lat" step="0.0001" min="-90" max="90" required placeholder="29.1492">
-        </label>
-        <label>Longitude (decimal, +E / −W)
-          <input type="number" id="f-lon" step="0.0001" min="-180" max="180" required placeholder="75.7217">
-        </label>
-        <label>Timezone of the birth place
-          <select id="f-tz"></select>
-        </label>
-      </div>
-      <p class="hint">Pick a listed place and latitude / longitude / timezone fill themselves. For any other place, enter its coordinates and timezone manually. <strong>Use the most accurate birth time you have</strong> — a few minutes can change the Lagna or the Moon sign.</p>
-      <button type="submit" id="f-submit">Make my Kundli</button>
-      <p class="status" id="form-status" role="status"></p>
-    </form>
-  </section>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="logo" href="#top" aria-label="KundliVed home">
+        <span class="logo-mark" aria-hidden="true">❖</span>
+        <b>KundliVed</b>
+        <span lang="hi">कुंडली</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#top" data-i18n="navCalculator">Calculator</a>
+        <a href="#matching" data-i18n="navMatching">Matching</a>
+        <a href="#daily" data-i18n="navDaily">Daily</a>
+        <a href="#method" data-i18n="navMethod">Method</a>
+        <button type="button" class="btn-ghost lang-toggle" id="langToggle" aria-label="Switch language">हिंदी</button>
+      </nav>
+    </header>
 
-  <section id="results" hidden>
-    <div class="card">
-      <h2 id="r-title">Birth Chart</h2>
-      <p id="r-subtitle" class="subtitle"></p>
-      <p class="transparency" id="r-transparency"></p>
-      <div class="warning" id="r-boundary" hidden></div>
-      <div class="actions no-print">
-        <button type="button" id="btn-print">⬇ Download PDF / Print</button>
-        <span class="style-toggle" role="group" aria-label="Chart style">
-          Chart style:
-          <button type="button" id="btn-north" class="toggle active">North Indian</button>
-          <button type="button" id="btn-south" class="toggle">South Indian</button>
-        </span>
-      </div>
+    <main>
+      <!-- HERO & INTAKE -->
+      <section class="hero" id="top">
+        <div class="watermark" aria-hidden="true" lang="hi">कुंडली</div>
+
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            <span>Swiss Ephemeris · Open Verification</span>
+          </div>
+          <h1 data-i18n="pageTitle">Your sky, the exact moment you <em>arrived.</em></h1>
+          <p class="lead" data-i18n="privacyNote">
+            A transparent Vedic birth chart with every astronomical setting printed right on the folio. No sign-up, no paywall, nothing stored — your birth details never leave this device.
+          </p>
+
+          <form id="kundliForm" class="intake-card" autocomplete="off" novalidate>
+            <div class="form-row">
+              <label class="field">
+                <span class="field-label" data-i18n="fullName">Full name <small>(optional)</small></span>
+                <input name="name" id="nameInput" type="text" placeholder="e.g., Aarav Sharma" maxlength="60">
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="ayanamsa">Ayanamsa</span>
+                <select name="ayanamsa" id="ayanamsaSelect">
+                  <option value="lahiri" selected>Lahiri (Chitrapaksha)</option>
+                  <option value="raman">B.V. Raman</option>
+                  <option value="kp">KP (Krishnamurti)</option>
+                  <option value="truechitra">True Chitra</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-row">
+              <label class="field">
+                <span class="field-label" data-i18n="dob">Date of birth</span>
+                <input name="dob" id="dobInput" type="date" value="1996-05-29" required>
+              </label>
+              <label class="field">
+                <span class="field-label" data-i18n="tob">Time of birth <small>(24h / local)</small></span>
+                <input name="tob" id="tobInput" type="time" step="60" value="16:59" required>
+              </label>
+            </div>
+
+            <label class="check-row">
+              <input type="checkbox" id="unsureCheck">
+              <span data-i18n="unsureTime">I’m not sure of the exact birth time</span>
+            </label>
+
+            <div class="info-callout" id="unsureNote" role="status" hidden>
+              <strong>Time sensitivity:</strong> Even 4 minutes shifts the Ascendant (Lagna) by ~1°. Without an exact time, KundliVed calculates with <strong>12:00 PM</strong> and the Moon-sign (Chandra Kundli) reading matters more than the Lagna. Use the sensitivity explorer below the chart to see how much the time matters for this birth.
+            </div>
+
+            <div class="field autocomplete-wrap">
+              <label for="placeInput" class="field-label">
+                <span data-i18n="place">Place of birth</span>
+                <span class="coord-pill" id="coordPill">29.15° N, 75.72° E · UTC+5:30</span>
+              </label>
+              <input
+                name="place"
+                id="placeInput"
+                type="text"
+                role="combobox"
+                aria-expanded="false"
+                aria-controls="cityList"
+                aria-autocomplete="list"
+                placeholder="Type a city (e.g., Hisar, Jaipur, Mumbai, Calgary)..."
+                value="Hisar, Haryana, India"
+                required
+              >
+              <ul class="ac-list" id="cityList" role="listbox" aria-label="Suggested cities"></ul>
+            </div>
+
+            <details class="manual-coords">
+              <summary class="note-text">Enter coordinates manually (for places not in the list)</summary>
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label">Latitude (+N / −S)</span>
+                  <input id="latInput" type="number" step="0.0001" min="-90" max="90" value="29.1492">
+                </label>
+                <label class="field">
+                  <span class="field-label">Longitude (+E / −W)</span>
+                  <input id="lonInput" type="number" step="0.0001" min="-180" max="180" value="75.7217">
+                </label>
+              </div>
+              <label class="field">
+                <span class="field-label">Timezone of the birth place</span>
+                <select id="tzSelect"></select>
+              </label>
+              <p class="note-text">Note: for births before modern timezone rules (roughly before 1906, and wartime periods), the real local offset may differ from the standard one — KundliVed uses the offset you select here and prints it on the chart.</p>
+            </details>
+
+            <div class="form-actions">
+              <button class="btn-primary" type="submit" id="submitBtn">
+                <span data-i18n="generate">Generate Birth Chart</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+              <button class="btn-ghost" type="button" id="loadSampleBtn" title="Load the reference chart (29 May 1996, Hisar)">
+                Load sample
+              </button>
+            </div>
+
+            <p class="fine-print" id="formStatus" role="status">Calculated on this device. Zero cookies, zero tracking, zero database writes.</p>
+          </form>
+        </div>
+
+        <!-- SIGNATURE CELESTIAL ORRERY -->
+        <div class="orrery-stage" aria-hidden="true">
+          <div class="orrery">
+            <div class="zodiac-ring"></div>
+            <div class="sun-core"></div>
+            <div class="orbit" style="--s:26%;--t:24s;--c:#f2eeff"><i title="Moon"></i></div>
+            <div class="orbit" style="--s:38%;--t:40s;--d:-8s;--c:#38d9a9"><i title="Mercury"></i></div>
+            <div class="orbit" style="--s:50%;--t:58s;--d:-25s;--c:#ffb81c"><i title="Venus"></i></div>
+            <div class="orbit" style="--s:63%;--t:82s;--d:-44s;--c:#ff4d5e"><i title="Mars"></i></div>
+            <div class="orbit" style="--s:77%;--t:118s;--d:-18s;--c:#ffd466"><i title="Jupiter"></i></div>
+            <div class="orbit" style="--s:92%;--t:168s;--d:-88s;--c:#9c92d6"><i title="Saturn"></i></div>
+          </div>
+          <div class="orrery-caption" id="orreryCaption">Sidereal Geocentric Frame · Lahiri Ayanamsa</div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE KUNDLI WORKSPACE -->
+      <section id="result" class="result-section" aria-live="polite" tabindex="-1" hidden>
+        <div class="source-banner" id="sampleBanner">
+          <span class="badge-pill" id="sourceBadge">On-device engine</span>
+          <span id="sourceNote">This chart was calculated live in your browser by the Swiss Ephemeris engine. Nothing was sent to a server.</span>
+          <span id="auditNote" class="note-text"></span>
+        </div>
+
+        <!-- FOLIO HEADER -->
+        <div class="folio-head">
+          <div>
+            <p class="folio-kicker">Janma Patrika · Sidereal Natal Folio</p>
+            <h2 id="folioTitle">Birth Chart</h2>
+            <p class="folio-meta" id="folioMeta">—</p>
+          </div>
+          <div class="folio-actions no-print">
+            <button class="btn-outline" type="button" id="copySummaryBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copyBtnLabel">Copy Data</span>
+            </button>
+            <button class="btn-outline" type="button" id="shareLinkBtn">
+              <span id="shareBtnLabel">Share Link</span>
+            </button>
+            <button class="btn-outline btn-gold-outline" type="button" id="printBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>Print / Save PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PANCHANG & KEY ATTRIBUTES STRIP -->
+        <div class="panchang-strip" aria-label="Key birth attributes">
+          <div class="p-item">
+            <span class="p-label" data-i18n="lagna">Lagna (Ascendant)</span>
+            <strong class="p-val" id="statLagna">—</strong>
+          </div>
+          <div class="p-item">
+            <span class="p-label" data-i18n="moonSign">Janma Rashi (Moon)</span>
+            <strong class="p-val" id="statMoon">—</strong>
+          </div>
+          <div class="p-item">
+            <span class="p-label" data-i18n="nakshatra">Nakshatra &amp; Pada</span>
+            <strong class="p-val" id="statNakshatra">—</strong>
+          </div>
+          <div class="p-item">
+            <span class="p-label" data-i18n="tithi">Tithi &amp; Vara</span>
+            <strong class="p-val" id="statTithi">—</strong>
+          </div>
+        </div>
+
+        <!-- MAIN 2-COLUMN WORKSPACE -->
+        <div class="workspace-grid">
+          <!-- LEFT: INTERACTIVE SVG CHART -->
+          <div class="panel chart-panel">
+            <div class="toolbar">
+              <div class="seg" role="group" aria-label="Chart divisional style">
+                <button type="button" data-div="D1" aria-pressed="true">D1 · Rashi</button>
+                <button type="button" data-div="D9" aria-pressed="false">D9 · Navamsa</button>
+                <button type="button" data-div="MOON" aria-pressed="false">Moon</button>
+                <button type="button" data-div="SUN" aria-pressed="false">Sun</button>
+              </div>
+              <div class="seg" role="group" aria-label="Chart regional layout">
+                <button type="button" data-style="north" aria-pressed="true">North</button>
+                <button type="button" data-style="south" aria-pressed="false">South</button>
+                <button type="button" data-style="east" aria-pressed="false">East</button>
+              </div>
+            </div>
+
+            <div class="chart-frame" id="chartHolder"></div>
+
+            <div class="chart-legend">
+              <span><i class="swatch-asc"></i> Ascendant (Lagna)</span>
+              <span><i class="swatch-ret"></i> (R) Retrograde</span>
+              <span><i class="swatch-edge"></i> Sandhi (&lt;1° edge)</span>
+            </div>
+
+            <div class="toolbar toolbar-bottom">
+              <span class="setting-label">SAV Bindus:</span>
+              <div class="seg seg-sm" role="group" aria-label="Sarvashtakavarga bindus overlay">
+                <button type="button" id="savOff" aria-pressed="true">Off</button>
+                <button type="button" id="savOn" aria-pressed="false">Show</button>
+              </div>
+            </div>
+            <div class="toolbar toolbar-bottom">
+              <span class="setting-label">Lunar Nodes:</span>
+              <div class="seg seg-sm" role="group" aria-label="Rahu and Ketu calculation mode">
+                <button type="button" data-node="mean" aria-pressed="true">Mean Node</button>
+                <button type="button" data-node="true" aria-pressed="false">True Node</button>
+              </div>
+            </div>
+
+            <dl class="colophon">
+              <div><dt>Ayanamsa</dt><dd id="colAyanamsa">—</dd></div>
+              <div><dt>Nodes</dt><dd id="nodeTxt">Mean Node</dd></div>
+              <div><dt>House System</dt><dd id="colHouse">Whole Sign (Rashi = Bhava)</dd></div>
+              <div><dt>Ephemeris</dt><dd id="colEngine">Swiss Ephemeris (swisseph-wasm 0.1.0) · verified against PyJHora 5.0.6</dd></div>
+            </dl>
+          </div>
+
+          <!-- RIGHT: GRAHA TABLE, SENSITIVITY FLAGS & DASHA -->
+          <div class="panel data-panel">
+            <div class="panel-head">
+              <h3 data-i18n="positions">Planetary Positions (Graha Sphuta)</h3>
+              <span class="hint-text">Hover a row or house to cross-highlight</span>
+            </div>
+
+            <div class="table-scroll">
+              <table class="graha-table">
+                <caption class="sr-only">Sidereal planetary longitudes, signs, nakshatras and padas, and house placements</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Graha</th>
+                    <th scope="col">Rashi (Sign)</th>
+                    <th scope="col">Longitude</th>
+                    <th scope="col">Nakshatra &amp; Pada</th>
+                    <th scope="col">Bhava</th>
+                  </tr>
+                </thead>
+                <tbody id="grahaRows"></tbody>
+              </table>
+            </div>
+
+            <div class="alert-flag" id="boundaryAlert" role="note" hidden>
+              <div class="alert-icon" aria-hidden="true">⚠</div>
+              <div>
+                <strong id="boundaryTitle">Boundary Sensitivity (Rashi Sandhi)</strong>
+                <p id="boundaryText"></p>
+              </div>
+            </div>
+
+            <div class="dasha-block">
+              <div class="panel-head">
+                <h3 data-i18n="dasha">Vimshottari Mahadasha &amp; Antardasha</h3>
+                <span class="hint-text" id="dashaCurrent"></span>
+              </div>
+              <div id="dashaList"></div>
+              <p class="note-text" id="dashaNote"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADVANCED SECTIONS (Phase 2) -->
+        <div class="section-block" id="advancedSection">
+          <h2 data-i18n="advanced">Advanced — Vargas, Strengths, Yogas</h2>
+          <div class="panel">
+            <div class="panel-head"><h3>Divisional charts (Vargas)</h3></div>
+            <div class="varga-grid" id="vargaGrid"></div>
+          </div>
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head"><h3>Shadbala (six-fold strength)</h3></div>
+              <div class="table-scroll"><table class="kv-table" id="shadbalaTable"></table></div>
+              <p class="note-text">Rupas are compared with the classical minimum for each graha. The weakest graha by this ratio is used for the remedies section.</p>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>Bhava Bala (house strength)</h3></div>
+              <div class="table-scroll"><table class="kv-table" id="bhavaBalaTable"></table></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head"><h3>Ashtakavarga</h3></div>
+              <div class="table-scroll"><table class="kv-table" id="ashtakavargaTable"></table></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>Vimsopaka Bala</h3></div>
+              <div class="table-scroll"><table class="kv-table" id="vimsopakaTable"></table></div>
+              <div class="panel-head" style="margin-top:1rem"><h3>Chara Karakas &amp; Arudhas</h3></div>
+              <div id="karakaBlock"></div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="panel">
+              <div class="panel-head"><h3>Yogas found</h3></div>
+              <div id="yogaBlock"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>More dashas &amp; day times</h3></div>
+              <div id="extraDashaBlock"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DOSHA / SADE SATI / REMEDIES / BABY NAME / SENSITIVITY / KP / COMPARE -->
+        <div class="section-block" id="doshaSection">
+          <h2 data-i18n="dosha">Dosha Checks</h2>
+          <div class="panel"><div id="doshaBlock"></div></div>
+        </div>
+
+        <div class="section-block" id="sadesatiSection">
+          <h2 data-i18n="sadesati">Sade Sati &amp; Dhaiya (Saturn transit)</h2>
+          <div class="panel"><div id="sadesatiBlock"></div></div>
+        </div>
+
+        <div class="section-block" id="remediesSection">
+          <h2 data-i18n="remedies">Classical Remedies</h2>
+          <div class="panel"><div id="remediesBlock"></div></div>
+        </div>
+
+        <div class="section-block" id="babySection">
+          <h2 data-i18n="babyNames">Baby-Name Starting Syllables</h2>
+          <div class="panel"><div id="babyBlock"></div></div>
+        </div>
+
+        <div class="section-block" id="sensitivitySection">
+          <h2 data-i18n="sensitivity">Birth-Time Sensitivity Explorer</h2>
+          <div class="panel">
+            <p class="note-text">This is a sensitivity tool, not a full birth-time rectification. Drag the slider to recalculate the chart at a shifted time (on this device only) and see how the Lagna and Moon sign move.</p>
+            <div class="kv-actions no-print">
+              <label class="field" style="flex:1;min-width:14rem"><span class="field-label">Time shift: <b id="sensSliderLabel">0 min</b></span>
+              <input type="range" id="sensSlider" min="-15" max="15" step="1" value="0" style="width:100%"></label>
+            </div>
+            <div id="sensSliderResult"></div>
+            <div id="sensitivityBlock"></div>
+          </div>
+        </div>
+
+        <div class="section-block" id="kpSection">
+          <h2 data-i18n="kpTitle">KP (Krishnamurti) — Sub-Lords</h2>
+          <div class="panel">
+            <p class="note-text" id="kpNote"></p>
+            <div class="grid-2">
+              <div class="table-scroll"><table class="kv-table" id="kpPlanetTable"></table></div>
+              <div class="table-scroll"><table class="kv-table" id="kpCuspTable"></table></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-block" id="compareSection">
+          <h2 data-i18n="compare">Compare With Another Software</h2>
+          <div class="panel">
+            <p class="note-text">Got different degrees from another kundli software? Enter the sign-degrees it shows for the same birth details, and KundliVed will show the difference against this chart and the likely reason (ayanamsa variant, mean/true node, or lagna method).</p>
+            <form id="compareForm" class="mini-form"></form>
+            <div id="compareResult"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MATCHING (Phase 5a + 6.14) -->
+      <section class="section-block" id="matching">
+        <div class="section-intro">
+          <p class="folio-kicker">Gun Milan · Ashtakoota</p>
+          <h2 data-i18n="matching">Kundli Matching (Gun Milan)</h2>
+          <p class="note-text">Both charts are calculated on this device — neither person's birth details leave the browser. The classical 36-point Ashtakoota score is broken down by koota below the two forms.</p>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>Girl (Bride)</h3></div>
+            <form class="mini-form" id="girlForm">
+              <div class="form-row">
+                <label class="field"><span class="field-label">Date of birth</span><input type="date" id="g-date" required></label>
+                <label class="field"><span class="field-label">Time of birth</span><input type="time" id="g-time" required></label>
+              </div>
+              <label class="field"><span class="field-label">Place (pick from list or type coordinates below)</span><input type="text" id="g-place" list="places-list" autocomplete="off" placeholder="e.g. Delhi, Delhi"></label>
+              <div class="form-row">
+                <label class="field"><span class="field-label">Latitude</span><input type="number" step="0.0001" id="g-lat" required></label>
+                <label class="field"><span class="field-label">Longitude</span><input type="number" step="0.0001" id="g-lon" required></label>
+              </div>
+              <label class="field"><span class="field-label">Timezone</span><select id="g-tz"></select></label>
+            </form>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Boy (Groom)</h3></div>
+            <form class="mini-form" id="boyForm">
+              <div class="form-row">
+                <label class="field"><span class="field-label">Date of birth</span><input type="date" id="b-date" required></label>
+                <label class="field"><span class="field-label">Time of birth</span><input type="time" id="b-time" required></label>
+              </div>
+              <label class="field"><span class="field-label">Place (pick from list or type coordinates below)</span><input type="text" id="b-place" list="places-list" autocomplete="off" placeholder="e.g. Hisar, Haryana"></label>
+              <div class="form-row">
+                <label class="field"><span class="field-label">Latitude</span><input type="number" step="0.0001" id="b-lat" required></label>
+                <label class="field"><span class="field-label">Longitude</span><input type="number" step="0.0001" id="b-lon" required></label>
+              </div>
+              <label class="field"><span class="field-label">Timezone</span><select id="b-tz"></select></label>
+            </form>
+          </div>
+        </div>
+        <datalist id="places-list"></datalist>
+        <div class="kv-actions no-print">
+          <button class="btn-primary" type="button" id="matchBtn"><span>Match the Kundlis</span></button>
+          <span class="note-text" id="matchStatus" role="status"></span>
+        </div>
+        <div class="panel" id="matchResultPanel" hidden>
+          <div class="panel-head"><h3>Ashtakoota Score</h3><span class="score-big" id="matchScore"></span></div>
+          <div class="table-scroll"><table class="kv-table" id="matchTable"></table></div>
+          <p class="note-text" id="matchVariantNote"></p>
+          <div class="panel-head" style="margin-top:1rem"><h3>Deeper comparison (beyond the score)</h3></div>
+          <div id="deepCompareBlock"></div>
+        </div>
+      </section>
+
+      <!-- DAILY (Phase 5c + 6.4 + 6.7) -->
+      <section class="section-block" id="daily">
+        <div class="section-intro">
+          <p class="folio-kicker">Gochar · Daily Panchanga · Rashifal</p>
+          <h2 data-i18n="dailyTitle">Today — Transits, Panchanga &amp; Rashifal</h2>
+        </div>
+        <div class="panel">
+          <form class="mini-form" id="dailyForm">
+            <div class="form-row">
+              <label class="field"><span class="field-label">Place</span><input type="text" id="d-place" list="places-list" autocomplete="off" value="Hisar, Haryana"></label>
+              <label class="field"><span class="field-label">Date</span><input type="date" id="d-date"></label>
+            </div>
+            <div class="form-row">
+              <label class="field"><span class="field-label">Latitude</span><input type="number" step="0.0001" id="d-lat" value="29.1492"></label>
+              <label class="field"><span class="field-label">Longitude</span><input type="number" step="0.0001" id="d-lon" value="75.7217"></label>
+            </div>
+            <label class="field"><span class="field-label">Timezone</span><select id="d-tz"></select></label>
+            <div class="kv-actions no-print">
+              <button class="btn-primary" type="submit"><span>Show the Day</span></button>
+              <span class="note-text" id="dailyStatus" role="status"></span>
+            </div>
+          </form>
+        </div>
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>Daily Panchanga</h3></div>
+            <div id="dailyPanchangaBlock"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Gochar — planets today (Lahiri)</h3></div>
+            <div class="table-scroll"><table class="kv-table" id="gocharTable"></table></div>
+            <p class="note-text" id="gocharTheme"></p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Daily Rashifal — all 12 Moon signs</h3></div>
+          <p class="note-text">General classical themes from today's actual transits. These are tendencies, not promises — no site can honestly guarantee outcomes.</p>
+          <div class="rashifal-grid" id="rashifalGrid"></div>
+        </div>
+      </section>
+
+      <!-- METHODOLOGY & PRINCIPLES (Phase 3) -->
+      <section class="promises" id="method">
+        <div class="section-intro">
+          <p class="folio-kicker">Open Astronomical Standards</p>
+          <h2 data-i18n="method">Why every number can be audited</h2>
+        </div>
+        <ul class="promise-grid">
+          <li>
+            <span class="num">01</span>
+            <b>Every setting is printed</b>
+            <p>Ayanamsa value to the arc-second, Mean vs. True node mode, house system and ephemeris build appear directly on the chart and exported PDF.</p>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <b>Close calls are flagged</b>
+            <p>When the Lagna or Moon sits within 1° of a sign boundary (Sandhi), KundliVed flags the exact time margin that would alter your chart.</p>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <b>Pan-Indian chart literacy</b>
+            <p>Switch effortlessly between North Indian diamond, South Indian fixed-sign, and East Indian layouts without losing house-to-planet cross-highlighting.</p>
+          </li>
+          <li id="privacy">
+            <span class="num">04</span>
+            <b>Numbers first, zero retention</b>
+            <p>Your birth date, time, and coordinates exist only in your browser session. Nothing is logged, sold, or tied to an account.</p>
+          </li>
+        </ul>
+        <div class="panel" id="methodDetail"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>For study and guidance only. KundliVed is open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, GPL-3.0) — source code: <a href="https://github.com/SUFISIR/kundlived">github.com/SUFISIR/kundlived</a></span>
+      <span>KundliVed · design v2+v3 merged</span>
     </div>
+  </footer>
 
-    <div class="charts-row">
-      <div class="card chart-card">
-        <h3>Rasi Chart (D1)</h3>
-        <div id="chart-d1"></div>
-      </div>
-      <div class="card chart-card">
-        <h3>Navamsa Chart (D9)</h3>
-        <div id="chart-d9"></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Planet Positions</h3>
-      <div class="table-wrap">
-        <table id="planet-table">
-          <thead>
-            <tr><th>Graha</th><th>Sign</th><th>Degree</th><th>Nakshatra</th><th>House</th><th>D9 Sign</th><th>Motion</th></tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Birth Panchanga</h3>
-      <dl class="panchanga" id="panchanga"></dl>
-    </div>
-
-    <div class="card">
-      <h3>Vimshottari Dasha</h3>
-      <p class="current-period" id="dasha-current"></p>
-      <div id="dasha-list"></div>
-      <p class="hint">Tap a Mahadasha to see its Antardashas. Dates are exact period boundaries, calculated the same way as the reference engine (PyJHora).</p>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <p>KundliVed · Engine: Swiss Ephemeris · Ayanamsa: Lahiri · Rahu–Ketu: Mean node — printed openly on every chart, as it should be.</p>
-  <p>This chart is a calculation for study and guidance. It does not promise outcomes.</p>
-</footer>
-
-<script type="module" src="js/app.js"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

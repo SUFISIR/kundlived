@@ -43,3 +43,24 @@ After this, every `git push` to the repo deploys the site automatically.
 
 - Web root = `site/` (set as "Build output directory"; no build command).
 - `qa/`, `engine-test/`, `docs/` are the project's open-source QA story — they are in the repo but are not served.
+
+## Optional: the live API backend on Render (owner step, ~3 minutes)
+
+The site works fully without this (it calculates in the visitor's
+browser). The API adds an independent cloud cross-check of every chart.
+The repo already contains `render.yaml` and the `api/` service
+(verified locally, 18/18 — see `api/VERIFY-API.md`).
+
+1. Open https://render.com and **Sign in with GitHub** (account SUFISIR).
+2. Click **New** → **Blueprint**.
+3. Pick the **kundlived** repository and click **Apply**. Render reads
+   `render.yaml` and creates the free `kundlived-api` web service.
+4. Wait for the first deploy to finish (a few minutes). Your service
+   address will look like `https://kundlived-api.onrender.com`.
+5. Send that address back to Muse (or paste it yourself into
+   `site/js/app.js` as the value of `KUNDLI_API_URL`, then commit/push).
+   From then on, every chart is cross-checked against the cloud engine
+   and the audit note under the chart shows the result.
+   Note: the free service sleeps after ~15 minutes idle and takes
+   ~30–60 seconds to wake; the audit note handles that case and the
+   on-device chart is always shown instantly regardless.

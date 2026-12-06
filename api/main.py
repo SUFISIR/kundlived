@@ -1,0 +1,340 @@
+"""
+KundliVed API — stateless FastAPI backend (Live Backend Wiring package).
+
+POST /api/kundli computes a Vedic birth chart with pyswisseph, mirroring
+the exact conventions the in-browser engine (site/js/kundli.js) verified
+against PyJHora 5.0.6:
+  - Lahiri ayanamsa by default; KP (SIDM_KRISHNAMURTI) and Raman
+    (SIDM_RAMAN) selectable.
+  - Position flags: SWIEPH | SIDEREAL | TRUEPOS | NOGDEFL | NONUT | SPEED
+    (PyJHora's PLANET_FLAGS).
+  - Mean node by default; True node selectable.
+  - Whole-sign houses; Vimshottari dasha boundaries by PyJHora's
+    true-tropical-year Sun-crossing method (solcross_ut).
+
+Privacy: the service is stateless. It stores nothing and does not log
+request bodies (run uvicorn with --no-access-log; see api/README.md).
+"""
+import math
+from datetime import date, time
+from zoneinfo import ZoneInfo
+
+import swisseph as swe
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+# --- CORS: allowed origins (edit this one line to add a domain) -----------
+ALLOWED_ORIGINS = ["https://kundlived.pages.dev", "http://localhost:8000", "http://127.0.0.1:8000", "http://localhost:5173", "http://127.0.0.1:5173"]
+
+app = FastAPI(title="KundliVed API", docs_url=None, redoc_url=None, openapi_url=None)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=ALLOWED_ORIGINS,
+    allow_methods=["POST", "GET"],
+    allow_headers=["Content-Type"],
+)
+
+FLAGS = swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_TRUEPOS | swe.FLG_NOGDEFL | swe.FLG_NONUT | swe.FLG_SPEED
+AVG_GREGORIAN_YEAR = 365.2425
+
+SIGNS = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
+NAKSHATRAS = ["Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra", "Punarvasu", "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha", "Mula", "Purva Ashadha", "Uttara Ashadha", "Shravana", "Dhanishta", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"]
+VIM_ORDER = ["Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu", "Jupiter", "Saturn", "Mercury"]
+VIM_YEARS = {"Ketu": 7, "Venus": 20, "Sun": 6, "Moon": 10, "Mars": 7, "Rahu": 18, "Jupiter": 16, "Saturn": 19, "Mercury": 17}
+TITHI_NAMES = ["Pratipada", "Dwitiya", "Tritiya", "Chaturthi", "Panchami", "Shashthi", "Saptami", "Ashtami", "Navami", "Dashami", "Ekadashi", "Dwadashi", "Trayodashi", "Chaturdashi", "Purnima", "Pratipada", "Dwitiya", "Tritiya", "Chaturthi", "Panchami", "Shashthi", "Saptami", "Ashtami", "Navami", "Dashami", "Ekadashi", "Dwadashi", "Trayodashi", "Chaturdashi", "Amavasya"]
+YOGA_NAMES = ["Vishkambha", "Priti", "Ayushman", "Saubhagya", "Shobhana", "Atiganda", "Sukarma", "Dhriti", "Shula", "Ganda", "Vriddhi", "Dhruva", "Vyaghata", "Harshana", "Vajra", "Siddhi", "Vyatipata", "Variyana", "Parigha", "Shiva", "Siddha", "Sadhya", "Shubha", "Shukla", "Brahma", "Indra", "Vaidhriti"]
+VARA_NAMES = ["Sunday (Ravivara)", "Monday (Somavara)", "Tuesday (Mangalavara)", "Wednesday (Budhavara)", "Thursday (Guruvara)", "Friday (Shukravara)", "Saturday (Shanivara)"]
+GRAHAS = [("Sun", swe.SUN), ("Moon", swe.MOON), ("Mars", swe.MARS), ("Mercury", swe.MERCURY), ("Jupiter", swe.JUPITER), ("Venus", swe.VENUS), ("Saturn", swe.SATURN)]
+NAK_SPAN = 360.0 / 27.0
+AYANAMSA_MODES = {"Lahiri": swe.SIDM_LAHIRI, "KP": swe.SIDM_KRISHNAMURTI, "Raman": swe.SIDM_RAMAN}
+
+
+def norm360(x):
+    return x % 360.0
+
+
+def nakshatra_of(abs_lon):
+    idx = int(norm360(abs_lon) // NAK_SPAN)
+    within = norm360(abs_lon) - idx * NAK_SPAN
+    pada = int(within // (NAK_SPAN / 4)) + 1
+    return {"index": idx, "name": NAKSHATRAS[idx], "pada": pada, "lord": VIM_ORDER[idx % 9], "within": within}
+
+
+def navamsa_sign(abs_lon):
+    # Exact port of kundli.js navamsaSign: movable -> start at the sign,
+    # fixed -> 9th from it, dual -> 5th from it.
+    sign = int(norm360(abs_lon) // 30)
+    part = int((norm360(abs_lon) % 30) // (30.0 / 9.0))
+    modality = sign % 3
+    if modality == 0:
+        start = sign
+    elif modality == 1:
+        start = (sign + 8) % 12
+    else:
+        start = (sign + 4) % 12
+    return (start + part) % 12
+
+
+def karana_of(elongation):
+    idx = int(norm360(elongation) // 6)
+    fixed = {0: "Kimstughna", 57: "Shakuni", 58: "Chatushpada", 59: "Naga"}
+    if idx in fixed:
+        return fixed[idx]
+    movable = ["Bava", "Balava", "Kaulava", "Taitila", "Gara", "Vanija", "Vishti"]
+    return movable[(idx - 1) % 7]
+
+
+def tropical_sun(jd):
+    return swe.calc_ut(jd, swe.SUN, swe.FLG_SWIEPH)[0][0]
+
+
+def dasha_end_jd(start_jd, years):
+    if years == 0:
+        return start_jd
+    start_sun = tropical_sun(start_jd)
+    frac = years % 1.0
+    target = norm360(start_sun + frac * 360.0)
+    approx_days = years * AVG_GREGORIAN_YEAR
+    seed = start_jd + approx_days - 0.001 if approx_days < 1.0 else start_jd + approx_days - min(30.0, approx_days / 4.0)
+    return swe.solcross_ut(target, seed)
+
+
+def dasha_start_jd(birth_jd, elapsed_years):
+    birth_sun = tropical_sun(birth_jd)
+    whole = math.floor(elapsed_years)
+    frac = elapsed_years - whole
+    anchor = birth_jd
+    for _ in range(whole):
+        anchor = swe.solcross_ut(birth_sun, anchor - AVG_GREGORIAN_YEAR - 1.0)
+    target = norm360(birth_sun - frac * 360.0)
+    seed = anchor - (frac * AVG_GREGORIAN_YEAR + 15.0)
+    return swe.solcross_ut(target, seed)
+
+
+def jd_to_date(jd, tz_minutes):
+    r = swe.revjul(jd + tz_minutes / 1440.0)
+    return f"{r[0]:04d}-{r[1]:02d}-{r[2]:02d}"
+
+
+def vimshottari(jd_ut, moon_abs, tz_minutes):
+    nak = nakshatra_of(moon_abs)
+    frac_elapsed = nak["within"] / NAK_SPAN
+    start_idx = VIM_ORDER.index(nak["lord"])
+    elapsed = frac_elapsed * VIM_YEARS[nak["lord"]]
+    md_start = dasha_start_jd(jd_ut, elapsed)
+    import time as _t
+    now_jd = _t.time() / 86400.0 + 2440587.5
+    mahadashas = []
+    for i in range(9):
+        lord = VIM_ORDER[(start_idx + i) % 9]
+        years = VIM_YEARS[lord]
+        md_end = dasha_end_jd(md_start, years)
+        ads = []
+        ad_start = md_start
+        remaining = years
+        for j in range(9):
+            ad_lord = VIM_ORDER[(VIM_ORDER.index(lord) + j) % 9]
+            ad_years = years * VIM_YEARS[ad_lord] / 120.0
+            if j == 8:
+                ad_end = md_end
+            else:
+                ad_end = dasha_end_jd(ad_start, ad_years)
+                if not (ad_start < ad_end < md_end):
+                    ad_end = ad_start + (md_end - ad_start) * (ad_years / remaining)
+            ads.append({"lord": ad_lord, "startDate": jd_to_date(ad_start, tz_minutes), "endDate": jd_to_date(ad_end, tz_minutes),
+                        "isCurrent": now_jd >= ad_start and now_jd < ad_end, "startJd": ad_start, "endJd": ad_end, "nominalYears": ad_years})
+            ad_start = ad_end
+            remaining -= ad_years
+        mahadashas.append({"lord": lord, "years": years, "startDate": jd_to_date(md_start, tz_minutes), "endDate": jd_to_date(md_end, tz_minutes),
+                           "isCurrent": now_jd >= md_start and now_jd < md_end, "startJd": md_start, "endJd": md_end, "antardashas": ads})
+        md_start = md_end
+    return {"startLord": nak["lord"], "balanceYears": VIM_YEARS[nak["lord"]] - elapsed, "mahadashas": mahadashas}
+
+
+# --- Ashtakavarga (port of site/js/advanced.js, PyJHora mirror) -----------
+ASHTAKA_DICT = {"0": [[1, 2, 4, 7, 8, 9, 10, 11], [3, 6, 10, 11], [1, 2, 4, 7, 8, 9, 10, 11], [3, 5, 6, 9, 10, 11, 12], [5, 6, 9, 11], [6, 7, 12], [1, 2, 4, 7, 8, 9, 10, 11], [3, 4, 6, 10, 11, 12]], "1": [[3, 6, 7, 8, 10, 11], [1, 3, 6, 7, 9, 10, 11], [2, 3, 5, 6, 10, 11], [1, 3, 4, 5, 7, 8, 10, 11], [1, 2, 4, 7, 8, 10, 11], [3, 4, 5, 7, 9, 10, 11], [3, 5, 6, 11], [3, 6, 10, 11]], "2": [[3, 5, 6, 10, 11], [3, 6, 11], [1, 2, 4, 7, 8, 10, 11], [3, 5, 6, 11], [6, 10, 11, 12], [6, 8, 11, 12], [1, 4, 7, 8, 9, 10, 11], [1, 3, 6, 10, 11]], "3": [[5, 6, 9, 11, 12], [2, 4, 6, 8, 10, 11], [1, 2, 4, 7, 8, 9, 10, 11], [1, 3, 5, 6, 9, 10, 11, 12], [6, 8, 11, 12], [1, 2, 3, 4, 5, 8, 9, 11], [1, 2, 4, 7, 8, 9, 10, 11], [1, 2, 4, 6, 8, 10, 11]], "4": [[1, 2, 3, 4, 7, 8, 9, 10, 11], [2, 5, 7, 9, 11], [1, 2, 4, 7, 8, 10, 11], [1, 2, 4, 5, 6, 9, 10, 11], [1, 2, 3, 4, 7, 8, 10, 11], [2, 5, 6, 9, 10, 11], [3, 5, 6, 12], [1, 2, 4, 5, 6, 7, 9, 10, 11]], "5": [[8, 11, 12], [1, 2, 3, 4, 5, 8, 9, 11, 12], [3, 4, 6, 9, 11, 12], [3, 5, 6, 9, 11], [5, 8, 9, 10, 11], [1, 2, 3, 4, 5, 8, 9, 10, 11], [3, 4, 5, 8, 9, 10, 11], [1, 2, 3, 4, 5, 8, 9, 11]], "6": [[1, 2, 4, 7, 8, 10, 11], [3, 6, 11], [3, 5, 6, 10, 11, 12], [6, 8, 9, 10, 11, 12], [5, 6, 11, 12], [6, 11, 12], [3, 5, 6, 11], [1, 3, 4, 6, 10, 11]], "7": [[3, 4, 6, 10, 11, 12], [3, 6, 10, 11, 12], [1, 3, 6, 10, 11], [1, 2, 4, 6, 8, 10, 11], [1, 2, 4, 5, 6, 7, 9, 10, 11], [1, 2, 3, 4, 5, 8, 9], [1, 3, 4, 6, 10, 11], [3, 6, 10, 11]]}
+
+
+def compute_ashtakavarga(signs8, lagna_sign):
+    """signs8: signs of [Sun..Saturn, Rahu]; returns {bav, sav, savTotal}."""
+    import copy
+    d = copy.deepcopy(ASHTAKA_DICT)
+    def add(row, v):
+        if v not in row:
+            row.append(v); row.sort()
+    def rem(row, v):
+        if v in row:
+            row.remove(v)
+    add(d["1"][1], 9); rem(d["1"][2], 9); add(d["1"][4], 2); rem(d["1"][4], 12); add(d["5"][2], 4); rem(d["5"][2], 5)
+    p2h = {i: signs8[i] for i in range(8)}
+    bav = [[0] * 12 for _ in range(8)]
+    for p in range(8):
+        for op in range(8):
+            pr = lagna_sign if op == 7 else p2h[op]
+            for o in d[str(p)][op]:
+                bav[p][(o - 1 + pr) % 12] += 1
+    sav = [sum(bav[r][c] for r in range(7)) for c in range(12)]
+    return {"bav": bav, "sav": sav, "savTotal": sum(sav)}
+
+
+def pratyantars(ad, tz_minutes):
+    import time as _t
+    now_jd = _t.time() / 86400.0 + 2440587.5
+    out = []
+    start = ad["startJd"]
+    remaining = ad["nominalYears"]
+    start_idx = VIM_ORDER.index(ad["lord"])
+    for j in range(9):
+        lord = VIM_ORDER[(start_idx + j) % 9]
+        yrs = ad["nominalYears"] * VIM_YEARS[lord] / 120.0
+        if j == 8:
+            end = ad["endJd"]
+        else:
+            end = dasha_end_jd(start, yrs)
+            if not (start < end < ad["endJd"]):
+                end = start + (ad["endJd"] - start) * (yrs / remaining)
+        out.append({"lord": lord, "startDate": jd_to_date(start, tz_minutes), "endDate": jd_to_date(end, tz_minutes),
+                    "isCurrent": now_jd >= start and now_jd < end})
+        start = end
+        remaining -= yrs
+    return out
+
+
+class KundliRequest(BaseModel):
+    dob: str  # "YYYY-MM-DD"
+    tob: str  # "HH:MM"
+    approximateTime: bool = False
+    lat: float
+    lon: float
+    tz: str  # IANA name, e.g. "Asia/Kolkata"
+    ayanamsa: str = "Lahiri"  # "Lahiri" | "KP" | "Raman"
+    node: str = "Mean"  # "Mean" | "True"
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
+
+@app.post("/api/kundli")
+def kundli(req: KundliRequest):
+    y, mo, d = (int(x) for x in req.dob.split("-"))
+    hh, mm = (int(x) for x in req.tob.split(":"))
+    if req.approximateTime:
+        hh, mm = 12, 0
+    tzinfo = ZoneInfo(req.tz)
+    # UTC offset (minutes) at the birth moment, via the IANA database.
+    from datetime import datetime
+    offset = datetime(y, mo, d, hh, mm, tzinfo=tzinfo).utcoffset()
+    tz_minutes = int(offset.total_seconds() // 60)
+    utc_hour = hh + mm / 60.0 - tz_minutes / 60.0
+    jd_ut = swe.julday(y, mo, d, utc_hour)
+
+    mode = AYANAMSA_MODES.get(req.ayanamsa, swe.SIDM_LAHIRI)
+    swe.set_sid_mode(mode)
+    ayanamsa_value = swe.get_ayanamsa_ut(jd_ut)
+
+    node_body = swe.TRUE_NODE if req.node == "True" else swe.MEAN_NODE
+    grahas = []
+    for name, body in GRAHAS:
+        r = swe.calc_ut(jd_ut, body, FLAGS)
+        grahas.append((name, norm360(r[0][0]), r[0][3] < 0))
+    r = swe.calc_ut(jd_ut, node_body, FLAGS)
+    rahu_abs = norm360(r[0][0])
+    grahas.append(("Rahu", rahu_abs, True))
+    grahas.append(("Ketu", norm360(rahu_abs + 180.0), True))
+
+    cusps, ascmc = swe.houses_ex(jd_ut, req.lat, req.lon, b"W")
+    lagna_abs = norm360(ascmc[0] - ayanamsa_value)
+    lagna_sign = int(lagna_abs // 30)
+
+    def graha_obj(name, abs_lon, retro):
+        sign = int(abs_lon // 30)
+        deg = abs_lon % 30
+        return {"name": name, "abs": abs_lon, "sign": sign, "signName": SIGNS[sign], "degree": deg,
+                "nakshatra": nakshatra_of(abs_lon), "retrograde": retro,
+                "d9Sign": navamsa_sign(abs_lon), "d9SignName": SIGNS[navamsa_sign(abs_lon)],
+                "house": ((sign - lagna_sign) % 12) + 1,
+                "boundaryDist": min(deg, 30 - deg)}
+
+    graha_objs = [graha_obj(n, a, rt) for (n, a, rt) in grahas]
+    lagna_obj = graha_obj("Lagna", lagna_abs, False)
+    moon = next(g for g in graha_objs if g["name"] == "Moon")
+    sun = next(g for g in graha_objs if g["name"] == "Sun")
+
+    elong = norm360(moon["abs"] - sun["abs"])
+    tithi_idx = int(elong // 12)
+    yoga_idx = int(norm360(sun["abs"] + moon["abs"]) // NAK_SPAN)
+    vara_idx = date(y, mo, d).weekday()  # Monday=0
+    vara_name = VARA_NAMES[(vara_idx + 1) % 7]
+    panchanga = {
+        "tithi": {"number": tithi_idx + 1, "name": TITHI_NAMES[tithi_idx], "paksha": "Shukla" if tithi_idx < 15 else "Krishna"},
+        "yoga": {"number": yoga_idx + 1, "name": YOGA_NAMES[yoga_idx]},
+        "karana": {"name": karana_of(elong)},
+        "vara": {"index": (vara_idx + 1) % 7, "name": vara_name},
+        "nakshatra": moon["nakshatra"],
+    }
+    dashas = vimshottari(jd_ut, moon["abs"], tz_minutes)
+    for md in dashas["mahadashas"]:
+        for ad in md["antardashas"]:
+            ad["pratyantardashas"] = pratyantars(ad, tz_minutes)
+    signs8 = [next(g for g in graha_objs if g["name"] == n)["sign"] for n in ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu"]]
+    ashtakavarga = compute_ashtakavarga(signs8, lagna_sign)
+
+    sandhi = [g["name"] for g in graha_objs if g["boundaryDist"] < 1]
+    sandhi_alert = {"active": len(sandhi) > 0, "grahas": sandhi,
+                    "moon": moon["boundaryDist"] < 1,
+                    "message": ("Near a sign edge (Sandhi): " + ", ".join(sandhi)) if sandhi else ""}
+
+    def chart_view(varga):
+        if varga == "D1":
+            return {"lagnaSign": lagna_sign, "planets": [{"name": g["name"], "sign": g["sign"], "degree": g["degree"], "house": g["house"], "retrograde": g["retrograde"]} for g in graha_objs]}
+        return {"lagnaSign": lagna_obj["d9Sign"], "planets": [{"name": g["name"], "sign": g["d9Sign"], "degree": g["degree"], "house": ((g["d9Sign"] - lagna_obj["d9Sign"]) % 12) + 1, "retrograde": g["retrograde"]} for g in graha_objs]}
+
+    chart = {
+        "jdUt": jd_ut, "ayanamsa": ayanamsa_value,
+        "lagna": {**lagna_obj, "name": "Lagna"},
+        "grahas": graha_objs, "panchanga": panchanga, "vimshottari": dashas,
+        "moonBoundary": moon["boundaryDist"] < 0.05,
+        "settings": {"ayanamsaName": req.ayanamsa, "nodeConvention": f"{req.node} node", "engine": "Swiss Ephemeris (pyswisseph) via PyJHora-mirrored conventions"},
+        "input": {"year": y, "month": mo, "day": d, "hour": hh, "minute": mm, "tzOffsetMinutes": tz_minutes, "lat": req.lat, "lon": req.lon, "nodeType": req.node.lower()},
+    }
+    return {
+        "source": "api",
+        "panchang": panchanga,
+        "D1": chart_view("D1"),
+        "D9": chart_view("D9"),
+        "dashas": dashas,
+        "ayanamsaValue": ayanamsa_value,
+        "sandhiAlert": sandhi_alert,
+        "ashtakavarga": ashtakavarga,
+        "SAV": ashtakavarga["sav"],
+        "chart": chart,
+    }
+
+
+# --- Milan mirror (cross-check only; the site computes on-device first) ---
+from api.milan import gun_milan as _gun_milan, sidereal_moon as _sidereal_moon
+
+
+class PersonInput(BaseModel):
+    dob: str  # "YYYY-MM-DD"
+    tob: str  # "HH:MM"
+    tzOffsetMinutes: int = 330
+
+
+class MilanRequest(BaseModel):
+    girl: PersonInput
+    boy: PersonInput
+
+
+@app.post("/api/milan")
+def milan(req: MilanRequest):
+    def moon_of(p: PersonInput):
+        y, mo, d = (int(x) for x in p.dob.split("-"))
+        hh, mm = (int(x) for x in p.tob.split(":"))
+        return _sidereal_moon(y, mo, d, hh, mm, p.tzOffsetMinutes)
+    result = _gun_milan(moon_of(req.girl), moon_of(req.boy))
+    result["source"] = "api-mirror"
+    return result

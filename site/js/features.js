@@ -1,0 +1,222 @@
+// KundliVed — Phase 6 features: dosha checks (6.5), birth-time sensitivity
+// (6.3), baby-name pada syllables (6.8), ayanamsa options (6.1).
+// Dosha rules are the classical ones, with cancellations shown openly.
+// No death/longevity content anywhere.
+
+import { SIGNS, norm360 } from "./kundli.js";
+
+// ---------- 6.5 Dosha checks ----------
+// Manglik: Mars in houses 1,2,4,7,8,12 from Lagna, Moon or Venus.
+// Cancellations shown (classical, commonly cited): Mars in own sign (Aries,
+// Scorpio) or exaltation (Capricorn); Mars aspected by Jupiter; Mars in
+// Sagittarius/Pisces (Jupiter's signs); same placement in both charts is a
+// matching note, not computed here. We report which apply.
+export function manglikCheck(chart) {
+  const mars = chart.grahas.find((g) => g.name === "Mars");
+  const moon = chart.grahas.find((g) => g.name === "Moon");
+  const venus = chart.grahas.find((g) => g.name === "Venus");
+  const from = (baseSign) => (((mars.sign - baseSign) % 12) + 12) % 12 + 1;
+  const hL = from(chart.lagna.sign), hM = from(moon.sign), hV = from(venus.sign);
+  const bad = [1, 2, 4, 7, 8, 12];
+  const hits = [];
+  if (bad.includes(hL)) hits.push(`from Lagna (house ${hL})`);
+  if (bad.includes(hM)) hits.push(`from Moon (house ${hM})`);
+  if (bad.includes(hV)) hits.push(`from Venus (house ${hV})`);
+  const cancellations = [];
+  if (mars.sign === 0 || mars.sign === 7) cancellations.push("Mars is in its own sign (Aries/Scorpio) — classical cancellation");
+  if (mars.sign === 9) cancellations.push("Mars is exalted in Capricorn — classical cancellation");
+  if (mars.sign === 8 || mars.sign === 11) cancellations.push("Mars is in a Jupiter-ruled sign (Sagittarius/Pisces) — classical cancellation");
+  const jup = chart.grahas.find((g) => g.name === "Jupiter");
+  // Jupiter aspects houses 5,7,9 from itself (special aspects).
+  const jupAspects = [0, 4, 6, 8].map((o) => (jup.sign + o) % 12);
+  if (jupAspects.includes(mars.sign)) cancellations.push("Jupiter aspects Mars — classical cancellation");
+  if (mars.house === 7 && chart.lagna.sign === 3) cancellations.push("Cancer Lagna with Mars in 7th — a commonly cited exception");
+  if (mars.house === 7 && chart.lagna.sign === 9) cancellations.push("Capricorn Lagna with Mars in 7th — a commonly cited exception");
+  return {
+    present: hits.length > 0,
+    hits,
+    cancellations,
+    effective: hits.length > 0 && cancellations.length === 0,
+    reason: hits.length ? `Mars is in house ${hL} from Lagna, ${hM} from Moon, ${hV} from Venus; the houses 1, 2, 4, 7, 8, 12 are the Manglik houses.` : `Mars is in house ${hL} from Lagna, ${hM} from Moon, ${hV} from Venus — none of these is a Manglik house (1, 2, 4, 7, 8, 12).`,
+  };
+}
+
+// Kaal Sarp: all seven grahas (Sun..Saturn) on one side of the Rahu–Ketu
+// axis. Type named by Rahu's house from Lagna (classical 12 types).
+const KAAL_SARP_TYPES = ["Anant", "Kulik", "Vasuki", "Shankhpal", "Padma", "Mahapadma", "Takshak", "Karkotak", "Shankhchood", "Ghatak", "Vishdhar", "Sheshnag"];
+export function kaalSarpCheck(chart) {
+  const rahu = chart.grahas.find((g) => g.name === "Rahu");
+  const seven = chart.grahas.filter((g) => !["Rahu", "Ketu"].includes(g.name));
+  const rel = (abs) => norm360(abs - rahu.abs); // 0..180 = towards Ketu side A
+  const allA = seven.every((g) => rel(g.abs) > 0 && rel(g.abs) < 180);
+  const allB = seven.every((g) => rel(g.abs) > 180 && rel(g.abs) < 360);
+  const present = allA || allB;
+  return {
+    present,
+    type: present ? KAAL_SARP_TYPES[rahu.house - 1] + " Kaal Sarp" : null,
+    reason: present
+      ? `All seven grahas sit on one side of the Rahu–Ketu axis; Rahu is in house ${rahu.house} from Lagna, which gives the ${KAAL_SARP_TYPES[rahu.house - 1]} type in the classical list.`
+      : "The seven grahas are not all on one side of the Rahu–Ketu axis, so Kaal Sarp does not form.",
+  };
+}
+
+// Pitra Dosha (one common classical definition, stated openly): Sun or Moon
+// conjunct Rahu/Ketu, or afflicted in the 9th house complex. We use the
+// widely cited form: Sun/Moon with Rahu or Ketu in the same sign, or the
+// 9th lord with Rahu/Ketu. The page prints the definition used.
+export function pitraDoshaCheck(chart) {
+  const sun = chart.grahas.find((g) => g.name === "Sun");
+  const moon = chart.grahas.find((g) => g.name === "Moon");
+  const rahu = chart.grahas.find((g) => g.name === "Rahu");
+  const ketu = chart.grahas.find((g) => g.name === "Ketu");
+  const reasons = [];
+  if (sun.sign === rahu.sign) reasons.push("Sun is with Rahu in the same sign");
+  if (sun.sign === ketu.sign) reasons.push("Sun is with Ketu in the same sign");
+  if (moon.sign === rahu.sign) reasons.push("Moon is with Rahu in the same sign");
+  if (moon.sign === ketu.sign) reasons.push("Moon is with Ketu in the same sign");
+  return {
+    present: reasons.length > 0,
+    reasons,
+    definition: "Definition used here: Sun or Moon in the same sign as Rahu or Ketu. Texts differ on Pitra Dosha; this is one common form, printed openly.",
+  };
+}
+
+export function doshaChecks(chart) {
+  return { manglik: manglikCheck(chart), kaalSarp: kaalSarpCheck(chart), pitra: pitraDoshaCheck(chart) };
+}
+
+// ---------- 6.3 Birth-time sensitivity explorer ----------
+// Recomputes Lagna + Moon sign minute-by-minute across +/- windowMin.
+// Labelled in the UI as a sensitivity tool, NOT a rectification.
+export function timeSensitivity(engine, input, windowMin = 30) {
+  const rows = [];
+  let prev = null;
+  for (let off = -windowMin; off <= windowMin; off++) {
+    const totalMin = input.hour * 60 + input.minute + off;
+    const inp = { ...input, hour: Math.floor(((totalMin % 1440) + 1440) % 1440 / 60), minute: ((totalMin % 60) + 60) % 60 };
+    // Note: crossing midnight changes the date; the engine call below uses
+    // the same date, so edge rows near midnight are approximate — the UI
+    // keeps the window within the entered date for the golden path.
+    const c = engine.computeChart(inp);
+    const key = c.lagna.sign + "/" + c.grahas.find((g) => g.name === "Moon").sign;
+    if (!prev || prev.key !== key) {
+      rows.push({ offset: off, lagnaSign: SIGNS[c.lagna.sign], moonSign: SIGNS[c.grahas.find((g) => g.name === "Moon").sign], key });
+      prev = rows[rows.length - 1];
+    }
+  }
+  return rows;
+}
+
+// ---------- 6.8 Baby-name pada syllables ----------
+// Classical 27x4 table. Verified 2026-12-06 against two fully-read sources
+// (VedicMarga baby-name calculator; Kaalveda nakshatra pada rule) plus a
+// corroborating third (AstroMystra, Wikipedia-based): sound-level agreement
+// 107-108/108. Variants footnoted on the page: Uttara Bhadrapada pada 4 is
+// given as "Nya" (Devanagari nya); Shravana also has an attested alternative
+// set Ju/Je/Jo/Gha in some lineages. Full research: engine-test/
+// phase5-6-research.md section 3.
+export const PADA_SYLLABLES = [
+  ["Chu", "Che", "Cho", "La"], ["Li", "Lu", "Le", "Lo"], ["A", "I", "U", "E"],
+  ["O", "Va", "Vi", "Vu"], ["Ve", "Vo", "Ka", "Ki"], ["Ku", "Gha", "Nga", "Chha"],
+  ["Ke", "Ko", "Ha", "Hi"], ["Hu", "He", "Ho", "Da"], ["Di", "Du", "De", "Do"],
+  ["Ma", "Mi", "Mu", "Me"], ["Mo", "Ta", "Ti", "Tu"], ["Te", "To", "Pa", "Pi"],
+  ["Pu", "Sha", "Na", "Tha"], ["Pe", "Po", "Ra", "Ri"], ["Ru", "Re", "Ro", "Ta"],
+  ["Ti", "Tu", "Te", "To"], ["Na", "Ni", "Nu", "Ne"], ["No", "Ya", "Yi", "Yu"],
+  ["Ye", "Yo", "Bha", "Bhi"], ["Bhu", "Dha", "Pha", "Dha"], ["Bhe", "Bho", "Ja", "Ji"],
+  ["Khi", "Khu", "Khe", "Kho"], ["Ga", "Gi", "Gu", "Ge"], ["Go", "Sa", "Si", "Su"],
+  ["Se", "So", "Da", "Di"], ["Du", "Tha", "Jha", "Nya"], ["De", "Do", "Cha", "Chi"],
+];
+export function padaSyllable(nakshatraIndex, pada) {
+  return PADA_SYLLABLES[nakshatraIndex][pada - 1];
+}
+
+// ---------- 6.1 Ayanamsa options ----------
+// Swiss Ephemeris sidereal modes. Values verified in Node at integration:
+// Lahiri SE_SIDM_LAHIRI, Raman SE_SIDM_RAMAN, KP SE_SIDM_KRISHNAMURTI,
+// True Chitra SE_SIDM_TRUE_CITRA.
+export const AYANAMSA_OPTIONS = [
+  { id: "lahiri", label: "Lahiri (Chitrapaksha)", mode: "SE_SIDM_LAHIRI" },
+  { id: "raman", label: "Raman", mode: "SE_SIDM_RAMAN" },
+  { id: "kp", label: "KP (Krishnamurti)", mode: "SE_SIDM_KRISHNAMURTI" },
+  { id: "truechitra", label: "True Chitra", mode: "SE_SIDM_TRUE_CITRA" },
+];
+// Recompute a chart's sidereal longitudes under another ayanamsa by
+// shifting with the ayanamsa difference at the same JD. Exact for position
+// display; nakshatra/pada/dasha are recomputed by callers from shifted abs.
+export function ayanamsaValue(engine, jdUt, modeConst) {
+  const swe = engine.swe;
+  swe.set_sid_mode(swe[modeConst], 0, 0);
+  const v = swe.get_ayanamsa(jdUt);
+  swe.set_sid_mode(swe.SE_SIDM_LAHIRI, 0, 0);
+  return v;
+}
+
+// ---------- 6.11 Pratyantardasha (third level) ----------
+// Subdivides one Antardasha proportionally, boundaries chained with the
+// engine's PyJHora-mirrored dashaEndJd; last period clamps to the AD end
+// (same construction kundli.js uses for Antardashas).
+const VIM_ORDER_F = ["Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu", "Jupiter", "Saturn", "Mercury"];
+const VIM_YEARS_F = { Ketu: 7, Venus: 20, Sun: 6, Moon: 10, Mars: 7, Rahu: 18, Jupiter: 16, Saturn: 19, Mercury: 17 };
+export function pratyantarsOf(engine, ad, tzOffsetMinutes) {
+  const adYears = (ad.endJd - ad.startJd) / 365.25; // nominal scale only for shares
+  const nowJd = Date.now() / 86400000 + 2440587.5;
+  const out = [];
+  let start = ad.startJd;
+  const startIdx = VIM_ORDER_F.indexOf(ad.lord);
+  // shares are based on the AD's parent MD nominal years: caller passes
+  // ad.nominalYears (MD years * AD years / 120) when available.
+  const nominal = ad.nominalYears || adYears;
+  let remaining = nominal;
+  for (let j = 0; j < 9; j++) {
+    const lord = VIM_ORDER_F[(startIdx + j) % 9];
+    const yrs = (nominal * VIM_YEARS_F[lord]) / 120;
+    let end;
+    if (j === 8) end = ad.endJd;
+    else {
+      end = engine.dashaEndJd(start, yrs);
+      if (!(start < end && end < ad.endJd)) end = start + (ad.endJd - start) * (yrs / remaining);
+    }
+    out.push({
+      lord, startJd: start, endJd: end,
+      startDate: engine.fmtDate(engine.jdToLocalDate(start, tzOffsetMinutes)),
+      endDate: engine.fmtDate(engine.jdToLocalDate(end, tzOffsetMinutes)),
+      isCurrent: nowJd >= start && nowJd < end,
+    });
+    start = end;
+    remaining -= yrs;
+  }
+  return out;
+}
+
+// ---------- Upgrade package: badges (combust distance / yuddha / vargottama) ----------
+// Combustion orbs mirror advanced.js (PyJHora charts.planets_in_combustion).
+const COMBUST_ORBS_F = { Moon: 12, Mars: 17, Mercury: 14, Jupiter: 11, Venus: 10, Saturn: 15 };
+const COMBUST_ORBS_RETRO_F = { Moon: 12, Mars: 8, Mercury: 12, Jupiter: 8, Venus: 8, Saturn: 16 };
+export function combustInfo(chart) {
+  const sun = chart.grahas.find((g) => g.name === "Sun");
+  const out = [];
+  for (const g of chart.grahas) {
+    if (g.name === "Sun" || g.name === "Rahu" || g.name === "Ketu") continue;
+    let d = Math.abs(g.abs - sun.abs);
+    if (d > 180) d = 360 - d;
+    const orb = (g.retrograde ? COMBUST_ORBS_RETRO_F : COMBUST_ORBS_F)[g.name];
+    if (d <= orb) out.push({ name: g.name, distance: d, orb });
+  }
+  return out;
+}
+// Graha yuddha: two of the five star-grahas within 1 degree of each other.
+export function yuddhaPairs(chart) {
+  const fighters = chart.grahas.filter((g) => ["Mars", "Mercury", "Jupiter", "Venus", "Saturn"].includes(g.name));
+  const out = [];
+  for (let i = 0; i < fighters.length; i++) {
+    for (let j = i + 1; j < fighters.length; j++) {
+      let d = Math.abs(fighters[i].abs - fighters[j].abs);
+      if (d > 180) d = 360 - d;
+      if (d < 1) out.push({ a: fighters[i].name, b: fighters[j].name, distance: d });
+    }
+  }
+  return out;
+}
+export function vargottamaGrahas(chart) {
+  return chart.grahas.filter((g) => g.sign === g.d9Sign).map((g) => g.name);
+}

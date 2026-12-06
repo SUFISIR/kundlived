@@ -55,8 +55,51 @@ Full plan: `~/workspace/your_files/kundli-website-roadmap-all-in-one/kundli-webs
 - Benchmark: `~/workspace/research_notes/kundli-github-upgrade-20261206/benchmark-results.md`
 - PyJHora venv: `~/workspace/research_notes/kundli-github-upgrade-20261206/venv`
 
-## Next steps (owner account actions, not done here)
+## Status (2026-12-06, after the owner's "Do all now")
 
-1. Create the GitHub repo and push this workspace.
-2. Create the Cloudflare Pages project linked to the repo.
-3. ~~Give the final site name (Decision 1)~~ — DONE 2026-12-06: **KundliVed**. Free Cloudflare subdomain first.
+- GitHub repo: **https://github.com/SUFISIR/kundlived** (public, pushed).
+- Cloudflare Pages project `kundlived` exists; the Git connection needs
+  one owner dashboard step (install the Cloudflare Pages GitHub App) —
+  exact clicks in `DEPLOY.md`. Until then the site is deploy-ready but
+  not yet serving.
+- Phases 0–5 complete (gates: 21/21, 58/58, 70/70, plus 57 Phase 3/5/6
+  checks and 26 headless-browser checks). See `FINAL-REPORT.md`.
+
+## Phase 6 — Power features (owner-added 2026-12-06, all built)
+
+1. Ayanamsa options: Lahiri (default), Raman, KP, True Chitra — the
+   transparency strip shows the chosen ayanamsa + value.
+2. Kundli comparison tool (other software's degrees vs ours, with the
+   likely cause per difference).
+3. Birth-time sensitivity explorer (±30 min table + ±15 min slider).
+4. Daily Panchanga page (sunrise-based, with Rahu Kaal).
+5. Dosha checks: Manglik (with cancellations), Kaal Sarp (typed),
+   Pitra Dosha (definition printed).
+6. Sade Sati / Dhaiya calculator from Saturn's actual transits.
+7. Daily rashifal for all 12 Moon signs from the day's transits.
+8. Baby-name pada syllables (27×4, two-source verified).
+9. Share link (`#chart=` hash, inputs only; name only if typed).
+10. PWA (manifest + service worker; fully offline after first load).
+11. Deep dasha: pratyantardasha level + plain-language note per
+    Mahadasha lord.
+12. Long printable report (all sections in the print folio layout).
+13. Classical remedies per the chart's weakest Shadbala graha
+    (mantra/dana/vrat only — no gemstones, no products).
+14. Two-chart deep comparison beyond the Gun Milan score.
+
+## Upgrade package — Phase 2 & 3 spec (applied 2026-12-06)
+
+- Live Backend: `api/` FastAPI service (POST /api/kundli scoped to core
+  ephemeris + SAV + Panchang + 3-level Vimshottari; POST /api/milan as
+  a cross-check mirror only), `render.yaml` for Render free tier,
+  verified 18/18 against `qa/golden-chart.json` and both Milan pairs.
+- Frontend: instant on-device result + async cloud cross-check with a
+  hard 0.01° reconciliation tolerance and three audit-note states
+  (matched ✓ / unavailable-or-sleeping / real delta flagged);
+  Open-Meteo geocoding appended to the built-in city list; badges for
+  combust (with Sun distance), graha yuddha and vargottama; chart
+  switcher D1 | D9 | Moon | Sun; SAV Bindus overlay; dasha progress
+  bar. `KUNDLI_API_URL` in `site/js/app.js` stays empty until the
+  owner creates the Render service and supplies its URL.
+- Left out (judgment rule): Muhurta (could not be verified) — see
+  FINAL-REPORT.md "Left out — and why".

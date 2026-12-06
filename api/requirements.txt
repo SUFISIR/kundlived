@@ -1,0 +1,4 @@
+fastapi==0.115.6
+uvicorn==0.34.0
+pyswisseph==2.10.3.2
+PyJHora==5.0.6

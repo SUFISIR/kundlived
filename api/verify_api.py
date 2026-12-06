@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""
+KundliVed API verification — run against a locally running server:
+  uvicorn api.main:app --port 8937 --no-access-log   (in another shell)
+  python3 api/verify_api.py [base_url]
+
+Checks POST /api/kundli for the golden chart against qa/golden-chart.json
+(positions within 0.01 deg, SAV exact, dasha dates exact) and POST
+/api/milan against the two reference pairs from engine-test/gun_milan.py.
+"""
+import json
+import sys
+import urllib.request
+
+BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8937"
+
+
+def post(path, payload):
+    req = urllib.request.Request(BASE + path, data=json.dumps(payload).encode(),
+                                 headers={"Content-Type": "application/json"}, method="POST")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.loads(r.read())
+
+
+def main():
+    golden = json.load(open("qa/golden-chart.json"))
+    passed = failed = 0
+
+    def ok(name, cond, extra=""):
+        nonlocal passed, failed
+        if cond:
+            passed += 1
+            print("PASS", name)
+        else:
+            failed += 1
+            print("FAIL", name, extra)
+
+    r = post("/api/kundli", {"dob": "1996-05-29", "tob": "16:59", "approximateTime": False,
+                             "lat": 29.1492, "lon": 75.7217, "tz": "Asia/Kolkata",
+                             "ayanamsa": "Lahiri", "node": "Mean"})
+    ok("ayanamsa within 0.01", abs(r["ayanamsaValue"] - golden["settings"]["ayanamsa_value_deg"]) <= 0.01,
+       str(r["ayanamsaValue"]))
+    sign_idx = {s: i for i, s in enumerate(["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"])}
+    planets = {p["name"]: p for p in r["D1"]["planets"]}
+    for name, ref in golden["d1_positions"].items():
+        if not isinstance(ref, dict):
+            continue
+        if name == "Lagna":
+            got_sign, got_deg = r["chart"]["lagna"]["sign"], r["chart"]["lagna"]["degree"]
+        else:
+            got_sign, got_deg = planets[name]["sign"], planets[name]["degree"]
+        ok(f"{name} position within 0.01 deg",
+           got_sign == sign_idx[ref["sign"]] and abs(got_deg - ref["degree"]) <= 0.01,
+           f"got sign {got_sign} deg {got_deg:.4f}, want {ref['sign']} {ref['degree']}")
+    ok("SAV exact", r["SAV"] == golden["ashtakavarga_sav"]["row"], str(r["SAV"]))
+    cur_md = next(m for m in r["dashas"]["mahadashas"] if m["isCurrent"])
+    cur_ad = next(a for a in cur_md["antardashas"] if a["isCurrent"])
+    ref_ad = golden["vimshottari"]["jupiter_venus_antardasha"]
+    ok("current period is Jupiter-Venus", cur_md["lord"] == "Jupiter" and cur_ad["lord"] == "Venus")
+    ok("Jupiter-Venus dates exact", cur_ad["startDate"] == ref_ad["start"] and cur_ad["endDate"] == ref_ad["end"],
+       f"{cur_ad['startDate']}..{cur_ad['endDate']}")
+    ok("pratyantardashas present (9 in current AD)", len(cur_ad["pratyantardashas"]) == 9)
+    ok("sandhi alert fires for golden Moon", r["sandhiAlert"]["active"] and r["sandhiAlert"]["moon"])
+
+    m1 = post("/api/milan", {"girl": {"dob": "1995-08-15", "tob": "10:30", "tzOffsetMinutes": 330},
+                             "boy": {"dob": "1996-05-29", "tob": "16:59", "tzOffsetMinutes": 330}})
+    ok("milan Pair A = 19.5", m1["total"] == 19.5, str(m1["total"]))
+    m2 = post("/api/milan", {"girl": {"dob": "2000-01-01", "tob": "12:00", "tzOffsetMinutes": 330},
+                             "boy": {"dob": "1998-02-14", "tob": "08:15", "tzOffsetMinutes": 330}})
+    ok("milan Pair B = 26.5", m2["total"] == 26.5, str(m2["total"]))
+
+    print(f"\n== API verify: {passed} passed, {failed} failed ==")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

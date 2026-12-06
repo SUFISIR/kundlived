@@ -46,8 +46,8 @@ export const VIMSHOTTARI = [
   { name: "Saturn", years: 19 },
   { name: "Mercury", years: 17 },
 ];
-const VIM_YEARS = Object.fromEntries(VIMSHOTTARI.map((v) => [v.name, v.years]));
-const VIM_ORDER = VIMSHOTTARI.map((v) => v.name);
+export const VIM_YEARS = Object.fromEntries(VIMSHOTTARI.map((v) => [v.name, v.years]));
+export const VIM_ORDER = VIMSHOTTARI.map((v) => v.name);
 
 export const TITHI_NAMES = [
   "Pratipada", "Dwitiya", "Tritiya", "Chaturthi", "Panchami", "Shashthi",
@@ -81,6 +81,8 @@ const GRAHAS = [
   { name: "Jupiter", abbr: "Ju", body: "SE_JUPITER" },
   { name: "Venus", abbr: "Ve", body: "SE_VENUS" },
   { name: "Saturn", abbr: "Sa", body: "SE_SATURN" },
+  // Rahu's body is chosen per chart from input.nodeType ("mean" default,
+  // "true" when the visitor flips the node toggle on the page).
   { name: "Rahu", abbr: "Ra", body: "SE_MEAN_NODE" },
 ];
 
@@ -190,6 +192,7 @@ export async function createKundliEngine() {
    */
   function computeChart(input) {
     const { year, month, day, hour, minute, tzOffsetMinutes, lat, lon } = input;
+    const nodeType = input.nodeType === "true" ? "true" : "mean";
     // Local -> UTC via epoch arithmetic (handles day/month rollover).
     const utcMs = Date.UTC(year, month - 1, day, hour, minute) - tzOffsetMinutes * 60000;
     const u = new Date(utcMs);
@@ -203,7 +206,10 @@ export async function createKundliEngine() {
     // --- Positions -------------------------------------------------------
     const grahas = [];
     for (const g of GRAHAS) {
-      const r = swe.calc_ut(jdUt, swe[g.body], FLAGS);
+      const body = g.name === "Rahu"
+        ? (nodeType === "true" ? "SE_TRUE_NODE" : "SE_MEAN_NODE")
+        : g.body;
+      const r = swe.calc_ut(jdUt, swe[body], FLAGS);
       const abs = norm360(r[0]);
       grahas.push(makeGraha(g.name, g.abbr, abs, r[3] < 0));
     }
@@ -325,11 +331,14 @@ export async function createKundliEngine() {
       moonBoundary,
       settings: {
         ayanamsaName: "Lahiri",
-        nodeConvention: "Mean node",
+        nodeConvention: nodeType === "true" ? "True node" : "Mean node",
         engine: "Swiss Ephemeris",
       },
     };
   }
 
-  return { computeChart, swe };
+  // dashaEndJd / dashaStartJd / jdToLocalDate / fmtDate are exposed for
+  // the Phase 2 layer (advanced.js: Ashtottari + Narayana), which uses
+  // the same PyJHora true-tropical-year boundary method.
+  return { computeChart, swe, FLAGS, dashaEndJd, dashaStartJd, jdToLocalDate, fmtDate };
 }
