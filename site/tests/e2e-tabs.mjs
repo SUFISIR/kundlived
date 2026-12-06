@@ -255,6 +255,12 @@ try {
     (await vis("#astro")) === true &&
     (await ev(`document.querySelectorAll('#acgMap svg line, #acgMap svg path').length`)) > 20 &&
     (await ev(`document.getElementById('astroProfileText').textContent`)).includes("29/5/1996"));
+  await click('[data-view="method"]');
+  await ev(`(() => { document.getElementById('numDate').value = '1996-05-29'; document.getElementById('numBtn').click(); })()`);
+  log("Stage J: guides render (palm guide + numerology Moolank 2 / Bhagyank 5)",
+    (await ev(`document.querySelector('#palmGuide svg') !== null`)) === true &&
+    (await ev(`document.getElementById('numResult').textContent`)).includes("Moolank (driver) = 2") &&
+    (await ev(`document.getElementById('numResult').textContent`)).includes("Bhagyank (destiny) = 5"));
   await click('[data-view="calculator"]');
   await click('[data-rtab="core"]');
   await click('[data-view="daily"]');

@@ -19,6 +19,7 @@ import { dayTimings, taraBala, chandraBala, bhadraWindows, panchakaPeriod, panch
 import { nextEclipses, solarUpagrahas, timeUpagrahas, specialLagnas, sahams, avasthas } from "./skypack.js";
 import { lkPlacements, lkStatus, lkRin, lkCyclePeriods } from "./lalkitab.js";
 import { acgData, COAST, lifeWeather } from "./visuals.js";
+import { loShu, LO_SHU_LAYOUT } from "./numerology.js";
 import { computeMidpoints, computeBNN, computeSynastry, computeComposite } from "./systems.js";
 import { doshaChecks, bhangaChecks, timeSensitivity, padaSyllable, PADA_SYLLABLES, ayanamsaValue, pratyantarsOf, combustInfo, yuddhaPairs, vargottamaGrahas } from "./features.js";
 import { yoginiDasha, charaDasha, kalachakraDasha, sudarshanaChakra, argala } from "./dashas.js";
@@ -799,6 +800,18 @@ function renderLifeWeather() {
     + rows.map((r) => `<tr><td>${MONTHS[r.month - 1]} ${r.year}</td><td>${planetName(r.maha)}</td><td>${r.antar ? planetName(r.antar) : "—"}</td><td class="num">${r.score.toFixed(1)}</td></tr>`).join("") + "</tbody>";
 }
 $("lwYears").addEventListener("change", renderLifeWeather);
+
+$("numBtn").addEventListener("click", () => {
+  const v = $("numDate").value;
+  if (!v) { $("numResult").innerHTML = `<p class="muted">Pick a birth date first.</p>`; return; }
+  const [y, m, d] = v.split("-").map(Number);
+  const r = loShu(y, m, d);
+  const sumSteps = r.digitString.split("").join(" + ") + " = " + r.digitString.split("").reduce((a, c) => a + Number(c), 0);
+  let grid = `<div class="table-scroll"><table class="kv-table" style="max-width:240px"><tbody>`;
+  for (const row of LO_SHU_LAYOUT) grid += "<tr>" + row.map((n) => `<td class="num" style="text-align:center">${r.grid[n] ? String(n).repeat(r.grid[n]) : "·"}</td>`).join("") + "</tr>";
+  $("numResult").innerHTML = `<p>Moolank (driver) = <strong>${r.moolank}</strong> (from day ${d}) · Bhagyank (destiny) = <strong>${r.bhagyank}</strong></p>`
+    + `<p class="muted">Digit sum: ${sumSteps} → digital root ${r.bhagyank}. Grid cells show each number repeated by its count (date digits + Moolank + Bhagyank); "·" = absent.</p>` + grid + "</tbody></table></div>";
+});
 
 function renderLalKitab(chart) {
   const { byKhana } = lkPlacements(chart);

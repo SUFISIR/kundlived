@@ -856,6 +856,45 @@
           </li>
         </ul>
         <div class="panel" id="methodDetail"></div>
+        <div class="panel" id="palmGuide">
+          <div class="panel-head"><h3>Hast-rekha — palmistry self-reading guide (Samudrika)</h3></div>
+          <p class="note-text"><strong>Honest label:</strong> Palm lines are physical creases of your own hand. They <strong>cannot be computed from birth data</strong>, and this site offers <strong>no photo analysis</strong>. This guide only helps you identify the traditional features on your own hand, with the traditional readings attributed to the Samudrika tradition — for learning. In particular, the so-called life line is read by palmists as vitality, <strong>not as a lifespan</strong>, and nothing here predicts one.</p>
+          <svg viewBox="0 0 320 300" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto" role="img" aria-label="Schematic palm diagram">
+            <path d="M110 290 L104 170 Q100 120 96 84 L92 40 Q91 26 100 26 Q108 26 109 40 L112 78 L118 30 Q119 14 128 14 Q137 14 138 30 L141 74 L148 22 Q150 6 159 7 Q168 8 168 24 L168 76 L178 34 Q182 18 191 21 Q199 24 196 40 L186 92 Q196 130 200 175 L206 290 Z" fill="#1D1842" stroke="#FFB81C" stroke-width="1.5"/>
+            <path d="M112 108 Q150 96 192 104" fill="none" stroke="#FF8FC7" stroke-width="2"/>
+            <path d="M108 140 Q148 132 194 138" fill="none" stroke="#7ED492" stroke-width="2"/>
+            <path d="M112 128 Q104 180 122 232 Q132 262 152 272" fill="none" stroke="#FFB81C" stroke-width="2"/>
+            <path d="M158 262 L160 168" fill="none" stroke="#B8C4E8" stroke-width="2"/>
+            <text x="216" y="100" fill="#FF8FC7" font-size="11">Heart line</text>
+            <text x="216" y="140" fill="#7ED492" font-size="11">Head line</text>
+            <text x="196" y="252" fill="#FFB81C" font-size="11">Life line</text>
+            <text x="168" y="180" fill="#B8C4E8" font-size="11">Fate line</text>
+            <text x="118" y="286" fill="#9BA3B4" font-size="10">Mount of Venus (thumb base)</text>
+          </svg>
+          <h4>How a traditional reading proceeds</h4>
+          <p class="muted">Order: hand shape → fingers → mounts (the fleshy pads: Venus at the thumb base, Jupiter under the index, Saturn under the middle finger, Apollo/Sun under the ring finger, Mercury under the little finger, Luna on the outer edge, Mars upper and lower) → the four major lines → minor lines and marks. The Indian tradition (Hasta Samudrika, a branch of Samudrika Shastra) begins with seeing and touch (darsana, sparsana) before line reading (rekha vimarshana).</p>
+          <h4>The four major lines — finding them on your hand</h4>
+          <ul class="muted">
+            <li><strong>Heart line</strong> — the uppermost crease, running under the fingers: read traditionally for emotional temperament.</li>
+            <li><strong>Head line</strong> — the middle crease across the palm: intellect and decision style.</li>
+            <li><strong>Life line</strong> — the arc curving around the Venus mount: vitality and major changes of direction — <em>not</em> the length of life.</li>
+            <li><strong>Fate line</strong> — a vertical line rising toward the middle finger (not everyone has a clear one): career path; its absence is traditionally read as a self-made path, not a missing destiny.</li>
+          </ul>
+          <h4>Hand shapes — two traditions, kept separate</h4>
+          <p class="muted">The elemental typology (Earth: square palm, short fingers; Air: square palm, long fingers; Fire: rectangular palm, short fingers; Water: rectangular palm, long fingers) comes from the Western, Cheiro-era tradition — it is <em>not</em> a classical Sanskrit list, and this guide does not merge the two. Samudrika's own classifications proceed by the lines, mounts and marks above.</p>
+        </div>
+        <div class="panel" id="numerologyGuide">
+          <div class="panel-head"><h3>Ank-shastra — Numerology (Moolank · Bhagyank · Lo Shu)</h3></div>
+          <p class="note-text"><strong>System label:</strong> Numerology here is a <strong>modern system</strong> (the Lo Shu grid is Chinese in origin). It is <strong>not classical Vedic Jyotish</strong> and is kept fully separate from the kundli. Only the arithmetic is shown — add the digits yourself and check us.</p>
+          <div class="kv-actions no-print">
+            <label class="field"><span class="field-label">Birth date</span><input type="date" id="numDate"></label>
+            <button class="btn-outline" type="button" id="numBtn">Compute</button>
+          </div>
+          <div id="numResult"></div>
+          <details class="math-source"><summary>Show Math &amp; Source</summary>
+            <p>Moolank (driver) = digital root of the birth day (e.g. 29 → 2+9 = 11 → 1+1 = 2). Bhagyank (destiny) = digital root of the full date's digit sum (DDMMYYYY added digit by digit). Lo Shu grid: count how often each digit 1–9 occurs in DDMMYYYY, then add the Moolank and Bhagyank once each; the counts are placed in the 3×3 Lo Shu magic square (4 9 2 / 3 5 7 / 8 1 6 — every row, column and diagonal sums to 15).</p>
+          </details>
+        </div>
       </section>
     </main>
   </div>
