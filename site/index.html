@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KundliVed — Free Vedic Birth Chart (Lahiri)</title>
+<meta name="description" content="Make your Vedic kundli (birth chart) free: D1 and D9 charts, planet positions, Panchanga and Vimshottari dasha, calculated privately in your browser with the Swiss Ephemeris and Lahiri ayanamsa.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>KundliVed</h1>
+  <p class="tagline">Your Vedic birth chart, calculated privately in your own browser.</p>
+  <p class="privacy-note">🔒 Private by design: your birth details never leave this device. Nothing is sent to or stored on any server.</p>
+</header>
+
+<main>
+  <section class="card" id="form-card">
+    <h2>Enter birth details</h2>
+    <form id="birth-form" novalidate>
+      <div class="grid">
+        <label>Name (optional, shown on the report)
+          <input type="text" id="f-name" autocomplete="off" placeholder="e.g. Rohit Sharma">
+        </label>
+        <label>Date of birth
+          <input type="date" id="f-date" required>
+        </label>
+        <label>Time of birth
+          <input type="time" id="f-time" required>
+        </label>
+        <label>Place of birth (start typing — major Indian towns are listed)
+          <input type="text" id="f-place" list="places-list" autocomplete="off" placeholder="e.g. Hisar, Haryana">
+          <datalist id="places-list"></datalist>
+        </label>
+        <label>Latitude (decimal, +N / −S)
+          <input type="number" id="f-lat" step="0.0001" min="-90" max="90" required placeholder="29.1492">
+        </label>
+        <label>Longitude (decimal, +E / −W)
+          <input type="number" id="f-lon" step="0.0001" min="-180" max="180" required placeholder="75.7217">
+        </label>
+        <label>Timezone of the birth place
+          <select id="f-tz"></select>
+        </label>
+      </div>
+      <p class="hint">Pick a listed place and latitude / longitude / timezone fill themselves. For any other place, enter its coordinates and timezone manually. <strong>Use the most accurate birth time you have</strong> — a few minutes can change the Lagna or the Moon sign.</p>
+      <button type="submit" id="f-submit">Make my Kundli</button>
+      <p class="status" id="form-status" role="status"></p>
+    </form>
+  </section>
+
+  <section id="results" hidden>
+    <div class="card">
+      <h2 id="r-title">Birth Chart</h2>
+      <p id="r-subtitle" class="subtitle"></p>
+      <p class="transparency" id="r-transparency"></p>
+      <div class="warning" id="r-boundary" hidden></div>
+      <div class="actions no-print">
+        <button type="button" id="btn-print">⬇ Download PDF / Print</button>
+        <span class="style-toggle" role="group" aria-label="Chart style">
+          Chart style:
+          <button type="button" id="btn-north" class="toggle active">North Indian</button>
+          <button type="button" id="btn-south" class="toggle">South Indian</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="charts-row">
+      <div class="card chart-card">
+        <h3>Rasi Chart (D1)</h3>
+        <div id="chart-d1"></div>
+      </div>
+      <div class="card chart-card">
+        <h3>Navamsa Chart (D9)</h3>
+        <div id="chart-d9"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Planet Positions</h3>
+      <div class="table-wrap">
+        <table id="planet-table">
+          <thead>
+            <tr><th>Graha</th><th>Sign</th><th>Degree</th><th>Nakshatra</th><th>House</th><th>D9 Sign</th><th>Motion</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Birth Panchanga</h3>
+      <dl class="panchanga" id="panchanga"></dl>
+    </div>
+
+    <div class="card">
+      <h3>Vimshottari Dasha</h3>
+      <p class="current-period" id="dasha-current"></p>
+      <div id="dasha-list"></div>
+      <p class="hint">Tap a Mahadasha to see its Antardashas. Dates are exact period boundaries, calculated the same way as the reference engine (PyJHora).</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>KundliVed · Engine: Swiss Ephemeris · Ayanamsa: Lahiri · Rahu–Ketu: Mean node — printed openly on every chart, as it should be.</p>
+  <p>This chart is a calculation for study and guidance. It does not promise outcomes.</p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

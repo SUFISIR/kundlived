@@ -1,0 +1,102 @@
+# Phase 1 Verification — Kundli site calculation layer & page
+
+**Date:** 2026-12-06
+**How to re-run:** `cd site && node tests/verify.mjs` (needs the PyJHora
+venv at `~/workspace/research_notes/kundli-github-upgrade-20261206/venv`
+for the sanity-chart reference).
+
+## Result: 58 / 58 checks PASS (exit code 0)
+
+### Golden chart (29 May 1996, 16:59 IST, Hisar) vs `qa/golden-chart.json`
+
+| Group | Checks | Result |
+|---|---|---|
+| Ayanamsa (Lahiri) | 1 | PASS — 23.806915 vs golden 23.806924 (diff 0.000009°) |
+| D1 positions (Lagna + 9 grahas, tol 0.01°) | 10 | PASS — worst diff 0.0011° (Lagna); Moon diff 0.0005° |
+| D9 signs (vs PyJHora computed-values.md) | 10 | PASS — all exact |
+| Birth Panchanga | 5 | PASS — Shukla Dwadashi, Vyatipata yoga, Bava karana, Wednesday, Chitra pada 2 |
+| Moon-boundary flag | 1 | PASS — flag ON; Moon Virgo 29.9945°, 0.0055° from the sign edge |
+| Vimshottari mahadasha starts (vs PyJHora 5.0.6 dump) | 9 | PASS — all 9 dates exact |
+| Vimshottari antardasha starts, Rahu + Jupiter MDs | 18 | PASS — all 18 dates exact |
+| Jupiter–Venus AD window (QA pack) | 1 | PASS — 2025-10-14 → 2028-06-12 exact |
+
+### Sanity charts vs the PyJHora venv (pyswisseph reference, tol 0.05°)
+
+| Chart | Result |
+|---|---|
+| 1950-01-26 10:18 IST, Delhi | PASS — worst diff 0.0001° (Venus) |
+| 2000-01-01 12:00 UTC, London | PASS — worst diff 0.0001° (Jupiter) |
+| 1985-04-14 06:45 IST, Chennai | PASS — worst diff 0.0001° (Jupiter) |
+
+All 11 points (Lagna + 9 grahas + Ketu) compared per chart.
+
+### Serve / browser test
+
+- Served with `python3 -m http.server`; all 10 assets (HTML, CSS, 4 JS
+  modules, WASM glue/binary/data) returned HTTP 200.
+- Headless Chromium (Playwright shell) loaded the page with the golden
+  chart as query parameters: **zero JavaScript errors**, and the DOM
+  contained the computed results — transparency strip
+  ("Ayanamsa: Lahiri (23.8069°) · Rahu–Ketu: Mean node · Engine: Swiss
+  Ephemeris"), the Moon sign-border warning, Moon row
+  "Virgo ⚠ 29°59′40″", both SVG charts, "Shukla Dwadashi (12)", and
+  current period "Jupiter Mahadasha — Venus Antardasha".
+- South/North renderers also exercised directly in Node (pure
+  functions) — valid SVG for D1 and D9 in both styles.
+
+## Key finding during verification (read this before touching kundli.js)
+
+The first run **failed Mars by 0.0102°** (and Sun by 0.0057°) against
+the golden values. Root cause, found by comparing raw pyswisseph with
+PyJHora's chart API: PyJHora 5.0.6 computes chart positions with
+`PLANET_FLAGS = SWIEPH | SIDEREAL | TRUEPOS | NOGDEFL | NONUT | SPEED`
+(`utils.set_flags_for_planet_positions` defaults) — i.e. **true
+(geometric) positions**, without the apparent-position light-time /
+aberration shift. Plain apparent positions differ by up to ~0.01°,
+exactly what the gate caught. `kundli.js` now uses the identical flag
+set, and all positions agree with PyJHora to ≤0.0011°. The dasha
+solar-arc functions in PyJHora use plain `FLG_SWIEPH` tropical Sun —
+mirrored as such (see `tropicalSun` in kundli.js).
+
+## Vimshottari convention (mirrored from PyJHora 5.0.6 source)
+
+PyJHora's default dasha year is the **true tropical year**: every
+boundary is the moment the tropical Sun completes the corresponding
+arc, found with `swe_solcross_ut` — the balance at birth steps back
+whole years by repeated Sun crossings, then the fractional arc;
+mahadasha/antardasha ends chain the same way forward; the last
+antardasha of a mahadasha clamps to the mahadasha end. `kundli.js`
+replicates this step for step (including PyJHora's seed placement and
+the proportional fallback), which is why all 27 tested dasha dates
+match PyJHora to the day.
+
+## Simplifications / known limits (honest list)
+
+- **Panchanga is for the birth moment** (tithi/yoga/karana from the
+  Moon/Sun longitudes at birth; vara is the local calendar weekday).
+  Classical janma-panchanga sometimes uses the sunrise-based tithi —
+  a Phase 3 explanation/refinement item, not hidden.
+- **Historical timezones:** the gazetteer uses today's IST (+5:30) for
+  all Indian places. Correct for the modern era; pre-1906 local mean
+  time and the 1942/1962 wartime offsets are not modelled yet
+  (roadmap Phase 3 / data workstream).
+- **Places list** is a starter set of ~75 Indian cities/towns;
+  everywhere else works via manual latitude/longitude/timezone.
+- **PDF** is the browser's print-to-PDF of the result page
+  (print stylesheet included); a designed PDF report is a later phase.
+- The roadmap's Phase 1 gate also mentions 10 charts vs Jagannatha
+  Hora and a live Cloudflare address — JHora is desktop software the
+  owner runs separately, and Cloudflare deployment waits on the
+  owner's GitHub/Cloudflare account steps (see project README).
+  Within this workspace, the gate equivalent — golden chart exact +
+  independent-engine cross-checks — passes in full.
+
+## Files
+
+- `index.html`, `css/style.css` — page (simple, no heavy theme)
+- `js/kundli.js` — calculation layer (positions, D9, Panchanga, Vimshottari)
+- `js/charts.js` — North/South SVG chart renderers (D1 + D9)
+- `js/places.js` — starter gazetteer (India, incl. Hisar)
+- `js/app.js` — form, rendering, style toggle, print/PDF, query-param auto-run
+- `lib/swisseph/` — vendored `swisseph-wasm` 0.1.0 (GPL-3.0; LICENSE included)
+- `tests/verify.mjs`, `tests/pyjhora_ref.py` — this gate
