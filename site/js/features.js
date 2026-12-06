@@ -4,6 +4,7 @@
 // No death/longevity content anywhere.
 
 import { SIGNS, norm360 } from "./kundli.js";
+import { starSub } from "./kp.js";
 
 // ---------- 6.5 Dosha checks ----------
 // Manglik: Mars in houses 1,2,4,7,8,12 from Lagna, Moon or Venus.
@@ -157,6 +158,36 @@ export function timeSensitivity(engine, input, windowMin = 30) {
     }
   }
   return rows;
+}
+
+// ---------- BTR helper (Addition 2): per-minute boundary scan ----------
+// For each minute in ±windowMin, recompute the chart and record where
+// the sensitive points change: D1 Lagna sign, D9 Lagna sign, the Moon's
+// nakshatra (the Vimshottari seed) and the KP sub-lord of the Ascendant.
+// A matching aid only — not a rectification guarantee.
+export function btrScan(engine, input, windowMin = 30) {
+  const transitions = [];
+  let prev = null;
+  for (let off = -windowMin; off <= windowMin; off++) {
+    const totalMin = input.hour * 60 + input.minute + off;
+    const inp = { ...input, hour: Math.floor(((totalMin % 1440) + 1440) % 1440 / 60), minute: ((totalMin % 60) + 60) % 60, second: 0 };
+    const c = engine.computeChart(inp);
+    const moon = c.grahas.find((g) => g.name === "Moon");
+    const cur = {
+      d1: SIGNS[c.lagna.sign],
+      d9: SIGNS[c.lagna.d9Sign],
+      nak: moon.nakshatra.index,
+      sub: starSub(c.lagna.abs).sub,
+    };
+    if (prev) {
+      if (cur.d1 !== prev.d1) transitions.push({ offset: off, kind: "D1 Lagna sign", from: prev.d1, to: cur.d1 });
+      if (cur.d9 !== prev.d9) transitions.push({ offset: off, kind: "D9 Lagna sign", from: prev.d9, to: cur.d9 });
+      if (cur.nak !== prev.nak) transitions.push({ offset: off, kind: "Moon nakshatra (Vimshottari seed changes)", from: prev.nakName, to: moon.nakshatra.name });
+      if (cur.sub !== prev.sub) transitions.push({ offset: off, kind: "KP Ascendant sub-lord", from: prev.sub, to: cur.sub });
+    }
+    prev = { ...cur, nakName: moon.nakshatra.name };
+  }
+  return transitions;
 }
 
 // ---------- 6.8 Baby-name pada syllables ----------

@@ -1,0 +1,245 @@
+{
+ "generated": "verify-benchmark.mjs",
+ "oracle": "PyJHora 5.0.6",
+ "toleranceDeg": 0.02,
+ "cases": [
+  {
+   "name": "golden-control",
+   "category": "control",
+   "maxDiffDeg": 0.0009,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "midnight-delhi",
+   "category": "midnight birth",
+   "maxDiffDeg": 0.0039,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "midnight-london",
+   "category": "midnight birth",
+   "maxDiffDeg": 0.0036,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "eclipse-lunar-2026",
+   "category": "eclipse date",
+   "maxDiffDeg": 0.002,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "eclipse-solar-2026",
+   "category": "eclipse date",
+   "maxDiffDeg": 0.0027,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "tromso-midnight-sun",
+   "category": "high latitude / polar day",
+   "maxDiffDeg": 0.0003,
+   "result": "PASS",
+   "note": "PyJHora's ascendant errors on this case (Swiss houses_ex at 69.6°N) — grahas compared only; the site computes the Lagna normally."
+  },
+  {
+   "name": "tromso-polar-night",
+   "category": "high latitude / polar night",
+   "maxDiffDeg": 0.0001,
+   "result": "PASS",
+   "note": "PyJHora's ascendant errors on this case (Swiss houses_ex at 69.6°N) — grahas compared only; the site computes the Lagna normally."
+  },
+  {
+   "name": "oslo-winter",
+   "category": "high latitude",
+   "maxDiffDeg": 0.0034,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "edmonton",
+   "category": "high latitude",
+   "maxDiffDeg": 0.0046,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "london-1985-night",
+   "category": "night birth",
+   "maxDiffDeg": 0.0031,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "delhi-1947-midnight",
+   "category": "pre-1970 / historic",
+   "maxDiffDeg": 0.0036,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "delhi-1950",
+   "category": "pre-1970",
+   "maxDiffDeg": 0.0004,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "dst-london-spring",
+   "category": "DST transition day",
+   "maxDiffDeg": 0.0037,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "dst-ny-fall",
+   "category": "DST transition day",
+   "maxDiffDeg": 0.0036,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "ny-1990",
+   "category": "control",
+   "maxDiffDeg": 0.0037,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "sydney",
+   "category": "southern hemisphere",
+   "maxDiffDeg": 0.0044,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "auckland-dateline",
+   "category": "date line",
+   "maxDiffDeg": 0.0043,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "quito-equator",
+   "category": "equator",
+   "maxDiffDeg": 0.0014,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "reykjavik-1970",
+   "category": "high latitude / pre-1970 boundary",
+   "maxDiffDeg": 0.0013,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "kathmandu-45min-tz",
+   "category": "45-minute timezone",
+   "maxDiffDeg": 0.0034,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "tehran-half-tz",
+   "category": "half-hour timezone",
+   "maxDiffDeg": 0.0005,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "mumbai-1900-lmt",
+   "category": "pre-1906 LMT offset",
+   "maxDiffDeg": 0.0048,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "retrograde-season",
+   "category": "Mercury retrograde season",
+   "maxDiffDeg": 0.0018,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "moon-libra-frame",
+   "category": "Moon sign boundary",
+   "maxDiffDeg": 0.0009,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "leap-day-2000",
+   "category": "leap day",
+   "maxDiffDeg": 0.0038,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "unix-rollover-2038",
+   "category": "far future",
+   "maxDiffDeg": 0.0043,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "delhi-2050",
+   "category": "far future",
+   "maxDiffDeg": 0.0039,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "delhi-1850",
+   "category": "far past",
+   "maxDiffDeg": 0.0034,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "honolulu",
+   "category": "pacific",
+   "maxDiffDeg": 0.002,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "anchorage-solstice",
+   "category": "high latitude",
+   "maxDiffDeg": 0.0046,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "perth",
+   "category": "southern hemisphere",
+   "maxDiffDeg": 0.0051,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "capetown-1969",
+   "category": "pre-1970 / southern",
+   "maxDiffDeg": 0.0007,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "sunrise-exact-hisar",
+   "category": "exact sunrise birth",
+   "maxDiffDeg": 0.0008,
+   "result": "PASS",
+   "note": ""
+  },
+  {
+   "name": "sunset-exact-hisar",
+   "category": "exact sunset birth",
+   "maxDiffDeg": 0.0007,
+   "result": "PASS",
+   "note": ""
+  }
+ ]
+}

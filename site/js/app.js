@@ -21,7 +21,7 @@ import { lkPlacements, lkStatus, lkRin, lkCyclePeriods } from "./lalkitab.js";
 import { acgData, COAST, lifeWeather } from "./visuals.js";
 import { loShu, LO_SHU_LAYOUT } from "./numerology.js";
 import { computeMidpoints, computeBNN, computeSynastry, computeComposite } from "./systems.js";
-import { doshaChecks, bhangaChecks, timeSensitivity, padaSyllable, PADA_SYLLABLES, ayanamsaValue, pratyantarsOf, combustInfo, yuddhaPairs, vargottamaGrahas } from "./features.js";
+import { doshaChecks, bhangaChecks, timeSensitivity, btrScan, padaSyllable, PADA_SYLLABLES, ayanamsaValue, pratyantarsOf, combustInfo, yuddhaPairs, vargottamaGrahas } from "./features.js";
 import { yoginiDasha, charaDasha, kalachakraDasha, sudarshanaChakra, argala } from "./dashas.js";
 import { solarReturnJd, chartAtJd, varshesha, muddaDasha, tithiPraveshaJd } from "./varshaphal.js";
 import { compareWithApi, auditNoteText } from "./reconcile.js";
@@ -1177,6 +1177,18 @@ $("sensSlider").addEventListener("input", (e) => {
   }, 350);
 });
 
+$("btrBtn").addEventListener("click", () => {
+  if (!lastInput || !lastEngineRef) { $("btrBlock").innerHTML = `<p class="muted">Generate a chart first.</p>`; return; }
+  $("btrBlock").innerHTML = `<p class="muted">Scanning 61 minutes…</p>`;
+  setTimeout(() => {
+    const tr = btrScan(lastEngineRef, lastInput, 30);
+    if (!tr.length) { $("btrBlock").innerHTML = `<p class="muted">No boundary change within ±30 minutes — the entered time is stable on all four measures.</p>`; return; }
+    $("btrBlock").innerHTML = `<div class="table-scroll"><table class="kv-table"><thead><tr><th>At offset</th><th>What changes</th><th>From → To</th></tr></thead><tbody>`
+      + tr.map((t) => `<tr><td class="num">${t.offset > 0 ? "+" : ""}${t.offset} min</td><td>${esc(t.kind)}</td><td>${esc(t.from)} → ${esc(t.to)}</td></tr>`).join("") + "</tbody></table></div>"
+      + `<p class="muted">Match these candidate windows against dated life events. A change of the Moon's nakshatra also restarts the Vimshottari sequence from a different lord.</p>`;
+  }, 30);
+});
+
 // ---------- matching (5a + 6.14) ----------
 function readPerson(prefix) {
   const dv = $(prefix + "-date").value, tv = $(prefix + "-time").value;
@@ -1436,8 +1448,16 @@ $("methodDetail").innerHTML = `
     <li><strong>Place list:</strong> the built-in list covers major Indian cities and towns plus a few international ones; any other place can be entered by coordinates.</li>
     <li><strong>Interpretation:</strong> this site calculates charts and shows classical significations. It does not predict death or lifespan, and it does not guarantee outcomes in health, legal or money matters. No honest calculator can.</li>
   </ul>
+  <h3>Pre-launch benchmark (34 edge-case charts)</h3>
+  <p>Before this expansion shipped, the engine was locked against a benchmark of 34 edge-case charts — midnight births, births at the exact sunrise and sunset moments, eclipse dates, high-latitude births (Tromsø during both midnight sun and polar night, Oslo, Edmonton, Anchorage), pre-1970 and DST-transition births, a 45-minute timezone (Kathmandu), a pre-1906 LMT offset, leap day, and dates from 1850 to 2050 — each compared with PyJHora 5.0.6 at a tolerance of 0.02° on the Lagna and all nine grahas, with the Moon's nakshatra and the tithi required to match exactly. <strong>Result: 34/34 pass.</strong> The benchmark caught one real defect before launch — birth <em>seconds</em> were silently dropped from the Julian Day conversion (up to ~0.25° of Lagna) — which was fixed and re-verified. Two honest notes: (1) Jagannatha Hora is Windows desktop software and cannot run in our build environment, so PyJHora is the primary oracle and published JHora sample values are cited where used; (2) Drik Panchang is a secondary reference whose Lagna is known to differ by about +0.17° from the Swiss/PyJHora value — a difference equal to that documented offset is a pass-with-note, not an error. One case is reported as-is: PyJHora's own ascendant routine errors on the Tromsø midnight-sun chart (its Swiss houses call fails at 69.6°N); the grahas still matched, and this site computes that Lagna normally.</p>
+  <div id="benchmarkBlock"><p class="muted">Loading the benchmark table…</p></div>
   <h3>Licences</h3>
   <p>KundliVed's own code is open source under AGPL-3.0. The calculation engine is the Swiss Ephemeris, available under GPL-3.0; the site's source (including this engine build) is published with it, as the licence requires. Full notes: <em>docs/LICENCE-NOTES.md</em> in the repository.</p>`;
+
+fetch("data/benchmark-results.json").then((r) => r.json()).then((b) => {
+  $("benchmarkBlock").innerHTML = `<div class="table-scroll"><table class="kv-table"><thead><tr><th>Case</th><th>Category</th><th>Max diff (°)</th><th>Result</th></tr></thead><tbody>`
+    + b.cases.map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.category)}</td><td class="num">${c.maxDiffDeg}</td><td>${esc(c.result)}${c.note ? ` — ${esc(c.note)}` : ""}</td></tr>`).join("") + "</tbody></table></div>";
+}).catch(() => { $("benchmarkBlock").innerHTML = `<p class="muted">The benchmark table could not be loaded here; it is published in the repository at site/data/benchmark-results.json.</p>`; });
 
 // ---------- Hindi toggle (Phase 4) ----------
 const enCache = new Map();

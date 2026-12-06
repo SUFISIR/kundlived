@@ -194,7 +194,7 @@ export async function createKundliEngine() {
     const { year, month, day, hour, minute, tzOffsetMinutes, lat, lon } = input;
     const nodeType = input.nodeType === "true" ? "true" : "mean";
     // Local -> UTC via epoch arithmetic (handles day/month rollover).
-    const utcMs = Date.UTC(year, month - 1, day, hour, minute) - tzOffsetMinutes * 60000;
+    const utcMs = Date.UTC(year, month - 1, day, hour, minute, input.second || 0) - tzOffsetMinutes * 60000;
     const u = new Date(utcMs);
     const jdUt = swe.julday(
       u.getUTCFullYear(), u.getUTCMonth() + 1, u.getUTCDate(),

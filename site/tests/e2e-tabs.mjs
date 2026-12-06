@@ -157,6 +157,11 @@ try {
     (await vis("#doshaSection")) === true && (await vis("#sadesatiSection")) === true &&
     (await vis("#remediesSection")) === true && (await vis("#babySection")) === true && (await vis("#advancedSection")) === false);
   await click('[data-rtab="kp"]');
+  await ev(`document.getElementById('btrBtn').click()`);
+  await waitFor(`document.querySelectorAll('#btrBlock tbody tr').length >= 3`, 30000, "btr transitions");
+  log("BTR helper: boundary transitions listed for the golden chart",
+    (await ev(`document.querySelectorAll('#btrBlock tbody tr').length`)) >= 3 &&
+    (await ev(`document.getElementById('btrBlock').textContent`)).includes("D9 Lagna"));
   log("sub-tab KP: sensitivity+kp+compare show, dosha hides",
     (await vis("#sensitivitySection")) === true && (await vis("#kpSection")) === true &&
     (await vis("#compareSection")) === true && (await vis("#doshaSection")) === false);
@@ -257,6 +262,9 @@ try {
     (await ev(`document.getElementById('astroProfileText').textContent`)).includes("29/5/1996"));
   await click('[data-view="method"]');
   await ev(`(() => { document.getElementById('numDate').value = '1996-05-29'; document.getElementById('numBtn').click(); })()`);
+  await waitFor(`document.querySelectorAll('#benchmarkBlock tbody tr').length === 34`, 15000, "benchmark table");
+  log("Benchmark: methodology table renders 34 cases",
+    (await ev(`document.querySelectorAll('#benchmarkBlock tbody tr').length`)) === 34);
   log("Stage J: guides render (palm guide + numerology Moolank 2 / Bhagyank 5)",
     (await ev(`document.querySelector('#palmGuide svg') !== null`)) === true &&
     (await ev(`document.getElementById('numResult').textContent`)).includes("Moolank (driver) = 2") &&
