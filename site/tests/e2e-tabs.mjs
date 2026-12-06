@@ -229,6 +229,12 @@ try {
   await click('[data-rtab="dosha"]');
   log("Stage D: bhanga audit lists Kemadruma/Neecha conditions",
     (await ev(`document.getElementById('bhangaBlock').textContent`)).includes("Kemadruma"));
+  await click('[data-system-pill="classical"]');
+  log("Stage F: varshaphal renders (return line, annual chart, mudda 12 rows, varshesha)",
+    (await ev(`document.getElementById('varshaReturnLine').textContent`)).includes("Solar return") &&
+    (await ev(`document.querySelector('#varshaChartHolder svg') !== null`)) === true &&
+    (await ev(`document.querySelectorAll('#muddaTable tbody tr').length`)) === 12 &&
+    (await ev(`document.getElementById('varsheshaBlock').textContent`)).includes("Varshesha"));
   await click('[data-rtab="core"]');
   await click('[data-view="daily"]');
   await waitFor(`document.querySelectorAll('#horaTable tbody tr').length === 24`, 30000, "hora table");

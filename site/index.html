@@ -516,6 +516,30 @@
           </div>
         </div>
 
+        <div class="section-block sys-sec" id="varshaphalSection" data-system="classical">
+          <h2>Varshaphal — Tajika Annual Chart</h2>
+          <div class="panel">
+            <p class="note-text"><strong>System label:</strong> Tajika (annual) astrology, source system <strong>Tajika Neelakanthi</strong>. The annual chart is cast for the exact solar return — the moment the Sun returns to its natal sidereal longitude. Shown as its own system; not blended with the natal verdicts.</p>
+            <div class="form-row">
+              <label class="field"><span class="field-label">Completed years (age at the return)</span><input type="number" id="varshaYear" min="0" max="100" step="1"></label>
+              <div class="kv-actions"><button class="btn-primary" type="button" id="varshaBtn"><span>Show Annual Chart</span></button></div>
+            </div>
+            <p id="varshaReturnLine"></p>
+            <div class="grid-2">
+              <div id="varshaChartHolder"></div>
+              <div class="table-scroll"><table class="kv-table" id="varshaTable"></table></div>
+            </div>
+            <p id="munthaLine"></p>
+            <div id="varsheshaBlock"></div>
+            <h3>Mudda Dasha (Varsha Vimshottari)</h3>
+            <div class="table-scroll"><table class="kv-table" id="muddaTable"></table></div>
+            <p id="tithiLine"></p>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Solar return: bisection on the Sun's geometric sidereal longitude (the PyJHora tajaka.annual_chart / drik.next_solar_date convention). Muntha: one sign per completed year from the birth Lagna. Varshesha: the five Panchadhikari candidates (Dina-ratri lord, birth-Lagna lord, Muntha lord, Varsha-Lagna lord, Tri-rashi lord) are shortlisted by Tajika aspects on the Varsha Lagna, then by Panchavargiya Bala (Kshetra + Uchcha + Hadda + Drekkana + Navamsa, threshold 10) — the Tajika Neelakanthi procedure as documented in PyJHora's tajaka module. Two PyJHora defects are NOT copied: its pancha_vargeeya_bala adds planet indices in place of the drekkana/navamsa balas (a dict-zip bug, proven in our test suite), and its Mudda seed uses the natal lord's planet number as a cycle index where its own docstring specifies progression of the lord itself — this site follows the docstrings/classical rules; divergences are listed in FEATURES-ADDED.md. Mudda: Vimshottari proportions compressed into the year (lord years ÷ 120 of a year, solar-arc boundaries). Tithi Pravesha: the exact moment the natal Moon–Sun elongation recurs in the same lunar month.</p>
+            </details>
+          </div>
+        </div>
+
         <div class="section-block sys-sec" id="jaiminiSection" data-system="classical">
           <h2>Jaimini — Argala, Karakamsha &amp; Upapada</h2>
           <div class="panel">

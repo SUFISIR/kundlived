@@ -19,6 +19,7 @@ import { dayTimings, taraBala, chandraBala, bhadraWindows, panchakaPeriod, panch
 import { computeMidpoints, computeBNN, computeSynastry, computeComposite } from "./systems.js";
 import { doshaChecks, bhangaChecks, timeSensitivity, padaSyllable, PADA_SYLLABLES, ayanamsaValue, pratyantarsOf, combustInfo, yuddhaPairs, vargottamaGrahas } from "./features.js";
 import { yoginiDasha, charaDasha, kalachakraDasha, sudarshanaChakra, argala } from "./dashas.js";
+import { solarReturnJd, chartAtJd, varshesha, muddaDasha, tithiPraveshaJd } from "./varshaphal.js";
 import { compareWithApi, auditNoteText } from "./reconcile.js";
 import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, HI } from "./i18n.js";
 import dashaNotes from "./dasha-notes.json" with { type: "json" };
@@ -123,6 +124,7 @@ wirePlace("d-place", "d-lat", "d-lon", "d-tz");
   signSel?.addEventListener("change", balaChanged);
   $("prastaraSelect")?.addEventListener("change", renderPrastara);
   $("vargaPicker")?.addEventListener("change", renderVargaExplorer);
+  $("varshaBtn")?.addEventListener("click", () => renderVarshaphal());
   $("profileChangeBtn")?.addEventListener("click", () => {
     if (currentView !== "calculator") setView("calculator", { scroll: false });
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -719,6 +721,40 @@ function renderDashas(chart, adv) {
   const pName = (id) => planetName(PLANET_NAMES[id]);
   $("argalaTable").innerHTML = `<thead><tr><th>House</th><th>Sign</th><th>Argala (intervening grahas, from 2/4/5/11)</th><th>Virodhargala (obstructing, from 12/10/9/3)</th></tr></thead><tbody>` +
     argala(chart).map((r) => `<tr><td>${r.house}</td><td>${signName(SIGNS[r.sign])}</td><td>${r.argala.length ? r.argala.map(pName).join(", ") : "—"}</td><td>${r.virodha.length ? r.virodha.map(pName).join(", ") : "—"}</td></tr>`).join("") + "</tbody>";
+  renderVarshaphal();
+}
+
+// Stage F: Varshaphal panel for a chosen completed-years value.
+function renderVarshaphal() {
+  if (!lastChart || !lastEngineRef) return;
+  const eng = lastEngineRef, chart = lastChart, input = lastInput;
+  const inp = $("varshaYear");
+  let C = parseInt(inp.value, 10);
+  if (Number.isNaN(C) || C < 0) {
+    // Default: the current running year (last return in the past).
+    C = Math.max(0, Math.floor((Date.now() / 86400000 + 2440587.5 - chart.jdUt) / 365.2564));
+    while (C > 0 && solarReturnJd(eng, chart, C) > Date.now() / 86400000 + 2440587.5) C--;
+    inp.value = C;
+  }
+  const rJd = solarReturnJd(eng, chart, C);
+  const fmt = (jd) => eng.fmtDate(eng.jdToLocalDate(jd, input.tzOffsetMinutes));
+  const annual = chartAtJd(eng, input, rJd);
+  $("varshaReturnLine").innerHTML = `Solar return for the year beginning at age <strong>${C}</strong>: <strong>${fmt(rJd)}</strong> (local time at the birth place). Varsha Lagna: <strong>${signName(SIGNS[annual.lagna.sign])}</strong>.`;
+  $("varshaChartHolder").innerHTML = renderChartSvg(state.style, occupantsFor(annual, "D1"));
+  $("varshaTable").innerHTML = `<thead><tr><th>Graha</th><th>Sign</th><th>Degree</th></tr></thead><tbody>` +
+    annual.grahas.map((g) => `<tr><td>${planetName(g.name)}</td><td>${signName(g.sign)}</td><td class="num">${fmtDMS(g.degree)}</td></tr>`).join("") + "</tbody>";
+  const muntha = (chart.lagna.sign + C) % 12;
+  $("munthaLine").innerHTML = `Muntha: <strong>${signName(SIGNS[muntha])}</strong> (birth Lagna ${signName(SIGNS[chart.lagna.sign])} advanced ${C} sign${C === 1 ? "" : "s"}), in house ${((muntha - annual.lagna.sign + 12) % 12) + 1} of the annual chart.`;
+  const vs = varshesha(eng, input, chart, C);
+  $("varsheshaBlock").innerHTML = `<h3>Varshesha (Lord of the Year)</h3><p><strong>${planetName(PLANET_NAMES[vs.lord])}</strong> — chosen as ${esc(vs.via)}.</p>` +
+    `<p class="note-text">Panchadhikari candidates: ${vs.candidates.map((c) => planetName(PLANET_NAMES[c])).join(", ")}. Panchavargiya Bala: ${Object.entries(vs.pvb).map(([p, v]) => `${planetName(PLANET_NAMES[p])} ${v}`).join(" · ")}. ${vs.night ? "The return moment falls at night by local sunrise/sunset, so the Moon-side officers were used." : "The return moment falls in daytime by local sunrise/sunset, so the Sun-side officers were used."}</p>`;
+  $("muddaTable").innerHTML = `<thead><tr><th>Mudda lord</th><th>From</th><th>To</th></tr></thead><tbody>` +
+    muddaDasha(eng, chart, C).map((r) => `<tr><td>${planetName(PLANET_NAMES[r.lord])}</td><td>${fmt(r.startJd)}</td><td>${fmt(r.endJd)}</td></tr>`).join("") + "</tbody>";
+  const tpYear = input.year + C;
+  const tpJd = tithiPraveshaJd(eng, chart, tpYear);
+  $("tithiLine").innerHTML = tpJd
+    ? `Tithi Pravesha ${tpYear}: <strong>${fmt(tpJd)}</strong> — the natal tithi (${chart.panchanga.tithi.name}) returns in the same lunar month.`
+    : `Tithi Pravesha ${tpYear}: not found in the search window.`;
 }
 
 // Stage C systems: BNN data + Midpoints (separate labelled systems).
