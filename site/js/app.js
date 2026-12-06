@@ -17,6 +17,7 @@ import { significators, rulingPlanets, cuspalInterlinks } from "./kpdeep.js";
 import { gocharToday, dailyPanchanga, sadeSati, dailyRashifal, MOON_TRANSIT_THEMES } from "./daily.js";
 import { dayTimings, taraBala, chandraBala, bhadraWindows, panchakaPeriod, panchakaRahitha, monthlyRiseSet, sankrantiCalendar, sunriseHours, sunsetHours } from "./dailyplus.js";
 import { nextEclipses, solarUpagrahas, timeUpagrahas, specialLagnas, sahams, avasthas } from "./skypack.js";
+import { lkPlacements, lkStatus, lkRin, lkCyclePeriods } from "./lalkitab.js";
 import { computeMidpoints, computeBNN, computeSynastry, computeComposite } from "./systems.js";
 import { doshaChecks, bhangaChecks, timeSensitivity, padaSyllable, PADA_SYLLABLES, ayanamsaValue, pratyantarsOf, combustInfo, yuddhaPairs, vargottamaGrahas } from "./features.js";
 import { yoginiDasha, charaDasha, kalachakraDasha, sudarshanaChakra, argala } from "./dashas.js";
@@ -724,6 +725,28 @@ function renderDashas(chart, adv) {
     argala(chart).map((r) => `<tr><td>${r.house}</td><td>${signName(SIGNS[r.sign])}</td><td>${r.argala.length ? r.argala.map(pName).join(", ") : "—"}</td><td>${r.virodha.length ? r.virodha.map(pName).join(", ") : "—"}</td></tr>`).join("") + "</tbody>";
   renderVarshaphal();
   renderDeep(chart);
+  renderLalKitab(chart);
+}
+
+function renderLalKitab(chart) {
+  const { byKhana } = lkPlacements(chart);
+  const occ = {};
+  for (const [khana, names] of Object.entries(byKhana)) {
+    occ[Number(khana) - 1] = names.map((n) => chart.grahas.find((g) => g.name === n).abbr);
+  }
+  $("lkChartHolder").innerHTML = renderChartSvg(state.style, { lagnaSign: 0, occupants: occ, label: "Lal Kitab" });
+  const st = lkStatus(chart);
+  $("lkTable").innerHTML = `<thead><tr><th>Planet</th><th>Khana (fixed house)</th><th>Pakka Ghar?</th><th>Exalted house?</th></tr></thead><tbody>`
+    + st.rows.map((r) => `<tr><td>${planetName(r.name)}</td><td class="num">${r.khana}</td><td>${r.pakka ? "Yes — at home" : "—"}</td><td>${r.exalted ? "Yes" : "—"}</td></tr>`).join("") + "</tbody>";
+  $("lkSoyaBlock").innerHTML = `<p>Sleeping houses (Soya Ghar): ${st.sleepingHouses.length ? st.sleepingHouses.join(", ") : "none"} · Sleeping planets (Soya Grah): ${st.sleepingPlanets.length ? st.sleepingPlanets.map(planetName).join(", ") : "none"}</p>`
+    + (st.andhaTeva ? `<p>Andha Teva pattern: enemy planets together in khana 10.</p>` : ``)
+    + (st.ratandhaTeva ? `<p>Ratandha Teva pattern: Sun in khana 4 with Saturn in khana 7.</p>` : ``);
+  const rin = lkRin(chart);
+  $("lkRinTable").innerHTML = `<thead><tr><th>Rin</th><th>Rule (1952 summary)</th><th>Present?</th></tr></thead><tbody>`
+    + rin.map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(r.rule)}</td><td>${r.present ? "Yes" : "No"}</td></tr>`).join("") + "</tbody>";
+  const periods = lkCyclePeriods(3);
+  $("lkCycleTable").innerHTML = `<thead><tr><th>Period</th><th>Years</th><th>Age from</th><th>Age to</th></tr></thead><tbody>`
+    + periods.map((p) => `<tr><td>${planetName(p.name)}</td><td class="num">${p.years}</td><td class="num">${p.fromAge}</td><td class="num">${p.toAge}</td></tr>`).join("") + "</tbody>";
 }
 
 function renderDeep(chart) {

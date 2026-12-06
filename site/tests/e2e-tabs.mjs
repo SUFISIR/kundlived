@@ -215,6 +215,12 @@ try {
   await click('[data-system-pill="lalkitab"]');
   log("Stage C: Lal Kitab pill shows the provenance banner",
     (await ev(`document.getElementById('lkBanner').hidden`)) === false);
+  log("Stage H: Lal Kitab section renders (9 rows, rin 6, cycle 27)",
+    (await vis("#lalkitabSection")) === true &&
+    (await ev(`document.querySelectorAll('#lkTable tbody tr').length`)) === 9 &&
+    (await ev(`document.querySelectorAll('#lkRinTable tbody tr').length`)) === 6 &&
+    (await ev(`document.querySelectorAll('#lkCycleTable tbody tr').length`)) === 27 &&
+    (await ev(`document.querySelector('#lkChartHolder svg') !== null`)) === true);
   await click('[data-system-pill="kp"]');
   log("Stage E: KP pill shows KP-deep (RP 7 rows, significators 12, interlinks 12)",
     (await vis("#kpSection")) === true &&
