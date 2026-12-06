@@ -85,6 +85,58 @@ export function doshaChecks(chart) {
   return { manglik: manglikCheck(chart), kaalSarp: kaalSarpCheck(chart), pitra: pitraDoshaCheck(chart) };
 }
 
+// ---------- Bhanga / exception audit (Addition 2, item 2) ----------
+// Every dosha/yoga finding is shown WITH the cancellation conditions that
+// were evaluated for it, each cited. Neecha Bhanga uses the classical BPHS
+// conditions (dispositor or the exaltation-sign lord in a kendra from Lagna
+// or Moon). Kemadruma uses the standard cancellation (a planet other than
+// the Sun in a kendra from the Moon, or beside the Moon).
+const EXALT_SIGN_OF = [0, 1, 9, 5, 3, 11, 6]; // Sun..Saturn
+const SIGN_LORDS_F = [2, 5, 3, 1, 0, 3, 5, 2, 4, 6, 6, 4];
+const PLANET_NAMES_F = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"];
+const SIGN_NAMES_F = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
+export function bhangaChecks(chart) {
+  const rows = [];
+  const signOf = {};
+  chart.grahas.forEach((g, i) => { signOf[i] = g.sign; });
+  const lagna = chart.lagna.sign, moonSign = signOf[1];
+  const kendraFrom = (base, sign) => [0, 3, 6, 9].includes(((sign - base) % 12 + 12) % 12);
+  // Neecha Bhanga for each debilitated graha (Sun..Saturn)
+  for (let p = 0; p <= 6; p++) {
+    if ((EXALT_SIGN_OF[p] + 6) % 12 !== signOf[p]) continue;
+    const disp = SIGN_LORDS_F[signOf[p]];
+    const exaltLord = SIGN_LORDS_F[EXALT_SIGN_OF[p]];
+    const conds = [
+      { label: `Dispositor ${PLANET_NAMES_F[disp]} in a kendra from Lagna`, applies: kendraFrom(lagna, signOf[disp]) },
+      { label: `Dispositor ${PLANET_NAMES_F[disp]} in a kendra from the Moon`, applies: kendraFrom(moonSign, signOf[disp]) },
+      { label: `Exaltation-sign lord ${PLANET_NAMES_F[exaltLord]} in a kendra from Lagna`, applies: kendraFrom(lagna, signOf[exaltLord]) },
+      { label: `Exaltation-sign lord ${PLANET_NAMES_F[exaltLord]} in a kendra from the Moon`, applies: kendraFrom(moonSign, signOf[exaltLord]) },
+    ];
+    rows.push({
+      finding: `Neecha (debilitation) of ${PLANET_NAMES_F[p]} in ${SIGN_NAMES_F[signOf[p]]}`,
+      cancelled: conds.some((c) => c.applies),
+      conditions: conds,
+      cite: "Neecha Bhanga — BPHS Ch. 33 tradition: debilitation is cancelled when the dispositor or the lord of the exaltation sign stands in a kendra from Lagna or Moon.",
+    });
+  }
+  // Kemadruma formation + cancellation
+  const others = chart.grahas.filter((g, i) => i !== 1 && i !== 0); // exclude Moon, Sun
+  const beside = others.some((g) => [moonSign, (moonSign + 1) % 12, (moonSign + 11) % 12].includes(g.sign));
+  const kendraBlockers = others.filter((g) => kendraFrom(lagna, g.sign) || kendraFrom(moonSign, g.sign));
+  const formed = !beside && kendraBlockers.length === 0;
+  rows.push({
+    finding: "Kemadruma Yoga (Moon isolation)",
+    cancelled: !formed && !beside && kendraBlockers.length > 0,
+    conditions: [
+      { label: "A graha (other than the Sun) beside the Moon or in the Moon's sign", applies: beside },
+      { label: `A graha in a kendra from Lagna or Moon${kendraBlockers.length ? ` (${kendraBlockers.map((g) => g.name).join(", ")})` : ""}`, applies: kendraBlockers.length > 0 },
+    ],
+    cite: "Kemadruma and its bhanga — BPHS Ch. 33 / standard tradition: the yoga does not take effect when kendras from the Moon are occupied.",
+    formed,
+  });
+  return rows;
+}
+
 // ---------- 6.3 Birth-time sensitivity explorer ----------
 // Recomputes Lagna + Moon sign minute-by-minute across +/- windowMin.
 // Labelled in the UI as a sensitivity tool, NOT a rectification.

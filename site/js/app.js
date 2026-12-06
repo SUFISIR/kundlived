@@ -16,7 +16,8 @@ import { computeKP } from "./kp.js";
 import { gocharToday, dailyPanchanga, sadeSati, dailyRashifal, MOON_TRANSIT_THEMES } from "./daily.js";
 import { dayTimings, taraBala, chandraBala, bhadraWindows, panchakaPeriod, panchakaRahitha, monthlyRiseSet, sankrantiCalendar } from "./dailyplus.js";
 import { computeMidpoints, computeBNN, computeSynastry, computeComposite } from "./systems.js";
-import { doshaChecks, timeSensitivity, padaSyllable, PADA_SYLLABLES, ayanamsaValue, pratyantarsOf, combustInfo, yuddhaPairs, vargottamaGrahas } from "./features.js";
+import { doshaChecks, bhangaChecks, timeSensitivity, padaSyllable, PADA_SYLLABLES, ayanamsaValue, pratyantarsOf, combustInfo, yuddhaPairs, vargottamaGrahas } from "./features.js";
+import { yoginiDasha, charaDasha, kalachakraDasha, sudarshanaChakra, argala } from "./dashas.js";
 import { compareWithApi, auditNoteText } from "./reconcile.js";
 import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, HI } from "./i18n.js";
 import dashaNotes from "./dasha-notes.json" with { type: "json" };
@@ -435,6 +436,7 @@ function renderAdvanced(chart, adv) {
     `<p class="note-text">Cusps: ` + adv.bhavaChalit.houses.map((h) => `B${h.house} ${signName(h.rasi)} ${fmtDMS(h.cusp % 30)}`).join(" · ") + `</p>`;
 
   renderSystems(chart);
+  renderDashas(chart, adv);
 
   // Shadbala
   const compNames = [["sthana", "Sthana"], ["kaala", "Kaala"], ["dig", "Dig"], ["cheshta", "Cheshta"], ["naisargika", "Naisargika"], ["drik", "Drik"]];
@@ -528,6 +530,11 @@ function renderDoshas(chart) {
     (pd.reasons.length ? `<ul>${pd.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : "") +
     `<p class="note-text">${esc(pd.definition)}</p>`;
   $("doshaBlock").innerHTML = `<h3>Manglik (Mangal Dosha)</h3>${manglikHtml}<h3>Kaal Sarp</h3>${ksHtml}<h3>Pitra Dosha</h3>${pdHtml}`;
+  // Bhanga & exceptions audit: every finding with its evaluated conditions.
+  const bRows = bhangaChecks(chart);
+  $("bhangaBlock").innerHTML = bRows.length
+    ? bRows.map((r) => `<p><strong>${esc(r.finding)}</strong> — ${r.formed === false && !r.cancelled ? "does not form" : r.cancelled ? "<strong>cancelled (bhanga applies)</strong>" : "stands (no cancellation applies)"}</p><ul>${r.conditions.map((c) => `<li>${c.applies ? "✓" : "✗"} ${esc(c.label)}</li>`).join("")}</ul><p class="note-text">${esc(r.cite)}</p>`).join("")
+    : `<p class="note-text">No debilitated graha and no Kemadruma formation in this chart — nothing to cancel.</p>`;
 }
 
 async function renderSadeSati(engine, chart) {
@@ -671,6 +678,23 @@ function fmtHours(h) {
   const x = ((h % 24) + 24) % 24;
   const hh = Math.floor(x), mm = Math.floor((x - hh) * 60 + 1e-9);
   return `${pad2(hh)}:${pad2(mm)}${day > 0 ? ` (+${day}d)` : day < 0 ? ` (${day}d)` : ""}`;
+}
+
+// Stage D: dasha pack + Jaimini argala. Dates via the engine's local formatter.
+function renderDashas(chart, adv) {
+  const eng = lastEngineRef;
+  const fmt = (jd) => eng.fmtDate(eng.jdToLocalDate(jd, lastInput.tzOffsetMinutes));
+  const periodRows = (rows, label) => `<thead><tr><th>${label}</th><th>Years</th><th>From</th><th>To</th></tr></thead><tbody>` +
+    rows.map((r) => `<tr><td>${esc(r.label)}</td><td class="num">${r.years}</td><td>${fmt(r.startJd)}</td><td>${fmt(r.endJd)}</td></tr>`).join("") + "</tbody>";
+  $("yoginiTable").innerHTML = periodRows(yoginiDasha(eng, chart).map((r) => ({ ...r, label: `${r.name} (${planetName(PLANET_NAMES[r.lord])})` })), "Yogini");
+  $("charaTable").innerHTML = periodRows(charaDasha(eng, chart).map((r) => ({ ...r, label: signName(SIGNS[r.sign]) })), "Sign");
+  $("kalachakraTable").innerHTML = periodRows(kalachakraDasha(eng, chart).map((r) => ({ ...r, label: signName(SIGNS[r.sign]) })), "Sign");
+  $("sudarshanaTable").innerHTML = `<thead><tr><th>Year from</th><th>Lagna sign</th><th>Moon sign</th><th>Sun sign</th></tr></thead><tbody>` +
+    sudarshanaChakra(eng, chart).map((r) => `<tr><td>${fmt(r.startJd)}</td><td>${signName(SIGNS[r.lagnaSign])}</td><td>${signName(SIGNS[r.moonSign])}</td><td>${signName(SIGNS[r.sunSign])}</td></tr>`).join("") + "</tbody>";
+  $("jaiminiLine").innerHTML = `Karakamsha (Atmakaraka in D9): <strong>${signName(SIGNS_SAFE(adv.karakamsa))}</strong> · Arudha Lagna (AL): <strong>${signName(adv.arudhas[0])}</strong> · Upapada (UL, arudha of the 12th): <strong>${signName(adv.arudhas[11])}</strong>`;
+  const pName = (id) => planetName(PLANET_NAMES[id]);
+  $("argalaTable").innerHTML = `<thead><tr><th>House</th><th>Sign</th><th>Argala (intervening grahas, from 2/4/5/11)</th><th>Virodhargala (obstructing, from 12/10/9/3)</th></tr></thead><tbody>` +
+    argala(chart).map((r) => `<tr><td>${r.house}</td><td>${signName(SIGNS[r.sign])}</td><td>${r.argala.length ? r.argala.map(pName).join(", ") : "—"}</td><td>${r.virodha.length ? r.virodha.map(pName).join(", ") : "—"}</td></tr>`).join("") + "</tbody>";
 }
 
 // Stage C systems: BNN data + Midpoints (separate labelled systems).

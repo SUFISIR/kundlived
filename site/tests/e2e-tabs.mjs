@@ -214,6 +214,15 @@ try {
   log("Stage C: Lal Kitab pill shows the provenance banner",
     (await ev(`document.getElementById('lkBanner').hidden`)) === false);
   await click('[data-system-pill="classical"]');
+  log("Stage D: dasha pack tables render (Yogini 24 / Chara 12 / Argala 12)",
+    (await ev(`document.querySelectorAll('#yoginiTable tbody tr').length`)) === 24 &&
+    (await ev(`document.querySelectorAll('#charaTable tbody tr').length`)) === 12 &&
+    (await ev(`document.querySelectorAll('#kalachakraTable tbody tr').length`)) === 9 &&
+    (await ev(`document.querySelectorAll('#argalaTable tbody tr').length`)) === 12 &&
+    (await ev(`document.getElementById('jaiminiLine').textContent`)).includes("Upapada"));
+  await click('[data-rtab="dosha"]');
+  log("Stage D: bhanga audit lists Kemadruma/Neecha conditions",
+    (await ev(`document.getElementById('bhangaBlock').textContent`)).includes("Kemadruma"));
   await click('[data-rtab="core"]');
   await click('[data-view="daily"]');
   await waitFor(`document.querySelectorAll('#horaTable tbody tr').length === 24`, 30000, "hora table");

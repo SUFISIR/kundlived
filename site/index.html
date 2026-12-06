@@ -399,6 +399,9 @@
         <div class="section-block" id="doshaSection">
           <h2 data-i18n="dosha">Dosha Checks</h2>
           <div class="panel"><div id="doshaBlock"></div></div>
+          <div class="panel"><h3>Bhanga &amp; Exceptions Audit</h3><div id="bhangaBlock"></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary><p class="note-text">Every dosha/yoga finding is printed with the cancellation (bhanga) conditions that were evaluated for it and whether each applies. Manglik cancellations: BPHS Ch. 81 tradition as listed in the Manglik block. Neecha Bhanga: dispositor / exaltation-sign lord in a kendra from Lagna or Moon. Kemadruma bhanga: kendra occupation from the Moon. Kaal Sarp and Pitra have no separate classical bhanga in the definitions used here — their formation conditions are the check itself, printed in their blocks.</p></details>
+          </div>
         </div>
 
         <div class="section-block" id="sadesatiSection">
@@ -477,6 +480,35 @@
             <div class="table-scroll"><table class="kv-table" id="midpointsTable"></table></div>
             <details class="math-source"><summary>Show Math &amp; Source</summary>
               <p>Midpoint of A and B = A + (shorter arc from A to B)/2, mod 360 — the Ebertin convention (for the exactly antipodal Rahu/Ketu pair both arc midpoints are equidistant; the forward one from Rahu is printed). All 45 pairs of the 10 points (Lagna + 9 grahas) are computed from this chart's verified sidereal longitudes.</p>
+            </details>
+          </div>
+        </div>
+
+        <div class="section-block sys-sec" id="dashaPackSection" data-system="classical">
+          <h2>Dashas — Yogini · Chara · Kalachakra · Sudarshana</h2>
+          <div class="panel">
+            <p class="note-text"><strong>System label:</strong> Four further classical dasha systems, each computed by the same engine and cross-checked period-by-period against PyJHora 5.0.6 (KN Rao Chara, Raghavacharya Kalachakra). These are alternative timing systems — shown as data, not blended into one verdict.</p>
+            <h3>Yogini Dasha (36-year cycle)</h3>
+            <div class="table-scroll"><table class="kv-table" id="yoginiTable"></table></div>
+            <h3>Chara Dasha (Jaimini, KN Rao)</h3>
+            <div class="table-scroll"><table class="kv-table" id="charaTable"></table></div>
+            <h3>Kalachakra Dasha (Raghavacharya method)</h3>
+            <div class="table-scroll"><table class="kv-table" id="kalachakraTable"></table></div>
+            <h3>Sudarshana Chakra (BPHS Ch. 74)</h3>
+            <div class="table-scroll"><table class="kv-table" id="sudarshanaTable"></table></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Yogini: seeded from the Moon's nakshatra (star lists of PyJHora yogini.py); cycle Mangala 1, Pingala 2, Dhanya 3, Bhramari 4, Bhadrika 5, Ulka 6, Siddha 7, Sankata 8 years; balance from the Moon's fraction in its nakshatra. Chara: starts at Lagna, direction by the 9th house's pada class; each sign's years = count to its lord's sign (minus 1; 12 if 0; +1 exalted lord, −1 debilitated), Scorpio/Aquarius lord = the stronger co-lord (Jaimini strength rules). Kalachakra: consecutive navamsa padas from the Moon's pada, signs by the Raghavacharya deha table, years by the classical sign table (total 86 per 9-sign run). Sudarshana: Lagna, Moon and Sun signs advance together one sign per year (BPHS Ch. 74). All boundaries use solar-year (tropical Sun-return) arithmetic, as in PyJHora.</p>
+            </details>
+          </div>
+        </div>
+
+        <div class="section-block sys-sec" id="jaiminiSection" data-system="classical">
+          <h2>Jaimini — Argala, Karakamsha &amp; Upapada</h2>
+          <div class="panel">
+            <p id="jaiminiLine"></p>
+            <div class="table-scroll"><table class="kv-table" id="argalaTable"></table></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Argala (BPHS Ch. 31, Jaimini tradition): grahas in the 2nd, 4th, 5th and 11th from a house intervene (argala) on it; grahas in the 12th, 10th, 9th and 3rd obstruct (virodhargala). Table lists, per house from Lagna, which grahas stand in those positions — intervention data only; interpretation belongs to the Jaimini texts. Mirrors PyJHora house.get_argala. Karakamsha = the Atmakaraka's D9 sign; Upapada (UL) = arudha of the 12th house — both from the Jaimini block above (Vargas &amp; Strengths).</p>
             </details>
           </div>
         </div>
