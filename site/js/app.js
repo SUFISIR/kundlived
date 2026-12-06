@@ -643,6 +643,7 @@ function renderAll(chart) {
 // Cloud cross-check (async, background; never blocks the on-device result).
 // Three audit states per the upgrade spec: matched / unavailable-or-sleeping
 // (not an error) / real delta flagged. Tolerance: 0.01 deg (hard number).
+let crossCheckCtl = null; // aborts the previous in-flight cloud check
 async function cloudCrossCheck(input) {
   const note = $("auditNote");
   if (!KUNDLI_API_URL) {
@@ -650,10 +651,15 @@ async function cloudCrossCheck(input) {
     note.textContent = " " + n.text;
     return;
   }
+  if (crossCheckCtl) crossCheckCtl.abort();
+  const ctl = (crossCheckCtl = new AbortController());
+  note.textContent = " Checking with cloud engine…";
+  note.style.color = "";
   try {
-    const ayMap = { lahiri: "Lahiri", kp: "KP", raman: "Raman", truechitra: "Lahiri" };
+    const ayMap = { lahiri: "Lahiri", kp: "KP", raman: "Raman", truechitra: "True Chitra" };
     const res = await fetch(KUNDLI_API_URL.replace(/\/$/, "") + "/api/kundli", {
       method: "POST",
+      signal: ctl.signal,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         dob: `${input.year}-${String(input.month).padStart(2, "0")}-${String(input.day).padStart(2, "0")}`,
@@ -661,6 +667,7 @@ async function cloudCrossCheck(input) {
         approximateTime: $("unsureCheck").checked,
         lat: input.lat, lon: input.lon,
         tz: selectedIanaTz || "Asia/Kolkata",
+        tzOffsetMinutes: selectedIanaTz ? null : parseInt($("tzSelect").value, 10),
         ayanamsa: ayMap[state.ayanamsa] || "Lahiri",
         node: state.node === "true" ? "True" : "Mean",
       }),
@@ -671,7 +678,8 @@ async function cloudCrossCheck(input) {
     const n = auditNoteText(cmp, true);
     note.textContent = " " + n.text;
     note.style.color = n.state === "delta" ? "var(--sindoor)" : n.state === "matched" ? "var(--emerald)" : "";
-  } catch {
+  } catch (err) {
+    if (err && err.name === "AbortError") return; // superseded by a newer chart
     const n = auditNoteText(null, true);
     note.textContent = " " + n.text;
     note.style.color = "";

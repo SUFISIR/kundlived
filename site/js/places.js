@@ -82,6 +82,33 @@ export const PLACES = [
   { name: "Shillong", state: "Meghalaya", lat: 25.5788, lon: 91.8933, tz: 330 },
   { name: "Puducherry", state: "Puducherry", lat: 11.9416, lon: 79.8083, tz: 330 },
   { name: "Port Blair", state: "Andaman & Nicobar", lat: 11.6234, lon: 92.7265, tz: 330 },
+  // Global / diaspora cities. tz is the STANDARD-time offset in minutes;
+  // for places with daylight saving, the Open-Meteo suggestion for the
+  // same city (which carries its IANA timezone) is the more exact pick.
+  { name: "Toronto", state: "Canada", lat: 43.6532, lon: -79.3832, tz: -300 },
+  { name: "Calgary", state: "Canada", lat: 51.0447, lon: -114.0719, tz: -420 },
+  { name: "Edmonton", state: "Canada", lat: 53.5461, lon: -113.4938, tz: -420 },
+  { name: "Vancouver", state: "Canada", lat: 49.2827, lon: -123.1207, tz: -480 },
+  { name: "Winnipeg", state: "Canada", lat: 49.8951, lon: -97.1384, tz: -360 },
+  { name: "Montreal", state: "Canada", lat: 45.5017, lon: -73.5673, tz: -300 },
+  { name: "New York", state: "USA", lat: 40.7128, lon: -74.0060, tz: -300 },
+  { name: "Los Angeles", state: "USA", lat: 34.0522, lon: -118.2437, tz: -480 },
+  { name: "Chicago", state: "USA", lat: 41.8781, lon: -87.6298, tz: -360 },
+  { name: "Houston", state: "USA", lat: 29.7604, lon: -95.3698, tz: -360 },
+  { name: "San Francisco", state: "USA", lat: 37.7749, lon: -122.4194, tz: -480 },
+  { name: "London", state: "United Kingdom", lat: 51.5074, lon: -0.1278, tz: 0 },
+  { name: "Dubai", state: "UAE", lat: 25.2048, lon: 55.2708, tz: 240 },
+  { name: "Abu Dhabi", state: "UAE", lat: 24.4539, lon: 54.3773, tz: 240 },
+  { name: "Doha", state: "Qatar", lat: 25.2854, lon: 51.5310, tz: 180 },
+  { name: "Kuwait City", state: "Kuwait", lat: 29.3759, lon: 47.9774, tz: 180 },
+  { name: "Singapore", state: "Singapore", lat: 1.3521, lon: 103.8198, tz: 480 },
+  { name: "Kuala Lumpur", state: "Malaysia", lat: 3.1390, lon: 101.6869, tz: 480 },
+  { name: "Kathmandu", state: "Nepal", lat: 27.7103, lon: 85.3222, tz: 345 },
+  { name: "Dhaka", state: "Bangladesh", lat: 23.8103, lon: 90.4125, tz: 360 },
+  { name: "Colombo", state: "Sri Lanka", lat: 6.9271, lon: 79.8612, tz: 330 },
+  { name: "Sydney", state: "Australia", lat: -33.8688, lon: 151.2093, tz: 600 },
+  { name: "Melbourne", state: "Australia", lat: -37.8136, lon: 144.9631, tz: 600 },
+  { name: "Auckland", state: "New Zealand", lat: -36.8485, lon: 174.7633, tz: 720 },
 ];
 
 /** Find a place by exact display label "Name, State" or bare name. */

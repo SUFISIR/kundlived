@@ -16,6 +16,7 @@ Privacy: the service is stateless. It stores nothing and does not log
 request bodies (run uvicorn with --no-access-log; see api/README.md).
 """
 import math
+import threading
 from datetime import date, time
 from zoneinfo import ZoneInfo
 
@@ -47,7 +48,12 @@ YOGA_NAMES = ["Vishkambha", "Priti", "Ayushman", "Saubhagya", "Shobhana", "Atiga
 VARA_NAMES = ["Sunday (Ravivara)", "Monday (Somavara)", "Tuesday (Mangalavara)", "Wednesday (Budhavara)", "Thursday (Guruvara)", "Friday (Shukravara)", "Saturday (Shanivara)"]
 GRAHAS = [("Sun", swe.SUN), ("Moon", swe.MOON), ("Mars", swe.MARS), ("Mercury", swe.MERCURY), ("Jupiter", swe.JUPITER), ("Venus", swe.VENUS), ("Saturn", swe.SATURN)]
 NAK_SPAN = 360.0 / 27.0
-AYANAMSA_MODES = {"Lahiri": swe.SIDM_LAHIRI, "KP": swe.SIDM_KRISHNAMURTI, "Raman": swe.SIDM_RAMAN}
+AYANAMSA_MODES = {"Lahiri": swe.SIDM_LAHIRI, "KP": swe.SIDM_KRISHNAMURTI, "Raman": swe.SIDM_RAMAN, "True Chitra": swe.SIDM_TRUE_CITRA}
+
+# pyswisseph keeps the sidereal mode in global C state; all computation is
+# serialized through this lock so concurrent requests using different
+# ayanamsas can never race.
+SWE_LOCK = threading.Lock()
 
 
 def norm360(x):
@@ -207,8 +213,9 @@ class KundliRequest(BaseModel):
     approximateTime: bool = False
     lat: float
     lon: float
-    tz: str  # IANA name, e.g. "Asia/Kolkata"
-    ayanamsa: str = "Lahiri"  # "Lahiri" | "KP" | "Raman"
+    tz: str = "Asia/Kolkata"  # IANA name, e.g. "Asia/Kolkata"
+    tzOffsetMinutes: int | None = None  # manual UTC offset; wins over tz when set
+    ayanamsa: str = "Lahiri"  # "Lahiri" | "KP" | "Raman" | "True Chitra"
     node: str = "Mean"  # "Mean" | "True"
 
 
@@ -219,15 +226,25 @@ def health():
 
 @app.post("/api/kundli")
 def kundli(req: KundliRequest):
+    # Serialize all Swiss Ephemeris work through SWE_LOCK (see above).
+    with SWE_LOCK:
+        return _kundli_impl(req)
+
+
+def _kundli_impl(req: KundliRequest):
     y, mo, d = (int(x) for x in req.dob.split("-"))
     hh, mm = (int(x) for x in req.tob.split(":"))
     if req.approximateTime:
         hh, mm = 12, 0
-    tzinfo = ZoneInfo(req.tz)
-    # UTC offset (minutes) at the birth moment, via the IANA database.
+    # UTC offset (minutes) at the birth moment: an explicit manual offset
+    # wins (custom coordinates with a hand-picked zone); otherwise the
+    # IANA database resolves it, DST included.
     from datetime import datetime
-    offset = datetime(y, mo, d, hh, mm, tzinfo=tzinfo).utcoffset()
-    tz_minutes = int(offset.total_seconds() // 60)
+    if req.tzOffsetMinutes is not None:
+        tz_minutes = req.tzOffsetMinutes
+    else:
+        offset = datetime(y, mo, d, hh, mm, tzinfo=ZoneInfo(req.tz)).utcoffset()
+        tz_minutes = int(offset.total_seconds() // 60)
     utc_hour = hh + mm / 60.0 - tz_minutes / 60.0
     jd_ut = swe.julday(y, mo, d, utc_hour)
 
@@ -335,6 +352,7 @@ def milan(req: MilanRequest):
         y, mo, d = (int(x) for x in p.dob.split("-"))
         hh, mm = (int(x) for x in p.tob.split(":"))
         return _sidereal_moon(y, mo, d, hh, mm, p.tzOffsetMinutes)
-    result = _gun_milan(moon_of(req.girl), moon_of(req.boy))
+    with SWE_LOCK:
+        result = _gun_milan(moon_of(req.girl), moon_of(req.boy))
     result["source"] = "api-mirror"
     return result
