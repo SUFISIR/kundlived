@@ -498,6 +498,28 @@
           </div>
         </div>
 
+        <div class="section-block sys-sec" id="deepSection" data-system="classical">
+          <h2>Deep Strength — Upagrahas · Special Lagnas · Sahams · Avasthas</h2>
+          <div class="panel">
+            <p class="note-text"><strong>System label:</strong> Sensitive points per BPHS Ch. 5 &amp; 25 and the Tajika saham tradition, computed exactly as PyJHora 5.0.6 computes them. These are chart data — no judgement is attached. Mrityu and Apamrityu sahams are not shown (this site publishes no death-related output).</p>
+            <h3>Solar upagrahas (from the Sun)</h3>
+            <div class="table-scroll"><table class="kv-table" id="solarUpaTable"></table></div>
+            <h3>Time upagrahas (day/night divided into 8 parts)</h3>
+            <div id="timeUpaTable"></div>
+            <h3>Special lagnas</h3>
+            <div class="table-scroll"><table class="kv-table" id="specialLagnaTable"></table></div>
+            <h3>Sahams (Tajika points)</h3>
+            <div class="table-scroll"><table class="kv-table" id="sahamTable"></table></div>
+            <h3>Combustion &amp; graha yuddha (deep data)</h3>
+            <div id="combustTable"></div>
+            <h3>Avasthas — Baladi &amp; Jagradadi</h3>
+            <div class="table-scroll"><table class="kv-table" id="avasthaTable"></table></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Dhuma = Sun + 133°20′; Vyatipata = 360° − Dhuma; Parivesha = Vyatipata + 180°; Indrachapa = 360° − Parivesha; Upaketu = Sun − 30°. Time upagrahas: the day (or night) is split into 8 parts ruled in weekday-lord order; the point is the Lagna at the part's start (Gulika) or middle (Kaala, Mrityu, Artha Praharaka, Yama Ghantaka, Maandi) — PyJHora <i>drik</i>. Night births use the classical sunset-based division (PyJHora's night arithmetic bases parts at the next sunrise — a defect documented in VERIFY). Special lagnas: Bhava/Hora/Ghati/Vighati = Sun + minutes since sunrise × 0.25/0.5/1.25/5 (PyJHora continuity mode); Pranapada from Vighati by the Sun's sign class; Indu per BV Raman; Kunda = Lagna × 81; Bhrigu Bindu = midpoint of the Rahu→Moon arc (site's declared mean node — PyJHora internally uses the true node there, a ~0.7° difference); Sree = Lagna + Moon's progress in its nakshatra × 27. Sahams: A − B + C with night reversal and the +30° correction (PyJHora <i>saham.py</i>). Avasthas: Baladi by 6° bands (reversed in even signs); Jagradadi by sign-relationship strength.</p>
+            </details>
+          </div>
+        </div>
+
         <div class="section-block sys-sec" id="dashaPackSection" data-system="classical">
           <h2>Dashas — Yogini · Chara · Kalachakra · Sudarshana</h2>
           <div class="panel">
@@ -730,6 +752,15 @@
           <details class="math-source"><summary>Show Math &amp; Source</summary>
             <p>Rise/set: Swiss <i>rise_trans</i> with PyJHora's flags (geocentric, disc centre, no refraction), searched from local midnight — a moonrise after midnight is shown with a +1 marker, matching PyJHora's float-hour convention. Sankranti moments are found by bisecting the geometric sidereal Sun longitude (the quantity PyJHora's next_planet_entry_date searches on) to the sign boundary; the civil festival day can differ by attribution rules (e.g. the Tamil sunset rule) — this table prints the astronomical entry moment.</p>
           </details>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Grahan — upcoming eclipses</h3></div>
+          <p class="note-text">Computed directly with the Swiss Ephemeris eclipse search and verified against NASA's published Five Millennium Canon. Times are for the daily location.</p>
+          <div id="grahanBlock"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Prasna — chart of this moment</h3></div>
+          <div id="prasnaBlock"></div>
         </div>
         <div class="panel">
           <div class="panel-head"><h3>Daily Rashifal — all 12 Moon signs</h3></div>

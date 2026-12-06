@@ -126,6 +126,8 @@ try {
   log("tab Daily: section shows, Matching hides", (await vis("#daily")) === true && (await vis("#matching")) === false);
   await click('[data-view="method"]');
   log("tab Method: section shows, Daily hides", (await vis("#method")) === true && (await vis("#daily")) === false);
+  await ev(`document.getElementById('dailyForm').requestSubmit()`); await waitFor(`document.querySelectorAll('#grahanBlock tr').length >= 6`, 20000, "grahan rows"); log("grahan finder renders", true);
+  log("prasna note shown", await ev(`document.querySelector('#prasnaBlock').textContent.includes('no automatic judgement')`));
   await click('[data-view="calculator"]');
   log("tab Calculator: hero back, others hidden", (await vis("#top")) === true && (await vis("#method")) === false);
   await ev(`location.hash = "#daily"`);
@@ -235,6 +237,10 @@ try {
     (await ev(`document.querySelector('#varshaChartHolder svg') !== null`)) === true &&
     (await ev(`document.querySelectorAll('#muddaTable tbody tr').length`)) === 12 &&
     (await ev(`document.getElementById('varsheshaBlock').textContent`)).includes("Varshesha"));
+  log("Stage G: deep section renders sahams + special lagnas + avasthas",
+    (await ev(`document.querySelectorAll('#sahamTable tbody tr').length`)) >= 20 &&
+    (await ev(`document.querySelectorAll('#specialLagnaTable tbody tr').length`)) === 9 &&
+    (await ev(`document.querySelectorAll('#avasthaTable tbody tr').length`)) === 7);
   await click('[data-rtab="core"]');
   await click('[data-view="daily"]');
   await waitFor(`document.querySelectorAll('#horaTable tbody tr').length === 24`, 30000, "hora table");

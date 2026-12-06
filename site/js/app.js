@@ -15,7 +15,8 @@ import { gunMilan, deepCompare } from "./matching.js";
 import { computeKP } from "./kp.js";
 import { significators, rulingPlanets, cuspalInterlinks } from "./kpdeep.js";
 import { gocharToday, dailyPanchanga, sadeSati, dailyRashifal, MOON_TRANSIT_THEMES } from "./daily.js";
-import { dayTimings, taraBala, chandraBala, bhadraWindows, panchakaPeriod, panchakaRahitha, monthlyRiseSet, sankrantiCalendar } from "./dailyplus.js";
+import { dayTimings, taraBala, chandraBala, bhadraWindows, panchakaPeriod, panchakaRahitha, monthlyRiseSet, sankrantiCalendar, sunriseHours, sunsetHours } from "./dailyplus.js";
+import { nextEclipses, solarUpagrahas, timeUpagrahas, specialLagnas, sahams, avasthas } from "./skypack.js";
 import { computeMidpoints, computeBNN, computeSynastry, computeComposite } from "./systems.js";
 import { doshaChecks, bhangaChecks, timeSensitivity, padaSyllable, PADA_SYLLABLES, ayanamsaValue, pratyantarsOf, combustInfo, yuddhaPairs, vargottamaGrahas } from "./features.js";
 import { yoginiDasha, charaDasha, kalachakraDasha, sudarshanaChakra, argala } from "./dashas.js";
@@ -722,6 +723,35 @@ function renderDashas(chart, adv) {
   $("argalaTable").innerHTML = `<thead><tr><th>House</th><th>Sign</th><th>Argala (intervening grahas, from 2/4/5/11)</th><th>Virodhargala (obstructing, from 12/10/9/3)</th></tr></thead><tbody>` +
     argala(chart).map((r) => `<tr><td>${r.house}</td><td>${signName(SIGNS[r.sign])}</td><td>${r.argala.length ? r.argala.map(pName).join(", ") : "—"}</td><td>${r.virodha.length ? r.virodha.map(pName).join(", ") : "—"}</td></tr>`).join("") + "</tbody>";
   renderVarshaphal();
+  renderDeep(chart);
+}
+
+function renderDeep(chart) {
+  if (!lastEngineRef || !lastInput) return;
+  const engine = lastEngineRef, input = lastInput;
+  const pos = (abs) => `${signName(Math.floor(abs / 30))} ${fmtDMS(abs % 30)}`;
+  const so = solarUpagrahas(chart.grahas[0].abs);
+  const SOLAR_ROWS = [["dhuma", "Dhuma"], ["vyatipata", "Vyatipata"], ["parivesha", "Parivesha"], ["indrachapa", "Indrachapa"], ["upaketu", "Upaketu"]];
+  $("solarUpaTable").innerHTML = `<thead><tr><th>Point</th><th>Position</th></tr></thead><tbody>` + SOLAR_ROWS.map(([k, n]) => `<tr><td>${n}</td><td>${pos(so[k])}</td></tr>`).join("") + "</tbody>";
+  const tu = timeUpagrahas(engine, input, chart);
+  const TIME_ROWS = [["kaala", "Kaala"], ["mrityu", "Mrityu"], ["arthaPraharaka", "Artha Praharaka"], ["yamaGhantaka", "Yama Ghantaka"], ["gulika", "Gulika"], ["maandi", "Maandi"]];
+  $("timeUpaTable").innerHTML = tu.available
+    ? `<div class="table-scroll"><table class="kv-table"><thead><tr><th>Point</th><th>Position</th></tr></thead><tbody>` + TIME_ROWS.map(([k, n]) => `<tr><td>${n}</td><td>${pos(tu.values[k])}</td></tr>`).join("") + "</tbody></table></div>"
+    : `<p class="muted">${esc(tu.reason)}</p>`;
+  const sl = specialLagnas(engine, input, chart);
+  const SL_ROWS = [["bhava", "Bhava Lagna"], ["hora", "Hora Lagna"], ["ghati", "Ghati Lagna"], ["vighati", "Vighati Lagna"], ["pranapada", "Pranapada Lagna"], ["indu", "Indu Lagna"], ["kunda", "Kunda"], ["bhriguBindu", "Bhrigu Bindu"], ["sree", "Sree Lagna"]];
+  $("specialLagnaTable").innerHTML = `<thead><tr><th>Point</th><th>Position</th></tr></thead><tbody>` + SL_ROWS.filter(([k]) => sl[k] !== undefined).map(([k, n]) => `<tr><td>${n}</td><td>${pos(sl[k])}</td></tr>`).join("") + "</tbody>";
+  const place = { lat: input.lat, lon: input.lon, tzOffsetMinutes: input.tzOffsetMinutes };
+  const srH = sunriseHours(engine, place, input.year, input.month, input.day), ssH = sunsetHours(engine, place, input.year, input.month, input.day);
+  const birthH = input.hour + input.minute / 60;
+  const isNight = srH !== null && ssH !== null ? (birthH < srH || birthH > ssH) : false;
+  const sh = sahams(chart, isNight);
+  $("sahamTable").innerHTML = `<thead><tr><th>Saham</th><th>Position</th></tr></thead><tbody>` + Object.values(sh).map((s) => `<tr><td>${esc(s.name)}</td><td>${pos(s.abs)}</td></tr>`).join("") + "</tbody>";
+  const ci = combustInfo(chart), yp = yuddhaPairs(chart);
+  $("combustTable").innerHTML = (ci.length ? `<p>` + ci.map((c) => `${esc(c.name)} combust — ${c.distance.toFixed(2)}° from the Sun (orb ${c.orb}°)`).join("; ") + `</p>` : `<p class="muted">No graha is combust in this chart.</p>`)
+    + (yp.length ? `<p>` + yp.map((p) => `Graha yuddha: ${esc(p.a)} × ${esc(p.b)} — ${p.distance.toFixed(2)}° apart`).join("; ") + `</p>` : `<p class="muted">No graha yuddha (planetary war) pair within 1°.</p>`);
+  const av = avasthas(chart);
+  $("avasthaTable").innerHTML = `<thead><tr><th>Graha</th><th>Baladi</th><th>Jagradadi</th></tr></thead><tbody>` + av.map((r) => `<tr><td>${planetName(r.planet)}</td><td>${esc(r.baladi)}</td><td>${esc(r.jagradadi)}</td></tr>`).join("") + "</tbody>";
 }
 
 // Stage F: Varshaphal panel for a chosen completed-years value.
@@ -1259,6 +1289,23 @@ function renderMonthlySankranti(engine, place, y, mo) {
   let st = `<thead><tr><th>Ingress into</th><th>Date</th><th>Time (local)</th></tr></thead><tbody>`;
   for (const c of cal) st += `<tr><td>${signName(c.sign)}</td><td>${esc(c.dateISO)}</td><td class="num">${fmtHours(c.hours)}</td></tr>`;
   $("sankrantiTable").innerHTML = st + "</tbody>";
+  renderGrahanPrasna(engine, place);
+}
+
+function renderGrahanPrasna(engine, place) {
+  const now = new Date();
+  const jdNow = engine.swe.julday(now.getUTCFullYear(), now.getUTCMonth() + 1, now.getUTCDate(), now.getUTCHours() + now.getUTCMinutes() / 60);
+  const ecl = nextEclipses(engine, jdNow, 3);
+  const locFmt = (jd) => { const loc = engine.jdToLocalDate(jd + place.tzOffsetMinutes / 1440); return `${loc.year}-${pad2(loc.month)}-${pad2(Math.floor(loc.day))} ${fmtHours(loc.hourFloat)}`; };
+  let gt = `<div class="table-scroll"><table class="kv-table"><thead><tr><th></th><th>Type</th><th>Maximum (local)</th></tr></thead><tbody>`;
+  for (const e of ecl.solar) gt += `<tr><td>Solar</td><td>${e.type}${e.central ? " · central" : ""}</td><td class="num">${locFmt(e.jd)}</td></tr>`;
+  for (const e of ecl.lunar) gt += `<tr><td>Lunar</td><td>${e.type}</td><td class="num">${locFmt(e.jd)}</td></tr>`;
+  $("grahanBlock").innerHTML = gt + "</tbody></table></div>";
+  const pInput = { name: "Prasna", year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate(), hour: now.getHours(), minute: now.getMinutes(), second: now.getSeconds(), lat: place.lat, lon: place.lon, tzOffsetMinutes: place.tzOffsetMinutes, placeName: place.name || "" };
+  const pc = engine.computeChart(pInput);
+  $("prasnaBlock").innerHTML = `<p class="note-text"><strong>Chart only — no automatic judgement is given.</strong> Prasna (horary) interpretation is a judgement call for a human astrologer; this site shows the exact chart of the moment at the daily location and nothing more.</p>`
+    + renderChartSvg(state.style, occupantsFor(pc, "D1"))
+    + `<p class="muted">Lagna ${signName(pc.lagna.sign)} ${fmtDMS(pc.lagna.degree)} · Moon ${signName(pc.grahas[1].sign)} ${fmtDMS(pc.grahas[1].degree)} · ${esc(now.toLocaleString())} local</p>`;
 }
 
 $("dailyForm").addEventListener("submit", (e) => { e.preventDefault(); renderDaily(); });
