@@ -198,6 +198,14 @@ try {
   log("Prastara table renders 9 rows (8 contributors + BAV total)",
     (await ev(`document.querySelectorAll('#prastaraTable tbody tr').length`)) === 9 &&
     (await ev(`document.querySelectorAll('#pindaTable tbody tr').length`)) === 7);
+  log("Stage B: varga explorer renders chart + 10-row table; chalit table renders",
+    (await ev(`document.querySelectorAll('#vargaPicker option').length`)) === 19 &&
+    (await ev(`document.querySelector('#vargaChartHolder svg') !== null`)) === true &&
+    (await ev(`document.querySelectorAll('#vargaFullTable tbody tr').length`)) === 10 &&
+    (await ev(`document.querySelectorAll('#chalitTable tbody tr').length`)) === 10);
+  await ev(`(() => { const s = document.getElementById('vargaPicker'); s.value = '24'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  log("Stage B: varga picker switches to D24",
+    (await ev(`document.querySelector('#vargaFullTable thead').textContent`)).includes("D24"));
   await click('[data-view="daily"]');
   await waitFor(`document.querySelectorAll('#horaTable tbody tr').length === 24`, 30000, "hora table");
   log("Daily: Hora table has 24 rows, Choghadiya 16 rows",

@@ -10,7 +10,7 @@
 import { createKundliEngine, SIGNS, SIGN_SHORT, NAKSHATRAS, VIM_ORDER, VIM_YEARS, YOGA_NAMES, norm360, nakshatraOf, navamsaSign, karanaOf } from "./kundli.js";
 import { PLACES, findPlace } from "./places.js";
 import { renderChartSvg } from "./charts.js";
-import { computeAdvanced, PLANET_NAMES, KARAKA_NAMES } from "./advanced.js";
+import { computeAdvanced, PLANET_NAMES, KARAKA_NAMES, VARGA_FACTORS, VARGA_NAMES } from "./advanced.js";
 import { gunMilan, deepCompare } from "./matching.js";
 import { computeKP } from "./kp.js";
 import { gocharToday, dailyPanchanga, sadeSati, dailyRashifal, MOON_TRANSIT_THEMES } from "./daily.js";
@@ -119,6 +119,7 @@ wirePlace("d-place", "d-lat", "d-lon", "d-tz");
   nakSel?.addEventListener("change", balaChanged);
   signSel?.addEventListener("change", balaChanged);
   $("prastaraSelect")?.addEventListener("change", renderPrastara);
+  $("vargaPicker")?.addEventListener("change", renderVargaExplorer);
   $("profileChangeBtn")?.addEventListener("click", () => {
     if (currentView !== "calculator") setView("calculator", { scroll: false });
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -414,6 +415,24 @@ function renderAdvanced(chart, adv) {
     return `<figure>${renderChartSvg("north", { lagnaSign: lag.sign, occupants: occ, label: "D" + f })}<figcaption>${label}</figcaption></figure>`;
   }).join("");
 
+  // Full varga explorer + Bhava Chalit (Stage B)
+  const picker = $("vargaPicker");
+  if (picker && !picker.options.length) {
+    picker.innerHTML = VARGA_FACTORS.map((f) => `<option value="${f}"${f === 9 ? " selected" : ""}>D${f} · ${VARGA_NAMES[f]}</option>`).join("");
+  }
+  renderVargaExplorer();
+  let ct = `<thead><tr><th>Graha</th><th>Rashi house (whole sign)</th><th>Chalit bhava</th></tr></thead><tbody>`;
+  const lagSign = chart.lagna.sign;
+  ct += `<tr><td>Lagna</td><td>1 (${signName(lagSign)})</td><td>1</td></tr>`;
+  for (const g of chart.grahas) {
+    const pid = PLANET_NAMES.indexOf(g.name);
+    const whole = ((g.sign - lagSign + 12) % 12) + 1;
+    const chalit = adv.bhavaChalit.placement[pid];
+    ct += `<tr><td>${planetName(g.name)}</td><td>${whole}</td><td>${chalit}${chalit !== whole ? " ← shifted" : ""}</td></tr>`;
+  }
+  $("chalitTable").innerHTML = ct + "</tbody>" +
+    `<p class="note-text">Cusps: ` + adv.bhavaChalit.houses.map((h) => `B${h.house} ${signName(h.rasi)} ${fmtDMS(h.cusp % 30)}`).join(" · ") + `</p>`;
+
   // Shadbala
   const compNames = [["sthana", "Sthana"], ["kaala", "Kaala"], ["dig", "Dig"], ["cheshta", "Cheshta"], ["naisargika", "Naisargika"], ["drik", "Drik"]];
   let sh = `<thead><tr><th>Graha</th>${compNames.map(([, n]) => `<th>${n}</th>`).join("")}<th>Virupas</th><th>Rupas</th><th>Min</th><th>Ratio</th></tr></thead><tbody>`;
@@ -649,6 +668,25 @@ function fmtHours(h) {
   const x = ((h % 24) + 24) % 24;
   const hh = Math.floor(x), mm = Math.floor((x - hh) * 60 + 1e-9);
   return `${pad2(hh)}:${pad2(mm)}${day > 0 ? ` (+${day}d)` : day < 0 ? ` (${day}d)` : ""}`;
+}
+
+// Full varga explorer (Stage B): picker + chart + sign table.
+function renderVargaExplorer() {
+  if (!lastAdv || !lastChart) return;
+  const f = parseInt($("vargaPicker")?.value ?? "9", 10);
+  const vf = lastAdv.vargasFull[f];
+  const occ = {};
+  const add = (sign, label) => { (occ[sign] ??= []).push(label); };
+  add(vf["L"], "As");
+  for (const g of lastChart.grahas) add(vf[PLANET_NAMES.indexOf(g.name)], g.abbr + (g.retrograde ? "(R)" : ""));
+  $("vargaChartHolder").innerHTML = renderChartSvg(state.style, { lagnaSign: vf["L"], occupants: occ, label: `D${f}`, bindus: null });
+  let html = `<thead><tr><th>Graha</th><th>D${f} sign (${esc(VARGA_NAMES[f] || "")})</th></tr></thead><tbody>`;
+  html += `<tr><td>Lagna</td><td>${signName(vf["L"])}</td></tr>`;
+  for (const g of lastChart.grahas) {
+    const pid = PLANET_NAMES.indexOf(g.name);
+    html += `<tr><td>${planetName(g.name)}</td><td>${signName(vf[pid])}</td></tr>`;
+  }
+  $("vargaFullTable").innerHTML = html + "</tbody>";
 }
 
 // Prastara grid for the planet selected in #prastaraSelect (Stage A3).

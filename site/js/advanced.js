@@ -712,6 +712,73 @@ function computeAshtakavarga(positions) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Full varga set (Stage B) — Traditional Parasara rules for the       */
+/* factors vargaSign() does not cover, mirroring PyJHora charts.py     */
+/* *_chart functions with their default methods (all PARASARA          */
+/* TRADITIONAL). sign classes: movable sign%3==0, fixed ==1, dual ==2; */
+/* elements fire %4==0, earth ==1, air ==2, water ==3; odd signs are   */
+/* the even indices (Aries, Gemini, ...). l = segment index.           */
+/* ------------------------------------------------------------------ */
+const PANCHAMSA_ODD = [0, 10, 8, 2, 6];
+const PANCHAMSA_EVEN = [1, 5, 11, 9, 7];
+export function vargaSignFull(factor, sign, degInSign) {
+  if ([1, 2, 3, 4, 7, 9, 10, 12, 30].includes(factor)) return vargaSign(factor, sign, degInSign);
+  const l = Math.min(factor - 1, Math.floor(degInSign / (30 / factor)));
+  const odd = sign % 2 === 0;
+  const cls = sign % 3; // 0 movable, 1 fixed, 2 dual
+  const el = sign % 4; // 0 fire, 1 earth, 2 air, 3 water
+  switch (factor) {
+    case 5: return odd ? PANCHAMSA_ODD[l] : PANCHAMSA_EVEN[l];
+    case 6: return odd ? l % 12 : (l + 6) % 12;
+    case 8: return cls === 0 ? l % 12 : cls === 2 ? (l + 4) % 12 : (l + 8) % 12;
+    case 11: return (((12 - sign + l) % 12) + 12) % 12;
+    case 16: return cls === 0 ? l % 12 : cls === 1 ? (l + 4) % 12 : (l + 8) % 12;
+    case 20: return cls === 0 ? l % 12 : cls === 2 ? (l + 4) % 12 : (l + 8) % 12;
+    case 24: return odd ? (4 + l) % 12 : (3 + l) % 12;
+    case 27: return el === 0 ? l % 12 : el === 1 ? (l + 3) % 12 : el === 2 ? (l + 6) % 12 : (l + 9) % 12;
+    case 40: return odd ? l % 12 : (l + 6) % 12;
+    case 45: return cls === 0 ? l % 12 : cls === 1 ? (l + 4) % 12 : (l + 8) % 12;
+    default: return vargaSign(factor, sign, degInSign);
+  }
+}
+export const VARGA_FACTORS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 20, 24, 27, 30, 40, 45];
+export const VARGA_NAMES = {
+  1: "Rashi", 2: "Hora", 3: "Drekkana", 4: "Chaturthamsa", 5: "Panchamsa", 6: "Shashthamsa",
+  7: "Saptamsa", 8: "Ashtamsa", 9: "Navamsa", 10: "Dasamsa", 11: "Rudramsa", 12: "Dwadasamsa",
+  16: "Shodasamsa", 20: "Vimsamsa", 24: "Siddhamsa", 27: "Nakshatramsa", 30: "Trimsamsa",
+  40: "Khavedamsa", 45: "Akshavedamsa",
+};
+function computeVargasFull(positions) {
+  const out = {};
+  for (const f of VARGA_FACTORS) {
+    const m = {};
+    for (const p of positions) m[p.id] = f === 1 ? p.sign : vargaSignFull(f, p.sign, p.deg);
+    out[f] = m;
+  }
+  return out;
+}
+
+/* Bhava Chalit — KN Rao method (PyJHora bhaava_madhya_method 1, its
+   default): house h cusp = lagna longitude + 30h degrees, and the
+   house spans cusp −15° to cusp +15°. Declared on the page.          */
+function computeBhavaChalit(positions) {
+  const lag = positions.find((p) => p.id === "L");
+  const ascAbs = lag.sign * 30 + lag.deg;
+  const houses = [];
+  for (let h = 0; h < 12; h++) {
+    const cusp = norm360(ascAbs + 30 * h);
+    houses.push({ house: h + 1, cusp, start: norm360(cusp - 15), end: norm360(cusp + 15), rasi: Math.floor(cusp / 30) });
+  }
+  const placement = {};
+  for (const p of positions) {
+    const abs = p.sign * 30 + p.deg;
+    const rel = norm360(abs - (ascAbs - 15));
+    placement[p.id] = Math.floor(rel / 30) + 1; // chalit house 1..12
+  }
+  return { houses, placement };
+}
+
+/* ------------------------------------------------------------------ */
 /* Prastara Ashtakavarga + Sodhya Pinda — mirror of PyJHora            */
 /* ashtakavarga.get_ashtaka_varga (prastara part) and sodhaya_pindas   */
 /* (BPHS Ch. 67–69: Trikona + Ekadhipatya Shodhana, then Pinda).       */
@@ -1108,6 +1175,8 @@ export function computeAdvanced(engine, chart) {
 
   return {
     positions, vargas,
+    vargasFull: computeVargasFull(positions),
+    bhavaChalit: computeBhavaChalit(positions),
     shadbala, bhavaBala, ashtakavarga, ashtakavargaDetail,
     vimsopaka: {
       shadvarga: vimsopaka(positions, vargas, cr, VIMSOPAKA_SHAD),
