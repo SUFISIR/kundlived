@@ -1051,7 +1051,7 @@ seoPage("hi/index.html", {
   ];
   seoPage("kundli-matching/index.html", {
     title: "Kundli Matching — Free Gun Milan (36 Points) & Synastry | KundliVed",
-    description: "Free kundli matching with the full working shown: Ashta Koota Gun Milan scored koota by koota to 36 points, Mangal Dosha with cancellations, Navamsa (D9) synastry and dasha-sandhi overlap — computed in your browser, nothing stored.",
+    description: "Free kundli matching with the full working shown: Ashta Koota Gun Milan scored koota by koota to 36 points, Mangal Dosha with cancellations, Navamsa (D9) synastry and dasha-sandhi overlap — computed in your browser — nothing stored on any server.",
     path: "/kundli-matching",
     crumbs: [["Home", "/"], ["Kundli Matching", "/kundli-matching"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Kundli Matching", url: SITE + "/kundli-matching" }, faqLd(faqM)],
@@ -1486,7 +1486,7 @@ seoPage("hi/index.html", {
     ];
     seoPage("free-kundli-no-signup/index.html", {
       title: "Free Kundli, No Sign-Up — Full Chart in Your Browser",
-      description: "A full Vedic birth chart with no account, no email, no sign-up — computed in your browser by the Swiss Ephemeris; nothing stored, every setting printed.",
+      description: "A full Vedic birth chart with no account or sign-up — computed in your browser by the Swiss Ephemeris; nothing stored on any server, every setting printed.",
       path: "/free-kundli-no-signup",
       crumbs: [["Home", "/"], ["Free Kundli, No Sign-Up", "/free-kundli-no-signup/"]],
       jsonld: [{ ...WA_TOOL, name: "KundliVed — Free Kundli, No Sign-Up", url: SITE + "/free-kundli-no-signup/" }, faqLd(faq)],
@@ -1533,7 +1533,7 @@ seoPage("hi/index.html", {
     body: `
     <p class="kicker">About</p>
     <h1>About KundliVed</h1>
-    <p>KundliVed is built and maintained by <strong>[YOUR NAME]</strong> — a one-person,
+    <p>KundliVed is built and maintained by <strong>Rohtash Beniwal</strong> — a one-person,
     open-source project. It exists because the free kundli sites asked for trust they had
     not earned: charts with no ayanamsa stated, degrees that changed between visits, birth
     details collected for purposes never explained. KundliVed takes the opposite position —
@@ -1542,7 +1542,7 @@ seoPage("hi/index.html", {
     <ul class="tight">
       <li><strong>Every setting printed.</strong> Each chart carries its ayanamsa and value, node convention, house system and engine — plus a Chart Receipt with the Julian Day and the timezone actually applied.</li>
       <li><strong>Nothing stored.</strong> Calculation happens in your browser (Swiss Ephemeris, WebAssembly). Birth data is never sent to or kept on a server; saved profiles live only in your browser, on your device.</li>
-      <li><strong>Open source.</strong> The site is published under the AGPL-3.0 licence at <a href="${GH}">github.com/SUFISIR/kundlived</a>; the calculation engine is the Swiss Ephemeris (GPL-3.0).</li>
+      <li><strong>Open source.</strong> The site is published under the AGPL-3.0 licence in <a href="${GH}">the KundliVed repository on GitHub</a>; the calculation engine is the Swiss Ephemeris (GPL-3.0).</li>
       <li><strong>Verified in public.</strong> A 103-chart golden benchmark, an independent Skyfield/JPL DE440 oracle ladder, and a public corrections log — see the <a href="/method/">Method page</a> and the <a href="/guides/accuracy">accuracy guide</a>.</li>
       <li><strong>No invented authority.</strong> Traditional readings are labelled as the tradition's; the site makes no predictions about death, health or legal outcomes, and sells nothing — no gemstones, no remedies, no premium tier.</li>
     </ul>
@@ -1603,7 +1603,7 @@ seoPage("hi/index.html", {
     answered in the open, and confirmed errors are entered in the public
     <a href="/guides/corrections">corrections log</a> with their before/after values.</p>
     <h2>Code and contributions</h2>
-    <p>The project lives at <a href="${GH}">github.com/SUFISIR/kundlived</a> (AGPL-3.0).
+    <p>The project lives in <a href="${GH}">the KundliVed repository on GitHub</a> (AGPL-3.0).
     Issues and pull requests are welcome; the benchmark and verification suites in the
     repository run on every change.</p>
     <p class="muted">KundliVed is a one-person project; replies may take a few days. Please
@@ -1638,7 +1638,7 @@ seoPage("hi/index.html", {
     <p><img src="/images/press-homepage.png" width="1280" height="900" alt="The KundliVed homepage — the birth-chart calculator" style="max-width:100%;height:auto"></p>
     <h2>Facts</h2>
     <ul class="tight">
-      <li>Site: <a href="/">kundlived.pages.dev</a> · Code: <a href="${GH}">github.com/SUFISIR/kundlived</a> (AGPL-3.0)</li>
+      <li>Site: <a href="/">kundlived.pages.dev</a> · Code: <a href="${GH}">the KundliVed repository on GitHub</a> (AGPL-3.0)</li>
       <li>Engine: Swiss Ephemeris 2.10.03 (JPL DE431 basis), run as WebAssembly in the browser</li>
       <li>Verification: 103-chart golden benchmark + Skyfield/JPL DE440 oracle ladder, both public</li>
       <li>Privacy: no accounts, no stored birth data, no ads; cookieless aggregate visit counts only</li>

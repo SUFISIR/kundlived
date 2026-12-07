@@ -26,6 +26,9 @@
 //  - #ovSensApply: its label sits beside the bilingual live readouts of the
 //    sensitivity slider; the surrounding state line is translated in JS.
 //  - #exportBtn: the translatable text lives on a child <span data-i18n>.
+//  - #drawerBtn / #drawerCloseBtn / #profilesModalClose (redesign
+//    round): pure icon glyphs (☰ / ×) — language-neutral symbols with
+//    English aria-labels, identical in every UI language by design.
 import { readFileSync } from "node:fs";
 import { HI } from "../js/i18n.js";
 
@@ -35,7 +38,7 @@ const bad = [];
 const ok = (name, cond, extra = "") => { if (cond) { pass++; } else { fail++; bad.push(`${name} ${extra}`); } };
 
 const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-const ALLOW_IDS = new Set(["folioTitle", "langToggle", "themeToggle", "accToggleAll", "submitBtn", "copySummaryBtn", "shareLinkBtn", "savOn", "savOff", "transitOn", "transitOff", "aspectOn", "aspectOff", "ovSensApply", "exportBtn", "langChoiceEn", "langChoiceHi", "langChoiceMr", "langChoiceTa"]);
+const ALLOW_IDS = new Set(["folioTitle", "langToggle", "themeToggle", "accToggleAll", "submitBtn", "copySummaryBtn", "shareLinkBtn", "savOn", "savOff", "transitOn", "transitOff", "aspectOn", "aspectOff", "ovSensApply", "exportBtn", "langChoiceEn", "langChoiceHi", "langChoiceMr", "langChoiceTa", "drawerBtn", "drawerCloseBtn", "profilesModalClose"]);
 const items = [];
 for (const m of html.matchAll(/<(h2|h3|h4)([^>]*)>([\s\S]*?)<\/\1>/g)) items.push({ kind: m[1], attrs: m[2], inner: m[3] });
 for (const m of html.matchAll(/<span class="field-label"([^>]*)>([\s\S]*?)<\/span>/g)) items.push({ kind: "label", attrs: m[1], inner: m[2] });

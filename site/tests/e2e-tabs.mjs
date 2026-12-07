@@ -669,6 +669,8 @@ try {
 
   // ---------- D2. Phase D: Marathi + Tamil via the Export-menu language list ----------
   const openLangMenu = async () => {
+    // Redesign: the language list + Export menu live in the drawer.
+    if (await ev(`document.getElementById('siteDrawer').hidden`)) await click("#drawerBtn");
     if (await ev(`document.getElementById('exportMenu').hidden`)) await click("#exportBtn");
   };
   await openLangMenu();
@@ -686,9 +688,9 @@ try {
     (await ev(`document.documentElement.lang`)) === "ta" &&
     (await ev(`document.querySelector('[data-view="daily"]').textContent`)).includes("தினசரி") &&
     (await ev(`document.getElementById('statTithi').textContent`)).includes("துவாதசி"));
-  log("Tamil: Noto Tamil fonts are in the applied body/heading stacks, header still 56px, no overflow",
+  log("Tamil: Noto Tamil fonts are in the applied body/heading stacks, header still 58px, no overflow",
     (await ev(`getComputedStyle(document.body).fontFamily`)).includes("Noto Sans Tamil") &&
-    (await ev(`document.querySelector('.site-header, header').getBoundingClientRect().height`)) === 56 &&
+    (await ev(`document.querySelector('.site-header, header').getBoundingClientRect().height`)) === 58 &&
     (await ev(`document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1`)));
   // Persistence: the choice is restored on the next visit (on-device only).
   await nav(base + "/");
@@ -736,25 +738,25 @@ try {
   log("#chart= link still auto-loads after tab navigation + reload", true);
 
   // ---------- F2. Parchment & Kumkum theme ----------
-  log("theme: default body is parchment (light)", (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(251, 245, 230)");
+  log("theme: default body is parchment (light)", (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(250, 246, 236)");
   log("theme: panels are white in light mode (no observatory purple)",
     (await ev(`getComputedStyle(document.querySelector('.panel')).backgroundColor`)) === "rgb(255, 255, 255)");
   log("theme: stat cards + outline buttons carry no dark-purple remnant",
-    (await ev(`getComputedStyle(document.querySelector('.p-item')).backgroundColor`)) === "rgb(243, 233, 208)" &&
+    (await ev(`getComputedStyle(document.querySelector('.p-item')).backgroundColor`)) === "rgb(245, 239, 224)" &&
     (await ev(`getComputedStyle(document.querySelector('.btn-outline')).backgroundColor`)) === "rgb(255, 255, 255)");
   log("theme: cosmos layer neutralized", (await ev(`getComputedStyle(document.querySelector('.cosmos-bg')).backgroundImage`)) === "none");
   log("theme: chart planet glyphs use the kumkum chart token (light)",
-    (await ev(`getComputedStyle(document.querySelector('#chartHolder .chart-planet')).fill`)) === "rgb(179, 38, 30)");
+    (await ev(`getComputedStyle(document.querySelector('#chartHolder .chart-planet')).fill`)) === "rgb(166, 28, 28)");
   await click("#themeToggle"); // Auto -> Paper
   log("theme: Paper mode pins the parchment identity + label",
     (await ev(`document.documentElement.dataset.theme`)) === "paper" &&
-    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(251, 245, 230)" &&
+    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(250, 246, 236)" &&
     (await ev(`getComputedStyle(document.querySelector('.panel')).backgroundColor`)) === "rgb(255, 255, 255)" &&
     (await ev(`document.getElementById('themeToggle').textContent`)).includes("Paper"));
   await click("#themeToggle"); // Paper -> Light
-  log("theme: Light mode is the clean slate palette + label",
+  log("theme: Light mode is the redesign palette + label",
     (await ev(`document.documentElement.dataset.theme`)) === "light" &&
-    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(248, 250, 252)" &&
+    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(255, 253, 246)" &&
     (await ev(`getComputedStyle(document.querySelector('.panel')).backgroundColor`)) === "rgb(255, 255, 255)" &&
     (await ev(`document.getElementById('themeToggle').textContent`)).includes("Light"));
   await click("#themeToggle"); // Light -> Dark
@@ -774,7 +776,7 @@ try {
   await click("#themeToggle"); // Auto -> Paper
   log("theme: cycling back to Paper restores parchment",
     (await ev(`document.documentElement.dataset.theme`)) === "paper" &&
-    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(251, 245, 230)");
+    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(250, 246, 236)");
   // (Paper is the light screen theme the print check below starts from.)
   await send("Emulation.setEmulatedMedia", { media: "print" });
   log("theme: print forces the light palette even from a light screen theme",
@@ -791,7 +793,8 @@ try {
       scrollW: document.documentElement.scrollWidth,
       orrery: getComputedStyle(document.querySelector('.orrery-stage')).display,
       dob: r('dobInput'), tob: r('tobInput'), place: r('placeInput'), submit: r('submitBtn'),
-      tabs: [...document.querySelectorAll('#mobileDock [data-view]')].map((a) => a.getClientRects().length > 0),
+      drawerLinks: document.querySelectorAll('#siteDrawer [data-view]').length,
+      dockGone: !document.getElementById('mobileDock'),
     };
   })()`);
   if (PROBE) console.log("GEOM " + JSON.stringify(geom));
@@ -801,11 +804,20 @@ try {
     geom.dob.bottom <= 740 && geom.tob.bottom <= 740 && geom.place.bottom <= 740,
     `dob=${Math.round(geom.dob.bottom)} tob=${Math.round(geom.tob.bottom)} place=${Math.round(geom.place.bottom)}`);
   log("360px: Generate button above the fold", geom.submit.bottom <= 740, `submit bottom=${Math.round(geom.submit.bottom)}`);
-  log("360px: all 5 modules reachable in the fixed bottom dock", geom.tabs.every(Boolean) && geom.tabs.length === 5);
-  log("360px: sticky header is exactly 56px, single row, no hamburger (dock replaced the drawer)",
-    await ev(`(() => { const h = document.querySelector('.site-header'); const r = h.getBoundingClientRect(); return r.height === 56 && !document.getElementById('menuBtn') && [...h.children].every((c) => { const b = c.getBoundingClientRect(); return b.top >= r.top - 1 && b.bottom <= r.bottom + 1; }); })()`));
-  log("360px: content is not covered by the dock (body bottom padding = dock height)",
-    await ev(`parseFloat(getComputedStyle(document.body).paddingBottom) >= 56`));
+  log("360px: bottom dock is GONE; all 5 modules live in the drawer (closed by default)", geom.dockGone && geom.drawerLinks === 5 &&
+    (await ev(`document.getElementById('siteDrawer').hidden`)) === true);
+  log("360px: sticky header is exactly 58px, single row, hamburger present",
+    await ev(`(() => { const h = document.querySelector('.site-header'); const r = h.getBoundingClientRect(); return r.height === 58 && !!document.getElementById('drawerBtn') && [...h.children].every((c) => { const b = c.getBoundingClientRect(); return b.top >= r.top - 1 && b.bottom <= r.bottom + 1; }); })()`));
+  log("360px: no dock — body carries no dock-height bottom padding",
+    await ev(`parseFloat(getComputedStyle(document.body).paddingBottom) < 56`));
+  await click("#drawerBtn");
+  log("360px: hamburger opens the drawer (Saved pill visible in the bar)",
+    (await vis("#siteDrawer")) === true && (await vis("#savedPillBtn")) === true);
+  await click('#siteDrawer [data-view="daily"]');
+  log("360px: tapping a drawer module switches the view and closes the drawer",
+    (await vis("#daily")) === true && (await ev(`document.getElementById('siteDrawer').hidden`)) === true);
+  await click("#drawerBtn");
+  await click('#siteDrawer [data-view="calculator"]');
   // Review round 2 phone tests: native pickers, all three chart styles
   // fit at 360px, Sandhi warnings (Moon on the sample; a crafted
   // near-boundary Lagna), tables scroll in their own containers, and
@@ -849,18 +861,24 @@ try {
     };
   })()`);
   log("390px: no horizontal page overflow (light)", m390.scrollW <= 390, `scrollWidth=${m390.scrollW}`);
-  log("390px: Date/Time/Ayanamsa inputs not clipped", m390.dobR <= 390 && m390.tobR <= 390 && m390.ayaR <= 390,
-    `dob right=${Math.round(m390.dobR)} tob right=${Math.round(m390.tobR)} ayanamsa right=${Math.round(m390.ayaR)}`);
-  log("390px: light palette on the small screen", m390.bodyBg === "rgb(251, 245, 230)");
-  log("390px: sticky header is exactly 56px, single row; header nav hidden, dock + language visible",
-    m390.headerH === 56 &&
-    (await vis("#langToggle")) === true && (await vis("#viewNav")) === false && (await vis("#mobileDock")) === true);
+  log("390px: Date/Time inputs not clipped", m390.dobR <= 390 && m390.tobR <= 390,
+    `dob right=${Math.round(m390.dobR)} tob right=${Math.round(m390.tobR)}`);
+  await ev(`document.getElementById('kundliAdvanced').open = true`);
+  log("390px: Advanced settings toggle reveals the Ayanamsa select, unclipped",
+    await ev(`(() => { const r = document.getElementById('ayanamsaSelect').getBoundingClientRect(); return r.width > 0 && r.right <= 390; })()`));
+  await ev(`document.getElementById('kundliAdvanced').open = false`);
+  log("390px: light palette on the small screen", m390.bodyBg === "rgb(250, 246, 236)");
+  log("390px: sticky header is exactly 58px, single row; header nav hidden, drawer closed, language + Saved pill visible",
+    m390.headerH === 58 &&
+    (await vis("#langToggle")) === true && (await vis("#viewNav")) === false && (await vis("#savedPillBtn")) === true && (await vis("#siteDrawer")) === false);
   log("390px: first heading starts below the sticky header (no overlap)",
     await ev(`document.querySelector('#top h1').getBoundingClientRect().top >= document.querySelector('.site-header').getBoundingClientRect().bottom - 1`));
-  await click('#mobileDock [data-view="daily"]');
-  log("390px: tapping a dock module switches the view",
+  await click("#drawerBtn");
+  await click('#siteDrawer [data-view="daily"]');
+  log("390px: tapping a drawer module switches the view",
     (await vis("#daily")) === true && (await vis("#top")) === false);
-  await click('#mobileDock [data-view="calculator"]');
+  await click("#drawerBtn");
+  await click('#siteDrawer [data-view="calculator"]');
   await click("#loadSampleBtn");
   await waitFor("document.getElementById('result').classList.contains('on') && document.querySelector('#chartHolder svg')", 60000, "390 sample chart");
   log("390px: profile pill lives in the page flow, not the sticky header",
@@ -870,6 +888,7 @@ try {
   log("390px: profile pill scrolls away while the header stays",
     await ev(`document.getElementById('profilePill').getBoundingClientRect().bottom < document.querySelector('.site-header').getBoundingClientRect().bottom && document.querySelector('.site-header').getBoundingClientRect().top === 0`));
   await ev(`window.scrollTo(0, 0)`);
+  await click("#drawerBtn");
   await click("#exportBtn");
   log("390px: the Export dropdown holds all 3 export actions (Copy / Share / Print)",
     await ev(`['copySummaryBtn', 'shareLinkBtn', 'printBtn'].every((id) => { const el = document.getElementById(id); return el.closest('#exportMenu') && el.getClientRects().length > 0; })`));
@@ -905,9 +924,9 @@ try {
   await ev(`(() => { const i = document.getElementById('placeInput'); i.value = 'His'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
   await waitFor(`document.getElementById('cityList').classList.contains('open')`, 5000, "place dropdown open");
   log("390px light: place dropdown uses the theme surface + text colours",
-    await ev(`(() => { const l = document.getElementById('cityList'); const li = l.querySelector('li'); return getComputedStyle(l).backgroundColor === 'rgb(255, 255, 255)' && getComputedStyle(li).color === 'rgb(42, 27, 22)'; })()`));
+    await ev(`(() => { const l = document.getElementById('cityList'); const li = l.querySelector('li'); return getComputedStyle(l).backgroundColor === 'rgb(255, 255, 255)' && getComputedStyle(li).color === 'rgb(31, 27, 22)'; })()`));
   log("390px light: birth-time checkbox is a normal 20px accent checkbox (no black square)",
-    await ev(`(() => { const c = document.getElementById('unsureCheck'); const r = c.getBoundingClientRect(); const cs = getComputedStyle(c); return r.width >= 16 && r.width <= 22 && r.height >= 16 && r.height <= 22 && cs.backgroundColor === 'rgba(0, 0, 0, 0)' && cs.accentColor === 'rgb(179, 38, 30)'; })()`));
+    await ev(`(() => { const c = document.getElementById('unsureCheck'); const r = c.getBoundingClientRect(); const cs = getComputedStyle(c); return r.width >= 16 && r.width <= 22 && r.height >= 16 && r.height <= 22 && cs.backgroundColor === 'rgba(0, 0, 0, 0)' && cs.accentColor === 'rgb(166, 28, 28)'; })()`));
   const navySweep = async () => await ev(`(() => {
     const bad = [];
     const m = (bg) => { const p = bg.match(/rgba?\\((\\d+), (\\d+), (\\d+)(?:, ([\\d.]+))?\\)/); if (!p) return false; const a = p[4] === undefined ? 1 : +p[4]; return a >= 0.5 && +p[1] <= 40 && +p[2] <= 35 && +p[3] >= 25 && +p[3] > +p[1] + 10; };
@@ -938,7 +957,7 @@ try {
   await nav(base + "/");
   await appReady();
   log("fix 2: hero lead is slim — promise + one transparency line",
-    await ev(`(() => { const t = document.querySelector('.lead').textContent.replace(/\\s+/g, ' ').trim(); return t.includes('No sign-up · nothing stored · every setting printed on your chart') && t.length < 220; })()`));
+    await ev(`(() => { const t = document.querySelector('.lead').textContent.replace(/\\s+/g, ' ').trim(); return t.includes('No sign-up · nothing stored on any server · every setting printed on your chart') && t.length < 220; })()`));
   log("fix 7: engine status line clears once the ephemeris is ready (no silent wait)",
     await ev(`document.getElementById('engineStatus').hidden === true`));
   log("fix 3: robots.txt + sitemap.xml served with the 3 guide pages listed",
@@ -965,8 +984,23 @@ try {
   await click('[data-rtab="overview"]');
   log("fix 9: plain-reading intro line names the tension between blocks",
     await ev(`document.querySelector('[data-i18n="plainIntro"]').textContent.includes('pull in different directions')`));
+  // Redesign round: the Saved Profiles modal is the library's one home.
+  await click("#savedPillBtn");
+  log("redesign: Saved pill opens the ONE profiles modal; the library controls live inside it",
+    (await vis("#profilesModal")) === true &&
+    (await ev(`!!document.getElementById('profileLibSelect').closest('#profilesModal') && !!document.getElementById('profileSaveBtn').closest('#profilesModal')`)) === true);
+  await click("#profilesModalClose");
+  log("redesign: profiles modal closes via ×", (await ev(`document.getElementById('profilesModal').hidden`)) === true);
+  await click("#drawerBtn");
+  await click("#drawerSavedBtn");
+  log("redesign: drawer Saved Profiles item opens the same modal (and closes the drawer)",
+    (await vis("#profilesModal")) === true && (await ev(`document.getElementById('siteDrawer').hidden`)) === true);
+  await click("#profilesModal");
+  log("redesign: backdrop click closes the modal", (await ev(`document.getElementById('profilesModal').hidden`)) === true);
   // Explicit save of a second, named profile.
   await ev(`(() => { document.getElementById('profileNameInput').value = 'Test Person'; document.getElementById('profileSaveBtn').click(); })()`);
+  log("redesign: profile save feedback arrives as a toast (no browser dialog)",
+    await ev(`[...document.querySelectorAll('.toast')].some((t) => t.textContent.includes('saved on this device'))`));
   log("fix 1: Save creates a named profile; library select lists both profiles",
     await ev(`(() => { const list = JSON.parse(localStorage.getItem('kv-profiles') || '[]'); return list.length === 2 && list.some((p) => p.name === 'Test Person') && document.getElementById('profileLibSelect').options.length === 2 && document.getElementById('profileStatus').textContent.includes('saved on this device'); })()`));
   // Privacy: pure library operations (rename, deleting a stored
@@ -1093,23 +1127,23 @@ try {
   // Item 11.9: zero-overlap assertions at 390px.
   await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await new Promise((r) => setTimeout(r, 400));
-  log("item 11.9 (390px): header exactly 56px; tab bar scrolls horizontally without widening the page",
-    await ev(`(() => { const h = document.querySelector('.site-header').getBoundingClientRect(); const tabs = document.querySelector('.result-tabs'); return h.height === 56 && document.documentElement.scrollWidth <= 390 && tabs.scrollWidth >= tabs.clientWidth && getComputedStyle(tabs).overflowX === 'auto'; })()`));
+  log("item 11.9 (390px): header exactly 58px; tab bar scrolls horizontally without widening the page",
+    await ev(`(() => { const h = document.querySelector('.site-header').getBoundingClientRect(); const tabs = document.querySelector('.result-tabs'); return h.height === 58 && document.documentElement.scrollWidth <= 390 && tabs.scrollWidth >= tabs.clientWidth && getComputedStyle(tabs).overflowX === 'auto'; })()`));
   log("item 11.9 (390px): dasha date ranges do not wrap (single-line boxes)",
     await ev(`(() => { const d = document.querySelector('details.md-block .md-dates'); return !!d && d.getClientRects().length === 1; })()`));
-  log("item 11.9 (390px): nothing overlaps the dock — last result content clears it",
-    await ev(`(() => { const dock = document.getElementById('mobileDock').getBoundingClientRect(); return dock.top >= 0 && dock.height === 56 && parseFloat(getComputedStyle(document.body).paddingBottom) >= 56; })()`));
+  log("item 11.9 (390px): no bottom dock (redesign) — drawer closed, no dock padding on body",
+    await ev(`!document.getElementById('mobileDock') && document.getElementById('siteDrawer').hidden && parseFloat(getComputedStyle(document.body).paddingBottom) < 56`));
   await send("Emulation.setDeviceMetricsOverride", { width: 360, height: 740, deviceScaleFactor: 2, mobile: true });
   await new Promise((r) => setTimeout(r, 400));
-  log("item 11.9 (360px): header exactly 56px + no page overflow",
-    await ev(`document.querySelector('.site-header').getBoundingClientRect().height === 56 && document.documentElement.scrollWidth <= 360`));
+  log("item 11.9 (360px): header exactly 58px + no page overflow",
+    await ev(`document.querySelector('.site-header').getBoundingClientRect().height === 58 && document.documentElement.scrollWidth <= 360`));
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
   // Item 16: print emulation — header/dock/export hidden, white ground.
   await send("Emulation.setEmulatedMedia", { media: "print" });
   await new Promise((r) => setTimeout(r, 400));
-  log("item 16: print hides header + dock + export + profile card; body is white",
+  log("item 16: print hides header + drawer + export + profile card; body is white",
     (await ev(`getComputedStyle(document.querySelector('.site-header')).display`)) === "none" &&
-    (await ev(`getComputedStyle(document.getElementById('mobileDock')).display`)) === "none" &&
+    (await ev(`getComputedStyle(document.getElementById('siteDrawer')).display`)) === "none" &&
     (await ev(`getComputedStyle(document.getElementById('profilePill')).display`)) === "none" &&
     (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(255, 255, 255)");
   await send("Emulation.setEmulatedMedia", { media: "" });
@@ -1138,8 +1172,8 @@ try {
   for (const mode of ["paper", "light", "dark"]) {
     await ev(`document.documentElement.dataset.theme = '${mode}'; localStorage.setItem('kv-theme', '${mode}');`);
     await new Promise((r) => setTimeout(r, 250));
-    log(`batch 1: ${mode} mode at 390px — header stays 56px single-row, no horizontal overflow`,
-      await ev(`(() => { const h = document.querySelector('.site-header').getBoundingClientRect(); return h.height === 56 && document.documentElement.scrollWidth <= 390; })()`));
+    log(`batch 1: ${mode} mode at 390px — header stays 58px single-row, no horizontal overflow`,
+      await ev(`(() => { const h = document.querySelector('.site-header').getBoundingClientRect(); return h.height === 58 && document.documentElement.scrollWidth <= 390; })()`));
   }
   await ev(`delete document.documentElement.dataset.theme; localStorage.removeItem('kv-theme');`);
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });

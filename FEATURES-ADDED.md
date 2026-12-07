@@ -1875,3 +1875,119 @@ Node battery **4,412 checks, 0 failed** (3,146 pre-existing +
 **PASS**; e2e **262/262**, zero page errors. SW
 `kundlived-v18-combined` (six new guides added to the precache).
 Files under `site/`: **10,672** (limit 20,000).
+
+## Redesign Round — simplified shell, progressive disclosure, new tokens (2026-12-07)
+
+Owner's reference mockup (`redesign-reference.html`) applied as a
+VISUAL blueprint only — none of its demo JS/data shipped; every
+control wires to the existing engine, gazetteer, profiles storage
+and i18n. **No calculation changed and no feature was removed** —
+the data-safety gate below proves the first half; reachability
+checks in the e2e prove the second.
+
+### Shell
+- Sticky top bar is now **58px**: ☰ hamburger + ❖ KundliVed कुंडली
+  brand left; language pill (EN↔हिंदी quick toggle) + **Saved** pill
+  right. The mobile bottom dock is **removed**.
+- Slide-out **LEFT drawer** (78vw, max 300px, dimmed backdrop, ×
+  close, crimson drawer-top): Kundli, Daily & Muhurta (NEW badge),
+  Compatibility, Astrocartography, Saved Profiles (opens the modal),
+  Method & Guides, Guides — plus the full Export menu (all existing
+  actions incl. theme toggle and the grouped tools index) and the
+  four-language list (en/hi/mr/ta). The header tab strip is retired
+  (the drawer is the navigation at every width; the links stay in
+  the DOM for the router's active-state bookkeeping).
+- **One Saved Profiles modal** (Saved pill + drawer item): the
+  existing library controls moved intact — same ids, same
+  `kv-profiles` localStorage format (`js/profiles.js` untouched).
+- **Toasts** replace browser dialogs: profile save/load/rename/
+  delete feedback mirrors the library status line into a toast;
+  the share-link `prompt()` fallback is gone (legacy clipboard
+  fallback, then a selectable toast carrying the link). The only
+  destructive action (profile delete) keeps its in-UI two-step
+  "Sure?" arm — no `alert()`/`confirm()`/`prompt()` calls remain.
+
+### Progressive disclosure
+- Kundli form: Name, DOB, Time (+ unsure-time checkbox), Place.
+  Ayanamsa + manual lat/lon + manual timezone sit behind
+  **Advanced settings (Lahiri)** — the summary names the ayanamsa
+  in force and updates live. Daily form: Place + Date visible;
+  lat/lon/timezone + sunrise convention + month naming behind
+  Advanced settings. Matching: per partner, profile pick + DOB +
+  Time + Place visible; coordinates + timezone behind Advanced
+  settings. ACG already carries a single input; Method is an
+  accordion by design. A quiet one-line privacy note sits under
+  the form card (full texts stay in Method).
+
+### Tokens
+- New palette everywhere (app + generator template + hand-written
+  guides): bg `#FAF6EC`, cards `#FFFFFF`, subtle `#F5EFE0`,
+  crimson `#A61C1C` (hover `#8C1616`), gold `#C68B17`, gold-light
+  `#FDF6E4`, text `#1F1B16`, muted `#6B6257`, border `#E8DECB`;
+  radius 16px cards / 10px inputs; forms max-width 520px, content
+  column 760px centered; inputs 44px, primary CTA crimson.
+  UI font is now **Inter** (Cormorant Garamond headings; Noto
+  Devanagari + Noto Tamil fallbacks preserved). Paper is the
+  default look; Light re-derived from the same tokens; Dark keeps
+  its observatory values; print stays light. The result folio
+  keeps its owner-approved pod layout inside the column (summary
+  rail is a top card at every width now).
+
+### Owner additions folded into this round
+- **Builder credit:** the `[YOUR NAME]` placeholder on /about/ is
+  now **Rohtash Beniwal** (generator + generated page + the
+  verify-combined assertion). `[CONTACT EMAIL]` left exactly
+  as-is, per the owner's instruction.
+- **Repo address:** the raw `github.com/SUFISIR/kundlived` no
+  longer appears as visible text anywhere (About principles,
+  Contact "Code and contributions", Press "Facts") — hrefs are
+  unchanged; the link text is now "the KundliVed repository on
+  GitHub". verify-seo gained a **visible-text guard**: every HTML
+  page in the tree is stripped of script/style/tags and must
+  contain neither the raw address nor `[YOUR NAME]` (JSON-LD
+  sameAs URLs are metadata, not visible text, and stay).
+- **Wording (external-audit fixes, verified valid):** (1) the
+  short privacy line now reads "Your birth information stays on
+  your device. Saved profiles are stored locally in your browser.
+  Calculations run on your device — your birth details are never
+  uploaded." (mirrored in hi/mr/ta), and every "nothing stored"
+  shorthand site-wide became "nothing stored on any server";
+  (2) the universal "4 minutes ≈ 1° Lagna" claim is qualified
+  wherever it appeared (app unsure-time note, /sandhi-calculator,
+  accuracy guide, corrections log) — the rate varies by birthplace
+  and birth time, numeric values are labelled examples;
+  (3) the Three Lenses intro now states plainly that the
+  Numerology lens is birth-DATE arithmetic (Moolank/Bhagyank),
+  not derived from planetary placements (all four languages).
+
+### Data-safety gate (owner's hardest rule)
+Pre-round snapshot recorded at c0d1ebd BEFORE any edit
+(benchmark-through-jobs 103/103, worst diff 0.005116°, golden
+COMPUTE_CHART SHA-256 `c3a9db7c…f1caf2e4238b532ef63dc10176a5fa2`,
+ayanamsa 23.806914842281913, Lagna 195.48410558982937°). Post-round
+snapshot is **identical on every value** (full JSON diff: equal);
+`site/data/benchmark-results.json` and `qa/golden-chart.json`
+hashes unchanged. No engine module was modified.
+
+### Test-assertion changes (owner-ordered design change; same strictness)
+- e2e: 56px→58px header (5 spots); dock assertions replaced by
+  drawer assertions (dock absent, 5 drawer links, open/switch/
+  close at 360px and 390px, no dock body-padding); Export-menu
+  checks now open the drawer first; language-menu helper opens the
+  drawer first; palette values updated (parchment rgb(250,246,236),
+  crimson rgb(166,28,28), surface-2 rgb(245,239,224), Light bg
+  rgb(255,253,246)); Ayanamsa-clip check became an Advanced-toggle
+  reachability check; print check swaps dock→drawer. NEW checks:
+  profiles-modal open/close via Saved pill, drawer item and
+  backdrop; library controls inside the modal; save feedback as a
+  toast. i18n-coverage allowlist gains the three icon buttons
+  (☰/× glyphs, documented). verify-themes palette assertions moved
+  to the new hexes (all 94 contrast checks still enforced).
+  verify-combined: builder-credit assertion + SW cache name
+  `kundlived-v19-redesign`.
+
+### Totals after the Redesign Round
+Node battery **4,420 checks, 0 failed** (36 suites); benchmark
+**103/103**; oracle ladder **PASS**; e2e **270/270** (262
+pre-round + 8 new redesign checks), zero page errors. SW
+`kundlived-v19-redesign`. Files under `site/`: **10,672**.

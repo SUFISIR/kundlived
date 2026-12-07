@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KundliVed">
   <meta property="og:title" content="KundliVed — Precision Vedic Birth Chart">
-  <meta property="og:description" content="Free kundli with every setting printed on the chart — Lahiri Ayanamsa, mean/true node, Swiss Ephemeris. Calculated in your browser; nothing stored.">
+  <meta property="og:description" content="Free kundli with every setting printed on the chart — Lahiri Ayanamsa, mean/true node, Swiss Ephemeris. Calculated in your browser; nothing stored on any server.">
   <meta property="og:url" content="https://kundlived.pages.dev/">
   <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
   <meta property="og:image:width" content="1200">
@@ -109,12 +109,12 @@
   <!-- Combined round (font subsetting): the Instrument Serif / Manrope /
        Tiro Devanagari Hindi stylesheet was removed. kundlived-theme.css
        (loaded after styles.css) aliases --display/--body to the
-       Cormorant Garamond / Source Sans 3 stacks below and --deva to
+       Cormorant Garamond / Inter stacks below and --deva to
        Noto Serif Devanagari first, so those three families were never
        the rendered fonts — dead weight on the critical path. The kept
        URL carries exactly the families + weights the theme uses, with
        display=swap and Google's automatic unicode-range subsets. -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@500;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Serif+Tamil:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@500;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Serif+Tamil:wght@500;600&display=swap" rel="stylesheet">
   <script>try { var kvTheme = localStorage.getItem("kv-theme"); if (kvTheme === "light" && !localStorage.getItem("kv-theme-v2")) { kvTheme = "paper"; try { localStorage.setItem("kv-theme", "paper"); } catch (e) {} } if (kvTheme === "dark" || kvTheme === "light" || kvTheme === "paper") document.documentElement.dataset.theme = kvTheme; try { localStorage.setItem("kv-theme-v2", "1"); } catch (e) {} } catch (e) { /* private mode: follow the device */ }</script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
@@ -125,6 +125,7 @@
 
   <div class="wrap">
     <header class="site-header">
+      <button type="button" class="menu-btn" id="drawerBtn" aria-label="Open menu" aria-haspopup="true" aria-expanded="false" aria-controls="siteDrawer">☰</button>
       <a class="logo" href="#top">
         <span class="logo-mark" aria-hidden="true">❖</span>
         <b>KundliVed</b>
@@ -139,6 +140,29 @@
       </nav>
       <div class="header-right">
         <button type="button" class="btn-ghost lang-toggle" id="langToggle" aria-label="Switch language">हिंदी</button>
+        <button type="button" class="btn-ghost saved-pill" id="savedPillBtn"><span data-i18n="savedPill">Saved</span></button>
+      </div>
+    </header>
+
+    <!-- Redesign round: slide-out LEFT drawer (replaces the mobile
+         bottom dock). Holds the view links, Saved Profiles, the full
+         Export menu and the four-language list. -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside class="site-drawer" id="siteDrawer" aria-label="Site menu" hidden>
+      <div class="drawer-top">
+        <span class="drawer-brand"><span aria-hidden="true">❖</span> KundliVed <span lang="hi">कुंडली</span></span>
+        <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close menu">×</button>
+      </div>
+      <nav class="drawer-nav" aria-label="Menu">
+        <a href="#top" class="drawer-link" data-view="calculator" data-i18n="navCalculator">Kundli</a>
+        <a href="#daily" class="drawer-link" data-view="daily"><span data-i18n="navDaily">Daily &amp; Muhurta</span> <span class="new-badge" data-i18n="newBadge">NEW</span></a>
+        <a href="#matching" class="drawer-link" data-view="matching" data-i18n="navMatching">Compatibility</a>
+        <a href="#astro" class="drawer-link" data-view="astro" data-i18n="navAstro">Astrocartography</a>
+        <button type="button" class="drawer-link" id="drawerSavedBtn" data-i18n="profSaved">Saved profiles (this device only)</button>
+        <a href="#method" class="drawer-link" data-view="method" data-i18n="navMethod">Method &amp; Guides</a>
+        <a href="guides/" class="drawer-link" data-i18n="navGuides">Guides</a>
+      </nav>
+      <div class="drawer-block">
         <div class="export-wrap">
           <button type="button" class="btn-ghost export-btn" id="exportBtn" aria-haspopup="true" aria-expanded="false" aria-controls="exportMenu"><span data-i18n="exportBtn">Export</span> ▾</button>
           <div class="export-menu" id="exportMenu" hidden>
@@ -162,17 +186,6 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
               <span data-i18n="navGuides">Guides</span>
             </a>
-            <hr class="menu-sep">
-            <div class="menu-lang">
-              <span class="menu-lang-label" data-i18n="langMenuLbl">Language</span>
-              <div class="lang-choices">
-                <button type="button" class="btn-ghost lang-choice" id="langChoiceEn" data-lang="en" aria-pressed="true">English</button>
-                <button type="button" class="btn-ghost lang-choice" id="langChoiceHi" data-lang="hi" aria-pressed="false">हिंदी</button>
-                <button type="button" class="btn-ghost lang-choice" id="langChoiceMr" data-lang="mr" aria-pressed="false">मराठी</button>
-                <button type="button" class="btn-ghost lang-choice" id="langChoiceTa" data-lang="ta" aria-pressed="false">தமிழ்</button>
-              </div>
-              <p class="menu-note" id="langNote" hidden></p>
-            </div>
             <hr class="menu-sep">
 <div class="tools-group">
             <h3 data-i18n="grpKundli">Kundli</h3>
@@ -208,8 +221,23 @@
           </div>
           </div>
         </div>
+
       </div>
-    </header>
+      <div class="drawer-block">
+        <hr class="menu-sep">
+        <div class="menu-lang drawer-lang">
+          <span class="menu-lang-label" data-i18n="langMenuLbl">Language</span>
+          <div class="lang-choices">
+            <button type="button" class="btn-ghost lang-choice" id="langChoiceEn" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" class="btn-ghost lang-choice" id="langChoiceHi" data-lang="hi" aria-pressed="false">हिंदी</button>
+            <button type="button" class="btn-ghost lang-choice" id="langChoiceMr" data-lang="mr" aria-pressed="false">मराठी</button>
+            <button type="button" class="btn-ghost lang-choice" id="langChoiceTa" data-lang="ta" aria-pressed="false">தமிழ்</button>
+          </div>
+          <p class="menu-note" id="langNote" hidden></p>
+        </div>
+
+      </div>
+    </aside>
 
     <main>
       <!-- HERO & INTAKE -->
@@ -224,7 +252,7 @@
           <h1 data-i18n="pageTitle">Your sky, the exact moment you <em>arrived.</em></h1>
           <p class="lead" data-i18n="privacyNote">
             Your Vedic birth chart — precise calculation, right here in your browser.<br>
-            No sign-up · nothing stored · every setting printed on your chart — details in Method.
+            No sign-up · nothing stored on any server · every setting printed on your chart — details in Method.
           </p>
 
           <form id="kundliForm" class="intake-card" autocomplete="off" novalidate>
@@ -232,15 +260,6 @@
               <label class="field">
                 <span class="field-label" data-i18n="fullName">Full name <small>(optional)</small></span>
                 <input name="name" id="nameInput" type="text" placeholder="e.g., Aarav Sharma" maxlength="60">
-              </label>
-              <label class="field">
-                <span class="field-label" data-i18n="ayanamsa">Ayanamsa</span>
-                <select name="ayanamsa" id="ayanamsaSelect">
-                  <option value="lahiri" selected>Lahiri (Chitrapaksha)</option>
-                  <option value="raman">B.V. Raman</option>
-                  <option value="kp">KP (Krishnamurti)</option>
-                  <option value="truechitra">True Chitra</option>
-                </select>
               </label>
             </div>
 
@@ -261,7 +280,7 @@
             </label>
 
             <div class="info-callout" id="unsureNote" role="status" hidden>
-              <strong>Time sensitivity:</strong> Even 4 minutes shifts the Ascendant (Lagna) by ~1°. Without an exact time, KundliVed calculates with <strong>12:00 PM</strong> and the Moon-sign (Chandra Kundli) reading matters more than the Lagna. Use the sensitivity explorer below the chart to see how much the time matters for this birth.
+              <strong>Time sensitivity:</strong> Even a few minutes can change the Ascendant (Lagna) degree — how much varies by birthplace and birth time. Without an exact time, KundliVed calculates with <strong>12:00 PM</strong> and the Moon-sign (Chandra Kundli) reading matters more than the Lagna. Use the sensitivity explorer below the chart to see how much the time matters for this birth.
             </div>
 
             <div class="field autocomplete-wrap">
@@ -283,8 +302,18 @@
               <ul class="ac-list" id="cityList" role="listbox" aria-label="Suggested cities"></ul>
             </div>
 
-            <details class="manual-coords">
-              <summary class="note-text" data-i18n="coordsManual">Enter coordinates manually (for places not in the list)</summary>
+            <details class="manual-coords adv-settings" id="kundliAdvanced">
+              <summary class="note-text"><span data-i18n="advSettings">Advanced settings</span> <span class="adv-current" id="advCurrent">(Lahiri)</span> · <span data-i18n="coordsManual">Enter coordinates manually (for places not in the list)</span></summary>
+              <label class="field">
+                <span class="field-label" data-i18n="ayanamsa">Ayanamsa</span>
+                <select name="ayanamsa" id="ayanamsaSelect">
+                  <option value="lahiri" selected>Lahiri (Chitrapaksha)</option>
+                  <option value="raman">B.V. Raman</option>
+                  <option value="kp">KP (Krishnamurti)</option>
+                  <option value="truechitra">True Chitra</option>
+                </select>
+              </label>
+
               <div class="form-row">
                 <label class="field">
                   <span class="field-label" data-i18n="fLatSigned">Latitude (+N / −S)</span>
@@ -315,27 +344,8 @@
             <p class="fine-print" id="formStatus" role="status">Calculated on this device. Zero cookies, zero tracking, zero database writes.</p>
             <p class="fine-print engine-status" id="engineStatus" role="status"><span class="engine-dot" aria-hidden="true"></span> <span data-i18n="engineStatus">Loading calculation engine…</span></p>
 
-            <div class="profiles-box" id="profilesBox">
-              <div class="form-row">
-                <label class="field">
-                  <span class="field-label" data-i18n="profSaved">Saved profiles (this device only)</span>
-                  <select id="profileLibSelect" aria-label="Saved profiles"></select>
-                </label>
-                <label class="field">
-                  <span class="field-label" data-i18n="profName">Profile name</span>
-                  <input id="profileNameInput" type="text" maxlength="60" placeholder="e.g., Aarav Sharma">
-                </label>
-              </div>
-              <div class="kv-actions no-print">
-                <button class="btn-outline" type="button" id="profileSaveBtn" data-i18n="profSave">Save current as profile</button>
-                <button class="btn-outline" type="button" id="profileLoadBtn" data-i18n="profLoad">Load selected</button>
-                <button class="btn-ghost" type="button" id="profileRenameBtn" data-i18n="profRename">Rename</button>
-                <button class="btn-ghost" type="button" id="profileDeleteBtn" data-i18n="profDelete">Delete</button>
-              </div>
-              <p class="note-text" data-i18n="profNote">Profiles are stored only in this browser, on this device. They are never sent to any server — saving, switching or deleting a profile makes no network request.</p>
-              <p class="note-text" id="profileStatus" role="status"></p>
-            </div>
           </form>
+          <p class="privacy-line" data-i18n="privacy">Your birth information stays on your device. Saved profiles are stored locally in your browser. Calculations run on your device — your birth details are never uploaded.</p>
         </div>
 
         <!-- SIGNATURE CELESTIAL ORRERY -->
@@ -446,7 +456,7 @@
              reads — generated entirely from this chart's own facts. -->
         <section class="panel plain-section" id="plainSection" aria-label="Three Lenses, One Kundli">
           <h3 data-i18n="plainTitle">Three Lenses, One Kundli</h3>
-          <p class="muted" data-i18n="plainSub">Your chart read three ways, in everyday words — Vedic (Parashari), Lal Kitab, and Numerology — and then a fourth part where the three are honestly compared. Every line comes from your chart's own placements — nothing generic.</p>
+          <p class="muted" data-i18n="plainSub">Your chart read three ways, in everyday words — Vedic (Parashari), Lal Kitab, and Numerology — and then a fourth part where the three are honestly compared. Every line comes from your chart's own placements — nothing generic. One honest distinction: the Vedic lens reads your chart's placements and the Lal Kitab lens its fixed-house placements, but the Numerology lens is birth-DATE arithmetic (Moolank/Bhagyank from the date alone) — it is not derived from the planets.</p>
           <nav class="lens-switcher" aria-label="Reading lenses">
             <a href="#hissaVedic" data-i18n="lens1">1 · Vedic</a>
             <a href="#hissaLalKitab" data-i18n="lens2">2 · Lal Kitab</a>
@@ -1124,11 +1134,14 @@
                 <label class="field"><span class="field-label" data-i18n="tob">Time of birth</span><input type="time" id="g-time" required></label>
               </div>
               <label class="field"><span class="field-label" data-i18n="fPlacePick">Place (pick from list or type coordinates below)</span><input type="text" id="g-place" list="places-list" autocomplete="off" placeholder="e.g. Delhi, Delhi"></label>
+              <details class="adv-settings">
+                <summary class="note-text" data-i18n="advSettings">Advanced settings</summary>
               <div class="form-row">
                 <label class="field"><span class="field-label" data-i18n="fLat">Latitude</span><input type="number" step="0.0001" id="g-lat" required></label>
                 <label class="field"><span class="field-label" data-i18n="fLon">Longitude</span><input type="number" step="0.0001" id="g-lon" required></label>
               </div>
               <label class="field"><span class="field-label" data-i18n="fTz">Timezone</span><select id="g-tz"></select></label>
+              </details>
             </form>
           </div>
           <div class="panel">
@@ -1140,11 +1153,14 @@
                 <label class="field"><span class="field-label" data-i18n="tob">Time of birth</span><input type="time" id="b-time" required></label>
               </div>
               <label class="field"><span class="field-label" data-i18n="fPlacePick">Place (pick from list or type coordinates below)</span><input type="text" id="b-place" list="places-list" autocomplete="off" placeholder="e.g. Hisar, Haryana"></label>
+              <details class="adv-settings">
+                <summary class="note-text" data-i18n="advSettings">Advanced settings</summary>
               <div class="form-row">
                 <label class="field"><span class="field-label" data-i18n="fLat">Latitude</span><input type="number" step="0.0001" id="b-lat" required></label>
                 <label class="field"><span class="field-label" data-i18n="fLon">Longitude</span><input type="number" step="0.0001" id="b-lon" required></label>
               </div>
               <label class="field"><span class="field-label" data-i18n="fTz">Timezone</span><select id="b-tz"></select></label>
+              </details>
             </form>
           </div>
         </div>
@@ -1211,6 +1227,8 @@
               <label class="field"><span class="field-label" data-i18n="fPlace">Place</span><input type="text" id="d-place" list="places-list" autocomplete="off" value="Hisar, Haryana"></label>
               <label class="field"><span class="field-label" data-i18n="fDate">Date</span><input type="date" id="d-date"></label>
             </div>
+            <details class="adv-settings" id="dailyAdvanced">
+              <summary class="note-text" data-i18n="advSettings">Advanced settings</summary>
             <div class="form-row">
               <label class="field"><span class="field-label" data-i18n="fLat">Latitude</span><input type="number" step="0.0001" id="d-lat" value="29.1492"></label>
               <label class="field"><span class="field-label" data-i18n="fLon">Longitude</span><input type="number" step="0.0001" id="d-lon" value="75.7217"></label>
@@ -1226,6 +1244,7 @@
                 <option value="purnimanta" data-i18n="optPurnimanta">Purnimanta (month ends at Purnima)</option>
               </select></label>
             </div>
+            </details>
             <div class="kv-actions no-print">
               <button class="btn-primary" type="submit"><span data-i18n="bShowDay">Show the Day</span></button>
               <span class="note-text" id="dailyStatus" role="status"></span>
@@ -1715,14 +1734,40 @@
 
   <script type="module" src="js/app.js"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "29b8e523f29647ccbcb18b961b1e46dc"}'></script><!-- End Cloudflare Web Analytics -->
-  <!-- Mobile bottom dock (item 11): the 5 primary modules, fixed at the
-       bottom on small screens; replaces the old hamburger drawer. -->
-  <nav class="mobile-dock" id="mobileDock" aria-label="Primary">
-    <a href="#top" class="view-tab" data-view="calculator" data-i18n="navCalculator">Kundli</a>
-    <a href="#daily" class="view-tab" data-view="daily" data-i18n="navDaily">Daily &amp; Muhurta</a>
-    <a href="#matching" class="view-tab" data-view="matching" data-i18n="navMatching">Compatibility</a>
-    <a href="#astro" class="view-tab" data-view="astro" data-i18n="navAstro">Astrocartography</a>
-    <a href="#method" class="view-tab" data-view="method" data-i18n="navMethod">Method &amp; Guides</a>
-  </nav>
+
+  <!-- Redesign round: ONE reusable Saved Profiles modal (opened by the
+       header Saved pill and the drawer item). The library controls are
+       the same elements the form used to carry — same ids, same
+       localStorage format (js/profiles.js is untouched). -->
+  <div class="modal-backdrop" id="profilesModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="profilesModalTitle">
+      <div class="modal-head">
+        <h2 id="profilesModalTitle" data-i18n="savedProfilesTitle">Saved Profiles</h2>
+        <button type="button" class="modal-close" id="profilesModalClose" aria-label="Close">×</button>
+      </div>
+            <div class="profiles-box" id="profilesBox">
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label" data-i18n="profSaved">Saved profiles (this device only)</span>
+                  <select id="profileLibSelect" aria-label="Saved profiles"></select>
+                </label>
+                <label class="field">
+                  <span class="field-label" data-i18n="profName">Profile name</span>
+                  <input id="profileNameInput" type="text" maxlength="60" placeholder="e.g., Aarav Sharma">
+                </label>
+              </div>
+              <div class="kv-actions no-print">
+                <button class="btn-outline" type="button" id="profileSaveBtn" data-i18n="saveCurrent">+ Save Current Details</button>
+                <button class="btn-outline" type="button" id="profileLoadBtn" data-i18n="profLoad">Load selected</button>
+                <button class="btn-ghost" type="button" id="profileRenameBtn" data-i18n="profRename">Rename</button>
+                <button class="btn-ghost" type="button" id="profileDeleteBtn" data-i18n="profDelete">Delete</button>
+              </div>
+              <p class="note-text" data-i18n="profNote">Profiles are stored only in this browser, on this device. They are never sent to any server — saving, switching or deleting a profile makes no network request.</p>
+              <p class="note-text" id="profileStatus" role="status"></p>
+            </div>
+
+    </div>
+  </div>
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
 </body>
 </html>

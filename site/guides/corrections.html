@@ -19,10 +19,10 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Corrections Log — Every Fix, In Public","description":"KundliVed's public corrections log: every confirmed calculation error, with before/after values, the cause, and the automated test that now guards against it. Report a wrong number and it lands here.","url":"https://kundlived.pages.dev/guides/corrections","author":{"@type":"Organization","name":"KundliVed"},"publisher":{"@type":"Organization","name":"KundliVed"}}</script>
   <link rel="icon" href="../icons/icon-192.png" type="image/png">
   <style>
-    :root { --bg:#FBF5E6; --surface:#FFFDF6; --ink:#2A1B16; --muted:#6B5848; --accent:#B3261E; --gold:#C8921B; --border:#E3D5B8; }
+    :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
     @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
     * { box-sizing: border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Source Sans 3", system-ui, sans-serif; line-height:1.65; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; line-height:1.65; }
     .wrap { max-width:44rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
     header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
     .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
@@ -32,9 +32,9 @@
     h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.45rem; margin:1.8rem 0 .4rem; }
     .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
     .muted { color:var(--muted); }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:.7rem; padding:1rem 1.2rem; margin:1.4rem 0; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1rem 1.2rem; margin:1.4rem 0; }
     .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
-    .fix { background:var(--surface); border:1px solid var(--border); border-radius:.7rem; padding:1rem 1.2rem; margin:1.2rem 0; }
+    .fix { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1rem 1.2rem; margin:1.2rem 0; }
     .fix h2 { margin-top:0; font-size:1.3rem; }
     .fix dl { display:grid; grid-template-columns:auto 1fr; gap:.2rem .9rem; margin:.6rem 0; }
     .fix dt { font-weight:700; }
@@ -58,7 +58,7 @@
       <h2>1 · Birth seconds were dropped from the Julian Day conversion</h2>
       <dl>
         <dt>Found</dt><dd>6 Dec 2026 — by our own golden benchmark, before launch</dd>
-        <dt>Before</dt><dd>Birth times with non-zero seconds were silently truncated to the minute. Error: up to ~0.25° of Lagna (the Lagna moves ~1° in 4 minutes), smaller for the planets, worst for the Moon's nakshatra-pada near a boundary.</dd>
+        <dt>Before</dt><dd>Birth times with non-zero seconds were silently truncated to the minute. Error: up to ~0.25° of Lagna (the Lagna moves ~1° in about 4 minutes at a mid-latitude birthplace — the rate varies by place and time), smaller for the planets, worst for the Moon's nakshatra-pada near a boundary.</dd>
         <dt>After</dt><dd>Seconds flow through the whole calculation; sunrise/sunset-exact benchmark cases (which have fractional-minute times) now pin the behaviour.</dd>
         <dt>Guard</dt><dd>The 103-chart benchmark (Method page) includes second-precision cases, and CI fails if any case drifts beyond 0.02°.</dd>
       </dl>
@@ -120,7 +120,7 @@
     <section class="related-guides">
       <h2>Related Tools &amp; Guides</h2>
       <ul>
-        <li><a href="/">Free Kundli Calculator</a> — your full birth chart, computed in your browser; nothing stored.</li>
+        <li><a href="/">Free Kundli Calculator</a> — your full birth chart, computed in your browser; nothing stored on any server.</li>
         <li><a href="/panchang/">Daily Panchanga &amp; Muhurta</a> — today's tithi, Rahu Kaal and muhurta windows for your city.</li>
         <li><a href="/method/">Method &amp; the 103-Chart Benchmark</a> — how every number is calculated and verified.</li>
         <li><a href="/guides/accuracy">Accuracy — how we verify</a> — the benchmark, the oracle ladder and the known limitations.</li>

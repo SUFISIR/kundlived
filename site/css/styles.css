@@ -1691,12 +1691,14 @@ nav a.view-tab.active:hover { color: #1a1405; }
 
 /* ==================================================================
    Astronomical Folio shell (Mega Round 2, item 11) + items 13–16.
-   Geometry only: 56px single-row sticky header, profile card in the
-   flow, one Tradition Lens select, one scrolling result tab bar,
-   mobile bottom dock replacing the drawer. Nothing recoloured.
+   Geometry only: 58px single-row sticky header (redesign round;
+   was 56px with a mobile bottom dock — the dock is REMOVED and the
+   slide-out drawer in kundlived-theme.css replaces it), profile
+   card in the flow, one Tradition Lens select, one scrolling
+   result tab bar. Nothing recoloured.
    ================================================================== */
 .site-header {
-  height: 56px; min-height: 56px; max-height: 56px;
+  height: 58px; min-height: 58px; max-height: 58px;
   flex-wrap: nowrap; padding: 0; gap: var(--s3);
 }
 .site-header .logo b { font-size: 1.3rem; }
@@ -1748,22 +1750,10 @@ details.md-block > summary .md-dates { white-space: nowrap; }
 /* Footer (11.8): less dead space above it */
 .site-footer { margin-top: var(--s5); }
 
-/* Mobile bottom dock (11.1) */
-.mobile-dock { display: none; }
+/* Redesign round: NO mobile bottom dock — navigation lives in
+   the header tabs (wide) and the slide-out drawer (all widths). */
 @media (max-width: 62rem) {
   #viewNav { display: none; }
-  .mobile-dock {
-    display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-    height: 56px; align-items: stretch; justify-content: space-around;
-    background: var(--menu-bg); border-top: 1px solid var(--menu-border);
-  }
-  .mobile-dock a {
-    flex: 1; display: flex; align-items: center; justify-content: center;
-    font-size: 0.72rem; text-align: center; padding: 0 0.2rem;
-    color: var(--color-text); text-decoration: none;
-  }
-  .mobile-dock a.active { color: var(--color-accent); font-weight: 700; }
-  body { padding-bottom: 56px; }
 }
 
 /* Items 13/15: chart interaction layers */
@@ -1811,7 +1801,7 @@ details.md-block.jump-hl { border-color: var(--marigold); box-shadow: 0 0 0 2px 
 /* Item 16: print — no header/dock/nav/buttons leak; white ground */
 .print-only { display: none; }
 @media print {
-  .mobile-dock, .export-menu, .export-wrap, .profile-card, .planet-detail, .sens-slider-box { display: none !important; }
+  .export-menu, .export-wrap, .profile-card, .planet-detail, .sens-slider-box, .site-drawer, .drawer-backdrop, .modal-backdrop, .toast-wrap { display: none !important; }
   .print-only { display: block; font-size: 8.5pt; color: #444; }
   body { background: #ffffff !important; }
 }
@@ -1850,3 +1840,27 @@ details.md-block.jump-hl { border-color: var(--marigold); box-shadow: 0 0 0 2px 
 .names-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0; }
 .names-controls input, .names-controls select { min-height: 40px; }
 @media (max-width: 480px) { .fest-cell { min-height: 52px; } .fest-tag { font-size: 0.55rem; } }
+
+/* ==================================================================
+   Redesign round — centered single column: forms 520px, content
+   760px. The hero loses its two-column split (the form card is the
+   page's single focus, per the owner's reference); the decorative
+   orrery is retired by CSS (markup kept, display:none). The summary
+   rail becomes a top card at every width (its narrow-screen
+   treatment), and the workspace grid keeps its two columns inside
+   the 760px column (chart 20.5rem + scrolling table).
+   ================================================================== */
+.wrap { max-width: 49rem; }
+.hero { grid-template-columns: 1fr !important; }
+.orrery-stage { display: none !important; }
+.intake-card { max-width: 520px; margin-inline: auto; width: 100%; }
+.privacy-line { max-width: 520px; margin: 0.9rem auto 0; text-align: center; font-size: 0.88rem; color: var(--muted); }
+@media (min-width: 1240px) {
+  #result.on { display: block; }
+  #result.on > #summaryRail { position: static; margin: 0 0 var(--pod-gap); }
+  .rail-rows { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+}
+/* Progressive disclosure (redesign): quiet advanced-settings toggles */
+details.adv-settings { margin-top: 0.8rem; }
+details.adv-settings > summary { cursor: pointer; font-size: 0.88rem; }
+.adv-current { font-weight: 600; }

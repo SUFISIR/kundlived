@@ -2482,7 +2482,22 @@ $("shareLinkBtn").addEventListener("click", async () => {
     await navigator.clipboard.writeText(url);
     $("shareBtnLabel").textContent = "Link copied!";
     setTimeout(() => { $("shareBtnLabel").textContent = "Share Link"; }, 2000);
-  } catch { prompt("Copy this link:", url); }
+  } catch {
+    // Redesign round: no browser prompt() — legacy clipboard fallback,
+    // then a long-lived selectable toast carrying the link itself.
+    let okCopy = false;
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      okCopy = document.execCommand("copy");
+      ta.remove();
+    } catch { okCopy = false; }
+    if (okCopy) {
+      $("shareBtnLabel").textContent = "Link copied!";
+      setTimeout(() => { $("shareBtnLabel").textContent = "Share Link"; }, 2000);
+    } else showToast(url, 12000);
+  }
 });
 
 // Sensitivity slider (upgrade package): +-15 min, on-device only,
@@ -3715,4 +3730,77 @@ handleSecHash();
   };
   mqMobile?.addEventListener?.("change", placeRail);
   placeRail();
+}
+
+// ---------- Redesign round: drawer, Saved Profiles modal, toasts ----------
+// Presentation wiring only — no calculation paths touched. The drawer
+// replaces the removed mobile bottom dock; the ONE Saved Profiles
+// modal hosts the existing library controls (same ids, same
+// js/profiles.js storage format); toasts replace browser dialogs for
+// user feedback (the profile library's status line is mirrored into a
+// toast, and the share-link prompt() fallback is gone — see the
+// shareLinkBtn handler above).
+function showToast(msg, ms = 2600) {
+  const wrap = $("toastWrap");
+  if (!wrap || !msg) return;
+  const el = document.createElement("div");
+  el.className = "toast";
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(() => { el.remove(); }, ms);
+}
+{
+  const drawer = $("siteDrawer"), backdrop = $("drawerBackdrop");
+  const openDrawer = () => {
+    if (!drawer) return;
+    drawer.hidden = false;
+    if (backdrop) backdrop.hidden = false;
+    $("drawerBtn")?.setAttribute("aria-expanded", "true");
+  };
+  const closeDrawer = () => {
+    if (!drawer) return;
+    drawer.hidden = true;
+    if (backdrop) backdrop.hidden = true;
+    $("drawerBtn")?.setAttribute("aria-expanded", "false");
+    const menu = $("exportMenu");
+    if (menu && !menu.hidden) { menu.hidden = true; $("exportBtn")?.setAttribute("aria-expanded", "false"); }
+  };
+  $("drawerBtn")?.addEventListener("click", () => (drawer && drawer.hidden ? openDrawer() : closeDrawer()));
+  $("drawerCloseBtn")?.addEventListener("click", closeDrawer);
+  backdrop?.addEventListener("click", closeDrawer);
+  drawer?.querySelectorAll("[data-view]").forEach((a) => a.addEventListener("click", closeDrawer));
+
+  const modal = $("profilesModal");
+  const openProfiles = () => { if (modal) modal.hidden = false; };
+  const closeProfiles = () => { if (modal) modal.hidden = true; };
+  $("savedPillBtn")?.addEventListener("click", openProfiles);
+  $("drawerSavedBtn")?.addEventListener("click", () => { closeDrawer(); openProfiles(); });
+  $("profilesModalClose")?.addEventListener("click", closeProfiles);
+  modal?.addEventListener("click", (e) => { if (e.target === modal) closeProfiles(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (modal && !modal.hidden) closeProfiles();
+    else if (drawer && !drawer.hidden) closeDrawer();
+  });
+
+  // Toast mirror of the profile library's own status line (save /
+  // load / rename / delete feedback) — the line itself still renders
+  // inside the modal, unchanged.
+  const status = $("profileStatus");
+  if (status) {
+    new MutationObserver(() => {
+      const t = status.textContent.trim();
+      if (t) showToast(t);
+    }).observe(status, { childList: true, characterData: true, subtree: true });
+  }
+
+  // "Advanced settings (Lahiri)": the toggle summary names the
+  // ayanamsa currently in force.
+  const advNames = { lahiri: "Lahiri", raman: "Raman", kp: "KP", truechitra: "True Chitra" };
+  const syncAdv = () => {
+    const el = $("advCurrent"), sel = $("ayanamsaSelect");
+    if (el && sel) el.textContent = `(${advNames[sel.value] || sel.value})`;
+  };
+  $("ayanamsaSelect")?.addEventListener("change", syncAdv);
+  syncAdv();
 }

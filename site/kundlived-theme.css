@@ -8,17 +8,17 @@
    paper palette. */
 
 :root {
-  --bg: #FBF5E6;
+  --bg: #FAF6EC;
   --surface: #FFFFFF;
-  --surface-2: #F3E9D0;
-  --text: #2A1B16;
-  --text-muted: #6B5848;
-  --border: #E4D6B4;
-  --accent: #B3261E;
-  --accent-hover: #8F1D17;
+  --surface-2: #F5EFE0;
+  --text: #1F1B16;
+  --text-muted: #6B6257;
+  --border: #E8DECB;
+  --accent: #A61C1C;
+  --accent-hover: #8C1616;
   --on-accent: #FFFFFF;
-  --gold: #C8921B;
-  --gold-soft: #F6E7BF;
+  --gold: #C68B17;
+  --gold-soft: #FDF6E4;
   --focus: #C8921B;
   --good: #2F6B3A;
   --good-bg: #E3F0DF;
@@ -26,13 +26,13 @@
   --warn-bg: #FAEBC8;
   --bad: #A32D2D;
   --bad-bg: #F9E1DE;
-  --chart-line: #2A1B16;
+  --chart-line: #1F1B16;
   --chart-house: #FFFFFF;
-  --chart-planet: #B3261E;
+  --chart-planet: #A61C1C;
   --chart-asc: #8A5F0E;
   --radius: 10px;
-  --radius-lg: 14px;
-  --font-body: "Source Sans 3", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius-lg: 16px;
+  --font-body: "Inter", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-head: "Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif;
   color-scheme: light;
 }
@@ -94,17 +94,17 @@
 /* Batch 1: explicit Paper — the Parchment & Kumkum identity, pinned
    regardless of the device preference (same values as the base). */
 :root[data-theme="paper"] {
-  --bg: #FBF5E6;
+  --bg: #FAF6EC;
   --surface: #FFFFFF;
-  --surface-2: #F3E9D0;
-  --text: #2A1B16;
-  --text-muted: #6B5848;
-  --border: #E4D6B4;
-  --accent: #B3261E;
-  --accent-hover: #8F1D17;
+  --surface-2: #F5EFE0;
+  --text: #1F1B16;
+  --text-muted: #6B6257;
+  --border: #E8DECB;
+  --accent: #A61C1C;
+  --accent-hover: #8C1616;
   --on-accent: #FFFFFF;
-  --gold: #C8921B;
-  --gold-soft: #F6E7BF;
+  --gold: #C68B17;
+  --gold-soft: #FDF6E4;
   --focus: #C8921B;
   --good: #2F6B3A;
   --good-bg: #E3F0DF;
@@ -112,9 +112,9 @@
   --warn-bg: #FAEBC8;
   --bad: #A32D2D;
   --bad-bg: #F9E1DE;
-  --chart-line: #2A1B16;
+  --chart-line: #1F1B16;
   --chart-house: #FFFFFF;
-  --chart-planet: #B3261E;
+  --chart-planet: #A61C1C;
   --chart-asc: #8A5F0E;
   color-scheme: light;
 }
@@ -122,28 +122,28 @@
 /* Batch 1: explicit Light — clean bright slate; the kumkum accent and
    a deep amber gold survive from the brand palette. */
 :root[data-theme="light"] {
-  --bg: #F8FAFC;
+  --bg: #FFFDF6;
   --surface: #FFFFFF;
-  --surface-2: #EEF2F6;
-  --text: #0F172A;
-  --text-muted: #5B6B82;
-  --border: #D8E0EA;
-  --accent: #B3261E;
-  --accent-hover: #8F1D17;
+  --surface-2: #F5EFE0;
+  --text: #1F1B16;
+  --text-muted: #6B6257;
+  --border: #E8DECB;
+  --accent: #A61C1C;
+  --accent-hover: #8C1616;
   --on-accent: #FFFFFF;
-  --gold: #B45309;
-  --gold-soft: #FDF0DC;
-  --focus: #B45309;
+  --gold: #C68B17;
+  --gold-soft: #FDF6E4;
+  --focus: #C68B17;
   --good: #2F6B3A;
   --good-bg: #E3F0DF;
   --warn: #8A5A00;
   --warn-bg: #FAEBC8;
   --bad: #A32D2D;
   --bad-bg: #F9E1DE;
-  --chart-line: #0F172A;
+  --chart-line: #1F1B16;
   --chart-house: #FFFFFF;
-  --chart-planet: #B3261E;
-  --chart-asc: #B45309;
+  --chart-planet: #A61C1C;
+  --chart-asc: #8A5F0E;
   color-scheme: light;
 }
 
@@ -216,11 +216,11 @@ footer { color: var(--text-muted); border-top: 1px solid var(--border); }
 /* Astrocartography map tokens: parchment values in light; the same
    hues deepened/lightened onto the dark surface in dark mode. */
 :root {
-  --map-bg: #F3E9D0;
-  --map-grid: #E0D1AB;
-  --map-coast: #E9DCB8;
+  --map-bg: #F5EFE0;
+  --map-grid: #E8DECB;
+  --map-coast: #EFE5CC;
   --map-line: #BFAE82;
-  --map-label: #6B5848;
+  --map-label: #6B6257;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
@@ -239,11 +239,11 @@ footer { color: var(--text-muted); border-top: 1px solid var(--border); }
   --map-label: #A8A4C4;
 }
 :root[data-theme="light"] {
-  --map-bg: #EEF2F6;
-  --map-grid: #D8E0EA;
-  --map-coast: #E2E8F0;
+  --map-bg: #F5EFE0;
+  --map-grid: #E8DECB;
+  --map-coast: #EFE5CC;
   --map-line: #94A3B8;
-  --map-label: #5B6B82;
+  --map-label: #6B6257;
 }
 
 /* Bridge rules (owner's consolidated spec): translucent header,
@@ -394,14 +394,14 @@ section[id], .acc-item { scroll-margin-top: 96px; }
     --bg: #FFFFFF;
     --surface: #FFFFFF;
     --surface-2: #F7F1E0;
-    --text: #2A1B16;
+    --text: #1F1B16;
     --text-muted: #5A4636;
     --border: #C9B98F;
-    --accent: #B3261E;
-    --accent-hover: #8F1D17;
+    --accent: #A61C1C;
+    --accent-hover: #8C1616;
     --on-accent: #FFFFFF;
     --gold: #8A5F0E;
-    --gold-soft: #F6E7BF;
+    --gold-soft: #FDF6E4;
     --focus: #8A5F0E;
     --good: #2F6B3A;
     --good-bg: #E3F0DF;
@@ -409,9 +409,9 @@ section[id], .acc-item { scroll-margin-top: 96px; }
     --warn-bg: #FAEBC8;
     --bad: #A32D2D;
     --bad-bg: #F9E1DE;
-    --chart-line: #2A1B16;
+    --chart-line: #1F1B16;
     --chart-house: #FFFFFF;
-    --chart-planet: #B3261E;
+    --chart-planet: #A61C1C;
     --chart-asc: #8A5F0E;
     color-scheme: light;
   }
@@ -539,4 +539,124 @@ input[type="checkbox"], input[type="radio"],
   background: var(--accent);
   color: var(--on-accent);
   border-color: var(--accent);
+}
+
+/* =====================================================================
+   Redesign round — simplified shell components: 58px top bar with
+   hamburger + Saved pill, slide-out LEFT drawer, Saved Profiles
+   modal, toasts. All values come from the theme tokens above, so
+   Paper / Light / Dark (observatory) all carry the same components.
+   ===================================================================== */
+.site-header .menu-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; padding: 0 0.55rem;
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  font-size: 1.15rem; line-height: 1; cursor: pointer; flex: none;
+}
+.site-header .menu-btn:hover { border-color: var(--gold); background: var(--surface-2); }
+.saved-pill { border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); color: var(--text); font-weight: 600; }
+.saved-pill:hover { border-color: var(--gold); background: var(--surface-2); color: var(--text); }
+
+.drawer-backdrop {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(20, 12, 8, 0.45);
+}
+.drawer-backdrop[hidden] { display: none; }
+.site-drawer {
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: 95;
+  width: 78vw; max-width: 300px; overflow-y: auto;
+  background: var(--surface); color: var(--text);
+  border-right: 1px solid var(--border);
+  box-shadow: 18px 0 44px rgba(31, 27, 22, 0.25);
+  padding-bottom: 1.2rem;
+}
+.site-drawer[hidden] { display: none; }
+.drawer-top {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--accent); color: var(--on-accent);
+  padding: 0.85rem 1rem; font-family: var(--font-head);
+  font-size: 1.25rem; font-weight: 700;
+}
+.drawer-close {
+  background: transparent; border: 0; color: var(--on-accent);
+  font-size: 1.5rem; line-height: 1; min-height: 40px; min-width: 40px;
+  padding: 0; cursor: pointer;
+}
+.drawer-close:hover { background: transparent; border: 0; }
+.drawer-nav { display: flex; flex-direction: column; padding: 0.5rem 0.6rem; background: transparent; border-bottom: 0; }
+.drawer-link {
+  display: flex; align-items: center; gap: 0.5rem; width: 100%;
+  padding: 0.72rem 0.7rem; border: 0; border-bottom: 1px solid var(--border);
+  background: transparent; color: var(--text); text-decoration: none;
+  font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+  border-radius: 0; min-height: 44px;
+}
+.drawer-link:hover { background: var(--surface-2); color: var(--text); }
+.drawer-link.active { color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.new-badge {
+  background: var(--gold-soft); color: var(--warn);
+  border-radius: 999px; padding: 0.05rem 0.5rem;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.05em;
+}
+.drawer-block { padding: 0.4rem 1rem 0; }
+.site-drawer .export-wrap { position: static; }
+.site-drawer .export-btn { width: 100%; justify-content: center; }
+.site-drawer .export-menu {
+  position: static; width: auto; max-height: none; overflow: visible;
+  box-shadow: none; border: 0; padding: 0.6rem 0 0; background: transparent;
+}
+.site-drawer .drawer-lang { display: block; }
+.site-drawer .drawer-lang .menu-sep { border: 0; border-top: 1px solid var(--border); margin: 0.6rem 0; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 120; overflow-y: auto;
+  background: rgba(20, 12, 8, 0.5); padding: 6vh 1rem 2rem;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-card {
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--lift); max-width: 520px; margin: 0 auto;
+  padding: 1.1rem 1.2rem 1.2rem;
+}
+.modal-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.modal-head h2 { margin: 0; font-size: 1.45rem; }
+.modal-close {
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius);
+  font-size: 1.3rem; line-height: 1; min-height: 40px; min-width: 40px; padding: 0; cursor: pointer;
+}
+.modal-close:hover { border-color: var(--gold); background: var(--surface-2); }
+.modal-card .profiles-box { border-top: 0; margin-top: 0.4rem; padding-top: 0; }
+
+.toast-wrap {
+  position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%);
+  z-index: 200; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  width: min(92vw, 34rem); pointer-events: none;
+}
+.toast {
+  background: var(--text); color: var(--bg);
+  border-radius: 999px; padding: 0.6rem 1.1rem;
+  font-size: 0.92rem; font-weight: 600; text-align: center;
+  box-shadow: var(--lift); max-width: 100%; overflow-wrap: anywhere;
+  animation: toast-in 0.18s ease-out;
+}
+@keyframes toast-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media print {
+  .site-drawer, .drawer-backdrop, .modal-backdrop, .toast-wrap, .saved-pill, .site-header .menu-btn { display: none !important; }
+}
+
+/* Redesign round, shell fit: the drawer is the navigation at every
+   width (the owner's reference bar carries no tab row), so the header
+   tab strip retires — the links remain in the DOM for the router's
+   active-state bookkeeping, and every view is one hamburger tap away.
+   At phone widths the brand's Devanagari suffix yields so the bar
+   (hamburger + brand + language + Saved) fits 360px without overflow. */
+#viewNav { display: none !important; }
+@media (max-width: 40rem) {
+  .site-header { gap: var(--s2); }
+  .site-header .logo span { display: none; }
+  .site-header .logo b { font-size: 1.15rem; }
+  .saved-pill, .site-header .lang-toggle { padding-left: 0.55rem; padding-right: 0.55rem; }
 }

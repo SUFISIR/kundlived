@@ -18,6 +18,13 @@
  *    the new routes are all listed.
  * 4. NEW ROUTES: the foundation round's routes/hubs/yogas/landings
  *    exist with unique titles.
+ * 5. VISIBLE-TEXT GUARD (redesign round, owner order): every HTML
+ *    page in the tree is reduced to its rendered visible text
+ *    (script/style blocks and all tags stripped, so hrefs, meta
+ *    content and JSON-LD URLs are NOT visible text) and must contain
+ *    neither the raw repository address "github.com/SUFISIR" (links
+ *    keep the href; their visible text is human wording) nor the
+ *    "[YOUR NAME]" placeholder.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -214,6 +221,35 @@ check("crawl: zero broken internal links in the deployed tree", broken.length ==
   check("app: GSC verification tag intact", app.includes('name="google-site-verification"'));
   check("app: no WASM preload (lazy ephemeris)", !app.includes('rel="preload" href="lib/swisseph'));
   check("app: hreflang alternates present", app.includes('hreflang="hi"') && app.includes('hreflang="x-default"'));
+}
+
+/* ---- 5. visible-text guard: no raw repo address, no placeholder -- */
+{
+  const htmlFiles = [];
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) walk(full);
+      else if (e.name.endsWith(".html")) htmlFiles.push(full);
+    }
+  };
+  walk(SITE_DIR);
+  const visibleText = (h) => h
+    .replace(/<script[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+    .replace(/\s+/g, " ");
+  const badUrl = [], badName = [];
+  for (const f of htmlFiles) {
+    const t = visibleText(fs.readFileSync(f, "utf8"));
+    if (t.includes("github.com/SUFISIR")) badUrl.push(path.relative(SITE_DIR, f));
+    if (t.includes("[YOUR NAME]")) badName.push(path.relative(SITE_DIR, f));
+  }
+  check(`visible text: raw repo address appears on no page (${htmlFiles.length} pages scanned)`,
+    badUrl.length === 0, badUrl.slice(0, 6).join(", "));
+  check("visible text: [YOUR NAME] placeholder appears on no page",
+    badName.length === 0, badName.slice(0, 6).join(", "));
 }
 
 server.close();

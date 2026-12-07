@@ -120,7 +120,7 @@ for (const fam of FAMILIES) {
 }
 
 /* ---- 3. Trust pages, 404, _headers, OG image ----------------------- */
-check("about carries the [YOUR NAME] placeholder", read("about/index.html").includes("[YOUR NAME]"));
+check("about credits the builder by name (no placeholder left)", read("about/index.html").includes("Rohtash Beniwal") && !read("about/index.html").includes("[YOUR NAME]"));
 check("contact carries the [CONTACT EMAIL] placeholder", read("contact/index.html").includes("[CONTACT EMAIL]"));
 {
   const priv = read("privacy/index.html");
@@ -184,7 +184,7 @@ check("contact carries the [CONTACT EMAIL] placeholder", read("contact/index.htm
     check(`app.js links the guide ${g}`, app.includes(`/guides/${g}`));
   }
   const sw = read("sw.js");
-  check("sw cache is kundlived-v18-combined", sw.includes('const CACHE = "kundlived-v18-combined"'));
+  check("sw cache is kundlived-v19-redesign", sw.includes('const CACHE = "kundlived-v19-redesign"'));
   for (const g of ["what-is-rahu-kaal", "what-is-choghadiya", "tara-bala-chandra-bala",
     "mean-node-vs-true-node", "what-is-gun-milan", "what-is-panchang"]) {
     check(`sw precaches guides/${g}.html`, sw.includes(`./guides/${g}.html`));

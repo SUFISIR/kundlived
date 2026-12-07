@@ -14,22 +14,22 @@
 /* ---------- Layer 1: primitives ---------- */
 :root {
   --p-parchment-50: #FFFDF6;
-  --p-parchment-100: #FBF5E6;
-  --p-parchment-200: #F6E7BF;
-  --p-parchment-300: #F3E9D0;
-  --p-parchment-400: #E4D6B4;
+  --p-parchment-100: #FAF6EC;
+  --p-parchment-200: #FDF6E4;
+  --p-parchment-300: #F5EFE0;
+  --p-parchment-400: #E8DECB;
   --p-parchment-500: #C9BBA6;
   --p-kumkum-300: #EC766D;
   --p-kumkum-400: #E0594F;
-  --p-kumkum-500: #B3261E;
-  --p-kumkum-600: #8F1D17;
+  --p-kumkum-500: #A61C1C;
+  --p-kumkum-600: #8C1616;
   --p-marigold-300: #E8C16A;
   --p-marigold-400: #E3B04B;
-  --p-marigold-500: #C8921B;
+  --p-marigold-500: #C68B17;
   --p-marigold-600: #7D550A;
-  --p-ink-900: #2A1B16;
-  --p-ink-700: #4A3A30;
-  --p-ink-500: #6B5848;
+  --p-ink-900: #1F1B16;
+  --p-ink-700: #4A4238;
+  --p-ink-500: #6B6257;
   --p-ink-300: #BBA791;
   --p-space-1: 0.25rem;
   --p-space-2: 0.5rem;
@@ -39,7 +39,7 @@
   --p-space-6: 2rem;
   --p-radius-s: 6px;
   --p-radius-m: 10px;
-  --p-radius-l: 14px;
+  --p-radius-l: 16px;
 }
 
 /* ---------- Layer 2: semantic aliases (theme-driven) ---------- */

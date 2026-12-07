@@ -57,10 +57,10 @@ const paper = varsOf(blockAfter(':root[data-theme="paper"]'));
 const light = varsOf(blockAfter(':root[data-theme="light"]'));
 const dark = varsOf(blockAfter(':root[data-theme="dark"]'));
 
-check("paper block exists with the brand bg", paper.bg === "#FBF5E6", JSON.stringify(paper.bg));
-check("light block exists with the slate bg", light.bg === "#F8FAFC", JSON.stringify(light.bg));
+check("paper block exists with the brand bg", paper.bg === "#FAF6EC", JSON.stringify(paper.bg));
+check("light block exists with the redesign bg", light.bg === "#FFFDF6", JSON.stringify(light.bg));
 check("dark block exists with the observatory bg", dark.bg === "#0B0A14", JSON.stringify(dark.bg));
-check("base (Auto-light) is the paper palette", base.bg === "#FBF5E6" && base.accent === "#B3261E");
+check("base (Auto-light) is the paper palette", base.bg === "#FAF6EC" && base.accent === "#A61C1C");
 check("system-dark media block exists and matches explicit dark",
   mediaDark.bg === "#0B0A14" && mediaDark.surface === dark.surface && mediaDark.text === dark.text);
 check("system-dark media block is gated on no explicit theme",
