@@ -132,6 +132,30 @@ try {
     (await ev(`document.getElementById('dailyPanchangaBlock').textContent.trim().length`)) > 40 &&
     (await ev(`document.getElementById('dailyHoraNow').textContent.trim().length`)) > 3);
   log("Daily auto-ran on load: 12 rashifal cards", (await ev(`document.querySelectorAll('#rashifalGrid > div').length`)) === 12);
+  // Phase B: festival calendar renders for the Daily place/year;
+  // the rashifal period switch renders 12 weekly cards; the baby-name
+  // finder filters by pada syllable.
+  await waitFor("document.querySelectorAll('#festList .fest-entry').length >= 3", 30000, "festival list rendered");
+  log("Phase B: festival calendar lists entries for the month",
+    (await ev(`document.querySelectorAll('#festList .fest-entry').length`)) >= 3 &&
+    (await ev(`document.querySelectorAll('#festGrid .fest-cell').length`)) >= 28);
+  log("Phase B: festival entries print their tithi rule",
+    (await ev(`document.querySelector('#festList .fest-entry').textContent`)).includes("Rule:"));
+  await click("#rfBtnWeekly");
+  await waitFor("document.querySelectorAll('#rashifalPeriod .rashifal-card').length === 12", 30000, "weekly rashifal rendered");
+  log("Phase B: weekly rashifal renders 12 cards with distinct text",
+    (await ev(`new Set([...document.querySelectorAll('#rashifalPeriod .rashifal-card p:last-child')].map(e => e.textContent)).size`)) === 12);
+  await click("#rfBtnDaily");
+  log("Phase B: back to Daily rashifal grid", (await ev(`document.getElementById('rashifalGrid').style.display`)) !== "none");
+  await click('[data-view="method"]');
+  await ev(`document.getElementById('nameSylSel').value = 'Chu'; document.getElementById('nameSylSel').dispatchEvent(new Event('change'))`);
+  log("Phase B: name finder filters by syllable (Chu → names exist)",
+    (await ev(`document.querySelectorAll('#namesResults tbody tr').length`)) >= 1 &&
+    (await ev(`document.querySelector('#namesResults tbody tr td').textContent`)).length > 0);
+  await ev(`document.getElementById('nameSylSel').value = 'Nga'; document.getElementById('nameSylSel').dispatchEvent(new Event('change'))`);
+  log("Phase B: syllable with no names says so honestly",
+    (await ev(`document.querySelector('#namesResults').textContent`)).includes("No name in the starter collection"));
+  await click('[data-view="daily"]');
   log("Sankranti heading visible with a 4-digit year (no dangling dash)",
     await ev(`!document.getElementById('sankrantiHead').hidden && /^\\d{4}$/.test(document.getElementById('sankrantiYear').textContent.trim())`));
   await click('[data-view="astro"]');

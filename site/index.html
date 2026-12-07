@@ -1276,9 +1276,32 @@
           <div id="prasnaBlock"></div>
         </div>
         <div class="panel" id="rashifalPanel">
-          <div class="panel-head"><h3 data-i18n="hRashifal">Daily Rashifal — all 12 Moon signs</h3></div>
-          <p class="note-text">General classical themes from today's actual transits. These are tendencies, not promises — no site can honestly guarantee outcomes.</p>
+          <div class="panel-head"><h3 data-i18n="hRashifal">Rashifal — all 12 Moon signs</h3>
+            <div class="seg" role="group" aria-label="Rashifal period">
+              <button type="button" id="rfBtnDaily" data-i18n="rfDaily" aria-pressed="true">Daily</button>
+              <button type="button" id="rfBtnWeekly" data-i18n="rfWeekly" aria-pressed="false">Weekly</button>
+              <button type="button" id="rfBtnMonthly" data-i18n="rfMonthly" aria-pressed="false">Monthly</button>
+              <button type="button" id="rfBtnYearly" data-i18n="rfYearly" aria-pressed="false">Yearly</button>
+            </div>
+          </div>
+          <p class="note-text">General classical themes from actual transits. These are tendencies, not promises — no site can honestly guarantee outcomes. Weekly, monthly and yearly readings are derived from the transit facts printed with each sign.</p>
           <div class="rashifal-grid" id="rashifalGrid"></div>
+          <div id="rashifalPeriod"></div>
+        </div>
+        <div class="panel" id="festivalPanel">
+          <div class="panel-head"><h3 data-i18n="hFestivals">Festival &amp; Vrat Calendar</h3>
+            <div class="seg" role="group" aria-label="Festival year">
+              <button type="button" id="festYearBtn0" data-i18n="festThisYear" aria-pressed="true">This year</button>
+              <button type="button" id="festYearBtn1" data-i18n="festNextYear" aria-pressed="false">Next year</button>
+            </div>
+          </div>
+          <p class="note-text" data-i18n="festNote">Every date below is computed from this site's own panchanga engine for the Daily location above — the tithi rule that decides each festival is printed with it. Where traditions genuinely differ (sunrise vs midnight vs evening rules), the note says so instead of hiding the difference.</p>
+          <p><label><span data-i18n="festMonthLbl">Month</span> <select id="festMonthSel" aria-label="Festival month"></select></label></p>
+          <div class="fest-grid" id="festGrid" aria-label="Festival month grid"></div>
+          <div id="festList"></div>
+          <details class="math-source"><summary data-i18n="showMath">Show Math &amp; Source</summary>
+            <div class="math-body" id="festMath"></div>
+          </details>
         </div>
       </section>
 
@@ -1478,7 +1501,24 @@
             <li><a href="guides/why-numbers-differ.html" data-i18n="guideLink3">Guide: Why do other sites show different numbers?</a></li>
             <li><a href="guides/accuracy.html" data-i18n="guideLink4">Accuracy: how every number is verified</a></li>
             <li><a href="guides/corrections.html" data-i18n="guideLink5">Corrections log: every fix, in public</a></li>
+            <li><a href="guides/what-is-shadbala.html" data-i18n="guideLink6">Guide: What is Shadbala?</a></li>
+            <li><a href="guides/reading-north-indian-chart.html" data-i18n="guideLink7">Guide: Reading a North Indian chart</a></li>
+            <li><a href="guides/ayanamsa-why-lahiri.html" data-i18n="guideLink8">Guide: Ayanamsa — why Lahiri?</a></li>
+            <li><a href="guides/nakshatra-basics.html" data-i18n="guideLink9">Guide: Nakshatra basics</a></li>
+            <li><a href="guides/vimshottari-dasha-basics.html" data-i18n="guideLink10">Guide: Vimshottari dasha basics</a></li>
           </ul>
+
+          <div class="panel" id="namesPanel">
+            <div class="panel-head"><h3 data-i18n="namesTitle">Baby names by nakshatra syllable</h3></div>
+            <p class="note-text" data-i18n="namesNote">Tradition names a child with a sound from the pada (quarter) of the Moon's birth nakshatra. Pick the syllable — or type a name — and browse the starter collection. Meanings are stated conservatively; the collection grows by verified additions only.</p>
+            <div class="names-controls">
+              <input type="search" id="nameSearch" autocomplete="off">
+              <select id="nameSylSel" aria-label="Pada syllable"></select>
+              <select id="nameGenderSel" aria-label="Gender"></select>
+            </div>
+            <div id="namesResults"></div>
+            <p class="note-text" id="namesSource"></p>
+          </div>
         </div>
 
 <div class="acc-item" id="sec-learn" data-category="calculation" data-keywords="learn guide how to read chart five steps glossary gochar tara bala choghadiya panchaka sandhi hora rahu kaal sade sati beginner worked example">

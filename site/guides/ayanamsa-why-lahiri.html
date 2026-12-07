@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ayanamsa — Why Lahiri? — KundliVed Guide</title>
+  <meta name="description" content="Ayanamsa is the gap between the tropical and sidereal zodiacs. Why KundliVed defaults to Lahiri (Chitrapaksha), what the other systems change, and how to see the difference in your own chart.">
+  <link rel="canonical" href="https://kundlived.pages.dev/guides/ayanamsa-why-lahiri.html">
+  <link rel="icon" href="../icons/icon-192.png" type="image/png">
+  <style>
+    :root { --bg:#FBF5E6; --surface:#FFFDF6; --ink:#2A1B16; --muted:#6B5848; --accent:#B3261E; --gold:#C8921B; --border:#E3D5B8; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Source Sans 3", system-ui, sans-serif; line-height:1.65; }
+    .wrap { max-width:44rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+    .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+    .logo b { color:var(--accent); }
+    nav a { color:var(--accent); font-weight:600; text-decoration:none; }
+    h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.1rem; line-height:1.2; margin:.2rem 0 .6rem; }
+    h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.45rem; margin:1.8rem 0 .4rem; }
+    .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+    .muted { color:var(--muted); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:.7rem; padding:1rem 1.2rem; margin:1.4rem 0; }
+    .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+    footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+    footer a, .card a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="../index.html">Kundli<b>Ved</b></a>
+      <nav><a href="../index.html#top">Open the calculator →</a></nav>
+    </header>
+
+    <p class="kicker">KundliVed Guide</p>
+    <h1>Ayanamsa — why Lahiri?</h1>
+    <p>Western astrology measures from the March equinox (the tropical zodiac). Vedic astrology measures from the fixed stars (the sidereal zodiac). The equinox drifts backwards through the stars by about 50 arc-seconds a year, so the two zodiacs separate slowly — that gap is the <strong>ayanamsa</strong>, currently about 24 degrees. Every sidereal position equals the tropical position minus the ayanamsa, which is why the same birth moment gives different signs in the two systems.</p>
+    <h2>One gap, several rulers</h2>
+    <p>Traditions disagree on the exact anchor star and epoch, so several ayanamsas are in honest use. <strong>Lahiri</strong> (Chitrapaksha) anchors on the star Chitra (Spica) and was adopted by the Government of India's Calendar Reform Committee in 1955 as the standard for the national panchanga — it is the value most Indian almanacs and most software print. <strong>Raman</strong> runs about 1.4° smaller, <strong>KP</strong> (Krishnamurti) about 0.05° smaller than Lahiri, and <strong>True Chitra</strong> pins Spica to exactly 180° by definition. KundliVed defaults to Lahiri, prints the exact value on every chart's receipt, and lets you switch systems in the chart toolbar to see what changes.</p>
+    <h2>What a different ayanamsa actually changes</h2>
+    <p>A shift of a degree or two rarely moves a planet's sign, but it can move a planet across a nakshatra boundary — and that changes the Vimshottari dasha sequence and dates. It matters most for births near a boundary: KundliVed's birth-time sensitivity explorer and its ayanamsa explorer (43 sidereal modes) exist precisely to show, rather than hide, how much of a chart survives a change of convention. The honest statement is not “one system is true” but “here is the system used, here is its value, and here is what would change under another.”</p>
+    <h2 lang="hi">हिंदी में सारांश</h2>
+    <p lang="hi">अयनांश ट्रॉपिकल और सायन (तारों पर आधारित) राशि-चक्र के बीच का अंतर है — आज लगभग 24 अंश। लाहिड़ी अयनांश चित्रा (स्पाइका) तारे पर आधारित है और 1955 में भारत सरकार की पंचांग सुधार समिति ने इसे मानक बनाया। इस साइट पर हर कुंडली पर अयनांश का सटीक मान छपता है, और आप टूलबार से दूसरी पद्धति चुनकर अंतर खुद देख सकते हैं।</p>
+    <div class="card">
+      <h2 style="margin-top:0">See it in your own chart</h2>
+      <p>Free, no sign-up, calculated in your browser — your birth details never leave your device.</p>
+      <a class="cta" href="../index.html#top">Generate your kundli</a>
+    </div>
+
+    <footer>
+      <p>More guides: <a href="how-to-read-your-chart.html">How to read your chart in 5 steps</a> · <a href="what-is-sade-sati.html">What is Sade Sati?</a> · <a href="why-numbers-differ.html">Why do other sites show different numbers?</a> · <a href="accuracy.html">Accuracy</a> · <a href="corrections.html">Corrections log</a></p>
+      <p>KundliVed — free, transparent Vedic astrology. For study and guidance only.</p>
+    </footer>
+  </div>
+</body>
+</html>

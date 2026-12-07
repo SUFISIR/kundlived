@@ -127,6 +127,24 @@ export function dailyPanchanga(engine, place, y, m, d) {
   };
 }
 
+// Transit rows at an arbitrary instant (Phase B rashifal periods reuse
+// the exact gochar computation — one source of truth).
+export function transitRowsAt(engine, jdUt) {
+  const pos = positionsAt(engine, jdUt);
+  return Object.entries(pos).map(([name, p]) => ({
+    name, abs: p.abs, sign: Math.floor(p.abs / 30), signName: SIGNS[Math.floor(p.abs / 30)],
+    degree: p.abs % 30, nakshatra: nakshatraOf(p.abs), retrograde: p.speed < 0 && name !== "Rahu" && name !== "Ketu",
+  }));
+}
+
+// Local civil date/time -> UT Julian Day (same convention as jdForLocal).
+export function jdForLocalCivil(engine, y, m, d, hourFloat, tzOffsetMinutes) {
+  const utcMs = Date.UTC(y, m - 1, d) + (hourFloat * 60 - tzOffsetMinutes) * 60000;
+  const u = new Date(utcMs);
+  return engine.swe.julday(u.getUTCFullYear(), u.getUTCMonth() + 1, u.getUTCDate(),
+    u.getUTCHours() + u.getUTCMinutes() / 60 + u.getUTCSeconds() / 3600);
+}
+
 // --- Phase 6.6: Sade Sati / Dhaiya from Saturn transits ---
 // Scans Saturn's sidereal sign daily (coarse step 5 days, refined to the
 // day) from 3 years ago to 12 years ahead. Phase is defined relative to the

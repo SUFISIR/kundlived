@@ -1809,3 +1809,16 @@ details.md-block.jump-hl { border-color: var(--marigold); box-shadow: 0 0 0 2px 
   .print-only { display: block; font-size: 8.5pt; color: #444; }
   body { background: #ffffff !important; }
 }
+
+/* Phase B: festival calendar + baby-name finder */
+.fest-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 0.6rem 0 1rem; }
+.fest-cell { min-height: 64px; border: 1px solid var(--border, #e3d9c2); border-radius: 8px; padding: 4px 5px; background: var(--surface, #fffdf6); overflow: hidden; }
+.fest-cell.fest-empty { border: none; background: transparent; }
+.fest-cell.fest-has { border-color: var(--gold, #C8921B); }
+.fest-cell.fest-major { background: var(--gold-soft, #fdf3d7); border-color: var(--accent, #B3261E); }
+.fest-day { display: block; font-weight: 600; font-size: 0.8rem; }
+.fest-tag { display: block; font-size: 0.62rem; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fest-entry { border-top: 1px solid var(--border, #e3d9c2); padding: 0.5rem 0 0.2rem; }
+.names-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0; }
+.names-controls input, .names-controls select { min-height: 40px; }
+@media (max-width: 480px) { .fest-cell { min-height: 52px; } .fest-tag { font-size: 0.55rem; } }

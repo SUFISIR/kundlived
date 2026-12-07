@@ -1129,3 +1129,81 @@ Node battery **2,696 checks, 0 failed** (i18n-coverage grew
 234 → 285 with the widened sweep); e2e **232/232**; benchmark
 **103/103**; oracle ladder **PASS**. SW cache bumped to
 `kundlived-v12-final-qa`.
+
+## Phase B — Completeness Pack 1 (festivals, names, rashifal depth, learn library)
+
+- **Festival / Vrat calendar (Daily view)** — new `js/festivals.js`
+  behind the `COMPUTE_FESTIVALS` worker job. A browsable month grid +
+  entry list for this year / next year, computed entirely from the
+  site's own panchanga engine for the Daily location. Lunar months
+  are built by splitting the year at Amavasya days and naming each
+  amanta month by the sankranti inside it (a month with no ingress is
+  Adhika Maas — 2026 correctly yields Adhika Jyeshtha, entry dated
+  17 May). Recurring vrats: Ekadashi (arunodaya-or-sunrise rule, so a
+  tithi that begins and ends between two sunrises is still listed —
+  this catches Yogini Ekadashi 11 Jul 2026), Purnima, Amavasya,
+  Pradosh (sunset Trayodashi), Sankashti (Krishna Chaturthi at
+  moonrise, computed with the engine's own rise_trans), Sankranti.
+  Named festivals are decided at their classical moments — pradosh
+  (Diwali, Dhanteras, Holika Dahan), nishita/midnight (Janmashtami,
+  Maha Shivaratri), madhyahna/midday (Ganesh Chaturthi, Ram Navami,
+  Nag Panchami), aparahna/afternoon (Dussehra), sunrise (Raksha
+  Bandhan, Guru Purnima, Karva Chauth, both Navratri starts, Hanuman
+  Jayanti) — first matching day only, each entry printing its rule,
+  its convention note where traditions differ, and a short original
+  "traditional account" for the top festivals. **Verification
+  sample (Hisar, 2026, cross-checked Dec 2026 against hindutone.com,
+  navagraha.app, sanatans.in, devdarsha.com, templetimings.in):**
+  Diwali 8 Nov, Dhanteras 6 Nov, Karva Chauth 29 Oct, Dussehra
+  20 Oct, Sharad Navratri 11 Oct, Ganesh Chaturthi 14 Sep,
+  Janmashtami 4 Sep, Maha Shivaratri 15 Feb, Raksha Bandhan 28 Aug,
+  Guru Purnima 29 Jul — all match. **Two findings, printed on the
+  entries rather than silently adjusted:** (1) Holika Dahan — the
+  pradosh-Purnima rule gives 2 Mar (colours 3 Mar); calendars that
+  additionally avoid Bhadra in the muhurta list 3 Mar / 4 Mar; both
+  conventions are stated in the entry's note. (2) Ram Navami — the
+  madhyahna rule gives 26 Mar; some calendars using the sunrise rule
+  list 27 Mar; the entry carries the note.
+- **Baby-name finder (Guides/Library)** — `js/names-data.js`: a
+  **starter collection of 186 names**, searchable and filterable by
+  pada syllable (all 108, grouped by nakshatra) and gender, each with
+  a conservative meaning and an origin tag. **Provenance decision:**
+  no openly-licensed dataset of Indian names WITH meanings could be
+  verified (the MIT/BSD PyPI packages carry names only; the large
+  name websites are unlicensed scraped compilations with mutually
+  conflicting meanings), so the set was written for KundliVed from
+  well-established Sanskrit glosses and is labelled on-page as a
+  starter collection that grows by verified additions only. 76 of
+  108 syllables have at least one name; the rest honestly return
+  "no name in the starter collection yet" rather than padding.
+- **Rashifal depth (Daily view)** — `js/rashifal-period.js` behind
+  `COMPUTE_RASHIFAL`: Weekly / Monthly / Yearly readings for all 12
+  Moon signs beside the existing Daily grid. Every card prints its
+  transit facts (Saturn/Jupiter/Rahu/Ketu sign + house at period
+  start, Sun's house, every slow-planet ingress with its bisected
+  date, the Moon's houses for the week / its sign-change count for
+  the month) and the text is assembled only from template themes
+  keyed to those actual houses — the suite proves the facts equal an
+  independent `transitRowsAt` recomputation and that all 12 texts
+  are pairwise distinct for a fixed week, month and year.
+- **Learn library +5 guides** — what-is-shadbala,
+  reading-north-indian-chart, ayanamsa-why-lahiri, nakshatra-basics,
+  vimshottari-dasha-basics: original pages in the existing guide
+  template, EN with Hindi summaries, in the sitemap, the Guides
+  list and the SW precache. Content stays inside what the site
+  already computes and teaches.
+- **Held for later Phase B packs (unchanged):** regional panchanga
+  bundle (Phase D), per-event muhurta finder pages beyond the
+  Batch-3 scanner, devotional lyrics library (copyright care),
+  book-style report format.
+- New suite `tests/verify-phaseB.mjs` (64 checks, wired into CI):
+  the published 2026 festival dates above are locked as assertions,
+  plus job parity for both new job types.
+
+### Totals after Phase B Pack 1
+
+Node battery **2,769 checks, 0 failed** (2,696 + verify-phaseB 64 +
+i18n-coverage 285 → 294); e2e **238/238**; benchmark **103/103**;
+oracle ladder **PASS** (worst body Mercury 0.00102°; the documented
+1900 Moon DE431-vs-DE440 note reproduced). SW cache bumped to
+`kundlived-v13-phaseB`.

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Is Shadbala? The Six Strengths of a Planet — KundliVed Guide</title>
+  <meta name="description" content="Shadbala is the classical six-fold strength score of a planet in Vedic astrology: positional, directional, temporal, aspectual, motion and natural strength, measured against BPHS minimums. How KundliVed computes it.">
+  <link rel="canonical" href="https://kundlived.pages.dev/guides/what-is-shadbala.html">
+  <link rel="icon" href="../icons/icon-192.png" type="image/png">
+  <style>
+    :root { --bg:#FBF5E6; --surface:#FFFDF6; --ink:#2A1B16; --muted:#6B5848; --accent:#B3261E; --gold:#C8921B; --border:#E3D5B8; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Source Sans 3", system-ui, sans-serif; line-height:1.65; }
+    .wrap { max-width:44rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+    .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+    .logo b { color:var(--accent); }
+    nav a { color:var(--accent); font-weight:600; text-decoration:none; }
+    h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.1rem; line-height:1.2; margin:.2rem 0 .6rem; }
+    h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.45rem; margin:1.8rem 0 .4rem; }
+    .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+    .muted { color:var(--muted); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:.7rem; padding:1rem 1.2rem; margin:1.4rem 0; }
+    .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+    footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+    footer a, .card a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="../index.html">Kundli<b>Ved</b></a>
+      <nav><a href="../index.html#top">Open the calculator →</a></nav>
+    </header>
+
+    <p class="kicker">KundliVed Guide</p>
+    <h1>What is Shadbala?</h1>
+    <p><strong>Shadbala</strong> — literally “six strengths” — is the classical system's way of answering a simple question: how strong is this planet in this chart? Instead of a vague impression, Brihat Parashara Hora Shastra scores every planet on six separate components and adds them into one total, measured in <em>rupas</em> (1 rupa = 60 shastiamsas, the smaller unit).</p>
+    <h2>The six components</h2>
+    <p><strong>1. Sthana Bala (positional)</strong> — strength from where the planet sits: its exaltation, its sign friendships, and its place in the divisional charts (this part is called Saptavargaja Bala). <strong>2. Dig Bala (directional)</strong> — each planet is strongest in one direction of the chart: Jupiter and Mercury in the 1st house, Moon and Venus in the 4th, Saturn in the 7th, Sun and Mars in the 10th. <strong>3. Kala Bala (temporal)</strong> — strength from time: day or night birth, the weekday lord, the hora (planetary hour), the lunar month and the year lord. <strong>4. Cheshta Bala (motional)</strong> — strength from a planet's apparent motion, especially its retrograde loops as seen from Earth. <strong>5. Naisargika Bala (natural)</strong> — a fixed ranking of brightness: Sun, Moon, Venus, Jupiter, Mercury, Mars, Saturn. <strong>6. Drik Bala (aspectual)</strong> — the net effect of the aspects a planet receives from benefics and malefics.</p>
+    <h2>The minimums matter more than the ranking</h2>
+    <p>Parashara sets a required minimum for each planet — Sun 5.0 rupas, Moon 6.0, Mars 5.0, Mercury 7.0, Jupiter 6.5, Venus 5.5, Saturn 5.0. A planet above its minimum is treated as capable of delivering its results; the only one below it is the chart's weak point, whatever its sign or house. That is why KundliVed's plain-language reading points to the weakest planet rather than the “best” one — and why the classical remedy it suggests (mantra, charity, fasting — never a purchasable stone) is keyed to that planet.</p>
+    <h2>How this site computes it</h2>
+    <p>KundliVed mirrors the PyJHora implementation of the BPHS formulas and cross-checks the totals in its public benchmark. Open any chart here and the Shadbala card shows every component, the total in rupas and shastiamsas, and the ratio against the planet's minimum — with the full working available under “Show Math &amp; Source”.</p>
+    <h2 lang="hi">हिंदी में सारांश</h2>
+    <p lang="hi">षड्बल ग्रह की छह प्रकार की शक्ति का शास्त्रीय माप है — स्थान, दिक्, काल, चेष्टा, नैसर्गिक और दृक् बल। हर ग्रह के लिए पराशर ने न्यूनतम रूपे तय किए हैं; जो ग्रह अपने न्यूनतम से नीचे हो, वही कुंडली का कमज़ोर बिंदु माना जाता है। इस साइट पर हर घटक और कुल योग, स्रोत सहित, खुला दिखता है।</p>
+    <div class="card">
+      <h2 style="margin-top:0">See it in your own chart</h2>
+      <p>Free, no sign-up, calculated in your browser — your birth details never leave your device.</p>
+      <a class="cta" href="../index.html#top">Generate your kundli</a>
+    </div>
+
+    <footer>
+      <p>More guides: <a href="how-to-read-your-chart.html">How to read your chart in 5 steps</a> · <a href="what-is-sade-sati.html">What is Sade Sati?</a> · <a href="why-numbers-differ.html">Why do other sites show different numbers?</a> · <a href="accuracy.html">Accuracy</a> · <a href="corrections.html">Corrections log</a></p>
+      <p>KundliVed — free, transparent Vedic astrology. For study and guidance only.</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -35,6 +35,8 @@ import { scanMuhurta } from "./muhurta-scan.js";
 import { gocharTriggers, lifetimeEclipseHits, ayanamsaExplorer, fixedStars, lifeMap, skyCalendar, declinations, masaPravesha, ephemerisCsv, sadeSatiLifetime } from "./phasea.js";
 import { solarReturnJd, chartAtJd, varshesha, muddaDasha, tithiPraveshaJd } from "./varshaphal.js";
 import { acgData, lifeWeather } from "./visuals.js";
+import { festivalCalendar } from "./festivals.js";
+import { periodRashifal } from "./rashifal-period.js";
 
 export const AYANAMSA_MODES = { raman: "SE_SIDM_RAMAN", kp: "SE_SIDM_KRISHNAMURTI", truechitra: "SE_SIDM_TRUE_CITRA" };
 export const AYANAMSA_LABELS_JOB = { raman: "Raman", kp: "KP (Krishnamurti)", truechitra: "True Chitra" };
@@ -297,6 +299,10 @@ export function createJobRunner(engine) {
         const prasnaChart = engine.computeChart(pInput);
         return { dp, gc, rf, timings, abhijit, bhadra, panchaka, rahitha, monthly, sankranti, eclipses, prasnaChart };
       }
+      case "COMPUTE_FESTIVALS":
+        return festivalCalendar(engine, payload.place, payload.year);
+      case "COMPUTE_RASHIFAL":
+        return periodRashifal(engine, payload.kind, payload.anchor, payload.tzOffsetMinutes);
       case "COMPUTE_ACG":
         return { data: acgData(engine, payload.chart) };
       case "COMPUTE_LIFEWEATHER":

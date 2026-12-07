@@ -36,6 +36,7 @@ import { compareWithApi, auditNoteText } from "./reconcile.js";
 import { loadProfiles, getActiveId, setActiveId, getActiveProfile, upsertProfile, deleteProfile, renameProfile, newProfileId } from "./profiles.js";
 import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, HI } from "./i18n.js";
 import { buildReading } from "./plainreading.js";
+import { BABY_NAMES, NAMES_SOURCE_NOTE } from "./names-data.js";
 import { computeLensFacts, buildLalKitabReading, buildNumerologyReading, buildSangam } from "./threelenses.js";
 import dashaNotes from "./dasha-notes.json" with { type: "json" };
 import remediesData from "./remedies.json" with { type: "json" };
@@ -2586,6 +2587,8 @@ async function renderDaily() {
     const rf = bundle.rf;
     $("rashifalGrid").innerHTML = rf.rows.map((r) => `<div class="rf-card"><b>${signName(SIGNS_SAFE(r.sign))}</b>${esc(r.text.replace(/^For .*? Moon sign: /, ""))}</div>`).join("");
     renderDailyPlus(bundle, place, y, mo, d, dp);
+    renderFestivals(place);
+    if (rfKind !== "daily") renderPeriodRashifal(place);
     status.textContent = "";
   } catch (err) {
     status.textContent = `Daily section failed: ${err.message}`;
@@ -2636,6 +2639,135 @@ function paintNowCards() {
   $("dailyRahuCard").innerHTML = `<p><strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong>${inRk ? ` · <strong>${hi ? "अभी चल रहा है" : "running now"}</strong>` : ""}</p><p class="note-text">${hi ? `परंपरागत रूप से नए कार्यों के आरंभ के लिए वर्जित। यमगण्ड ${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)} · गुलिक ${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}` : `Traditionally avoided for starting new ventures. Yamaganda ${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)} · Gulika ${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}`}</p>`;
 }
 setInterval(() => { if (lastDailyCtx) paintNowCards(); }, 60000);
+
+// ---------- Phase B: festival calendar, period rashifal, baby names ----------
+const MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const MONTHS_HI = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"];
+let festState = { yearOffset: 0, month: null, data: null, placeKey: "" };
+
+async function renderFestivals(place) {
+  const year = new Date().getFullYear() + festState.yearOffset;
+  const key = `${place.lat},${place.lon},${place.tzOffsetMinutes}|${year}`;
+  if (festState.placeKey !== key) {
+    festState.placeKey = key;
+    festState.data = await ephem.call("COMPUTE_FESTIVALS", { place, year });
+    const sel = $("festMonthSel");
+    sel.innerHTML = MONTHS_EN.map((m, i) => `<option value="${i}">${lang === "hi" ? MONTHS_HI[i] : m}</option>`).join("");
+    if (festState.month == null) festState.month = festState.yearOffset === 0 ? new Date().getMonth() : 0;
+    sel.value = String(festState.month);
+    $("festMath").innerHTML = lang === "hi"
+      ? `<p>हर तिथि इसी साइट के पंचांग इंजन से गिनी गई है: सूर्योदय की तिथि, और हर त्योहार के लिए उसका निर्णय-क्षण (संध्या, मध्याह्न, मध्यरात्रि, अपराह्ण)। अमांत मास-नामकरण: मास उस संक्रांति से नाम पाता है जो उसमें पड़ती है; बिना संक्रांति वाला मास अधिक मास होता है। एकादशी अरोणोदय या सूर्योदय पर देखी जाती है। जहाँ परम्पराएँ भिन्न हैं, अंतर नोट में लिखा है।</p>`
+      : `<p>Every date is computed by this site's own panchanga engine: the tithi at sunrise and, for each named festival, at its classical deciding moment (sunset, midday, midnight, afternoon). Amanta month naming: a lunar month takes the name of the solar ingress (sankranti) inside it; a month with no ingress is Adhika Maas. Ekadashi is read at arunodaya (pre-dawn) or sunrise. Where traditions differ, the difference is printed in the entry's note rather than hidden.</p>`;
+  }
+  paintFestivals();
+}
+
+function paintFestivals() {
+  const data = festState.data;
+  if (!data) return;
+  const hi = lang === "hi";
+  const month = festState.month ?? 0;
+  const prefix = `${data.year}-${String(month + 1).padStart(2, "0")}`;
+  const byDay = new Map();
+  for (const e of data.entries) {
+    if (!e.dateISO.startsWith(prefix)) continue;
+    const d = Number(e.dateISO.slice(8, 10));
+    if (!byDay.has(d)) byDay.set(d, []);
+    byDay.get(d).push(e);
+  }
+  const firstDow = new Date(Date.UTC(data.year, month, 1)).getUTCDay();
+  const daysInMonth = new Date(Date.UTC(data.year, month + 1, 0)).getUTCDate();
+  let cells = "";
+  for (let i = 0; i < firstDow; i++) cells += `<div class="fest-cell fest-empty"></div>`;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const es = byDay.get(d) || [];
+    const major = es.some((e) => e.kind === "festival");
+    cells += `<div class="fest-cell${major ? " fest-major" : ""}${es.length ? " fest-has" : ""}"><span class="fest-day">${d}</span>${es.slice(0, 2).map((e) => `<span class="fest-tag">${esc(e.name)}</span>`).join("")}${es.length > 2 ? `<span class="fest-tag">+${es.length - 2}</span>` : ""}</div>`;
+  }
+  $("festGrid").innerHTML = cells;
+  const list = [...byDay.entries()].sort((a, b) => a[0] - b[0]);
+  $("festList").innerHTML = list.length ? list.map(([d, es]) => es.map((e) => `
+    <div class="fest-entry">
+      <p><strong>${d} ${hi ? MONTHS_HI[month] : MONTHS_EN[month]} ${data.year}</strong> — <strong>${esc(e.name)}</strong>${e.tithiLabel ? ` · ${esc(e.tithiLabel)}` : ""}</p>
+      <p class="note-text">${hi ? "नियम" : "Rule"}: ${esc(e.rule)}</p>
+      ${e.note ? `<p class="note-text">${esc(e.note)}</p>` : ""}
+      ${e.katha ? `<p class="note-text">${esc(e.katha)}</p>` : ""}
+    </div>`).join("")).join("") : `<p class="note-text">${hi ? "इस महीने कोई प्रविष्टि नहीं।" : "No entries this month."}</p>`;
+}
+
+let rfKind = "daily";
+async function renderPeriodRashifal(place) {
+  const box = $("rashifalPeriod");
+  if (!box || rfKind === "daily") return;
+  const { y, mo, d } = lastDailyCtx || (() => { const n = new Date(); return { y: n.getFullYear(), mo: n.getMonth() + 1, d: n.getDate() }; })();
+  const hi = lang === "hi";
+  box.innerHTML = `<p class="note-text">${hi ? "गोचर गणना हो रही है…" : "Computing transits…"}</p>`;
+  const data = await ephem.call("COMPUTE_RASHIFAL", { kind: rfKind, anchor: { y, m: mo, d }, tzOffsetMinutes: place.tzOffsetMinutes });
+  const ord = (h) => (hi ? `${h}वाँ भाव` : `${ordinal(h)} house`);
+  box.innerHTML = `<p class="note-text"><strong>${esc(data.label)}</strong> · ${data.startISO} – ${data.endISO} · ${hi ? "इस अवधि में प्रवेश" : "ingresses in period"}: ${data.ingressCount}</p><div class="rashifal-grid">` +
+    data.rows.map((r) => {
+      const f = r.facts;
+      const lines = [
+        ...f.slow.map((g) => `${hi ? (PLANETS_HI[g.planet] || g.planet) : g.planet}: ${signName(SIGNS.indexOf(g.signName))} — ${ord(g.house)}`),
+        `${hi ? "सूर्य" : "Sun"}: ${ord(f.sunHouse)}`,
+        ...f.ingresses.map((g) => `${hi ? (PLANETS_HI[g.planet] || g.planet) : g.planet} → ${signName(g.toSign)} (${ord(g.house)}) · ${g.dateISO}`),
+        ...(f.moonHouses && f.moonHouses.length ? [`${hi ? "चंद्र भाव" : "Moon houses"}: ${f.moonHouses.join(", ")}`] : []),
+        ...(f.moonIngressCount ? [`${hi ? "महीने में चंद्र प्रवेश" : "Moon sign changes this month"}: ${f.moonIngressCount}`] : []),
+      ];
+      return `<div class="card rashifal-card"><h4>${signName(SIGNS.indexOf(r.sign))}</h4><p class="note-text">${lines.map(esc).join("<br>")}</p><p>${esc(r.text)}</p></div>`;
+    }).join("") + `</div>`;
+}
+
+const RF_BTNS = { daily: "rfBtnDaily", weekly: "rfBtnWeekly", monthly: "rfBtnMonthly", yearly: "rfBtnYearly" };
+for (const [kind, id] of Object.entries(RF_BTNS)) {
+  $(id)?.addEventListener("click", () => {
+    rfKind = kind;
+    for (const [k2, id2] of Object.entries(RF_BTNS)) $(id2)?.setAttribute("aria-pressed", String(k2 === kind));
+    $("rashifalGrid").style.display = kind === "daily" ? "" : "none";
+    $("rashifalPeriod").style.display = kind === "daily" ? "none" : "";
+    if (kind !== "daily" && lastDailyCtx) renderPeriodRashifal(lastDailyCtx.place);
+  });
+}
+$("festYearBtn0")?.addEventListener("click", () => { festState.yearOffset = 0; festState.month = null; festState.placeKey = ""; $("festYearBtn0").setAttribute("aria-pressed", "true"); $("festYearBtn1").setAttribute("aria-pressed", "false"); if (lastDailyCtx) renderFestivals(lastDailyCtx.place); });
+$("festYearBtn1")?.addEventListener("click", () => { festState.yearOffset = 1; festState.month = null; festState.placeKey = ""; $("festYearBtn0").setAttribute("aria-pressed", "false"); $("festYearBtn1").setAttribute("aria-pressed", "true"); if (lastDailyCtx) renderFestivals(lastDailyCtx.place); });
+$("festMonthSel")?.addEventListener("change", (e) => { festState.month = Number(e.target.value); paintFestivals(); });
+
+function paintNamesControls() {
+  const hi = lang === "hi";
+  const sylSel = $("nameSylSel");
+  const keepSyl = sylSel.value;
+  sylSel.innerHTML = `<option value="">${hi ? "सभी अक्षर" : "All syllables"}</option>` + NAKSHATRAS.map((nk, i) =>
+    `<optgroup label="${esc(hi ? NAKSHATRAS_HI[i] : nk)}">${PADA_SYLLABLES[i].map((s, p) => `<option value="${esc(s)}">${esc(s)} — ${esc(hi ? NAKSHATRAS_HI[i] : nk)} ${hi ? "पाद" : "pada"} ${p + 1}</option>`).join("")}</optgroup>`).join("");
+  sylSel.value = keepSyl;
+  const gSel = $("nameGenderSel");
+  const keepG = gSel.value;
+  gSel.innerHTML = `<option value="">${hi ? "सभी" : "All"}</option><option value="m">${hi ? "लड़का" : "Boy"}</option><option value="f">${hi ? "लड़की" : "Girl"}</option><option value="u">${hi ? "कोई भी" : "Either"}</option>`;
+  gSel.value = keepG;
+  $("nameSearch").placeholder = hi ? "नाम खोजें…" : "Search a name…";
+  $("namesSource").textContent = NAMES_SOURCE_NOTE;
+}
+function paintNames() {
+  const hi = lang === "hi";
+  const q = $("nameSearch").value.trim().toLowerCase();
+  const syl = $("nameSylSel").value;
+  const g = $("nameGenderSel").value;
+  const rows = BABY_NAMES.filter((e) => (!q || e.n.toLowerCase().includes(q)) && (!syl || e.syl === syl) && (!g || e.g === g));
+  $("namesResults").innerHTML = rows.length
+    ? `<p class="note-text">${rows.length} ${hi ? "नाम" : "names"}</p><div class="table-scroll"><table class="kv-table"><thead><tr><th>${hi ? "नाम" : "Name"}</th><th>${hi ? "अर्थ" : "Meaning"}</th><th>${hi ? "मूल" : "Origin"}</th><th>${hi ? "अक्षर" : "Syllable"}</th><th></th></tr></thead><tbody>` +
+      rows.map((e) => `<tr><td><strong>${esc(e.n)}</strong></td><td>${esc(e.meaning)}</td><td>${esc(e.lang)}</td><td>${esc(e.syl)}</td><td>${e.g === "m" ? (hi ? "लड़का" : "Boy") : e.g === "f" ? (hi ? "लड़की" : "Girl") : (hi ? "कोई भी" : "Either")}</td></tr>`).join("") +
+      `</tbody></table></div>`
+    : `<p class="note-text">${hi ? "इस अक्षर के लिए अभी संग्रह में कोई नाम नहीं है — संग्रह सत्यापित नामों से ही बढ़ता है।" : "No name in the starter collection for this selection yet — the collection grows by verified additions only."}</p>`;
+}
+paintNamesControls();
+paintNames();
+$("nameSearch")?.addEventListener("input", paintNames);
+$("nameSylSel")?.addEventListener("change", paintNames);
+$("nameGenderSel")?.addEventListener("change", paintNames);
+$("langToggle")?.addEventListener("click", () => {
+  paintNamesControls(); paintNames();
+  if (festState.data) { festState.placeKey = ""; if (lastDailyCtx) renderFestivals(lastDailyCtx.place); }
+  if (rfKind !== "daily" && lastDailyCtx) renderPeriodRashifal(lastDailyCtx.place);
+});
 
 function renderDailyPlus(bundle, place, y, mo, d, dp) {
   const hi = lang === "hi";

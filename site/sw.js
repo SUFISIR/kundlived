@@ -9,7 +9,7 @@
 // cache on first fetch, so after the first load the whole site —
 // engine included — works fully offline.
 // Birth data is never sent anywhere by the app itself.
-const CACHE = "kundlived-v12-final-qa";
+const CACHE = "kundlived-v13-phaseB";
 const SHELL = [
   "./",
   "./index.html",
@@ -41,6 +41,9 @@ const SHELL = [
   "./js/matching.js",
   "./js/matchdeep.js",
   "./js/muhurta-scan.js",
+  "./js/names-data.js",
+  "./js/rashifal-period.js",
+  "./js/festivals.js",
   "./js/numerology.js",
   "./js/phasea.js",
   "./js/places.js",
@@ -61,6 +64,11 @@ const SHELL = [
   "./guides/how-to-read-your-chart.html",
   "./guides/what-is-sade-sati.html",
   "./guides/why-numbers-differ.html",
+  "./guides/what-is-shadbala.html",
+  "./guides/reading-north-indian-chart.html",
+  "./guides/ayanamsa-why-lahiri.html",
+  "./guides/nakshatra-basics.html",
+  "./guides/vimshottari-dasha-basics.html",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
