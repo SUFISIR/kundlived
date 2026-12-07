@@ -42,7 +42,8 @@ jobs:
                    verify-stageI verify-stageJ \
                    verify-benchmark verify-btr verify-tz verify-review2 \
                    verify-plain verify-sangam verify-profiles i18n-coverage \
-                   verify-phaseA verify-kp249 verify-yogas; do
+                   verify-phaseA verify-kp249 verify-yogas \
+                   verify-worker verify-themes; do
             echo "=== $t ==="
             node "tests/$t.mjs"
           done

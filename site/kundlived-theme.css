@@ -1,8 +1,11 @@
 /* KundliVed theme: Parchment and kumkum
    Load this AFTER your existing stylesheet:
    <link rel="stylesheet" href="/kundlived-theme.css">
-   Light by default. Dark follows the device, or force it with
-   <html data-theme="dark"> or <html data-theme="light">. */
+   Four modes via data-theme on <html> (Batch 1): no attribute =
+   Auto (follows the device); "paper" = Parchment & Kumkum (the brand
+   default, also the no-attribute light appearance); "light" = clean
+   bright slate; "dark" = deep observatory. Print always renders the
+   paper palette. */
 
 :root {
   --bg: #FBF5E6;
@@ -26,7 +29,7 @@
   --chart-line: #2A1B16;
   --chart-house: #FFFFFF;
   --chart-planet: #B3261E;
-  --chart-asc: #C8921B;
+  --chart-asc: #8A5F0E;
   --radius: 10px;
   --radius-lg: 14px;
   --font-body: "Source Sans 3", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -35,57 +38,113 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #1E1511;
-    --surface: #2A1D17;
-    --surface-2: #35261E;
-    --text: #F5EBDD;
-    --text-muted: #BBA791;
-    --border: #4A3A30;
+  :root:not([data-theme]) {
+    --bg: #0B0A14;
+    --surface: #131122;
+    --surface-2: #1B1830;
+    --text: #F4F3F8;
+    --text-muted: #A8A4C4;
+    --border: #2A2750;
     --accent: #E0594F;
     --accent-hover: #EC766D;
-    --on-accent: #1E1511;
-    --gold: #E3B04B;
-    --gold-soft: #3F3018;
-    --focus: #E3B04B;
+    --on-accent: #1B1830;
+    --gold: #F5B942;
+    --gold-soft: #2A2118;
+    --focus: #F5B942;
     --good: #8CCB95;
-    --good-bg: #213A27;
+    --good-bg: #1D3325;
     --warn: #E8C16A;
-    --warn-bg: #3F3018;
+    --warn-bg: #33270F;
     --bad: #F0958E;
-    --bad-bg: #44211E;
-    --chart-line: #F5EBDD;
-    --chart-house: #2A1D17;
+    --bad-bg: #3A1D1A;
+    --chart-line: #F4F3F8;
+    --chart-house: #131122;
     --chart-planet: #E0594F;
-    --chart-asc: #C8921B;
+    --chart-asc: #F5B942;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #1E1511;
-  --surface: #2A1D17;
-  --surface-2: #35261E;
-  --text: #F5EBDD;
-  --text-muted: #BBA791;
-  --border: #4A3A30;
+  --bg: #0B0A14;
+  --surface: #131122;
+  --surface-2: #1B1830;
+  --text: #F4F3F8;
+  --text-muted: #A8A4C4;
+  --border: #2A2750;
   --accent: #E0594F;
   --accent-hover: #EC766D;
-  --on-accent: #1E1511;
-  --gold: #E3B04B;
-  --gold-soft: #3F3018;
-  --focus: #E3B04B;
+  --on-accent: #1B1830;
+  --gold: #F5B942;
+  --gold-soft: #2A2118;
+  --focus: #F5B942;
   --good: #8CCB95;
-  --good-bg: #213A27;
+  --good-bg: #1D3325;
   --warn: #E8C16A;
-  --warn-bg: #3F3018;
+  --warn-bg: #33270F;
   --bad: #F0958E;
-  --bad-bg: #44211E;
-  --chart-line: #F5EBDD;
-  --chart-house: #2A1D17;
+  --bad-bg: #3A1D1A;
+  --chart-line: #F4F3F8;
+  --chart-house: #131122;
   --chart-planet: #E0594F;
-  --chart-asc: #C8921B;
+  --chart-asc: #F5B942;
   color-scheme: dark;
+}
+
+/* Batch 1: explicit Paper — the Parchment & Kumkum identity, pinned
+   regardless of the device preference (same values as the base). */
+:root[data-theme="paper"] {
+  --bg: #FBF5E6;
+  --surface: #FFFFFF;
+  --surface-2: #F3E9D0;
+  --text: #2A1B16;
+  --text-muted: #6B5848;
+  --border: #E4D6B4;
+  --accent: #B3261E;
+  --accent-hover: #8F1D17;
+  --on-accent: #FFFFFF;
+  --gold: #C8921B;
+  --gold-soft: #F6E7BF;
+  --focus: #C8921B;
+  --good: #2F6B3A;
+  --good-bg: #E3F0DF;
+  --warn: #8A5A00;
+  --warn-bg: #FAEBC8;
+  --bad: #A32D2D;
+  --bad-bg: #F9E1DE;
+  --chart-line: #2A1B16;
+  --chart-house: #FFFFFF;
+  --chart-planet: #B3261E;
+  --chart-asc: #8A5F0E;
+  color-scheme: light;
+}
+
+/* Batch 1: explicit Light — clean bright slate; the kumkum accent and
+   a deep amber gold survive from the brand palette. */
+:root[data-theme="light"] {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-2: #EEF2F6;
+  --text: #0F172A;
+  --text-muted: #5B6B82;
+  --border: #D8E0EA;
+  --accent: #B3261E;
+  --accent-hover: #8F1D17;
+  --on-accent: #FFFFFF;
+  --gold: #B45309;
+  --gold-soft: #FDF0DC;
+  --focus: #B45309;
+  --good: #2F6B3A;
+  --good-bg: #E3F0DF;
+  --warn: #8A5A00;
+  --warn-bg: #FAEBC8;
+  --bad: #A32D2D;
+  --bad-bg: #F9E1DE;
+  --chart-line: #0F172A;
+  --chart-house: #FFFFFF;
+  --chart-planet: #B3261E;
+  --chart-asc: #B45309;
+  color-scheme: light;
 }
 
 html { scroll-behavior: smooth; }
@@ -164,20 +223,27 @@ footer { color: var(--text-muted); border-top: 1px solid var(--border); }
   --map-label: #6B5848;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --map-bg: #35261E;
-    --map-grid: #4A3A30;
-    --map-coast: #2A1D17;
-    --map-line: #BBA791;
-    --map-label: #BBA791;
+  :root:not([data-theme]) {
+    --map-bg: #131122;
+    --map-grid: #2A2750;
+    --map-coast: #1B1830;
+    --map-line: #6E6AA8;
+    --map-label: #A8A4C4;
   }
 }
 :root[data-theme="dark"] {
-  --map-bg: #35261E;
-  --map-grid: #4A3A30;
-  --map-coast: #2A1D17;
-  --map-line: #BBA791;
-  --map-label: #BBA791;
+  --map-bg: #131122;
+  --map-grid: #2A2750;
+  --map-coast: #1B1830;
+  --map-line: #6E6AA8;
+  --map-label: #A8A4C4;
+}
+:root[data-theme="light"] {
+  --map-bg: #EEF2F6;
+  --map-grid: #D8E0EA;
+  --map-coast: #E2E8F0;
+  --map-line: #94A3B8;
+  --map-label: #5B6B82;
 }
 
 /* Bridge rules (owner's consolidated spec): translucent header,
@@ -324,7 +390,7 @@ section[id], .acc-item { scroll-margin-top: 96px; }
 /* Print: always the light palette, whatever the screen theme is, so
    the chart prints dark-on-light and readable. */
 @media print {
-  :root, :root[data-theme="dark"] {
+  :root, :root[data-theme="paper"], :root[data-theme="light"], :root[data-theme="dark"] {
     --bg: #FFFFFF;
     --surface: #FFFFFF;
     --surface-2: #F7F1E0;
@@ -373,9 +439,9 @@ section[id], .acc-item { scroll-margin-top: 96px; }
 .logo span { opacity: 1; }
 .coord-pill { background: var(--gold-soft); border-color: var(--border); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .logo span,
-  :root:not([data-theme="light"]) h1 em,
-  :root:not([data-theme="light"]) .coord-pill { color: var(--gold); }
+  :root:not([data-theme]) .logo span,
+  :root:not([data-theme]) h1 em,
+  :root:not([data-theme]) .coord-pill { color: var(--gold); }
 }
 :root[data-theme="dark"] .logo span,
 :root[data-theme="dark"] h1 em,

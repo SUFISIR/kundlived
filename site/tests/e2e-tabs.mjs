@@ -569,12 +569,23 @@ try {
   log("theme: cosmos layer neutralized", (await ev(`getComputedStyle(document.querySelector('.cosmos-bg')).backgroundImage`)) === "none");
   log("theme: chart planet glyphs use the kumkum chart token (light)",
     (await ev(`getComputedStyle(document.querySelector('#chartHolder .chart-planet')).fill`)) === "rgb(179, 38, 30)");
-  await click("#themeToggle"); // Auto -> Light
+  await click("#themeToggle"); // Auto -> Paper
+  log("theme: Paper mode pins the parchment identity + label",
+    (await ev(`document.documentElement.dataset.theme`)) === "paper" &&
+    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(251, 245, 230)" &&
+    (await ev(`getComputedStyle(document.querySelector('.panel')).backgroundColor`)) === "rgb(255, 255, 255)" &&
+    (await ev(`document.getElementById('themeToggle').textContent`)).includes("Paper"));
+  await click("#themeToggle"); // Paper -> Light
+  log("theme: Light mode is the clean slate palette + label",
+    (await ev(`document.documentElement.dataset.theme`)) === "light" &&
+    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(248, 250, 252)" &&
+    (await ev(`getComputedStyle(document.querySelector('.panel')).backgroundColor`)) === "rgb(255, 255, 255)" &&
+    (await ev(`document.getElementById('themeToggle').textContent`)).includes("Light"));
   await click("#themeToggle"); // Light -> Dark
-  await waitFor(`getComputedStyle(document.body).backgroundColor === 'rgb(30, 21, 17)'`, 5000, "dark body bg");
+  await waitFor(`getComputedStyle(document.body).backgroundColor === 'rgb(11, 10, 20)'`, 5000, "dark body bg");
   log("theme: toggle to Dark applies the dark palette + label", (await ev(`document.getElementById('themeToggle').textContent`)).includes("Dark"));
-  log("theme: dark panels use the dark surface (no purple remnant)",
-    (await ev(`getComputedStyle(document.querySelector('.panel')).backgroundColor`)) === "rgb(42, 29, 23)");
+  log("theme: dark panels use the observatory surface",
+    (await ev(`getComputedStyle(document.querySelector('.panel')).backgroundColor`)) === "rgb(19, 17, 34)");
   log("theme: chart planet glyphs use the dark chart token",
     (await ev(`getComputedStyle(document.querySelector('#chartHolder .chart-planet')).fill`)) === "rgb(224, 89, 79)");
   await send("Page.reload");
@@ -582,12 +593,13 @@ try {
   await waitFor("document.getElementById('result').classList.contains('on')", 60000, "chart after theme reload");
   log("theme: Dark choice persists across reload",
     (await ev(`document.documentElement.dataset.theme`)) === "dark" &&
-    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(30, 21, 17)");
+    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(11, 10, 20)");
   await click("#themeToggle"); // Dark -> Auto
-  await click("#themeToggle"); // Auto -> Light
-  log("theme: cycling back to Light restores parchment",
-    (await ev(`document.documentElement.dataset.theme`)) === "light" &&
+  await click("#themeToggle"); // Auto -> Paper
+  log("theme: cycling back to Paper restores parchment",
+    (await ev(`document.documentElement.dataset.theme`)) === "paper" &&
     (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(251, 245, 230)");
+  // (Paper is the light screen theme the print check below starts from.)
   await send("Emulation.setEmulatedMedia", { media: "print" });
   log("theme: print forces the light palette even from a light screen theme",
     (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(255, 255, 255)");
@@ -704,12 +716,13 @@ try {
   // in between.
   log("390px: plain reading starts within ~1 viewport of the result opening (profile card + tab bar from the Folio shell sit above it); D1 chart follows it directly",
     await ev(`(() => { const y = (el) => el.getBoundingClientRect().top + scrollY; const r = y(document.getElementById('result')); const p = document.getElementById('plainSection'); const c = y(document.querySelector('#chartHolder')); return (y(p) - r) / innerHeight <= 1.2 && c >= y(p) && (c - (y(p) + p.getBoundingClientRect().height)) / innerHeight <= 0.6; })()`));
+  await click("#themeToggle"); // Paper -> Light
   await click("#themeToggle"); // Light -> Dark
-  await waitFor(`getComputedStyle(document.body).backgroundColor === 'rgb(30, 21, 17)'`, 5000, "390 dark bg");
+  await waitFor(`getComputedStyle(document.body).backgroundColor === 'rgb(11, 10, 20)'`, 5000, "390 dark bg");
   log("390px: dark palette applies + still no overflow",
     (await ev(`document.documentElement.scrollWidth`)) <= 390);
   await click("#themeToggle"); // Dark -> Auto
-  await click("#themeToggle"); // Auto -> Light (leave the profile tidy)
+  await click("#themeToggle"); // Auto -> Paper (leave the profile tidy)
 
   // ---------- G3. Urgent theme fixes: autocomplete + checkbox + navy sweep ----------
   await click('[data-view="calculator"]');
@@ -733,14 +746,15 @@ try {
   await click('[data-view="method"]');
   log("light theme: no old-navy background on the Method view", (await navySweep()).length === 0);
   await click('[data-view="calculator"]');
+  await click("#themeToggle"); // Paper -> Light
   await click("#themeToggle"); // Light -> Dark
-  await waitFor(`getComputedStyle(document.body).backgroundColor === 'rgb(30, 21, 17)'`, 5000, "G3 dark bg");
+  await waitFor(`getComputedStyle(document.body).backgroundColor === 'rgb(11, 10, 20)'`, 5000, "G3 dark bg");
   await ev(`(() => { const i = document.getElementById('placeInput'); i.value = 'His'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
   await waitFor(`document.getElementById('cityList').classList.contains('open')`, 5000, "place dropdown open (dark)");
   log("390px dark: place dropdown uses the dark theme surface + text colours",
-    await ev(`(() => { const l = document.getElementById('cityList'); const li = l.querySelector('li'); return getComputedStyle(l).backgroundColor === 'rgb(42, 29, 23)' && getComputedStyle(li).color === 'rgb(245, 235, 221)'; })()`));
+    await ev(`(() => { const l = document.getElementById('cityList'); const li = l.querySelector('li'); return getComputedStyle(l).backgroundColor === 'rgb(19, 17, 34)' && getComputedStyle(li).color === 'rgb(244, 243, 248)'; })()`));
   await click("#themeToggle"); // Dark -> Auto
-  await click("#themeToggle"); // Auto -> Light
+  await click("#themeToggle"); // Auto -> Paper
 
   // ---------- G4. Gemini-review fix round ----------
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
@@ -932,6 +946,44 @@ try {
   const modPass = (modOut.match(/^PASS/gm) || []).length;
   const modFail = (modOut.match(/^FAIL/gm) || []).length;
   log("module harness (browser-check.html) all pass", modFail === 0 && modPass >= 12, `${modPass} pass / ${modFail} fail`);
+
+  // ---------- I. Batch 1: Web Worker, fallback, PWA, theme modes ----------
+  await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+  await nav(base + "/");
+  await appReady();
+  await click("#loadSampleBtn");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "batch1 worker-mode chart");
+  log("batch 1: ephemeris runs in the Web Worker (mode=worker); the golden chart renders through it",
+    (await ev(`window.kundliEphem && window.kundliEphem.mode`)) === "worker" &&
+    (await ev(`document.getElementById('statLagna').textContent`)).includes("Libra"));
+  log("batch 1: service worker registered; manifest complete (name + maskable icon)",
+    await ev(`(async () => { const reg = await navigator.serviceWorker.getRegistration(); const man = await (await fetch('manifest.webmanifest')).json(); return !!reg && man.name.includes('KundliVed') && man.icons.some((i) => (i.purpose || '').includes('maskable')); })()`));
+  await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  for (const mode of ["paper", "light", "dark"]) {
+    await ev(`document.documentElement.dataset.theme = '${mode}'; localStorage.setItem('kv-theme', '${mode}');`);
+    await new Promise((r) => setTimeout(r, 250));
+    log(`batch 1: ${mode} mode at 390px — header stays 56px single-row, no horizontal overflow`,
+      await ev(`(() => { const h = document.querySelector('.site-header').getBoundingClientRect(); return h.height === 56 && document.documentElement.scrollWidth <= 390; })()`));
+  }
+  await ev(`delete document.documentElement.dataset.theme; localStorage.removeItem('kv-theme');`);
+  await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+  // Fallback: make Worker unavailable before the app loads — the same
+  // job code must compute in-page, with the same golden result and no
+  // error surface.
+  const inj = await send("Page.addScriptToEvaluateOnNewDocument", { source: "Object.defineProperty(window, 'Worker', { value: undefined, configurable: true });" });
+  await nav(base + "/");
+  await appReady();
+  await click("#loadSampleBtn");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "batch1 fallback chart");
+  log("batch 1: Workers blocked → in-page fallback (mode=local) renders the same golden chart",
+    (await ev(`window.kundliEphem && window.kundliEphem.mode`)) === "local" &&
+    (await ev(`document.getElementById('statLagna').textContent`)).includes("Libra") &&
+    (await ev(`document.getElementById('formStatus').textContent`)).includes("Sample birth data calculated"));
+  await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: inj.identifier });
+  await nav(base + "/");
+  await appReady();
+  log("batch 1: worker mode restored after the fallback probe",
+    (await ev(`window.kundliEphem && window.kundliEphem.mode`)) === "worker");
 
   log("zero page errors across the whole run", exceptions.length === 0, exceptions.slice(0, 2).join(" | "));
 } catch (e) {

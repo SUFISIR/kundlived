@@ -122,6 +122,36 @@ export function karanaOf(elongation) {
 }
 
 /**
+ * Pure-JS mirror of swe.revjul(jd, SE_GREG_CAL) — Julian Day (UT) to
+ * { year, month, day, hour } in the Gregorian calendar (Richards'
+ * algorithm). Exists so display code can format JDs without holding a
+ * Swiss Ephemeris handle (Batch 1: the engine lives in a Web Worker).
+ * Parity with swe.revjul is asserted over 1900–2100 in
+ * tests/verify-worker.mjs; the UI only formats modern-era JDs with it.
+ * (Swiss itself applies the Julian calendar before the 1582 cutover
+ * even under SE_GREG_CAL; no UI surface formats such JDs.)
+ */
+export function revjulCalc(jd) {
+  const jdHalf = jd + 0.5;
+  let z = Math.floor(jdHalf);
+  const f = jdHalf - z;
+  let a = z;
+  if (z >= 2299161) {
+    const alpha = Math.floor((z - 1867216.25) / 36524.25);
+    a = z + 1 + alpha - Math.floor(alpha / 4);
+  }
+  const b = a + 1524;
+  const c = Math.floor((b - 122.1) / 365.25);
+  const d = Math.floor(365.25 * c);
+  const e = Math.floor((b - d) / 30.6001);
+  const dayFloat = b - d - Math.floor(30.6001 * e) + f;
+  const month = e < 14 ? e - 1 : e - 13;
+  const year = month > 2 ? c - 4716 : c - 4715;
+  const day = Math.floor(dayFloat);
+  return { year, month, day, hour: (dayFloat - day) * 24 };
+}
+
+/**
  * Create the calculation engine (loads the WASM ephemeris once).
  * @returns {Promise<{computeChart: Function, swe: object}>}
  */

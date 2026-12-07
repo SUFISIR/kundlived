@@ -696,3 +696,107 @@ SW cache: `kundlived-v8-phaseA-folio`. Payload (all files under site/
 excl. tests/, like-for-like vs Round 1): 3,841,447 → 3,950,431 bytes
 (**+108,984, +2.8%** — phasea.js, kp249.js, yogas-eval.js, yogas.json
 plus app/index/CSS growth; no new WASM or data files).
+
+---
+
+## Batch 1 — Performance, Offline PWA & Themes (2026-12-06)
+
+Owner's batch queue, Batch 1 of 3 (each batch starts only after the
+previous verifies). Final regression: **Node battery 2,382 checks,
+0 failed** (the Round-2 total 2,242 unchanged + verify-worker 46 +
+verify-themes 94); **e2e 207/207**; benchmark 103/103 (also through
+the worker path); oracle ladder PASS locally and in CI (worst body
+Mercury 0.00102°; the 1900 Moon DE431-vs-DE440 25.4″ note reproduced).
+SW cache: `kundlived-v9-worker-themes`. Payload (site/ excl. tests/):
+3,950,431 → 3,982,622 bytes (**+32,191, +0.8%** — the three new
+ephemeris modules ≈ 23 KB + theme CSS growth).
+
+### 1. Web Worker — DONE
+
+One job-runner module, two threads: `js/ephemeris-jobs.js` exports
+`createJobRunner(engine)`; `js/ephemeris.worker.js` (module worker)
+and the in-page fallback run the IDENTICAL code, so worker results
+cannot drift from fallback results. Protocol is the owner's
+`{id, type, payload}` → `{id, ok, result|error}`; the worker posts
+`{type:"READY", ok}` after the engine initialises.
+`js/ephemeris-client.js` exposes `ephem.call(type, payload)` +
+`ephem.ready` + `ephem.mode` ("worker" | "local" | "starting",
+mirrored to `window.kundliEphem` for tests). READY timeout 20 s,
+per-call timeout 180 s; a failed worker call retries once in-page;
+console notes only — no error UI ever. Job types cover every engine
+computation: COMPUTE_CHART / _CORE / _PREVIEW, COMPUTE_DASHAS,
+COMPUTE_DEEP, COMPUTE_PHASEA, COMPUTE_TRIGGERS, COMPUTE_SKYCAL,
+COMPUTE_MASA, COMPUTE_EPHEMERIS_CSV, COMPUTE_VARSHAPHAL,
+COMPUTE_SENSITIVITY, COMPUTE_BTR, COMPUTE_SADE_SATI,
+COMPUTE_RULING, COMPUTE_PRATYANTARS, COMPUTE_GOCHAR, COMPUTE_DAILY,
+COMPUTE_MONTHLY, COMPUTE_ACG, COMPUTE_LIFEWEATHER. SCAN_MUHURTA is
+reserved in the protocol and returns a clean "not implemented yet —
+arrives with Batch 3" error; unknown types likewise.
+`buildVimshottari` / `shiftChart` / `applyAyanamsa` moved verbatim
+from app.js into the jobs module (single implementation, both
+threads). kundli.js gained a pure-JS `revjulCalc` (Richards'
+algorithm) so date formatting needs no engine handle on the main
+thread; parity vs swe.revjul asserted 1900–2100.
+Honest split: in worker mode EVERY swisseph-wasm call happens in the
+worker; the main thread only transforms plain data (pure modules —
+features, kp249, yogas-eval, lalkitab, matching, plain reading,
+charts, profiles, tz, places — were always pure and stay put).
+Parity evidence: `tests/verify-worker.mjs` (46 checks) — COMPUTE_CHART
+deep-equality vs direct module calls after structured clone, all 103
+benchmark cases through the job path, bundle-shape assertions for
+every fan-out job. The shape assertions caught two real bugs before
+any user saw them: the Kalachakra bundle shape (job returns a plain
+array; the renderer had been written against `.rows`) and a wrapped
+COMPUTE_SKYCAL result.
+Slider decision: the ±30 min sensitivity previews paint
+SYNCHRONOUSLY from a per-generate cache — COMPUTE_SENSITIVITY also
+returns 61 pre-computed previews (offsets −30…+30, same worker code,
+parity-proven). A worker round-trip measured ~25 ms in-browser but
+still lost immediate-read races and cannot paint synchronously;
+running a second engine instance on the main thread was rejected
+(double WASM memory, drift risk). Cache misses fall back to the
+COMPUTE_PREVIEW job behind a latest-wins sequence guard.
+Determinism fix the migration exposed: a generate still in flight
+when the user navigates (e.g. opens Matching) no longer yanks the
+view back on completion — renderAll switches views only when the
+user is still where that generate started. The "Preparing the
+ephemeris…" status behaviour is preserved (hidden once the runner
+is ready; in local mode only after a probe job succeeds, else the
+existing EN/HI failure text shows).
+
+### 2. PWA — verified + strengthened (strategy untouched)
+
+The v8 strategy is unchanged: network-first HTML/CSS/JS (200-check
+before cache.put), cache-first for /lib/swisseph/, cross-origin
+requests never intercepted, skipWaiting + clients.claim. Gaps fixed:
+manifest gained `"id": "./"` and a maskable entry for icon-512 (the
+icon is full-bleed — corners are the deep-space background colour —
+so it is maskable-safe as shipped); the SHELL precache grew from 7
+to 46 entries (every first-party JS module incl. the worker trio,
+the js/*.json data files, yogas.json, all five guides, both icons —
+each path existence-verified), so a cold offline load now serves
+the whole app, not just the shell page. Registration stays clean;
+the e2e asserts registration + manifest completeness and zero
+failed requests.
+
+### 3. Themes — 3 explicit modes + Auto
+
+`data-theme` on <html>, chosen in the Export ▾ menu's existing Theme
+control; cycle Auto → Paper → Light → Dark; persisted in
+localStorage. **Paper** = the Parchment & Kumkum brand (default,
+unchanged values). **Light** = clean slate (bg #F8FAFC, white cards,
+slate text #0F172A, kumkum accent kept). **Dark** = deep observatory
+(bg #0B0A14 family, surface #131122 — the owner's starter values,
+adapted: kumkum brightens to #E0594F and gold to #F5B942 so the
+brand survives). Auto follows the system as before. One migration:
+pre-Batch-1 stored "light" meant parchment — the pre-paint script
+rewrites it once to "paper" (flag `kv-theme-v2`) so existing users
+keep the look they chose. Charts recolour through the existing
+--chart-* tokens in every mode; print always renders the light
+palette (asserted from every mode). `--chart-asc` deepened
+#C8921B → #8A5F0E in the light themes (was 2.77:1 on white; the
+print palette's gold, 5.7:1). `tests/verify-themes.mjs` (94 checks)
+parses the shipped CSS and asserts WCAG ratios for all 5 effective
+modes — text pairs ≥ 4.5:1, chart graphical pairs ≥ 3:1 — and the
+e2e switches every mode at 390px asserting the 56px header and
+zero horizontal overflow.

@@ -85,7 +85,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme]) {
     --pod-kicker: var(--p-marigold-400);
     --menu-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
   }

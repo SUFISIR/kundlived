@@ -1,11 +1,15 @@
-// KundliVed service worker — Phase 6.10 PWA (v2 strategy).
+// KundliVed service worker — Phase 6.10 PWA (v2 strategy), Batch 1:
+// the precache now covers the full app shell — every first-party JS
+// module (incl. the ephemeris worker + client), the data JSON files,
+// the guides and the icons — so a cold offline load boots the whole
+// app, not just the shell page. Strategy unchanged (see below).
 // HTML/CSS/JS are network-first, so a pushed fix shows on the first
 // reload and the cache only serves when offline. The Swiss Ephemeris
 // engine files under lib/swisseph/ are cache-first AND written into the
 // cache on first fetch, so after the first load the whole site —
 // engine included — works fully offline.
 // Birth data is never sent anywhere by the app itself.
-const CACHE = "kundlived-v8-phaseA-folio";
+const CACHE = "kundlived-v9-worker-themes";
 const SHELL = [
   "./",
   "./index.html",
@@ -13,7 +17,46 @@ const SHELL = [
   "./css/tokens.css",
   "./css/styles.css",
   "./kundlived-theme.css",
+  "./yogas.json",
+  "./js/advanced.js",
   "./js/app.js",
+  "./js/charts.js",
+  "./js/daily.js",
+  "./js/dailyplus.js",
+  "./js/dasha-notes.json",
+  "./js/dashas.js",
+  "./js/ephemeris-client.js",
+  "./js/ephemeris-jobs.js",
+  "./js/ephemeris.worker.js",
+  "./js/features.js",
+  "./js/i18n.js",
+  "./js/kp.js",
+  "./js/kp249.js",
+  "./js/kpdeep.js",
+  "./js/kundli.js",
+  "./js/lalkitab.js",
+  "./js/matching.js",
+  "./js/numerology.js",
+  "./js/phasea.js",
+  "./js/places.js",
+  "./js/plainreading.js",
+  "./js/profiles.js",
+  "./js/reconcile.js",
+  "./js/remedies.json",
+  "./js/skypack.js",
+  "./js/systems.js",
+  "./js/threelenses.js",
+  "./js/tz.js",
+  "./js/varshaphal.js",
+  "./js/visuals.js",
+  "./js/yogas-eval.js",
+  "./guides/accuracy.html",
+  "./guides/corrections.html",
+  "./guides/how-to-read-your-chart.html",
+  "./guides/what-is-sade-sati.html",
+  "./guides/why-numbers-differ.html",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {

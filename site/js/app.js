@@ -7,31 +7,29 @@
  * is the live source; if the engine itself fails to load, the reference
  * sample dataset is shown and clearly labelled as sample data.
  */
-import { createKundliEngine, SIGNS, SIGN_SHORT, NAKSHATRAS, VIM_ORDER, VIM_YEARS, YOGA_NAMES, norm360, nakshatraOf, navamsaSign, karanaOf } from "./kundli.js";
+import { SIGNS, SIGN_SHORT, NAKSHATRAS, VIM_ORDER, VIM_YEARS, YOGA_NAMES, norm360, nakshatraOf, navamsaSign, karanaOf, revjulCalc } from "./kundli.js";
+import { ephem } from "./ephemeris-client.js";
 import { PLACES, findPlace } from "./places.js";
 import { renderChartSvg } from "./charts.js";
-import { computeAdvanced, PLANET_NAMES, KARAKA_NAMES, VARGA_FACTORS, VARGA_NAMES } from "./advanced.js";
+import { PLANET_NAMES, KARAKA_NAMES, VARGA_FACTORS, VARGA_NAMES } from "./advanced.js";
 import { gunMilan, deepCompare } from "./matching.js";
-import { computeKP } from "./kp.js";
 import { kp249Lookup } from "./kp249.js";
 import { evaluateYogas, factsFromChart } from "./yogas-eval.js";
-import { significators, rulingPlanets, cuspalInterlinks } from "./kpdeep.js";
-import { gocharToday, dailyPanchanga, sadeSati, dailyRashifal, MOON_TRANSIT_THEMES } from "./daily.js";
-import { dayTimings, taraBala, chandraBala, bhadraWindows, panchakaPeriod, panchakaRahitha, monthlyRiseSet, sankrantiCalendar, sunriseHours, sunsetHours } from "./dailyplus.js";
-import { nextEclipses, solarUpagrahas, timeUpagrahas, specialLagnas, sahams, avasthas } from "./skypack.js";
+import { significators, cuspalInterlinks } from "./kpdeep.js";
+import { MOON_TRANSIT_THEMES } from "./daily.js";
+import { taraBala, chandraBala } from "./dailyplus.js";
+import { solarUpagrahas, sahams, avasthas } from "./skypack.js";
 import { lkPlacements, lkStatus, lkRin, lkCyclePeriods } from "./lalkitab.js";
-import { acgData, COAST, lifeWeather } from "./visuals.js";
+import { COAST } from "./visuals.js";
 import { loShu, LO_SHU_LAYOUT } from "./numerology.js";
 import { computeMidpoints, computeBNN, computeSynastry, computeComposite } from "./systems.js";
-import { doshaChecks, bhangaChecks, timeSensitivity, btrScan, padaSyllable, PADA_SYLLABLES, ayanamsaValue, pratyantarsOf, combustInfo, yuddhaPairs, vargottamaGrahas, dignityOf, KARAKATVA } from "./features.js";
+import { doshaChecks, bhangaChecks, padaSyllable, PADA_SYLLABLES, combustInfo, yuddhaPairs, vargottamaGrahas, dignityOf, KARAKATVA } from "./features.js";
 import { tzOffsetMinutesFor } from "./tz.js";
-import { yoginiDasha, charaDasha, kalachakraDasha, sudarshanaChakra, argala } from "./dashas.js";
-import { solarReturnJd, chartAtJd, varshesha, muddaDasha, tithiPraveshaJd } from "./varshaphal.js";
+import { argala } from "./dashas.js";
 import { compareWithApi, auditNoteText } from "./reconcile.js";
 import { loadProfiles, getActiveId, setActiveId, getActiveProfile, upsertProfile, deleteProfile, renameProfile, newProfileId } from "./profiles.js";
 import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, HI } from "./i18n.js";
 import { buildReading } from "./plainreading.js";
-import { gocharTriggers, lifetimeEclipseHits, ayanamsaExplorer, fixedStars, lifeMap, skyCalendar, declinations, masaPravesha, ephemerisCsv, sadeSatiLifetime } from "./phasea.js";
 import { computeLensFacts, buildLalKitabReading, buildNumerologyReading, buildSangam } from "./threelenses.js";
 import dashaNotes from "./dasha-notes.json" with { type: "json" };
 import remediesData from "./remedies.json" with { type: "json" };
@@ -80,11 +78,10 @@ function fmtTz(mins) {
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 
 // ---------- engine ----------
-let enginePromise = null;
-function getEngine() {
-  enginePromise ??= createKundliEngine();
-  return enginePromise;
-}
+// Batch 1: all Swiss Ephemeris computation runs in the ephemeris Web
+// Worker behind the promise client in ephemeris-client.js (identical
+// job code falls back to in-page compute when Workers are blocked).
+// app.js only ever holds plain chart data returned by those jobs.
 
 // ---------- form setup ----------
 function fillTz(sel, def = 330) {
@@ -187,12 +184,14 @@ for (const [key, latId, lonId, tzId] of [["g", "g-lat", "g-lon", "g-tz"], ["b", 
     $("nameInput")?.focus({ preventScroll: true });
   });
   $("monthBtn")?.addEventListener("click", async () => {
-    if (!lastDailyCtx) return;
+    if (!lastDailyCtx || !lastDaily) return;
     const v = $("monthInput").value;
     if (!v) return;
     const [yy, mm2] = v.split("-").map(Number);
-    const engine = await getEngine();
-    renderMonthlySankranti(engine, lastDailyCtx.place, yy, mm2);
+    try {
+      const m = await ephem.call("COMPUTE_MONTHLY", { place: lastDailyCtx.place, year: yy, month: mm2 });
+      renderMonthlySankranti(m.monthly, m.sankranti, yy, mm2, lastDaily);
+    } catch { /* keep the current month on screen */ }
   });
 }
 $("latInput").addEventListener("input", () => { selectedIanaTz = null; });
@@ -281,79 +280,15 @@ function fetchGeoSuggestions(q) {
 // ---------- chart state ----------
 const state = { div: "D1", style: "north", node: "mean", ayanamsa: "lahiri", showSav: false, showTransits: false };
 let lastInput = null, lastChart = null, lastAdv = null, lastKp = null, lastMeta = null;
+// Batch 1 worker-job result bundles for the current chart (plain data
+// only; computed by ephemeris-jobs.js in the worker or in-page).
+let lastReceiptMeta = null, lastDashas = null, lastDeep = null, lastPhaseA = null,
+  lastSadeSati = null, lastRuling = null, lastSensSegs = null, lastSensCache = null,
+  lastGochar = null, lastGocharKey = "", lastDaily = null;
 
-// Build a vimshottari timeline for an arbitrary Moon longitude (mirrors
-// kundli.js, which is itself PyJHora-mirrored) — needed when a non-Lahiri
-// ayanamsa shifts the Moon.
-function buildVimshottari(engine, moonAbs, jdUt, tzOffsetMinutes) {
-  const nak = nakshatraOf(moonAbs);
-  const NAK_SPAN = 360 / 27;
-  const fracElapsed = nak.within / NAK_SPAN;
-  const startLordIdx = VIM_ORDER.indexOf(nak.lord);
-  const elapsedYears = fracElapsed * VIM_YEARS[nak.lord];
-  const firstStartJd = engine.dashaStartJd(jdUt, elapsedYears);
-  const nowJd = Date.now() / 86400000 + 2440587.5;
-  const mahadashas = [];
-  let mdStart = firstStartJd;
-  for (let i = 0; i < 9; i++) {
-    const lord = VIM_ORDER[(startLordIdx + i) % 9];
-    const years = VIM_YEARS[lord];
-    const mdEnd = engine.dashaEndJd(mdStart, years);
-    const antardashas = [];
-    let adStart = mdStart, remaining = years;
-    for (let j = 0; j < 9; j++) {
-      const adLord = VIM_ORDER[(VIM_ORDER.indexOf(lord) + j) % 9];
-      const adYears = (years * VIM_YEARS[adLord]) / 120;
-      let adEnd;
-      if (j === 8) adEnd = mdEnd;
-      else {
-        adEnd = engine.dashaEndJd(adStart, adYears);
-        if (!(adStart < adEnd && adEnd < mdEnd)) adEnd = adStart + (mdEnd - adStart) * (adYears / remaining);
-      }
-      antardashas.push({ lord: adLord, startJd: adStart, endJd: adEnd, nominalYears: adYears,
-        startDate: engine.fmtDate(engine.jdToLocalDate(adStart, tzOffsetMinutes)),
-        endDate: engine.fmtDate(engine.jdToLocalDate(adEnd, tzOffsetMinutes)),
-        isCurrent: nowJd >= adStart && nowJd < adEnd });
-      adStart = adEnd; remaining -= adYears;
-    }
-    mahadashas.push({ lord, years, startJd: mdStart, endJd: mdEnd,
-      startDate: engine.fmtDate(engine.jdToLocalDate(mdStart, tzOffsetMinutes)),
-      endDate: engine.fmtDate(engine.jdToLocalDate(mdEnd, tzOffsetMinutes)),
-      isCurrent: nowJd >= mdStart && nowJd < mdEnd, antardashas });
-    mdStart = mdEnd;
-  }
-  return { startLord: nak.lord, balanceYears: VIM_YEARS[nak.lord] - elapsedYears, mahadashas };
-}
-
-// Shift a Lahiri chart into another ayanamsa (exact for positions; dasha,
-// nakshatra and yoga rebuilt from the shifted Moon/Sun).
-function shiftChart(engine, chart, delta, ayanamsaLabel) {
-  const c = JSON.parse(JSON.stringify(chart));
-  const shift = (g) => {
-    g.abs = norm360(g.abs + delta);
-    g.sign = Math.floor(g.abs / 30);
-    g.signName = SIGNS[g.sign];
-    g.degree = g.abs % 30;
-    g.nakshatra = nakshatraOf(g.abs);
-    g.d9Sign = navamsaSign(g.abs);
-    g.d9SignName = SIGNS[g.d9Sign];
-    g.boundaryDist = Math.min(g.degree, 30 - g.degree);
-  };
-  c.grahas.forEach(shift);
-  shift(c.lagna);
-  c.lagna.house = 1;
-  for (const g of c.grahas) g.house = ((g.sign - c.lagna.sign + 12) % 12) + 1;
-  const moon = c.grahas.find((g) => g.name === "Moon");
-  const sun = c.grahas.find((g) => g.name === "Sun");
-  c.panchanga.nakshatra = moon.nakshatra;
-  const yogaIndex = Math.floor(norm360(sun.abs + moon.abs) / (360 / 27));
-  c.panchanga.yoga = { number: yogaIndex + 1, name: YOGA_NAMES[yogaIndex] };
-  c.vimshottari = buildVimshottari(engine, moon.abs, c.jdUt, c.input.tzOffsetMinutes);
-  c.moonBoundary = moon.boundaryDist < 0.05;
-  c.ayanamsa = chart.ayanamsa - delta;
-  c.settings = { ...chart.settings, ayanamsaName: ayanamsaLabel };
-  return c;
-}
+// Batch 1: buildVimshottari / shiftChart moved to js/ephemeris-jobs.js
+// (single implementation shared by the worker and the in-page
+// fallback); app.js receives already-shifted charts from jobs.
 
 // ---------- rendering ----------
 function occupantsFor(chart, div) {
@@ -377,6 +312,26 @@ function occupantsFor(chart, div) {
   return { lagnaSign: chart.lagna.sign, occupants: occ, label: "D1", bindus };
 }
 
+// Batch 1: fetch today's gochar via the worker job, cached per
+// (birth tz, selected ayanamsa); re-renders the transit overlay and
+// the BNN transit table when the data lands.
+let gocharFetchKey = "";
+function ensureGochar() {
+  if (!lastInput) return;
+  const key = `${lastInput.tzOffsetMinutes}|${state.ayanamsa}`;
+  if ((lastGochar && lastGocharKey === key) || gocharFetchKey === key) return;
+  gocharFetchKey = key;
+  ephem.call("COMPUTE_GOCHAR", { tzOffsetMinutes: lastInput.tzOffsetMinutes, ayanamsaKey: state.ayanamsa })
+    .then((g) => {
+      if (gocharFetchKey !== key) return;
+      gocharFetchKey = "";
+      lastGochar = g; lastGocharKey = key;
+      if (state.showTransits) renderMainChart();
+      if (lastChart) renderSystems(lastChart);
+    })
+    .catch(() => { if (gocharFetchKey === key) gocharFetchKey = ""; });
+}
+
 function renderMainChart() {
   if (!lastChart) return;
   const data = occupantsFor(lastChart, state.div);
@@ -391,16 +346,15 @@ function renderMainChart() {
   }
   // Item 15: live gochara overlay (same gocharToday source as the Daily page).
   const badgeEl = $("transitBadges");
-  if (state.showTransits && lastEngineRef && lastInput) {
-    const g = gocharToday(lastEngineRef, lastInput.tzOffsetMinutes);
-    // Shift Lahiri transits into the chart's selected ayanamsa, exactly as
-    // the natal chart itself was shifted at compute time.
-    let delta = 0;
-    if (state.ayanamsa !== "lahiri") {
-      const opt = { raman: "SE_SIDM_RAMAN", kp: "SE_SIDM_KRISHNAMURTI", truechitra: "SE_SIDM_TRUE_CITRA" }[state.ayanamsa];
-      const jdNow = lastEngineRef.swe.julday(new Date().getUTCFullYear(), new Date().getUTCMonth() + 1, new Date().getUTCDate(), 12);
-      delta = ayanamsaValue(lastEngineRef, jdNow, "SE_SIDM_LAHIRI") - ayanamsaValue(lastEngineRef, jdNow, opt);
-    }
+  if (state.showTransits && lastInput) {
+    // Batch 1: today's gochar comes from the COMPUTE_GOCHAR job (cached
+    // per tz + ayanamsa); the job returns the ayanamsa delta precomputed
+    // so the Lahiri transit rows shift into the chart's selected
+    // ayanamsa exactly as the natal chart itself was shifted.
+    ensureGochar();
+    const g = lastGochar;
+    if (g) {
+    const delta = g.delta;
     const tr = {};
     let satSign = null;
     for (const row of g.rows) {
@@ -425,6 +379,7 @@ function renderMainChart() {
         (phase ? ` <span class="tag tag-edge">${esc(phase)}</span>` : ` <span class="note-text">${lang === "hi" ? "आज शनि साढ़े साती / ढैया स्थिति में नहीं है।" : "Saturn is not in a Sade Sati / Dhaiya position today."}</span>`);
     }
     const pm = $("printModeLine"); if (pm) pm.textContent = `Printed WITH the live transit overlay on (${g.dateISO}).`;
+    }
   } else {
     if (badgeEl) badgeEl.hidden = true;
     const pm = $("printModeLine"); if (pm) pm.textContent = "Printed with the live transit overlay OFF (natal chart only).";
@@ -656,20 +611,26 @@ function renderDasha(chart) {
     </details>`;
   }).join("");
   // Fill pratyantar slot for the current MD block
-  if (curMd && curAd && lastEngineRef) {
+  if (curMd && curAd) {
     const blocks = $("dashaList").querySelectorAll("details.md-block");
     const idx = chart.vimshottari.mahadashas.indexOf(curMd);
     const slot = blocks[idx]?.querySelector(".pd-slot");
     if (slot) {
-      const pds = pratyantarsOf(lastEngineRef, curAd, chart.input.tzOffsetMinutes);
-      slot.innerHTML = `<div class="ad-wrap"><p class="note-text">Pratyantardasha (third level) inside the running Antardasha:</p><table class="pd-table"><tbody>` +
-        pds.map((p) => `<tr${p.isCurrent ? ' class="current"' : ""}><td>${curMd.lord} – ${curAd.lord} – ${p.lord}${p.isCurrent ? " ● running now" : ""}</td><td>${fmtDate(p.startDate)}</td><td>${fmtDate(p.endDate)}</td></tr>`).join("") +
-        `</tbody></table></div>`;
+      // Batch 1: pratyantars come from the COMPUTE_PRATYANTARS job and
+      // fill the slot when they land (same rows, same order).
+      const chartRef = chart, mdLord = curMd.lord, adLord = curAd.lord;
+      ephem.call("COMPUTE_PRATYANTARS", { ad: curAd, tzOffsetMinutes: chart.input.tzOffsetMinutes })
+        .then(({ rows: pds }) => {
+          if (lastChart !== chartRef || !slot.isConnected) return;
+          slot.innerHTML = `<div class="ad-wrap"><p class="note-text">Pratyantardasha (third level) inside the running Antardasha:</p><table class="pd-table"><tbody>` +
+            pds.map((p) => `<tr${p.isCurrent ? ' class="current"' : ""}><td>${mdLord} – ${adLord} – ${p.lord}${p.isCurrent ? " ● running now" : ""}</td><td>${fmtDate(p.startDate)}</td><td>${fmtDate(p.endDate)}</td></tr>`).join("") +
+            `</tbody></table></div>`;
+        })
+        .catch(() => { /* slot stays empty, as on any compute failure before */ });
     }
   }
 }
 
-let lastEngineRef = null;
 
 // Item 9: auditable yoga rules (yogas.json) — loaded once, evaluated by the
 // generic evaluator; the legacy scan remains for checks the schema cannot
@@ -846,9 +807,10 @@ function renderDoshas(chart) {
     : `<p class="note-text">No debilitated graha and no Kemadruma formation in this chart — nothing to cancel.</p>`;
 }
 
-async function renderSadeSati(engine, chart) {
+function renderSadeSati(chart) {
   const moon = chart.grahas.find((g) => g.name === "Moon");
-  const ss = sadeSati(engine, moon.sign);
+  const ss = lastSadeSati;
+  if (!ss) { $("sadesatiBlock").innerHTML = ""; return; }
   const rows = ss.periods.filter((p) => p.active || new Date(p.to) > new Date(Date.now() - 400 * 86400000)).slice(0, 8);
   $("sadesatiBlock").innerHTML =
     `<p>Moon sign: <strong>${signName(moon.sign)}</strong>. ${ss.current ? `Running now: <strong>${esc(ss.current.phase)}</strong>, ${fmtDate(ss.current.from)} – ${fmtDate(ss.current.to)}.` : "No Sade Sati or Dhaiya period is running right now for this Moon sign."}</p>` +
@@ -884,8 +846,8 @@ function renderBaby(chart) {
     `<p class="note-text">Table verified against two published sources (VedicMarga; Kaalveda) with a third corroborating (AstroMystra/Wikipedia list) — sound-level agreement 107–108 of 108 cells. Known variants: Uttara Bhadrapada Pada 4 is shown as "Nya"; Shravana also has an attested alternative set (Ju, Je, Jo, Gha) in some lineages.</p>`;
 }
 
-function renderSensitivity(engine, input) {
-  const segs = timeSensitivity(engine, input, 30);
+function renderSensitivity() {
+  const segs = lastSensSegs || [];
   $("sensitivityBlock").innerHTML =
     `<table class="kv-table"><thead><tr><th>Time offset</th><th>Lagna</th><th>Moon sign</th></tr></thead><tbody>` +
     segs.map((s) => `<tr${s.offset === 0 ? ' class="current"' : ""}><td>${s.offset > 0 ? "+" : ""}${s.offset} min${s.offset === 0 ? " (entered time)" : ""}</td><td>${signName(SIGNS_SAFE(s.lagnaSign))}</td><td>${signName(SIGNS_SAFE(s.moonSign))}</td></tr>`).join("") +
@@ -901,17 +863,35 @@ function sensShiftedInput(offsetMin) {
   const d = new Date(base);
   return { ...lastInput, year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), hour: d.getUTCHours(), minute: d.getUTCMinutes(), second: d.getUTCSeconds() };
 }
+// Batch 1 slider choice: previews paint SYNCHRONOUSLY from the
+// per-generate cache built by the COMPUTE_SENSITIVITY job — all 61
+// offsets, core + ayanamsa-shifted, computed by the exact same worker
+// code as an on-demand preview (parity-proven in verify-worker.mjs).
+// A postMessage round-trip per drag tick measurably lagged behind
+// immediate reads, and a main-thread engine would be a second engine
+// instance to keep in lockstep; the cache keeps one compute source
+// (the worker) and zero drag latency. If the cache is ever missing
+// (older chart, ayanamsa changed without regenerating), the preview
+// falls back to the COMPUTE_PREVIEW job with a latest-wins guard.
+let sensPreviewSeq = 0;
 function renderSensPreview() {
   const slider = $("ovSensSlider");
-  if (!slider || !lastChart || !lastEngineRef) return;
+  if (!slider || !lastChart) return;
   const off = parseInt(slider.value, 10) || 0;
   $("ovSensOffset").textContent = `${off > 0 ? "+" : ""}${off} min`;
-  let c = off === 0 ? lastChart : lastEngineRef.computeChart(sensShiftedInput(off));
-  if (off !== 0 && state.ayanamsa !== "lahiri") {
-    const opt = { raman: "SE_SIDM_RAMAN", kp: "SE_SIDM_KRISHNAMURTI", truechitra: "SE_SIDM_TRUE_CITRA" }[state.ayanamsa];
-    const label = { raman: "Raman", kp: "KP (Krishnamurti)", truechitra: "True Chitra" }[state.ayanamsa];
-    c = shiftChart(lastEngineRef, c, c.ayanamsa - ayanamsaValue(lastEngineRef, c.jdUt, opt), label);
-  }
+  if (off === 0) { paintSensPreview(lastChart, off); return; }
+  const cached = lastSensCache?.get(off);
+  if (cached) { paintSensPreview(cached.shifted ?? cached.core, off); return; }
+  const seq = ++sensPreviewSeq;
+  ephem.call("COMPUTE_PREVIEW", { input: sensShiftedInput(off), ayanamsaKey: state.ayanamsa })
+    .then(({ chart: c }) => {
+      if (seq !== sensPreviewSeq) return;
+      if ((parseInt($("ovSensSlider").value, 10) || 0) !== off) return;
+      paintSensPreview(c, off);
+    })
+    .catch(() => { /* keep the previous preview on a transient failure */ });
+}
+function paintSensPreview(c, off) {
   const moon = c.grahas.find((g) => g.name === "Moon");
   $("ovSensLagna").textContent = `${signName(c.lagna.sign)} ${fmtDMS(c.lagna.degree)}`;
   $("ovSensMoon").textContent = `${signName(moon.sign)} ${fmtDMS(moon.degree)}`;
@@ -957,11 +937,9 @@ function renderKP(kp) {
 
 // Stage E: KP deep panels (in the More tab, shown by the KP system pill).
 function renderKPDeep(kp) {
-  // Ruling Planets for *now* at the birth place.
-  const tz = lastInput.tzOffsetMinutes;
-  const nowLocal = new Date(Date.now() + tz * 60000);
-  const nowInput = { year: nowLocal.getUTCFullYear(), month: nowLocal.getUTCMonth() + 1, day: nowLocal.getUTCDate(), hour: nowLocal.getUTCHours(), minute: nowLocal.getUTCMinutes(), second: nowLocal.getUTCSeconds(), lat: lastInput.lat, lon: lastInput.lon, tzOffsetMinutes: tz };
-  const rp = rulingPlanets(lastEngineRef, nowInput);
+  // Ruling Planets for *now* at the birth place — computed by the
+  // COMPUTE_RULING job during computeFromForm (same "now" inputs).
+  const rp = lastRuling || [];
   $("rpTable").innerHTML = `<thead><tr><th>Ruling Planet role</th><th>Planet</th></tr></thead><tbody>` +
     rp.map((r) => `<tr><td>${esc(r.role)}</td><td>${planetName(r.planet)}</td></tr>`).join("") + `</tbody>`;
   const sig = significators(kp);
@@ -1035,33 +1013,65 @@ async function computeFromForm(fromSample = false, opts = {}) {
   btn.disabled = true;
   status.textContent = "Calculating on this device…";
   try {
-    const engine = await getEngine();
-    lastEngineRef = engine;
+    // Switch to the Calculator view synchronously, before the first
+    // await — a generate clicked from any other view must land the
+    // user here immediately (the chart itself follows when ready).
+    // The starting view is remembered so renderAll does not yank the
+    // user back if they deliberately navigate elsewhere while the
+    // worker jobs are still running.
+    viewAtGenerateStart = currentView;
+    if (currentView !== "calculator") setView("calculator", { scroll: false });
     const input = { year: y, month: mo, day: d, hour: hh, minute: mm, tzOffsetMinutes: tzMins, lat, lon, nodeType: state.node };
-    let chart = engine.computeChart(input);
-    // Ayanamsa handling (Phase 6.1)
+    // Batch 1: the chart, advanced pack and KP come from one worker job
+    // (ayanamsa shift included — Phase 6.1 behaviour unchanged), then
+    // the heavier per-chart packs fan out as parallel jobs so the page
+    // renders as soon as the core chart lands.
     state.ayanamsa = $("ayanamsaSelect").value;
-    if (state.ayanamsa !== "lahiri") {
-      const opt = { raman: "SE_SIDM_RAMAN", kp: "SE_SIDM_KRISHNAMURTI", truechitra: "SE_SIDM_TRUE_CITRA" }[state.ayanamsa];
-      const label = { raman: "Raman", kp: "KP (Krishnamurti)", truechitra: "True Chitra" }[state.ayanamsa];
-      const other = ayanamsaValue(engine, chart.jdUt, opt);
-      chart = shiftChart(engine, chart, chart.ayanamsa - other, label);
-    }
+    const bundle = await ephem.call("COMPUTE_CHART", { input, ayanamsaKey: state.ayanamsa });
+    const chart = bundle.chart;
     lastInput = input;
     lastChart = chart;
-    lastAdv = computeAdvanced(engine, chart);
-    lastKp = computeKP(engine, input);
+    lastAdv = bundle.adv;
+    lastKp = bundle.kp;
+    lastReceiptMeta = bundle.meta;
     lastMeta = {
       name: $("nameInput").value.trim(),
       dateStr: fmtDate(dateVal), timeStr: timeVal,
       placeStr: $("placeInput").value.trim() || "Manual coordinates",
       lat, lon, tz: input.tzOffsetMinutes,
     };
+    const moon = chart.grahas.find((g) => g.name === "Moon");
+    const tz = input.tzOffsetMinutes;
+    const nowLocal = new Date(Date.now() + tz * 60000);
+    const nowInput = {
+      year: nowLocal.getUTCFullYear(), month: nowLocal.getUTCMonth() + 1, day: nowLocal.getUTCDate(),
+      hour: nowLocal.getUTCHours(), minute: nowLocal.getUTCMinutes(), second: nowLocal.getUTCSeconds(),
+      lat: input.lat, lon: input.lon, tzOffsetMinutes: tz,
+    };
+    const [dashas, deep, phaseA, sade, ruling, sens, gochar] = await Promise.all([
+      ephem.call("COMPUTE_DASHAS", { chart }),
+      ephem.call("COMPUTE_DEEP", { input, chart }),
+      ephem.call("COMPUTE_PHASEA", { chart, adv: bundle.adv }),
+      ephem.call("COMPUTE_SADE_SATI", { moonSign: moon.sign }),
+      ephem.call("COMPUTE_RULING", { nowInput }),
+      ephem.call("COMPUTE_SENSITIVITY", { input, ayanamsaKey: state.ayanamsa }),
+      ephem.call("COMPUTE_GOCHAR", { tzOffsetMinutes: tz, ayanamsaKey: state.ayanamsa }),
+    ]);
+    lastDashas = dashas; lastDeep = deep; lastPhaseA = phaseA;
+    lastSadeSati = sade.result; lastRuling = ruling.rows; lastSensSegs = sens.segments;
+    lastSensCache = new Map(sens.previews.map((p) => [p.offset, p]));
+    lastGochar = gochar; lastGocharKey = `${tz}|${state.ayanamsa}`;
     syncProfile(input, chart);
     rememberActiveProfile();
+    // Daily first (awaited): its personal strip + Bala defaults follow
+    // the new chart, and the Daily view is fully painted before the
+    // result view reveals — the pre-Batch-1 synchronous ordering.
+    await renderDaily();
     renderAll(chart);
-    renderDaily(); // refresh Daily: personal transit strip + Bala defaults follow the new chart
     cloudCrossCheck(input);
+    // Settle the panels that were synchronous before Batch 1, so the
+    // result view is complete when computeFromForm resolves.
+    await Promise.allSettled([renderVarshaphal(), renderMasa(), renderSkyCalendar(), renderLifeWeather(), renderAstro()]);
     status.textContent = fromSample ? "Sample birth data calculated live on this device." : "";
   } catch (err) {
     status.textContent = `Calculation failed: ${err.message}`;
@@ -1082,15 +1092,16 @@ function fmtHours(h) {
 
 // Stage D: dasha pack + Jaimini argala. Dates via the engine's local formatter.
 function renderDashas(chart, adv) {
-  const eng = lastEngineRef;
-  const fmt = (jd) => eng.fmtDate(eng.jdToLocalDate(jd, lastInput.tzOffsetMinutes));
+  // Batch 1: the dasha pack comes precomputed (with local dates) from
+  // the COMPUTE_DASHAS job — same rows the engine modules produced.
+  const D = lastDashas || { yogini: [], chara: [], kalachakra: [], sudarshana: [] };
   const periodRows = (rows, label) => `<thead><tr><th>${label}</th><th>Years</th><th>From</th><th>To</th></tr></thead><tbody>` +
-    rows.map((r) => `<tr><td>${esc(r.label)}</td><td class="num">${r.years}</td><td>${fmt(r.startJd)}</td><td>${fmt(r.endJd)}</td></tr>`).join("") + "</tbody>";
-  $("yoginiTable").innerHTML = periodRows(yoginiDasha(eng, chart).map((r) => ({ ...r, label: `${r.name} (${planetName(PLANET_NAMES[r.lord])})` })), "Yogini");
-  $("charaTable").innerHTML = periodRows(charaDasha(eng, chart).map((r) => ({ ...r, label: signName(SIGNS[r.sign]) })), "Sign");
-  $("kalachakraTable").innerHTML = periodRows(kalachakraDasha(eng, chart).map((r) => ({ ...r, label: signName(SIGNS[r.sign]) })), "Sign");
+    rows.map((r) => `<tr><td>${esc(r.label)}</td><td class="num">${r.years}</td><td>${r.startDate}</td><td>${r.endDate}</td></tr>`).join("") + "</tbody>";
+  $("yoginiTable").innerHTML = periodRows(D.yogini.map((r) => ({ ...r, label: `${r.name} (${planetName(PLANET_NAMES[r.lord])})` })), "Yogini");
+  $("charaTable").innerHTML = periodRows(D.chara.map((r) => ({ ...r, label: signName(SIGNS[r.sign]) })), "Sign");
+  $("kalachakraTable").innerHTML = periodRows(D.kalachakra.map((r) => ({ ...r, label: signName(SIGNS[r.sign]) })), "Sign");
   $("sudarshanaTable").innerHTML = `<thead><tr><th>Year from</th><th>Lagna sign</th><th>Moon sign</th><th>Sun sign</th></tr></thead><tbody>` +
-    sudarshanaChakra(eng, chart).map((r) => `<tr><td>${fmt(r.startJd)}</td><td>${signName(SIGNS[r.lagnaSign])}</td><td>${signName(SIGNS[r.moonSign])}</td><td>${signName(SIGNS[r.sunSign])}</td></tr>`).join("") + "</tbody>";
+    D.sudarshana.map((r) => `<tr><td>${r.startDate}</td><td>${signName(SIGNS[r.lagnaSign])}</td><td>${signName(SIGNS[r.moonSign])}</td><td>${signName(SIGNS[r.sunSign])}</td></tr>`).join("") + "</tbody>";
   $("jaiminiLine").innerHTML = `Karakamsha (Atmakaraka in D9): <strong>${signName(SIGNS_SAFE(adv.karakamsa))}</strong> · Arudha Lagna (AL): <strong>${signName(adv.arudhas[0])}</strong> · Upapada (UL, arudha of the 12th): <strong>${signName(adv.arudhas[11])}</strong>`;
   const pName = (id) => planetName(PLANET_NAMES[id]);
   $("argalaTable").innerHTML = `<thead><tr><th>House</th><th>Sign</th><th>Argala (intervening grahas, from 2/4/5/11)</th><th>Virodhargala (obstructing, from 12/10/9/3)</th></tr></thead><tbody>` +
@@ -1112,10 +1123,13 @@ const acgColors = () => {
 };
 const acgEnabled = new Set(["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"]);
 let acgPan = 0; // horizontal pan of the ACG map, in SVG units (drag)
+// Batch 1: ACG line data comes from the COMPUTE_ACG job, cached per
+// chart; paintAstro draws from the cached plain data.
+let lastAcg = null, lastAcgChart = null, acgFetchPending = false;
 function renderAstro() {
   const info = $("astroProfileText");
   const empty = $("astroEmpty"), panel = $("astroPanel");
-  if (!lastChart || !lastEngineRef) {
+  if (!lastChart) {
     info.textContent = "The map is drawn from your birth chart — it needs one first.";
     if (empty) empty.hidden = false;
     if (panel) panel.hidden = true;
@@ -1135,7 +1149,20 @@ function renderAstro() {
       renderAstro();
     });
   }
-  const data = acgData(lastEngineRef, lastChart);
+  if (lastAcg && lastAcgChart === lastChart) { paintAstro(lastAcg); return; }
+  if (acgFetchPending) return;
+  acgFetchPending = true;
+  const chartRef = lastChart;
+  return ephem.call("COMPUTE_ACG", { chart: chartRef })
+    .then(({ data }) => {
+      acgFetchPending = false;
+      lastAcg = data; lastAcgChart = chartRef;
+      if (lastChart === chartRef) paintAstro(data);
+    })
+    .catch(() => { acgFetchPending = false; });
+}
+function paintAstro(data) {
+  const palette = acgColors();
   const W = 720, H = 360, X = (lon) => (lon + 180) / 360 * W, Y = (lat) => (90 - lat) / 180 * H;
   let svg = "";
   for (let lon = -150; lon <= 150; lon += 30) svg += `<line x1="${X(lon)}" y1="0" x2="${X(lon)}" y2="${H}" stroke="var(--map-grid)" stroke-width="0.5"/>`;
@@ -1193,10 +1220,22 @@ function renderAstro() {
 
 $("astroGoBtn")?.addEventListener("click", () => setView("calculator"));
 
-function renderLifeWeather() {
-  if (!lastChart || !lastAdv || !lastEngineRef) return;
+// Batch 1: Life Weather rows come from the COMPUTE_LIFEWEATHER job,
+// cached per (chart, years); the draw below is unchanged.
+let lastLw = null, lastLwKey = "";
+async function renderLifeWeather() {
+  if (!lastChart || !lastAdv) return;
   const years = Number($("lwYears").value || 3);
-  const rows = lifeWeather(lastEngineRef, lastChart, lastAdv, years);
+  const key = `${lastChart.jdUt}|${years}`;
+  let rows;
+  if (lastLw && lastLwKey === key) rows = lastLw;
+  else {
+    try {
+      ({ rows } = await ephem.call("COMPUTE_LIFEWEATHER", { chart: lastChart, adv: lastAdv, years }));
+    } catch { return; }
+    if (!lastChart || `${lastChart.jdUt}|${years}` !== key) return;
+    lastLw = rows; lastLwKey = key;
+  }
   if (!rows.length) { $("lwChart").innerHTML = `<p class="muted">No dasha coverage for the coming period.</p>`; return; }
   const W = 720, H = 180, pad = 26;
   const X = (i) => pad + i * (W - 2 * pad) / Math.max(1, rows.length - 1);
@@ -1246,22 +1285,21 @@ function renderLalKitab(chart) {
 }
 
 function renderDeep(chart) {
-  if (!lastEngineRef || !lastInput) return;
-  const engine = lastEngineRef, input = lastInput;
+  if (!lastDeep || !lastInput) return;
+  const input = lastInput;
   const pos = (abs) => `${signName(Math.floor(abs / 30))} ${fmtDMS(abs % 30)}`;
   const so = solarUpagrahas(chart.grahas[0].abs);
   const SOLAR_ROWS = [["dhuma", "Dhuma"], ["vyatipata", "Vyatipata"], ["parivesha", "Parivesha"], ["indrachapa", "Indrachapa"], ["upaketu", "Upaketu"]];
   $("solarUpaTable").innerHTML = `<thead><tr><th>Point</th><th>Position</th></tr></thead><tbody>` + SOLAR_ROWS.map(([k, n]) => `<tr><td>${n}</td><td>${pos(so[k])}</td></tr>`).join("") + "</tbody>";
-  const tu = timeUpagrahas(engine, input, chart);
+  const tu = lastDeep.tu;
   const TIME_ROWS = [["kaala", "Kaala"], ["mrityu", "Mrityu"], ["arthaPraharaka", "Artha Praharaka"], ["yamaGhantaka", "Yama Ghantaka"], ["gulika", "Gulika"], ["maandi", "Maandi"]];
   $("timeUpaTable").innerHTML = tu.available
     ? `<div class="table-scroll"><table class="kv-table"><thead><tr><th>Point</th><th>Position</th></tr></thead><tbody>` + TIME_ROWS.map(([k, n]) => `<tr><td>${n}</td><td>${pos(tu.values[k])}</td></tr>`).join("") + "</tbody></table></div>"
     : `<p class="muted">${esc(tu.reason)}</p>`;
-  const sl = specialLagnas(engine, input, chart);
+  const sl = lastDeep.sl;
   const SL_ROWS = [["bhava", "Bhava Lagna"], ["hora", "Hora Lagna"], ["ghati", "Ghati Lagna"], ["vighati", "Vighati Lagna"], ["pranapada", "Pranapada Lagna"], ["indu", "Indu Lagna"], ["kunda", "Kunda"], ["bhriguBindu", "Bhrigu Bindu"], ["sree", "Sree Lagna"]];
   $("specialLagnaTable").innerHTML = `<thead><tr><th>Point</th><th>Position</th></tr></thead><tbody>` + SL_ROWS.filter(([k]) => sl[k] !== undefined).map(([k, n]) => `<tr><td>${n}</td><td>${pos(sl[k])}</td></tr>`).join("") + "</tbody>";
-  const place = { lat: input.lat, lon: input.lon, tzOffsetMinutes: input.tzOffsetMinutes };
-  const srH = sunriseHours(engine, place, input.year, input.month, input.day), ssH = sunsetHours(engine, place, input.year, input.month, input.day);
+  const srH = lastDeep.srH, ssH = lastDeep.ssH;
   const birthH = input.hour + input.minute / 60;
   const isNight = srH !== null && ssH !== null ? (birthH < srH || birthH > ssH) : false;
   const sh = sahams(chart, isNight);
@@ -1275,7 +1313,9 @@ function renderDeep(chart) {
 
 // ---------- Phase A (Mega Round 2): unique-data engines ----------
 function fmtJdLocal(jd, withTime = true) {
-  const r = lastEngineRef.swe.revjul(jd + lastInput.tzOffsetMinutes / 1440, 1);
+  // Batch 1: pure-JS revjulCalc (parity-proven vs swe.revjul in
+  // tests/verify-worker.mjs) — no engine handle needed on this thread.
+  const r = revjulCalc(jd + lastInput.tzOffsetMinutes / 1440);
   const base = `${Math.floor(r.day)} ${MONTHS[r.month - 1]} ${r.year}`;
   if (!withTime) return base;
   const hh = Math.floor(r.hour), mm = Math.floor((r.hour - hh) * 60 + 1e-9);
@@ -1283,11 +1323,18 @@ function fmtJdLocal(jd, withTime = true) {
 }
 const posStr = (abs) => `${signName(Math.floor(abs / 30))} ${fmtDMS(abs % 30)}`;
 
+// Batch 1: trigger scans run as a worker job; the paint below is the
+// original renderer, fed with the job's rows.
 function renderTriggers() {
-  if (!lastChart || !lastEngineRef) return;
+  if (!lastChart) return;
   const years = Number($("trigSpan").value || 5);
   const nowJd = Date.now() / 86400000 + 2440587.5;
-  const rows = gocharTriggers(lastEngineRef, lastChart, nowJd - 365.25, nowJd + years * 365.25);
+  const chartRef = lastChart;
+  ephem.call("COMPUTE_TRIGGERS", { chart: chartRef, fromJd: nowJd - 365.25, toJd: nowJd + years * 365.25 })
+    .then(({ rows }) => { if (lastChart === chartRef) paintTriggers(rows); })
+    .catch(() => { /* blocks keep their previous content */ });
+}
+function paintTriggers(rows) {
   const byTransit = new Map();
   for (const r of rows) { if (!byTransit.has(r.transit)) byTransit.set(r.transit, []); byTransit.get(r.transit).push(r); }
   $("triggerBlocks").innerHTML = [...byTransit.entries()].map(([t, rs]) => `
@@ -1302,16 +1349,16 @@ function renderTriggers() {
 }
 
 function renderPhaseA(chart) {
-  if (!lastEngineRef || !lastInput) return;
-  const engine = lastEngineRef;
+  if (!lastPhaseA || !lastInput) return;
+  const PA = lastPhaseA;
   renderTriggers();
   // Eclipse hits (lifetime)
-  const hits = lifetimeEclipseHits(engine, chart);
+  const hits = PA.eclipseHits;
   $("eclipseHitsTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "तिथि" : "Date"}</th><th>${lang === "hi" ? "प्रकार" : "Kind"}</th><th>${lang === "hi" ? "रूप" : "Type"}</th><th>Saros</th><th>${lang === "hi" ? "जन्म बिंदु" : "Natal point"}</th><th>${lang === "hi" ? "भाव" : "House"}</th><th>${lang === "hi" ? "कोण" : "Orb"}</th></tr></thead><tbody>`
     + (hits.length ? hits.map((h) => `<tr><td>${fmtJdLocal(h.jd, false)}</td><td>${h.kind === "Solar" ? (lang === "hi" ? "सूर्य" : "Solar") : (lang === "hi" ? "चंद्र" : "Lunar")}</td><td>${esc(h.type)}</td><td>${h.saros ?? "—"}${h.member ? ` #${h.member}` : ""}</td><td>${planetName(h.natalPoint)}</td><td>${h.house}</td><td>${h.orb.toFixed(2)}°</td></tr>`).join("")
       : `<tr><td colspan="7">${lang === "hi" ? "घोषित 3° कोण के भीतर कोई ग्रहण हिट नहीं।" : "No eclipse hits within the declared 3° orb."}</td></tr>`) + "</tbody>";
   // Ayanamsa explorer
-  const expl = ayanamsaExplorer(engine, chart);
+  const expl = PA.ayanamsaExplorer;
   const cell = (row, name) => { const p = row.points.find((x) => x.name === name); return `${signName(p.sign)} ${fmtDMS(p.abs % 30)}`; };
   $("ayanamsaTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "अयनांश" : "Ayanamsa"}</th><th>${lang === "hi" ? "मान" : "Value"}</th><th>${lang === "hi" ? "लग्न" : "Lagna"}</th><th>${lang === "hi" ? "चंद्र" : "Moon"}</th><th>${lang === "hi" ? "सूर्य" : "Sun"}</th><th>${lang === "hi" ? "क्या बदलता है" : "What flips"}</th></tr></thead><tbody>`
     + expl.map((r) => `<tr><td>${esc(r.name)}</td><td>${fmtDMS(r.value)}</td><td>${cell(r, "Lagna")}</td><td>${cell(r, "Moon")}</td><td>${cell(r, "Sun")}</td><td>${[r.signFlips.length ? `${lang === "hi" ? "राशि" : "sign"}: ${r.signFlips.map(planetName).join(", ")}` : "", r.nakFlips.length ? `${lang === "hi" ? "नक्षत्र" : "nakshatra"}: ${r.nakFlips.map(planetName).join(", ")}` : "", r.subFlips.length ? `${lang === "hi" ? "KP उप-स्वामी" : "KP sub"}: ${r.subFlips.map(planetName).join(", ")}` : ""].filter(Boolean).join("; ") || "—"}</td></tr>`).join("") + "</tbody>";
@@ -1319,7 +1366,7 @@ function renderPhaseA(chart) {
     ? (lang === "hi" ? `विम्शोत्तरी ${planetName(r.dashaLord)} से शुरू होती है (${planetName(chart.vimshottari.startLord)} के स्थान पर)।` : `Vimshottari starts with ${planetName(r.dashaLord)} instead of ${planetName(chart.vimshottari.startLord)}.`)
     : (lang === "hi" ? `विम्शोत्तरी की शुरुआत ${Math.abs(Math.round(r.dashaShiftDays))} दिन ${r.dashaShiftDays > 0 ? "आगे" : "पीछे"} खिसकती है।` : `Vimshottari start shifts by ${Math.abs(Math.round(r.dashaShiftDays))} days ${r.dashaShiftDays > 0 ? "later" : "earlier"}.`)}</p>`).join("");
   // Fixed stars
-  const fstars = fixedStars(engine, chart);
+  const fstars = PA.fixedStars;
   $("starsBlock").innerHTML = (fstars.hits.length
     ? `<div class="table-scroll"><table class="kv-table"><thead><tr><th>${lang === "hi" ? "तारा" : "Star"}</th><th>${lang === "hi" ? "परिमाण" : "Mag"}</th><th>${lang === "hi" ? "जन्म बिंदु" : "Natal point"}</th><th>${lang === "hi" ? "प्रयुक्त कोण" : "Orb used"}</th><th>${lang === "hi" ? "सटीक दूरी" : "Exact separation"}</th></tr></thead><tbody>`
       + fstars.hits.map((h) => `<tr><td>${esc(h.star)}</td><td>${h.mag.toFixed(2)}</td><td>${planetName(h.point)}</td><td>${h.orb}°</td><td>${h.sep.toFixed(2)}°</td></tr>`).join("") + "</tbody></table></div>"
@@ -1327,7 +1374,7 @@ function renderPhaseA(chart) {
     + `<details class="trig-group"><summary>${lang === "hi" ? "सभी 15 तारों की स्थितियाँ" : "All 15 star positions"}</summary><div class="table-scroll"><table class="kv-table"><thead><tr><th>${lang === "hi" ? "तारा" : "Star"}</th><th>${lang === "hi" ? "स्थिति (राशिचक्र)" : "Position (sidereal)"}</th><th>${lang === "hi" ? "परिमाण" : "Mag"}</th></tr></thead><tbody>`
     + fstars.stars.map((s) => `<tr><td>${esc(s.label)}</td><td>${posStr(s.abs)}</td><td>${s.mag.toFixed(2)}</td></tr>`).join("") + "</tbody></table></div></details>";
   // Life map
-  const map = lifeMap(engine, chart, lastAdv);
+  const map = PA.lifeMap;
   const span = map.endJd - map.birthJd;
   $("lifeMapBlock").innerHTML = map.lanes.map((lane) => `
     <div class="life-lane"><span class="life-lane-label">${esc(lane.label)}</span>
@@ -1340,14 +1387,14 @@ function renderPhaseA(chart) {
     + (map.bands.length ? map.bands.map((b) => `<tr><td>${fmtJdLocal(b.fromJd, false)}${b.toJd > b.fromJd ? ` → ${fmtJdLocal(b.toJd, false)}` : ""}</td><td>${b.members.map((m) => `${esc(m.system)} → ${esc(m.label)} (${fmtJdLocal(m.jd, false)})`).join("; ")}</td></tr>`).join("")
       : `<tr><td colspan="2">${lang === "hi" ? "घोषित 183-दिन खिड़की में कोई बैंड नहीं।" : "No bands within the declared 183-day window."}</td></tr>`) + "</tbody>";
   // Declinations
-  const decl = declinations(engine, chart);
+  const decl = PA.declinations;
   const obl = decl.find((d) => d.name === "__obliquity");
   const fmtDec = (d) => `${d >= 0 ? "+" : "−"}${fmtDMS(Math.abs(d))} ${d >= 0 ? "N" : "S"}`;
   $("declTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "ग्रह" : "Graha"}</th><th>${lang === "hi" ? "क्रांति" : "Declination"}</th><th>${lang === "hi" ? "सीमा-बाहर?" : "Out of bounds?"}</th></tr></thead><tbody>`
     + decl.filter((d) => d.name !== "__obliquity").map((d) => `<tr><td>${planetName(d.name)}</td><td>${fmtDec(d.declination)}</td><td>${d.outOfBounds ? (lang === "hi" ? "हाँ" : "Yes") : "—"}</td></tr>`).join("")
     + `</tbody><caption class="note-text">${lang === "hi" ? "इस तिथि की तिर्यकता" : "Obliquity of the date"}: ${fmtDMS(obl.declination)}</caption>`;
   // Lifetime Sade Sati
-  const ss = sadeSatiLifetime(engine, chart);
+  const ss = PA.sadeSatiLifetime;
   const ssName = (k) => lang === "hi" ? k.replace("Sade Sati · phase 1", "साढ़े साती · चरण 1").replace("Sade Sati · phase 2 (peak)", "साढ़े साती · चरण 2 (चरम)").replace("Sade Sati · phase 3", "साढ़े साती · चरण 3").replace("Kantaka Shani (4th from Moon)", "कंटक शनि (चंद्र से चतुर्थ)").replace("Ashtama Shani (8th from Moon)", "अष्टम शनि (चंद्र से अष्टम)") : k;
   $("sadeLifeTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "खिड़की" : "Window"}</th><th>${lang === "hi" ? "से" : "From"}</th><th>${lang === "hi" ? "तक" : "To"}</th></tr></thead><tbody>`
     + ss.map((w) => `<tr><td>${esc(ssName(w.kind))}</td><td>${fmtJdLocal(w.fromJd, false)}</td><td>${fmtJdLocal(w.toJd, false)}</td></tr>`).join("") + "</tbody>";
@@ -1361,10 +1408,17 @@ function renderPhaseA(chart) {
   if (!$("ephYear").value) $("ephYear").value = nowY;
 }
 
-function renderSkyCalendar() {
-  if (!lastEngineRef) return;
+// Batch 1: the year calendar is a worker job, cached per year.
+let lastSkyCal = null, lastSkyCalYear = 0;
+async function renderSkyCalendar() {
   const year = Math.min(2100, Math.max(1900, Number($("calYear").value || new Date().getFullYear())));
-  const cal = skyCalendar(lastEngineRef, year);
+  let cal;
+  if (lastSkyCal && lastSkyCalYear === year) cal = lastSkyCal;
+  else {
+    try { cal = await ephem.call("COMPUTE_SKYCAL", { year }); }
+    catch { return; }
+    lastSkyCal = cal; lastSkyCalYear = year;
+  }
   $("stationsTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "तिथि व समय (UT)" : "Date &amp; time (UT)"}</th><th>${lang === "hi" ? "ग्रह" : "Graha"}</th><th>${lang === "hi" ? "मुड़ता है" : "Turns"}</th></tr></thead><tbody>`
     + (cal.stations.length ? cal.stations.map((s) => `<tr><td>${fmtJdLocal(s.jd - lastInput.tzOffsetMinutes / 1440)}</td><td>${planetName(s.planet)}</td><td>${s.toRetrograde ? (lang === "hi" ? "वक्री" : "Retrograde") : (lang === "hi" ? "मार्गी" : "Direct")}</td></tr>`).join("") : `<tr><td colspan="3">—</td></tr>`) + "</tbody>";
   $("combustionTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "ग्रह" : "Graha"}</th><th>${lang === "hi" ? "से" : "From"}</th><th>${lang === "hi" ? "तक" : "To"}</th></tr></thead><tbody>`
@@ -1374,10 +1428,16 @@ function renderSkyCalendar() {
 }
 
 let lastMasa = null;
-function renderMasa() {
-  if (!lastChart || !lastEngineRef || !lastInput) return;
+// Batch 1: Masa Pravesha rows (with their monthly charts) come from
+// the COMPUTE_MASA job; the table paint below is unchanged.
+async function renderMasa() {
+  if (!lastChart || !lastInput) return;
   const C = Math.min(100, Math.max(0, Number($("masaYear").value || 0)));
-  lastMasa = masaPravesha(lastEngineRef, lastInput, lastChart, C);
+  const chartRef = lastChart;
+  try {
+    ({ rows: lastMasa } = await ephem.call("COMPUTE_MASA", { input: lastInput, chart: chartRef, completedYears: C }));
+  } catch { return; }
+  if (lastChart !== chartRef) return;
   $("masaTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "महीना" : "Month"}</th><th>${lang === "hi" ? "शुरू (स्थानीय)" : "Starts (local)"}</th><th>${lang === "hi" ? "मास लग्न" : "Monthly Lagna"}</th><th>${lang === "hi" ? "मुंथा" : "Muntha"}</th><th>${lang === "hi" ? "मासेश (मुंथा-स्वामी)" : "Masesha (Muntha lord)"}</th></tr></thead><tbody>`
     + lastMasa.map((m) => `<tr><td>${m.month}</td><td>${fmtJdLocal(m.jd)}</td><td>${posStr(m.chart.lagna.abs)}</td><td>${signName(m.munthaSign)}</td><td>${planetName(m.munthaLord)}</td></tr>`).join("") + "</tbody>";
   const sel = $("masaMonth");
@@ -1397,10 +1457,11 @@ $("trigSpan")?.addEventListener("change", () => renderTriggers());
 $("calBtn")?.addEventListener("click", () => renderSkyCalendar());
 $("masaBtn")?.addEventListener("click", () => renderMasa());
 $("masaMonth")?.addEventListener("change", () => renderMasaChart());
-$("ephBtn")?.addEventListener("click", () => {
-  if (!lastEngineRef) return;
+$("ephBtn")?.addEventListener("click", async () => {
   const year = Math.min(2100, Math.max(1900, Number($("ephYear").value || new Date().getFullYear())));
-  const csv = ephemerisCsv(lastEngineRef, year, $("ephAyanamsa").value);
+  let csv;
+  try { ({ csv } = await ephem.call("COMPUTE_EPHEMERIS_CSV", { year, modeKey: $("ephAyanamsa").value })); }
+  catch { return; }
   const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
   const a = document.createElement("a");
   a.href = url; a.download = `kundlived-ephemeris-${year}.csv`; a.click();
@@ -1408,35 +1469,42 @@ $("ephBtn")?.addEventListener("click", () => {
 });
 
 // Stage F: Varshaphal panel for a chosen completed-years value.
-function renderVarshaphal() {
-  if (!lastChart || !lastEngineRef) return;
-  const eng = lastEngineRef, chart = lastChart, input = lastInput;
+// Batch 1: the whole Varshaphal pack (return moment, annual chart,
+// Varshesha, Mudda, Tithi Pravesha) comes from one worker job, cached
+// per (chart, requested year); the paint below is unchanged.
+let lastVarsha = null, lastVarshaKey = "";
+async function renderVarshaphal() {
+  if (!lastChart || !lastInput) return;
+  const chart = lastChart, input = lastInput;
   const inp = $("varshaYear");
-  let C = parseInt(inp.value, 10);
-  if (Number.isNaN(C) || C < 0) {
-    // Default: the current running year (last return in the past).
-    C = Math.max(0, Math.floor((Date.now() / 86400000 + 2440587.5 - chart.jdUt) / 365.2564));
-    while (C > 0 && solarReturnJd(eng, chart, C) > Date.now() / 86400000 + 2440587.5) C--;
-    inp.value = C;
+  let reqC = parseInt(inp.value, 10);
+  if (Number.isNaN(reqC) || reqC < 0) reqC = null;
+  const key = `${chart.jdUt}|${reqC}`;
+  let res;
+  if (lastVarsha && lastVarshaKey === key) res = lastVarsha;
+  else {
+    try { res = await ephem.call("COMPUTE_VARSHAPHAL", { input, chart, completedYears: reqC }); }
+    catch { return; }
+    if (lastChart !== chart) return;
+    lastVarsha = res; lastVarshaKey = `${chart.jdUt}|${res.C}`;
   }
-  const rJd = solarReturnJd(eng, chart, C);
-  const fmt = (jd) => eng.fmtDate(eng.jdToLocalDate(jd, input.tzOffsetMinutes));
-  const annual = chartAtJd(eng, input, rJd);
-  $("varshaReturnLine").innerHTML = `Solar return for the year beginning at age <strong>${C}</strong>: <strong>${fmt(rJd)}</strong> (local time at the birth place). Varsha Lagna: <strong>${signName(SIGNS[annual.lagna.sign])}</strong>.`;
+  const C = res.C;
+  inp.value = C;
+  const annual = res.annual;
+  $("varshaReturnLine").innerHTML = `Solar return for the year beginning at age <strong>${C}</strong>: <strong>${res.returnDate}</strong> (local time at the birth place). Varsha Lagna: <strong>${signName(SIGNS[annual.lagna.sign])}</strong>.`;
   $("varshaChartHolder").innerHTML = renderChartSvg(state.style, occupantsFor(annual, "D1"));
   $("varshaTable").innerHTML = `<thead><tr><th>Graha</th><th>Sign</th><th>Degree</th></tr></thead><tbody>` +
     annual.grahas.map((g) => `<tr><td>${planetName(g.name)}</td><td>${signName(g.sign)}</td><td class="num">${fmtDMS(g.degree)}</td></tr>`).join("") + "</tbody>";
   const muntha = (chart.lagna.sign + C) % 12;
   $("munthaLine").innerHTML = `Muntha: <strong>${signName(SIGNS[muntha])}</strong> (birth Lagna ${signName(SIGNS[chart.lagna.sign])} advanced ${C} sign${C === 1 ? "" : "s"}), in house ${((muntha - annual.lagna.sign + 12) % 12) + 1} of the annual chart.`;
-  const vs = varshesha(eng, input, chart, C);
+  const vs = res.varshesha;
   $("varsheshaBlock").innerHTML = `<h3>Varshesha (Lord of the Year)</h3><p><strong>${planetName(PLANET_NAMES[vs.lord])}</strong> — chosen as ${esc(vs.via)}.</p>` +
     `<p class="note-text">Panchadhikari candidates: ${vs.candidates.map((c) => planetName(PLANET_NAMES[c])).join(", ")}. Panchavargiya Bala: ${Object.entries(vs.pvb).map(([p, v]) => `${planetName(PLANET_NAMES[p])} ${v}`).join(" · ")}. ${vs.night ? "The return moment falls at night by local sunrise/sunset, so the Moon-side officers were used." : "The return moment falls in daytime by local sunrise/sunset, so the Sun-side officers were used."}</p>`;
   $("muddaTable").innerHTML = `<thead><tr><th>Mudda lord</th><th>From</th><th>To</th></tr></thead><tbody>` +
-    muddaDasha(eng, chart, C).map((r) => `<tr><td>${planetName(PLANET_NAMES[r.lord])}</td><td>${fmt(r.startJd)}</td><td>${fmt(r.endJd)}</td></tr>`).join("") + "</tbody>";
-  const tpYear = input.year + C;
-  const tpJd = tithiPraveshaJd(eng, chart, tpYear);
-  $("tithiLine").innerHTML = tpJd
-    ? `Tithi Pravesha ${tpYear}: <strong>${fmt(tpJd)}</strong> — the natal tithi (${chart.panchanga.tithi.name}) returns in the same lunar month.`
+    res.mudda.map((r) => `<tr><td>${planetName(PLANET_NAMES[r.lord])}</td><td>${r.startDate}</td><td>${r.endDate}</td></tr>`).join("") + "</tbody>";
+  const tpYear = res.tpYear;
+  $("tithiLine").innerHTML = res.tpJd
+    ? `Tithi Pravesha ${tpYear}: <strong>${res.tpDate}</strong> — the natal tithi (${chart.panchanga.tithi.name}) returns in the same lunar month.`
     : `Tithi Pravesha ${tpYear}: not found in the search window.`;
 }
 
@@ -1453,10 +1521,14 @@ function renderSystems(chart) {
   // BNN with today's slow transits
   let transitSigns = null;
   try {
-    if (lastEngineRef && lastInput) {
-      const gc = gocharToday(lastEngineRef, lastInput.tzOffsetMinutes);
-      transitSigns = gc.rows.filter((r) => ["Jupiter", "Saturn", "Rahu"].includes(r.name))
-        .map((r) => ({ name: r.name, sign: r.sign, deg: r.degree }));
+    if (lastInput) {
+      // Batch 1: BNN transits come from the cached COMPUTE_GOCHAR job
+      // (raw Lahiri rows — the same source renderMainChart overlays).
+      ensureGochar();
+      if (lastGochar) {
+        transitSigns = lastGochar.rows.filter((r) => ["Jupiter", "Saturn", "Rahu"].includes(r.name))
+          .map((r) => ({ name: r.name, sign: r.sign, deg: r.degree }));
+      }
     }
   } catch { transitSigns = null; }
   const bnn = computeBNN(chart, transitSigns);
@@ -1735,12 +1807,14 @@ function restoreActiveProfile() {
 // so the chart can be reproduced in any other software.
 const EPH_BASIS = "JPL DE431 — Swiss compressed files (sepl_18 / semo_18, 1800–2399; Swiss Moshier fallback outside that range)";
 function sweVersion() {
-  try { return lastEngineRef?.swe?.version?.() || "2.10.03"; } catch { return "2.10.03"; }
+  // Batch 1: the version string travels in the COMPUTE_CHART bundle's
+  // receipt meta (read from the engine inside the worker).
+  return lastReceiptMeta?.sweVersion || "2.10.03";
 }
 function receiptLines(chart, meta) {
   const ver = sweVersion();
   let dtSecs = null;
-  try { dtSecs = lastEngineRef.swe.deltat(chart.jdUt) * 86400; } catch { /* receipt stays complete without it */ }
+  dtSecs = lastReceiptMeta?.deltatSecs ?? null;
   const iana = typeof selectedIanaTz !== "undefined" ? selectedIanaTz : null;
   return {
     engine: `Swiss Ephemeris ${ver} (swisseph-wasm 0.1.0), running in your browser`,
@@ -1787,15 +1861,18 @@ function fillRail(chart) {
   $("railAyanamsa").textContent = `${chart.settings.ayanamsaName} ${fmtDMS(chart.ayanamsa)}`;
   $("railNodes").textContent = chart.settings.nodeConvention;
   try {
-    const ss = sadeSati(lastEngineRef, moon.sign);
-    $("railSade").textContent = ss.current
+    const ss = lastSadeSati;
+    $("railSade").textContent = ss?.current
       ? ss.current.phase.split(" (")[0]
       : (lang === "hi" ? "अभी नहीं चल रही" : "Not running now");
   } catch { $("railSade").textContent = "—"; }
 }
 
+let viewAtGenerateStart = null;
 function renderAll(chart) {
-  if (currentView !== "calculator") setView("calculator", { scroll: false });
+  // Only switch when the user is still where this generate started —
+  // a mid-computation navigation is a deliberate choice and wins.
+  if (currentView !== "calculator" && currentView === viewAtGenerateStart) setView("calculator", { scroll: false });
   setResultTab("overview");
   $("result").hidden = false;
   $("result").classList.add("on"); // v3 CSS shows the section via .on
@@ -1835,10 +1912,10 @@ function renderAll(chart) {
   renderDasha(chart);
   renderAdvanced(chart, lastAdv);
   renderDoshas(chart);
-  renderSadeSati(lastEngineRef, chart);
+  renderSadeSati(chart);
   renderRemedies(lastAdv);
   renderBaby(chart);
-  renderSensitivity(lastEngineRef, lastInput);
+  renderSensitivity();
   renderSensPreview();
   syncConventionControls();
   renderKP(lastKp);
@@ -2010,38 +2087,60 @@ $("sensSlider").addEventListener("input", (e) => {
   const off = parseInt(e.target.value, 10);
   $("sensSliderLabel").textContent = `${off > 0 ? "+" : ""}${off} min`;
   clearTimeout(sensTimer);
-  sensTimer = setTimeout(() => {
-    if (!lastInput || !lastEngineRef) return;
+  // Batch 1: the two preview charts come from the per-generate
+  // sensitivity cache when present (synchronous paint, identical
+  // values), else from COMPUTE_CHART_CORE jobs; the 350 ms debounce
+  // is unchanged, so the slider never fires work per pixel.
+  sensTimer = setTimeout(async () => {
+    if (!lastInput) return;
+    const cached = lastSensCache?.get(off);
+    const cachedNext = off < 15 ? lastSensCache?.get(off + 1) : undefined;
+    if (cached && (off >= 15 || cachedNext)) {
+      paintSensSliderResult(off, cached.core, cachedNext?.core ?? null);
+      return;
+    }
     const total = lastInput.hour * 60 + lastInput.minute + off;
     const inp = { ...lastInput, hour: Math.floor(((total % 1440) + 1440) % 1440 / 60), minute: ((total % 60) + 60) % 60 };
-    const c = lastEngineRef.computeChart(inp);
-    const moon = c.grahas.find((g) => g.name === "Moon");
-    const baseMoon = lastChart.grahas.find((g) => g.name === "Moon");
-    let extra = "";
-    if (off < 15) {
-      const total2 = total + 1;
-      const inp2 = { ...lastInput, hour: Math.floor(((total2 % 1440) + 1440) % 1440 / 60), minute: ((total2 % 60) + 60) % 60 };
-      const c2 = lastEngineRef.computeChart(inp2);
-      const moon2 = c2.grahas.find((g) => g.name === "Moon");
-      if (moon2.sign !== moon.sign) extra = " The Moon sign flips within the next minute after this shifted time.";
-      if (c2.lagna.sign !== c.lagna.sign) extra += " The Lagna sign also flips within the next minute.";
-    }
-    $("sensSliderResult").innerHTML =
-      `<p>At <strong>${off > 0 ? "+" : ""}${off} min</strong>: Lagna <strong>${signName(c.lagna.sign)}</strong> · Moon <strong>${signName(moon.sign)}</strong> (${nakName(moon.nakshatra.index)} Pada ${moon.nakshatra.pada})` +
-      `${moon.sign !== baseMoon.sign ? " — the Moon sign is different from the entered time." : ""}${extra}</p>`;
+    let c, second = null;
+    try {
+      const jobs = [ephem.call("COMPUTE_CHART_CORE", { input: inp })];
+      if (off < 15) {
+        const total2 = total + 1;
+        const inp2 = { ...lastInput, hour: Math.floor(((total2 % 1440) + 1440) % 1440 / 60), minute: ((total2 % 60) + 60) % 60 };
+        jobs.push(ephem.call("COMPUTE_CHART_CORE", { input: inp2 }));
+      }
+      const [r1, r2] = await Promise.all(jobs);
+      c = r1.chart; second = r2?.chart ?? null;
+    } catch { return; }
+    paintSensSliderResult(off, c, second);
   }, 350);
 });
+function paintSensSliderResult(off, c, second) {
+  const moon = c.grahas.find((g) => g.name === "Moon");
+  const baseMoon = lastChart.grahas.find((g) => g.name === "Moon");
+  let extra = "";
+  if (second) {
+    const moon2 = second.grahas.find((g) => g.name === "Moon");
+    if (moon2.sign !== moon.sign) extra = " The Moon sign flips within the next minute after this shifted time.";
+    if (second.lagna.sign !== c.lagna.sign) extra += " The Lagna sign also flips within the next minute.";
+  }
+  $("sensSliderResult").innerHTML =
+    `<p>At <strong>${off > 0 ? "+" : ""}${off} min</strong>: Lagna <strong>${signName(c.lagna.sign)}</strong> · Moon <strong>${signName(moon.sign)}</strong> (${nakName(moon.nakshatra.index)} Pada ${moon.nakshatra.pada})` +
+    `${moon.sign !== baseMoon.sign ? " — the Moon sign is different from the entered time." : ""}${extra}</p>`;
+}
 
-$("btrBtn").addEventListener("click", () => {
-  if (!lastInput || !lastEngineRef) { $("btrBlock").innerHTML = `<p class="muted">Generate a chart first.</p>`; return; }
+$("btrBtn").addEventListener("click", async () => {
+  if (!lastInput) { $("btrBlock").innerHTML = `<p class="muted">Generate a chart first.</p>`; return; }
   $("btrBlock").innerHTML = `<p class="muted">Scanning 61 minutes…</p>`;
-  setTimeout(() => {
-    const tr = btrScan(lastEngineRef, lastInput, 30);
+  {
+    let tr;
+    try { ({ rows: tr } = await ephem.call("COMPUTE_BTR", { input: lastInput })); }
+    catch { $("btrBlock").innerHTML = `<p class="muted">The scan could not run — please try again.</p>`; return; }
     if (!tr.length) { $("btrBlock").innerHTML = `<p class="muted">No boundary change within ±30 minutes — the entered time is stable on all four measures.</p>`; return; }
     $("btrBlock").innerHTML = `<div class="table-scroll"><table class="kv-table"><thead><tr><th>At offset</th><th>What changes</th><th>From → To</th></tr></thead><tbody>`
       + tr.map((t) => `<tr><td class="num">${t.offset > 0 ? "+" : ""}${t.offset} min</td><td>${esc(t.kind)}</td><td>${esc(t.from)} → ${esc(t.to)}</td></tr>`).join("") + "</tbody></table></div>"
       + `<p class="muted">Match these candidate windows against dated life events. A change of the Moon's nakshatra also restarts the Vimshottari sequence from a different lord.</p>`;
-  }, 30);
+  }
 });
 
 // ---------- matching (5a + 6.14) ----------
@@ -2071,10 +2170,11 @@ $("matchBtn").addEventListener("click", async () => {
   if (!gIn || !bIn) { status.textContent = "Please fill both sides completely."; return; }
   status.textContent = "Calculating both charts on this device…";
   try {
-    const engine = await getEngine();
-    lastEngineRef = engine;
-    const gChart = engine.computeChart(gIn);
-    const bChart = engine.computeChart(bIn);
+    // Batch 1: both charts come from COMPUTE_CHART_CORE jobs.
+    const [{ chart: gChart }, { chart: bChart }] = await Promise.all([
+      ephem.call("COMPUTE_CHART_CORE", { input: gIn }),
+      ephem.call("COMPUTE_CHART_CORE", { input: bIn }),
+    ]);
     const gMoon = gChart.grahas.find((g) => g.name === "Moon");
     const bMoon = bChart.grahas.find((g) => g.name === "Moon");
     const gm = gunMilan(gMoon.abs, bMoon.abs);
@@ -2183,12 +2283,15 @@ function renderDailyPersonal(gc, dp) {
 async function renderDaily() {
   const status = $("dailyStatus");
   try {
-    const engine = await getEngine();
-    lastEngineRef = engine;
     const dv = $("d-date").value;
     const [y, mo, d] = dv ? dv.split("-").map(Number) : (() => { const n = new Date(); return [n.getFullYear(), n.getMonth() + 1, n.getDate()]; })();
     const place = { lat: parseFloat($("d-lat").value), lon: parseFloat($("d-lon").value), tzOffsetMinutes: offsetForForm("d", "d-tz", y, mo, d, 12, 0) };
-    const dp = dailyPanchanga(engine, place, y, mo, d);
+    // Batch 1: the whole Daily bundle (panchanga, gochar, rashifal,
+    // timings, Bala inputs, monthly table, sankranti, eclipses and the
+    // Prasna chart) comes from one COMPUTE_DAILY worker job.
+    const bundle = await ephem.call("COMPUTE_DAILY", { place, year: y, month: mo, day: d });
+    lastDaily = bundle;
+    const dp = bundle.dp;
     $("dailyPanchangaBlock").innerHTML =
       `<table class="kv-table"><tbody>
       <tr><td>Weekday (Vara)</td><td>${esc(dp.vara)}</td></tr>
@@ -2201,14 +2304,14 @@ async function renderDaily() {
       <tr><td>Rahu Kaal</td><td>${esc(dp.rahuKaal)}</td></tr>
       </tbody></table>
       <p class="note-text">Panchanga values are taken at sunrise, the classical convention. (The birth chart above shows the Panchanga at the exact birth moment.)</p>`;
-    const gc = gocharToday(engine, place.tzOffsetMinutes);
+    const gc = bundle.gc;
     $("gocharTable").innerHTML = `<thead><tr><th>Graha</th><th>Sign</th><th>Degree</th><th>Nakshatra</th><th>Motion</th></tr></thead><tbody>` +
       gc.rows.map((r) => `<tr><td>${planetName(r.name)}</td><td>${signName(r.sign)}</td><td class="num">${fmtDMS(r.degree)}</td><td>${nakName(r.nakshatra.index)} ${r.nakshatra.pada}</td><td>${r.retrograde ? "Retrograde" : "Direct"}</td></tr>`).join("") + `</tbody>`;
     $("gocharTheme").textContent = MOON_TRANSIT_THEMES[gc.moonSign];
     renderDailyPersonal(gc, dp);
-    const rf = dailyRashifal(engine, place.tzOffsetMinutes);
+    const rf = bundle.rf;
     $("rashifalGrid").innerHTML = rf.rows.map((r) => `<div class="rf-card"><b>${signName(SIGNS_SAFE(r.sign))}</b>${esc(r.text.replace(/^For .*? Moon sign: /, ""))}</div>`).join("");
-    await renderDailyPlus(engine, place, y, mo, d, dp);
+    renderDailyPlus(bundle, place, y, mo, d, dp);
     status.textContent = "";
   } catch (err) {
     status.textContent = `Daily section failed: ${err.message}`;
@@ -2217,12 +2320,10 @@ async function renderDaily() {
 // ---------- daily plus (Stage A: Hora/Choghadiya/Trikalam, Bala,
 // Bhadra, Panchaka, Muhurta Shuddhi, monthly table, Sankranti) ----------
 let lastDailyCtx = null;
-async function renderDailyPlus(engine, place, y, mo, d, dp) {
+function renderDailyPlus(bundle, place, y, mo, d, dp) {
   lastDailyCtx = { place, y, mo, d };
-  const t = dayTimings(engine, place, y, mo, d);
-  const bw = bhadraWindows(engine, place, y, mo, d);
-  const jd0Ut = engine.swe.julday(y, mo, d, 0) - place.tzOffsetMinutes / 1440;
-  const bwHours = bw.map((w) => ({ start: (w.startJd - jd0Ut) * 24, end: (w.endJd - jd0Ut) * 24, startDate: w.start.dateISO, endDate: w.end.dateISO }));
+  const t = bundle.timings;
+  const bwHours = bundle.bhadra;
   // "Now" at the selected place, only meaningful for today's date there.
   const nowUtcH = Date.now() / 3600000;
   const nowLocal = new Date((nowUtcH * 3600 + place.tzOffsetMinutes * 60) * 1000);
@@ -2274,14 +2375,14 @@ async function renderDailyPlus(engine, place, y, mo, d, dp) {
       : `<p>No Bhadra (Vishti) period on this date.</p>`);
 
   // Panchaka period
-  const pk = panchakaPeriod(engine, place, y, mo, d);
+  const pk = bundle.panchaka;
   $("panchakaBlock").innerHTML = `<div class="panel-head"><h3>Panchaka</h3></div>` +
     (pk.active
       ? `<p><strong>Panchaka is running</strong> (Moon in Aquarius–Pisces). Started ${esc(pk.start.dateISO)} ${fmtHours(pk.start.hours)} · ends ${esc(pk.end.dateISO)} ${fmtHours(pk.end.hours)}.</p>`
       : `<p>Not in Panchaka. Next period: ${esc(pk.start.dateISO)} ${fmtHours(pk.start.hours)} → ${esc(pk.end.dateISO)} ${fmtHours(pk.end.hours)}.</p>`);
 
   // Panchaka Rahitha windows
-  const pr = panchakaRahitha(engine, place, y, mo, d);
+  const pr = bundle.rahitha;
   if (pr.polar) {
     $("rahithaBlock").innerHTML = `<div class="panel-head"><h3>Panchaka Rahitha (rising-sign windows)</h3></div><p class="note-text">Needs a sunrise — undefined on this polar date.</p>`;
   } else {
@@ -2309,37 +2410,34 @@ async function renderDailyPlus(engine, place, y, mo, d, dp) {
       </div>`;
   }
 
-  renderMonthlySankranti(engine, place, y, mo);
+  renderMonthlySankranti(bundle.monthly, bundle.sankranti, y, mo, bundle);
 }
 
-function renderMonthlySankranti(engine, place, y, mo) {
-  const rows = monthlyRiseSet(engine, place, y, mo);
+function renderMonthlySankranti(rows, cal, y, mo, eclBundle) {
   let mt = `<thead><tr><th>Day</th><th>Sunrise</th><th>Sunset</th><th>Moonrise</th><th>Moonset</th></tr></thead><tbody>`;
   for (const r of rows) {
     mt += `<tr><td>${r.day}</td><td class="num">${fmtHours(r.sunrise)}</td><td class="num">${fmtHours(r.sunset)}</td><td class="num">${fmtHours(r.moonrise)}</td><td class="num">${fmtHours(r.moonset)}</td></tr>`;
   }
   $("monthTable").innerHTML = mt + "</tbody>";
   $("monthInput").value = `${y}-${pad2(mo)}`;
-  const cal = sankrantiCalendar(engine, y, place.tzOffsetMinutes);
   $("sankrantiYear").textContent = String(y);
   $("sankrantiHead").hidden = false; // heading only appears once a real year fills it
   let st = `<thead><tr><th>Ingress into</th><th>Date</th><th>Time (local)</th></tr></thead><tbody>`;
   for (const c of cal) st += `<tr><td>${signName(c.sign)}</td><td>${esc(c.dateISO)}</td><td class="num">${fmtHours(c.hours)}</td></tr>`;
   $("sankrantiTable").innerHTML = st + "</tbody>";
-  renderGrahanPrasna(engine, place);
+  renderGrahanPrasna(eclBundle);
 }
 
-function renderGrahanPrasna(engine, place) {
-  const now = new Date();
-  const jdNow = engine.swe.julday(now.getUTCFullYear(), now.getUTCMonth() + 1, now.getUTCDate(), now.getUTCHours() + now.getUTCMinutes() / 60);
-  const ecl = nextEclipses(engine, jdNow, 3);
-  const locFmt = (jd) => { const loc = engine.jdToLocalDate(jd + place.tzOffsetMinutes / 1440); return `${loc.year}-${pad2(loc.month)}-${pad2(Math.floor(loc.day))} ${fmtHours(loc.hourFloat)}`; };
+function renderGrahanPrasna(bundle) {
+  // Batch 1: eclipse rows arrive preformatted from the COMPUTE_DAILY
+  // job (same local-time strings the page produced before), and the
+  // Prasna chart of the moment travels in the same bundle.
+  if (!bundle) return;
   let gt = `<div class="table-scroll"><table class="kv-table"><thead><tr><th></th><th>Type</th><th>Maximum (local)</th></tr></thead><tbody>`;
-  for (const e of ecl.solar) gt += `<tr><td>Solar</td><td>${e.type}${e.central ? " · central" : ""}</td><td class="num">${locFmt(e.jd)}</td></tr>`;
-  for (const e of ecl.lunar) gt += `<tr><td>Lunar</td><td>${e.type}</td><td class="num">${locFmt(e.jd)}</td></tr>`;
+  for (const e of bundle.eclipses) gt += `<tr><td>${e.kind}</td><td>${e.type}${e.kind === "Solar" && e.central ? " · central" : ""}</td><td class="num">${esc(e.local)}</td></tr>`;
   $("grahanBlock").innerHTML = gt + "</tbody></table></div>";
-  const pInput = { name: "Prasna", year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate(), hour: now.getHours(), minute: now.getMinutes(), second: now.getSeconds(), lat: place.lat, lon: place.lon, tzOffsetMinutes: place.tzOffsetMinutes, placeName: place.name || "" };
-  const pc = engine.computeChart(pInput);
+  const pc = bundle.prasnaChart;
+  const now = new Date();
   $("prasnaBlock").innerHTML = `<p class="note-text"><strong>Chart only — no automatic judgement is given.</strong> Prasna (horary) interpretation is a judgement call for a human astrologer; this site shows the exact chart of the moment at the daily location and nothing more.</p>`
     + renderChartSvg(state.style, occupantsFor(pc, "D1"))
     + `<p class="muted">Lagna ${signName(pc.lagna.sign)} ${fmtDMS(pc.lagna.degree)} · Moon ${signName(pc.grahas[1].sign)} ${fmtDMS(pc.grahas[1].degree)} · ${esc(now.toLocaleString())} local</p>`;
@@ -2406,17 +2504,24 @@ function applyLang() {
   document.documentElement.lang = lang === "hi" ? "hi" : "en";
   if (lastChart) { renderMainChart(); renderTable(lastChart); if (lastAdv) renderPlainReading(lastChart); }
 }
-$("langToggle").addEventListener("click", () => { lang = lang === "hi" ? "en" : "hi"; applyLang(); });
+let themePaintHook = null;
+$("langToggle").addEventListener("click", () => { lang = lang === "hi" ? "en" : "hi"; applyLang(); themePaintHook?.(); });
 
-// ---------- theme toggle (Parchment & Kumkum): Auto → Light → Dark ----------
-// The choice persists in localStorage ("kv-theme"); the head script in
-// index.html applies it before first paint. Auto = follow the device.
+// ---------- theme toggle: Auto → Paper → Light → Dark (Batch 1) ----------
+// Four modes via data-theme on <html>: Auto follows the device, Paper
+// is the Parchment & Kumkum brand identity, Light is a clean bright
+// slate, Dark is the deep observatory. The choice persists in
+// localStorage ("kv-theme"); the head script in index.html applies it
+// before first paint (and migrates a pre-Batch-1 stored "light" —
+// which meant the parchment look — to "paper", once).
 {
   const btn = $("themeToggle");
+  const NAMES = { auto: ["Auto", "ऑटो"], paper: ["Paper", "पेपर"], light: ["Light", "लाइट"], dark: ["Dark", "डार्क"] };
   const current = () => { try { return localStorage.getItem("kv-theme") || "auto"; } catch { return "auto"; } };
-  const paint = () => { const t = current(); btn.textContent = `Theme: ${t[0].toUpperCase() + t.slice(1)}`; };
+  const paint = () => { const t = current(); if (btn) btn.textContent = lang === "hi" ? `थीम: ${NAMES[t][1]}` : `Theme: ${NAMES[t][0]}`; };
+  themePaintHook = paint;
   btn?.addEventListener("click", () => {
-    const next = { auto: "light", light: "dark", dark: "auto" }[current()];
+    const next = { auto: "paper", paper: "light", light: "dark", dark: "auto" }[current()];
     try {
       if (next === "auto") { localStorage.removeItem("kv-theme"); delete document.documentElement.dataset.theme; }
       else { localStorage.setItem("kv-theme", next); document.documentElement.dataset.theme = next; }
@@ -2427,7 +2532,7 @@ $("langToggle").addEventListener("click", () => { lang = lang === "hi" ? "en" : 
     // The astrocartography palette is theme-dependent — rebuild it.
     const f = $("acgFilters");
     if (f && f.dataset.built) { delete f.dataset.built; f.innerHTML = ""; }
-    if (lastChart && lastEngineRef) renderAstro();
+    if (lastChart) renderAstro();
   });
   paint();
 }
@@ -2619,14 +2724,22 @@ renderDaily();
 // Engine loading state (Gemini-review fix 7): the form is typable from
 // the first paint; this line reports the ephemeris download honestly
 // instead of leaving a silent wait, and clears when the engine is in.
-getEngine().then(() => {
+// Batch 1: readiness now means the worker answered READY (or the
+// in-page fallback engine demonstrably computes a probe chart).
+ephem.ready.then(async (m) => {
   const es = $("engineStatus");
-  if (es) es.hidden = true;
-}).catch(() => {
-  const es = $("engineStatus");
-  if (es) es.innerHTML = lang === "hi"
-    ? "एफेमेरिस लोड नहीं हो सकी — कनेक्शन जांचकर पेज फिर से लोड करें।"
-    : "The ephemeris could not be loaded — check the connection and reload the page.";
+  if (!es) return;
+  if (m === "local") {
+    try {
+      await ephem.call("COMPUTE_CHART_CORE", { input: { year: 2000, month: 1, day: 1, hour: 12, minute: 0, tzOffsetMinutes: 0, lat: 0, lon: 0 } });
+    } catch {
+      es.innerHTML = lang === "hi"
+        ? "एफेमेरिस लोड नहीं हो सकी — कनेक्शन जांचकर पेज फिर से लोड करें।"
+        : "The ephemeris could not be loaded — check the connection and reload the page.";
+      return;
+    }
+  }
+  es.hidden = true;
 });
 let hashPayload = null;
 if (location.hash.startsWith("#chart=")) {
