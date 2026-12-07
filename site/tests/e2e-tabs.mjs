@@ -45,7 +45,7 @@ const base = `http://127.0.0.1:${server.address().port}`;
 
 const CHROME = `${process.env.HOME}/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell`;
 const proc = spawn(CHROME, [
-  "--no-sandbox", "--disable-gpu", "--remote-debugging-port=9334",
+  "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--remote-debugging-port=9334",
   "--user-data-dir=/tmp/kv-e2e-profile", "about:blank",
 ], { stdio: ["ignore", "ignore", "pipe"] });
 
