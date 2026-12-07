@@ -1,0 +1,53 @@
+name: verify
+
+# Full verification battery on every push / PR to main.
+# The Node suites are dependency-free; the e2e harness speaks raw CDP
+# to chrome-headless-shell, so CI just downloads that binary into the
+# exact path the harness expects ($HOME/.cache/ms-playwright/...).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Node verification suites
+        working-directory: site
+        run: |
+          set -e
+          for t in verify verify-phase2 verify-phase3-6 \
+                   verify-stageA verify-stageB verify-stageC verify-stageD \
+                   verify-stageE verify-stageF verify-stageG verify-stageH \
+                   verify-stageI verify-stageJ \
+                   verify-benchmark verify-btr verify-tz verify-review2 \
+                   verify-plain i18n-coverage; do
+            echo "=== $t ==="
+            node "tests/$t.mjs"
+          done
+
+      - name: Install chrome-headless-shell for the e2e harness
+        run: |
+          set -e
+          VER=$(curl -fsSL https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.parse(d).channels.Stable.version))")
+          echo "chrome-for-testing stable: $VER"
+          DEST="$HOME/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64"
+          mkdir -p "$DEST"
+          curl -fsSL "https://storage.googleapis.com/chrome-for-testing-public/$VER/linux64/chrome-headless-shell-linux64.zip" -o /tmp/chs.zip
+          unzip -q /tmp/chs.zip -d /tmp/chs
+          cp /tmp/chs/chrome-headless-shell-linux64/chrome-headless-shell "$DEST/chrome-headless-shell"
+          chmod +x "$DEST/chrome-headless-shell"
+          "$DEST/chrome-headless-shell" --version
+
+      - name: Browser e2e (CDP harness)
+        working-directory: site
+        run: node tests/e2e-tabs.mjs

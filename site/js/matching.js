@@ -62,7 +62,14 @@ function moonInfo(lon) {
   return { signIdx, sign: GM_SIGNS[signIdx], nak, nakName: GM_NAKS[nak - 1], pada };
 }
 
-// girl = bride, boy = groom (classical convention; kootas are not symmetric).
+// Partner A = first chart entered, Partner B = second chart. (The
+// classical texts frame this as bride/groom and some kootas are not
+// symmetric; the A->B direction below preserves the classical order.)
+const NATURAL_FRIENDS = {
+  Sun: ["Moon", "Mars", "Jupiter"], Moon: ["Sun", "Mercury"], Mars: ["Sun", "Moon", "Jupiter"],
+  Mercury: ["Sun", "Venus"], Jupiter: ["Sun", "Moon", "Mars"], Venus: ["Mercury", "Saturn"],
+  Saturn: ["Mercury", "Venus"],
+};
 export function gunMilan(girlLon, boyLon) {
   const g = moonInfo(girlLon), b = moonInfo(boyLon);
   const varna = VARNA_RANK[SIGN_VARNA[b.sign]] >= VARNA_RANK[SIGN_VARNA[g.sign]] ? 1 : 0;
@@ -78,16 +85,42 @@ export function gunMilan(girlLon, boyLon) {
   const bhakoota = [2, 12, 5, 9, 6, 8].includes(dist) ? 0 : 7;
   const nadi = NADI_CYCLE[(g.nak - 1) % 6] === NADI_CYCLE[(b.nak - 1) % 6] ? 0 : 8;
   const scores = [
-    { name: "Varna", max: 1, score: varna, note: `Girl ${SIGN_VARNA[g.sign]}, boy ${SIGN_VARNA[b.sign]}` },
-    { name: "Vashya", max: 2, score: vashya, note: `${vashyaGroup(girlLon)} / ${vashyaGroup(boyLon)}` },
-    { name: "Tara", max: 3, score: tara, note: `Tara numbers ${tGB} and ${tBG} (3, 5, 7 are not counted)` },
-    { name: "Yoni", max: 4, score: yoni, note: `${YONI_NAMES[YONI_OF_NAK[g.nak - 1]]} / ${YONI_NAMES[YONI_OF_NAK[b.nak - 1]]}` },
-    { name: "Graha Maitri", max: 5, score: maitri, note: `Moon-sign lords ${SIGN_LORDS[g.signIdx]} / ${SIGN_LORDS[b.signIdx]}` },
-    { name: "Gana", max: 6, score: gana, note: `${GANA_NAMES[GANA_OF_NAK[g.nak - 1]]} / ${GANA_NAMES[GANA_OF_NAK[b.nak - 1]]}` },
-    { name: "Bhakoota", max: 7, score: bhakoota, note: `Moon signs are ${dist} apart (girl to boy)` },
-    { name: "Nadi", max: 8, score: nadi, note: `${NADI_NAMES[NADI_CYCLE[(g.nak - 1) % 6]]} / ${NADI_NAMES[NADI_CYCLE[(b.nak - 1) % 6]]}` },
+    { name: "Varna", max: 1, score: varna, note: `Partner A ${SIGN_VARNA[g.sign]}, Partner B ${SIGN_VARNA[b.sign]}`,
+      explain: "Broad temperament class from the Moon sign's element; the point is given when Partner B's class ranks equal or higher in the classical order." },
+    { name: "Vashya", max: 2, score: vashya, note: `${vashyaGroup(girlLon)} / ${vashyaGroup(boyLon)}`,
+      explain: "Mutual attraction and natural give-and-take, from the creature class of each Moon sign (human, quadruped, water-dwelling, wild, insect)." },
+    { name: "Tara", max: 3, score: tara, note: `Tara numbers ${tGB} and ${tBG} (3, 5, 7 are not counted)`,
+      explain: "The nakshatra distance counted both ways; a direction landing on Tara 3, 5 or 7 (Vipata, Pratyaka, Naidhana) earns nothing." },
+    { name: "Yoni", max: 4, score: yoni, note: `${YONI_NAMES[YONI_OF_NAK[g.nak - 1]]} / ${YONI_NAMES[YONI_OF_NAK[b.nak - 1]]}`,
+      explain: "The animal symbols of the two birth nakshatras — the classical proxy for physical and instinctive compatibility." },
+    { name: "Graha Maitri", max: 5, score: maitri, note: `Moon-sign lords ${SIGN_LORDS[g.signIdx]} / ${SIGN_LORDS[b.signIdx]}`,
+      explain: "Friendship between the two Moon-sign lords — how the two ruling minds are said to get along." },
+    { name: "Gana", max: 6, score: gana, note: `${GANA_NAMES[GANA_OF_NAK[g.nak - 1]]} / ${GANA_NAMES[GANA_OF_NAK[b.nak - 1]]}`,
+      explain: "Temperament type (Deva, Manushya, Rakshasa) of each birth nakshatra." },
+    { name: "Bhakoota", max: 7, score: bhakoota, note: `Moon signs are ${dist} apart (Partner A to Partner B)`,
+      explain: "The sign distance between the two Moons; distances 2/12, 5/9 and 6/8 are the classical problem positions and score 0." },
+    { name: "Nadi", max: 8, score: nadi, note: `${NADI_NAMES[NADI_CYCLE[(g.nak - 1) % 6]]} / ${NADI_NAMES[NADI_CYCLE[(b.nak - 1) % 6]]}`,
+      explain: "The pulse class (Aadi, Madhya, Antya) of each birth nakshatra; both partners in the same class score 0." },
   ];
-  return { girl: { ...g, lon: girlLon }, boy: { ...b, lon: boyLon }, scores, total: scores.reduce((s, k) => s + k.score, 0), max: 36 };
+  // Dosha cancellation flags (bhanga). FLAGS ONLY — the printed scores
+  // above never change; the flags report the classical exceptions that
+  // matching texts apply on top of the raw koota result.
+  const nadiPresent = nadi === 0;
+  const nadiReasons = [];
+  if (g.nak === b.nak && g.pada !== b.pada) nadiReasons.push(`both Moons are in ${g.nakName} but in different padas (${g.pada} and ${b.pada}) — the classical exception for same-nakshatra pairs`);
+  if (g.signIdx === b.signIdx && g.nak !== b.nak) nadiReasons.push(`both Moons share the sign ${g.sign} but sit in different nakshatras — a classical exception`);
+  const bhakootPresent = bhakoota === 0;
+  const bhakootReasons = [];
+  const lordG = SIGN_LORDS[g.signIdx], lordB = SIGN_LORDS[b.signIdx];
+  if (bhakootPresent && lordG === lordB) bhakootReasons.push(`both Moon signs are ruled by ${lordG} — same-lord pairs are a classical Bhakoot exception`);
+  if (bhakootPresent && lordG !== lordB && NATURAL_FRIENDS[lordG]?.includes(lordB) && NATURAL_FRIENDS[lordB]?.includes(lordG)) {
+    bhakootReasons.push(`the Moon-sign lords ${lordG} and ${lordB} are mutual natural friends — a classical Bhakoot exception`);
+  }
+  const flags = {
+    nadi: { present: nadiPresent, cancelled: nadiPresent && nadiReasons.length > 0, reasons: nadiReasons },
+    bhakoot: { present: bhakootPresent, cancelled: bhakootPresent && bhakootReasons.length > 0, reasons: bhakootReasons },
+  };
+  return { girl: { ...g, lon: girlLon }, boy: { ...b, lon: boyLon }, scores, flags, total: scores.reduce((s, k) => s + k.score, 0), max: 36 };
 }
 
 // --- Phase 6.14: two-chart deep comparison (beyond the score) ---

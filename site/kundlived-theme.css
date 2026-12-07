@@ -1,0 +1,421 @@
+/* KundliVed theme: Parchment and kumkum
+   Load this AFTER your existing stylesheet:
+   <link rel="stylesheet" href="/kundlived-theme.css">
+   Light by default. Dark follows the device, or force it with
+   <html data-theme="dark"> or <html data-theme="light">. */
+
+:root {
+  --bg: #FBF5E6;
+  --surface: #FFFFFF;
+  --surface-2: #F3E9D0;
+  --text: #2A1B16;
+  --text-muted: #6B5848;
+  --border: #E4D6B4;
+  --accent: #B3261E;
+  --accent-hover: #8F1D17;
+  --on-accent: #FFFFFF;
+  --gold: #C8921B;
+  --gold-soft: #F6E7BF;
+  --focus: #C8921B;
+  --good: #2F6B3A;
+  --good-bg: #E3F0DF;
+  --warn: #8A5A00;
+  --warn-bg: #FAEBC8;
+  --bad: #A32D2D;
+  --bad-bg: #F9E1DE;
+  --chart-line: #2A1B16;
+  --chart-house: #FFFFFF;
+  --chart-planet: #B3261E;
+  --chart-asc: #C8921B;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --font-body: "Source Sans 3", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1E1511;
+    --surface: #2A1D17;
+    --surface-2: #35261E;
+    --text: #F5EBDD;
+    --text-muted: #BBA791;
+    --border: #4A3A30;
+    --accent: #E0594F;
+    --accent-hover: #EC766D;
+    --on-accent: #1E1511;
+    --gold: #E3B04B;
+    --gold-soft: #3F3018;
+    --focus: #E3B04B;
+    --good: #8CCB95;
+    --good-bg: #213A27;
+    --warn: #E8C16A;
+    --warn-bg: #3F3018;
+    --bad: #F0958E;
+    --bad-bg: #44211E;
+    --chart-line: #F5EBDD;
+    --chart-house: #2A1D17;
+    --chart-planet: #E0594F;
+    --chart-asc: #C8921B;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #1E1511;
+  --surface: #2A1D17;
+  --surface-2: #35261E;
+  --text: #F5EBDD;
+  --text-muted: #BBA791;
+  --border: #4A3A30;
+  --accent: #E0594F;
+  --accent-hover: #EC766D;
+  --on-accent: #1E1511;
+  --gold: #E3B04B;
+  --gold-soft: #3F3018;
+  --focus: #E3B04B;
+  --good: #8CCB95;
+  --good-bg: #213A27;
+  --warn: #E8C16A;
+  --warn-bg: #3F3018;
+  --bad: #F0958E;
+  --bad-bg: #44211E;
+  --chart-line: #F5EBDD;
+  --chart-house: #2A1D17;
+  --chart-planet: #E0594F;
+  --chart-asc: #C8921B;
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; color: var(--text); line-height: 1.2; }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); }
+h3 { font-size: 1.25rem; }
+p, li { max-width: 70ch; }
+small, .muted { color: var(--text-muted); }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+header, nav { background: var(--surface); border-bottom: 1px solid var(--border); }
+nav a { color: var(--text); text-decoration: none; padding: 10px 12px; border-radius: var(--radius); }
+nav a:hover { background: var(--surface-2); color: var(--text); }
+nav a[aria-current="page"], nav a.active { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+section { border-color: var(--border); }
+.card, .panel, .folio, article { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; }
+label { color: var(--text); font-weight: 500; }
+input, select, textarea { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; font: inherit; min-height: 44px; max-width: 100%; }
+input::placeholder, textarea::placeholder { color: var(--text-muted); }
+input:hover, select:hover, textarea:hover { border-color: var(--gold); }
+input:focus, select:focus, textarea:focus { border-color: var(--gold); outline: 3px solid var(--gold-soft); outline-offset: 0; }
+input[type="checkbox"], input[type="radio"] { min-height: 0; accent-color: var(--accent); }
+button, .btn, [type="submit"] { font: inherit; font-weight: 600; min-height: 44px; padding: 10px 18px; border-radius: var(--radius); border: 1px solid var(--accent); background: var(--accent); color: var(--on-accent); cursor: pointer; transition: background-color 0.15s ease; }
+button:hover, .btn:hover, [type="submit"]:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+button.secondary, .btn-secondary { background: transparent; color: var(--accent); border-color: var(--border); }
+button.secondary:hover, .btn-secondary:hover { background: var(--surface-2); border-color: var(--gold); }
+.table-wrap { overflow-x: auto; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th { background: var(--surface-2); color: var(--text); text-align: left; font-weight: 600; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+.good, .tag-good { background: var(--good-bg); color: var(--good); }
+.warn, .tag-warn { background: var(--warn-bg); color: var(--warn); }
+.bad, .tag-bad { background: var(--bad-bg); color: var(--bad); }
+.good, .warn, .bad, .tag-good, .tag-warn, .tag-bad { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.875rem; font-weight: 600; }
+.chart-line { stroke: var(--chart-line); fill: none; }
+.chart-house { fill: var(--chart-house); stroke: var(--chart-line); }
+.chart-planet { fill: var(--chart-planet); font-weight: 600; }
+.chart-asc { fill: var(--chart-asc); font-weight: 700; }
+svg text { fill: var(--text); }
+details { background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.5rem 1rem; }
+summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.note, .disclaimer { background: var(--gold-soft); border-left: 4px solid var(--gold); border-radius: 0 var(--radius) var(--radius) 0; padding: 0.75rem 1rem; }
+hr { border: 0; border-top: 1px solid var(--border); }
+footer { color: var(--text-muted); border-top: 1px solid var(--border); }
+@media (max-width: 600px) { body { font-size: 16px; } .card, .panel, .folio, article { padding: 0.875rem 1rem; } nav a { padding: 10px 8px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+
+
+/* =====================================================================
+   KundliVed integration layer — maps the site's real components onto
+   the Parchment & Kumkum variables. The legacy-token alias block at
+   the END of this file (owner-supplied) does most of the re-skinning;
+   these rules cover what aliases cannot: gold-surface ink, hardcoded
+   hex remnants in styles.css, chart-SVG helper classes, and print.
+   ===================================================================== */
+
+/* Legacy tokens the owner's alias list does not cover (same spirit):
+   --deva is the Devanagari serif stack, --glow/--lift are shadows. */
+:root {
+  --deva: "Noto Serif Devanagari", "Tiro Devanagari Hindi", Georgia, serif;
+  --glow: 0 0 70px rgba(200, 146, 27, 0.28);
+  --lift: 0 28px 60px -28px rgba(42, 27, 22, 0.45);
+}
+
+/* Astrocartography map tokens: parchment values in light; the same
+   hues deepened/lightened onto the dark surface in dark mode. */
+:root {
+  --map-bg: #F3E9D0;
+  --map-grid: #E0D1AB;
+  --map-coast: #E9DCB8;
+  --map-line: #BFAE82;
+  --map-label: #6B5848;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --map-bg: #35261E;
+    --map-grid: #4A3A30;
+    --map-coast: #2A1D17;
+    --map-line: #BBA791;
+    --map-label: #BBA791;
+  }
+}
+:root[data-theme="dark"] {
+  --map-bg: #35261E;
+  --map-grid: #4A3A30;
+  --map-coast: #2A1D17;
+  --map-line: #BBA791;
+  --map-label: #BBA791;
+}
+
+/* Bridge rules (owner's consolidated spec): translucent header,
+   bordered eyebrow/intake card, native date/time pickers inherit the
+   page colour scheme. */
+.site-header { background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: 1px solid var(--border); }
+.eyebrow, .intake-card { border-color: var(--border); }
+input[type="date"], input[type="time"] { color-scheme: inherit; }
+
+/* Quiet toggles beyond the seg/system-switcher pair covered by the
+   alias block below: the language + theme buttons and the result
+   sub-tabs sit on surface-2; only the active state takes the accent. */
+.lang-toggle, .theme-toggle, .result-tabs [role="tab"] { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); min-height: 36px; }
+.result-tabs [role="tab"].active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+/* Checkbox/radio sizing: the base theme's 44px control height must
+   not stretch checkboxes into tall pills (owner's bridge fix). */
+input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; min-height: 20px; padding: 0; flex: none; accent-color: var(--accent); cursor: pointer; }
+
+/* Overflow guards: flex children of the hero/form rows may shrink,
+   and long select values ellipsize instead of pushing the card wide. */
+.hero > *, .hero-copy > *, .form-row > *, .form-actions > *, .field, .intake-card { min-width: 0; }
+.intake-card select, .intake-card input { text-overflow: ellipsis; }
+
+/* Gold-surface ink: styles.css pairs `color: var(--night)` with gold
+   backgrounds (.badge-pill, .dasha-pill), where --night meant
+   near-black ink. Aliased to --bg it would turn cream in light mode,
+   so pin the ink dark in both themes (the gold is a mid-tone in
+   both). Seg buttons are excluded — the alias block below restyles
+   them to accent + on-accent. */
+.badge-pill, .dasha-pill { color: #1E1511; }
+/* The base theme's [type="submit"] rule ties .btn-primary on
+   specificity and would win by file order anyway — so state the
+   primary CTA in the theme's own terms: kumkum accent, on-accent
+   ink (the old gold pill + dark ink is superseded by this theme). */
+.btn-primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+/* Hardcoded dark-purple remnants in styles.css → theme tokens. */
+details.math-source { border-top-color: var(--border); }
+details.explain { border-color: var(--border); }
+.profile-pill { border-color: var(--border); }
+.profile-dot { background: var(--gold); }
+.system-banner { border-color: var(--gold); }
+/* styles.css also hardcodes the observatory rgba(20,16,43,…) wash on
+   these three (the .panel/.eyebrow/.intake-card instances are already
+   covered by the base theme and the alias block below). */
+.btn-outline { background: var(--surface); }
+.p-item { background: var(--surface-2); }
+.promise-grid li { background: var(--surface); }
+
+/* Keep the site's own details components shaped as designed (the base
+   theme paints every <details> as a surface-2 box). */
+details.md-block { padding: 0; }
+details.math-source { background: transparent; border-left: 0; border-right: 0; border-bottom: 0; border-radius: 0; padding-left: 0; padding-right: 0; }
+
+/* Active view tab: the site's gold pill wins; drop the base theme's
+   inset underline shadow on it. */
+nav a.view-tab.active { box-shadow: none; }
+
+/* Chart SVG helpers (charts.js): the base theme's `svg text` rule
+   would flatten every fill to --text; these classes restore the
+   per-element colours from the theme's chart tokens. */
+.chart-svg .svg-mist { fill: var(--text-muted); }
+.chart-svg .svg-bindu { fill: var(--good); }
+.chart-svg .svg-title { fill: var(--text); }
+.chart-house.asc-house { fill: var(--gold-soft); }
+
+/* Mobile (owner's consolidated spec + Addition 4): the result tabs
+   become a single-row scrollable strip, intake fields may shrink
+   without clipping (the Ayanamsa select and the Date/Time pair
+   included), and the Generate CTA stays on one line. The site's
+   actions container is .form-actions (the spec's ".actions").
+   Addition 4: the sticky header compacts to logo + language toggle +
+   hamburger (~56px); the nav becomes a slide-down drawer; the export
+   actions and summary cards compact; the system switcher becomes a
+   dropdown. */
+.menu-btn { display: none; }
+.system-select-wrap { display: none; }
+section[id], .acc-item { scroll-margin-top: 96px; }
+@media (max-width: 62rem) {
+  section[id], .acc-item { scroll-margin-top: 68px; }
+  .site-header { gap: var(--s2); padding: var(--s2) 0; flex-wrap: nowrap; min-height: 56px; }
+  .site-header .btn-ghost { min-height: 40px; }
+  .menu-btn { height: 40px; min-height: 40px; min-width: 40px; padding: 0 0.6rem; line-height: 1; }
+  .menu-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); font-size: 1.15rem; cursor: pointer; }
+  .site-header .lang-toggle { margin-left: auto; }
+  .site-header nav { position: absolute; top: 100%; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0.25rem; background: var(--surface); border-bottom: 1px solid var(--border); padding: 0.5rem; box-shadow: var(--lift); z-index: 50; }
+  .site-header nav.drawer-open { display: flex; }
+  .site-header nav a.view-tab { width: 100%; padding: 0.7rem 0.8rem; white-space: nowrap; }
+  .site-header nav .theme-toggle { align-self: flex-start; margin-top: 0.25rem; }
+  .result-tabs { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: .35rem; }
+  .result-tabs::-webkit-scrollbar { display: none; }
+  .result-tabs [role="tab"] { flex: 0 0 auto; white-space: nowrap; font-size: .85rem; padding: .4rem .75rem; }
+  .intake-card .field { min-width: 0; }
+  .intake-card input, .intake-card select { width: 100%; min-width: 0; font-size: .9rem; padding-left: .65rem; padding-right: .65rem; }
+  /* Vertical trim (same spirit as the spec's horizontal trims): the
+     base theme's 44px/10px control box would push the Generate
+     button below the fold on short phones; the site's own mobile
+     layout keeps it visible. */
+  .intake-card input, .intake-card select { min-height: 40px; padding-top: .45rem; padding-bottom: .45rem; }
+  .intake-card .form-actions .btn-primary, .intake-card .form-actions [type="submit"] { flex: 1 1 auto; white-space: nowrap; justify-content: center; min-height: 46px; }
+  /* Addition 4: one compact export row; system switcher as dropdown;
+     summary cards as a tight 2x2 grid so the chart arrives sooner. */
+  .folio-actions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .folio-actions::-webkit-scrollbar { display: none; }
+  .folio-actions .btn-outline, .folio-actions .btn-gold-outline { white-space: nowrap; padding: 0.35rem 0.65rem; min-height: 36px; font-size: 0.82rem; }
+  .system-switcher { display: none !important; }
+  .system-select-wrap { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.8rem; font-weight: 600; }
+  .system-select-wrap select { flex: 1 1 auto; min-width: 0; min-height: 40px; }
+  .panchang-strip { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+  .p-item { padding: 0.55rem 0.7rem; }
+}
+
+/* Method accordion (Addition 3): summary-card jumps, search + filter
+   toolbar, grid-rows animated items — all in theme variables. */
+.promise-card { display: block; width: 100%; background: none; border: 0; padding: 0; margin: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.promise-grid li { transition: background-color 0.15s ease; }
+.promise-grid li:hover { background: var(--surface-2); }
+.acc-toolbar { display: grid; gap: 0.6rem; margin: 1.2rem 0 1rem; }
+.acc-tools-row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+.acc-search { flex: 1 1 220px; }
+.acc-pills { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.acc-pills button { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.8rem; min-height: 36px; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; }
+.acc-pills button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.acc-count { margin: 0; }
+.acc-empty { border: 1px dashed var(--border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin-bottom: 1rem; text-align: center; }
+.acc-item { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface); margin-bottom: 0.7rem; overflow: hidden; }
+.acc-item.filtered-out { display: none; }
+.acc-head { margin: 0; }
+.acc-trigger { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; width: 100%; text-align: left; background: transparent; border: 0; color: var(--text); padding: 0.8rem 1rem; cursor: pointer; font: inherit; min-height: 44px; }
+.acc-trigger:hover { background: var(--surface-2); }
+.acc-badge { background: var(--gold-soft); color: var(--warn); border-radius: 999px; padding: 1px 9px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; }
+.acc-badge.pass { background: var(--good-bg); color: var(--good); }
+.acc-title { font-family: var(--font-head); font-size: 1.18rem; font-weight: 600; }
+.acc-sum { color: var(--text-muted); font-size: 0.88rem; flex: 1 1 200px; }
+.acc-chevron { margin-left: auto; color: var(--accent); transition: transform 0.3s ease; }
+.acc-item.open .acc-chevron { transform: rotate(180deg); }
+.acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
+.acc-item.open .acc-body { grid-template-rows: 1fr; }
+.acc-body-inner { overflow: hidden; min-height: 0; }
+.acc-body-inner > .panel { border: 0; border-top: 1px solid var(--border); border-radius: 0; margin: 0; }
+
+/* Print: always the light palette, whatever the screen theme is, so
+   the chart prints dark-on-light and readable. */
+@media print {
+  :root, :root[data-theme="dark"] {
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-2: #F7F1E0;
+    --text: #2A1B16;
+    --text-muted: #5A4636;
+    --border: #C9B98F;
+    --accent: #B3261E;
+    --accent-hover: #8F1D17;
+    --on-accent: #FFFFFF;
+    --gold: #8A5F0E;
+    --gold-soft: #F6E7BF;
+    --focus: #8A5F0E;
+    --good: #2F6B3A;
+    --good-bg: #E3F0DF;
+    --warn: #8A5A00;
+    --warn-bg: #FAEBC8;
+    --bad: #A32D2D;
+    --bad-bg: #F9E1DE;
+    --chart-line: #2A1B16;
+    --chart-house: #FFFFFF;
+    --chart-planet: #B3261E;
+    --chart-asc: #8A5F0E;
+    color-scheme: light;
+  }
+  /* Accordion: every topic prints in full, filters lifted. */
+  /* Addition 3 print rule: when the Method view is the ACTIVE view
+     (no .tab-hidden), it prints too — styles.css keeps .promises
+     print-hidden for folio prints from other views. */
+  #method:not(.tab-hidden) { display: block !important; }
+  #method .acc-toolbar, #method .promise-grid { display: none !important; }
+  .acc-body { grid-template-rows: 1fr !important; transition: none !important; }
+  .acc-item.filtered-out { display: block !important; }
+  .acc-toolbar, .acc-empty, .acc-chevron { display: none !important; }
+}
+
+
+/* Lighthouse a11y fix (Addition 6): --gold as TEXT on parchment is
+   only ~2.9:1 contrast. Light theme uses a deeper gold for the three
+   text accents that failed; dark theme keeps --gold (7:1 on #1E1511).
+   The coord pill also drops its old hardcoded rgba gold wash. */
+.logo span, h1 em, .coord-pill { color: #7D550A; }
+.logo span { opacity: 1; }
+.coord-pill { background: var(--gold-soft); border-color: var(--border); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo span,
+  :root:not([data-theme="light"]) h1 em,
+  :root:not([data-theme="light"]) .coord-pill { color: var(--gold); }
+}
+:root[data-theme="dark"] .logo span,
+:root[data-theme="dark"] h1 em,
+:root[data-theme="dark"] .coord-pill { color: var(--gold); }
+
+/* Addition 7: plain-language reading blocks */
+.plain-section { margin-top: var(--s4, 1rem); }
+.plain-block { border-top: 1px solid var(--border); padding: 0.85rem 0 0.35rem; }
+.plain-block:first-of-type { border-top: 0; }
+.plain-block h4 { margin: 0 0 0.4rem; color: var(--accent); }
+.plain-block p { margin: 0 0 0.5rem; }
+.plain-why { background: var(--gold-soft); border-left: 4px solid var(--gold); border-radius: 0 var(--radius) var(--radius) 0; padding: 0.55rem 0.8rem; font-size: 0.92rem; }
+
+/* 1. Alias legacy KundliVed tokens to Parchment & Kumkum */
+:root {
+  --night: var(--bg);
+  --dusk: var(--surface);
+  --dusk-2: var(--surface-2);
+  --field: var(--surface);
+  --marigold: var(--gold);
+  --saffron: var(--accent);
+  --sindoor: var(--bad);
+  --emerald: var(--good);
+  --moon: var(--text);
+  --mist: var(--text-muted);
+  --line: var(--border);
+  --line-strong: color-mix(in srgb, var(--text-muted) 45%, transparent);
+  --display: var(--font-head);
+  --body: var(--font-body);
+}
+
+/* 2. Neutralize hardcoded dark-purple backgrounds */
+.cosmos-bg { background: none; }
+.eyebrow, .intake-card { background: var(--surface); backdrop-filter: none; }
+
+/* 3. Keep segmented toggles & system switcher quiet instead of solid red */
+.seg button, .system-switcher button {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+  min-height: 36px;
+}
+.seg button[aria-pressed="true"], .system-switcher button.active {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}

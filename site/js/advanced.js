@@ -738,15 +738,18 @@ export function vargaSignFull(factor, sign, degInSign) {
     case 27: return el === 0 ? l % 12 : el === 1 ? (l + 3) % 12 : el === 2 ? (l + 6) % 12 : (l + 9) % 12;
     case 40: return odd ? l % 12 : (l + 6) % 12;
     case 45: return cls === 0 ? l % 12 : cls === 1 ? (l + 4) % 12 : (l + 8) % 12;
+    // D60 Shashtiamsa: PyJHora default method 1 (Traditional Parasara,
+    // counted from the sign itself): each 0.5° part advances one sign.
+    case 60: return (sign + l) % 12;
     default: return vargaSign(factor, sign, degInSign);
   }
 }
-export const VARGA_FACTORS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 20, 24, 27, 30, 40, 45];
+export const VARGA_FACTORS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 16, 20, 24, 27, 30, 40, 45, 60];
 export const VARGA_NAMES = {
   1: "Rashi", 2: "Hora", 3: "Drekkana", 4: "Chaturthamsa", 5: "Panchamsa", 6: "Shashthamsa",
   7: "Saptamsa", 8: "Ashtamsa", 9: "Navamsa", 10: "Dasamsa", 11: "Rudramsa", 12: "Dwadasamsa",
   16: "Shodasamsa", 20: "Vimsamsa", 24: "Siddhamsa", 27: "Nakshatramsa", 30: "Trimsamsa",
-  40: "Khavedamsa", 45: "Akshavedamsa",
+  40: "Khavedamsa", 45: "Akshavedamsa", 60: "Shashtiamsa",
 };
 function computeVargasFull(positions) {
   const out = {};

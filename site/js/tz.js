@@ -1,0 +1,57 @@
+/**
+ * tz.js — historical UTC offsets from IANA timezone names.
+ *
+ * The offset for a *local wall-clock time* in an IANA zone is derived
+ * from the runtime's tz database (Intl / ICU) by fixed-point iteration:
+ * guess a UTC instant, read the zone's wall time there, and correct the
+ * guess until the wall time matches the requested local time. This
+ * handles historical rules — India's wartime +6:30 (May 1942 – Oct
+ * 1945), DST transitions, and zones that changed their base offset —
+ * instead of assuming today's standard offset for every birth date.
+ *
+ * Ambiguous wall times (the repeated hour at a fall-back transition)
+ * resolve to one of the two real offsets; that ambiguity is inherent
+ * to the civil time itself, not to this function.
+ */
+const dtfCache = new Map();
+function formatter(iana) {
+  let f = dtfCache.get(iana);
+  if (!f) {
+    f = new Intl.DateTimeFormat("en-US", {
+      timeZone: iana, year: "numeric", month: "2-digit", day: "2-digit",
+      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
+    });
+    dtfCache.set(iana, f);
+  }
+  return f;
+}
+
+/** Offset (minutes east of UTC) in effect at a UTC instant. */
+export function tzOffsetAtInstant(iana, utcMs) {
+  const parts = Object.fromEntries(
+    formatter(iana).formatToParts(new Date(utcMs)).map((x) => [x.type, x.value])
+  );
+  const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, (+parts.hour) % 24, +parts.minute, +parts.second);
+  return Math.round((asUtc - utcMs) / 60000);
+}
+
+/**
+ * Offset (minutes east of UTC) for a local wall-clock time
+ * (year, month 1-12, day, hour, minute) in an IANA zone.
+ * Returns null if the zone name is unknown to the runtime.
+ */
+export function tzOffsetMinutesFor(iana, y, mo, d, hh, mm) {
+  try {
+    const localAsUtc = Date.UTC(y, mo - 1, d, hh, mm);
+    let guess = localAsUtc;
+    for (let i = 0; i < 3; i++) {
+      const off = tzOffsetAtInstant(iana, guess);
+      const next = localAsUtc - off * 60000;
+      if (next === guess) return off;
+      guess = next;
+    }
+    return tzOffsetAtInstant(iana, guess);
+  } catch {
+    return null;
+  }
+}

@@ -119,6 +119,35 @@ try {
   log("default view: Matching/Daily/Method hidden but in DOM",
     (await vis("#matching")) === false && (await vis("#daily")) === false && (await vis("#method")) === false &&
     (await ev(`!!(document.getElementById('matching') && document.getElementById('daily') && document.getElementById('method'))`)));
+  // Review round 2: Daily auto-runs for today on first load (item 2 —
+  // this already worked via renderDaily() at init; these checks prove
+  // it), the Sankranti heading carries a real year (item 3), and the
+  // Astrocartography view shows its empty state before any chart
+  // exists (item 6).
+  await waitFor("document.querySelectorAll('#rashifalGrid > div').length === 12 && !document.getElementById('sankrantiHead').hidden", 30000, "daily auto-run complete");
+  log("Daily auto-ran on load: panchanga + hora-now filled",
+    (await ev(`document.getElementById('dailyPanchangaBlock').textContent.trim().length`)) > 40 &&
+    (await ev(`document.getElementById('dailyHoraNow').textContent.trim().length`)) > 3);
+  log("Daily auto-ran on load: 12 rashifal cards", (await ev(`document.querySelectorAll('#rashifalGrid > div').length`)) === 12);
+  log("Sankranti heading visible with a 4-digit year (no dangling dash)",
+    await ev(`!document.getElementById('sankrantiHead').hidden && /^\\d{4}$/.test(document.getElementById('sankrantiYear').textContent.trim())`));
+  await click('[data-view="astro"]');
+  log("astro view before any chart: empty state shown, map panel hidden",
+    await ev(`!document.getElementById('astroEmpty').hidden && document.getElementById('astroPanel').hidden`));
+  await click("#astroGoBtn");
+  log("astro empty-state button jumps back to Kundli", (await vis("#top")) === true);
+  // Addition 5: footer cleanup — no dev text, no raw repo URL, the
+  // source link deep-links into the Licences accordion item.
+  log("footer: no 'design v2+v3' text, no raw repo URL, AGPL notice intact",
+    !(await ev(`document.body.textContent`)).includes("design v2+v3") &&
+    !(await ev(`document.querySelector('.site-footer').textContent`)).includes("github.com/SUFISIR") &&
+    (await ev(`document.querySelector('.site-footer').textContent`)).includes("AGPL-3.0") &&
+    (await ev(`document.getElementById('footerSourceLink').getAttribute('href')`)) === "#sec-licences");
+  await click("#footerSourceLink");
+  await waitFor(`document.getElementById('sec-licences').classList.contains('open')`, 5000, "footer deep link");
+  log("footer: 'Licences & Source' link opens Method + licences item",
+    (await vis("#method")) === true);
+  await click('[data-view="calculator"]');
   await click('[data-view="matching"]');
   log("tab Matching: section shows, hero hides, hash = #matching",
     (await vis("#matching")) === true && (await vis("#top")) === false && (await ev("location.hash")) === "#matching");
@@ -143,10 +172,44 @@ try {
   await appReady();
 
   // ---------- B. Generate golden chart + result sub-tabs ----------
-  await click("#submitBtn");
+  // Review round 2, item 5: the place field starts EMPTY — nobody can
+  // silently generate a Hisar chart; the demo comes from Load sample.
+  log("place field starts empty (no silent Hisar chart)",
+    await ev(`document.getElementById('placeInput').value === '' && document.getElementById('latInput').value === '' && document.getElementById('lonInput').value === ''`));
+  await ev(`document.getElementById('kundliForm').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))`);
+  await new Promise((r) => setTimeout(r, 800));
+  log("submitting with no place prompts for one and renders no chart",
+    await ev(`!document.getElementById('result').classList.contains('on') && document.getElementById('formStatus').textContent.includes('pick a birth place')`));
+  await click("#loadSampleBtn");
   await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "chart render");
-  log("form → golden chart renders in UI", true);
+  log("Load sample → golden chart renders in UI", true);
   log("UI Moon is Virgo (golden)", (await ev(`document.getElementById('statMoon').textContent`)).includes("Virgo"));
+  // Review round 2, item 13: per-planet insight cards.
+  log("planet cards: 10 cards (Lagna + 9 grahas), Mars + Jupiter show Own sign",
+    (await ev(`document.querySelectorAll('#planetCards .planet-card').length`)) === 10 &&
+    await ev(`['Mars', 'Jupiter'].every((n) => { const c = [...document.querySelectorAll('#planetCards .planet-card')].find((x) => x.querySelector('h4').textContent === n); return c && c.textContent.includes('Own sign'); })`));
+  // Addition 7: plain-language reading in the Core tab.
+  log("plain reading: 8 blocks naming the sample chart's own facts",
+    (await ev(`document.querySelectorAll('.plain-block').length`)) === 8 &&
+    (await ev(`document.getElementById('plainBlocks').textContent`)).includes("Virgo") &&
+    (await ev(`document.getElementById('plainBlocks').textContent`)).includes("Why does it say this?"));
+  await click("#langToggle");
+  log("plain reading: Hindi toggle re-renders it in Devanagari",
+    (await ev(`document.getElementById('plainBlocks').textContent`)).includes("कन्या") &&
+    (await ev(`document.getElementById('plainBlocks').textContent`)).includes("यह क्यों कहता है?"));
+  await click("#langToggle");
+  // Review round 2, item 14: current dasha carries a signification note.
+  log("dasha timeline: current MD block has a computed signification note",
+    (await ev(`document.querySelector('details.md-current .md-note')?.textContent || ''`)).includes("rules house"));
+  // Review round 2, item 4: the hero ayanamsa badge follows the picker.
+  await ev(`(() => { const s = document.getElementById('ayanamsaSelect'); s.value = 'kp'; s.dispatchEvent(new Event('change', { bubbles: true })); document.getElementById('kundliForm').requestSubmit(); })()`);
+  await waitFor(`document.getElementById('colAyanamsa').textContent.includes('KP')`, 60000, "KP ayanamsa render");
+  log("ayanamsa badge updates to KP (hero caption + chart column)",
+    (await ev(`document.getElementById('orreryCaption').textContent`)).includes("KP") &&
+    (await ev(`document.getElementById('colAyanamsa').textContent`)).includes("KP"));
+  await ev(`(() => { const s = document.getElementById('ayanamsaSelect'); s.value = 'lahiri'; s.dispatchEvent(new Event('change', { bubbles: true })); document.getElementById('kundliForm').requestSubmit(); })()`);
+  await waitFor(`document.getElementById('colAyanamsa').textContent.includes('Lahiri')`, 60000, "Lahiri restore");
+  log("ayanamsa restored to Lahiri for the remaining checks", true);
   log("Core sub-tab default: strip+workspace visible, advanced hidden",
     (await vis("#result .panchang-strip")) === true && (await vis("#result .workspace-grid")) === true && (await vis("#advancedSection")) === false);
   await click('[data-rtab="vargas"]');
@@ -194,7 +257,7 @@ try {
   log("profile pill visible after generation with place text",
     (await vis("#profilePill")) === true &&
     (await ev(`document.getElementById('profilePillText').textContent`)).includes("Hisar"));
-  log("profile pill syncs Compatibility Person A (girl form = active profile)",
+  log("profile pill syncs Compatibility Partner A form (= active profile)",
     (await ev(`document.getElementById('g-date').value`)) === "1996-05-29" &&
     (await ev(`document.getElementById('g-time').value`)) === "16:59" &&
     (await ev(`document.getElementById('g-lat').value`)) === "29.1492");
@@ -206,7 +269,7 @@ try {
     (await ev(`document.querySelectorAll('#prastaraTable tbody tr').length`)) === 9 &&
     (await ev(`document.querySelectorAll('#pindaTable tbody tr').length`)) === 7);
   log("Stage B: varga explorer renders chart + 10-row table; chalit table renders",
-    (await ev(`document.querySelectorAll('#vargaPicker option').length`)) === 19 &&
+    (await ev(`document.querySelectorAll('#vargaPicker option').length`)) === 20 &&
     (await ev(`document.querySelector('#vargaChartHolder svg') !== null`)) === true &&
     (await ev(`document.querySelectorAll('#vargaFullTable tbody tr').length`)) === 10 &&
     (await ev(`document.querySelectorAll('#chalitTable tbody tr').length`)) === 10);
@@ -269,6 +332,60 @@ try {
     (await ev(`document.querySelector('#palmGuide svg') !== null`)) === true &&
     (await ev(`document.getElementById('numResult').textContent`)).includes("Moolank (driver) = 2") &&
     (await ev(`document.getElementById('numResult').textContent`)).includes("Bhagyank (destiny) = 5"));
+  // Review round 2, items 8/12/15/19: Guides area, glossary, learn
+  // guide, classical references — all inside the Method view.
+  log("Guides: glossary lists 8 terms, learn guide has 5 steps",
+    (await ev(`document.querySelectorAll('#glossaryGuide .glossary > div').length`)) === 8 &&
+    (await ev(`document.querySelectorAll('#learnGuide .learn-steps > li').length`)) === 5);
+  log("Guides: palmistry + numerology sit under the Guides heading, not the audit section",
+    await ev(`(document.getElementById('guidesArea').compareDocumentPosition(document.getElementById('palmGuide')) & 4) !== 0 && (document.getElementById('guidesArea').compareDocumentPosition(document.getElementById('numerologyGuide')) & 4) !== 0`));
+  log("Method names its classical references (BPHS, Phaladeepika, Muhurta Chintamani)",
+    (await ev(`document.getElementById('methodDetail').textContent`)).includes("Phaladeepika") &&
+    (await ev(`document.getElementById('methodDetail').textContent`)).includes("Muhurta Chintamani"));
+  // Addition 3: Method accordion — defaults, card jumps, search,
+  // category pills, expand/collapse all, empty state, print, deep link.
+  log("Accordion: first item open by default, others closed",
+    await ev(`document.getElementById('sec-calculation').classList.contains('open') && !document.getElementById('sec-benchmark').classList.contains('open') && document.querySelector('#sec-calculation .acc-trigger').getAttribute('aria-expanded') === 'true'`));
+  log("Accordion: 10 items, count reads 'Showing 10 of 10 topics'",
+    (await ev(`document.querySelectorAll('.acc-item').length`)) === 10 &&
+    (await ev(`document.getElementById('accCount').textContent`)).includes("10 of 10"));
+  await ev(`document.querySelector('[data-acc-target="sec-transparency"]').click()`);
+  log("Accordion: summary card 01 jumps to + expands Transparency",
+    await ev(`document.getElementById('sec-transparency').classList.contains('open')`));
+  await ev(`(() => { const s = document.getElementById('accSearch'); s.value = 'tromso'; s.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  log("Accordion: search auto-opens the unique match and filters the rest",
+    await ev(`document.getElementById('sec-benchmark').classList.contains('open') && document.getElementById('sec-calculation').classList.contains('filtered-out') && document.getElementById('accCount').textContent.includes('1 of 10')`));
+  await ev(`(() => { const s = document.getElementById('accSearch'); s.value = 'zzzz'; s.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  log("Accordion: no-match search shows the empty state",
+    await ev(`!document.getElementById('accEmpty').hidden && document.getElementById('accCount').textContent.includes('0 of 10')`));
+  await click("#accReset");
+  log("Accordion: Reset restores all topics",
+    await ev(`document.querySelectorAll('.acc-item:not(.filtered-out)').length === 10 && document.getElementById('accEmpty').hidden`));
+  await click('[data-acc-cat="licences"]');
+  log("Accordion: category pill filters to Licences only",
+    await ev(`!document.getElementById('sec-licences').classList.contains('filtered-out') && document.getElementById('sec-palmistry').classList.contains('filtered-out') && document.getElementById('accCount').textContent.includes('1 of 10')`));
+  await click('[data-acc-cat="all"]');
+  await click("#accToggleAll");
+  log("Accordion: Expand all opens every visible item, label flips to Collapse all",
+    await ev(`[...document.querySelectorAll('.acc-item:not(.filtered-out)')].every((i) => i.classList.contains('open')) && document.getElementById('accToggleAll').textContent.includes('Collapse')`));
+  await click("#accToggleAll");
+  log("Accordion: Collapse all closes every visible item",
+    await ev(`[...document.querySelectorAll('.acc-item')].every((i) => !i.classList.contains('open')) && document.getElementById('accToggleAll').textContent.includes('Expand')`));
+  await send("Emulation.setEmulatedMedia", { media: "print" });
+  await new Promise((r) => setTimeout(r, 700));
+  log("Accordion: print forces closed items open",
+    (await ev(`document.querySelector('#sec-licences .acc-body').getBoundingClientRect().height`)) > 10);
+  await send("Emulation.setEmulatedMedia", { media: "" });
+  await nav(base + "/#sec-benchmark");
+  await waitFor("document.querySelectorAll('#benchmarkBlock tbody tr').length === 34", 30000, "benchmark table after deep link");
+  log("Accordion: deep link #sec-benchmark opens Method + benchmark item with the full 34-row table",
+    (await vis("#method")) === true &&
+    await ev(`document.getElementById('sec-benchmark').classList.contains('open')`));
+  await nav(base + "/");
+  await appReady();
+  await click("#loadSampleBtn");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "chart restore after accordion tests");
+  log("state restored after accordion deep-link test", true);
   await click('[data-view="calculator"]');
   await click('[data-rtab="core"]');
   await click('[data-view="daily"]');
@@ -284,10 +401,28 @@ try {
     (await ev(`document.getElementById('taraBlock').textContent`)).includes("Tara Bala") &&
     (await ev(`document.getElementById('panchakaBlock').textContent.trim().length`)) > 10 &&
     (await ev(`document.querySelectorAll('#rahithaBlock tbody tr').length`)) === 12);
+  // Review round 2, item 17: with a chart active, Daily leads with the
+  // personal transit strip counted from the natal Moon + Lagna.
+  log("Daily personal strip: transits counted from natal Moon + Lagna",
+    await ev(`!document.getElementById('dailyPersonal').hidden && document.getElementById('dailyPersonalBlock').textContent.includes('from your Moon') && document.getElementById('dailyPersonalBlock').textContent.includes('Virgo')`));
   await ev(`(() => { const dts = document.querySelectorAll('details.math-source'); dts.forEach((d) => { d.open = true; }); return dts.length; })()`);
   log("Show Math & Source toggles exist and open", (await ev(`document.querySelectorAll('details.math-source').length`)) >= 3);
   await click('[data-view="calculator"]');
   await click('[data-rtab="core"]');
+
+  // Review round 2, item 7: a 1943 Hisar birth must derive the wartime
+  // UTC+6:30 offset from the IANA zone — not today's +5:30.
+  await ev(`(() => {
+    const p = document.getElementById('placeInput'); p.value = 'Hisar'; p.dispatchEvent(new Event('change', { bubbles: true }));
+    document.getElementById('dobInput').value = '1943-06-01';
+    document.getElementById('tobInput').value = '12:00';
+    document.getElementById('kundliForm').requestSubmit();
+  })()`);
+  await waitFor(`document.getElementById('folioMeta').textContent.includes('UTC+6:30')`, 60000, "1943 wartime offset");
+  log("1943 India birth: folio prints the IANA-derived wartime offset UTC+6:30", true);
+  await click("#loadSampleBtn");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "sample restore");
+  log("sample restored after the 1943 check", true);
 
   // ---------- C. Matching in the UI ----------
   await click('[data-view="matching"]');
@@ -299,6 +434,17 @@ try {
   await click("#matchBtn");
   await waitFor("!document.getElementById('matchResultPanel').hidden && document.getElementById('matchScore').textContent.trim().length > 0", 30000, "match result");
   log("Matching Pair in UI produces a score", true, await ev(`document.getElementById('matchScore').textContent.trim()`));
+  // Review round 2, items 9 + 18: Partner A/B labels everywhere, a
+  // one-line explanation per koota, explicit cancellation flags.
+  log("Matching uses Partner A / Partner B labels (no Bride/Groom)",
+    (await ev(`document.getElementById('matching').textContent`)).includes("Partner A") &&
+    !(await ev(`document.getElementById('matching').textContent`)).includes("Girl (Bride)") &&
+    !(await ev(`document.getElementById('matching').textContent`)).includes("Boy (Groom)"));
+  log("Matching table carries a plain-language explanation per koota",
+    (await ev(`document.getElementById('matchTable').textContent`)).includes("What it means"));
+  log("Matching flags Nadi + Bhakoota cancellations explicitly",
+    (await ev(`document.getElementById('matchFlags').textContent`)).includes("Nadi Dosha") &&
+    (await ev(`document.getElementById('matchFlags').textContent`)).includes("Bhakoota Dosha"));
   await click("#modeSynastry");
   log("Stage C: Synastry mode swaps panels and renders aspects + composite",
     (await vis("#synastryPanel")) === true && (await vis("#matchResultPanel")) === false &&
@@ -314,6 +460,9 @@ try {
   log("Hindi: view tab + sub-tab labels translate",
     (await ev(`document.querySelector('[data-view="daily"]').textContent`)).includes("दैनिक") &&
     (await ev(`document.querySelector('[data-rtab="vargas"]').textContent`)).includes("वर्ग व बल"));
+  log("Hindi: swept section headings translate too (Daily Panchanga, Glossary)",
+    (await ev(`document.querySelector('[data-i18n="hDailyPanchanga"]').textContent`)).includes("दैनिक पंचांग") &&
+    (await ev(`document.querySelector('[data-i18n="glossaryTitle"]').textContent`)).includes("शब्दावली"));
   await click("#langToggle");
 
   // ---------- E. Print media reveals everything ----------
@@ -339,10 +488,45 @@ try {
   await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "share reload");
   log("#chart= link still auto-loads after tab navigation + reload", true);
 
+  // ---------- F2. Parchment & Kumkum theme ----------
+  log("theme: default body is parchment (light)", (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(251, 245, 230)");
+  log("theme: panels are white in light mode (no observatory purple)",
+    (await ev(`getComputedStyle(document.querySelector('.panel')).backgroundColor`)) === "rgb(255, 255, 255)");
+  log("theme: stat cards + outline buttons carry no dark-purple remnant",
+    (await ev(`getComputedStyle(document.querySelector('.p-item')).backgroundColor`)) === "rgb(243, 233, 208)" &&
+    (await ev(`getComputedStyle(document.querySelector('.btn-outline')).backgroundColor`)) === "rgb(255, 255, 255)");
+  log("theme: cosmos layer neutralized", (await ev(`getComputedStyle(document.querySelector('.cosmos-bg')).backgroundImage`)) === "none");
+  log("theme: chart planet glyphs use the kumkum chart token (light)",
+    (await ev(`getComputedStyle(document.querySelector('#chartHolder .chart-planet')).fill`)) === "rgb(179, 38, 30)");
+  await click("#themeToggle"); // Auto -> Light
+  await click("#themeToggle"); // Light -> Dark
+  await waitFor(`getComputedStyle(document.body).backgroundColor === 'rgb(30, 21, 17)'`, 5000, "dark body bg");
+  log("theme: toggle to Dark applies the dark palette + label", (await ev(`document.getElementById('themeToggle').textContent`)).includes("Dark"));
+  log("theme: dark panels use the dark surface (no purple remnant)",
+    (await ev(`getComputedStyle(document.querySelector('.panel')).backgroundColor`)) === "rgb(42, 29, 23)");
+  log("theme: chart planet glyphs use the dark chart token",
+    (await ev(`getComputedStyle(document.querySelector('#chartHolder .chart-planet')).fill`)) === "rgb(224, 89, 79)");
+  await send("Page.reload");
+  await appReady();
+  await waitFor("document.getElementById('result').classList.contains('on')", 60000, "chart after theme reload");
+  log("theme: Dark choice persists across reload",
+    (await ev(`document.documentElement.dataset.theme`)) === "dark" &&
+    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(30, 21, 17)");
+  await click("#themeToggle"); // Dark -> Auto
+  await click("#themeToggle"); // Auto -> Light
+  log("theme: cycling back to Light restores parchment",
+    (await ev(`document.documentElement.dataset.theme`)) === "light" &&
+    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(251, 245, 230)");
+  await send("Emulation.setEmulatedMedia", { media: "print" });
+  log("theme: print forces the light palette even from a light screen theme",
+    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(255, 255, 255)");
+  await send("Emulation.setEmulatedMedia", { media: "" });
+
   // ---------- G. Mobile 360px ----------
   await send("Emulation.setDeviceMetricsOverride", { width: 360, height: 740, deviceScaleFactor: 2, mobile: true });
   await nav(base + "/");
   await appReady();
+  await click("#menuBtn"); // Addition 4: view tabs live in the drawer on mobile
   const geom = await ev(`(() => {
     const r = (id) => { const el = document.getElementById(id); if (!el) return null; const b = el.getBoundingClientRect(); return { top: b.top + scrollY - scrollY, bottom: b.bottom, topV: b.top }; };
     return {
@@ -359,7 +543,104 @@ try {
     geom.dob.bottom <= 740 && geom.tob.bottom <= 740 && geom.place.bottom <= 740,
     `dob=${Math.round(geom.dob.bottom)} tob=${Math.round(geom.tob.bottom)} place=${Math.round(geom.place.bottom)}`);
   log("360px: Generate button above the fold", geom.submit.bottom <= 740, `submit bottom=${Math.round(geom.submit.bottom)}`);
-  log("360px: all 4 view tabs reachable", geom.tabs.every(Boolean));
+  log("360px: all view tabs reachable (in the open drawer)", geom.tabs.every(Boolean));
+  await click("#menuBtn"); // close the drawer again
+  log("360px: compact sticky header ≈56px with hamburger visible",
+    await ev(`(() => { const h = document.querySelector('.site-header').getBoundingClientRect().height; return h >= 48 && h <= 66; })()`));
+  // Review round 2 phone tests: native pickers, all three chart styles
+  // fit at 360px, Sandhi warnings (Moon on the sample; a crafted
+  // near-boundary Lagna), tables scroll in their own containers, and
+  // the astro map pans on drag.
+  log("360px: date/time inputs are native pickers (iOS Safari safe)",
+    await ev(`document.getElementById('dobInput').type === 'date' && document.getElementById('tobInput').type === 'time'`));
+  await click("#loadSampleBtn");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelector('#chartHolder svg')", 60000, "360 sample chart");
+  log("360px: North chart fits without page-level horizontal scroll", (await ev(`document.documentElement.scrollWidth`)) <= 360);
+  log("360px: sample Moon Sandhi warning is shown",
+    await ev(`!document.getElementById('boundaryAlert').hidden && document.getElementById('boundaryText').textContent.includes('Moon')`));
+  await click('[data-style="south"]');
+  await waitFor("document.querySelector('#chartHolder svg')", 10000, "south chart svg");
+  log("360px: South chart fits without page-level horizontal scroll", (await ev(`document.documentElement.scrollWidth`)) <= 360);
+  await click('[data-style="east"]');
+  await waitFor("document.querySelector('#chartHolder svg')", 10000, "east chart svg");
+  log("360px: East chart fits without page-level horizontal scroll", (await ev(`document.documentElement.scrollWidth`)) <= 360);
+  await ev(`(() => { document.getElementById('dobInput').value = '1996-05-29'; document.getElementById('tobInput').value = '00:16'; document.getElementById('kundliForm').requestSubmit(); })()`);
+  await waitFor(`document.getElementById('boundaryText').textContent.includes('Lagna')`, 60000, "crafted Lagna sandhi");
+  log("360px: crafted near-boundary Lagna (29 May 1996, 00:16) shows the Sandhi warning", true);
+  await click('[data-view="daily"]');
+  log("360px: Hora table scrolls inside its own container",
+    await ev(`getComputedStyle(document.getElementById('horaTable').closest('.table-scroll')).overflowX === 'auto'`));
+  await click('[data-view="astro"]');
+  await waitFor("document.querySelector('#acgSvg')", 20000, "acg svg at 360");
+  const panBefore = await ev(`document.getElementById('acgWorld').getAttribute('transform')`);
+  await ev(`(() => { const s = document.getElementById('acgSvg'); s.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: 100, clientY: 100 })); s.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, clientX: 175, clientY: 100 })); s.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, clientX: 175, clientY: 100 })); })()`);
+  log("360px: astro map pans on drag", (await ev(`document.getElementById('acgWorld').getAttribute('transform')`)) !== panBefore);
+
+  // ---------- G2. 390x844 mobile check (Parchment spec + Addition 4) ----------
+  await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await nav(base + "/");
+  await appReady();
+  const m390 = await ev(`(() => {
+    const r = (id) => document.getElementById(id).getBoundingClientRect();
+    return {
+      scrollW: document.documentElement.scrollWidth,
+      dobR: r('dobInput').right, tobR: r('tobInput').right, ayaR: r('ayanamsaSelect').right,
+      bodyBg: getComputedStyle(document.body).backgroundColor,
+      headerH: document.querySelector('.site-header').getBoundingClientRect().height,
+    };
+  })()`);
+  log("390px: no horizontal page overflow (light)", m390.scrollW <= 390, `scrollWidth=${m390.scrollW}`);
+  log("390px: Date/Time/Ayanamsa inputs not clipped", m390.dobR <= 390 && m390.tobR <= 390 && m390.ayaR <= 390,
+    `dob right=${Math.round(m390.dobR)} tob right=${Math.round(m390.tobR)} ayanamsa right=${Math.round(m390.ayaR)}`);
+  log("390px: light palette on the small screen", m390.bodyBg === "rgb(251, 245, 230)");
+  log("390px: sticky header is compact (≈56px), only logo + language + hamburger in the bar",
+    m390.headerH >= 48 && m390.headerH <= 66 &&
+    (await vis("#menuBtn")) === true && (await vis("#langToggle")) === true && (await vis('[data-view="daily"]')) === false);
+  log("390px: first heading starts below the sticky header (no overlap)",
+    await ev(`document.querySelector('#top h1').getBoundingClientRect().top >= document.querySelector('.site-header').getBoundingClientRect().bottom - 1`));
+  await click("#menuBtn");
+  log("390px: drawer opens and lists all 5 views",
+    await ev(`document.getElementById('viewNav').classList.contains('drawer-open')`) &&
+    (await vis('[data-view="daily"]')) === true && (await vis('[data-view="astro"]')) === true);
+  await click('[data-view="daily"]');
+  log("390px: picking a view in the drawer switches view + closes drawer",
+    (await vis("#daily")) === true &&
+    !(await ev(`document.getElementById('viewNav').classList.contains('drawer-open')`)));
+  await click('[data-view="calculator"]');
+  await click("#loadSampleBtn");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelector('#chartHolder svg')", 60000, "390 sample chart");
+  log("390px: profile pill lives in the page flow, not the sticky header",
+    await ev(`!document.getElementById('profilePill').closest('header') && getComputedStyle(document.getElementById('profilePill')).position === 'static'`));
+  await ev(`window.scrollTo(0, 900)`);
+  log("390px: profile pill scrolls away while the header stays",
+    await ev(`document.getElementById('profilePill').getBoundingClientRect().bottom < document.querySelector('.site-header').getBoundingClientRect().bottom && document.querySelector('.site-header').getBoundingClientRect().top === 0`));
+  await ev(`window.scrollTo(0, 0)`);
+  log("390px: export actions in one compact scrollable row (all 3 reachable)",
+    await ev(`getComputedStyle(document.querySelector('.folio-actions')).overflowX === 'auto' && ['copySummaryBtn', 'shareLinkBtn', 'printBtn'].every((id) => document.getElementById(id).getClientRects().length > 0)`));
+  log("390px: system switcher is a dropdown on mobile (pill row hidden)",
+    (await vis("#systemSelect")) === true &&
+    (await ev(`getComputedStyle(document.querySelector('.system-switcher')).display`)) === "none");
+  await ev(`(() => { const s = document.getElementById('systemSelect'); s.value = 'lalkitab'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  log("390px: system dropdown switches to Lal Kitab",
+    (await ev(`document.getElementById('lkBanner').hidden`)) === false);
+  await ev(`(() => { const s = document.getElementById('systemSelect'); s.value = 'classical'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await click('[data-rtab="core"]');
+  log("390px: summary cards render as a compact 2x2 grid",
+    await ev(`getComputedStyle(document.querySelector('.panchang-strip')).gridTemplateColumns.split(' ').length === 2 && document.querySelectorAll('.p-item')[2].getBoundingClientRect().top > document.querySelectorAll('.p-item')[0].getBoundingClientRect().top`));
+  // Addition 7 supersedes the Addition-4 chart-distance check: the
+  // plain-language reading now sits directly under the summary cards
+  // (owner's order — beginners read top-to-bottom), so assert THAT
+  // geometry instead: reading starts within ~1 viewport of the result
+  // opening, and the D1 chart follows the reading with no extra chrome
+  // in between.
+  log("390px: plain reading starts within 1 viewport of the result opening; D1 chart follows it directly",
+    await ev(`(() => { const y = (el) => el.getBoundingClientRect().top + scrollY; const r = y(document.getElementById('result')); const p = document.getElementById('plainSection'); const c = y(document.querySelector('#chartHolder')); return (y(p) - r) / innerHeight <= 1.0 && c >= y(p) && (c - (y(p) + p.getBoundingClientRect().height)) / innerHeight <= 0.6; })()`));
+  await click("#themeToggle"); // Light -> Dark
+  await waitFor(`getComputedStyle(document.body).backgroundColor === 'rgb(30, 21, 17)'`, 5000, "390 dark bg");
+  log("390px: dark palette applies + still no overflow",
+    (await ev(`document.documentElement.scrollWidth`)) <= 390);
+  await click("#themeToggle"); // Dark -> Auto
+  await click("#themeToggle"); // Auto -> Light (leave the profile tidy)
 
   // ---------- H. Module harness ----------
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });

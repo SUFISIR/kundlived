@@ -5,12 +5,13 @@
 // cache on first fetch, so after the first load the whole site —
 // engine included — works fully offline.
 // Birth data is never sent anywhere by the app itself.
-const CACHE = "kundlived-v2";
+const CACHE = "kundlived-v3-parchment";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./css/styles.css",
+  "./kundlived-theme.css",
   "./js/app.js",
 ];
 

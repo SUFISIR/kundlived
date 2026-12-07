@@ -1099,6 +1099,25 @@ td.num { font-variant-numeric: tabular-nums; }
 details.math-source { margin-top: 1rem; border-top: 1px dashed #3a3358; padding-top: .6rem; }
 details.math-source summary { cursor: pointer; font-weight: 600; font-size: .88rem; }
 details.math-source p { font-size: .88rem; line-height: 1.55; }
+/* Review round 2: plain-language explainers + planet cards + guides */
+details.explain { margin-top: .8rem; border: 1px dashed #3a3358; border-radius: var(--r-md); padding: .55rem .8rem; }
+details.explain summary { cursor: pointer; font-weight: 600; font-size: .88rem; color: var(--marigold); }
+details.explain p { font-size: .9rem; line-height: 1.55; margin: .5rem 0 .2rem; }
+.planet-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--s3); }
+.planet-card { border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s3) var(--s4); background: var(--dusk); }
+.planet-card h4 { margin: 0 0 .3rem; font-size: 1rem; }
+.planet-card p { margin: .15rem 0; font-size: .88rem; line-height: 1.45; }
+.planet-card .pc-pos { font-weight: 600; }
+.planet-card .pc-dig { color: var(--mist); }
+.planet-card .pc-karaka { color: var(--mist); font-style: italic; }
+.md-note { padding: 0 var(--s4); }
+.glossary { display: grid; gap: .6rem; }
+.glossary > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: .8rem; }
+.glossary dt { font-weight: 700; }
+.glossary dd { margin: 0; color: var(--mist); }
+.learn-steps { margin: 0; padding-left: 1.3rem; display: grid; gap: .55rem; }
+.learn-steps p { margin: 0; line-height: 1.55; }
+@media (max-width: 600px) { .glossary > div { grid-template-columns: 1fr; gap: .1rem; } }
 .quick-card p { margin: .25rem 0; }
 tr.row-now td { background: rgba(255, 184, 28, .12); font-weight: 600; }
 .system-switcher { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0 0 .8rem; }

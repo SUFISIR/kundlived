@@ -140,3 +140,127 @@ re-verified across every suite.**
   existing element ID and passing structural test stayed intact.
 - **KP-deep panels** sit inside the KP section (the KP pill's
   route), not the systems group, for the same reason.
+
+---
+
+# Review Round 2 + Parchment & Kumkum theme (Dec 6, 2026)
+
+External-review fix/enrichment round (19 items) plus the owner's new
+"Parchment and kumkum" UI theme. All pre-existing suites stayed green;
+new suites: verify-tz (17), verify-review2 (16), i18n-coverage (145);
+e2e grew 61 → 106 checks.
+
+Highlights:
+- **Historical timezones (item 7)**: new `js/tz.js` derives the UTC
+  offset for the exact birth date from the place's IANA zone (Intl
+  fixed-point iteration) on every path — built-in list (all 95 places
+  now carry `iana`), web geocoding, and all four forms. A 1943 India
+  birth correctly computes at wartime UTC+6:30 (verified against
+  Python zoneinfo + an e2e folio check). Manual coordinates keep the
+  selected fixed offset, with the caveat printed in the form + Method.
+- **D60 Shashtiamsa** was genuinely missing from the varga explorer —
+  added (PyJHora method 1, counted from the sign), stageB 80 → 84.
+- Matching: Partner A/B labels everywhere, one-line explanation per
+  koota, explicit Nadi/Bhakoota cancellation flags (scores unchanged).
+- Per-planet insight cards (dignity tables in the Math panel), dasha
+  signification notes, Daily personal transit strip, Guides area with
+  glossary + "read your chart in 5 steps", classical references in
+  Method, empty-place form (no silent Hisar chart), astro empty state
+  + drag-pan map, 1200×630 OG card, i18n sweep (145 keyed elements,
+  17 documented allowlist, 0 uncovered).
+- Already-correct items proven in e2e rather than changed: Daily
+  auto-run on load, Sankranti year (dash existed only in pre-JS HTML;
+  heading now hidden until filled), ayanamsa badge (already dynamic;
+  now also updates on picker change before generation).
+- **Theme**: `site/kundlived-theme.css` = owner's Parchment & Kumkum
+  base (verbatim) + integration layer + the owner's legacy-alias
+  snippet (verbatim, at the end of the file). Light/Dark/Auto toggle
+  in the header (data-theme + localStorage, applied pre-paint).
+  charts.js draws entirely from the --chart-* tokens; ACG map has
+  light/dark planet palettes + --map-* tokens; print forces the light
+  palette. sw.js cache bumped to kundlived-v3-parchment with the
+  theme in precache; manifest colours → #FBF5E6.
+- Consolidated theme spec applied: dark --chart-asc #E3B04B, quiet
+  toggles extended to .lang-toggle/.theme-toggle/.result-tabs, 20px
+  checkbox/radio bridge fix, min-width:0 guards, ACG light palette
+  (#F3E9D0 bg / #E0D1AB grid / coast #E9DCB8·#BFAE82 + the spec's
+  planet hues; dark = lightened variants), orrery + palm-diagram
+  colours set to the spec hexes, renderAstro caption rebuilt with
+  filter(Boolean).join(" · ").
+
+## Addition 3 — Method view accordion
+- #method rebuilt as an accordion (site CSS only, no Tailwind): 4
+  summary cards jump + expand their section; search (auto-opens
+  matches) + 6 category pills + "Showing X of Y topics" count +
+  empty state with Reset; Expand/Collapse-all keyed to visible
+  items; 10 items (calculation, transparency, accuracy, sandhi,
+  benchmark with the FULL 34-row table + "34/34 Pass" badge,
+  privacy, licences, learn, palmistry, numerology) with category
+  badges, rotating chevrons, grid-rows 0fr→1fr animation,
+  aria-expanded. All pre-existing element IDs preserved; #sec-…
+  deep links switch to Method + open + scroll (router still ignores
+  #chart=). Print: when Method is the active view it prints with all
+  items force-open (#method:not(.tab-hidden) display block +
+  .acc-body 1fr; folio prints from other views unchanged). Full
+  Hindi chrome via i18n.
+
+## Addition 4 — Mobile polish (chart view)
+- ≤62rem: compact ~56px sticky header (logo + हिंदी toggle +
+  hamburger only); the 5 view tabs live in a slide-down drawer
+  (closes on selection / outside tap); the birth-profile pill moves
+  into the page flow (prepended to <main>) and scrolls away;
+  scroll-margin-top 68px mobile / 96px desktop.
+- Folio actions become one compact nowrap scroll row; the system
+  switcher becomes a "System:" <select> on mobile (pill row hidden,
+  both directions synced); summary cards become a compact 2×2 grid.
+  Desktop header/layout unchanged.
+
+## Addition 5 — Footer cleanup
+- Raw "github.com/SUFISIR/kundlived" URL text removed; footer now
+  links the words "Licences & Source" to #sec-licences (deep link
+  opens Method + the licences item). AGPL-3.0 / GPL-3.0 notice
+  intact; the old "design v2+v3 merged" dev line is gone (asserted
+  in e2e).
+
+## Addition 6 — Tooling
+- CI: .github/workflows/verify.yml runs the full Node battery +
+  the CDP e2e (chrome-headless-shell from Chrome for Testing placed
+  at the harness's expected path) on every push/PR to main; any
+  suite failure fails the run.
+- Lighthouse (mobile, local build): Performance 58 → 90,
+  Accessibility 96 → 100. Fixes: --gold-as-text contrast (#7D550A
+  for .logo span / h1 em / .coord-pill in light; dark keeps --gold),
+  logo aria-label removed (label-content-name-mismatch). Remaining
+  perf weight is the Swiss Ephemeris WASM payload; compression and
+  cache headers are provided by Cloudflare Pages in production.
+- Cloudflare Web Analytics beacon added verbatim before </body>
+  (cookieless; aggregate counts only) + a matching EN+Hindi line in
+  the Limits & Privacy accordion text. sw.js already ignores all
+  cross-origin requests, so the beacon is never cached.
+
+## Addition 7 — "Your Kundli in Plain Words"
+- New first Core-tab section directly under the summary cards:
+  js/plainreading.js generates 8 blocks (Rashi, Swabhav, Soch aur
+  Mann, Kaam-Kaaj aur Paisa, Rishte aur Parivaar, Sehat — caution
+  language only, Abhi ka Samay, Taqat/Dhyan) entirely from the
+  chart's own facts — sign/house/lord/dignity/Shadbala/dasha —
+  each with a "Why does it say this?" fact line. First-use glosses
+  for technical terms; Sandhi honesty notes when Moon/Lagna sit
+  within 1° of an edge; classical mantra/dana/vrat remedy line for
+  the weakest graha; framing is classical-association only (no
+  predictions or promises). Full EN + Hindi parity; re-renders on
+  the language toggle. verify-plain.mjs: golden-chart facts, a
+  3-chart difference test (Virgo/Jupiter, Sagittarius/Rahu,
+  Cancer/Moon), banned promise-word scan in both languages.
+- Note: Addition 7's placement supersedes Addition 4's
+  chart-within-1.5-scrolls geometry; the e2e now asserts the
+  reading starts within 1 viewport of the result opening and the
+  chart follows it directly.
+
+## Final counts for this round
+- Node suites: verify 58, phase2 70, phase3-6 57, stageA 56,
+  stageB 84, stageC 17, stageD 560, stageE 17, stageF 183,
+  stageG 165, stageH 38, stageI 55, stageJ 9, benchmark 34,
+  btr 4, tz 17, review2 16, plain 26, i18n-coverage 177.
+- e2e-tabs: 133 checks, all passing (desktop + 360px + 390×844,
+  light + dark, print, accordion, drawer, plain reading).

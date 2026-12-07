@@ -19,7 +19,7 @@ function planetText(x, y, items, fontSize = 11.5) {
   const lines = [];
   for (let i = 0; i < items.length; i += 2) lines.push(items.slice(i, i + 2).join(" "));
   const startY = y - ((lines.length - 1) * 6.5);
-  return `<text x="${x}" y="${startY}" text-anchor="middle" font-size="${fontSize}" font-weight="700" fill="var(--moon)">` +
+  return `<text x="${x}" y="${startY}" text-anchor="middle" font-size="${fontSize}" class="chart-planet">` +
     lines.map((line, idx) => `<tspan x="${x}" dy="${idx === 0 ? 0 : 13.5}">${line}</tspan>`).join("") +
     `</text>`;
 }
@@ -48,17 +48,16 @@ const NORTH_POLYS = [
 ];
 
 export function renderNorth(data) {
-  let svg = `<rect x="2" y="2" width="356" height="356" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>`;
+  let svg = `<rect x="2" y="2" width="356" height="356" class="chart-line" stroke-width="1.5"/>`;
   for (let h = 1; h <= 12; h++) {
     const sign = mod12(data.lagnaSign + h - 1);
-    const fill = h === 1 ? "rgba(255,184,28,0.16)" : "transparent";
-    svg += `<polygon class="house-zone" data-house="${h}" points="${NORTH_POLYS[h]}" fill="${fill}" stroke="var(--line)" stroke-width="1.2"/>`;
+    svg += `<polygon class="house-zone chart-house${h === 1 ? " asc-house" : ""}" data-house="${h}" points="${NORTH_POLYS[h]}" stroke-width="1.2"/>`;
     const [cx, cy] = NORTH_CENTERS[h];
-    svg += `<text x="${cx}" y="${cy - 14}" text-anchor="middle" font-size="11" fill="var(--mist)">${sign + 1}</text>`;
+    svg += `<text x="${cx}" y="${cy - 14}" text-anchor="middle" font-size="11" class="svg-mist">${sign + 1}</text>`;
     svg += planetText(cx, cy + 4, data.occupants[sign] || []);
-    if (data.bindus) svg += `<text x="${cx}" y="${cy + 26}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--emerald)">${data.bindus[sign]}</text>`;
+    if (data.bindus) svg += `<text x="${cx}" y="${cy + 26}" text-anchor="middle" font-size="9.5" font-weight="700" class="svg-bindu">${data.bindus[sign]}</text>`;
   }
-  svg += `<text x="180" y="184" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1" fill="var(--marigold)">${data.label}</text>`;
+  svg += `<text x="180" y="184" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1" class="chart-asc">${data.label}</text>`;
   return svg;
 }
 
@@ -72,22 +71,21 @@ const SOUTH_COORDS = {
 
 export function renderSouth(data) {
   const cell = 89;
-  let svg = `<rect x="2" y="2" width="356" height="356" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>`;
+  let svg = `<rect x="2" y="2" width="356" height="356" class="chart-line" stroke-width="1.5"/>`;
   for (let s = 0; s < 12; s++) {
     const [col, row] = SOUTH_COORDS[s];
     const x = 2 + col * cell, y = 2 + row * cell;
     const house = houseOf(data.lagnaSign, s);
     const isAsc = s === data.lagnaSign;
-    const fill = isAsc ? "rgba(255,184,28,0.16)" : "transparent";
-    svg += `<rect class="house-zone" data-house="${house}" x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${fill}" stroke="var(--line)" stroke-width="1.2"/>`;
-    if (isAsc) svg += `<line x1="${x}" y1="${y + 18}" x2="${x + 18}" y2="${y}" stroke="var(--marigold)" stroke-width="1.5"/>`;
-    svg += `<text x="${x + 7}" y="${y + 14}" font-size="10" fill="var(--mist)">${SIGN_SHORT[s]}</text>`;
-    svg += `<text x="${x + cell - 7}" y="${y + 14}" text-anchor="end" font-size="9.5" fill="var(--mist)">H${house}</text>`;
+    svg += `<rect class="house-zone chart-house${isAsc ? " asc-house" : ""}" data-house="${house}" x="${x}" y="${y}" width="${cell}" height="${cell}" stroke-width="1.2"/>`;
+    if (isAsc) svg += `<line x1="${x}" y1="${y + 18}" x2="${x + 18}" y2="${y}" style="stroke:var(--chart-asc)" stroke-width="1.5"/>`;
+    svg += `<text x="${x + 7}" y="${y + 14}" font-size="10" class="svg-mist">${SIGN_SHORT[s]}</text>`;
+    svg += `<text x="${x + cell - 7}" y="${y + 14}" text-anchor="end" font-size="9.5" class="svg-mist">H${house}</text>`;
     svg += planetText(x + cell / 2, y + 46, data.occupants[s] || [], 11);
-    if (data.bindus) svg += `<text x="${x + cell - 7}" y="${y + cell - 7}" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--emerald)">${data.bindus[s]}</text>`;
+    if (data.bindus) svg += `<text x="${x + cell - 7}" y="${y + cell - 7}" text-anchor="end" font-size="10.5" font-weight="700" class="svg-bindu">${data.bindus[s]}</text>`;
   }
-  svg += `<text x="180" y="176" text-anchor="middle" font-size="14" font-family="var(--display)" fill="var(--moon)">${data.label} · South Indian</text>`;
-  svg += `<text x="180" y="194" text-anchor="middle" font-size="10.5" fill="var(--mist)">Lagna: ${SIGNS[data.lagnaSign]}</text>`;
+  svg += `<text x="180" y="176" text-anchor="middle" font-size="14" font-family="var(--display)" class="svg-title">${data.label} · South Indian</text>`;
+  svg += `<text x="180" y="194" text-anchor="middle" font-size="10.5" class="svg-mist">Lagna: ${SIGNS[data.lagnaSign]}</text>`;
   return svg;
 }
 
@@ -109,32 +107,31 @@ const EAST_CELLS = [
   { s: 11, cx: 292, cy: 42, poly: "240,2 358,2 240,120" },
 ];
 const EAST_LINES = `
-  <line x1="120" y1="2" x2="120" y2="358" stroke="var(--line)" stroke-width="1.2"/>
-  <line x1="240" y1="2" x2="240" y2="358" stroke="var(--line)" stroke-width="1.2"/>
-  <line x1="2" y1="120" x2="358" y2="120" stroke="var(--line)" stroke-width="1.2"/>
-  <line x1="2" y1="240" x2="358" y2="240" stroke="var(--line)" stroke-width="1.2"/>
-  <line x1="2" y1="2" x2="120" y2="120" stroke="var(--line)" stroke-width="1.2"/>
-  <line x1="358" y1="2" x2="240" y2="120" stroke="var(--line)" stroke-width="1.2"/>
-  <line x1="2" y1="358" x2="120" y2="240" stroke="var(--line)" stroke-width="1.2"/>
-  <line x1="358" y1="358" x2="240" y2="240" stroke="var(--line)" stroke-width="1.2"/>`;
+  <line x1="120" y1="2" x2="120" y2="358" stroke="var(--chart-line)" stroke-width="1.2"/>
+  <line x1="240" y1="2" x2="240" y2="358" stroke="var(--chart-line)" stroke-width="1.2"/>
+  <line x1="2" y1="120" x2="358" y2="120" stroke="var(--chart-line)" stroke-width="1.2"/>
+  <line x1="2" y1="240" x2="358" y2="240" stroke="var(--chart-line)" stroke-width="1.2"/>
+  <line x1="2" y1="2" x2="120" y2="120" stroke="var(--chart-line)" stroke-width="1.2"/>
+  <line x1="358" y1="2" x2="240" y2="120" stroke="var(--chart-line)" stroke-width="1.2"/>
+  <line x1="2" y1="358" x2="120" y2="240" stroke="var(--chart-line)" stroke-width="1.2"/>
+  <line x1="358" y1="358" x2="240" y2="240" stroke="var(--chart-line)" stroke-width="1.2"/>`;
 
 export function renderEast(data) {
-  let svg = `<rect x="2" y="2" width="356" height="356" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>`;
+  let svg = `<rect x="2" y="2" width="356" height="356" class="chart-line" stroke-width="1.5"/>`;
   for (const c of EAST_CELLS) {
     const house = houseOf(data.lagnaSign, c.s);
     const isAsc = c.s === data.lagnaSign;
-    const fill = isAsc ? "rgba(255,184,28,0.16)" : "transparent";
-    svg += `<polygon class="house-zone" data-house="${house}" points="${c.poly}" fill="${fill}" stroke="none"/>`;
+    svg += `<polygon class="house-zone chart-house${isAsc ? " asc-house" : ""}" data-house="${house}" points="${c.poly}" stroke="none"/>`;
   }
   svg += EAST_LINES;
   for (const c of EAST_CELLS) {
     const isAsc = c.s === data.lagnaSign;
-    svg += `<text x="${c.cx}" y="${c.cy - 12}" text-anchor="middle" font-size="9.5" fill="${isAsc ? "var(--marigold)" : "var(--mist)"}">${SIGN_SHORT[c.s]}</text>`;
+    svg += `<text x="${c.cx}" y="${c.cy - 12}" text-anchor="middle" font-size="9.5" class="${isAsc ? "chart-asc" : "svg-mist"}">${SIGN_SHORT[c.s]}</text>`;
     svg += planetText(c.cx, c.cy + 4, data.occupants[c.s] || [], 10.5);
-    if (data.bindus) svg += `<text x="${c.cx}" y="${c.cy + 20}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--emerald)">${data.bindus[c.s]}</text>`;
+    if (data.bindus) svg += `<text x="${c.cx}" y="${c.cy + 20}" text-anchor="middle" font-size="9" font-weight="700" class="svg-bindu">${data.bindus[c.s]}</text>`;
   }
-  svg += `<text x="180" y="176" text-anchor="middle" font-size="13" font-family="var(--display)" fill="var(--moon)">${data.label} · East</text>`;
-  svg += `<text x="180" y="193" text-anchor="middle" font-size="10" fill="var(--mist)">${SIGNS[data.lagnaSign]}</text>`;
+  svg += `<text x="180" y="176" text-anchor="middle" font-size="13" font-family="var(--display)" class="svg-title">${data.label} · East</text>`;
+  svg += `<text x="180" y="193" text-anchor="middle" font-size="10" class="svg-mist">${SIGNS[data.lagnaSign]}</text>`;
   return svg;
 }
 

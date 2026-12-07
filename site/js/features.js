@@ -303,3 +303,61 @@ export function yuddhaPairs(chart) {
 export function vargottamaGrahas(chart) {
   return chart.grahas.filter((g) => g.sign === g.d9Sign).map((g) => g.name);
 }
+
+// ---------- Dignity (exaltation / debilitation / mooltrikona / own) ----------
+// Classical tables (BPHS tradition): exaltation sign per graha, with the
+// deep-exaltation degree; debilitation is the opposite sign. Mooltrikona
+// sign + degree range as commonly published (small variants exist between
+// editions — the ranges used are printed in the section's Math panel).
+const DEEP_EXALT_DEG = [10, 3, 28, 15, 5, 27, 20]; // Sun..Saturn, degree in exaltation sign
+const OWN_SIGNS = [[4], [3], [0, 7], [2, 5], [8, 11], [1, 6], [9, 10]]; // Sun..Saturn
+const MOOLTRIKONA = [ // [sign, fromDeg, toDeg] Sun..Saturn
+  [4, 0, 20], [1, 3, 30], [0, 0, 12], [5, 15, 20], [8, 0, 10], [6, 0, 15], [10, 0, 20],
+];
+export function dignityOf(chart) {
+  const out = {};
+  for (let p = 0; p <= 6; p++) {
+    const g = chart.grahas[p];
+    const exalt = EXALT_SIGN_OF[p], deb = (exalt + 6) % 12;
+    const [mtSign, mtFrom, mtTo] = MOOLTRIKONA[p];
+    let label, detail;
+    if (g.sign === exalt) {
+      label = "Exalted (Uchcha)";
+      detail = Math.abs(g.degree - DEEP_EXALT_DEG[p]) <= 1 ? `in ${g.signName}, within 1° of the deep-exaltation degree (${DEEP_EXALT_DEG[p]}°)` : `in ${g.signName} (deep exaltation at ${DEEP_EXALT_DEG[p]}°)`;
+    } else if (g.sign === deb) {
+      label = "Debilitated (Neecha)";
+      detail = `in ${g.signName}, its debilitation sign — check the Bhanga audit for cancellations`;
+    } else if (g.sign === mtSign && g.degree >= mtFrom && g.degree < mtTo) {
+      label = "Mooltrikona";
+      detail = `in ${g.signName} ${fmtDegF(g.degree)}, inside the mooltrikona range ${mtFrom}°–${mtTo}°`;
+    } else if (OWN_SIGNS[p].includes(g.sign)) {
+      label = "Own sign (Swakshetra)";
+      detail = `in ${g.signName}, a sign it rules`;
+    } else {
+      label = "—";
+      detail = `in ${g.signName}, ruled by ${PLANET_NAMES_F[SIGN_LORDS_F[g.sign]]}`;
+    }
+    out[g.name] = { label, detail };
+  }
+  for (const n of ["Rahu", "Ketu"]) {
+    const g = chart.grahas.find((x) => x.name === n);
+    out[n] = { label: "—", detail: `in ${g.signName} (nodes have no classical exaltation/own-sign dignity in this table)` };
+  }
+  return out;
+}
+function fmtDegF(d) { return `${Math.floor(d)}°${String(Math.floor((d % 1) * 60)).padStart(2, "0")}′`; }
+
+// Classical significations (karakatva) of each graha — generic classical
+// themes of the planet itself, NOT readings of any individual chart.
+export const KARAKATVA = {
+  Sun: "Soul, father, authority, vitality and recognition.",
+  Moon: "Mind, mother, emotions, home and nourishment.",
+  Mars: "Energy, courage, siblings, land and drive.",
+  Mercury: "Intellect, speech, learning, trade and accounts.",
+  Jupiter: "Wisdom, teachers, children, dharma and expansion.",
+  Venus: "Love, comfort, arts, relationships and vehicles.",
+  Saturn: "Labour, discipline, patience, service and endurance.",
+  Rahu: "Ambition, foreign things, and unconventional paths.",
+  Ketu: "Detachment, research, and the inner life.",
+  Lagna: "The self, body and overall direction of the chart.",
+};

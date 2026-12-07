@@ -4,47 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="KundliVed — Precision Vedic birth chart (Kundli) calculator with transparent Ayanamsa, North/South/East Indian charts, Navamsa (D9), Vimshottari Dasha, matching and daily Panchanga. Calculated in your browser; birth data never leaves your device.">
-  <meta name="theme-color" content="#090714">
+  <meta name="theme-color" content="#FBF5E6">
+  <meta name="theme-color" content="#1E1511" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KundliVed">
   <meta property="og:title" content="KundliVed — Precision Vedic Birth Chart">
   <meta property="og:description" content="Free kundli with every setting printed on the chart — Lahiri Ayanamsa, mean/true node, Swiss Ephemeris. Calculated in your browser; nothing stored.">
   <meta property="og:url" content="https://kundlived.pages.dev/">
-  <meta property="og:image" content="https://kundlived.pages.dev/icons/icon-512.png">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://kundlived.pages.dev/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KundliVed — Precision Vedic Birth Chart, calculated in your browser">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="KundliVed — Precision Vedic Birth Chart">
   <meta name="twitter:description" content="Free kundli with every setting printed on the chart. Nothing stored.">
-  <meta name="twitter:image" content="https://kundlived.pages.dev/icons/icon-512.png">
+  <meta name="twitter:image" content="https://kundlived.pages.dev/images/og-card.png">
   <title>KundliVed — Precision Vedic Birth Chart &amp; Ephemeris</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+  <script>try { var kvTheme = localStorage.getItem("kv-theme"); if (kvTheme === "dark" || kvTheme === "light") document.documentElement.dataset.theme = kvTheme; } catch (e) { /* private mode: follow the device */ }</script>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="/kundlived-theme.css">
 </head>
 <body>
   <div class="cosmos-bg" aria-hidden="true"></div>
 
   <div class="wrap">
     <header class="site-header">
-      <a class="logo" href="#top" aria-label="KundliVed home">
+      <a class="logo" href="#top">
         <span class="logo-mark" aria-hidden="true">❖</span>
         <b>KundliVed</b>
         <span lang="hi">कुंडली</span>
       </a>
-      <nav aria-label="Primary" role="tablist">
+      <nav aria-label="Primary" role="tablist" id="viewNav">
         <a href="#top" class="view-tab" role="tab" aria-selected="true" data-view="calculator" data-i18n="navCalculator">Kundli</a>
         <a href="#daily" class="view-tab" role="tab" aria-selected="false" data-view="daily" data-i18n="navDaily">Daily &amp; Muhurta</a>
         <a href="#matching" class="view-tab" role="tab" aria-selected="false" data-view="matching" data-i18n="navMatching">Compatibility</a>
         <a href="#astro" class="view-tab" role="tab" aria-selected="false" data-view="astro" data-i18n="navAstro">Astrocartography</a>
         <a href="#method" class="view-tab" role="tab" aria-selected="false" data-view="method" data-i18n="navMethod">More / Guides</a>
-        <button type="button" class="btn-ghost lang-toggle" id="langToggle" aria-label="Switch language">हिंदी</button>
+        <button type="button" class="btn-ghost theme-toggle" id="themeToggle" aria-label="Colour theme: Auto, Light or Dark">Theme: Auto</button>
       </nav>
+      <button type="button" class="btn-ghost lang-toggle" id="langToggle" aria-label="Switch language">हिंदी</button>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="viewNav">☰</button>
       <div class="profile-pill" id="profilePill" hidden>
         <span class="profile-dot" aria-hidden="true"></span>
         <span id="profilePillText">—</span>
-        <button type="button" class="btn-ghost profile-change" id="profileChangeBtn">Change</button>
+        <button type="button" class="btn-ghost profile-change" id="profileChangeBtn" data-i18n="bChange">Change</button>
       </div>
     </header>
 
@@ -103,7 +112,7 @@
             <div class="field autocomplete-wrap">
               <label for="placeInput" class="field-label">
                 <span data-i18n="place">Place of birth</span>
-                <span class="coord-pill" id="coordPill">29.15° N, 75.72° E · UTC+5:30</span>
+                <span class="coord-pill" id="coordPill">No place picked yet</span>
               </label>
               <input
                 name="place"
@@ -113,8 +122,7 @@
                 aria-expanded="false"
                 aria-controls="cityList"
                 aria-autocomplete="list"
-                placeholder="Type a city (e.g., Hisar, Jaipur, Mumbai, Calgary)..."
-                value="Hisar, Haryana, India"
+                placeholder="Search your birth place (e.g., Hisar, Jaipur, Mumbai, Calgary)..."
                 required
               >
               <ul class="ac-list" id="cityList" role="listbox" aria-label="Suggested cities"></ul>
@@ -124,19 +132,19 @@
               <summary class="note-text">Enter coordinates manually (for places not in the list)</summary>
               <div class="form-row">
                 <label class="field">
-                  <span class="field-label">Latitude (+N / −S)</span>
-                  <input id="latInput" type="number" step="0.0001" min="-90" max="90" value="29.1492">
+                  <span class="field-label" data-i18n="fLatSigned">Latitude (+N / −S)</span>
+                  <input id="latInput" type="number" step="0.0001" min="-90" max="90" placeholder="e.g., 29.1492">
                 </label>
                 <label class="field">
-                  <span class="field-label">Longitude (+E / −W)</span>
-                  <input id="lonInput" type="number" step="0.0001" min="-180" max="180" value="75.7217">
+                  <span class="field-label" data-i18n="fLonSigned">Longitude (+E / −W)</span>
+                  <input id="lonInput" type="number" step="0.0001" min="-180" max="180" placeholder="e.g., 75.7217">
                 </label>
               </div>
               <label class="field">
-                <span class="field-label">Timezone of the birth place</span>
+                <span class="field-label" data-i18n="fTzBirth">Timezone of the birth place</span>
                 <select id="tzSelect"></select>
               </label>
-              <p class="note-text">Note: for births before modern timezone rules (roughly before 1906, and wartime periods), the real local offset may differ from the standard one — KundliVed uses the offset you select here and prints it on the chart.</p>
+              <p class="note-text">Note: when you pick a place from the list, KundliVed derives the offset for your birth date from that place's IANA timezone — including daylight-saving and historical changes (for example India's wartime UTC+6:30 in 1941–45). This manual timezone only applies when you type coordinates by hand; for births before modern timezone rules (roughly before 1906) the real local offset may still differ, and the offset used is always printed on the chart.</p>
             </details>
 
             <div class="form-actions">
@@ -144,7 +152,7 @@
                 <span data-i18n="generate">Generate Birth Chart</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </button>
-              <button class="btn-ghost" type="button" id="loadSampleBtn" title="Load the reference chart (29 May 1996, Hisar)">
+              <button class="btn-ghost" type="button" id="loadSampleBtn" data-i18n="bSample" title="Load the reference chart (29 May 1996, Hisar)">
                 Load sample
               </button>
             </div>
@@ -158,12 +166,12 @@
           <div class="orrery">
             <div class="zodiac-ring"></div>
             <div class="sun-core"></div>
-            <div class="orbit" style="--s:26%;--t:24s;--c:#f2eeff"><i title="Moon"></i></div>
-            <div class="orbit" style="--s:38%;--t:40s;--d:-8s;--c:#38d9a9"><i title="Mercury"></i></div>
-            <div class="orbit" style="--s:50%;--t:58s;--d:-25s;--c:#ffb81c"><i title="Venus"></i></div>
-            <div class="orbit" style="--s:63%;--t:82s;--d:-44s;--c:#ff4d5e"><i title="Mars"></i></div>
-            <div class="orbit" style="--s:77%;--t:118s;--d:-18s;--c:#ffd466"><i title="Jupiter"></i></div>
-            <div class="orbit" style="--s:92%;--t:168s;--d:-88s;--c:#9c92d6"><i title="Saturn"></i></div>
+            <div class="orbit" style="--s:26%;--t:24s;--c:#6F7C9E"><i title="Moon"></i></div>
+            <div class="orbit" style="--s:38%;--t:40s;--d:-8s;--c:#2F8F6B"><i title="Mercury"></i></div>
+            <div class="orbit" style="--s:50%;--t:58s;--d:-25s;--c:#D4709A"><i title="Venus"></i></div>
+            <div class="orbit" style="--s:63%;--t:82s;--d:-44s;--c:#B3261E"><i title="Mars"></i></div>
+            <div class="orbit" style="--s:77%;--t:118s;--d:-18s;--c:#C8921B"><i title="Jupiter"></i></div>
+            <div class="orbit" style="--s:92%;--t:168s;--d:-88s;--c:#5F6B80"><i title="Saturn"></i></div>
           </div>
           <div class="orrery-caption" id="orreryCaption">Sidereal Geocentric Frame · Lahiri Ayanamsa</div>
         </div>
@@ -194,17 +202,25 @@
             </button>
             <button class="btn-outline btn-gold-outline" type="button" id="printBtn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              <span>Print / Save PDF</span>
+              <span data-i18n="bPrint">Print / Save PDF</span>
             </button>
           </div>
         </div>
 
         <!-- SYSTEM SWITCHER (wireframe Zone A) -->
+        <label class="system-select-wrap no-print"><span data-i18n="sysLabel">System:</span>
+          <select id="systemSelect" aria-label="Astrology system">
+            <option value="classical" data-i18n="sysClassical">Classical (BPHS)</option>
+            <option value="kp" data-i18n="sysKp">KP &amp; Cuspal Interlinks</option>
+            <option value="bnn" data-i18n="sysBnn">Bhrigu Nandi Nadi</option>
+            <option value="lalkitab" data-i18n="sysLalKitab">Lal Kitab</option>
+          </select>
+        </label>
         <div class="system-switcher no-print" role="tablist" aria-label="Astrology system">
-          <button type="button" role="tab" data-system-pill="classical" aria-selected="true" class="active">Classical (BPHS)</button>
-          <button type="button" role="tab" data-system-pill="kp" aria-selected="false">KP &amp; Cuspal Interlinks</button>
-          <button type="button" role="tab" data-system-pill="bnn" aria-selected="false">Bhrigu Nandi Nadi</button>
-          <button type="button" role="tab" data-system-pill="lalkitab" aria-selected="false">Lal Kitab</button>
+          <button type="button" role="tab" data-system-pill="classical" data-i18n="sysClassical" aria-selected="true" class="active">Classical (BPHS)</button>
+          <button type="button" role="tab" data-system-pill="kp" data-i18n="sysKp" aria-selected="false">KP &amp; Cuspal Interlinks</button>
+          <button type="button" role="tab" data-system-pill="bnn" data-i18n="sysBnn" aria-selected="false">Bhrigu Nandi Nadi</button>
+          <button type="button" role="tab" data-system-pill="lalkitab" data-i18n="sysLalKitab" aria-selected="false">Lal Kitab</button>
         </div>
         <div class="system-banner" id="lkBanner" hidden>Lal Kitab is a 20th-century system (1939–1952, Pt. Roop Chand Joshi) — not classical BPHS. Its section below follows the 1952 (Urdu) edition rules and is kept fully separate from the classical results.</div>
 
@@ -237,6 +253,14 @@
           </div>
         </div>
 
+        <!-- PLAIN-LANGUAGE READING (Addition 7): first thing a beginner
+             reads — generated entirely from this chart's own facts. -->
+        <section class="panel plain-section" id="plainSection" aria-label="Your Kundli in Plain Words">
+          <h3 data-i18n="plainTitle">Your Kundli in Plain Words</h3>
+          <p class="muted" data-i18n="plainSub">A simple reading of your own chart in everyday words. Every line below comes from your chart's own placements — nothing generic.</p>
+          <div id="plainBlocks"></div>
+        </section>
+
         <!-- MAIN 2-COLUMN WORKSPACE -->
         <div class="workspace-grid">
           <!-- LEFT: INTERACTIVE SVG CHART -->
@@ -262,6 +286,10 @@
               <span><i class="swatch-ret"></i> (R) Retrograde</span>
               <span><i class="swatch-edge"></i> Sandhi (&lt;1° edge)</span>
             </div>
+            <details class="explain">
+              <summary>What does this mean? — Sandhi</summary>
+              <p><strong>Sandhi</strong> means a graha (or the Lagna) sitting within 1° of a sign boundary — the “joint” between two signs. Classical texts treat such points as unsettled, and practically it means a small birth-time error could move the point into the neighbouring sign. KundliVed flags every Sandhi point instead of hiding it; the sensitivity explorer shows how much time margin you have.</p>
+            </details>
 
             <div class="toolbar toolbar-bottom">
               <span class="setting-label">SAV Bindus:</span>
@@ -328,55 +356,72 @@
           </div>
         </div>
 
+        <!-- PER-PLANET INSIGHT CARDS -->
+        <div class="section-block" id="planetCardsSection">
+          <h2 data-i18n="planetCards">Graha Cards — each planet at a glance</h2>
+          <div class="panel">
+            <div class="planet-cards" id="planetCards"></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Dignity uses the classical BPHS tables: exaltation signs Sun–Aries, Moon–Taurus, Mars–Capricorn, Mercury–Virgo, Jupiter–Cancer, Venus–Pisces, Saturn–Libra (deep-exaltation degrees 10°, 3°, 28°, 15°, 5°, 27°, 20°); debilitation is the opposite sign. Mooltrikona: Sun Leo 0–20°, Moon Taurus 3–30°, Mars Aries 0–12°, Mercury Virgo 15–20°, Jupiter Sagittarius 0–10°, Venus Libra 0–15°, Saturn Aquarius 0–20° (ranges as commonly published; small variants exist between editions). Own signs are the signs each graha rules. Combustion uses the same orbs as the Deep Strength panel (PyJHora's planets_in_combustion). The karakatva line under each card is the planet's generic classical signification — it describes the graha, not a prediction for this chart.</p>
+            </details>
+          </div>
+        </div>
+
         <!-- ADVANCED SECTIONS (Phase 2) -->
         <div class="section-block" id="advancedSection">
           <h2 data-i18n="advanced">Advanced — Vargas, Strengths, Yogas</h2>
           <div class="panel">
-            <div class="panel-head"><h3>Divisional charts (Vargas)</h3></div>
+            <div class="panel-head"><h3 data-i18n="hVargas">Divisional charts (Vargas)</h3></div>
             <div class="varga-grid" id="vargaGrid"></div>
           </div>
           <div class="panel">
-            <div class="panel-head"><h3>Full varga explorer &amp; Bhava Chalit</h3></div>
-            <label class="field" style="max-width:18rem"><span class="field-label">Varga (divisional chart)</span>
+            <div class="panel-head"><h3 data-i18n="hVargaExplorer">Full varga explorer &amp; Bhava Chalit</h3></div>
+            <label class="field" style="max-width:18rem"><span class="field-label" data-i18n="fVarga">Varga (divisional chart)</span>
               <select id="vargaPicker"></select></label>
             <div class="grid-2">
               <div class="chart-frame" id="vargaChartHolder"></div>
               <div class="table-scroll"><table class="kv-table" id="vargaFullTable"></table></div>
             </div>
-            <div class="panel-head" style="margin-top:1rem"><h3>Bhava Chalit</h3></div>
+            <div class="panel-head" style="margin-top:1rem"><h3 data-i18n="hChalit">Bhava Chalit</h3></div>
             <p class="note-text">House method declared: <strong>KN Rao Bhava Chalit</strong> (PyJHora's default bhaava_madhya_method 1) — house 1's cusp is the exact Lagna longitude, each later cusp advances 30°, and each bhava spans 15° either side of its cusp. A graha near a sign edge can fall in a different bhava here than in the whole-sign Rashi chart; both placements are shown.</p>
             <div class="table-scroll"><table class="kv-table" id="chalitTable"></table></div>
             <details class="math-source"><summary>Show Math &amp; Source</summary>
-              <p>All vargas use PyJHora 5.0.6's default chart methods — Traditional Parasara for every factor (charts.py *_chart functions): e.g. D5 from the panchamsa sign tables, D6 odd from Aries / even from the 7th, D8 by sign class (movable from Aries, dual from the 5th, fixed from the 9th), D11 anti-zodiacal from the sign itself (Sanjay Rath), D24 odd from Leo / even from Cancer, D40 odd from Aries / even from Libra. Every factor is verified sign-for-sign against PyJHora on 4 charts. Bhava Chalit cusps and placements likewise (KN Rao method above).</p>
+              <p>All vargas use PyJHora 5.0.6's default chart methods — Traditional Parasara for every factor (charts.py *_chart functions): e.g. D5 from the panchamsa sign tables, D6 odd from Aries / even from the 7th, D8 by sign class (movable from Aries, dual from the 5th, fixed from the 9th), D11 anti-zodiacal from the sign itself (Sanjay Rath), D24 odd from Leo / even from Cancer, D40 odd from Aries / even from Libra, D60 Shashtiamsa counted from the sign itself, one sign per 0.5° part (PyJHora's default method 1). Every factor is verified sign-for-sign against PyJHora on 4 charts. Bhava Chalit cusps and placements likewise (KN Rao method above).</p>
             </details>
           </div>
           <div class="grid-2">
             <div class="panel">
-              <div class="panel-head"><h3>Shadbala (six-fold strength)</h3></div>
+              <div class="panel-head"><h3 data-i18n="hShadbala">Shadbala (six-fold strength)</h3></div>
               <div class="table-scroll"><table class="kv-table" id="shadbalaTable"></table></div>
               <p class="note-text">Rupas are compared with the classical minimum for each graha. The weakest graha by this ratio is used for the remedies section.</p>
+              <details class="math-source"><summary>Show Math &amp; Source</summary>
+                <p>Shadbala (BPHS, the six-fold strength chapters): Sthana (positional), Dig (directional), Kaala (temporal), Cheshta (motional), Naisargika (natural) and Drik (aspectual) balas summed in virupas; 60 virupas = 1 rupa. The computation mirrors PyJHora 5.0.6 component-for-component and is verified against it on 4 charts (see VERIFY-PHASE2). Ishta/Kashta Phala derive from the Uccha and Cheshta balas in the Karakas block.</p>
+              </details>
             </div>
             <div class="panel">
-              <div class="panel-head"><h3>Bhava Bala (house strength)</h3></div>
+              <div class="panel-head"><h3 data-i18n="hBhavaBala">Bhava Bala (house strength)</h3></div>
               <div class="table-scroll"><table class="kv-table" id="bhavaBalaTable"></table></div>
             </div>
           </div>
           <div class="grid-2">
             <div class="panel">
-              <div class="panel-head"><h3>Ashtakavarga</h3></div>
+              <div class="panel-head"><h3 data-i18n="hAshtakavarga">Ashtakavarga</h3></div>
               <div class="table-scroll"><table class="kv-table" id="ashtakavargaTable"></table></div>
+              <details class="math-source"><summary>Show Math &amp; Source</summary>
+                <p>Ashtakavarga (BPHS Ch. 66–69): each of the 7 grahas plus the Lagna contributes benefic points (bindus) to the 12 signs by the classical contribution tables; the Sarvashtakavarga row is the column total (337 for a complete chart). Reduction (shodhana) follows in the Prastara panel below. Verified sign-for-sign and point-for-point against PyJHora 5.0.6 on 4 charts.</p>
+              </details>
             </div>
             <div class="panel">
-              <div class="panel-head"><h3>Vimsopaka Bala</h3></div>
+              <div class="panel-head"><h3 data-i18n="hVimsopaka">Vimsopaka Bala</h3></div>
               <div class="table-scroll"><table class="kv-table" id="vimsopakaTable"></table></div>
-              <div class="panel-head" style="margin-top:1rem"><h3>Chara Karakas &amp; Arudhas</h3></div>
+              <div class="panel-head" style="margin-top:1rem"><h3 data-i18n="hKarakas">Chara Karakas &amp; Arudhas</h3></div>
               <div id="karakaBlock"></div>
             </div>
           </div>
           <div class="panel">
-            <div class="panel-head"><h3>Prastara Ashtakavarga &amp; Sodhya Pinda</h3></div>
+            <div class="panel-head"><h3 data-i18n="hPrastara">Prastara Ashtakavarga &amp; Sodhya Pinda</h3></div>
             <p class="note-text">The Prastara shows which contributor (columns) gives each bindu in every sign — the full working behind the Bhinnashtakavarga above. Sodhya Pinda applies Trikona and Ekadhipatya Shodhana (BPHS Ch. 67–69) and multiplies by the Rasimana/Grahamana factors.</p>
-            <label class="field" style="max-width:16rem"><span class="field-label">Prastara for</span>
+            <label class="field" style="max-width:16rem"><span class="field-label" data-i18n="fPrastaraFor">Prastara for</span>
               <select id="prastaraSelect"></select></label>
             <div class="table-scroll"><table class="kv-table" id="prastaraTable"></table></div>
             <div class="table-scroll" style="margin-top:1rem"><table class="kv-table" id="pindaTable"></table></div>
@@ -386,11 +431,14 @@
           </div>
           <div class="grid-2">
             <div class="panel">
-              <div class="panel-head"><h3>Yogas found</h3></div>
+              <div class="panel-head"><h3 data-i18n="hYogas">Yogas found</h3></div>
               <div id="yogaBlock"></div>
+              <details class="math-source"><summary>Show Math &amp; Source</summary>
+                <p>Each yoga check is a literal transcription of its classical formation rule (BPHS and the standard yoga chapters) into sign/house arithmetic on this chart's verified positions — the checked list is printed under the results, and a yoga that is not listed was not found by these checks. Formation cancellations (bhanga) for the dosha-type findings are audited separately in the Dosha tab.</p>
+              </details>
             </div>
             <div class="panel">
-              <div class="panel-head"><h3>More dashas &amp; day times</h3></div>
+              <div class="panel-head"><h3 data-i18n="hMoreDashas">More dashas &amp; day times</h3></div>
               <div id="extraDashaBlock"></div>
             </div>
           </div>
@@ -400,14 +448,18 @@
         <div class="section-block" id="doshaSection">
           <h2 data-i18n="dosha">Dosha Checks</h2>
           <div class="panel"><div id="doshaBlock"></div></div>
-          <div class="panel"><h3>Bhanga &amp; Exceptions Audit</h3><div id="bhangaBlock"></div>
+          <div class="panel"><h3 data-i18n="hBhanga">Bhanga &amp; Exceptions Audit</h3><div id="bhangaBlock"></div>
             <details class="math-source"><summary>Show Math &amp; Source</summary><p class="note-text">Every dosha/yoga finding is printed with the cancellation (bhanga) conditions that were evaluated for it and whether each applies. Manglik cancellations: BPHS Ch. 81 tradition as listed in the Manglik block. Neecha Bhanga: dispositor / exaltation-sign lord in a kendra from Lagna or Moon. Kemadruma bhanga: kendra occupation from the Moon. Kaal Sarp and Pitra have no separate classical bhanga in the definitions used here — their formation conditions are the check itself, printed in their blocks.</p></details>
           </div>
         </div>
 
         <div class="section-block" id="sadesatiSection">
           <h2 data-i18n="sadesati">Sade Sati &amp; Dhaiya (Saturn transit)</h2>
-          <div class="panel"><div id="sadesatiBlock"></div></div>
+          <div class="panel"><div id="sadesatiBlock"></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Sade Sati is counted whole-sign from the natal Moon: Saturn transiting the 12th, 1st and 2nd signs from it (about 2½ years each, ≈7½ years total). Dhaiya is Saturn in the 4th or 8th from the Moon. The phases and dates here come from the Swiss Ephemeris sign-ingress times for Saturn against this chart's Moon sign — no other inputs.</p>
+            </details>
+          </div>
         </div>
 
         <div class="section-block" id="remediesSection">
@@ -430,9 +482,9 @@
             </div>
             <div id="sensSliderResult"></div>
             <div id="sensitivityBlock"></div>
-            <h3>Birth Time Rectification helper (BTR)</h3>
+            <h3 data-i18n="hBtr">Birth Time Rectification helper (BTR)</h3>
             <p class="note-text">A <strong>matching aid, not a guaranteed rectification</strong> — PyJHora itself labels rectification experimental. The scan lists the exact minutes around the entered time where the chart's sensitive points change; match those candidate times against 2–3 dated past life events (the dasha or sign that fits the event narrows the window).</p>
-            <div class="kv-actions no-print"><button class="btn-outline" type="button" id="btrBtn">Scan ±30 minutes for boundary changes</button></div>
+            <div class="kv-actions no-print"><button class="btn-outline" type="button" id="btrBtn" data-i18n="bBtr">Scan ±30 minutes for boundary changes</button></div>
             <div id="btrBlock"></div>
           </div>
         </div>
@@ -447,13 +499,13 @@
             </div>
           </div>
           <div class="panel">
-            <h3>KP Deep — Ruling Planets, Significators &amp; Cuspal Interlinks</h3>
+            <h3 data-i18n="hKpDeep">KP Deep — Ruling Planets, Significators &amp; Cuspal Interlinks</h3>
             <p class="note-text">Significator tiers follow the definitions published by the kpastro project. Cuspal Interlinks follow the Khullar extension of KP (sub-sub lords).</p>
-            <h3>Ruling Planets (at this moment, at the birth place)</h3>
+            <h3 data-i18n="hRulingPlanets">Ruling Planets (at this moment, at the birth place)</h3>
             <div class="table-scroll"><table class="kv-table" id="rpTable"></table></div>
-            <h3>4-Tier Significators (per bhava)</h3>
+            <h3 data-i18n="hSignificators">4-Tier Significators (per bhava)</h3>
             <div class="table-scroll"><table class="kv-table" id="sigTable"></table></div>
-            <h3>Khullar Cuspal Interlinks</h3>
+            <h3 data-i18n="hInterlinks">Khullar Cuspal Interlinks</h3>
             <div class="table-scroll"><table class="kv-table" id="interlinkTable"></table></div>
             <p id="sslGroups" class="note-text"></p>
             <details class="math-source"><summary>Show Math &amp; Source</summary>
@@ -473,16 +525,16 @@
 
         <!-- BNN (Stage C) — separate system, data only -->
         <div class="section-block sys-sec" id="bnnSection" data-system="bnn">
-          <h2>Bhrigu Nandi Nadi — Sambandha Data</h2>
+          <h2 data-i18n="hBnn">Bhrigu Nandi Nadi — Sambandha Data</h2>
           <div class="panel">
             <p class="note-text"><strong>System label:</strong> Bhrigu Nandi Nadi as revived in the modern Nadi tradition (R.G. Rao). This section shows <strong>data only</strong> — which grahas are linked by trinal (1/5/9) and adjacent (2/12) sambandha, the degree order, and which natal grahas today's slow transits touch. No ready-made predictions are attached; interpretation traditions differ and are not stated as fact.</p>
             <div class="grid-2">
-              <div><div class="panel-head"><h3>Trinal clusters (1/5/9)</h3></div><div id="bnnTrinal"></div></div>
-              <div><div class="panel-head"><h3>Adjacent clusters (2/12)</h3></div><div id="bnnAdjacent"></div></div>
+              <div><div class="panel-head"><h3 data-i18n="hBnnTrinal">Trinal clusters (1/5/9)</h3></div><div id="bnnTrinal"></div></div>
+              <div><div class="panel-head"><h3 data-i18n="hBnnAdjacent">Adjacent clusters (2/12)</h3></div><div id="bnnAdjacent"></div></div>
             </div>
-            <div class="panel-head" style="margin-top:1rem"><h3>Degree order (Nadi degree sequence)</h3></div>
+            <div class="panel-head" style="margin-top:1rem"><h3 data-i18n="hBnnDegree">Degree order (Nadi degree sequence)</h3></div>
             <div id="bnnDegreeOrder"></div>
-            <div class="panel-head" style="margin-top:1rem"><h3>Slow-planet transit triggers (today)</h3></div>
+            <div class="panel-head" style="margin-top:1rem"><h3 data-i18n="hBnnTriggers">Slow-planet transit triggers (today)</h3></div>
             <div id="bnnTriggers"></div>
             <details class="math-source"><summary>Show Math &amp; Source</summary>
               <p>Two grahas are in trinal sambandha when their signs are 1st, 5th or 9th from each other, and in 2/12 sambandha when their signs are adjacent — counted from each graha's own sign, using the verified sidereal positions of this chart. A transit trigger is recorded when transiting Jupiter, Saturn or Rahu stands in a sign holding 1/5/9 or 2/12 sambandha to a natal graha; a degree contact is flagged when the transit degree is within 1° of the natal graha's degree in a trinal sign. All of it is sign/degree arithmetic on the chart above — verifiable by hand.</p>
@@ -492,7 +544,7 @@
 
         <!-- MIDPOINTS (Stage C) — Western method, labelled -->
         <div class="section-block sys-sec" id="midpointsSection" data-system="classical">
-          <h2>Midpoints &amp; Harmonics</h2>
+          <h2 data-i18n="hMidpoints">Midpoints &amp; Harmonics</h2>
           <div class="panel">
             <p class="note-text"><strong>System label:</strong> Midpoints are a <strong>Western technique</strong> (Ebertin / Cosmobiology), shown here as pure longitude arithmetic — not a BPHS method. Note: <strong>harmonics are the same mathematics as varga charts</strong> — the H<i>n</i> harmonic chart places each graha at (longitude × n) mod 360, which is exactly the divisional mapping the Vargas tab shows in sign form.</p>
             <p id="sunMoonMidpoint"></p>
@@ -504,11 +556,11 @@
         </div>
 
         <div class="section-block sys-sec" id="lifeWeatherSection" data-system="classical">
-          <h2>Life Weather — KundliVed modern index</h2>
+          <h2 data-i18n="hLifeWeather">Life Weather — KundliVed modern index</h2>
           <div class="panel">
             <p class="note-text"><strong>System label:</strong> Life Weather is a <strong>KundliVed modern index — not a classical method</strong>. It blends three verified inputs (running Vimshottari periods, natal Sarvashtakavarga, Jupiter/Saturn transits) with the exact formula printed below, so anyone can recompute every point. It is a visualisation aid, not a prediction.</p>
             <div class="kv-actions no-print">
-              <label class="field"><span class="field-label">Years ahead</span>
+              <label class="field"><span class="field-label" data-i18n="fYearsAhead">Years ahead</span>
                 <select id="lwYears"><option value="1">1 year</option><option value="3" selected>3 years</option><option value="5">5 years</option></select></label>
             </div>
             <div id="lwChart"></div>
@@ -520,21 +572,21 @@
         </div>
 
         <div class="section-block sys-sec" id="lalkitabSection" data-system="lalkitab">
-          <h2>Lal Kitab — fixed-house chart</h2>
+          <h2 data-i18n="hLalKitab">Lal Kitab — fixed-house chart</h2>
           <div class="panel">
             <p class="note-text"><strong>System label:</strong> Lal Kitab is a <strong>20th-century system</strong> — five Urdu books published 1939–1952 by Pt. Roop Chand Joshi. <strong>It is not classical BPHS</strong> and its readings are never mixed with the Parashari chart. This section applies the commonly circulated <strong>1952 edition</strong> rules; editions and teachers differ on some extended Pakka Ghar seats and Rin formulations, and those differences are noted where they occur.</p>
             <div id="lkChartHolder"></div>
-            <h3>Planets in the fixed khanas</h3>
+            <h3 data-i18n="hLkPlanets">Planets in the fixed khanas</h3>
             <div class="table-scroll"><table class="kv-table" id="lkTable"></table></div>
-            <h3>Sleeping houses &amp; planets (Soya Ghar / Soya Grah)</h3>
+            <h3 data-i18n="hLkSoya">Sleeping houses &amp; planets (Soya Ghar / Soya Grah)</h3>
             <div id="lkSoyaBlock"></div>
-            <h3>Rin indicators (debts)</h3>
+            <h3 data-i18n="hLkRin">Rin indicators (debts)</h3>
             <p class="note-text">Six of the nine Rin are shown — the ones whose rules are consistent in the commonly circulated 1952-edition summaries. The remaining three are omitted rather than guessed. A Rin is a traditional pattern label, not a curse and not a prediction.</p>
             <div class="table-scroll"><table class="kv-table" id="lkRinTable"></table></div>
-            <h3>The 35-year cycle</h3>
+            <h3 data-i18n="hLkCycle">The 35-year cycle</h3>
             <p class="note-text">Lal Kitab times life in a repeating 35-year cycle of planet periods (Saturn 6, Rahu 6, Ketu 3, Jupiter 6, Sun 2, Moon 1, Venus 3, Mars 6, Mercury 2), counted from birth.</p>
             <div class="table-scroll"><table class="kv-table" id="lkCycleTable"></table></div>
-            <h3>Upays — information only</h3>
+            <h3 data-i18n="hLkUpays">Upays — information only</h3>
             <p class="note-text">Lal Kitab's remedies (upays) are traditionally simple, low-cost household acts done for 43 days — for example feeding birds or animals, offering water, or keeping a small item of the planet's metal. They are presented here as <strong>information about the tradition only</strong>: this site does not prescribe remedies, and nothing here substitutes for professional advice.</p>
             <details class="math-source"><summary>Show Math &amp; Source</summary>
               <p>No new astronomy: the chart re-plots the verified sidereal signs into fixed khanas (khana = sign number, Aries = 1). Pakka Ghar table (commonly circulated): Sun 1 · Moon 4 · Mars 3, 8 · Mercury 6, 7 · Jupiter 2, 5, 9 · Venus 7 · Saturn 8, 10, 11 · Rahu 12 · Ketu 6. House aspects are Lal Kitab's own one-way table (1→7 and 4→10 full; 3→9, 11 and 5→9 half; 2→6, 6→12, 8→2 quarter). A house sleeps when it is empty and unaspected; a planet sleeps when every house it aspects is empty, unless it sits in its Pakka Ghar or exaltation house. The Lal Kitab Varshphal house-rotation grid (a published 120-year permutation table) is not reproduced: its full grid could not be verified against a citable source in this build, so it is omitted rather than approximated.</p>
@@ -543,20 +595,20 @@
         </div>
 
         <div class="section-block sys-sec" id="deepSection" data-system="classical">
-          <h2>Deep Strength — Upagrahas · Special Lagnas · Sahams · Avasthas</h2>
+          <h2 data-i18n="hDeep">Deep Strength — Upagrahas · Special Lagnas · Sahams · Avasthas</h2>
           <div class="panel">
             <p class="note-text"><strong>System label:</strong> Sensitive points per BPHS Ch. 5 &amp; 25 and the Tajika saham tradition, computed exactly as PyJHora 5.0.6 computes them. These are chart data — no judgement is attached. Mrityu and Apamrityu sahams are not shown (this site publishes no death-related output).</p>
-            <h3>Solar upagrahas (from the Sun)</h3>
+            <h3 data-i18n="hSolarUpa">Solar upagrahas (from the Sun)</h3>
             <div class="table-scroll"><table class="kv-table" id="solarUpaTable"></table></div>
-            <h3>Time upagrahas (day/night divided into 8 parts)</h3>
+            <h3 data-i18n="hTimeUpa">Time upagrahas (day/night divided into 8 parts)</h3>
             <div id="timeUpaTable"></div>
-            <h3>Special lagnas</h3>
+            <h3 data-i18n="hSpecialLagnas">Special lagnas</h3>
             <div class="table-scroll"><table class="kv-table" id="specialLagnaTable"></table></div>
-            <h3>Sahams (Tajika points)</h3>
+            <h3 data-i18n="hSahams">Sahams (Tajika points)</h3>
             <div class="table-scroll"><table class="kv-table" id="sahamTable"></table></div>
-            <h3>Combustion &amp; graha yuddha (deep data)</h3>
+            <h3 data-i18n="hCombust">Combustion &amp; graha yuddha (deep data)</h3>
             <div id="combustTable"></div>
-            <h3>Avasthas — Baladi &amp; Jagradadi</h3>
+            <h3 data-i18n="hAvasthas">Avasthas — Baladi &amp; Jagradadi</h3>
             <div class="table-scroll"><table class="kv-table" id="avasthaTable"></table></div>
             <details class="math-source"><summary>Show Math &amp; Source</summary>
               <p>Dhuma = Sun + 133°20′; Vyatipata = 360° − Dhuma; Parivesha = Vyatipata + 180°; Indrachapa = 360° − Parivesha; Upaketu = Sun − 30°. Time upagrahas: the day (or night) is split into 8 parts ruled in weekday-lord order; the point is the Lagna at the part's start (Gulika) or middle (Kaala, Mrityu, Artha Praharaka, Yama Ghantaka, Maandi) — PyJHora <i>drik</i>. Night births use the classical sunset-based division (PyJHora's night arithmetic bases parts at the next sunrise — a defect documented in VERIFY). Special lagnas: Bhava/Hora/Ghati/Vighati = Sun + minutes since sunrise × 0.25/0.5/1.25/5 (PyJHora continuity mode); Pranapada from Vighati by the Sun's sign class; Indu per BV Raman; Kunda = Lagna × 81; Bhrigu Bindu = midpoint of the Rahu→Moon arc (site's declared mean node — PyJHora internally uses the true node there, a ~0.7° difference); Sree = Lagna + Moon's progress in its nakshatra × 27. Sahams: A − B + C with night reversal and the +30° correction (PyJHora <i>saham.py</i>). Avasthas: Baladi by 6° bands (reversed in even signs); Jagradadi by sign-relationship strength.</p>
@@ -565,16 +617,16 @@
         </div>
 
         <div class="section-block sys-sec" id="dashaPackSection" data-system="classical">
-          <h2>Dashas — Yogini · Chara · Kalachakra · Sudarshana</h2>
+          <h2 data-i18n="hDashaPack">Dashas — Yogini · Chara · Kalachakra · Sudarshana</h2>
           <div class="panel">
             <p class="note-text"><strong>System label:</strong> Four further classical dasha systems, each computed by the same engine and cross-checked period-by-period against PyJHora 5.0.6 (KN Rao Chara, Raghavacharya Kalachakra). These are alternative timing systems — shown as data, not blended into one verdict.</p>
-            <h3>Yogini Dasha (36-year cycle)</h3>
+            <h3 data-i18n="hYogini">Yogini Dasha (36-year cycle)</h3>
             <div class="table-scroll"><table class="kv-table" id="yoginiTable"></table></div>
-            <h3>Chara Dasha (Jaimini, KN Rao)</h3>
+            <h3 data-i18n="hChara">Chara Dasha (Jaimini, KN Rao)</h3>
             <div class="table-scroll"><table class="kv-table" id="charaTable"></table></div>
-            <h3>Kalachakra Dasha (Raghavacharya method)</h3>
+            <h3 data-i18n="hKalachakra">Kalachakra Dasha (Raghavacharya method)</h3>
             <div class="table-scroll"><table class="kv-table" id="kalachakraTable"></table></div>
-            <h3>Sudarshana Chakra (BPHS Ch. 74)</h3>
+            <h3 data-i18n="hSudarshana">Sudarshana Chakra (BPHS Ch. 74)</h3>
             <div class="table-scroll"><table class="kv-table" id="sudarshanaTable"></table></div>
             <details class="math-source"><summary>Show Math &amp; Source</summary>
               <p>Yogini: seeded from the Moon's nakshatra (star lists of PyJHora yogini.py); cycle Mangala 1, Pingala 2, Dhanya 3, Bhramari 4, Bhadrika 5, Ulka 6, Siddha 7, Sankata 8 years; balance from the Moon's fraction in its nakshatra. Chara: starts at Lagna, direction by the 9th house's pada class; each sign's years = count to its lord's sign (minus 1; 12 if 0; +1 exalted lord, −1 debilitated), Scorpio/Aquarius lord = the stronger co-lord (Jaimini strength rules). Kalachakra: consecutive navamsa padas from the Moon's pada, signs by the Raghavacharya deha table, years by the classical sign table (total 86 per 9-sign run). Sudarshana: Lagna, Moon and Sun signs advance together one sign per year (BPHS Ch. 74). All boundaries use solar-year (tropical Sun-return) arithmetic, as in PyJHora.</p>
@@ -583,12 +635,12 @@
         </div>
 
         <div class="section-block sys-sec" id="varshaphalSection" data-system="classical">
-          <h2>Varshaphal — Tajika Annual Chart</h2>
+          <h2 data-i18n="hVarshaphal">Varshaphal — Tajika Annual Chart</h2>
           <div class="panel">
             <p class="note-text"><strong>System label:</strong> Tajika (annual) astrology, source system <strong>Tajika Neelakanthi</strong>. The annual chart is cast for the exact solar return — the moment the Sun returns to its natal sidereal longitude. Shown as its own system; not blended with the natal verdicts.</p>
             <div class="form-row">
-              <label class="field"><span class="field-label">Completed years (age at the return)</span><input type="number" id="varshaYear" min="0" max="100" step="1"></label>
-              <div class="kv-actions"><button class="btn-primary" type="button" id="varshaBtn"><span>Show Annual Chart</span></button></div>
+              <label class="field"><span class="field-label" data-i18n="fVarshaYears">Completed years (age at the return)</span><input type="number" id="varshaYear" min="0" max="100" step="1"></label>
+              <div class="kv-actions"><button class="btn-primary" type="button" id="varshaBtn"><span data-i18n="bVarsha">Show Annual Chart</span></button></div>
             </div>
             <p id="varshaReturnLine"></p>
             <div class="grid-2">
@@ -597,7 +649,7 @@
             </div>
             <p id="munthaLine"></p>
             <div id="varsheshaBlock"></div>
-            <h3>Mudda Dasha (Varsha Vimshottari)</h3>
+            <h3 data-i18n="hMudda">Mudda Dasha (Varsha Vimshottari)</h3>
             <div class="table-scroll"><table class="kv-table" id="muddaTable"></table></div>
             <p id="tithiLine"></p>
             <details class="math-source"><summary>Show Math &amp; Source</summary>
@@ -607,7 +659,7 @@
         </div>
 
         <div class="section-block sys-sec" id="jaiminiSection" data-system="classical">
-          <h2>Jaimini — Argala, Karakamsha &amp; Upapada</h2>
+          <h2 data-i18n="hJaimini">Jaimini — Argala, Karakamsha &amp; Upapada</h2>
           <div class="panel">
             <p id="jaiminiLine"></p>
             <div class="table-scroll"><table class="kv-table" id="argalaTable"></table></div>
@@ -627,65 +679,67 @@
         </div>
         <div class="grid-2">
           <div class="panel">
-            <div class="panel-head"><h3>Girl (Bride)</h3></div>
+            <div class="panel-head"><h3 data-i18n="hPartnerA">Partner A</h3></div>
             <form class="mini-form" id="girlForm">
               <div class="form-row">
-                <label class="field"><span class="field-label">Date of birth</span><input type="date" id="g-date" required></label>
-                <label class="field"><span class="field-label">Time of birth</span><input type="time" id="g-time" required></label>
+                <label class="field"><span class="field-label" data-i18n="dob">Date of birth</span><input type="date" id="g-date" required></label>
+                <label class="field"><span class="field-label" data-i18n="tob">Time of birth</span><input type="time" id="g-time" required></label>
               </div>
-              <label class="field"><span class="field-label">Place (pick from list or type coordinates below)</span><input type="text" id="g-place" list="places-list" autocomplete="off" placeholder="e.g. Delhi, Delhi"></label>
+              <label class="field"><span class="field-label" data-i18n="fPlacePick">Place (pick from list or type coordinates below)</span><input type="text" id="g-place" list="places-list" autocomplete="off" placeholder="e.g. Delhi, Delhi"></label>
               <div class="form-row">
-                <label class="field"><span class="field-label">Latitude</span><input type="number" step="0.0001" id="g-lat" required></label>
-                <label class="field"><span class="field-label">Longitude</span><input type="number" step="0.0001" id="g-lon" required></label>
+                <label class="field"><span class="field-label" data-i18n="fLat">Latitude</span><input type="number" step="0.0001" id="g-lat" required></label>
+                <label class="field"><span class="field-label" data-i18n="fLon">Longitude</span><input type="number" step="0.0001" id="g-lon" required></label>
               </div>
-              <label class="field"><span class="field-label">Timezone</span><select id="g-tz"></select></label>
+              <label class="field"><span class="field-label" data-i18n="fTz">Timezone</span><select id="g-tz"></select></label>
             </form>
           </div>
           <div class="panel">
-            <div class="panel-head"><h3>Boy (Groom)</h3></div>
+            <div class="panel-head"><h3 data-i18n="hPartnerB">Partner B</h3></div>
             <form class="mini-form" id="boyForm">
               <div class="form-row">
-                <label class="field"><span class="field-label">Date of birth</span><input type="date" id="b-date" required></label>
-                <label class="field"><span class="field-label">Time of birth</span><input type="time" id="b-time" required></label>
+                <label class="field"><span class="field-label" data-i18n="dob">Date of birth</span><input type="date" id="b-date" required></label>
+                <label class="field"><span class="field-label" data-i18n="tob">Time of birth</span><input type="time" id="b-time" required></label>
               </div>
-              <label class="field"><span class="field-label">Place (pick from list or type coordinates below)</span><input type="text" id="b-place" list="places-list" autocomplete="off" placeholder="e.g. Hisar, Haryana"></label>
+              <label class="field"><span class="field-label" data-i18n="fPlacePick">Place (pick from list or type coordinates below)</span><input type="text" id="b-place" list="places-list" autocomplete="off" placeholder="e.g. Hisar, Haryana"></label>
               <div class="form-row">
-                <label class="field"><span class="field-label">Latitude</span><input type="number" step="0.0001" id="b-lat" required></label>
-                <label class="field"><span class="field-label">Longitude</span><input type="number" step="0.0001" id="b-lon" required></label>
+                <label class="field"><span class="field-label" data-i18n="fLat">Latitude</span><input type="number" step="0.0001" id="b-lat" required></label>
+                <label class="field"><span class="field-label" data-i18n="fLon">Longitude</span><input type="number" step="0.0001" id="b-lon" required></label>
               </div>
-              <label class="field"><span class="field-label">Timezone</span><select id="b-tz"></select></label>
+              <label class="field"><span class="field-label" data-i18n="fTz">Timezone</span><select id="b-tz"></select></label>
             </form>
           </div>
         </div>
         <datalist id="places-list"></datalist>
         <div class="kv-actions no-print">
-          <button class="btn-primary" type="button" id="matchBtn"><span>Match the Kundlis</span></button>
+          <button class="btn-primary" type="button" id="matchBtn"><span data-i18n="bMatch">Match the Kundlis</span></button>
           <span class="note-text" id="matchStatus" role="status"></span>
         </div>
         <div class="kv-actions no-print" id="matchModeRow" hidden>
           <span class="setting-label">Mode:</span>
           <div class="seg" role="group" aria-label="Matching mode">
-            <button type="button" id="modeAshtakoota" aria-pressed="true">36-Point Milan</button>
-            <button type="button" id="modeSynastry" aria-pressed="false">Full Synastry &amp; Composite</button>
+            <button type="button" id="modeAshtakoota" data-i18n="bModeMilan" aria-pressed="true">36-Point Milan</button>
+            <button type="button" id="modeSynastry" data-i18n="bModeSynastry" aria-pressed="false">Full Synastry &amp; Composite</button>
           </div>
         </div>
         <div class="panel" id="matchResultPanel" hidden>
-          <div class="panel-head"><h3>Ashtakoota Score</h3><span class="score-big" id="matchScore"></span></div>
+          <div class="panel-head"><h3 data-i18n="hMatchScore">Ashtakoota Score</h3><span class="score-big" id="matchScore"></span></div>
           <div class="table-scroll"><table class="kv-table" id="matchTable"></table></div>
           <p class="note-text" id="matchVariantNote"></p>
-          <div class="panel-head" style="margin-top:1rem"><h3>Deeper comparison (beyond the score)</h3></div>
+          <div class="panel-head" style="margin-top:1rem"><h3 data-i18n="hMatchFlags">Dosha cancellations (bhanga)</h3></div>
+          <div id="matchFlags"></div>
+          <div class="panel-head" style="margin-top:1rem"><h3 data-i18n="hDeepCompare">Deeper comparison (beyond the score)</h3></div>
           <div id="deepCompareBlock"></div>
         </div>
         <div class="panel" id="synastryPanel" hidden>
-          <div class="panel-head"><h3>Synastry &amp; Composite (Western method)</h3></div>
+          <div class="panel-head"><h3 data-i18n="hSynastry">Synastry &amp; Composite (Western method)</h3></div>
           <p class="note-text"><strong>System label:</strong> Synastry is a Western technique and is shown <strong>separately</strong> — it does not change the Ashtakoota score above. Orb table used (printed openly): Conjunction 0° ± 8° · Opposition 180° ± 8° · Trine 120° ± 6° · Square 90° ± 6° · Sextile 60° ± 4°. Aspects are computed on sidereal (Lahiri) longitudes from both charts.</p>
-          <div class="panel-head"><h3>Planet-to-planet aspects (closest first)</h3></div>
+          <div class="panel-head"><h3 data-i18n="hAspects">Planet-to-planet aspects (closest first)</h3></div>
           <div class="table-scroll"><table class="kv-table" id="synastryTable"></table></div>
           <div class="grid-2">
-            <div><div class="panel-head"><h3>Girl's grahas in Boy's houses</h3></div><div id="overlayAB"></div></div>
-            <div><div class="panel-head"><h3>Boy's grahas in Girl's houses</h3></div><div id="overlayBA"></div></div>
+            <div><div class="panel-head"><h3 data-i18n="hOverlayAB">Partner A's grahas in Partner B's houses</h3></div><div id="overlayAB"></div></div>
+            <div><div class="panel-head"><h3 data-i18n="hOverlayBA">Partner B's grahas in Partner A's houses</h3></div><div id="overlayBA"></div></div>
           </div>
-          <div class="panel-head" style="margin-top:1rem"><h3>Composite chart (midpoint chart)</h3></div>
+          <div class="panel-head" style="margin-top:1rem"><h3 data-i18n="hComposite">Composite chart (midpoint chart)</h3></div>
           <p class="note-text">Each composite point is the shorter-arc midpoint of the two charts' same graha — the standard composite method.</p>
           <div class="grid-2">
             <div class="chart-frame" id="compositeHolder"></div>
@@ -703,66 +757,78 @@
           <p class="folio-kicker">Gochar · Daily Panchanga · Rashifal</p>
           <h2 data-i18n="dailyTitle">Today — Transits, Panchanga &amp; Rashifal</h2>
         </div>
+        <div class="panel" id="dailyPersonal" hidden>
+          <div class="panel-head"><h3 data-i18n="hDailyPersonal">For your chart — today's transits</h3></div>
+          <div id="dailyPersonalBlock"></div>
+        </div>
         <div class="panel">
           <form class="mini-form" id="dailyForm">
             <div class="form-row">
-              <label class="field"><span class="field-label">Place</span><input type="text" id="d-place" list="places-list" autocomplete="off" value="Hisar, Haryana"></label>
-              <label class="field"><span class="field-label">Date</span><input type="date" id="d-date"></label>
+              <label class="field"><span class="field-label" data-i18n="fPlace">Place</span><input type="text" id="d-place" list="places-list" autocomplete="off" value="Hisar, Haryana"></label>
+              <label class="field"><span class="field-label" data-i18n="fDate">Date</span><input type="date" id="d-date"></label>
             </div>
             <div class="form-row">
-              <label class="field"><span class="field-label">Latitude</span><input type="number" step="0.0001" id="d-lat" value="29.1492"></label>
-              <label class="field"><span class="field-label">Longitude</span><input type="number" step="0.0001" id="d-lon" value="75.7217"></label>
+              <label class="field"><span class="field-label" data-i18n="fLat">Latitude</span><input type="number" step="0.0001" id="d-lat" value="29.1492"></label>
+              <label class="field"><span class="field-label" data-i18n="fLon">Longitude</span><input type="number" step="0.0001" id="d-lon" value="75.7217"></label>
             </div>
-            <label class="field"><span class="field-label">Timezone</span><select id="d-tz"></select></label>
+            <label class="field"><span class="field-label" data-i18n="fTz">Timezone</span><select id="d-tz"></select></label>
             <div class="kv-actions no-print">
-              <button class="btn-primary" type="submit"><span>Show the Day</span></button>
+              <button class="btn-primary" type="submit"><span data-i18n="bShowDay">Show the Day</span></button>
               <span class="note-text" id="dailyStatus" role="status"></span>
             </div>
           </form>
         </div>
         <div class="grid-2">
           <div class="panel">
-            <div class="panel-head"><h3>Daily Panchanga</h3></div>
+            <div class="panel-head"><h3 data-i18n="hDailyPanchanga">Daily Panchanga</h3></div>
             <div id="dailyPanchangaBlock"></div>
           </div>
           <div class="panel">
-            <div class="panel-head"><h3>Gochar — planets today (Lahiri)</h3></div>
+            <div class="panel-head"><h3 data-i18n="hGochar">Gochar — planets today (Lahiri)</h3></div>
             <div class="table-scroll"><table class="kv-table" id="gocharTable"></table></div>
             <p class="note-text" id="gocharTheme"></p>
+            <details class="explain">
+              <summary>What does this mean? — Gochar</summary>
+              <p><strong>Gochar</strong> means “transit”: where the planets are in the sky <em>today</em>, as opposed to where they were at your birth. Classical reading counts today's signs from your birth Moon sign (and from your Lagna) — the personal strip at the top of this page does exactly that when you have generated a chart.</p>
+            </details>
           </div>
         </div>
         <div class="grid-3" id="dailyQuickCards">
           <div class="panel quick-card">
-            <div class="panel-head"><h3>Hora now</h3></div>
+            <div class="panel-head"><h3 data-i18n="hHoraNow">Hora now</h3></div>
             <div id="dailyHoraNow"></div>
           </div>
           <div class="panel quick-card">
-            <div class="panel-head"><h3>Choghadiya now</h3></div>
+            <div class="panel-head"><h3 data-i18n="hChogNow">Choghadiya now</h3></div>
             <div id="dailyChogNow"></div>
           </div>
           <div class="panel quick-card">
-            <div class="panel-head"><h3>Rahu Kaal today</h3></div>
+            <div class="panel-head"><h3 data-i18n="hRahuToday">Rahu Kaal today</h3></div>
             <div id="dailyRahuCard"></div>
           </div>
         </div>
         <div class="panel">
-          <div class="panel-head"><h3>Hora &amp; Gauri Choghadiya</h3></div>
+          <div class="panel-head"><h3 data-i18n="hHoraChog">Hora &amp; Gauri Choghadiya</h3></div>
           <p class="note-text">Hora: the day and night are each divided into 12 equal parts ruled in the Chaldean order; the first hora of a day belongs to the weekday lord. Gauri Choghadiya: day and night are each divided into 8 equal parts. Both use this place's sunrise and sunset (centre of disc at the horizon — the PyJHora convention, printed on the Method page).</p>
           <div class="grid-2">
             <div class="table-scroll"><table class="kv-table" id="horaTable"></table></div>
             <div class="table-scroll"><table class="kv-table" id="choghadiyaTable"></table></div>
           </div>
           <div id="trikalamBlock"></div>
+          <details class="explain">
+            <summary>What does this mean? — Hora &amp; Choghadiya</summary>
+            <p>A <strong>Hora</strong> is one twelfth of the day (or night), ruled in turn by a planet in the Chaldean order — used for picking a planet's “hour” for an activity. A <strong>Choghadiya</strong> is one eighth of the day (or night); each has a traditional quality (Amrit and Labha are the most favoured, Kaal the least). Both are counted from this place's sunrise, so their clock times change every day.</p>
+          </details>
           <details class="math-source"><summary>Show Math &amp; Source</summary>
             <p>Segment tables: PyJHora <i>const.py</i> gauri_choghadiya_day/night_table and shubha_hora_day/night_table, indexed by weekday (Sunday first). Rahu Kaal / Yamaganda / Gulika (trikalam): start = sunrise + day-length × offset (Rahu offsets by weekday: 7/8, 1/8, 6/8, 4/8, 5/8, 3/8, 2/8), each lasting 1/8 of the day — PyJHora <i>drik.trikalam</i>. Verified against PyJHora 5.0.6 on 3 place-days to within 2 minutes. At polar latitudes with no sunrise/sunset on a date, this panel shows a note instead of times.</p>
           </details>
         </div>
         <div class="panel">
-          <div class="panel-head"><h3>Tara Bala · Chandra Bala · Bhadra · Panchaka</h3></div>
+          <div class="panel-head"><h3 data-i18n="hBala">Tara Bala · Chandra Bala · Bhadra · Panchaka</h3></div>
           <form class="mini-form" id="balaForm">
             <div class="form-row">
-              <label class="field"><span class="field-label">Your birth nakshatra (Janma Tara)</span><select id="tbBirthNak"></select></label>
-              <label class="field"><span class="field-label">Your birth Moon sign (Janma Rashi)</span><select id="tbBirthSign"></select></label>
+              <label class="field"><span class="field-label" data-i18n="fBirthNak">Your birth nakshatra (Janma Tara)</span><select id="tbBirthNak"></select></label>
+              <label class="field"><span class="field-label" data-i18n="fBirthSign">Your birth Moon sign (Janma Rashi)</span><select id="tbBirthSign"></select></label>
             </div>
             <p class="note-text">If you have generated a chart above, these are pre-filled from it (the active profile). They are used only on this device.</p>
           </form>
@@ -775,39 +841,43 @@
             <div id="panchakaBlock"></div>
           </div>
           <div id="rahithaBlock"></div>
+          <details class="explain">
+            <summary>What does this mean? — Tara Bala &amp; Panchaka</summary>
+            <p><strong>Tara Bala</strong> counts nakshatras from your birth star to today's star; the count, taken in a cycle of nine, lands on a Tara (star) that is classically favourable or unfavourable for starting things. <strong>Panchaka</strong> is the Moon's passage through Aquarius and Pisces, traditionally avoided for certain one-time acts (like a first roof or a funeral rite) — it is a timing note, not a prediction about you.</p>
+          </details>
           <details class="math-source"><summary>Show Math &amp; Source</summary>
             <p>Tara Bala: count nakshatras inclusively from the birth star to today's star; count mod 9 gives Janma(1) Sampatha(2) Vipatha(3) Kshema(4) Pratyaka(5) Sadhana(6) Naidhana(7) Mitra(8) Paramitra(0) — favourable: Sampatha, Kshema, Sadhana, Mitra, Paramitra (PyJHora <i>drik.thaaraabalam</i>). Chandra Bala: the transit Moon is favourable in houses 1, 3, 6, 7, 10, 11 from the birth Moon sign (<i>drik.chandrabalam</i>). Bhadra = Vishti karana: half-tithi slots h (from new moon, 6° of elongation each) with h mod 7 = 0, h ≠ 0; windows are found by bisecting the Moon–Sun elongation. Panchaka: the Moon's passage from entry into Aquarius to entry into Aries (<i>drik.next_panchaka_days</i> convention). Panchaka Rahitha: for each rising-sign window from sunrise, remainder = (tithi + nakshatra + vaara + lagna) mod 9, all 1-based at the window start; remainders 1 Mrithyu, 2 Agni, 4 Raja, 6 Chora, 8 Roga are the flawed ones. Note: PyJHora 5.0.6's own panchaka_rahitha wrapper adds +1 to the already 1-based tithi — this site applies the classical formula to the components, which are cross-verified against PyJHora's raw tithi/nakshatra/vaara at every window.</p>
           </details>
         </div>
         <div class="panel">
-          <div class="panel-head"><h3>Muhurta Shuddhi — classical filters for today</h3></div>
+          <div class="panel-head"><h3 data-i18n="hShuddhi">Muhurta Shuddhi — classical filters for today</h3></div>
           <p class="note-text">Layered over today's Hora, Choghadiya, Rahu Kaal, Bhadra and Panchaka — general classical filters (Muhurta Chintamani tradition). A full muhurta also weighs tithi, nakshatra and the person's own chart; treat these as a first screen, not a verdict.</p>
           <div id="shuddhiBlock"></div>
         </div>
         <div class="panel">
-          <div class="panel-head"><h3>Monthly rise/set table &amp; Sankranti calendar</h3></div>
+          <div class="panel-head"><h3 data-i18n="hMonthly">Monthly rise/set table &amp; Sankranti calendar</h3></div>
           <div class="kv-actions no-print">
-            <label class="field"><span class="field-label">Month</span><input type="month" id="monthInput"></label>
-            <button class="btn-outline" type="button" id="monthBtn">Show month</button>
+            <label class="field"><span class="field-label" data-i18n="fMonth">Month</span><input type="month" id="monthInput"></label>
+            <button class="btn-outline" type="button" id="monthBtn" data-i18n="bMonth">Show month</button>
           </div>
           <div class="table-scroll"><table class="kv-table" id="monthTable"></table></div>
-          <div class="panel-head" style="margin-top:1rem"><h3>Sankranti (solar ingress) — <span id="sankrantiYear"></span></h3></div>
+          <div class="panel-head" style="margin-top:1rem" id="sankrantiHead" hidden><h3>Sankranti (solar ingress) — <span id="sankrantiYear"></span></h3></div>
           <div class="table-scroll"><table class="kv-table" id="sankrantiTable"></table></div>
           <details class="math-source"><summary>Show Math &amp; Source</summary>
             <p>Rise/set: Swiss <i>rise_trans</i> with PyJHora's flags (geocentric, disc centre, no refraction), searched from local midnight — a moonrise after midnight is shown with a +1 marker, matching PyJHora's float-hour convention. Sankranti moments are found by bisecting the geometric sidereal Sun longitude (the quantity PyJHora's next_planet_entry_date searches on) to the sign boundary; the civil festival day can differ by attribution rules (e.g. the Tamil sunset rule) — this table prints the astronomical entry moment.</p>
           </details>
         </div>
         <div class="panel">
-          <div class="panel-head"><h3>Grahan — upcoming eclipses</h3></div>
+          <div class="panel-head"><h3 data-i18n="hGrahan">Grahan — upcoming eclipses</h3></div>
           <p class="note-text">Computed directly with the Swiss Ephemeris eclipse search and verified against NASA's published Five Millennium Canon. Times are for the daily location.</p>
           <div id="grahanBlock"></div>
         </div>
         <div class="panel">
-          <div class="panel-head"><h3>Prasna — chart of this moment</h3></div>
+          <div class="panel-head"><h3 data-i18n="hPrasna">Prasna — chart of this moment</h3></div>
           <div id="prasnaBlock"></div>
         </div>
         <div class="panel">
-          <div class="panel-head"><h3>Daily Rashifal — all 12 Moon signs</h3></div>
+          <div class="panel-head"><h3 data-i18n="hRashifal">Daily Rashifal — all 12 Moon signs</h3></div>
           <p class="note-text">General classical themes from today's actual transits. These are tendencies, not promises — no site can honestly guarantee outcomes.</p>
           <div class="rashifal-grid" id="rashifalGrid"></div>
         </div>
@@ -817,11 +887,17 @@
       <section class="promises tab-hidden" id="astro">
         <div class="section-intro">
           <p class="folio-kicker">Astrocartography</p>
-          <h2>Where each graha stood on the horizon &amp; meridian</h2>
+          <h2 data-i18n="hAstroTitle">Where each graha stood on the horizon &amp; meridian</h2>
           <p class="note-text">Pure astronomical projection from the active profile's birth moment: for every graha, the meridians where it culminated (MC) or anti-culminated (IC), and the curves where it was rising (ASC) or setting (DSC). <strong>Lines and angularity data only</strong> — this site makes no claim that any place is lucky or unlucky for anyone. Coastline is a schematic backdrop.</p>
           <p class="muted" id="astroProfileText">Generate a chart on the Kundli tab first — the map uses the active profile.</p>
         </div>
-        <div class="panel">
+        <div class="panel" id="astroEmpty">
+          <p><strong>Generate your chart first.</strong> Astrocartography draws the horizon and meridian lines of your exact birth moment, so it needs a birth chart before it can draw anything.</p>
+          <div class="kv-actions no-print">
+            <button class="btn-primary" type="button" id="astroGoBtn"><span data-i18n="bGoKundli">Go to the Kundli tab</span></button>
+          </div>
+        </div>
+        <div class="panel" id="astroPanel" hidden>
           <div class="kv-actions no-print" id="acgFilters"></div>
           <div id="acgMap"></div>
           <p class="muted" id="acgInfo">Click a line for its data.</p>
@@ -839,65 +915,238 @@
         </div>
         <ul class="promise-grid">
           <li>
+            <button type="button" class="promise-card" data-acc-target="sec-transparency">
             <span class="num">01</span>
-            <b>Every setting is printed</b>
-            <p>Ayanamsa value to the arc-second, Mean vs. True node mode, house system and ephemeris build appear directly on the chart and exported PDF.</p>
+            <b data-i18n="cardSetT">Every setting is printed</b>
+            <p data-i18n="cardSetP">Ayanamsa value to the arc-second, Mean vs. True node mode, house system and ephemeris build appear directly on the chart and exported PDF.</p>
+            </button>
           </li>
           <li>
+            <button type="button" class="promise-card" data-acc-target="sec-sandhi">
             <span class="num">02</span>
-            <b>Close calls are flagged</b>
-            <p>When the Lagna or Moon sits within 1° of a sign boundary (Sandhi), KundliVed flags the exact time margin that would alter your chart.</p>
+            <b data-i18n="cardFlagT">Close calls are flagged</b>
+            <p data-i18n="cardFlagP">When the Lagna or Moon sits within 1° of a sign boundary (Sandhi), KundliVed flags the exact time margin that would alter your chart.</p>
+            </button>
           </li>
           <li>
+            <button type="button" class="promise-card" data-acc-target="sec-calculation">
             <span class="num">03</span>
-            <b>Pan-Indian chart literacy</b>
-            <p>Switch effortlessly between North Indian diamond, South Indian fixed-sign, and East Indian layouts without losing house-to-planet cross-highlighting.</p>
+            <b data-i18n="cardLitT">Pan-Indian chart literacy</b>
+            <p data-i18n="cardLitP">Switch effortlessly between North Indian diamond, South Indian fixed-sign, and East Indian layouts without losing house-to-planet cross-highlighting.</p>
+            </button>
           </li>
           <li id="privacy">
+            <button type="button" class="promise-card" data-acc-target="sec-privacy">
             <span class="num">04</span>
-            <b>Numbers first, zero retention</b>
-            <p>Your birth date, time, and coordinates exist only in your browser session. Nothing is logged, sold, or tied to an account.</p>
+            <b data-i18n="cardRetT">Numbers first, zero retention</b>
+            <p data-i18n="cardRetP">Your birth date, time, and coordinates exist only in your browser session. Nothing is logged, sold, or tied to an account.</p>
+            </button>
           </li>
         </ul>
+        <div class="acc-toolbar no-print">
+          <div class="acc-tools-row">
+            <input type="search" id="accSearch" class="acc-search" placeholder="Search topics…" aria-label="Search method and guide topics">
+            <button type="button" class="btn-ghost" id="accToggleAll">Expand all</button>
+          </div>
+          <div class="acc-pills" role="group" aria-label="Filter topics by category">
+            <button type="button" data-acc-cat="all" aria-pressed="true" data-i18n="accPillAll">All</button>
+            <button type="button" data-acc-cat="calculation" aria-pressed="false" data-i18n="accPillCalc">Calculation</button>
+            <button type="button" data-acc-cat="accuracy" aria-pressed="false" data-i18n="accPillAcc">Accuracy &amp; Benchmarks</button>
+            <button type="button" data-acc-cat="limits" aria-pressed="false" data-i18n="accPillLimits">Limits &amp; Privacy</button>
+            <button type="button" data-acc-cat="palmistry" aria-pressed="false" data-i18n="accPillPalm">Palmistry Guide</button>
+            <button type="button" data-acc-cat="licences" aria-pressed="false" data-i18n="accPillLic">Licences</button>
+          </div>
+          <p class="acc-count note-text" id="accCount" role="status"></p>
+        </div>
+        <div class="acc-empty" id="accEmpty" hidden>
+          <p data-i18n="accEmptyText">No topics match that filter.</p>
+          <button type="button" class="btn-outline" id="accReset" data-i18n="accReset">Reset filters</button>
+        </div>
+
+        <div class="acc-item" id="sec-calculation" data-category="calculation" data-keywords="calculation engine swiss ephemeris ayanamsa lahiri raman kp true chitra houses vimshottari dasha julian day classical references bphs phaladeepika muhurta chintamani tajika jaimini">
+          <h3 class="acc-head"><button type="button" class="acc-trigger" aria-expanded="false">
+            <span class="acc-badge" data-i18n="accPillCalc">Calculation</span>
+            <span class="acc-title" data-i18n="accCalcT">How your chart is calculated</span>
+            <span class="acc-sum" data-i18n="accCalcS">Swiss Ephemeris in your browser — ayanamsa, houses, dashas and the classical sources.</span>
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button></h3>
+          <div class="acc-body"><div class="acc-body-inner">
         <div class="panel" id="methodDetail"></div>
+          </div></div>
+        </div>
+
+        <div class="acc-item" id="sec-transparency" data-category="calculation" data-keywords="transparency printed settings ayanamsa node mean true house system engine audit compare difference">
+          <h3 class="acc-head"><button type="button" class="acc-trigger" aria-expanded="false">
+            <span class="acc-badge" data-i18n="accPillCalc">Calculation</span>
+            <span class="acc-title" data-i18n="accTransT">The transparency rule</span>
+            <span class="acc-sum" data-i18n="accTransS">Every setting printed on the chart itself — ayanamsa, node, house system, engine.</span>
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button></h3>
+          <div class="acc-body"><div class="acc-body-inner">
+        <div class="panel" id="transparencyDetail"></div>
+          </div></div>
+        </div>
+
+        <div class="acc-item" id="sec-accuracy" data-category="accuracy" data-keywords="accuracy golden chart pyjhora verification tolerance test pack release compare degrees">
+          <h3 class="acc-head"><button type="button" class="acc-trigger" aria-expanded="false">
+            <span class="acc-badge" data-i18n="accPillAcc">Accuracy &amp; Benchmarks</span>
+            <span class="acc-title" data-i18n="accAccT">How accuracy is checked</span>
+            <span class="acc-sum" data-i18n="accAccS">Line-by-line comparison with the PyJHora golden chart, re-run on every release.</span>
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button></h3>
+          <div class="acc-body"><div class="acc-body-inner">
+        <div class="panel" id="accuracyDetail"></div>
+          </div></div>
+        </div>
+
+        <div class="acc-item" id="sec-sandhi" data-category="accuracy" data-keywords="sandhi boundary edge moon lagna sensitivity warning sign change minutes margin">
+          <h3 class="acc-head"><button type="button" class="acc-trigger" aria-expanded="false">
+            <span class="acc-badge" data-i18n="accPillAcc">Accuracy &amp; Benchmarks</span>
+            <span class="acc-title" data-i18n="accSandhiT">Boundary warnings (Sandhi)</span>
+            <span class="acc-sum" data-i18n="accSandhiS">A graha within 1° of a sign edge is flagged, with the exact time margin shown.</span>
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button></h3>
+          <div class="acc-body"><div class="acc-body-inner">
+        <div class="panel" id="sandhiDetail"></div>
+          </div></div>
+        </div>
+
+        <div class="acc-item" id="sec-benchmark" data-category="accuracy" data-keywords="benchmark 34 edge cases tromso polar eclipse dst kathmandu leap 1850 results table pass defect seconds">
+          <h3 class="acc-head"><button type="button" class="acc-trigger" aria-expanded="false">
+            <span class="acc-badge" data-i18n="accPillAcc">Accuracy &amp; Benchmarks</span> <span class="acc-badge pass">34/34 Pass</span>
+            <span class="acc-title" data-i18n="accBenchT">Pre-launch benchmark</span>
+            <span class="acc-sum" data-i18n="accBenchS">34 edge-case charts locked against PyJHora — midnight, polar, eclipse, DST and LMT births.</span>
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button></h3>
+          <div class="acc-body"><div class="acc-body-inner">
+        <div class="panel" id="benchmarkDetail"></div>
+          </div></div>
+        </div>
+
+        <div class="acc-item" id="sec-privacy" data-category="limits" data-keywords="limits privacy retention storage cookies tracking honest historical timezone lmt interpretation prediction place list">
+          <h3 class="acc-head"><button type="button" class="acc-trigger" aria-expanded="false">
+            <span class="acc-badge" data-i18n="accPillLimits">Limits &amp; Privacy</span>
+            <span class="acc-title" data-i18n="accPrivT">Honest limits &amp; zero data retention</span>
+            <span class="acc-sum" data-i18n="accPrivS">What the site cannot do, historical-timezone honesty, and why nothing is stored.</span>
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button></h3>
+          <div class="acc-body"><div class="acc-body-inner">
+        <div class="panel" id="privacyDetail"></div>
+          </div></div>
+        </div>
+
+        <div class="acc-item" id="sec-licences" data-category="licences" data-keywords="licence licences agpl gpl open source swiss ephemeris code repository github">
+          <h3 class="acc-head"><button type="button" class="acc-trigger" aria-expanded="false">
+            <span class="acc-badge" data-i18n="accPillLic">Licences</span>
+            <span class="acc-title" data-i18n="accLicT">Licences &amp; open source</span>
+            <span class="acc-sum" data-i18n="accLicS">AGPL-3.0 site code, GPL-3.0 Swiss Ephemeris — the full source is published.</span>
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button></h3>
+          <div class="acc-body"><div class="acc-body-inner">
+        <div class="panel" id="licencesDetail"></div>
+          </div></div>
+        </div>
+
+        <div class="section-intro" id="guidesArea">
+          <p class="folio-kicker">Guides</p>
+          <h2 data-i18n="guidesTitle">Guides — learn the language of your chart</h2>
+          <p class="note-text">Short, honest introductions. The glossary and the reading lesson use only the terms this site itself shows you; the palmistry and numerology guides are traditional knowledge sections, clearly separated from the calculated chart.</p>
+        </div>
+
+<div class="acc-item" id="sec-learn" data-category="calculation" data-keywords="learn guide how to read chart five steps glossary gochar tara bala choghadiya panchaka sandhi hora rahu kaal sade sati beginner worked example">
+          <h3 class="acc-head"><button type="button" class="acc-trigger" aria-expanded="false">
+            <span class="acc-badge" data-i18n="accPillCalc">Calculation</span>
+            <span class="acc-title" data-i18n="accLearnT">Learn — read your chart in 5 steps + glossary</span>
+            <span class="acc-sum" data-i18n="accLearnS">A worked example on the sample chart, plus plain-language meanings for the site's own terms.</span>
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button></h3>
+          <div class="acc-body"><div class="acc-body-inner">
+        <div class="panel" id="learnGuide">
+          <div class="panel-head"><h3 data-i18n="learnTitle">How to read your chart in 5 steps</h3></div>
+          <p class="note-text">Worked example: the site's sample chart — 29 May 1996, 16:59 IST, Hisar (press “Load sample” on the Kundli tab to open it).</p>
+          <ol class="learn-steps">
+            <li><p data-i18n="learn1"><strong>Step 1 — Start with the Lagna.</strong> The rising sign is house 1, and every house is counted from it. In the sample, Libra rises, so Libra is the 1st house, Scorpio the 2nd, and so on around the chart.</p></li>
+            <li><p data-i18n="learn2"><strong>Step 2 — Find the Moon.</strong> The Moon's sign is your Chandra Rashi (Moon sign), and its nakshatra starts the Vimshottari dasha. The sample Moon is in Virgo, in Chitra nakshatra, pada 2 — so the dasha story and the rashifal both key off Virgo.</p></li>
+            <li><p data-i18n="learn3"><strong>Step 3 — Read the graha table.</strong> For each planet note its sign, its house, and its dignity. In the sample, Mars sits in Aries — its own sign — in the 7th house, and Jupiter sits in Sagittarius, also its own sign. The Graha Cards under the chart spell this out planet by planet.</p></li>
+            <li><p data-i18n="learn4"><strong>Step 4 — Check the flags before the readings.</strong> The sample Moon is at 29°59′ of Virgo — a Sandhi (edge) case, which is why the page warns that about a minute of birth time would move it into Libra. Whenever you see a Sandhi flag or a boundary warning, read that chart's Moon-based results with that caution in mind.</p></li>
+            <li><p data-i18n="learn5"><strong>Step 5 — Read time through the dashas.</strong> Vimshottari periods run in a fixed order from the Moon's nakshatra. The sample chart is running Jupiter Mahadasha (2017–2033) with Venus Antardasha inside it — open the dasha list on the chart to see the current period highlighted, with a note on what each lord signifies in that chart.</p></li>
+          </ol>
+        </div>
+
+        <div class="panel" id="glossaryGuide">
+          <div class="panel-head"><h3 data-i18n="glossaryTitle">Glossary — the words this site uses</h3></div>
+          <dl class="glossary">
+            <div><dt>Gochar</dt><dd data-i18n="glossGochar">“Transit” — where the planets are today, read against your birth chart, usually counted from your Moon sign.</dd></div>
+            <div><dt>Tara Bala</dt><dd data-i18n="glossTara">A daily strength check: count nakshatras from your birth star to today's star; the count's place in a cycle of nine is favourable or unfavourable for starting things.</dd></div>
+            <div><dt>Choghadiya</dt><dd data-i18n="glossChoghadiya">One eighth of the day or night, each with a traditional quality (Amrit, Labha, Shubha are favoured; Kaal is avoided for new starts). Counted from sunrise, so the clock times change daily.</dd></div>
+            <div><dt>Panchaka</dt><dd data-i18n="glossPanchaka">The Moon's passage through Aquarius and Pisces, a period classical texts avoid for certain one-time acts. A timing note, not a prediction.</dd></div>
+            <div><dt>Sandhi</dt><dd data-i18n="glossSandhi">A planet or the Lagna within 1° of a sign boundary — an “unsettled joint”. Practically: a small birth-time error could move it into the next sign, so KundliVed flags it.</dd></div>
+            <div><dt>Hora</dt><dd data-i18n="glossHora">One twelfth of the day or night, ruled in turn by a planet in the Chaldean order (Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon).</dd></div>
+            <div><dt>Rahu Kaal</dt><dd data-i18n="glossRahuKaal">A daily segment of one eighth of the day, assigned to Rahu and traditionally avoided for starting new ventures. Its clock time depends on the weekday and on sunrise.</dd></div>
+            <div><dt>Sade Sati</dt><dd data-i18n="glossSadeSati">Saturn's transit through the sign before, the same as, and the sign after your birth Moon sign — about seven and a half years in total, read classically as a period for patience and steady work.</dd></div>
+          </dl>
+        </div>
+
+          </div></div>
+        </div>
+<div class="acc-item" id="sec-palmistry" data-category="palmistry" data-keywords="palmistry hast rekha hand lines heart head life fate samudrika mounts venus jupiter saturn apollo mercury luna mars">
+          <h3 class="acc-head"><button type="button" class="acc-trigger" aria-expanded="false">
+            <span class="acc-badge" data-i18n="accPillPalm">Palmistry Guide</span>
+            <span class="acc-title" data-i18n="accPalmT">Hast-rekha — palmistry self-reading guide</span>
+            <span class="acc-sum" data-i18n="accPalmS">Identify the traditional lines and mounts on your own hand — a guide, not a calculation.</span>
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button></h3>
+          <div class="acc-body"><div class="acc-body-inner">
         <div class="panel" id="palmGuide">
-          <div class="panel-head"><h3>Hast-rekha — palmistry self-reading guide (Samudrika)</h3></div>
+          <div class="panel-head"><h3 data-i18n="hPalm">Hast-rekha — palmistry self-reading guide (Samudrika)</h3></div>
           <p class="note-text"><strong>Honest label:</strong> Palm lines are physical creases of your own hand. They <strong>cannot be computed from birth data</strong>, and this site offers <strong>no photo analysis</strong>. This guide only helps you identify the traditional features on your own hand, with the traditional readings attributed to the Samudrika tradition — for learning. In particular, the so-called life line is read by palmists as vitality, <strong>not as a lifespan</strong>, and nothing here predicts one.</p>
           <svg viewBox="0 0 320 300" style="width:100%;max-width:420px;height:auto;display:block;margin:0 auto" role="img" aria-label="Schematic palm diagram">
-            <path d="M110 290 L104 170 Q100 120 96 84 L92 40 Q91 26 100 26 Q108 26 109 40 L112 78 L118 30 Q119 14 128 14 Q137 14 138 30 L141 74 L148 22 Q150 6 159 7 Q168 8 168 24 L168 76 L178 34 Q182 18 191 21 Q199 24 196 40 L186 92 Q196 130 200 175 L206 290 Z" fill="#1D1842" stroke="#FFB81C" stroke-width="1.5"/>
-            <path d="M112 108 Q150 96 192 104" fill="none" stroke="#FF8FC7" stroke-width="2"/>
-            <path d="M108 140 Q148 132 194 138" fill="none" stroke="#7ED492" stroke-width="2"/>
-            <path d="M112 128 Q104 180 122 232 Q132 262 152 272" fill="none" stroke="#FFB81C" stroke-width="2"/>
-            <path d="M158 262 L160 168" fill="none" stroke="#B8C4E8" stroke-width="2"/>
-            <text x="216" y="100" fill="#FF8FC7" font-size="11">Heart line</text>
-            <text x="216" y="140" fill="#7ED492" font-size="11">Head line</text>
-            <text x="196" y="252" fill="#FFB81C" font-size="11">Life line</text>
-            <text x="168" y="180" fill="#B8C4E8" font-size="11">Fate line</text>
-            <text x="118" y="286" fill="#9BA3B4" font-size="10">Mount of Venus (thumb base)</text>
+            <path d="M110 290 L104 170 Q100 120 96 84 L92 40 Q91 26 100 26 Q108 26 109 40 L112 78 L118 30 Q119 14 128 14 Q137 14 138 30 L141 74 L148 22 Q150 6 159 7 Q168 8 168 24 L168 76 L178 34 Q182 18 191 21 Q199 24 196 40 L186 92 Q196 130 200 175 L206 290 Z" fill="#F3E9D0" stroke="#BFAE82" stroke-width="1.5"/>
+            <path d="M112 108 Q150 96 192 104" fill="none" stroke="#C2578A" stroke-width="2"/>
+            <path d="M108 140 Q148 132 194 138" fill="none" stroke="#2F7D4A" stroke-width="2"/>
+            <path d="M112 128 Q104 180 122 232 Q132 262 152 272" fill="none" stroke="#B3261E" stroke-width="2"/>
+            <path d="M158 262 L160 168" fill="none" stroke="#4F5F8F" stroke-width="2"/>
+            <text x="216" y="100" fill="#C2578A" font-size="11">Heart line</text>
+            <text x="216" y="140" fill="#2F7D4A" font-size="11">Head line</text>
+            <text x="196" y="252" fill="#B3261E" font-size="11">Life line</text>
+            <text x="168" y="180" fill="#4F5F8F" font-size="11">Fate line</text>
+            <text x="118" y="286" fill="#6B5848" font-size="10">Mount of Venus (thumb base)</text>
           </svg>
-          <h4>How a traditional reading proceeds</h4>
+          <h4 data-i18n="hPalmHow">How a traditional reading proceeds</h4>
           <p class="muted">Order: hand shape → fingers → mounts (the fleshy pads: Venus at the thumb base, Jupiter under the index, Saturn under the middle finger, Apollo/Sun under the ring finger, Mercury under the little finger, Luna on the outer edge, Mars upper and lower) → the four major lines → minor lines and marks. The Indian tradition (Hasta Samudrika, a branch of Samudrika Shastra) begins with seeing and touch (darsana, sparsana) before line reading (rekha vimarshana).</p>
-          <h4>The four major lines — finding them on your hand</h4>
+          <h4 data-i18n="hPalmLines">The four major lines — finding them on your hand</h4>
           <ul class="muted">
             <li><strong>Heart line</strong> — the uppermost crease, running under the fingers: read traditionally for emotional temperament.</li>
             <li><strong>Head line</strong> — the middle crease across the palm: intellect and decision style.</li>
             <li><strong>Life line</strong> — the arc curving around the Venus mount: vitality and major changes of direction — <em>not</em> the length of life.</li>
             <li><strong>Fate line</strong> — a vertical line rising toward the middle finger (not everyone has a clear one): career path; its absence is traditionally read as a self-made path, not a missing destiny.</li>
           </ul>
-          <h4>Hand shapes — two traditions, kept separate</h4>
+          <h4 data-i18n="hPalmShapes">Hand shapes — two traditions, kept separate</h4>
           <p class="muted">The elemental typology (Earth: square palm, short fingers; Air: square palm, long fingers; Fire: rectangular palm, short fingers; Water: rectangular palm, long fingers) comes from the Western, Cheiro-era tradition — it is <em>not</em> a classical Sanskrit list, and this guide does not merge the two. Samudrika's own classifications proceed by the lines, mounts and marks above.</p>
         </div>
+          </div></div>
+        </div>
+<div class="acc-item" id="sec-numerology" data-category="palmistry" data-keywords="numerology ank shastra moolank bhagyank lo shu numbers birth date modern system">
+          <h3 class="acc-head"><button type="button" class="acc-trigger" aria-expanded="false">
+            <span class="acc-badge" data-i18n="accPillPalm">Palmistry Guide</span>
+            <span class="acc-title" data-i18n="accNumT">Ank-shastra — numerology guide</span>
+            <span class="acc-sum" data-i18n="accNumS">Moolank, Bhagyank and the Lo Shu grid from your birth date — a modern system, labelled as such.</span>
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button></h3>
+          <div class="acc-body"><div class="acc-body-inner">
         <div class="panel" id="numerologyGuide">
-          <div class="panel-head"><h3>Ank-shastra — Numerology (Moolank · Bhagyank · Lo Shu)</h3></div>
+          <div class="panel-head"><h3 data-i18n="hNumerology">Ank-shastra — Numerology (Moolank · Bhagyank · Lo Shu)</h3></div>
           <p class="note-text"><strong>System label:</strong> Numerology here is a <strong>modern system</strong> (the Lo Shu grid is Chinese in origin). It is <strong>not classical Vedic Jyotish</strong> and is kept fully separate from the kundli. Only the arithmetic is shown — add the digits yourself and check us.</p>
           <div class="kv-actions no-print">
-            <label class="field"><span class="field-label">Birth date</span><input type="date" id="numDate"></label>
-            <button class="btn-outline" type="button" id="numBtn">Compute</button>
+            <label class="field"><span class="field-label" data-i18n="dob">Birth date</span><input type="date" id="numDate"></label>
+            <button class="btn-outline" type="button" id="numBtn" data-i18n="bCompute">Compute</button>
           </div>
           <div id="numResult"></div>
           <details class="math-source"><summary>Show Math &amp; Source</summary>
             <p>Moolank (driver) = digital root of the birth day (e.g. 29 → 2+9 = 11 → 1+1 = 2). Bhagyank (destiny) = digital root of the full date's digit sum (DDMMYYYY added digit by digit). Lo Shu grid: count how often each digit 1–9 occurs in DDMMYYYY, then add the Moolank and Bhagyank once each; the counts are placed in the 3×3 Lo Shu magic square (4 9 2 / 3 5 7 / 8 1 6 — every row, column and diagonal sums to 15).</p>
           </details>
+        </div>
+          </div></div>
         </div>
       </section>
     </main>
@@ -905,11 +1154,12 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>For study and guidance only. KundliVed is open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, GPL-3.0) — source code: <a href="https://github.com/SUFISIR/kundlived">github.com/SUFISIR/kundlived</a></span>
-      <span>KundliVed · design v2+v3 merged</span>
+      <span>For study and guidance only. KundliVed is open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, GPL-3.0) — <a href="#sec-licences" id="footerSourceLink">Licences &amp; Source</a></span>
+      <span>KundliVed · Free, transparent Vedic astrology — every number on this site can be audited.</span>
     </div>
   </footer>
 
   <script type="module" src="js/app.js"></script>
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "29b8e523f29647ccbcb18b961b1e46dc"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
