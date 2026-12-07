@@ -687,3 +687,30 @@ footer { padding-top: var(--p-space-5); }
   .drawer-close, .modal-close,
   .result-tabs [role="tab"] { min-height: 0; }
 }
+
+/* ================================================================
+   PHASE 7 — final: focus-indicator contrast (paper + light)
+   Phase 6 measured the paper/light focus colour #C8921B at
+   2.57:1 on the paper background #FAF6EC — below the 3:1
+   non-text guideline (WCAG 1.4.11) for a keyboard focus
+   indicator. The fix is a theme-scoped token assignment, not a
+   new colour: --p-marigold-600 (#7D550A, ≈5.9:1 on paper) is
+   already the design system's "gold that must stay legible on
+   paper" (it carries .pod-kicker's small text), and it keeps the
+   ring in the same marigold hue family as the old #C8921B —
+   darkened one step. --accent was the other candidate (≈6.94:1)
+   but it is kumkum red, the link / primary-action colour; a red
+   ring would read as a link or an error, not as focus. Dark
+   themes are untouched: their #F5B942 measures 11.15:1. The
+   assignment is screen-scoped so print keeps the theme's own
+   print focus value (#8A5F0E) exactly as before. Specificity is
+   deliberate: the plain :root rule recolours the base (auto in a
+   light OS) while the theme's dark-OS :root:not([data-theme])
+   block still wins for auto-dark, and the two attribute rules
+   match the theme's paper/light blocks at equal specificity,
+   later in cascade order. */
+@media screen {
+  :root,
+  :root[data-theme="paper"],
+  :root[data-theme="light"] { --focus: var(--p-marigold-600); }
+}

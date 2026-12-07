@@ -1810,17 +1810,24 @@
       if (closeBtn) closeBtn.addEventListener("click", function () { if (!window.__kvShellLive) closeDrawer(); });
       if (backdrop) backdrop.addEventListener("click", function () { if (!window.__kvShellLive) closeDrawer(); });
       if (drawer) drawer.querySelectorAll("[data-view]").forEach(function (a) { a.addEventListener("click", function () { if (!window.__kvShellLive) closeDrawer(); }); });
+      // Phase 7 (accessibility), mirroring app.js: opening the Saved
+      // modal moves focus to its close button; closing returns focus
+      // to the control that opened it (the drawer button stands in
+      // for the drawer item, which is hidden again by then).
+      var profilesOpener = null;
+      function openModal(returnTo) { var m = modal(); if (!m) return; profilesOpener = returnTo || null; m.hidden = false; var c = document.getElementById("profilesModalClose"); if (c) c.focus(); }
+      function closeModal() { var m = modal(); if (m) m.hidden = true; var back = profilesOpener; profilesOpener = null; if (back && back.getClientRects().length) back.focus(); }
       var saved = document.getElementById("savedPillBtn");
-      if (saved) saved.addEventListener("click", function () { var m = modal(); if (!window.__kvShellLive && m) m.hidden = false; });
+      if (saved) saved.addEventListener("click", function () { if (!window.__kvShellLive) openModal(saved); });
       var drawerSaved = document.getElementById("drawerSavedBtn");
-      if (drawerSaved) drawerSaved.addEventListener("click", function () { var m = modal(); if (!window.__kvShellLive) { closeDrawer(); if (m) m.hidden = false; } });
+      if (drawerSaved) drawerSaved.addEventListener("click", function () { if (!window.__kvShellLive) { closeDrawer(); openModal(btn); } });
       document.addEventListener("click", function (e) {
         if (window.__kvShellLive) return;
-        if (e.target && e.target.id === "profilesModalClose") { var m = modal(); if (m) m.hidden = true; }
+        if (e.target && e.target.id === "profilesModalClose") closeModal();
         var m2 = modal();
-        if (m2 && e.target === m2) m2.hidden = true;
+        if (m2 && e.target === m2) closeModal();
       });
-      document.addEventListener("keydown", function (e) { var m = modal(); if (e.key === "Escape" && !window.__kvShellLive) { closeDrawer(); if (m) m.hidden = true; } });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !window.__kvShellLive) { closeDrawer(); closeModal(); } });
     })();
   </script>
   <script type="module" src="js/app.js"></script>

@@ -3916,6 +3916,13 @@ function showToast(msg, ms = 2600) {
       }
       if (view && view !== currentView) setView(view, { scroll: false });
       const el = target ? document.getElementById(target) : null;
+      // Phase 7: panel targets that live inside a Method accordion
+      // item (palmGuide → #sec-palmistry, numerologyGuide →
+      // #sec-numerology) used to land scroll-only on a collapsed
+      // section. Open the containing item first — the treatment
+      // openAccSection gives sec-* targets — then scroll as before.
+      const host = el?.closest(".acc-item");
+      if (host && !host.classList.contains("open")) openAccSection(host.id, false);
       requestAnimationFrame(() => {
         if (el && !el.hidden && el.offsetParent !== null) el.scrollIntoView({ behavior: "smooth", block: "start" });
         else document.querySelector("main")?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -3924,10 +3931,27 @@ function showToast(msg, ms = 2600) {
   });
 
   const modal = $("profilesModal");
-  const openProfiles = () => { if (modal) modal.hidden = false; };
-  const closeProfiles = () => { if (modal) modal.hidden = true; };
-  $("savedPillBtn")?.addEventListener("click", openProfiles);
-  $("drawerSavedBtn")?.addEventListener("click", () => { closeDrawer(); openProfiles(); });
+  // Phase 7 (accessibility): opening the modal moves keyboard focus
+  // to its close button; closing returns focus to the control that
+  // opened it. The drawer item sits inside the drawer that has
+  // already closed by then, so that path returns focus to the
+  // drawer button — the visible control that stands for the drawer.
+  let profilesReturnTo = null;
+  const openProfiles = (returnTo) => {
+    if (!modal) return;
+    profilesReturnTo = returnTo || null;
+    modal.hidden = false;
+    $("profilesModalClose")?.focus();
+  };
+  const closeProfiles = () => {
+    if (!modal) return;
+    modal.hidden = true;
+    const back = profilesReturnTo;
+    profilesReturnTo = null;
+    if (back && back.getClientRects().length) back.focus();
+  };
+  $("savedPillBtn")?.addEventListener("click", () => openProfiles($("savedPillBtn")));
+  $("drawerSavedBtn")?.addEventListener("click", () => { closeDrawer(); openProfiles($("drawerBtn")); });
   $("profilesModalClose")?.addEventListener("click", closeProfiles);
   modal?.addEventListener("click", (e) => { if (e.target === modal) closeProfiles(); });
   document.addEventListener("keydown", (e) => {
