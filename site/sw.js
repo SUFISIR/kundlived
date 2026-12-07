@@ -16,7 +16,7 @@
 // the precache — they are large and prefix-sharded; the network-first
 // handler below runtime-caches each shard on first use, so a place
 // searched once stays searchable offline.
-const CACHE = "kundlived-v27-views";
+const CACHE = "kundlived-v28-responsive";
 const SHELL = [
   "./",
   "./index.html",

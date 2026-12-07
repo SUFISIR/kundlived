@@ -590,3 +590,100 @@ footer { padding-top: var(--p-space-5); }
   #matching details.explain > summary::after,
   #matching details.math-source > summary::after { content: none; }
 }
+
+/* ================================================================
+   PHASE 6 — mobile + accessibility (v28-responsive)
+   Viewport hardening, 44px touch targets, focus consolidation,
+   reduced-motion guard, sticky-head parity for Daily. Every change
+   below answers a measurement from the Phase 6 probe matrix
+   (9 widths × 5 views); before-values are recorded in each comment.
+   Tokens only; no new colours, no new strings, no layout changes
+   beyond the measured fixes.
+   ================================================================ */
+
+/* 6.1 Viewport hardening — the matrix's one true overflow: in the
+   Daily view at 320px the advanced mini-form row (a fixed two-column
+   grid, styles.css .mini-form.form-row) could not shrink below the
+   select's intrinsic min-content, so the "Month naming" field label
+   ended at right=329 on a 320px viewport (page scrollWidth 329).
+   Letting the grid items shrink lets the label wrap inside its own
+   column; the select keeps its full width and native rendering.
+   Applies to every .mini-form (Daily, Bala, Compare share it). */
+@media (max-width: 430px) {
+  .mini-form .field, .mini-form .field-label,
+  .mini-form input, .mini-form select, .mini-form textarea { min-width: 0; }
+}
+
+/* 6.2 Touch targets — measured short at 390px before this phase:
+   header pills 40px tall, drawer/modal close buttons 40×40, intake
+   + matching form controls 40–42px, result tabs 36px, segmented
+   controls 36px, folio action buttons 36px, export items 42px,
+   profile save 42px, Method filter pills 36px, drawer tool links
+   34px, single-line details summaries 23px. All are raised to the
+   44px minimum with min-height/min-width only — no padding, font or
+   layout changes. Header pills and result tabs are sized at every
+   width: the 58px header bar already fits a 44px control (the
+   drawer button is 44×44), and a uniform 44px tab also pins the
+   result-tab bar's height, which Phases 2/4 found un-tokenised.
+   The :not() forms are deliberate: they raise specificity above the
+   theme's .intake-card input/select min-height (40px) rules, which
+   a plain `form select` selector loses to. */
+.site-header .lang-toggle, .site-header .saved-pill { min-height: 44px; min-width: 44px; }
+.drawer-close, .modal-close { min-width: 44px; min-height: 44px; }
+.result-tabs [role="tab"] { min-height: 44px; }
+@media (max-width: 700px) {
+  form input:not([type="checkbox"]):not([type="radio"]),
+  form select:not([multiple]), form textarea { min-height: 44px; }
+  .seg button, .system-switcher button { min-height: 44px; }
+  .folio-actions .btn-outline, .folio-actions .btn-gold-outline { min-height: 44px; }
+  .export-menu button { min-height: 44px; }
+  .modal-card button { min-height: 44px; }
+  .acc-pills button { min-height: 44px; }
+  .site-drawer .tools-group a { display: flex; align-items: center; min-height: 44px; }
+  #result details > summary, #daily details > summary,
+  #matching details > summary { min-height: 44px; }
+}
+
+/* 6.3 Focus visibility — the theme already ships a global
+   :focus-visible outline (3px var(--focus)); this restates the same
+   treatment in the design-system layer so it is the single place
+   that owns it and it wins over component-level rules by cascade
+   order. Values are identical to the theme's — no visual change. */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* 6.4 Reduced motion — the theme's global kill switch
+   (@media (prefers-reduced-motion: reduce) in kundlived-theme.css)
+   already zeroes every transition/animation, redesign layers
+   included (probe-verified: 0s computed durations under emulation).
+   This scoped restatement is defence-in-depth for the components
+   the redesign layer styles, in case the theme rule is ever edited. */
+@media (prefers-reduced-motion: reduce) {
+  .pod, .panel, .btn-primary, .btn-gold, .btn-outline, .btn-ghost,
+  .result-tabs [role="tab"], .seg button, .acc-trigger, .acc-panel,
+  .site-drawer, .drawer-backdrop, .modal-card, .modal-backdrop,
+  .folio-head, .folio-stat, .p-item, .match-score-num {
+    transition: none !important; animation: none !important;
+  }
+}
+
+/* 6.5 Sticky table heads — parity: Phase 4 scoped the
+   container-sticky rule to #result; Daily's eight tables sit in the
+   same .table-scroll wrappers but their heads stayed static. Same
+   rule, same container scope. Page-scroll sticky was evaluated and
+   NOT enabled — see the Phase 6 report: every long table already
+   lives inside a .table-scroll wrapper (where the wrapper, not the
+   page, is the scroll context, so a page offset cannot apply), and
+   the only unwrapped tables are the dasha accordion tables, whose
+   heads would detach from the period <summary> that gives them
+   context and whose offset breaks at ≥1240px, where the results
+   grid's tab bar does not travel with the page. */
+#daily .table-scroll thead th { position: sticky; top: 0; }
+
+/* 6.6 Print — the all-width min-heights above must not leak into
+   print (header, drawer and modal are display:none there anyway;
+   this keeps the folio print flow byte-identical in geometry). */
+@media print {
+  .site-header .lang-toggle, .site-header .saved-pill,
+  .drawer-close, .modal-close,
+  .result-tabs [role="tab"] { min-height: 0; }
+}
