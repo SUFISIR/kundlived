@@ -48,6 +48,8 @@ const proc = spawn(CHROME, [
   "--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage", "--remote-debugging-port=9334",
   "--user-data-dir=/tmp/kv-e2e-profile", "about:blank",
 ], { stdio: ["ignore", "ignore", "pipe"] });
+let chromeErr = "";
+proc.stderr.on("data", (d) => { chromeErr = (chromeErr + d).slice(-2000); });
 
 async function wsUrl() {
   for (let i = 0; i < 60; i++) {
@@ -58,7 +60,7 @@ async function wsUrl() {
     } catch { /* not up yet */ }
     await new Promise((r) => setTimeout(r, 200));
   }
-  throw new Error("DevTools endpoint never came up");
+  throw new Error("DevTools endpoint never came up. Chrome stderr: " + chromeErr);
 }
 const ws = new WebSocket(await wsUrl());
 await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
