@@ -397,6 +397,24 @@ input[type="checkbox"], input[type="radio"],
   accent-color: var(--accent); cursor: pointer;
 }
 
+/* Addition 8: Three Lenses — switcher, hissa titles, Lo Shu, Sangam */
+.lens-switcher { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0.25rem; }
+.lens-switcher a { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 0.3rem 0.8rem; font-size: 0.88rem; font-weight: 600; text-decoration: none; }
+.lens-switcher a:hover { border-color: var(--gold); color: var(--text); }
+.hissa { scroll-margin-top: 96px; margin-top: 1.1rem; }
+.hissa-title { border-bottom: 2px solid var(--gold-soft); padding-bottom: 0.3rem; }
+.loshu-table { border-collapse: collapse; margin: 0.5rem 0; }
+.loshu-table td { border: 1px solid var(--border); width: 4.2rem; height: 3.6rem; text-align: center; background: var(--surface); }
+.loshu-table td strong { display: block; font-size: 1.15rem; }
+.loshu-table td span { font-size: 0.75rem; color: var(--text-muted); }
+.loshu-table td.off { background: var(--surface-2); opacity: 0.75; }
+.sangam-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.7rem 0.9rem 0.4rem; margin-bottom: 0.7rem; }
+.sangam-same { border-left: 4px solid var(--gold); }
+.sangam-diff { border-left: 4px dashed var(--text-muted); }
+.sangam-missing { border-left: 4px solid var(--accent); }
+.plain-why ul { margin: 0.25rem 0 0.25rem 1.1rem; padding: 0; }
+@media (max-width: 62rem) { .hissa { scroll-margin-top: 68px; } }
+
 /* Addition 7: plain-language reading blocks */
 .plain-section { margin-top: var(--s4, 1rem); }
 .plain-block { border-top: 1px solid var(--border); padding: 0.85rem 0 0.35rem; }

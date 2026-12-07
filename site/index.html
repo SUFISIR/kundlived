@@ -253,12 +253,34 @@
           </div>
         </div>
 
-        <!-- PLAIN-LANGUAGE READING (Addition 7): first thing a beginner
+        <!-- THREE LENSES READING (Additions 7+8): first thing a beginner
              reads — generated entirely from this chart's own facts. -->
-        <section class="panel plain-section" id="plainSection" aria-label="Your Kundli in Plain Words">
-          <h3 data-i18n="plainTitle">Your Kundli in Plain Words</h3>
-          <p class="muted" data-i18n="plainSub">A simple reading of your own chart in everyday words. Every line below comes from your chart's own placements — nothing generic.</p>
-          <div id="plainBlocks"></div>
+        <section class="panel plain-section" id="plainSection" aria-label="Three Lenses, One Kundli">
+          <h3 data-i18n="plainTitle">Three Lenses, One Kundli</h3>
+          <p class="muted" data-i18n="plainSub">Your chart read three ways, in everyday words — Vedic (Parashari), Lal Kitab, and Numerology — and then a fourth part where the three are honestly compared. Every line comes from your chart's own placements — nothing generic.</p>
+          <nav class="lens-switcher" aria-label="Reading lenses">
+            <a href="#hissaVedic" data-i18n="lens1">1 · Vedic</a>
+            <a href="#hissaLalKitab" data-i18n="lens2">2 · Lal Kitab</a>
+            <a href="#hissaNumerology" data-i18n="lens3">3 · Numerology</a>
+            <a href="#hissaSangam" data-i18n="lens4">4 · Sangam</a>
+          </nav>
+          <div class="hissa" id="hissaVedic">
+            <h4 class="hissa-title" data-i18n="hissa1">Hissa 1 — Vedic (Parashari) in plain words</h4>
+            <div id="plainBlocks"></div>
+          </div>
+          <div class="hissa" id="hissaLalKitab">
+            <h4 class="hissa-title" data-i18n="hissa2">Hissa 2 — Lal Kitab in plain words</h4>
+            <div id="lkBlocks"></div>
+          </div>
+          <div class="hissa" id="hissaNumerology">
+            <h4 class="hissa-title" data-i18n="hissa3">Hissa 3 — Numerology in plain words</h4>
+            <div id="loShuGrid" aria-label="Lo Shu grid"></div>
+            <div id="numBlocks"></div>
+          </div>
+          <div class="hissa" id="hissaSangam">
+            <h4 class="hissa-title" data-i18n="hissa4">Hissa 4 — Teeno ka Sangam (where the lenses meet)</h4>
+            <div id="sangamBlocks"></div>
+          </div>
         </section>
 
         <!-- MAIN 2-COLUMN WORKSPACE -->

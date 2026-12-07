@@ -70,7 +70,7 @@ const LAGNA_LINE = [
 ];
 
 /* Plain glosses of the 12 houses */
-const HOUSE_PLAIN = [
+export const HOUSE_PLAIN = [
   { en: "your self, body and overall direction", hi: "आप स्वयं, शरीर और जीवन की दिशा" },
   { en: "money, food, family and savings", hi: "पैसा, भोजन, परिवार और बचत" },
   { en: "courage, effort, siblings and short trips", hi: "साहस, प्रयास, भाई-बहन और छोटी यात्राएँ" },
@@ -86,7 +86,7 @@ const HOUSE_PLAIN = [
 ];
 
 /* What each graha stands for, in plain words */
-const PLANET_ROLE = [
+export const PLANET_ROLE = [
   { en: "authority, confidence and the father-principle", hi: "अधिकार, आत्मविश्वास और पिता-तत्व" },
   { en: "the mind, feelings and the mother-principle", hi: "मन, भावनाएँ और माँ-तत्व" },
   { en: "energy, courage and drive", hi: "ऊर्जा, साहस और जोश" },

@@ -192,7 +192,7 @@ try {
     await ev(`['Mars', 'Jupiter'].every((n) => { const c = [...document.querySelectorAll('#planetCards .planet-card')].find((x) => x.querySelector('h4').textContent === n); return c && c.textContent.includes('Own sign'); })`));
   // Addition 7: plain-language reading in the Core tab.
   log("plain reading: 8 blocks naming the sample chart's own facts",
-    (await ev(`document.querySelectorAll('.plain-block').length`)) === 8 &&
+    (await ev(`document.querySelectorAll('#plainBlocks .plain-block').length`)) === 8 &&
     (await ev(`document.getElementById('plainBlocks').textContent`)).includes("Virgo") &&
     (await ev(`document.getElementById('plainBlocks').textContent`)).includes("Why does it say this?"));
   await click("#langToggle");
@@ -200,6 +200,13 @@ try {
     (await ev(`document.getElementById('plainBlocks').textContent`)).includes("कन्या") &&
     (await ev(`document.getElementById('plainBlocks').textContent`)).includes("यह क्यों कहता है?"));
   await click("#langToggle");
+  // Addition 8: the other three hissas of the Three Lenses reading.
+  log("three lenses: Lal Kitab + Numerology + Sangam render for the sample chart",
+    (await ev(`document.querySelectorAll('#lkBlocks .plain-block').length`)) >= 7 &&
+    (await ev(`document.getElementById('lkBlocks').textContent`)).includes("NOT classical") &&
+    (await ev(`document.querySelectorAll('#loShuGrid td').length`)) === 9 &&
+    (await ev(`document.querySelectorAll('#sangamBlocks .sangam-card').length`)) >= 4 &&
+    (await ev(`document.getElementById('sangamBlocks').textContent`)).includes("Mercury"));
   // Review round 2, item 14: current dasha carries a signification note.
   log("dasha timeline: current MD block has a computed signification note",
     (await ev(`document.querySelector('details.md-current .md-note')?.textContent || ''`)).includes("rules house"));

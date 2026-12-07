@@ -28,6 +28,7 @@ import { solarReturnJd, chartAtJd, varshesha, muddaDasha, tithiPraveshaJd } from
 import { compareWithApi, auditNoteText } from "./reconcile.js";
 import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, HI } from "./i18n.js";
 import { buildReading } from "./plainreading.js";
+import { computeLensFacts, buildLalKitabReading, buildNumerologyReading, buildSangam } from "./threelenses.js";
 import dashaNotes from "./dasha-notes.json" with { type: "json" };
 import remediesData from "./remedies.json" with { type: "json" };
 
@@ -463,17 +464,37 @@ function dashaSignification(chart, lordName) {
     (theme ? ` <span class="md-theme">Classical themes of the lord (generic karakatva, not a personal prediction): ${esc(theme)}.</span>` : "");
 }
 
-// Addition 7: plain-language reading, generated from this chart's own
-// facts (plainreading.js), rendered in the active language.
+// Additions 7+8: the Three Lenses reading — Vedic plain words
+// (plainreading.js) + Lal Kitab + Numerology + Sangam synthesis
+// (threelenses.js), all generated from this chart's own facts and
+// rendered in the active language.
 function renderPlainReading(chart) {
   if (!lastAdv || !$("plainBlocks")) return;
-  const blocks = buildReading(chart, lastAdv, lang);
-  $("plainBlocks").innerHTML = blocks.map((b) => `
+  const blockHtml = (b) => `
     <article class="plain-block">
       <h4>${esc(b.title)}</h4>
       ${b.paras.map((p) => `<p>${esc(p)}</p>`).join("")}
       <p class="plain-why"><strong>${lang === "hi" ? "यह क्यों कहता है?" : "Why does it say this?"}</strong> ${esc(b.why)}</p>
-    </article>`).join("");
+    </article>`;
+  $("plainBlocks").innerHTML = buildReading(chart, lastAdv, lang).map(blockHtml).join("");
+  const facts = computeLensFacts(chart, lastAdv);
+  $("lkBlocks").innerHTML = buildLalKitabReading(chart, lang, facts).map(blockHtml).join("");
+  $("numBlocks").innerHTML = buildNumerologyReading(chart, lang, facts).map(blockHtml).join("");
+  $("loShuGrid").innerHTML = `<table class="loshu-table" aria-label="Lo Shu grid"><tbody>`
+    + LO_SHU_LAYOUT.map((row) => `<tr>${row.map((n) => {
+        const c = facts.num.grid[n] || 0;
+        return `<td class="${c ? "on" : "off"}"><strong>${n}</strong><span>${c ? `×${c}` : (lang === "hi" ? "ग़ायब" : "missing")}</span></td>`;
+      }).join("")}</tr>`).join("") + `</tbody></table>`;
+  const sg = buildSangam(chart, lastAdv, lang, facts);
+  $("sangamBlocks").innerHTML = sg.cards.map((c) => `
+    <article class="plain-block sangam-card sangam-${c.kind}">
+      <h4>${esc(c.title)}</h4>
+      ${c.paras.map((p) => `<p>${esc(p)}</p>`).join("")}
+      <div class="plain-why"><strong>${lang === "hi" ? "तथ्य (Show Math):" : "Facts (Show Math):"}</strong><ul>${c.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>
+    </article>`).join("")
+    + (sg.fewNote ? `<p class="note-text">${lang === "hi"
+        ? "इस कुंडली में पद्धतियाँ ज़्यादातर अलग-अलग बातें कहती हैं — ऊपर जितने संगम सच में बने, केवल वही दिखाए गए हैं।"
+        : "In this kundli the systems mostly say different things — only the convergences that actually computed are shown above."}</p>` : "");
 }
 
 function renderDasha(chart) {

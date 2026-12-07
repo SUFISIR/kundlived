@@ -264,3 +264,44 @@ Highlights:
   btr 4, tz 17, review2 16, plain 26, i18n-coverage 177.
 - e2e-tabs: 133 checks, all passing (desktop + 360px + 390×844,
   light + dark, print, accordion, drawer, plain reading).
+
+## Addition 8 — Three Lenses, One Kundli
+- The Plain Words section is now the full Three Lenses reading:
+  Hissa 1 Vedic (Addition 7, unchanged), Hissa 2 Lal Kitab in plain
+  words (js/threelenses.js on the Stage H module: khana-by-khana
+  lines, Pakka Ghar, Soya houses/planets with the aspect reason,
+  Teva patterns, the 6 implemented Rin with plain meanings, the
+  current 35-year cycle period, Moon Sandhi note; labelled
+  "20th-century system — not classical BPHS"), Hissa 3 Numerology
+  in plain words (Moolank + Bhagyank with sums printed, Lo Shu grid
+  visual + present/missing meanings; labelled a modern system),
+  Hissa 4 Teeno ka Sangam.
+- Sangam hard rule: a convergence card exists ONLY when a graha's
+  computed points span >= 2 lens families (Vedic Shadbala/dasha/
+  dignity · Numerology Moolank/Bhagyank/Lo Shu dominant · LK
+  pakka/exalted/cycle/soya); plus an honest period-difference card
+  and missing-number cards only where a real computed pairing
+  exists (missing 8 also pairs with the 10th-house Bhava Bala
+  rank). Few matches -> few cards + a plain note. The graha-number
+  mapping (1 Sun … 9 Mars) is printed in the Numerology Math line.
+- Golden chart reproduces the owner's own convergences exactly:
+  Mercury (strongest + Bhagyank 5 + LK khana 1/soya), Moon
+  (weakest + Moolank 2 + khana 6), Jupiter (MD + Pakka Ghar 9),
+  Mars (LK cycle + Lo Shu 9×3), plus the Guru–Shukra vs Mangal
+  difference card. verify-sangam.mjs (21 checks) recomputes the
+  card set independently from the raw modules and asserts
+  equality on two charts; chart B shows no Mercury card.
+- Lens switcher chips anchor the four hissas; print includes all
+  four (same Core section). Full EN + Hindi parity.
+
+## Post-round urgent fix (owner screenshot, live site)
+- .ac-list (place autocomplete) was still hardcoded #171233 navy —
+  re-skinned fully from theme tokens; checkboxes/radios hard-reset
+  in the theme bridge (native appearance, 20px, accent) after the
+  birth-time checkbox rendered as a black square on iOS; SW cache
+  bumped to v4. e2e gained a computed-style navy sweep over the
+  main views (zero old-navy backgrounds in light theme) and
+  dropdown colour assertions in both themes at 390px.
+- CI is green end-to-end (GitHub Actions run 47726795529): the
+  oracle venv provisioning + whole-directory chrome-headless-shell
+  copy (icudtl.dat) fixed the two environment failures.
