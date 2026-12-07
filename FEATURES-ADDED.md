@@ -699,6 +699,103 @@ plus app/index/CSS growth; no new WASM or data files).
 
 ---
 
+## Batch 2 — Interactive Kundli Depth (2026-12-06)
+
+Owner's batch queue, Batch 2 of 3, on the verified Batch 1 base.
+Final regression: **Node battery 2,556 checks, 0 failed** (Batch 1's
+2,382 + i18n-coverage 223 → 227 for the new keyed strings + the new
+verify-batch2 suite, 170); **e2e 222/222** (was 207; +15 Batch 2
+checks); benchmark 103/103; oracle ladder PASS locally (worst body
+Mercury 0.00102°; the documented 1900 Moon DE431-vs-DE440 25.4″ note
+reproduced). SW cache: `kundlived-v10-batch2-depth` (the three new
+modules added to the shell precache). Payload (site/ excl. tests/):
+3,982,622 → 4,011,530 bytes (**+28,908, +0.7%**).
+
+### 1. Tap-to-Inspect + Drishti lines — DONE
+
+New pure module `js/aspects.js` holds the owner's verified offset
+table (7th for all; Mars +3/+7, Jupiter +4/+8, Saturn +2/+9) and the
+declared node convention: **Rahu/Ketu are drawn with the 7th aspect
+only** — printed in the chart panel's new aspect note and in the
+node detail cards, since some traditions also give Rahu the 5th/9th
+and the site does not mix rules silently. charts.js renders the
+lines in all three styles (North/South/East): cell-centre to
+cell-centre, dashed, in a per-graha colour, under the glyphs, with
+the target house zones tinted (.asp-hl) — distinct from the green
+gochara overlay glyphs, and e2e proves lines + overlay coexist.
+Selection state lives in app.js (`state.selectedAbbr`): tapping a
+planet re-renders with its lines, the Aspects seg toggle
+(#aspectOn/#aspectOff, default on) hides/shows them without closing
+the detail card, Esc clears both. The card gains a Drishti line
+(houses + ordinals) from the same table the lines are drawn with.
+Aspects are counted by whole-sign houses from the DISPLAYED chart's
+Lagna, so D9 selections draw D9 aspects. verify-batch2 checks every
+graha × every house against an independently written ordinal table
+plus explicit wrap cases (Mars in 12 → 3/6/7; Saturn in 11 → 1/5/8;
+Jupiter in 10 → 2/4/6); e2e asserts the golden chart's line targets
+against hand-computed placements (Mars → signs 6/3/7, Jupiter →
+0/2/4, Saturn → 5/1/8) in all three styles.
+
+### 2. Dasha Tree + Jump to Date — DONE
+
+The Vimshottari tree is now three levels: each Antardasha row has a
+▸ toggle that expands its Pratyantardasha rows in place (one
+COMPUTE_PRATYANTARS job call per AD, promise-cached per chart — no
+new job type, no recomputation on re-expand). The running AD's row
+auto-expands, as the old current-only slot did, and its rows also
+fill the new Jump panel's today chain. New `js/dasha-tree.js`
+(findActivePeriod / findActiveChain / localMidnightJd) implements
+the stated boundary rule — **start ≤ date < end**, the engine's own
+isCurrent convention — and a new panel at the top of the Dasha
+Timeline tab (`#jumpSection`, added to the dasha tab group) carries
+the date picker: the picked date is read as the start of that day
+in the chart's timezone; jumping resolves the chain, switches to
+Overview, opens the MD block, expands the AD's PD row, highlights
+all three levels (.jump-hl) and scrolls to the block. Unit tests
+probe exact period edges (jd == start → that period; jd == end →
+the next; span ends → null) and the fixed date: **2026-12-06 →
+Jupiter → Venus → Rahu**, the Pratyantar taken from the engine's
+own pratyantarsOf rows (Jupiter–Venus itself is fixture-verified in
+verify.mjs).
+
+### 3. Shodashvarga Strength Matrix — DONE (Pushkara verified)
+
+New panel under Yogas & Strengths (inside the Advanced section):
+rows = Lagna + 9 grahas, columns = D1, D2, D3, D7, D9, D10, D12,
+D30, D60, in a horizontally scrollable table. Cells come ONLY from
+advanced.js's `vargasFull` — the same map the varga explorer
+renders — and the unit suite asserts all 100 cells equal it.
+Highlights (pure module `js/varga-matrix.js`): **Vargottama** (D1
+sign = D9 sign; golden chart: Sun + Moon, cross-checked against
+features.js vargottamaGrahas) and **Pushkara Navamsa**.
+**Pushkara verification outcome:** the element table (fire padas
+7 & 9, earth 3 & 5, air 6 & 8, water 1 & 3) was confirmed
+pada-for-pada by four independent published sources before coding
+(C. S. Patel's table via the Jataka Parijata tradition; Sithars
+Astrology; LivePanditji; the IJATET survey of the 24 points) — no
+conflict, so it shipped, with the table + sources printed in the
+panel's Math note. **Pushkara Bhaga also shipped**: the
+sign-specific Jataka Parijata Ch. 1 v. 58 list (Aries 21°, Taurus
+14°, Gemini 18°, Cancer 8°, Leo 19°, Virgo 9°, Libra 24°, Scorpio
+11°, Sagittarius 23°, Capricorn 14°, Aquarius 19°, Pisces 9°) is
+published identically by two independent sources; a graha is
+marked (● in its D9 cell) when its in-sign degree falls inside the
+named degree. The Math note discloses that a simplified by-element
+list (21/14/24/7) also circulates and differs. Golden-chart
+expectations were hand-derived and are asserted in the suite: Sun
+is Pushkara navamsa AND Bhaga; Jupiter Pushkara navamsa only; all
+other points neither; published worked examples (Mars 12° Gemini
+NOT Pushkara; Jupiter 21° Aries, Venus 14° Taurus, Mercury 18°10'
+Gemini, Moon 7°15' Cancer ARE) are asserted as unit checks.
+
+**Placement note (judgment call, reported):** the Jump-to-Date
+panel sits at the top of the Dasha Timeline tab as specified; the
+Vimshottari tree it drives remains in Overview (its Folio home),
+so a jump switches to Overview, opens and highlights there. The
+today chain is shown in the Jump panel itself.
+
+---
+
 ## Batch 1 — Performance, Offline PWA & Themes (2026-12-06)
 
 Owner's batch queue, Batch 1 of 3 (each batch starts only after the

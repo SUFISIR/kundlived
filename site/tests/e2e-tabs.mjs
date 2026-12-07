@@ -985,6 +985,85 @@ try {
   log("batch 1: worker mode restored after the fallback probe",
     (await ev(`window.kundliEphem && window.kundliEphem.mode`)) === "worker");
 
+  // ---------- J. Batch 2: Drishti lines, Dasha Tree + Jump, Matrix ----------
+  await click("#loadSampleBtn");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "batch2 sample");
+  const lineSigns = () => ev(`[...document.querySelectorAll('#chartHolder .drishti-line')].map((l) => Number(l.dataset.toSign)).sort((a, b) => a - b).join(',')`);
+  const tapPlanet = (abbr) => ev(`document.querySelector('#chartHolder .planet-tap[data-abbr="${abbr}"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+  // Mars (golden): Aries, house 7 from Libra Lagna → aspects houses
+  // 1 (7th), 10 (4th), 2 (8th) → signs Libra 6, Cancer 3, Scorpio 7.
+  await tapPlanet("Ma");
+  log("batch 2: tapping Mars draws Drishti lines to houses 1/10/2 (signs 3,6,7) + the card lists them",
+    (await lineSigns()) === "3,6,7" &&
+    (await ev(`[...document.querySelectorAll('#chartHolder .drishti-line')].every((l) => l.dataset.fromSign === '0')`)) &&
+    (await ev(`document.getElementById('planetDetail').textContent.includes('Drishti')`)));
+  // Jupiter: Sagittarius, house 3 → houses 9 (7th), 7 (5th), 11 (9th)
+  // → signs Gemini 2, Aries 0, Leo 4.
+  await tapPlanet("Ju");
+  log("batch 2: tapping Jupiter draws Drishti lines to houses 9/7/11 (signs 0,2,4)",
+    (await lineSigns()) === "0,2,4");
+  // Saturn: Pisces, house 6 → houses 12 (7th), 8 (3rd), 3 (10th)
+  // → signs Virgo 5, Taurus 1, Sagittarius 8.
+  await tapPlanet("Sa");
+  log("batch 2: tapping Saturn draws Drishti lines to houses 12/8/3 (signs 1,5,8)",
+    (await lineSigns()) === "1,5,8");
+  await click("#aspectOff");
+  log("batch 2: Aspects toggle off removes the lines but keeps the detail card",
+    (await ev(`document.querySelectorAll('#chartHolder .drishti-line').length`)) === 0 &&
+    (await ev(`!document.getElementById('planetDetail').hidden`)));
+  await click("#aspectOn");
+  log("batch 2: Aspects toggle on redraws the lines", (await lineSigns()) === "1,5,8");
+  await click("#transitOn");
+  await waitFor("document.querySelectorAll('#chartHolder .chart-transit').length >= 5", 20000, "batch2 overlay");
+  log("batch 2: Drishti lines and the transit overlay coexist (3 lines + green glyphs)",
+    (await ev(`document.querySelectorAll('#chartHolder .drishti-line').length`)) === 3 &&
+    (await ev(`document.querySelectorAll('#chartHolder .chart-transit').length`)) >= 5);
+  await click("#transitOff");
+  await click('[data-style="south"]');
+  log("batch 2: South style keeps the selection's Drishti lines (signs 1,5,8)",
+    (await lineSigns()) === "1,5,8" &&
+    (await ev(`!!document.querySelector('#chartHolder .planet-tap[data-abbr="Sa"]')`)));
+  await click('[data-style="east"]');
+  log("batch 2: East style keeps the selection's Drishti lines (signs 1,5,8)",
+    (await lineSigns()) === "1,5,8");
+  await click('[data-style="north"]');
+  await ev(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
+  log("batch 2: Esc clears the selection and its lines",
+    (await ev(`document.querySelectorAll('#chartHolder .drishti-line').length`)) === 0 &&
+    (await ev(`document.getElementById('planetDetail').hidden`)));
+  // Dasha Tree + Jump to Date (fixed historical date → fixed chain).
+  await click('[data-rtab="dasha"]');
+  await waitFor("document.getElementById('jumpTodayChain').textContent.includes('Jupiter')", 30000, "today chain");
+  log("batch 2: Dasha Timeline opens with today's chain (Jupiter → Venus → …)",
+    (await ev(`document.getElementById('jumpTodayChain').textContent.includes('Venus')`)));
+  await ev(`(() => { const i = document.getElementById('jumpDate'); i.value = '2026-12-06'; i.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await click("#jumpBtn");
+  await waitFor("document.getElementById('jumpResult').textContent.includes('Rahu')", 30000, "jump result");
+  log("batch 2: Jump to 2026-12-06 resolves Jupiter → Venus → Rahu; MD/AD/PD all highlighted, MD open",
+    await ev(`(() => {
+      const r = document.getElementById('jumpResult').textContent;
+      const block = [...document.querySelectorAll('#dashaList details.md-block')].find((b) => b.classList.contains('jump-hl'));
+      return r.includes('Jupiter') && r.includes('Venus') && r.includes('Rahu') && !!block && block.open &&
+        !!block.querySelector('tr[data-ad-row].jump-hl') && !!block.querySelector('.pd-table tr.jump-hl');
+    })()`));
+  log("batch 2: the jump switched to Overview, where the tree lives",
+    (await ev(`document.querySelector('[data-rtab="overview"]').getAttribute('aria-selected')`)) === "true");
+  // Shodashvarga matrix.
+  await click('[data-rtab="yogas"]');
+  await waitFor("document.querySelectorAll('#vargaMatrix tbody tr').length === 10", 20000, "matrix rows");
+  log("batch 2: Shodashvarga matrix renders 10 rows × 9 varga columns + flags column",
+    (await ev(`document.querySelectorAll('#vargaMatrix thead th').length`)) === 11);
+  log("batch 2: matrix highlights — Moon + Sun Vargottama; Sun + Jupiter Pushkara; Sun Bhaga dot; Mars neither",
+    await ev(`(() => {
+      const cell = (n, f) => document.querySelector('#vargaMatrix tr[data-mx="' + n + '"] td[data-factor="' + f + '"]');
+      const mo = cell('Moon', 9), su = cell('Sun', 9), ju = cell('Jupiter', 9), ma = cell('Mars', 9);
+      return mo.classList.contains('mx-vargottama') && su.classList.contains('mx-vargottama') &&
+        su.classList.contains('mx-pushkara') && !!su.querySelector('.mx-bhaga-dot') &&
+        ju.classList.contains('mx-pushkara') && !ma.classList.contains('mx-pushkara') && !ma.classList.contains('mx-vargottama');
+    })()`));
+  log("batch 2: matrix container scrolls horizontally",
+    (await ev(`getComputedStyle(document.querySelector('.matrix-scroll')).overflowX`)) === "auto");
+
   log("zero page errors across the whole run", exceptions.length === 0, exceptions.slice(0, 2).join(" | "));
 } catch (e) {
   log("E2E harness exception", false, e.message);

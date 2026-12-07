@@ -1761,6 +1761,31 @@ details.md-block > summary .md-dates { white-space: nowrap; }
 .sens-reads { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: 0.9rem; }
 .sens-warn { min-height: 1.2em; margin: 0.3rem 0; }
 
+/* Batch 2: Drishti lines, dasha tree, jump highlight, varga matrix */
+.chart-svg .house-zone.asp-hl { fill: rgba(179, 38, 30, 0.13) !important; }
+.drishti-line { stroke-width: 1.6; stroke-dasharray: 5 4; opacity: 0.8; pointer-events: none; }
+.drishti-dot { opacity: 0.9; pointer-events: none; }
+.planet-detail .pc-asp { margin: 0.3rem 0; }
+.pd-toggle { background: none; border: 1px solid var(--line); border-radius: 999px; width: 1.35rem; height: 1.35rem; line-height: 1; cursor: pointer; color: var(--color-text); font-size: 0.8rem; padding: 0; vertical-align: middle; }
+.pd-toggle:hover { border-color: var(--color-accent); }
+tr.pd-row > td { background: var(--dusk); padding: 0.4rem 0.6rem 0.7rem; }
+tr.jump-hl > td, tr.jump-hl > th { background: rgba(200, 146, 27, 0.22) !important; }
+details.md-block.jump-hl { border-color: var(--marigold); box-shadow: 0 0 0 2px rgba(200, 146, 27, 0.35); }
+.matrix-scroll { overflow-x: auto; }
+.matrix-table th, .matrix-table td { text-align: center; white-space: nowrap; }
+.matrix-table th:first-child, .matrix-table td:first-child { text-align: left; }
+.matrix-table .mx-sub { display: block; font-weight: 400; font-size: 0.68rem; color: var(--mist); }
+.matrix-table td.mx-vargottama { background: rgba(47, 143, 107, 0.22); font-weight: 700; }
+.matrix-table td.mx-pushkara { background: rgba(200, 146, 27, 0.25); font-weight: 700; }
+.matrix-table td.mx-vargottama.mx-pushkara { background: linear-gradient(135deg, rgba(47, 143, 107, 0.30) 50%, rgba(200, 146, 27, 0.32) 50%); }
+.matrix-table .mx-bhaga-dot { color: var(--marigold); font-size: 0.6rem; margin-left: 0.15rem; }
+.matrix-table .mx-flags { text-align: left; white-space: normal; }
+.matrix-legend { font-size: 0.8rem; color: var(--mist); display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.matrix-legend .mx-key { display: inline-block; min-width: 1.4rem; text-align: center; border-radius: 0.3rem; padding: 0.05rem 0.25rem; font-size: 0.72rem; font-weight: 700; color: var(--color-text); }
+.matrix-legend .mx-key.mx-vargottama { background: rgba(47, 143, 107, 0.22); }
+.matrix-legend .mx-key.mx-pushkara { background: rgba(200, 146, 27, 0.25); }
+@media print { .pd-toggle { display: none !important; } tr.pd-row[hidden] { display: none !important; } }
+
 /* Item 16: print — no header/dock/nav/buttons leak; white ground */
 .print-only { display: none; }
 @media print {

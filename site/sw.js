@@ -9,7 +9,7 @@
 // cache on first fetch, so after the first load the whole site —
 // engine included — works fully offline.
 // Birth data is never sent anywhere by the app itself.
-const CACHE = "kundlived-v9-worker-themes";
+const CACHE = "kundlived-v10-batch2-depth";
 const SHELL = [
   "./",
   "./index.html",
@@ -20,10 +20,12 @@ const SHELL = [
   "./yogas.json",
   "./js/advanced.js",
   "./js/app.js",
+  "./js/aspects.js",
   "./js/charts.js",
   "./js/daily.js",
   "./js/dailyplus.js",
   "./js/dasha-notes.json",
+  "./js/dasha-tree.js",
   "./js/dashas.js",
   "./js/ephemeris-client.js",
   "./js/ephemeris-jobs.js",
@@ -47,6 +49,7 @@ const SHELL = [
   "./js/systems.js",
   "./js/threelenses.js",
   "./js/tz.js",
+  "./js/varga-matrix.js",
   "./js/varshaphal.js",
   "./js/visuals.js",
   "./js/yogas-eval.js",

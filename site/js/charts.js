@@ -40,6 +40,32 @@ function tapTargets(cx, cy, taps) {
   }).join("");
 }
 
+/* Batch 2: Drishti (aspect) lines for the tap-to-inspect selection.
+ * data.drishti = { abbr, fromSign, targets: [{ house, sign }] } is
+ * supplied by app.js (rules live in aspects.js); the renderers only
+ * draw. Lines run cell-centre to cell-centre under the glyphs, in a
+ * per-graha colour, dashed — visually separate from the green transit
+ * overlay glyphs. Target house zones carry the .asp-hl tint. */
+const DRISHTI_COLORS = {
+  As: "#b3261e", Su: "#d97706", Mo: "#64748b", Ma: "#dc2626", Me: "#059669",
+  Ju: "#ca8a04", Ve: "#db2777", Sa: "#4f46e5", Ra: "#7c3aed", Ke: "#92400e",
+};
+function drishtiLayer(style, data) {
+  const d = data.drishti;
+  if (!d || !d.targets || !d.targets.length) return "";
+  const center = (s) => style === "south" ? southCenter(s)
+    : style === "east" ? [EAST_CELLS[s].cx, EAST_CELLS[s].cy]
+    : NORTH_CENTERS[houseOf(data.lagnaSign, s)];
+  const [x1, y1] = center(d.fromSign);
+  const col = DRISHTI_COLORS[d.abbr] || "#b3261e";
+  return `<g class="drishti-layer" data-abbr="${d.abbr}">` + d.targets.map((t) => {
+    const [x2, y2] = center(t.sign);
+    return `<line class="drishti-line" data-from-sign="${d.fromSign}" data-to-sign="${t.sign}" data-to-house="${t.house}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:${col}"/><circle class="drishti-dot" cx="${x2}" cy="${y2}" r="3.2" style="fill:${col}"/>`;
+  }).join("") + "</g>";
+}
+const aspHl = (data, house) =>
+  data.drishti && data.drishti.targets.some((t) => t.house === house) ? " asp-hl" : "";
+
 /* ---------------- North Indian (diamond, house-fixed) ---------------- */
 const NORTH_CENTERS = [
   null,
@@ -66,8 +92,11 @@ const NORTH_POLYS = [
 export function renderNorth(data) {
   let svg = `<rect x="2" y="2" width="356" height="356" class="chart-line" stroke-width="1.5"/>`;
   for (let h = 1; h <= 12; h++) {
+    svg += `<polygon class="house-zone chart-house${h === 1 ? " asc-house" : ""}${aspHl(data, h)}" data-house="${h}" points="${NORTH_POLYS[h]}" stroke-width="1.2"/>`;
+  }
+  svg += drishtiLayer("north", data);
+  for (let h = 1; h <= 12; h++) {
     const sign = mod12(data.lagnaSign + h - 1);
-    svg += `<polygon class="house-zone chart-house${h === 1 ? " asc-house" : ""}" data-house="${h}" points="${NORTH_POLYS[h]}" stroke-width="1.2"/>`;
     const [cx, cy] = NORTH_CENTERS[h];
     svg += `<text x="${cx}" y="${cy - 14}" text-anchor="middle" font-size="11" class="svg-mist">${sign + 1}</text>`;
     svg += planetText(cx, cy + 4, data.occupants[sign] || []);
@@ -87,6 +116,11 @@ const SOUTH_COORDS = {
   8: [0, 3], 7: [1, 3], 6: [2, 3], 5: [3, 3],
 };
 
+function southCenter(s) {
+  const [col, row] = SOUTH_COORDS[s];
+  return [2 + col * 89 + 44.5, 2 + row * 89 + 44.5];
+}
+
 export function renderSouth(data) {
   const cell = 89;
   let svg = `<rect x="2" y="2" width="356" height="356" class="chart-line" stroke-width="1.5"/>`;
@@ -95,8 +129,15 @@ export function renderSouth(data) {
     const x = 2 + col * cell, y = 2 + row * cell;
     const house = houseOf(data.lagnaSign, s);
     const isAsc = s === data.lagnaSign;
-    svg += `<rect class="house-zone chart-house${isAsc ? " asc-house" : ""}" data-house="${house}" x="${x}" y="${y}" width="${cell}" height="${cell}" stroke-width="1.2"/>`;
+    svg += `<rect class="house-zone chart-house${isAsc ? " asc-house" : ""}${aspHl(data, house)}" data-house="${house}" x="${x}" y="${y}" width="${cell}" height="${cell}" stroke-width="1.2"/>`;
     if (isAsc) svg += `<line x1="${x}" y1="${y + 18}" x2="${x + 18}" y2="${y}" style="stroke:var(--chart-asc)" stroke-width="1.5"/>`;
+  }
+  svg += drishtiLayer("south", data);
+  for (let s = 0; s < 12; s++) {
+    const [col, row] = SOUTH_COORDS[s];
+    const x = 2 + col * cell, y = 2 + row * cell;
+    const house = houseOf(data.lagnaSign, s);
+    const isAsc = s === data.lagnaSign;
     svg += `<text x="${x + 7}" y="${y + 14}" font-size="10" class="svg-mist">${SIGN_SHORT[s]}</text>`;
     svg += `<text x="${x + cell - 7}" y="${y + 14}" text-anchor="end" font-size="9.5" class="svg-mist">H${house}</text>`;
     svg += planetText(x + cell / 2, y + 46, data.occupants[s] || [], 11);
@@ -141,9 +182,10 @@ export function renderEast(data) {
   for (const c of EAST_CELLS) {
     const house = houseOf(data.lagnaSign, c.s);
     const isAsc = c.s === data.lagnaSign;
-    svg += `<polygon class="house-zone chart-house${isAsc ? " asc-house" : ""}" data-house="${house}" points="${c.poly}" stroke="none"/>`;
+    svg += `<polygon class="house-zone chart-house${isAsc ? " asc-house" : ""}${aspHl(data, house)}" data-house="${house}" points="${c.poly}" stroke="none"/>`;
   }
   svg += EAST_LINES;
+  svg += drishtiLayer("east", data);
   for (const c of EAST_CELLS) {
     const isAsc = c.s === data.lagnaSign;
     svg += `<text x="${c.cx}" y="${c.cy - 12}" text-anchor="middle" font-size="9.5" class="${isAsc ? "chart-asc" : "svg-mist"}">${SIGN_SHORT[c.s]}</text>`;

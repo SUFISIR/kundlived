@@ -26,6 +26,9 @@ import { computeMidpoints, computeBNN, computeSynastry, computeComposite } from 
 import { doshaChecks, bhangaChecks, padaSyllable, PADA_SYLLABLES, combustInfo, yuddhaPairs, vargottamaGrahas, dignityOf, KARAKATVA } from "./features.js";
 import { tzOffsetMinutesFor } from "./tz.js";
 import { argala } from "./dashas.js";
+import { aspectedHouses, aspectOrdinals } from "./aspects.js";
+import { findActiveChain, findActivePeriod, localMidnightJd } from "./dasha-tree.js";
+import { buildMatrix, MATRIX_FACTORS } from "./varga-matrix.js";
 import { compareWithApi, auditNoteText } from "./reconcile.js";
 import { loadProfiles, getActiveId, setActiveId, getActiveProfile, upsertProfile, deleteProfile, renameProfile, newProfileId } from "./profiles.js";
 import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, HI } from "./i18n.js";
@@ -278,7 +281,7 @@ function fetchGeoSuggestions(q) {
 }
 
 // ---------- chart state ----------
-const state = { div: "D1", style: "north", node: "mean", ayanamsa: "lahiri", showSav: false, showTransits: false };
+const state = { div: "D1", style: "north", node: "mean", ayanamsa: "lahiri", showSav: false, showTransits: false, showAspects: true, selectedAbbr: null };
 let lastInput = null, lastChart = null, lastAdv = null, lastKp = null, lastMeta = null;
 // Batch 1 worker-job result bundles for the current chart (plain data
 // only; computed by ephemeris-jobs.js in the worker or in-page).
@@ -344,6 +347,24 @@ function renderMainChart() {
     for (const g of lastChart.grahas) push(d9 ? g.d9Sign : g.sign, g.abbr, g.name);
     data.taps = taps;
   }
+  // Batch 2: Drishti lines for the tap-to-inspect selection. Rules in
+  // aspects.js; counted by whole-sign houses from the DISPLAYED
+  // chart's Lagna (D1 or D9), drawn by charts.js in the graha's own
+  // colour, under the glyphs and distinct from the transit overlay.
+  if (state.selectedAbbr && state.selectedAbbr !== "As" && state.showAspects &&
+      (state.div === "D1" || state.div === "D9")) {
+    const d9 = state.div === "D9";
+    const g = lastChart.grahas.find((x) => x.abbr === state.selectedAbbr);
+    if (g) {
+      const lagSign = d9 ? lastChart.lagna.d9Sign : lastChart.lagna.sign;
+      const sign = d9 ? g.d9Sign : g.sign;
+      const house = ((sign - lagSign + 12) % 12) + 1;
+      data.drishti = {
+        abbr: g.abbr, fromSign: sign,
+        targets: aspectedHouses(g.name, house).map((h) => ({ house: h, sign: (lagSign + h - 1) % 12 })),
+      };
+    }
+  }
   // Item 15: live gochara overlay (same gocharToday source as the Daily page).
   const badgeEl = $("transitBadges");
   if (state.showTransits && lastInput) {
@@ -402,14 +423,25 @@ function renderMainChart() {
 // (position, nakshatra/pada, dignityOf) plus house lordships for this
 // chart's Lagna. One source of truth; this is only an interaction layer.
 const OWN_SIGNS_TAP = { Sun: [4], Moon: [3], Mars: [0, 7], Mercury: [2, 5], Jupiter: [8, 11], Venus: [1, 6], Saturn: [9, 10] };
+const ordinalEn = (n) => n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th");
 function closePlanetCard() {
   const el = $("planetDetail");
   if (el) { el.hidden = true; el.innerHTML = ""; }
-  document.querySelectorAll("#chartHolder .house-zone").forEach((z) => z.classList.remove("hl"));
+  if (state.selectedAbbr) {
+    state.selectedAbbr = null;
+    if (lastChart) renderMainChart(); // fresh zones: lines + highlights gone
+  } else {
+    document.querySelectorAll("#chartHolder .house-zone").forEach((z) => z.classList.remove("hl"));
+  }
 }
 function openPlanetCard(abbr) {
   const el = $("planetDetail");
   if (!el || !lastChart) return;
+  // Batch 2: record the selection and re-render so the Drishti lines
+  // for this graha are drawn (renderMainChart reads state); the card
+  // itself lives outside #chartHolder and survives the re-render.
+  state.selectedAbbr = abbr;
+  renderMainChart();
   const chart = lastChart;
   const d9 = state.div === "D9";
   const dig = dignityOf(chart);
@@ -427,6 +459,20 @@ function openPlanetCard(abbr) {
     house = ((sign - (d9 ? chart.lagna.d9Sign : chart.lagna.sign) + 12) % 12) + 1;
   }
   const gName = abbr === "As" ? null : chart.grahas.find((x) => x.abbr === abbr).name;
+  // Batch 2: the graha's Drishti, from the same aspects.js table the
+  // chart lines are drawn with; nodes carry the declared convention.
+  let aspHtml = "";
+  if (gName) {
+    const houses = aspectedHouses(gName, house);
+    const ords = aspectOrdinals(gName);
+    const parts = houses.map((h, i) => lang === "hi" ? `${ords[i]}वाँ भाव` : `${ordinalEn(ords[i])} → house ${h}`);
+    aspHtml = `<p class="pc-asp"><strong>${lang === "hi" ? "दृष्टि" : "Drishti (aspects)"}:</strong> ${parts.join(" · ")}</p>` +
+      ((gName === "Rahu" || gName === "Ketu")
+        ? `<p class="note-text">${lang === "hi"
+          ? "राहु–केतु यहाँ केवल 7वीं दृष्टि से दिखाए गए हैं — कुछ परम्पराएँ राहु को 5वीं और 9वीं दृष्टि भी देती हैं; उपयोग किया गया नियम यही है, मिलावट नहीं की गई।"
+          : "Rahu and Ketu are drawn with the 7th aspect only — some traditions also give Rahu the 5th and 9th; the convention used is this one, printed rather than mixed silently."}</p>`
+        : "");
+  }
   let lordHtml = "";
   if (gName && OWN_SIGNS_TAP[gName]) {
     const parts = OWN_SIGNS_TAP[gName].map((s) => `${signName(s)} (${lang === "hi" ? "भाव" : "house"} ${((s - chart.lagna.sign + 12) % 12) + 1})`);
@@ -438,6 +484,7 @@ function openPlanetCard(abbr) {
     `<p class="pc-pos">${signName(sign)} ${fmtDMS(degree)}${d9 ? " · D9" : ""} · ${lang === "hi" ? "भाव" : "House"} ${house}</p>` +
     `<p class="pc-nak">${nakName(nak)} · Pada ${pada}</p>` +
     (gName ? `<p class="pc-dig"><strong>${esc(dig[gName].label)}</strong> — ${esc(dig[gName].detail)}</p>` : `<p class="pc-dig">${lang === "hi" ? "लग्न एक बिंदु है — गरिमा लागू नहीं।" : "The rising point — not a graha, so no dignity applies."}</p>`) +
+    aspHtml +
     lordHtml;
   el.hidden = false;
   document.querySelectorAll("#chartHolder .house-zone").forEach((z) => z.classList.toggle("hl", Number(z.dataset.house) === house));
@@ -591,14 +638,69 @@ document.addEventListener("click", (e) => {
   btn.setAttribute("aria-expanded", String(open));
 });
 
+// ---------- Batch 2: Dasha Tree (MD → AD → PD) + Jump to Date ------
+// Pratyantar rows come from the Batch-1 COMPUTE_PRATYANTARS job, one
+// call per Antardasha, cached per chart so re-expanding a row (or a
+// Jump landing on an already-open row) never recomputes. The current
+// Antardasha's row auto-expands, as the old current-only slot did.
+const pdPromiseCache = new Map();
+function pdRowsFor(chart, md, ad) {
+  const key = `${chart.jdUt}|${md.lord}|${ad.lord}|${ad.startJd}`;
+  if (!pdPromiseCache.has(key)) {
+    pdPromiseCache.set(key,
+      ephem.call("COMPUTE_PRATYANTARS", { ad, tzOffsetMinutes: chart.input.tzOffsetMinutes })
+        .then(({ rows }) => rows)
+        .catch(() => null));
+  }
+  return pdPromiseCache.get(key);
+}
+function pdTableHtml(rows, mdLord, adLord, highlightJd = null) {
+  return `<table class="pd-table"><tbody>` + rows.map((p) => {
+    const hl = highlightJd !== null && highlightJd >= p.startJd && highlightJd < p.endJd;
+    const cls = [p.isCurrent ? "current" : "", hl ? "jump-hl" : ""].filter(Boolean).join(" ");
+    return `<tr${cls ? ` class="${cls}"` : ""}><td>${mdLord} – ${adLord} – ${p.lord}${p.isCurrent ? " ● running now" : ""}</td><td>${fmtDate(p.startDate)}</td><td>${fmtDate(p.endDate)}</td></tr>`;
+  }).join("") + `</tbody></table>`;
+}
+async function fillPdRow(chart, md, ad, slotEl, highlightJd = null) {
+  const rows = await pdRowsFor(chart, md, ad);
+  if (!rows || !slotEl.isConnected || lastChart !== chart) return null;
+  slotEl.innerHTML = `<p class="note-text">${lang === "hi" ? "प्रत्यन्तर्दशा (तीसरा स्तर):" : "Pratyantardasha (third level):"}</p>` +
+    pdTableHtml(rows, md.lord, ad.lord, highlightJd);
+  return rows;
+}
+function expandPdRow(chart, mdIdx, adIdx, { highlightJd = null } = {}) {
+  const blocks = $("dashaList").querySelectorAll("details.md-block");
+  const block = blocks[mdIdx];
+  if (!block) return Promise.resolve(null);
+  block.open = true;
+  const md = chart.vimshottari.mahadashas[mdIdx];
+  const ad = md.antardashas[adIdx];
+  const pdRow = block.querySelector(`tr[data-pd-row="${adIdx}"]`);
+  const toggle = block.querySelector(`.pd-toggle[data-ad="${adIdx}"]`);
+  if (pdRow) pdRow.hidden = false;
+  if (toggle) { toggle.setAttribute("aria-expanded", "true"); toggle.textContent = "▾"; }
+  const slot = pdRow ? pdRow.querySelector(".pd-slot") : null;
+  return slot ? fillPdRow(chart, md, ad, slot, highlightJd) : Promise.resolve(null);
+}
+function fillTodayChain(chart, md, ad, pdRows) {
+  const el = $("jumpTodayChain");
+  if (!el) return;
+  const pd = pdRows ? pdRows.find((p) => p.isCurrent) : null;
+  const todayIso = new Date().toISOString().slice(0, 10);
+  el.innerHTML = `<strong>${lang === "hi" ? "आज" : "Today"} (${fmtDate(todayIso)}):</strong> ` +
+    `${planetName(md.lord)} → ${planetName(ad.lord)}${pd ? ` → ${planetName(pd.lord)}` : ""}` +
+    (pd ? ` <span class="note-text">(${lang === "hi" ? "प्रत्यन्तर समाप्ति" : "Pratyantar ends"} ${fmtDate(pd.endDate)})</span>` : "");
+}
+
 function renderDasha(chart) {
   const curMd = chart.vimshottari.mahadashas.find((m) => m.isCurrent);
   const curAd = curMd?.antardashas.find((a) => a.isCurrent);
   $("dashaCurrent").textContent = curMd ? `Running now: ${curMd.lord} – ${curAd ? curAd.lord : ""} (till ${fmtDate(curMd.endDate)})` : "";
   $("dashaNote").textContent = curMd ? (dashaNotes[curMd.lord] || "") : "";
-  $("dashaList").innerHTML = chart.vimshottari.mahadashas.map((md) => {
-    const ads = md.antardashas.map((ad) =>
-      `<tr${ad.isCurrent ? ' class="current"' : ""}><td>${md.lord} – ${ad.lord}${ad.isCurrent ? " ●" : ""}</td><td>${fmtDate(ad.startDate)}</td><td>${fmtDate(ad.endDate)}</td></tr>`
+  $("dashaList").innerHTML = chart.vimshottari.mahadashas.map((md, mi) => {
+    const ads = md.antardashas.map((ad, ai) =>
+      `<tr${ad.isCurrent ? ' class="current"' : ""} data-ad-row="${ai}"><td><button type="button" class="pd-toggle" data-md="${mi}" data-ad="${ai}" aria-expanded="false" aria-label="Pratyantardashas of ${md.lord} – ${ad.lord}">▸</button> ${md.lord} – ${ad.lord}${ad.isCurrent ? " ●" : ""}</td><td>${fmtDate(ad.startDate)}</td><td>${fmtDate(ad.endDate)}</td></tr>` +
+      `<tr class="pd-row" data-pd-row="${ai}" hidden><td colspan="3"><div class="pd-slot"></div></td></tr>`
     ).join("");
     const nowJd = Date.now() / 86400000 + 2440587.5;
     const pct = md.isCurrent ? Math.min(100, Math.max(0, ((nowJd - md.startJd) / (md.endJd - md.startJd)) * 100)) : 0;
@@ -607,29 +709,63 @@ function renderDasha(chart) {
       ${md.isCurrent ? `<div class="progress" role="img" aria-label="Mahadasha progress ${pct.toFixed(0)} percent"><i style="width:${pct.toFixed(1)}%"></i></div>` : ""}
       <p class="note-text md-note">${dashaSignification(chart, md.lord)}</p>
       <div class="ad-wrap"><table class="kv-table"><thead><tr><th>Antardasha</th><th>From</th><th>To</th></tr></thead><tbody>${ads}</tbody></table></div>
-      <div class="pd-slot"></div>
     </details>`;
   }).join("");
-  // Fill pratyantar slot for the current MD block
+  // The running Antardasha's Pratyantar row opens by default, and its
+  // rows also fill the Jump panel's "today" chain.
   if (curMd && curAd) {
-    const blocks = $("dashaList").querySelectorAll("details.md-block");
-    const idx = chart.vimshottari.mahadashas.indexOf(curMd);
-    const slot = blocks[idx]?.querySelector(".pd-slot");
-    if (slot) {
-      // Batch 1: pratyantars come from the COMPUTE_PRATYANTARS job and
-      // fill the slot when they land (same rows, same order).
-      const chartRef = chart, mdLord = curMd.lord, adLord = curAd.lord;
-      ephem.call("COMPUTE_PRATYANTARS", { ad: curAd, tzOffsetMinutes: chart.input.tzOffsetMinutes })
-        .then(({ rows: pds }) => {
-          if (lastChart !== chartRef || !slot.isConnected) return;
-          slot.innerHTML = `<div class="ad-wrap"><p class="note-text">Pratyantardasha (third level) inside the running Antardasha:</p><table class="pd-table"><tbody>` +
-            pds.map((p) => `<tr${p.isCurrent ? ' class="current"' : ""}><td>${mdLord} – ${adLord} – ${p.lord}${p.isCurrent ? " ● running now" : ""}</td><td>${fmtDate(p.startDate)}</td><td>${fmtDate(p.endDate)}</td></tr>`).join("") +
-            `</tbody></table></div>`;
-        })
-        .catch(() => { /* slot stays empty, as on any compute failure before */ });
-    }
+    const mdIdx = chart.vimshottari.mahadashas.indexOf(curMd);
+    const adIdx = curMd.antardashas.indexOf(curAd);
+    expandPdRow(chart, mdIdx, adIdx).then((rows) => { if (rows) fillTodayChain(chart, curMd, curAd, rows); });
   }
+  const jdInput = $("jumpDate");
+  if (jdInput && !jdInput.dataset.touched) jdInput.value = new Date().toISOString().slice(0, 10);
 }
+
+// PD row toggles: one delegated listener (the list re-renders whole).
+$("dashaList")?.addEventListener("click", (e) => {
+  const t = e.target.closest?.(".pd-toggle");
+  if (!t || !lastChart) return;
+  const mdIdx = Number(t.dataset.md), adIdx = Number(t.dataset.ad);
+  const block = $("dashaList").querySelectorAll("details.md-block")[mdIdx];
+  const pdRow = block ? block.querySelector(`tr[data-pd-row="${adIdx}"]`) : null;
+  if (!pdRow) return;
+  if (pdRow.hidden) expandPdRow(lastChart, mdIdx, adIdx);
+  else { pdRow.hidden = true; t.setAttribute("aria-expanded", "false"); t.textContent = "▸"; }
+});
+
+// Jump to Date: resolve the active MD → AD → PD for the picked date
+// (read as the start of that day in the chart's timezone), open the
+// tree on it and highlight all three levels.
+$("jumpDate")?.addEventListener("change", (e) => { e.target.dataset.touched = "1"; });
+$("jumpBtn")?.addEventListener("click", async () => {
+  const res = $("jumpResult");
+  if (!lastChart || !res) return;
+  const v = $("jumpDate").value;
+  if (!v) { res.textContent = lang === "hi" ? "पहले तारीख़ चुनें।" : "Pick a date first."; return; }
+  const jd = localMidnightJd(v, lastChart.input.tzOffsetMinutes);
+  const chain = findActiveChain(lastChart.vimshottari.mahadashas, jd);
+  if (!chain) {
+    res.textContent = lang === "hi"
+      ? "यह तारीख़ गणना की गई विम्शोत्तरी अवधि (120 वर्ष) से बाहर है।"
+      : "That date is outside the computed Vimshottari span (120 years from the dasha start).";
+    return;
+  }
+  document.querySelectorAll("#dashaList .jump-hl").forEach((el) => el.classList.remove("jump-hl"));
+  const mdIdx = lastChart.vimshottari.mahadashas.indexOf(chain.md);
+  const adIdx = chain.md.antardashas.indexOf(chain.ad);
+  setResultTab("overview");
+  const rows = await expandPdRow(lastChart, mdIdx, adIdx, { highlightJd: jd });
+  const pd = rows ? findActivePeriod(rows, jd) : null;
+  const block = $("dashaList").querySelectorAll("details.md-block")[mdIdx];
+  if (block) {
+    block.classList.add("jump-hl");
+    block.querySelector(`tr[data-ad-row="${adIdx}"]`)?.classList.add("jump-hl");
+  }
+  res.innerHTML = `<strong>${fmtDate(v)}:</strong> ${planetName(chain.md.lord)} → ${planetName(chain.ad.lord)}${pd ? ` → ${planetName(pd.lord)}` : ""}` +
+    ` <span class="note-text">(${planetName(chain.md.lord)} ${fmtDate(chain.md.startDate)} – ${fmtDate(chain.md.endDate)})</span>`;
+  if (block) block.scrollIntoView({ behavior: "smooth", block: "start" });
+});
 
 
 // Item 9: auditable yoga rules (yogas.json) — loaded once, evaluated by the
@@ -707,6 +843,31 @@ function renderAdvanced(chart, adv) {
   }
   $("chalitTable").innerHTML = ct + "</tbody>" +
     `<p class="note-text">Cusps: ` + adv.bhavaChalit.houses.map((h) => `B${h.house} ${signName(h.rasi)} ${fmtDMS(h.cusp % 30)}`).join(" · ") + `</p>`;
+
+  // Batch 2: Shodashvarga strength matrix — cells from the SAME
+  // vargasFull map the explorer above renders (one source of truth);
+  // highlights are pure functions of the D1 longitude (varga-matrix.js).
+  const mxTable = $("vargaMatrix");
+  if (mxTable) {
+    const rows = buildMatrix(chart, adv);
+    const head = `<thead><tr><th>Graha</th>${MATRIX_FACTORS.map((f) => `<th>D${f}<span class="mx-sub">${VARGA_NAMES[f]}</span></th>`).join("")}<th>${lang === "hi" ? "विशेष" : "Flags"}</th></tr></thead>`;
+    const body = rows.map((r) => {
+      const cells = MATRIX_FACTORS.map((f) => {
+        const cls = ["mx-cell"];
+        if (r.vargottama && (f === 1 || f === 9)) cls.push("mx-vargottama");
+        if (r.pushkaraNavamsa && f === 9) cls.push("mx-pushkara");
+        const dot = r.pushkaraBhaga && f === 9 ? `<sup class="mx-bhaga-dot" title="Pushkara Bhaga">●</sup>` : "";
+        return `<td class="${cls.join(" ")}" data-factor="${f}">${SIGN_SHORT[r.cells[f]]}${dot}</td>`;
+      }).join("");
+      const flags = [
+        r.vargottama ? `<span class="tag tag-exalt">Vargottama</span>` : "",
+        r.pushkaraNavamsa ? `<span class="tag">Pushkara</span>` : "",
+        r.pushkaraBhaga ? `<span class="tag">Pushkara Bhaga</span>` : "",
+      ].filter(Boolean).join(" ");
+      return `<tr data-mx="${esc(r.name)}"><th scope="row">${r.name === "Lagna" ? (lang === "hi" ? "लग्न" : "Lagna") : planetName(r.name)}</th>${cells}<td class="mx-flags">${flags || "—"}</td></tr>`;
+    }).join("");
+    mxTable.innerHTML = head + `<tbody>${body}</tbody>`;
+  }
 
   renderSystems(chart);
   renderDashas(chart, adv);
@@ -1977,6 +2138,10 @@ $("savOff").addEventListener("click", () => { state.showSav = false; $("savOff")
 // Item 15: live transit overlay toggle.
 $("transitOn")?.addEventListener("click", () => { state.showTransits = true; $("transitOn").setAttribute("aria-pressed", "true"); $("transitOff").setAttribute("aria-pressed", "false"); renderMainChart(); });
 $("transitOff")?.addEventListener("click", () => { state.showTransits = false; $("transitOff").setAttribute("aria-pressed", "true"); $("transitOn").setAttribute("aria-pressed", "false"); renderMainChart(); });
+// Batch 2: Drishti lines toggle — hides/shows the aspect lines for
+// the current tap-to-inspect selection; the detail card stays.
+$("aspectOn")?.addEventListener("click", () => { state.showAspects = true; $("aspectOn").setAttribute("aria-pressed", "true"); $("aspectOff").setAttribute("aria-pressed", "false"); renderMainChart(); });
+$("aspectOff")?.addEventListener("click", () => { state.showAspects = false; $("aspectOff").setAttribute("aria-pressed", "true"); $("aspectOn").setAttribute("aria-pressed", "false"); renderMainChart(); });
 // Item 14: convention switcher in the chart toolbar — one state, two
 // controls. Changing either the toolbar select or the form control
 // recalculates and re-renders everything (chart, tables, receipt) in place.
@@ -2663,7 +2828,7 @@ window.addEventListener("hashchange", () => {
 // "kp" and "more" remain as lens-only groups (Tradition Lens, below).
 const RTAB_GROUPS = {
   overview: () => [document.querySelector("#result .panchang-strip"), $("plainSection"), document.querySelector("#result .workspace-grid"), $("planetCardsSection")],
-  dasha: () => [$("dashaPackSection"), $("varshaphalSection"), $("phaseASection")],
+  dasha: () => [$("jumpSection"), $("dashaPackSection"), $("varshaphalSection"), $("phaseASection")],
   yogas: () => [$("advancedSection"), $("doshaSection"), $("sadesatiSection"), $("remediesSection"), $("babySection"), $("midpointsSection"), $("lifeWeatherSection"), $("deepSection"), $("jaiminiSection")],
   audit: () => [$("sensitivitySection"), $("compareSection")],
   kp: () => [$("sensitivitySection"), $("kpSection"), $("compareSection")],
