@@ -1,0 +1,96 @@
+/* KundliVed design tokens — Phase L (Folio Pods).
+   Three layers, Style Dictionary pattern (Apache-2.0 tooling,
+   build-time only; this file is hand-maintained, no build step):
+     Layer 1 PRIMITIVE — the raw Parchment & Kumkum scales.
+     Layer 2 SEMANTIC  — aliases onto the live theme variables in
+                         kundlived-theme.css, so light/dark keep
+                         working exactly as before.
+     Layer 3 COMPONENT — pod / rail / table / receipt tokens that the
+                         layout is built from. New surfaces (Phase B/C
+                         pages) must consume Layer 3, never raw hex.
+   The identity is unchanged: Parchment & Kumkum evolves, it is not
+   replaced. */
+
+/* ---------- Layer 1: primitives ---------- */
+:root {
+  --p-parchment-50: #FFFDF6;
+  --p-parchment-100: #FBF5E6;
+  --p-parchment-200: #F6E7BF;
+  --p-parchment-300: #F3E9D0;
+  --p-parchment-400: #E4D6B4;
+  --p-parchment-500: #C9BBA6;
+  --p-kumkum-300: #EC766D;
+  --p-kumkum-400: #E0594F;
+  --p-kumkum-500: #B3261E;
+  --p-kumkum-600: #8F1D17;
+  --p-marigold-300: #E8C16A;
+  --p-marigold-400: #E3B04B;
+  --p-marigold-500: #C8921B;
+  --p-marigold-600: #7D550A;
+  --p-ink-900: #2A1B16;
+  --p-ink-700: #4A3A30;
+  --p-ink-500: #6B5848;
+  --p-ink-300: #BBA791;
+  --p-space-1: 0.25rem;
+  --p-space-2: 0.5rem;
+  --p-space-3: 0.75rem;
+  --p-space-4: 1rem;
+  --p-space-5: 1.5rem;
+  --p-space-6: 2rem;
+  --p-radius-s: 6px;
+  --p-radius-m: 10px;
+  --p-radius-l: 14px;
+}
+
+/* ---------- Layer 2: semantic aliases (theme-driven) ---------- */
+:root {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-gold: var(--gold);
+  --color-focus: var(--focus);
+}
+
+/* ---------- Layer 3: components ---------- */
+:root {
+  /* Folio pods: every result section is a pod — same surface, border,
+     radius and head treatment from the chart pod to the deepest table. */
+  --pod-bg: var(--color-surface);
+  --pod-border: var(--color-border);
+  --pod-radius: var(--p-radius-l);
+  --pod-pad: var(--p-space-5);
+  --pod-gap: var(--p-space-5);
+  --pod-head-ink: var(--color-text);
+  --pod-kicker: var(--p-marigold-600);
+  /* Sticky summary rail (Option A) */
+  --rail-bg: var(--color-surface);
+  --rail-border: var(--color-border);
+  --rail-radius: var(--p-radius-l);
+  --rail-label: var(--color-muted);
+  /* Tables */
+  --table-head-bg: var(--color-surface-2);
+  --table-row-line: var(--color-border);
+  /* Chart receipt */
+  --receipt-bg: var(--color-surface-2);
+  --receipt-border: var(--color-border);
+  --receipt-ink: var(--color-text);
+  /* Grouped tools menu */
+  --menu-bg: var(--color-surface);
+  --menu-border: var(--color-border);
+  --menu-shadow: 0 12px 32px rgb(42 27 22 / 0.18);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --pod-kicker: var(--p-marigold-400);
+    --menu-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+  }
+}
+:root[data-theme="dark"] {
+  --pod-kicker: var(--p-marigold-400);
+  --menu-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+}

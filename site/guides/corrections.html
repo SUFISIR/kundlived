@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corrections Log — Every Fix, In Public — KundliVed</title>
+  <meta name="description" content="KundliVed's public corrections log: every confirmed calculation error, with before/after values, the cause, and the automated test that now guards against it. Report a wrong number and it lands here.">
+  <link rel="canonical" href="https://kundlived.pages.dev/guides/corrections.html">
+  <link rel="icon" href="../icons/icon-192.png" type="image/png">
+  <style>
+    :root { --bg:#FBF5E6; --surface:#FFFDF6; --ink:#2A1B16; --muted:#6B5848; --accent:#B3261E; --gold:#C8921B; --border:#E3D5B8; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Source Sans 3", system-ui, sans-serif; line-height:1.65; }
+    .wrap { max-width:44rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+    .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+    .logo b { color:var(--accent); }
+    nav a { color:var(--accent); font-weight:600; text-decoration:none; }
+    h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.1rem; line-height:1.2; margin:.2rem 0 .6rem; }
+    h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.45rem; margin:1.8rem 0 .4rem; }
+    .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+    .muted { color:var(--muted); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:.7rem; padding:1rem 1.2rem; margin:1.4rem 0; }
+    .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+    .fix { background:var(--surface); border:1px solid var(--border); border-radius:.7rem; padding:1rem 1.2rem; margin:1.2rem 0; }
+    .fix h2 { margin-top:0; font-size:1.3rem; }
+    .fix dl { display:grid; grid-template-columns:auto 1fr; gap:.2rem .9rem; margin:.6rem 0; }
+    .fix dt { font-weight:700; }
+    .fix dd { margin:0; }
+    footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+    footer a, .card a, p a, .fix a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="../index.html">Kundli<b>Ved</b></a>
+      <nav><a href="../index.html#top">Open the calculator →</a></nav>
+    </header>
+
+    <p class="kicker">Corrections Log</p>
+    <h1>Every fix, in public</h1>
+    <p class="muted">An accuracy claim is only worth making if the failures are published too. Every confirmed calculation error in KundliVed gets an entry here: what was wrong, the before/after values, the cause, and the automated test that now guards against the same error returning. Found a wrong number? <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report it</a> — reports need no account data beyond what you choose to type, and nothing about your chart is collected by this site.</p>
+
+    <div class="fix">
+      <h2>1 · Birth seconds were dropped from the Julian Day conversion</h2>
+      <dl>
+        <dt>Found</dt><dd>6 Dec 2026 — by our own golden benchmark, before launch</dd>
+        <dt>Before</dt><dd>Birth times with non-zero seconds were silently truncated to the minute. Error: up to ~0.25° of Lagna (the Lagna moves ~1° in 4 minutes), smaller for the planets, worst for the Moon's nakshatra-pada near a boundary.</dd>
+        <dt>After</dt><dd>Seconds flow through the whole calculation; sunrise/sunset-exact benchmark cases (which have fractional-minute times) now pin the behaviour.</dd>
+        <dt>Guard</dt><dd>The 103-chart benchmark (Method page) includes second-precision cases, and CI fails if any case drifts beyond 0.02°.</dd>
+      </dl>
+    </div>
+
+    <div class="fix">
+      <h2>2 · Cloud cross-check cried wolf on True Chitra charts</h2>
+      <dl>
+        <dt>Found</dt><dd>6 Dec 2026 — external review, verified by us before fixing</dd>
+        <dt>Before</dt><dd>The server cross-check did not implement the True Chitra ayanamsa, so a correct True Chitra chart was flagged with a false ~0.011° "difference" warning.</dd>
+        <dt>After</dt><dd>True Chitra is computed identically on both sides (API 23.7953° vs on-device Lahiri-family values verified in the API suite); the warning now means a real difference.</dd>
+        <dt>Guard</dt><dd>The API verification suite (18 checks) covers all four ayanamsa modes.</dd>
+      </dl>
+    </div>
+
+    <div class="fix">
+      <h2>3 · Cross-check ignored a manually chosen timezone</h2>
+      <dl>
+        <dt>Found</dt><dd>6 Dec 2026 — external review, verified by us before fixing</dd>
+        <dt>Before</dt><dd>With a manually selected UTC offset, the cloud cross-check silently fell back to Asia/Kolkata, so it compared a different instant than the chart on screen.</dd>
+        <dt>After</dt><dd>The chosen offset is sent with the check (<code>tzOffsetMinutes</code>); a manual +330 reproduces the IANA result exactly.</dd>
+        <dt>Guard</dt><dd>API suite cases for manual offsets, including a −300 (Toronto) case.</dd>
+      </dl>
+    </div>
+
+    <div class="fix">
+      <h2>4 · A slow cross-check answer could overwrite a newer chart's verdict</h2>
+      <dl>
+        <dt>Found</dt><dd>6 Dec 2026 — external review, verified by us before fixing</dd>
+        <dt>Before</dt><dd>The cross-check had no cancellation: generate two charts quickly and the first chart's audit note could land on the second chart.</dd>
+        <dt>After</dt><dd>Each check aborts the previous one (AbortController) and the note carries a pending state until its own answer arrives.</dd>
+        <dt>Guard</dt><dd>Browser e2e covers the audit-note states (matched / unavailable / real difference).</dd>
+      </dl>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">What counts as a correction</h2>
+      <p>Calculation errors and wrong printed values — things a user could act on. Purely visual fixes (like the place-dropdown contrast repair of 6 Dec 2026) are in the repository's commit history but are not listed here; this log stays about numbers. Method and programme: <a href="accuracy.html">How every number is verified</a>.</p>
+      <a class="cta" href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report a wrong number →</a>
+    </div>
+
+    <h2 lang="hi">हिंदी में सारांश</h2>
+    <p lang="hi">इस सूची में KundliVed की हर पुष्ट गणना-त्रुटि प्रकाशित होती है — पहले क्या था, अब क्या है, कारण क्या था, और कौन-सी स्वचालित जाँच अब उसकी रखवाली करती है। अब तक चार सुधार दर्ज हैं: जन्म-सेकंड का छूटना (लग्न में ~0.25° तक की त्रुटि), True Chitra पर गलत चेतावनी, मैन्युअल समय-क्षेत्र की अनदेखी, और धीमी cross-check प्रतिक्रिया का पुराने चार्ट पर लिख जाना। कोई संख्या गलत लगे तो ऊपर के लिंक से रिपोर्ट करें।</p>
+
+    <footer>
+      <p>More guides: <a href="how-to-read-your-chart.html">How to read your chart in 5 steps</a> · <a href="what-is-sade-sati.html">What is Sade Sati?</a> · <a href="why-numbers-differ.html">Why do other sites show different numbers?</a> · <a href="accuracy.html">Accuracy — how we verify</a></p>
+      <p>KundliVed is open source under AGPL-3.0 — every fix above is also a commit in the public repository.</p>
+    </footer>
+  </div>
+</body>
+</html>

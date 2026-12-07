@@ -5,11 +5,12 @@
 // cache on first fetch, so after the first load the whole site —
 // engine included — works fully offline.
 // Birth data is never sent anywhere by the app itself.
-const CACHE = "kundlived-v6-gemini-fixes";
+const CACHE = "kundlived-v7-phase0-pods";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./css/tokens.css",
   "./css/styles.css",
   "./kundlived-theme.css",
   "./js/app.js",

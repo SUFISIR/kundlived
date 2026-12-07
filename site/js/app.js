@@ -801,7 +801,16 @@ function buildCompareForm(chart) {
 }
 
 // ---------- main compute flow ----------
-async function computeFromForm(fromSample = false) {
+// Scroll preference for the render this compute produces. The on-load
+// profile restore sets it false (a returning visitor's chart is simply
+// there again — the page must not yank itself to the result); explicit
+// generations (Generate, Load sample, profile pick) scroll as before.
+// Set at every compute entry, consumed by renderAll, so an aborted
+// compute can never leak the preference into the next one.
+let pendingResultScroll = true;
+
+async function computeFromForm(fromSample = false, opts = {}) {
+  pendingResultScroll = opts.scroll !== false;
   const status = $("formStatus");
   const dateVal = $("dobInput").value;
   const timeVal = $("unsureCheck").checked ? "12:00" : $("tobInput").value;
@@ -1292,7 +1301,7 @@ function restoreActiveProfile() {
   const p = getActiveProfile(profileStore);
   if (!p) return;
   fillFormFromProfile(p);
-  computeFromForm();
+  computeFromForm(false, { scroll: false });
 }
 
 {
@@ -1365,6 +1374,73 @@ function restoreActiveProfile() {
   paintProfileSelects();
 }
 
+// Chart Receipt (Phase 0.1): the exact engine, ephemeris basis and
+// conventions behind THIS chart, verified against the shipped files —
+// Swiss Ephemeris 2.10.03 (runtime swe.version()), whose compressed
+// data bundle ships sepl_18/semo_18/seas_18, the DE431-based files.
+// Printed on the folio, repeated in the print footer and in Copy Data,
+// so the chart can be reproduced in any other software.
+const EPH_BASIS = "JPL DE431 — Swiss compressed files (sepl_18 / semo_18, 1800–2399; Swiss Moshier fallback outside that range)";
+function sweVersion() {
+  try { return lastEngineRef?.swe?.version?.() || "2.10.03"; } catch { return "2.10.03"; }
+}
+function receiptLines(chart, meta) {
+  const ver = sweVersion();
+  let dtSecs = null;
+  try { dtSecs = lastEngineRef.swe.deltat(chart.jdUt) * 86400; } catch { /* receipt stays complete without it */ }
+  const iana = typeof selectedIanaTz !== "undefined" ? selectedIanaTz : null;
+  return {
+    engine: `Swiss Ephemeris ${ver} (swisseph-wasm 0.1.0), running in your browser`,
+    basis: EPH_BASIS,
+    ayanamsa: `${chart.settings.ayanamsaName} · ${fmtDMS(chart.ayanamsa)}`,
+    nodes: chart.settings.nodeConvention,
+    houses: "Whole Sign (Rashi = Bhava)",
+    deltaT: `Swiss Ephemeris built-in model (Stephenson / Morrison / Hohenkerk)${dtSecs !== null ? ` · ΔT at this birth: ${dtSecs.toFixed(1)} s` : ""}`,
+    tz: iana
+      ? `${iana} · applied offset ${fmtTz(meta.tz)} · IANA tzdb via your browser's Intl/ICU`
+      : `Manual offset ${fmtTz(meta.tz)} (no IANA zone selected)`,
+    place: `${meta.placeStr} · ${meta.lat.toFixed(4)}°, ${meta.lon.toFixed(4)}°`,
+    jd: chart.jdUt.toFixed(5),
+  };
+}
+function fillReceipt(chart, meta) {
+  const r = receiptLines(chart, meta);
+  $("rcEngine").textContent = r.engine;
+  $("rcBasis").textContent = r.basis;
+  $("rcAyanamsa").textContent = r.ayanamsa;
+  $("rcNodes").textContent = r.nodes;
+  $("rcHouses").textContent = r.houses;
+  $("rcDeltaT").textContent = r.deltaT;
+  $("rcTz").textContent = r.tz;
+  $("rcPlace").textContent = r.place;
+  $("rcJd").textContent = r.jd;
+  $("printFooter").textContent =
+    `KundliVed · ${meta.name ? meta.name + " · " : ""}${meta.dateStr} ${meta.timeStr} · ${meta.placeStr} · Swiss Ephemeris ${sweVersion()} (DE431) · ${r.ayanamsa} · ${r.nodes} · Whole Sign · JD ${r.jd} · kundlived.pages.dev`;
+}
+
+// Summary rail (Phase L, Option A): the whole kundli in a few rows.
+function fillRail(chart) {
+  const moon = chart.grahas.find((g) => g.name === "Moon");
+  $("railLagna").textContent = `${signName(chart.lagna.sign)} ${fmtDMS(chart.lagna.degree)}`;
+  $("railMoon").textContent = `${signName(moon.sign)} ${fmtDMS(moon.degree)}`;
+  $("railNak").textContent = `${nakName(moon.nakshatra.index)} · Pada ${moon.nakshatra.pada}`;
+  $("railTithi").textContent = `${chart.panchanga.tithi.paksha} ${chart.panchanga.tithi.name} · ${chart.panchanga.vara.name.split(" ")[0]}`;
+  $("railYoga").textContent = chart.panchanga.yoga.name;
+  $("railKarana").textContent = chart.panchanga.karana.name;
+  const cur = chart.vimshottari.mahadashas.find((x) => x.isCurrent);
+  const ad = cur?.antardashas.find((x) => x.isCurrent);
+  $("railMD").textContent = cur ? `${planetName(cur.lord)} · till ${fmtDate(cur.endDate)}` : "—";
+  $("railAD").textContent = ad ? `${planetName(ad.lord)} · till ${fmtDate(ad.endDate)}` : "—";
+  $("railAyanamsa").textContent = `${chart.settings.ayanamsaName} ${fmtDMS(chart.ayanamsa)}`;
+  $("railNodes").textContent = chart.settings.nodeConvention;
+  try {
+    const ss = sadeSati(lastEngineRef, moon.sign);
+    $("railSade").textContent = ss.current
+      ? ss.current.phase.split(" (")[0]
+      : (lang === "hi" ? "अभी नहीं चल रही" : "Not running now");
+  } catch { $("railSade").textContent = "—"; }
+}
+
 function renderAll(chart) {
   if (currentView !== "calculator") setView("calculator", { scroll: false });
   setResultTab("core");
@@ -1384,6 +1460,8 @@ function renderAll(chart) {
   $("colAyanamsa").textContent = `${chart.settings.ayanamsaName} · ${fmtDMS(chart.ayanamsa)}`;
   $("nodeTxt").textContent = chart.settings.nodeConvention;
   $("colHouse").textContent = "Whole Sign (Rashi = Bhava)";
+  fillReceipt(chart, meta);
+  fillRail(chart);
   $("orreryCaption").textContent = `Sidereal Geocentric Frame · ${chart.settings.ayanamsaName} Ayanamsa`;
   // Boundary alert (grahas AND the Lagna — a Lagna within 1° of an edge
   // is the most time-sensitive point in the chart)
@@ -1410,7 +1488,8 @@ function renderAll(chart) {
   renderSensitivity(lastEngineRef, lastInput);
   renderKP(lastKp);
   buildCompareForm(chart);
-  $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (pendingResultScroll) $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  pendingResultScroll = true;
 }
 
 // Cloud cross-check (async, background; never blocks the on-device result).
@@ -1498,6 +1577,15 @@ function summaryText() {
     `Born: ${m.dateStr} ${m.timeStr} · ${m.placeStr} (${m.lat.toFixed(4)}, ${m.lon.toFixed(4)} · ${fmtTz(m.tz)})`,
     `Ayanamsa: ${c.settings.ayanamsaName} ${fmtDMS(c.ayanamsa)} · Nodes: ${c.settings.nodeConvention} · Houses: Whole Sign`,
     `Engine: Swiss Ephemeris (swisseph-wasm 0.1.0), verified against PyJHora 5.0.6`,
+    `— Chart Receipt —`,
+    ...(() => { const r = receiptLines(c, m); return [
+      `Engine: ${r.engine}`,
+      `Ephemeris basis: ${r.basis}`,
+      `Ayanamsa: ${r.ayanamsa} · Rahu–Ketu: ${r.nodes} · Houses: ${r.houses}`,
+      `ΔT: ${r.deltaT}`,
+      `Timezone: ${r.tz}`,
+      `Place used: ${r.place} · Julian Day (UT): ${r.jd}`,
+    ]; })(),
     `Lagna: ${SIGNS[c.lagna.sign]} ${fmtDMS(c.lagna.degree)} · ${c.lagna.nakshatra.name} Pada ${c.lagna.nakshatra.pada}`,
     ...c.grahas.map((g) => `${g.name}: ${SIGNS[g.sign]} ${fmtDMS(g.degree)} · ${g.nakshatra.name} Pada ${g.nakshatra.pada} · House ${g.house}${g.retrograde ? " · Retrograde" : ""}`),
     `Tithi: ${c.panchanga.tithi.paksha} ${c.panchanga.tithi.name} · Yoga: ${c.panchanga.yoga.name} · Karana: ${c.panchanga.karana.name}`,
@@ -1662,11 +1750,41 @@ $("matchBtn").addEventListener("click", async () => {
 // Personal transit strip (review round 2): when a chart exists, the
 // Daily view first shows today's transits counted from THAT chart's
 // Moon sign and Lagna — data only, the generic rashifal stays below.
-function renderDailyPersonal(gc) {
+function renderDailyPersonal(gc, dp) {
   const panel = $("dailyPersonal");
   if (!panel) return;
   if (!lastChart) { panel.hidden = true; return; }
   const natalMoon = lastChart.grahas.find((g) => g.name === "Moon");
+  // My Sky Today (Phase L3): the returning user's one-glance pod —
+  // running dasha, today's panchanga highlights and Sade Sati status
+  // for the active chart, above the detailed transit table.
+  {
+    const hi = lang === "hi";
+    const cur = lastChart.vimshottari.mahadashas.find((x) => x.isCurrent);
+    const ad = cur?.antardashas.find((x) => x.isCurrent);
+    const satRow = gc.rows.find((r) => r.name === "Saturn");
+    const rel = satRow ? (((satRow.sign - natalMoon.sign) % 12) + 12) % 12 : null;
+    const sadeTxt = rel === null ? "—"
+      : rel === 11 ? (hi ? "साढ़े साती — पहला चरण" : "Sade Sati — first phase")
+      : rel === 0 ? (hi ? "साढ़े साती — दूसरा (शिखर) चरण" : "Sade Sati — second (peak) phase")
+      : rel === 1 ? (hi ? "साढ़े साती — तीसरा चरण" : "Sade Sati — third phase")
+      : rel === 3 ? (hi ? "ढैया — कंटक शनि" : "Dhaiya — Kantaka Shani")
+      : rel === 7 ? (hi ? "ढैया — अष्टम शनि" : "Dhaiya — Ashtama Shani")
+      : (hi ? "साढ़े साती नहीं चल रही" : "No Sade Sati running");
+    const dashaTxt = cur
+      ? `${planetName(cur.lord)} ${hi ? "महादशा" : "Mahadasha"}${ad ? ` · ${planetName(ad.lord)} ${hi ? "अंतर्दशा" : "Antardasha"}` : ""} (${hi ? "तक" : "till"} ${fmtDate(cur.endDate)})`
+      : "—";
+    const panchTxt = dp
+      ? `${esc(dp.vara)} · ${esc(dp.tithi)} · ${hi ? "सूर्योदय" : "Sunrise"} ${dp.sunrise}`
+      : "";
+    $("mySkySummary").innerHTML =
+      `<p class="mysky-title">${hi ? "मेरा आज का आकाश" : "My Sky Today"}${lastMeta?.name ? ` — ${esc(lastMeta.name)}` : ""}</p>` +
+      `<div class="mysky-grid">` +
+      `<div><span>${hi ? "चल रही दशा" : "Running dasha"}</span><strong>${dashaTxt}</strong></div>` +
+      `<div><span>${hi ? "आज का पंचांग" : "Today's panchanga"}</span><strong>${panchTxt}</strong></div>` +
+      `<div><span>${hi ? "शनि की स्थिति" : "Saturn / Sade Sati"}</span><strong>${sadeTxt}</strong></div>` +
+      `</div>`;
+  }
   const fromMoon = (sign) => ((sign - natalMoon.sign + 12) % 12) + 1;
   const fromLagna = (sign) => ((sign - lastChart.lagna.sign + 12) % 12) + 1;
   const row = (name) => gc.rows.find((r) => r.name === name);
@@ -1709,7 +1827,7 @@ async function renderDaily() {
     $("gocharTable").innerHTML = `<thead><tr><th>Graha</th><th>Sign</th><th>Degree</th><th>Nakshatra</th><th>Motion</th></tr></thead><tbody>` +
       gc.rows.map((r) => `<tr><td>${planetName(r.name)}</td><td>${signName(r.sign)}</td><td class="num">${fmtDMS(r.degree)}</td><td>${nakName(r.nakshatra.index)} ${r.nakshatra.pada}</td><td>${r.retrograde ? "Retrograde" : "Direct"}</td></tr>`).join("") + `</tbody>`;
     $("gocharTheme").textContent = MOON_TRANSIT_THEMES[gc.moonSign];
-    renderDailyPersonal(gc);
+    renderDailyPersonal(gc, dp);
     const rf = dailyRashifal(engine, place.tzOffsetMinutes);
     $("rashifalGrid").innerHTML = rf.rows.map((r) => `<div class="rf-card"><b>${signName(SIGNS_SAFE(r.sign))}</b>${esc(r.text.replace(/^For .*? Moon sign: /, ""))}</div>`).join("");
     await renderDailyPlus(engine, place, y, mo, d, dp);
@@ -1878,14 +1996,23 @@ $("methodDetail").innerHTML += `
   <p>The rules on this site are not invented here; each section names its source in its “Show Math &amp; Source” panel. The main texts: <strong>Brihat Parashara Hora Shastra (BPHS)</strong> — chart structure, Shadbala, Ashtakavarga (Ch. 66–69), the dasha systems, Argala (Ch. 31), Sudarshana (Ch. 74), upagrahas and special lagnas (Ch. 5 &amp; 25), Neecha Bhanga (Ch. 33 tradition); <strong>Phaladeepika</strong> — gochara (transit) reading, for which the Moon is the primary reference point; <strong>Muhurta Chintamani</strong> — the Tara rule in matching and the muhurta (Shuddhi) filters; <strong>Tajika Neelakanthi</strong> — the Varshaphal annual system and its Sahams; <strong>Jaimini tradition</strong> — chara karakas, arudha padas and Chara Dasha; <strong>Samudrika Shastra</strong> — the palmistry guide (a guide to reading your own hand, not a calculation). Where a method is modern — Ebertin midpoints, the Khullar extension of KP, Lal Kitab (1939–1952), numerology, and KundliVed's own Life Weather index — the page says so on the section itself.</p>
 `;
 $("benchmarkDetail").innerHTML = `
-  <p>Before this expansion shipped, the engine was locked against a benchmark of 34 edge-case charts — midnight births, births at the exact sunrise and sunset moments, eclipse dates, high-latitude births (Tromsø during both midnight sun and polar night, Oslo, Edmonton, Anchorage), pre-1970 and DST-transition births, a 45-minute timezone (Kathmandu), a pre-1906 LMT offset, leap day, and dates from 1850 to 2050 — each compared with PyJHora 5.0.6 at a tolerance of 0.02° on the Lagna and all nine grahas, with the Moon's nakshatra and the tithi required to match exactly. <strong>Result: 34/34 pass.</strong> The benchmark caught one real defect before launch — birth <em>seconds</em> were silently dropped from the Julian Day conversion (up to ~0.25° of Lagna) — which was fixed and re-verified. Two honest notes: (1) Jagannatha Hora is Windows desktop software and cannot run in our build environment, so PyJHora is the primary oracle and published JHora sample values are cited where used; (2) Drik Panchang is a secondary reference whose Lagna is known to differ by about +0.17° from the Swiss/PyJHora value — a difference equal to that documented offset is a pass-with-note, not an error. One case is reported as-is: PyJHora's own ascendant routine errors on the Tromsø midnight-sun chart (its Swiss houses call fails at 69.6°N); the grahas still matched, and this site computes that Lagna normally.</p>
+  <p id="benchmarkIntro">Loading the benchmark…</p>
   <div id="benchmarkBlock"><p class="muted">Loading the benchmark table…</p></div>`;
 $("licencesDetail").innerHTML = `
   <p>KundliVed's own code is open source under AGPL-3.0. The calculation engine is the Swiss Ephemeris, available under GPL-3.0; the site's source (including this engine build) is published with it, as the licence requires. Full notes: <em>docs/LICENCE-NOTES.md</em> in the repository.</p>`;
 
 fetch("data/benchmark-results.json").then((r) => r.json()).then((b) => {
-  $("benchmarkBlock").innerHTML = `<div class="table-scroll"><table class="kv-table"><thead><tr><th>Case</th><th>Category</th><th>Max diff (°)</th><th>Result</th></tr></thead><tbody>`
-    + b.cases.map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.category)}</td><td class="num">${c.maxDiffDeg}</td><td>${esc(c.result)}${c.note ? ` — ${esc(c.note)}` : ""}</td></tr>`).join("") + "</tbody></table></div>";
+  const n = b.cases.length;
+  const passed = b.cases.filter((c) => c.result === "PASS").length;
+  const diffs = b.cases.map((c) => c.maxDiffDeg).sort((x, y) => x - y);
+  const med = diffs[Math.floor(diffs.length / 2)];
+  const max = diffs[diffs.length - 1];
+  const pvr = b.cases.filter((c) => (c.source || "").startsWith("PyJHora")).length;
+  $("benchmarkIntro").innerHTML =
+    `The engine is locked against a benchmark of <strong>${n} golden charts</strong> — KundliVed's own edge-case sets (midnight births, births at the exact sunrise and sunset moments, eclipse dates, polar-latitude births, pre-1970 and DST-transition births, a 45-minute timezone, LMT-era offsets, the Gregorian cutover day, dates from the year 1000 to 2300) plus <strong>${pvr} chart inputs from PyJHora's own published test corpus</strong> (P.V.R. Narasimha Rao's book examples — "JHora-agreement" fixtures). Every case is compared with PyJHora 5.0.6 at a tolerance of 0.02° on the Lagna and all nine grahas, with the Moon's nakshatra and the tithi required to match exactly. <strong>Result: ${passed}/${n} pass — largest difference ${max}°, median ${med}°.</strong> ` +
+    `The benchmark caught one real defect before launch — birth <em>seconds</em> were silently dropped from the Julian Day conversion (up to ~0.25° of Lagna) — fixed and re-verified (see the <a href="guides/corrections.html">corrections log</a>). An independent second check runs in CI against Skyfield reading the JPL DE440 ephemeris directly; the method and its error statistics are on the <a href="guides/accuracy.html">accuracy page</a>. Three honest notes: (1) PyJHora shares the Swiss Ephemeris core, so this benchmark proves agreement and catches porting bugs — the Skyfield/DE440 ladder is the independent-evidence rung; (2) Drik Panchang is a secondary reference whose Lagna is known to differ by about +0.17° from the Swiss/PyJHora value — a convention difference, not an error on either side; (3) on five extreme-latitude cases PyJHora's own ascendant routine errors (its Swiss houses call fails); the grahas still matched, and this site computes those Lagnas normally.`;
+  $("benchmarkBlock").innerHTML = `<div class="table-scroll"><table class="kv-table"><thead><tr><th>Case</th><th>Category</th><th>Max diff (°)</th><th>Result</th><th>Source</th></tr></thead><tbody>`
+    + b.cases.map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.category)}</td><td class="num">${c.maxDiffDeg}</td><td>${esc(c.result)}${c.note ? ` — ${esc(c.note)}` : ""}</td><td>${esc((c.source || "").split("—")[0].trim())}</td></tr>`).join("") + "</tbody></table></div>";
 }).catch(() => { $("benchmarkBlock").innerHTML = `<p class="muted">The benchmark table could not be loaded here; it is published in the repository at site/data/benchmark-results.json.</p>`; });
 
 // ---------- Hindi toggle (Phase 4) ----------
@@ -1996,6 +2123,45 @@ function setView(view, { scroll = true, updateHash = true } = {}) {
 document.querySelectorAll("[data-view]").forEach((a) => {
   a.addEventListener("click", (e) => { e.preventDefault(); setView(a.dataset.view); });
 });
+
+// ---------- grouped tools menu (Phase L: navigation that holds 100x) ----------
+// The five view tabs stay exactly as they are; this menu is the grouped
+// index over every surface — Kundli / Daily / Library / Method / More —
+// so Phase B/C tools get a home without crowding the tab bar. In-app
+// links carry data-goto="view:elementId" (or view:sec-* for Method
+// accordion sections); plain links (guides, GitHub) behave normally.
+{
+  const btn = $("toolsBtn"), menu = $("toolsMenu");
+  if (btn && menu) {
+    const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = menu.hidden;
+      menu.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => { if (!menu.hidden && !menu.contains(e.target)) close(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => close()));
+    menu.querySelectorAll("[data-goto]").forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const [view, target] = a.dataset.goto.split(":");
+        if (target?.startsWith("sec-")) {
+          if (currentView !== "method") setView("method", { scroll: false, updateHash: false });
+          openAccSection(target);
+          return;
+        }
+        if (view && view !== currentView) setView(view, { scroll: false });
+        const el = target ? document.getElementById(target) : null;
+        requestAnimationFrame(() => {
+          if (el && !el.hidden && el.offsetParent !== null) el.scrollIntoView({ behavior: "smooth", block: "start" });
+          else document.querySelector("main")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+    });
+  }
+}
 window.addEventListener("hashchange", () => {
   const v = viewFromHash(location.hash);
   if (v && v !== currentView) setView(v, { updateHash: false });
@@ -2054,6 +2220,13 @@ document.querySelectorAll("[data-rtab]").forEach((b) => {
   b.addEventListener("click", () => setResultTab(b.dataset.rtab));
 });
 setResultTab("core");
+// Fresh loads without a deep link start at the top: the browser's
+// scroll restoration otherwise reopens the page mid-scroll and slides
+// the first heading under the sticky header. Deep links (#sec-*,
+// #chart=, view hashes) keep the default behaviour — the hash router
+// below owns their scroll position.
+if ("scrollRestoration" in history) history.scrollRestoration = location.hash ? "auto" : "manual";
+if (!location.hash) window.scrollTo(0, 0);
 setView(viewFromHash(location.hash) || "calculator", { scroll: false, updateHash: false });
 
 // ---------- init: query params (share links, 6.9) ----------
@@ -2221,6 +2394,24 @@ handleSecHash();
   };
   mqMobile?.addEventListener?.("change", placePill);
   placePill();
+
+  // Phase L: on phones/tablets the summary rail sits below the chart
+  // block, so the plain-language reading keeps the first viewport
+  // (owner's order); on desktop it returns to its home beside the
+  // folio head, where the ≥1240px grid places it in the side column.
+  const rail = $("summaryRail");
+  const railHome = rail ? { parent: rail.parentElement, next: rail.nextElementSibling } : null;
+  const placeRail = () => {
+    if (!rail || !railHome || !mqMobile) return;
+    if (mqMobile.matches) {
+      const chartBlock = $("plainSection")?.nextElementSibling;
+      if (chartBlock && chartBlock !== rail && rail.previousElementSibling !== chartBlock) chartBlock.after(rail);
+    } else if (rail.parentElement !== railHome.parent || rail.nextElementSibling !== railHome.next) {
+      railHome.parent.insertBefore(rail, railHome.next);
+    }
+  };
+  mqMobile?.addEventListener?.("change", placeRail);
+  placeRail();
 
   const sysSel = $("systemSelect");
   sysSel?.addEventListener("change", () => applySystem(sysSel.value));

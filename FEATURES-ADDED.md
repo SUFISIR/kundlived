@@ -407,3 +407,129 @@ round); custom domain (owner's purchase decision).
 benchmark + 4 BTR + 17 tz + 16 review2 + 26 plain + 21 sangam + 31
 profiles + 192 i18n-coverage) **and e2e 175/175** (was 151; +24 new
 checks, accordion counts updated 10 → 11 for the new Method item).
+
+## Mega Round 1 — Phase 0 (Accuracy spine) + Phase L (Folio Pods)
+
+**Phase 0.1 — Chart Receipt.** Every generated chart now carries a
+receipt pod (result page + one line in the print footer + a block in
+Copy Data): engine "Swiss Ephemeris 2.10.03 (swisseph-wasm 0.1.0)"
+(read from the runtime, verified fallback), ephemeris basis **JPL
+DE431** — verified from the shipped files (sepl_18/semo_18/seas_18 +
+`de431.eph` strings in the wasm), *not* DE441: the Swiss DE441 move
+does not apply to the shipped 2.10.03 build. Plus the Lahiri-variant
+ayanamsa value used, node convention, house system, the ΔT model and
+the ΔT value at birth (swe.deltat), the timezone actually applied
+(IANA zone + offset, or the manual-offset wording), place + coordinates
+as entered, and the Julian Day. EN + Hindi labels.
+
+**Phase 0.2 — Golden dataset 34 → 103 cases, 103/103 pass**
+(tolerance 0.02°, Lagna + 9 grahas; Moon nakshatra + tithi exact).
+Composition, each case with a `source` string: 34 KundliVed wave-1
+edge cases (incl. Hisar sunrise/sunset-exact), 40 chart inputs from
+PyJHora 5.0.6's own test corpus (`book_chart_data.py` + `pvr_tests.py`
+inline triples — labelled "JHora-agreement", never correctness proof),
+29 wave-2 edge cases (Calcutta Time +5:53:20 in 1935, Bombay Time
++4:51 in 1952, wartime +6:30, LMT offsets, Rome on the 1582 Gregorian
+cutover, years 1000 and 2300, Svalbard 78°N, McMurdo, the antimeridian,
+UTC+14, a DST-gap birth, the 16:59:37 Moon-crossing second, the 2027
+Luxor eclipse, Delhi sunrise/sunset-exact). Largest per-chart
+difference 0.0051°, median 0.0034°. The Method page renders the full
+table with a Source column and a dynamically built intro. Five
+extreme-latitude cases (Tromsø ×2, Svalbard, McMurdo, Barrow) compare
+grahas only because PyJHora's own ascendant errors there — documented
+in the table's note. **Astro-Databank AA cases: not taken** —
+astro.com is behind a bot-check from this environment, so provenance
+could not be verified; zero unverified cases rather than many badly.
+First-run diagnosis worth recording: 7 pre-1900/LMT cases failed at
+0.02–0.1° because the *harness* rounded fractional tz offsets to whole
+minutes (≈30 s of time ≈ 0.1° of Lagna) — not an engine bug; fixtures
+now use the whole-minute offsets that are the site's actual input
+contract, and the limitation is published on the accuracy page.
+
+**Phase 0.3 — Oracle ladder in CI.** New rung between the agreement
+benchmark and the browser suites: `tests/dump_tropical.mjs` (15
+sampled golden charts, 1900–2050 + the golden control) →
+`tests/oracle_ladder.py` (Skyfield reading JPL DE440 directly;
+geometric barycentric vectors matching the site's TRUEPOS flags).
+Convention finding: Skyfield's ecliptic frame is the *true* ecliptic;
+subtracting IAU 2000B nutation in longitude yields the mean frame the
+site prints. After that correction every planet agrees within
+0.0011° (max: Mercury 0.00102°). **Documented divergence:** the Moon
+before ~1945 — DE431 (site) vs DE440 (ladder) lunar generations differ
+by ~9″ in the 1920s–40s and 25.4″ by 1900; JPL Horizons (DE441) sides
+with DE440 to ~1″, so the site's DE431 Moon is the outlier there — a
+real, published finding, not a pipeline bug. The ladder prints
+pre-1945 Moon differences beyond tolerance as NOTEs and fails hard on
+everything else; tolerances were not loosened. CI caches the DE440s
+file (actions/cache, key skyfield-de440s-v1). **astronomy-engine
+browser fence: SKIPPED** — a second 116 KB engine in the bundle is a
+destabilisation risk; the Skyfield rung plus the PyJHora rung already
+fence the browser engine from two independent directions.
+
+**Phase 0.4/0.5 — Accuracy page + corrections log.** Two new static
+guides in the existing guide style, each with a Hindi summary:
+`guides/accuracy.html` (the honest promise, the four-rung ladder,
+measured statistics, conventions, and Known Limitations: birth-time
+error as the real ceiling, ΔT model uncertainty, tzdb pre-1970
+disclaimer, **Calcutta Time (official to 1948) and Bombay Time (into
+the 1950s) survivals tzdb does not model**, the whole-minute offset
+limitation found this round, the DE431↔DE440 Moon divergence, the
+~53 mas Swiss↔Horizons convention constant, and PyJHora's own seven
+documented defects) and `guides/corrections.html` (first entries,
+dated 2026-12-06 with before/after + guarding test: the birth-seconds
+JD bug, the True Chitra cross-check false alarm, the manual-timezone
+cross-check fall-back, the cross-check race). "Report a wrong number"
+is a prefilled GitHub Issues link — no form backend, no user data
+collected — linked from the footer, the Method guides list, the tools
+menu and both new pages. Sitemap extended.
+
+**Phase L — Folio Pods (Option A).** `css/tokens.css`: a hand-kept
+3-layer token source (primitives → semantic aliases onto the live
+theme variables → component tokens for pods/rail/tables/receipt/menu);
+no build dependency. Result/Daily/Matching/Astrocartography panels
+take the pod treatment (token surface, border, radius, shadow);
+collapsible `.rc-item` cards unchanged. **Summary rail**: Lagna, Moon,
+nakshatra, tithi, yoga, karana, running MD/AD, ayanamsa, node
+convention and Sade Sati status — on desktop (≥1240px) it is a sticky
+side column of the result grid; on phones it becomes a one-row swipe
+strip of chips and is moved below the chart block in the DOM by JS
+(`placeRail`, same matchMedia pattern as the profile pill), so the
+plain-language reading keeps the first viewport. **Grouped header
+tools menu** ("All tools" button, Lucide-style inline SVG, no CDN):
+Kundli · Daily · Library · Method · More — every entry routes through
+the existing tab router / deep links; nothing removed, `#chart=` links
+untouched; icon-only under 700px (the labelled button overflowed the
+360px header by 20px). **My Sky Today**: the Daily personal pod now
+opens with a summary strip — running dasha, today's panchanga
+highlights, and today's Saturn vs the natal Moon (Sade Sati / Dhaiya
+status) — above the existing transit-vs-natal detail. **Print folio**:
+folio header/footer with the one-line chart receipt, `@page` margins,
+rail and tools menu suppressed, pods avoid page-break splits.
+
+**Two app fixes the new e2e checks exposed:** (1) the on-load profile
+restore no longer scrolls the page to the result (`computeFromForm`
+gained an opts.scroll preference, consumed by renderAll) — a returning
+visitor starts at the top; explicit generations still scroll.
+(2) Fresh loads without a deep link set `history.scrollRestoration =
+"manual"` + scrollTo(0,0); deep links keep default behaviour.
+
+**Final regression: Node battery 1,787 checks, 0 failed** (58 + 70 +
+57 + 56 + 84 + 17 + 560 + 17 + 183 + 165 + 38 + 55 + 9 + **103
+benchmark** + 4 BTR + 17 tz + 16 review2 + 26 plain + 21 sangam + 31
+profiles + **200 i18n-coverage**) **and e2e 180/180** (was 175; +5:
+chart receipt, print-footer receipt line, summary rail, tools menu,
+My Sky Today; benchmark counts 34 → 103 in two places). Oracle ladder
+PASS locally and wired into CI. SW cache: `kundlived-v7-phase0-pods`
+(+ tokens.css in the shell precache). Payload (all files under site/
+excl. tests/, like-for-like vs 8750022): 3,763,301 → 3,841,447 bytes
+(**+78,146, +2.1%**).
+
+**Skipped / held, confirmed:** XALEN adoption (audit gate stays);
+Lal Kitab 120-year grid (no citable primary formulation); framework
+migration; new languages; Phase A/B/C feature builds (next rounds);
+astronomy-engine browser fence (above); Astro-Databank cases
+(unverifiable provenance from this environment). One known
+intermittent e2e flake, pre-existing: the "zero network requests"
+privacy check can catch the cloud cross-check fetch of a preceding
+profile selection in the resource log (passed 4 of 5 local runs this
+round; the check itself is unchanged).

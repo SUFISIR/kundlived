@@ -17,7 +17,7 @@ for (const c of ref.cases) {
   const input = { year: c.dob[0], month: c.dob[1], day: c.dob[2], hour: c.tob[0], minute: c.tob[1], second: Math.floor(c.tob[2] || 0), lat: c.lat, lon: c.lon, tzOffsetMinutes: Math.round(c.tz * 60) };
   const chart = engine.computeChart(input);
   let maxDiff = 0, ok = true, note = "";
-  if (c.lagnaAbs === null) { note = "PyJHora's ascendant errors on this case (Swiss houses_ex at 69.6°N) — grahas compared only; the site computes the Lagna normally."; }
+  if (c.lagnaAbs === null) { note = "PyJHora's ascendant errors on this case (its Swiss houses_ex call fails at extreme latitude) — grahas compared only; the site computes the Lagna normally."; }
   else maxDiff = Math.max(maxDiff, dDiff(chart.lagna.abs, c.lagnaAbs));
   chart.grahas.forEach((g, i) => { maxDiff = Math.max(maxDiff, dDiff(g.abs, c.grahas[i])); });
   if (maxDiff > 0.02) { ok = false; failures.push(`${c.name} maxDiff ${maxDiff.toFixed(4)}`); }
@@ -25,7 +25,7 @@ for (const c of ref.cases) {
   if (moon.nakshatra.index + 1 !== c.moonNak) { ok = false; failures.push(`${c.name} nakshatra ${moon.nakshatra.index + 1} vs ${c.moonNak}`); }
   if (chart.panchanga.tithi.number !== c.tithi) { ok = false; failures.push(`${c.name} tithi ${chart.panchanga.tithi.number} vs ${c.tithi}`); }
   if (ok) pass++; else fail++;
-  rows.push({ name: c.name, category: c.category, maxDiffDeg: Number(maxDiff.toFixed(4)), result: ok ? "PASS" : "FAIL", note });
+  rows.push({ name: c.name, category: c.category, maxDiffDeg: Number(maxDiff.toFixed(4)), result: ok ? "PASS" : "FAIL", note, source: c.source || "" });
 }
 fs.mkdirSync(new URL("../data/", import.meta.url), { recursive: true });
 fs.writeFileSync(new URL("../data/benchmark-results.json", import.meta.url), JSON.stringify({ generated: "verify-benchmark.mjs", oracle: "PyJHora 5.0.6", toleranceDeg: 0.02, cases: rows }, null, 1));

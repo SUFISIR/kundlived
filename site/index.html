@@ -71,6 +71,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
   <script>try { var kvTheme = localStorage.getItem("kv-theme"); if (kvTheme === "dark" || kvTheme === "light") document.documentElement.dataset.theme = kvTheme; } catch (e) { /* private mode: follow the device */ }</script>
+  <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="/kundlived-theme.css">
 </head>
@@ -92,6 +93,46 @@
         <a href="#method" class="view-tab" role="tab" aria-selected="false" data-view="method" data-i18n="navMethod">More / Guides</a>
         <button type="button" class="btn-ghost theme-toggle" id="themeToggle" aria-label="Colour theme: Auto, Light or Dark">Theme: Auto</button>
       </nav>
+      <div class="tools-wrap">
+        <button type="button" class="btn-ghost tools-btn" id="toolsBtn" aria-haspopup="true" aria-expanded="false" aria-controls="toolsMenu">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span data-i18n="toolsBtn">All tools</span>
+        </button>
+        <div class="tools-menu" id="toolsMenu" hidden>
+          <div class="tools-group">
+            <h3 data-i18n="grpKundli">Kundli</h3>
+            <a href="#top" data-goto="calculator:top" data-i18n="menuCalc">Kundli Calculator</a>
+            <a href="#matching" data-goto="matching:matching" data-i18n="menuMatching">Matching (Gun Milan)</a>
+            <a href="#astro" data-goto="astro:astro" data-i18n="menuAstro">Astrocartography</a>
+          </div>
+          <div class="tools-group">
+            <h3 data-i18n="grpDaily">Daily</h3>
+            <a href="#daily" data-goto="daily:daily" data-i18n="menuDaily">Panchanga &amp; Muhurta</a>
+            <a href="#daily" data-goto="daily:rashifalPanel" data-i18n="menuRashifal">Daily Rashifal</a>
+            <a href="#daily" data-goto="daily:grahanPanel" data-i18n="menuGrahan">Eclipses (Grahan)</a>
+          </div>
+          <div class="tools-group">
+            <h3 data-i18n="grpLibrary">Library / Guides</h3>
+            <a href="guides/how-to-read-your-chart.html" data-i18n="menuGuideRead">How to read your chart</a>
+            <a href="guides/what-is-sade-sati.html" data-i18n="menuGuideSade">What is Sade Sati?</a>
+            <a href="guides/why-numbers-differ.html" data-i18n="menuGuideDiffer">Why numbers differ</a>
+            <a href="#method" data-goto="method:palmGuide" data-i18n="menuPalm">Palmistry self-reading guide</a>
+          </div>
+          <div class="tools-group">
+            <h3 data-i18n="grpMethod">Method</h3>
+            <a href="guides/accuracy.html" data-i18n="menuAccuracy">Accuracy — how we verify</a>
+            <a href="guides/corrections.html" data-i18n="menuCorrections">Corrections log</a>
+            <a href="#method" data-goto="method:sec-benchmark" data-i18n="menuBenchmark">Benchmark results</a>
+            <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener" data-i18n="menuReport">Report a wrong number</a>
+          </div>
+          <div class="tools-group">
+            <h3 data-i18n="grpMore">More</h3>
+            <a href="#top" data-goto="calculator:result" data-i18n="menuSystems">Lal Kitab · KP · BNN (in your chart)</a>
+            <a href="#method" data-goto="method:numerologyGuide" data-i18n="menuNumerology">Numerology</a>
+            <a href="#method" data-goto="method:sec-licences" data-i18n="menuLicences">Licences &amp; source</a>
+          </div>
+        </div>
+      </div>
       <button type="button" class="btn-ghost lang-toggle" id="langToggle" aria-label="Switch language">हिंदी</button>
       <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="viewNav">☰</button>
       <div class="profile-pill" id="profilePill" hidden>
@@ -275,6 +316,27 @@
           </div>
         </div>
 
+        <!-- SUMMARY RAIL (Phase L, Option A "Folio Pods"): the whole
+             kundli in a few rows — sticky beside the pods on desktop,
+             a card on top on mobile, hidden in print (the folio head
+             and receipt carry the same facts there). -->
+        <aside class="summary-rail no-print" id="summaryRail" aria-label="Chart summary">
+          <h3 data-i18n="railTitle">Your kundli at a glance</h3>
+          <dl class="rail-rows">
+            <div><dt data-i18n="lagna">Lagna (Ascendant)</dt><dd id="railLagna">—</dd></div>
+            <div><dt data-i18n="moonSign">Janma Rashi (Moon)</dt><dd id="railMoon">—</dd></div>
+            <div><dt data-i18n="nakshatra">Nakshatra &amp; Pada</dt><dd id="railNak">—</dd></div>
+            <div><dt data-i18n="tithi">Tithi &amp; Vara</dt><dd id="railTithi">—</dd></div>
+            <div><dt data-i18n="railYoga">Yoga</dt><dd id="railYoga">—</dd></div>
+            <div><dt data-i18n="railKarana">Karana</dt><dd id="railKarana">—</dd></div>
+            <div><dt data-i18n="railMD">Mahadasha (running)</dt><dd id="railMD">—</dd></div>
+            <div><dt data-i18n="railAD">Antardasha (running)</dt><dd id="railAD">—</dd></div>
+            <div><dt data-i18n="ayanamsa">Ayanamsa</dt><dd id="railAyanamsa">—</dd></div>
+            <div><dt data-i18n="railNodes">Rahu–Ketu</dt><dd id="railNodes">—</dd></div>
+            <div><dt data-i18n="railSade">Sade Sati</dt><dd id="railSade">—</dd></div>
+          </dl>
+        </aside>
+
         <!-- SYSTEM SWITCHER (wireframe Zone A) -->
         <label class="system-select-wrap no-print"><span data-i18n="sysLabel">System:</span>
           <select id="systemSelect" aria-label="Astrology system">
@@ -404,6 +466,24 @@
               <div><dt>Ephemeris</dt><dd id="colEngine">Swiss Ephemeris (swisseph-wasm 0.1.0) · verified against PyJHora 5.0.6</dd></div>
             </dl>
             <p class="note-text colophon-link"><a href="#sec-why-differ" id="whyDifferLink" data-i18n="whyDifferLink">Why do other sites show different numbers?</a></p>
+
+            <!-- CHART RECEIPT (Phase 0.1): every fact needed to
+                 reproduce this exact chart in any other software. -->
+            <div class="receipt" id="chartReceipt">
+              <h4 data-i18n="receiptTitle">Chart Receipt — reproduce this chart anywhere</h4>
+              <dl class="receipt-grid">
+                <div><dt data-i18n="rcEngine">Engine</dt><dd id="rcEngine">—</dd></div>
+                <div><dt data-i18n="rcBasis">Ephemeris basis</dt><dd id="rcBasis">—</dd></div>
+                <div><dt data-i18n="ayanamsa">Ayanamsa</dt><dd id="rcAyanamsa">—</dd></div>
+                <div><dt data-i18n="rcNodes">Rahu–Ketu</dt><dd id="rcNodes">—</dd></div>
+                <div><dt data-i18n="rcHouses">House system</dt><dd id="rcHouses">—</dd></div>
+                <div><dt data-i18n="rcDeltaT">ΔT model</dt><dd id="rcDeltaT">—</dd></div>
+                <div><dt data-i18n="rcTz">Timezone</dt><dd id="rcTz">—</dd></div>
+                <div><dt data-i18n="rcPlace">Place used</dt><dd id="rcPlace">—</dd></div>
+                <div><dt data-i18n="rcJd">Julian Day (UT)</dt><dd id="rcJd">—</dd></div>
+              </dl>
+              <p class="note-text" data-i18n="receiptNote">Same inputs + these settings give the same chart in Jagannatha Hora / PyJHora — that is the point of printing them.</p>
+            </div>
           </div>
 
           <!-- RIGHT: GRAHA TABLE, SENSITIVITY FLAGS & DASHA -->
@@ -760,6 +840,9 @@
             </details>
           </div>
         </div>
+        <!-- Print-only running footer: the chart's receipt line on
+             every printed page (Phase L folio + Phase 0.1). -->
+        <div class="print-footer" id="printFooter" aria-hidden="true"></div>
       </section>
 
       <!-- MATCHING (Phase 5a + 6.14) -->
@@ -851,8 +934,9 @@
           <p class="folio-kicker">Gochar · Daily Panchanga · Rashifal</p>
           <h2 data-i18n="dailyTitle">Today — Transits, Panchanga &amp; Rashifal</h2>
         </div>
-        <div class="panel" id="dailyPersonal" hidden>
+        <div class="panel mysky-pod" id="dailyPersonal" hidden>
           <div class="panel-head"><h3 data-i18n="hDailyPersonal">For your chart — today's transits</h3></div>
+          <div id="mySkySummary" class="mysky-summary"></div>
           <div id="dailyPersonalBlock"></div>
         </div>
         <div class="panel">
@@ -962,7 +1046,7 @@
             <p>Rise/set: Swiss <i>rise_trans</i> with PyJHora's flags (geocentric, disc centre, no refraction), searched from local midnight — a moonrise after midnight is shown with a +1 marker, matching PyJHora's float-hour convention. Sankranti moments are found by bisecting the geometric sidereal Sun longitude (the quantity PyJHora's next_planet_entry_date searches on) to the sign boundary; the civil festival day can differ by attribution rules (e.g. the Tamil sunset rule) — this table prints the astronomical entry moment.</p>
           </details>
         </div>
-        <div class="panel">
+        <div class="panel" id="grahanPanel">
           <div class="panel-head"><h3 data-i18n="hGrahan">Grahan — upcoming eclipses</h3></div>
           <p class="note-text">Computed directly with the Swiss Ephemeris eclipse search and verified against NASA's published Five Millennium Canon. Times are for the daily location.</p>
           <div id="grahanBlock"></div>
@@ -971,7 +1055,7 @@
           <div class="panel-head"><h3 data-i18n="hPrasna">Prasna — chart of this moment</h3></div>
           <div id="prasnaBlock"></div>
         </div>
-        <div class="panel">
+        <div class="panel" id="rashifalPanel">
           <div class="panel-head"><h3 data-i18n="hRashifal">Daily Rashifal — all 12 Moon signs</h3></div>
           <p class="note-text">General classical themes from today's actual transits. These are tendencies, not promises — no site can honestly guarantee outcomes.</p>
           <div class="rashifal-grid" id="rashifalGrid"></div>
@@ -1106,7 +1190,7 @@
           </div></div>
         </div>
 
-        <div class="acc-item" id="sec-benchmark" data-category="accuracy" data-keywords="benchmark 34 edge cases tromso polar eclipse dst kathmandu leap 1850 results table pass defect seconds">
+        <div class="acc-item" id="sec-benchmark" data-category="accuracy" data-keywords="benchmark 103 golden charts edge cases tromso polar eclipse dst kathmandu leap 1850 pyjhora corpus results table pass defect seconds skyfield de440 ladder">
           <h3 class="acc-head"><button type="button" class="acc-trigger" aria-expanded="false">
             <span class="acc-badge" data-i18n="accPillAcc">Accuracy &amp; Benchmarks</span> <span class="acc-badge pass">34/34 Pass</span>
             <span class="acc-title" data-i18n="accBenchT">Pre-launch benchmark</span>
@@ -1167,6 +1251,8 @@
             <li><a href="guides/how-to-read-your-chart.html" data-i18n="guideLink1">Guide: How to read your chart in 5 steps</a></li>
             <li><a href="guides/what-is-sade-sati.html" data-i18n="guideLink2">Guide: What is Sade Sati?</a></li>
             <li><a href="guides/why-numbers-differ.html" data-i18n="guideLink3">Guide: Why do other sites show different numbers?</a></li>
+            <li><a href="guides/accuracy.html" data-i18n="guideLink4">Accuracy: how every number is verified</a></li>
+            <li><a href="guides/corrections.html" data-i18n="guideLink5">Corrections log: every fix, in public</a></li>
           </ul>
         </div>
 
@@ -1276,7 +1362,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>For study and guidance only. KundliVed is open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, GPL-3.0) — <a href="#sec-licences" id="footerSourceLink">Licences &amp; Source</a></span>
+      <span>For study and guidance only. KundliVed is open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, GPL-3.0) — <a href="#sec-licences" id="footerSourceLink">Licences &amp; Source</a> · <a href="guides/accuracy.html">Accuracy</a> · <a href="guides/corrections.html">Corrections log</a> · <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report a wrong number</a></span>
       <span>KundliVed · Free, transparent Vedic astrology — every number on this site can be audited.</span>
     </div>
   </footer>

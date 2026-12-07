@@ -186,6 +186,31 @@ try {
   await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "chart render");
   log("Load sample → golden chart renders in UI", true);
   log("UI Moon is Virgo (golden)", (await ev(`document.getElementById('statMoon').textContent`)).includes("Virgo"));
+  // Phase 0.1: the Chart Receipt prints the verified engine facts.
+  log("chart receipt: engine version, DE431 basis, tz + JD lines",
+    (await ev(`document.getElementById('rcEngine').textContent`)).includes("2.10.03") &&
+    (await ev(`document.getElementById('rcBasis').textContent`)).includes("DE431") &&
+    (await ev(`document.getElementById('rcTz').textContent`)).includes("Manual offset") &&
+    (await ev(`document.getElementById('rcJd').textContent`)).startsWith("2450232.97"));
+  log("print footer carries the receipt line",
+    (await ev(`document.getElementById('printFooter').textContent`)).includes("Swiss Ephemeris 2.10.03 (DE431)"));
+  // Phase L (Option A): summary rail mirrors the chart's key facts.
+  log("summary rail: Lagna Libra, Moon Virgo, running dasha Jupiter",
+    (await ev(`document.getElementById('railLagna').textContent`)).includes("Libra") &&
+    (await ev(`document.getElementById('railMoon').textContent`)).includes("Virgo") &&
+    (await ev(`document.getElementById('railMD').textContent`)).includes("Jupiter"));
+  // Phase L: grouped tools menu opens with its five groups.
+  await click("#toolsBtn");
+  log("tools menu: 5 groups, accuracy + corrections links present",
+    (await ev(`document.querySelectorAll('#toolsMenu .tools-group').length`)) === 5 &&
+    (await ev(`document.querySelector('#toolsMenu a[href="guides/accuracy.html"]') !== null`)) &&
+    (await ev(`document.querySelector('#toolsMenu a[href="guides/corrections.html"]') !== null`)));
+  await click("#toolsBtn");
+  // Phase L3: My Sky Today pod is populated for the active chart.
+  log("My Sky Today: dasha + panchanga + Sade Sati summary for the sample chart",
+    (await ev(`document.getElementById('mySkySummary').textContent`)).includes("My Sky Today") &&
+    (await ev(`document.getElementById('mySkySummary').textContent`)).includes("Jupiter") &&
+    (await ev(`document.getElementById('mySkySummary').textContent`)).includes("Sade Sati"));
   // Review round 2, item 13: per-planet insight cards.
   log("planet cards: 10 cards (Lagna + 9 grahas), Mars + Jupiter show Own sign",
     (await ev(`document.querySelectorAll('#planetCards .planet-card').length`)) === 10 &&
@@ -368,9 +393,9 @@ try {
     (await ev(`document.getElementById('astroProfileText').textContent`)).includes("29/5/1996"));
   await click('[data-view="method"]');
   await ev(`(() => { document.getElementById('numDate').value = '1996-05-29'; document.getElementById('numBtn').click(); })()`);
-  await waitFor(`document.querySelectorAll('#benchmarkBlock tbody tr').length === 34`, 15000, "benchmark table");
-  log("Benchmark: methodology table renders 34 cases",
-    (await ev(`document.querySelectorAll('#benchmarkBlock tbody tr').length`)) === 34);
+  await waitFor(`document.querySelectorAll('#benchmarkBlock tbody tr').length === 103`, 15000, "benchmark table");
+  log("Benchmark: methodology table renders 103 cases",
+    (await ev(`document.querySelectorAll('#benchmarkBlock tbody tr').length`)) === 103);
   log("Stage J: guides render (palm guide + numerology Moolank 2 / Bhagyank 5)",
     (await ev(`document.querySelector('#palmGuide svg') !== null`)) === true &&
     (await ev(`document.getElementById('numResult').textContent`)).includes("Moolank (driver) = 2") &&
@@ -420,8 +445,8 @@ try {
     (await ev(`document.querySelector('#sec-licences .acc-body').getBoundingClientRect().height`)) > 10);
   await send("Emulation.setEmulatedMedia", { media: "" });
   await nav(base + "/#sec-benchmark");
-  await waitFor("document.querySelectorAll('#benchmarkBlock tbody tr').length === 34", 30000, "benchmark table after deep link");
-  log("Accordion: deep link #sec-benchmark opens Method + benchmark item with the full 34-row table",
+  await waitFor("document.querySelectorAll('#benchmarkBlock tbody tr').length === 103", 30000, "benchmark table after deep link");
+  log("Accordion: deep link #sec-benchmark opens Method + benchmark item with the full 103-row table",
     (await vis("#method")) === true &&
     await ev(`document.getElementById('sec-benchmark').classList.contains('open')`));
   await nav(base + "/");

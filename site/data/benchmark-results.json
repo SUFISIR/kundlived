@@ -8,238 +8,824 @@
    "category": "control",
    "maxDiffDeg": 0.0009,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "midnight-delhi",
    "category": "midnight birth",
    "maxDiffDeg": 0.0039,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "midnight-london",
    "category": "midnight birth",
    "maxDiffDeg": 0.0036,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "eclipse-lunar-2026",
    "category": "eclipse date",
    "maxDiffDeg": 0.002,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "eclipse-solar-2026",
    "category": "eclipse date",
    "maxDiffDeg": 0.0027,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "tromso-midnight-sun",
    "category": "high latitude / polar day",
    "maxDiffDeg": 0.0003,
    "result": "PASS",
-   "note": "PyJHora's ascendant errors on this case (Swiss houses_ex at 69.6°N) — grahas compared only; the site computes the Lagna normally."
+   "note": "PyJHora's ascendant errors on this case (its Swiss houses_ex call fails at extreme latitude) — grahas compared only; the site computes the Lagna normally.",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "tromso-polar-night",
    "category": "high latitude / polar night",
    "maxDiffDeg": 0.0001,
    "result": "PASS",
-   "note": "PyJHora's ascendant errors on this case (Swiss houses_ex at 69.6°N) — grahas compared only; the site computes the Lagna normally."
+   "note": "PyJHora's ascendant errors on this case (its Swiss houses_ex call fails at extreme latitude) — grahas compared only; the site computes the Lagna normally.",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "oslo-winter",
    "category": "high latitude",
    "maxDiffDeg": 0.0034,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "edmonton",
    "category": "high latitude",
    "maxDiffDeg": 0.0046,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "london-1985-night",
    "category": "night birth",
    "maxDiffDeg": 0.0031,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "delhi-1947-midnight",
    "category": "pre-1970 / historic",
    "maxDiffDeg": 0.0036,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "delhi-1950",
    "category": "pre-1970",
    "maxDiffDeg": 0.0004,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "dst-london-spring",
    "category": "DST transition day",
    "maxDiffDeg": 0.0037,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "dst-ny-fall",
    "category": "DST transition day",
    "maxDiffDeg": 0.0036,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "ny-1990",
    "category": "control",
    "maxDiffDeg": 0.0037,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "sydney",
    "category": "southern hemisphere",
    "maxDiffDeg": 0.0044,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "auckland-dateline",
    "category": "date line",
    "maxDiffDeg": 0.0043,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "quito-equator",
    "category": "equator",
    "maxDiffDeg": 0.0014,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "reykjavik-1970",
    "category": "high latitude / pre-1970 boundary",
    "maxDiffDeg": 0.0013,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "kathmandu-45min-tz",
    "category": "45-minute timezone",
    "maxDiffDeg": 0.0034,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "tehran-half-tz",
    "category": "half-hour timezone",
    "maxDiffDeg": 0.0005,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "mumbai-1900-lmt",
    "category": "pre-1906 LMT offset",
    "maxDiffDeg": 0.0048,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "retrograde-season",
    "category": "Mercury retrograde season",
    "maxDiffDeg": 0.0018,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "moon-libra-frame",
    "category": "Moon sign boundary",
    "maxDiffDeg": 0.0009,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "leap-day-2000",
    "category": "leap day",
    "maxDiffDeg": 0.0038,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "unix-rollover-2038",
    "category": "far future",
    "maxDiffDeg": 0.0043,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "delhi-2050",
    "category": "far future",
    "maxDiffDeg": 0.0039,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "delhi-1850",
    "category": "far past",
    "maxDiffDeg": 0.0034,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "honolulu",
    "category": "pacific",
    "maxDiffDeg": 0.002,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "anchorage-solstice",
    "category": "high latitude",
    "maxDiffDeg": 0.0046,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "perth",
    "category": "southern hemisphere",
    "maxDiffDeg": 0.0051,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "capetown-1969",
    "category": "pre-1970 / southern",
    "maxDiffDeg": 0.0007,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "sunrise-exact-hisar",
    "category": "exact sunrise birth",
    "maxDiffDeg": 0.0008,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "sunset-exact-hisar",
    "category": "exact sunset birth",
    "maxDiffDeg": 0.0007,
    "result": "PASS",
-   "note": ""
+   "note": "",
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-chart-1",
+   "category": "PyJHora book chart",
+   "maxDiffDeg": 0.0044,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-vajpayee",
+   "category": "PyJHora book chart",
+   "maxDiffDeg": 0.0047,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-chart-4",
+   "category": "PyJHora book chart",
+   "maxDiffDeg": 0.0016,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-chart-5",
+   "category": "PyJHora book chart",
+   "maxDiffDeg": 0.0045,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-pvr-narasimha-rao",
+   "category": "PyJHora book chart",
+   "maxDiffDeg": 0.002,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-reagan",
+   "category": "PyJHora book chart",
+   "maxDiffDeg": 0.003,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-chart-8",
+   "category": "PyJHora book chart",
+   "maxDiffDeg": 0.0047,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-shivaji",
+   "category": "PyJHora book chart",
+   "maxDiffDeg": 0.0044,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-akbar",
+   "category": "PyJHora book chart",
+   "maxDiffDeg": 0.0024,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-chart-11",
+   "category": "PyJHora book chart",
+   "maxDiffDeg": 0.002,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-chart-12",
+   "category": "PyJHora book chart",
+   "maxDiffDeg": 0.0024,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-01",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0004,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-03",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0018,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-04",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0006,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-05",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0044,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-06",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.003,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-08",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0027,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-13",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.001,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-14",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0043,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-15",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0015,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-16",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0036,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-18",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0023,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-19",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.004,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-20",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0045,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-21",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0049,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-22",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0042,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-23",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0043,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-24",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0001,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-25",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.001,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-28",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0031,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-30",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.004,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-31",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0043,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-32",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0036,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-33",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0042,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-34",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.004,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-35",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0027,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-40",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0034,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-41",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0035,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-42",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0044,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-56",
+   "category": "PyJHora pvr_tests chart",
+   "maxDiffDeg": 0.0031,
+   "result": "PASS",
+   "note": "",
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "calcutta-1935",
+   "category": "Calcutta Time (tzdb does not model)",
+   "maxDiffDeg": 0.0042,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "bombay-1952",
+   "category": "Bombay Time survival (tzdb does not model)",
+   "maxDiffDeg": 0.0025,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "hisar-1943-wartime",
+   "category": "wartime IST +6:30",
+   "maxDiffDeg": 0.0033,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "delhi-1700-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "maxDiffDeg": 0.0012,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "madras-1880-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "maxDiffDeg": 0.0048,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "rome-1582-cutover",
+   "category": "Gregorian cutover day",
+   "maxDiffDeg": 0.0044,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "athens-1000",
+   "category": "far past (year 1000)",
+   "maxDiffDeg": 0.0018,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "delhi-2300",
+   "category": "far future (2300)",
+   "maxDiffDeg": 0.0047,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "svalbard-2015",
+   "category": "high latitude 78N",
+   "maxDiffDeg": 0.0001,
+   "result": "PASS",
+   "note": "PyJHora's ascendant errors on this case (its Swiss houses_ex call fails at extreme latitude) — grahas compared only; the site computes the Lagna normally.",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "mcmurdo-2000",
+   "category": "Antarctic / polar night",
+   "maxDiffDeg": 0.0001,
+   "result": "PASS",
+   "note": "PyJHora's ascendant errors on this case (its Swiss houses_ex call fails at extreme latitude) — grahas compared only; the site computes the Lagna normally.",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "fiji-antimeridian",
+   "category": "antimeridian (+180)",
+   "maxDiffDeg": 0.0039,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "kiritimati-plus14",
+   "category": "UTC+14 date line",
+   "maxDiffDeg": 0.002,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "dst-gap-ny-2026",
+   "category": "DST gap wall time (offset as entered)",
+   "maxDiffDeg": 0.0018,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "moon-crossing-second",
+   "category": "Moon sign-crossing second",
+   "maxDiffDeg": 0.0009,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "eclipse-total-2027-luxor",
+   "category": "total solar eclipse 2027",
+   "maxDiffDeg": 0.0039,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "london-1850-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "maxDiffDeg": 0.0033,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "paris-1900-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "maxDiffDeg": 0.0043,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "wellington-1900-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "maxDiffDeg": 0.0039,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "barrow-2018",
+   "category": "high latitude 71N",
+   "maxDiffDeg": 0,
+   "result": "PASS",
+   "note": "PyJHora's ascendant errors on this case (its Swiss houses_ex call fails at extreme latitude) — grahas compared only; the site computes the Lagna normally.",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "ushuaia-1995",
+   "category": "southern high latitude",
+   "maxDiffDeg": 0.0026,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "reykjavik-2024",
+   "category": "high latitude",
+   "maxDiffDeg": 0.0012,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "jaipur-1750-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "maxDiffDeg": 0.0051,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "beijing-1200-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "maxDiffDeg": 0.0045,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "cairo-1885-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "maxDiffDeg": 0.0006,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "sydney-1850-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "maxDiffDeg": 0.0035,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "newyork-1850-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "maxDiffDeg": 0.0038,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "moscow-1900-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "maxDiffDeg": 0.0051,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "sunrise-exact-delhi",
+   "category": "exact sunrise birth",
+   "maxDiffDeg": 0.0002,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "sunset-exact-delhi",
+   "category": "exact sunset birth",
+   "maxDiffDeg": 0.0012,
+   "result": "PASS",
+   "note": "",
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   }
  ]
 }

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accuracy — How KundliVed Verifies Every Number</title>
+  <meta name="description" content="KundliVed's accuracy programme: a 103-chart golden benchmark against PyJHora, an independent Skyfield + JPL DE440 oracle ladder in CI, printed conventions, a public corrections log, and the known limitations — stated before anyone has to ask.">
+  <link rel="canonical" href="https://kundlived.pages.dev/guides/accuracy.html">
+  <link rel="icon" href="../icons/icon-192.png" type="image/png">
+  <style>
+    :root { --bg:#FBF5E6; --surface:#FFFDF6; --ink:#2A1B16; --muted:#6B5848; --accent:#B3261E; --gold:#C8921B; --border:#E3D5B8; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Source Sans 3", system-ui, sans-serif; line-height:1.65; }
+    .wrap { max-width:44rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+    .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+    .logo b { color:var(--accent); }
+    nav a { color:var(--accent); font-weight:600; text-decoration:none; }
+    h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.1rem; line-height:1.2; margin:.2rem 0 .6rem; }
+    h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.45rem; margin:1.8rem 0 .4rem; }
+    .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+    .muted { color:var(--muted); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:.7rem; padding:1rem 1.2rem; margin:1.4rem 0; }
+    .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+    table { border-collapse:collapse; width:100%; margin:.8rem 0; font-size:.95rem; }
+    th, td { border:1px solid var(--border); padding:.4rem .6rem; text-align:left; }
+    th { background:var(--surface); }
+    td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+    footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+    footer a, .card a, p a, li a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="../index.html">Kundli<b>Ved</b></a>
+      <nav><a href="../index.html#top">Open the calculator →</a></nav>
+    </header>
+
+    <p class="kicker">Accuracy Programme</p>
+    <h1>How every number is verified</h1>
+    <p class="muted">KundliVed does not ask you to trust it. Every chart prints its engine, ephemeris basis and conventions (the Chart Receipt on the result), the test data behind the engine is published, an independent ephemeris checks the engine in CI on every change, and when something is found wrong it is fixed in public, in the <a href="corrections.html">corrections log</a>. This page is the whole programme, including the parts that limit us.</p>
+
+    <h2>The oracle ladder</h2>
+    <p>No single check proves a kundli engine right, so the checks are layered — and each layer is labelled with what it can and cannot prove:</p>
+    <table>
+      <thead><tr><th>Rung</th><th>What runs</th><th>What it catches</th></tr></thead>
+      <tbody>
+        <tr><td>1 · Agreement benchmark</td><td>103 golden charts vs <strong>PyJHora 5.0.6</strong>, tolerance 0.02° on Lagna + 9 grahas; Moon nakshatra and tithi must match exactly</td><td>Porting and implementation bugs. PyJHora shares the Swiss core, so this proves <em>agreement</em>, not sky truth — we say so wherever the numbers are quoted</td></tr>
+        <tr><td>2 · Independent oracle</td><td><strong>Skyfield reading JPL DE440 directly</strong>, in CI on every push — different code, different ephemeris data from both Swiss and PyJHora</td><td>Swiss-side and data bugs the agreement rung cannot see</td></tr>
+        <tr><td>3 · Cloud cross-check</td><td>The PyJHora API re-computes your chart server-side and flags any drift beyond 0.01°</td><td>A broken engine build on your device, at the moment you use it</td></tr>
+        <tr><td>4 · Frozen references</td><td>Published values cited on the Method page (NASA eclipse canon for the eclipse finder, printed tables for Lal Kitab)</td><td>Slow drift of the whole stack away from published astronomy</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Measured results (this release)</h2>
+    <p><strong>Agreement benchmark: 103 of 103 charts pass.</strong> Largest per-chart difference against PyJHora: <strong>0.0051°</strong>; median <strong>0.0034°</strong> — both far inside the 0.02° tolerance. The set is 34 + 29 KundliVed edge cases (midnight and sunrise/sunset-exact births, eclipse dates, polar latitudes to 78°N and Antarctica, LMT-era offsets, Calcutta and Bombay Time, the Gregorian cutover day, years 1000–2300) plus 40 chart inputs from PyJHora's own published test corpus (P.V.R. Narasimha Rao's book examples). The full table is on the Method page of the calculator, and the fixtures with their sources are in the repository (<code>site/tests/reference-benchmark.json</code>, regenerated by <code>gen_reference_benchmark.py</code> + <code>gen_reference_benchmark_ext.py</code>).</p>
+    <p><strong>Independent ladder (Skyfield + DE440):</strong> 15 sampled charts × 7 bodies, compared geometrically in the mean ecliptic of date (the site's own convention). Every planet agrees to within <strong>0.0011°</strong> — per-body maxima: Sun 0.00049°, Mars 0.00038°, Mercury 0.00102°, Jupiter 0.00006°, Venus 0.00037°, Saturn 0.00003°. The Moon matches to ~0.0001° for modern births; for early-20th-century births a real ephemeris-generation difference appears (next section). Re-run it yourself: <code>pip install skyfield</code>, then <code>node tests/dump_tropical.mjs &amp;&amp; python3 tests/oracle_ladder.py</code> in <code>site/</code>.</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">The one documented divergence: the Moon before ~1945</h2>
+      <p>The site's ephemeris (Swiss Ephemeris 2.10.03) is built on JPL <strong>DE431</strong>; the ladder reads <strong>DE440</strong>. JPL refit the lunar orbit between those generations (a new tidal model), and outside the era of lunar-laser-ranging observations the two generations' Moon longitudes drift apart: measured here at ~9″ in the 1920s–40s and <strong>~25″ (0.0071°) by 1900</strong>, shrinking to ~0.1″ for modern births. We cross-checked with JPL Horizons (DE441), which agrees with the DE440 ladder to ~1″ — so this is an ephemeris-generation difference, not a bug in either pipeline. The ladder prints the out-of-tolerance pre-1945 Moon difference as a note instead of hiding it inside a wider tolerance, and this page states the size of the effect. If exact pre-1945 lunar positions matter to you, know that <em>every</em> kundli program sits on one JPL generation or another — ours is printed on your chart's receipt.</p>
+    </div>
+
+    <h2>Known limitations — stated before you have to ask</h2>
+    <ul>
+      <li><strong>Birth time is the real ceiling.</strong> The Lagna moves ~1° in 4 minutes and the Moon ~0.5° in an hour. No engine can repair an uncertain birth time; the site flags Sandhi (boundary) points and ships a sensitivity explorer and a rectification helper instead of pretending otherwise.</li>
+      <li><strong>ΔT for old births.</strong> Converting universal time to ephemeris time needs ΔT, which is modelled, not measured, before the telescope era (Swiss uses the Stephenson/Morrison/Hohenkerk model — printed on your receipt, with the ΔT value at your birth). Pre-1900 positions inherit that model's uncertainty.</li>
+      <li><strong>Timezone history has holes.</strong> Offsets come from the IANA tz database via your browser. tzdb itself disclaims authority for pre-1970 data, and some historical Indian offsets are not modelled at all: <strong>Calcutta Time (+5:53:20, official to 1948) and Bombay Time (+4:51, used into the 1950s)</strong> have no tzdb zone — a birth kept on those clocks needs the manual-offset path, which is why the benchmark includes both as explicit cases.</li>
+      <li><strong>Whole-minute precision.</strong> The site's inputs work in whole minutes of time and whole-minute UTC offsets; historical LMT offsets carried seconds, so an LMT-era chart can sit up to ~30 seconds of time (~0.1° of Lagna in the worst geometry) from a seconds-exact computation. The benchmark's LMT cases use the same rounded offsets the site accepts, so the published agreement numbers are honest about this.</li>
+      <li><strong>Ephemeris file range.</strong> The shipped Swiss files (sepl_18/semo_18) cover 1800–2399; outside that range the engine falls back to the Swiss Moshier theory, which is less precise. The receipt prints the basis on every chart.</li>
+      <li><strong>Convention differences are not errors.</strong> Swiss and JPL Horizons apparent positions differ by a constant ~53 milliarcseconds from precession/nutation conventions alone; other kundli sites differ by far more through ayanamsa variants, node conventions and sunrise definitions. <a href="why-numbers-differ.html">This guide</a> explains the four usual causes.</li>
+      <li><strong>Our oracle has known defects too.</strong> Verification against PyJHora 5.0.6 documented seven defects in PyJHora itself (a Panchavargiya Bala dict bug, a Varshesha crash path, a Mudda seed that contradicts its own docstring, night-upagraha arithmetic, a Panchaka wrapper off-by-one, a Bhrigu Bindu node-convention mix, and its ascendant erroring at extreme latitude). Where PyJHora and the classical rule disagree, the site follows the classical rule and the divergence is asserted in the test suite — the list is in the repository's FEATURES-ADDED.md.</li>
+    </ul>
+
+    <h2>Report a wrong number</h2>
+    <p>If a number here disagrees with a source you trust, tell us — with the chart inputs you choose to share, what we showed, and what you expected. Reports go to the public issue tracker, and every confirmed fix lands in the <a href="corrections.html">corrections log</a> with before/after values and the test that now guards it.</p>
+    <p><a class="cta" href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report a wrong number →</a></p>
+
+    <h2 lang="hi">हिंदी में सारांश</h2>
+    <p lang="hi">KundliVed की हर संख्या तीन स्तरों पर जाँची जाती है: 103 स्वर्ण-चार्टों की तुलना PyJHora से (सभी उत्तीर्ण; सबसे बड़ा अंतर 0.0051°), CI में Skyfield + JPL DE440 से स्वतंत्र जाँच, और हर चार्ट पर छपी रसीद — इंजन संस्करण, एफेमेरिस आधार (DE431), अयनांश, राहु–केतु पद्धति और ΔT मॉडल। ज्ञात सीमाएँ भी यहीं खुलकर लिखी हैं: जन्म-समय की अनिश्चितता सबसे बड़ी सीमा है; 1945 से पहले चन्द्रमा की स्थिति में DE431 और DE440 पीढ़ियों के बीच ~25″ तक का अंतर मापा गया है; कलकत्ता समय (1948 तक) और बॉम्बे समय (1950 के दशक तक) tzdb में नहीं हैं। कोई संख्या गलत लगे तो ऊपर दिए लिंक से रिपोर्ट करें — हर पुष्ट सुधार <a href="corrections.html">सुधार सूची</a> में पहले/बाद के मानों सहित प्रकाशित होता है।</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">See it on your own chart</h2>
+      <p>Generate a kundli and look at the Chart Receipt under the chart — engine, basis, ayanamsa, timezone and Julian Day, everything needed to reproduce the chart in any other software.</p>
+      <a class="cta" href="../index.html#top">Generate your kundli</a>
+    </div>
+
+    <footer>
+      <p>More guides: <a href="how-to-read-your-chart.html">How to read your chart in 5 steps</a> · <a href="what-is-sade-sati.html">What is Sade Sati?</a> · <a href="why-numbers-differ.html">Why do other sites show different numbers?</a> · <a href="corrections.html">Corrections log</a></p>
+      <p>KundliVed is open source (AGPL-3.0); the calculation engine is the Swiss Ephemeris (GPL-3.0), based on JPL DE431. Skyfield is MIT-licensed; JPL DE440/DE441 are NASA/JPL public ephemerides.</p>
+    </footer>
+  </div>
+</body>
+</html>

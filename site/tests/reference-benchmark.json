@@ -28,7 +28,8 @@
     350.7140863182152
    ],
    "tithi": 12,
-   "moonNak": 14
+   "moonNak": 14,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "midnight-delhi",
@@ -58,7 +59,8 @@
     281.22606357900594
    ],
    "tithi": 25,
-   "moonNak": 15
+   "moonNak": 15,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "midnight-london",
@@ -88,7 +90,8 @@
     105.99925347499214
    ],
    "tithi": 22,
-   "moonNak": 24
+   "moonNak": 24,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "eclipse-lunar-2026",
@@ -118,7 +121,8 @@
     134.70204372169815
    ],
    "tithi": 15,
-   "moonNak": 11
+   "moonNak": 11,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "eclipse-solar-2026",
@@ -148,7 +152,8 @@
     126.09305410033483
    ],
    "tithi": 30,
-   "moonNak": 9
+   "moonNak": 9,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "tromso-midnight-sun",
@@ -178,7 +183,8 @@
     128.8651973274986
    ],
    "tithi": 8,
-   "moonNak": 12
+   "moonNak": 12,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "tromso-polar-night",
@@ -208,7 +214,8 @@
     137.7126509053665
    ],
    "tithi": 18,
-   "moonNak": 9
+   "moonNak": 9,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "oslo-winter",
@@ -238,7 +245,8 @@
     289.2810437587901
    ],
    "tithi": 19,
-   "moonNak": 9
+   "moonNak": 9,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "edmonton",
@@ -268,7 +276,8 @@
     41.41605142516164
    ],
    "tithi": 29,
-   "moonNak": 24
+   "moonNak": 24,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "london-1985-night",
@@ -298,7 +307,8 @@
     201.70343676143884
    ],
    "tithi": 18,
-   "moonNak": 22
+   "moonNak": 22,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "delhi-1947-midnight",
@@ -328,7 +338,8 @@
     215.06972472602197
    ],
    "tithi": 28,
-   "moonNak": 8
+   "moonNak": 8,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "delhi-1950",
@@ -358,7 +369,8 @@
     160.20969374435742
    ],
    "tithi": 30,
-   "moonNak": 4
+   "moonNak": 4,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "dst-london-spring",
@@ -388,7 +400,8 @@
     206.7868072624851
    ],
    "tithi": 9,
-   "moonNak": 7
+   "moonNak": 7,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "dst-ny-fall",
@@ -418,7 +431,8 @@
     98.83101539187425
    ],
    "tithi": 9,
-   "moonNak": 23
+   "moonNak": 23,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "ny-1990",
@@ -448,7 +462,8 @@
     97.43611083575831
    ],
    "tithi": 6,
-   "moonNak": 22
+   "moonNak": 22,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "sydney",
@@ -478,7 +493,8 @@
     58.87908015236326
    ],
    "tithi": 26,
-   "moonNak": 12
+   "moonNak": 12,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "auckland-dateline",
@@ -508,7 +524,8 @@
     259.495843092007
    ],
    "tithi": 22,
-   "moonNak": 15
+   "moonNak": 15,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "quito-equator",
@@ -538,7 +555,8 @@
     139.34452016576228
    ],
    "tithi": 13,
-   "moonNak": 24
+   "moonNak": 24,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "reykjavik-1970",
@@ -568,7 +586,8 @@
     141.84645388067355
    ],
    "tithi": 23,
-   "moonNak": 13
+   "moonNak": 13,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "kathmandu-45min-tz",
@@ -598,7 +617,8 @@
     295.0945147126656
    ],
    "tithi": 28,
-   "moonNak": 25
+   "moonNak": 25,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "tehran-half-tz",
@@ -628,7 +648,8 @@
     325.4734974884556
    ],
    "tithi": 15,
-   "moonNak": 9
+   "moonNak": 9,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "mumbai-1900-lmt",
@@ -658,7 +679,8 @@
     56.695676288513084
    ],
    "tithi": 30,
-   "moonNak": 19
+   "moonNak": 19,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "retrograde-season",
@@ -688,7 +710,8 @@
     134.3355158216915
    ],
    "tithi": 22,
-   "moonNak": 17
+   "moonNak": 17,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "moon-libra-frame",
@@ -718,7 +741,8 @@
     350.7139759181923
    ],
    "tithi": 12,
-   "moonNak": 14
+   "moonNak": 14,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "leap-day-2000",
@@ -748,7 +772,8 @@
     278.0730388966416
    ],
    "tithi": 25,
-   "moonNak": 19
+   "moonNak": 19,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "unix-rollover-2038",
@@ -778,7 +803,8 @@
     264.73620578505034
    ],
    "tithi": 13,
-   "moonNak": 5
+   "moonNak": 5,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "delhi-2050",
@@ -808,7 +834,8 @@
     23.50818986059528
    ],
    "tithi": 18,
-   "moonNak": 22
+   "moonNak": 22,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "delhi-1850",
@@ -838,7 +865,8 @@
     297.8681997991528
    ],
    "tithi": 23,
-   "moonNak": 23
+   "moonNak": 23,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "honolulu",
@@ -868,7 +896,8 @@
     358.93130798321056
    ],
    "tithi": 6,
-   "moonNak": 24
+   "moonNak": 24,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "anchorage-solstice",
@@ -898,7 +927,8 @@
     78.55371921365543
    ],
    "tithi": 10,
-   "moonNak": 14
+   "moonNak": 14,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "perth",
@@ -928,7 +958,8 @@
     244.18188253901883
    ],
    "tithi": 13,
-   "moonNak": 13
+   "moonNak": 13,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "capetown-1969",
@@ -958,7 +989,8 @@
     150.5508751626174
    ],
    "tithi": 6,
-   "moonNak": 13
+   "moonNak": 13,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "sunrise-exact-hisar",
@@ -989,7 +1021,8 @@
     350.7393176112389
    ],
    "tithi": 11,
-   "moonNak": 14
+   "moonNak": 14,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
   },
   {
    "name": "sunset-exact-hisar",
@@ -1019,6 +1052,2215 @@
     170.70904957521344,
     350.70904957521344
    ],
+   "tithi": 12,
+   "moonNak": 14,
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-chart-1",
+   "category": "PyJHora book chart",
+   "dob": [
+    2000,
+    4,
+    9
+   ],
+   "tob": [
+    17,
+    55,
+    0
+   ],
+   "lat": 42.5,
+   "lon": -71.2,
+   "tz": -4.0,
+   "lagnaAbs": 160.8177100578899,
+   "grahas": [
+    356.4930850133109,
+    64.75052902000536,
+    19.154467592265483,
+    331.60174401697805,
+    17.36191356054949,
+    340.02608684714716,
+    22.697139932050003,
+    95.91931843678564,
+    275.91931843678566
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 6,
+   "moonNak": 5
+  },
+  {
+   "name": "pvr-book-vajpayee",
+   "category": "PyJHora book chart",
+   "dob": [
+    1926,
+    12,
+    25
+   ],
+   "tob": [
+    5,
+    12,
+    0
+   ],
+   "lat": 26.233333333333334,
+   "lon": 78.16666666666667,
+   "tz": 5.5,
+   "lagnaAbs": 224.20784724028323,
+   "grahas": [
+    249.59835551415466,
+    135.47828853580205,
+    13.660851817169464,
+    230.99338063317666,
+    302.09539755698114,
+    257.70143858614597,
+    219.68932491666817,
+    74.51248095398486,
+    254.51248095398486
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 21,
+   "moonNak": 11
+  },
+  {
+   "name": "pvr-book-chart-4",
+   "category": "PyJHora book chart",
+   "dob": [
+    1968,
+    3,
+    19
+   ],
+   "tob": [
+    18,
+    30,
+    0
+   ],
+   "lat": 17.116666666666667,
+   "lon": 82.31666666666666,
+   "tz": 5.5,
+   "lagnaAbs": 160.8675940418683,
+   "grahas": [
+    335.5857122919788,
+    220.25764171499162,
+    0.3368773414217817,
+    308.93428270986146,
+    124.10070073409251,
+    311.5017393248591,
+    349.8846776804141,
+    356.4226575977469,
+    176.42265759774682
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 21,
+   "moonNak": 17
+  },
+  {
+   "name": "pvr-book-chart-5",
+   "category": "PyJHora book chart",
+   "dob": [
+    2000,
+    4,
+    19
+   ],
+   "tob": [
+    19,
+    21,
+    0
+   ],
+   "lat": 42.666666666666664,
+   "lon": -71.13333333333334,
+   "tz": -4.0,
+   "lagnaAbs": 185.20655407118252,
+   "grahas": [
+    6.339710856161694,
+    200.83121215534237,
+    26.366897260394385,
+    347.3493143403176,
+    19.709581887753615,
+    352.4281502206603,
+    23.93112353921462,
+    95.38623352377058,
+    275.38623352377056
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 17,
+   "moonNak": 16
+  },
+  {
+   "name": "pvr-book-pvr-narasimha-rao",
+   "category": "PyJHora book chart",
+   "dob": [
+    1921,
+    6,
+    21
+   ],
+   "tob": [
+    12,
+    49,
+    0
+   ],
+   "lat": 18.433333333333334,
+   "lon": 79.15,
+   "tz": 5.283333333333333,
+   "lagnaAbs": 167.80162491807678,
+   "grahas": [
+    66.60513020902538,
+    256.7987184197165,
+    68.89269321199784,
+    87.5649944718158,
+    139.19529764460856,
+    21.39274129173773,
+    146.04205244457268,
+    181.16825143437697,
+    1.168251434376998
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 16,
+   "moonNak": 20
+  },
+  {
+   "name": "pvr-book-reagan",
+   "category": "PyJHora book chart",
+   "dob": [
+    1911,
+    2,
+    6
+   ],
+   "tob": [
+    2,
+    4,
+    0
+   ],
+   "lat": 41.63333333333333,
+   "lon": -89.78333333333333,
+   "tz": -6.0,
+   "lagnaAbs": 217.1453095498435,
+   "grahas": [
+    293.82472106808575,
+    19.823106491241482,
+    251.3192208716182,
+    268.82163560902734,
+    201.12117923080865,
+    310.94031555970804,
+    8.206825298074188,
+    21.90112368945468,
+    201.90112368945466
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 8,
+   "moonNak": 2
+  },
+  {
+   "name": "pvr-book-chart-8",
+   "category": "PyJHora book chart",
+   "dob": [
+    1946,
+    12,
+    2
+   ],
+   "tob": [
+    6,
+    45,
+    0
+   ],
+   "lat": 38.1,
+   "lon": 15.65,
+   "tz": 1.0,
+   "lagnaAbs": 223.24989232174875,
+   "grahas": [
+    226.3459008207716,
+    320.25958309576225,
+    235.5075884353532,
+    208.15707117648668,
+    201.45559217804086,
+    204.7867400866265,
+    105.65191763086486,
+    48.61085270773332,
+    228.61085270773333
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 8,
+   "moonNak": 25
+  },
+  {
+   "name": "pvr-book-shivaji",
+   "category": "PyJHora book chart",
+   "dob": [
+    1630,
+    2,
+    19
+   ],
+   "tob": [
+    18,
+    26,
+    0
+   ],
+   "lat": 18.533333333333335,
+   "lon": 73.88333333333334,
+   "tz": 5.5,
+   "lagnaAbs": 130.46820940966845,
+   "grahas": [
+    312.27576292681397,
+    33.18842265383705,
+    74.28727121079578,
+    317.5108144208009,
+    303.4870852337109,
+    358.72775061046656,
+    196.77629362158382,
+    59.900175454762,
+    239.900175454762
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 7,
+   "moonNak": 3
+  },
+  {
+   "name": "pvr-book-akbar",
+   "category": "PyJHora book chart",
+   "dob": [
+    1542,
+    12,
+    4
+   ],
+   "tob": [
+    3,
+    39,
+    0
+   ],
+   "lat": 25.316666666666666,
+   "lon": 69.78333333333333,
+   "tz": 5.0,
+   "lagnaAbs": 190.85344278657854,
+   "grahas": [
+    233.76487001372521,
+    68.69362295255247,
+    293.0822802501814,
+    250.14915846880072,
+    185.70608477618558,
+    208.1527347890219,
+    207.47767017456167,
+    307.95178398532516,
+    127.95178398532516
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 17,
+   "moonNak": 6
+  },
+  {
+   "name": "pvr-book-chart-11",
+   "category": "PyJHora book chart",
+   "dob": [
+    1921,
+    6,
+    28
+   ],
+   "tob": [
+    13,
+    8,
+    0
+   ],
+   "lat": 18.433333333333334,
+   "lon": 79.15,
+   "tz": 5.0,
+   "lagnaAbs": 182.80663917591974,
+   "grahas": [
+    73.3033143677155,
+    340.86019153333496,
+    73.57619860442665,
+    87.67325709809506,
+    140.10927196724273,
+    27.697718903415563,
+    146.44206318657604,
+    180.7959820186112,
+    0.7959820186111983
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 23,
+   "moonNak": 26
+  },
+  {
+   "name": "pvr-book-chart-12",
+   "category": "PyJHora book chart",
+   "dob": [
+    1958,
+    8,
+    16
+   ],
+   "tob": [
+    7,
+    5,
+    0
+   ],
+   "lat": 43.6,
+   "lon": -83.88333333333334,
+   "tz": -4.0,
+   "lagnaAbs": 123.48353898514345,
+   "grahas": [
+    119.79701543350376,
+    137.6531315512212,
+    22.085139222817528,
+    132.39788604040342,
+    183.1137239373819,
+    97.21715259364294,
+    235.86000647142626,
+    182.05803170487883,
+    2.058031704878829
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 2,
+   "moonNak": 11
+  },
+  {
+   "name": "pvr-test-01",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    2024,
+    12,
+    7
+   ],
+   "tob": [
+    14,
+    51,
+    1.0
+   ],
+   "lat": 13.0878,
+   "lon": 80.2785,
+   "tz": 5.5,
+   "lagnaAbs": 8.048293991505119,
+   "grahas": [
+    231.56518109999007,
+    305.5298955737523,
+    101.96484316877653,
+    228.4672532660835,
+    52.11388888700838,
+    275.95184116375464,
+    318.9067473585721,
+    338.5951360775283,
+    158.5951360775283
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 7,
+   "moonNak": 23
+  },
+  {
+   "name": "pvr-test-03",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1960,
+    11,
+    25
+   ],
+   "tob": [
+    0,
+    22,
+    0.0
+   ],
+   "lat": 38.9,
+   "lon": -77.03333333333333,
+   "tz": -5.0,
+   "lagnaAbs": 138.65802865006572,
+   "grahas": [
+    219.6492494719162,
+    304.1096644327031,
+    85.20166842650919,
+    199.93100821283886,
+    252.5192988519223,
+    258.59669072937834,
+    262.255334854476,
+    137.9812679557861,
+    317.9812679557861
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 8,
+   "moonNak": 23
+  },
+  {
+   "name": "pvr-test-04",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1969,
+    7,
+    8
+   ],
+   "tob": [
+    10,
+    47,
+    0.0
+   ],
+   "lat": 16.95,
+   "lon": 82.25,
+   "tz": 5.5,
+   "lagnaAbs": 154.1494904222478,
+   "grahas": [
+    82.43815478746728,
+    11.985788355232197,
+    218.26684048861057,
+    66.68017699242519,
+    155.62540921856726,
+    37.95041486425797,
+    13.883529522208407,
+    331.2154836908416,
+    151.2154836908416
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 25,
+   "moonNak": 1
+  },
+  {
+   "name": "pvr-test-05",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1927,
+    1,
+    20
+   ],
+   "tob": [
+    12,
+    30,
+    0.0
+   ],
+   "lat": 16.25,
+   "lon": 81.2,
+   "tz": 5.5,
+   "lagnaAbs": 19.079626674217153,
+   "grahas": [
+    276.40051791123324,
+    123.05108791179552,
+    21.940626280325755,
+    270.98983094659786,
+    307.5750638833585,
+    290.7237796809446,
+    222.26378354592745,
+    73.11856840453655,
+    253.11856840453655
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 18,
+   "moonNak": 10
+  },
+  {
+   "name": "pvr-test-06",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1902,
+    3,
+    14
+   ],
+   "tob": [
+    11,
+    48,
+    0.0
+   ],
+   "lat": 16.25,
+   "lon": 81.2,
+   "tz": 5.5,
+   "lagnaAbs": 61.86599358299753,
+   "grahas": [
+    330.2610300414583,
+    25.044673968338074,
+    333.6806930657057,
+    302.85926292155665,
+    285.2126717689447,
+    295.8965875371616,
+    272.9633815625611,
+    194.18235232889236,
+    14.182352328892364
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 5,
+   "moonNak": 2
+  },
+  {
+   "name": "pvr-test-08",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1971,
+    5,
+    9
+   ],
+   "tob": [
+    9,
+    22,
+    0.0
+   ],
+   "lat": 16.25,
+   "lon": 81.2,
+   "tz": 5.5,
+   "lagnaAbs": 78.13050323594592,
+   "grahas": [
+    24.43736293444364,
+    189.49331554147315,
+    279.2414845481939,
+    0.9725023775600887,
+    219.89489210218417,
+    355.2295660772444,
+    31.4050882815543,
+    295.7139440388852,
+    115.71394403888519
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 14,
+   "moonNak": 15
+  },
+  {
+   "name": "pvr-test-13",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1912,
+    8,
+    8
+   ],
+   "tob": [
+    19,
+    38,
+    0.0
+   ],
+   "lat": 13.0,
+   "lon": 77.58333333333333,
+   "tz": 5.5,
+   "lagnaAbs": 309.1118947080952,
+   "grahas": [
+    112.98999319097103,
+    53.635418787218924,
+    141.3710335195561,
+    133.95656494228172,
+    222.96762118988093,
+    122.25566449067024,
+    40.1621183353562,
+    352.7950664967266,
+    172.79506649672658
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 26,
+   "moonNak": 5
+  },
+  {
+   "name": "pvr-test-14",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1955,
+    10,
+    28
+   ],
+   "tob": [
+    21,
+    18,
+    0.0
+   ],
+   "lat": 47.6,
+   "lon": -122.33333333333333,
+   "tz": -8.0,
+   "lagnaAbs": 85.5697667269925,
+   "grahas": [
+    191.7720035005415,
+    344.59493174096366,
+    166.86479779756334,
+    173.33350197501602,
+    124.54043677512902,
+    206.96243607227146,
+    208.35115146851,
+    236.2286795482978,
+    56.228679548297805
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 13,
+   "moonNak": 26
+  },
+  {
+   "name": "pvr-test-15",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1970,
+    4,
+    4
+   ],
+   "tob": [
+    17,
+    50,
+    0.0
+   ],
+   "lat": 16.25,
+   "lon": 81.2,
+   "tz": 5.5,
+   "lagnaAbs": 164.875006034383,
+   "grahas": [
+    350.8773096347521,
+    328.58452013582007,
+    26.678117449361192,
+    3.13115978908343,
+    189.76392434773794,
+    7.918489339392806,
+    15.103823306075729,
+    316.89206599707194,
+    136.89206599707194
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 29,
+   "moonNak": 25
+  },
+  {
+   "name": "pvr-test-16",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1971,
+    9,
+    12
+   ],
+   "tob": [
+    8,
+    25,
+    0.0
+   ],
+   "lat": 16.216666666666665,
+   "lon": 80.38333333333334,
+   "tz": 5.5,
+   "lagnaAbs": 180.20140897789108,
+   "grahas": [
+    145.24131540403874,
+    59.66563987641409,
+    288.468189208461,
+    127.30764620094958,
+    216.60156710924116,
+    149.42286119578037,
+    43.0191969109089,
+    289.0390445587444,
+    109.03904455874442
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 23,
+   "moonNak": 5
+  },
+  {
+   "name": "pvr-test-18",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1961,
+    7,
+    25
+   ],
+   "tob": [
+    17,
+    10,
+    0.0
+   ],
+   "lat": 22.733333333333334,
+   "lon": 75.83333333333333,
+   "tz": 5.5,
+   "lagnaAbs": 249.7332810364949,
+   "grahas": [
+    98.96639114279377,
+    246.18911299689432,
+    142.62428783392707,
+    80.13400150076207,
+    278.909889571677,
+    56.43986073201865,
+    272.77527833529996,
+    125.14328164439195,
+    305.14328164439195
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 13,
+   "moonNak": 19
+  },
+  {
+   "name": "pvr-test-19",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1972,
+    6,
+    1
+   ],
+   "tob": [
+    4,
+    16,
+    0.0
+   ],
+   "lat": 16.25,
+   "lon": 81.2,
+   "tz": 5.5,
+   "lagnaAbs": 26.5474409882615,
+   "grahas": [
+    47.077542743017446,
+    269.45825872791517,
+    78.92774205813225,
+    42.237165708692174,
+    252.8218453906801,
+    70.80497624276396,
+    46.56719302809454,
+    275.1113012710379,
+    95.11130127103792
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 19,
+   "moonNak": 21
+  },
+  {
+   "name": "pvr-test-20",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    2000,
+    4,
+    28
+   ],
+   "tob": [
+    5,
+    50,
+    0.0
+   ],
+   "lat": 16.25,
+   "lon": 81.2,
+   "tz": -4.0,
+   "lagnaAbs": 151.6674488530919,
+   "grahas": [
+    14.55654985613794,
+    302.38766091332275,
+    32.35325172592484,
+    2.716421250905617,
+    21.704831609569585,
+    2.8208349060107767,
+    24.99614353708991,
+    94.9391502291914,
+    274.9391502291914
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 24,
+   "moonNak": 23
+  },
+  {
+   "name": "pvr-test-21",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1946,
+    10,
+    16
+   ],
+   "tob": [
+    12,
+    58,
+    0.0
+   ],
+   "lat": 20.5,
+   "lon": 85.83333333333333,
+   "tz": 5.5,
+   "lagnaAbs": 278.98202751757,
+   "grahas": [
+    179.2273973758092,
+    72.87752742876397,
+    201.7205864668161,
+    199.1550842215026,
+    191.2980688245376,
+    216.8367091050295,
+    104.64661009142252,
+    51.09768926264533,
+    231.09768926264533
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 22,
+   "moonNak": 6
+  },
+  {
+   "name": "pvr-test-22",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1963,
+    8,
+    7
+   ],
+   "tob": [
+    21,
+    14,
+    0.0
+   ],
+   "lat": 21.45,
+   "lon": 83.96666666666667,
+   "tz": 5.5,
+   "lagnaAbs": 343.7537972280338,
+   "grahas": [
+    111.0747775967013,
+    319.9744336749662,
+    163.68169530798335,
+    133.38649492677467,
+    356.13175740794867,
+    104.93306153026374,
+    296.82764786170435,
+    85.76121078743702,
+    265.761210787437
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 18,
+   "moonNak": 24
+  },
+  {
+   "name": "pvr-test-23",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1954,
+    11,
+    12
+   ],
+   "tob": [
+    7,
+    52,
+    0.0
+   ],
+   "lat": 12.5,
+   "lon": 78.83333333333333,
+   "tz": 5.5,
+   "lagnaAbs": 228.15576316698102,
+   "grahas": [
+    205.94071409073257,
+    47.21112338552911,
+    291.2105681807119,
+    187.19595967762947,
+    96.67063859069141,
+    211.0972953045583,
+    199.70563687593958,
+    254.83536754840418,
+    74.83536754840418
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 17,
+   "moonNak": 4
+  },
+  {
+   "name": "pvr-test-24",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1996,
+    12,
+    7
+   ],
+   "tob": [
+    10,
+    34,
+    0.0
+   ],
+   "lat": 13.0878,
+   "lon": 80.2785,
+   "tz": 5.5,
+   "lagnaAbs": 292.44575884404566,
+   "grahas": [
+    231.565288370075,
+    186.95954488137758,
+    145.5397196448154,
+    249.93645138719205,
+    265.828094342742,
+    203.7171420100851,
+    336.8073542421197,
+    160.55378737447583,
+    340.55378737447586
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 27,
+   "moonNak": 15
+  },
+  {
+   "name": "pvr-test-25",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1912,
+    8,
+    8
+   ],
+   "tob": [
+    19,
+    38,
+    0.0
+   ],
+   "lat": 13.0389,
+   "lon": 80.2619,
+   "tz": 5.5,
+   "lagnaAbs": 312.21302458690457,
+   "grahas": [
+    112.98999319097103,
+    53.635418787218924,
+    141.3710335195561,
+    133.95656494228172,
+    222.96762118988093,
+    122.25566449067024,
+    40.1621183353562,
+    352.7950664967266,
+    172.79506649672658
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 26,
+   "moonNak": 5
+  },
+  {
+   "name": "pvr-test-28",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1971,
+    1,
+    26
+   ],
+   "tob": [
+    10,
+    44,
+    0.0
+   ],
+   "lat": 49.81666666666667,
+   "lon": 24.016666666666666,
+   "tz": 3.0,
+   "lagnaAbs": 325.3426123852988,
+   "grahas": [
+    282.2530334374058,
+    273.56745933500633,
+    218.60067556579014,
+    259.13977316591405,
+    218.47043894115833,
+    235.4923093531467,
+    22.315664456060606,
+    301.1635866127854,
+    121.16358661278542
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 30,
+   "moonNak": 21
+  },
+  {
+   "name": "pvr-test-30",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1944,
+    8,
+    20
+   ],
+   "tob": [
+    7,
+    11,
+    0.0
+   ],
+   "lat": 18.966666666666665,
+   "lon": 72.81666666666666,
+   "tz": 5.5,
+   "lagnaAbs": 134.58992826749474,
+   "grahas": [
+    123.83014138591248,
+    137.15500892455302,
+    151.20818916523368,
+    148.57427591110218,
+    132.21165836017332,
+    138.6690199519094,
+    74.22520928222932,
+    92.81521339855317,
+    272.81521339855317
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 2,
+   "moonNak": 11
+  },
+  {
+   "name": "pvr-test-31",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1955,
+    10,
+    28
+   ],
+   "tob": [
+    21,
+    18,
+    0.0
+   ],
+   "lat": 47.6,
+   "lon": -122.33,
+   "tz": -8.0,
+   "lagnaAbs": 85.57239869177172,
+   "grahas": [
+    191.7720035005415,
+    344.59493174096366,
+    166.86479779756334,
+    173.33350197501602,
+    124.54043677512902,
+    206.96243607227146,
+    208.35115146851,
+    236.2286795482978,
+    56.228679548297805
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 13,
+   "moonNak": 26
+  },
+  {
+   "name": "pvr-test-32",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1947,
+    8,
+    15
+   ],
+   "tob": [
+    0,
+    0,
+    0.0
+   ],
+   "lat": 27.0,
+   "lon": 78.5,
+   "tz": 5.5,
+   "lagnaAbs": 38.286154038439705,
+   "grahas": [
+    117.99464252775239,
+    93.98374731900228,
+    67.46351847520539,
+    103.6863721492184,
+    205.88032408499217,
+    112.57348398981924,
+    110.48051529205343,
+    35.06972472602197,
+    215.06972472602197
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 28,
+   "moonNak": 8
+  },
+  {
+   "name": "pvr-test-33",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1991,
+    5,
+    22
+   ],
+   "tob": [
+    20,
+    29,
+    0.0
+   ],
+   "lat": 26.3,
+   "lon": 73.06666666666666,
+   "tz": 5.5,
+   "lagnaAbs": 232.98395442553488,
+   "grahas": [
+    37.29239248701172,
+    149.6506999157049,
+    93.99725449412313,
+    13.61645461981676,
+    103.85879516628728,
+    81.19024802155768,
+    283.07629131470947,
+    267.89371988296017,
+    87.89371988296017
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 10,
+   "moonNak": 12
+  },
+  {
+   "name": "pvr-test-34",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    2000,
+    3,
+    8
+   ],
+   "tob": [
+    4,
+    41,
+    0.0
+   ],
+   "lat": 26.3,
+   "lon": 73.06666666666666,
+   "tz": 5.5,
+   "lagnaAbs": 280.728278425727,
+   "grahas": [
+    323.83963458685133,
+    345.2280866441344,
+    354.9701071139504,
+    311.4602195475636,
+    10.182675481617743,
+    299.33744784176764,
+    19.159893710431277,
+    97.66525800919352,
+    277.6652580091935
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 2,
+   "moonNak": 26
+  },
+  {
+   "name": "pvr-test-35",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1967,
+    3,
+    8
+   ],
+   "tob": [
+    17,
+    40,
+    0.0
+   ],
+   "lat": 26.3,
+   "lon": 73.06666666666666,
+   "tz": 5.5,
+   "lagnaAbs": 130.78595798835113,
+   "grahas": [
+    323.8397763189456,
+    294.1718793738904,
+    189.79878720258966,
+    315.4502702878899,
+    91.29758399838096,
+    352.08144904070156,
+    337.17272670173406,
+    16.40249807076238,
+    196.4024980707624
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 28,
+   "moonNak": 23
+  },
+  {
+   "name": "pvr-test-40",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1995,
+    1,
+    11
+   ],
+   "tob": [
+    15,
+    50,
+    37.0
+   ],
+   "lat": 13.1,
+   "lon": 80.28333333333333,
+   "tz": 5.5,
+   "lagnaAbs": 58.51701136656028,
+   "grahas": [
+    266.93815842104823,
+    27.074752270048872,
+    128.39864267382893,
+    283.2654327186972,
+    222.9798050839405,
+    220.09365215438308,
+    315.13575104616746,
+    197.42457915520544,
+    17.424579155205436
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 11,
+   "moonNak": 3
+  },
+  {
+   "name": "pvr-test-41",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1985,
+    6,
+    9
+   ],
+   "tob": [
+    10,
+    34,
+    0.0
+   ],
+   "lat": 13.0389,
+   "lon": 80.2619,
+   "tz": 5.5,
+   "lagnaAbs": 120.97341508821663,
+   "grahas": [
+    54.66579449778906,
+    311.74510955293493,
+    66.20381715370907,
+    56.69385754609782,
+    293.28416789318095,
+    8.96195888852938,
+    209.43740003683197,
+    23.06728222993954,
+    203.06728222993954
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 22,
+   "moonNak": 24
+  },
+  {
+   "name": "pvr-test-42",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    2000,
+    4,
+    9
+   ],
+   "tob": [
+    17,
+    55,
+    0.0
+   ],
+   "lat": 42.5,
+   "lon": -71.2,
+   "tz": -5.0,
+   "lagnaAbs": 172.526708954984,
+   "grahas": [
+    356.53399879429264,
+    65.34430083379006,
+    19.184514701873265,
+    331.6611143678412,
+    17.3715426151996,
+    340.07748730433553,
+    22.70214795348915,
+    95.91711043631994,
+    275.91711043631994
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 6,
+   "moonNak": 5
+  },
+  {
+   "name": "pvr-test-56",
+   "category": "PyJHora pvr_tests chart",
+   "dob": [
+    1948,
+    2,
+    24
+   ],
+   "tob": [
+    14,
+    36,
+    0.0
+   ],
+   "lat": 13.083333333333334,
+   "lon": 80.3,
+   "tz": 5.5,
+   "lagnaAbs": 81.1786465417749,
+   "grahas": [
+    311.55370050717045,
+    126.69813795776928,
+    122.16063411494198,
+    302.67489258487467,
+    242.0172306933098,
+    351.857189436938,
+    114.89258070939921,
+    24.81001993659424,
+    204.81001993659424
+   ],
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "tithi": 15,
+   "moonNak": 10
+  },
+  {
+   "name": "calcutta-1935",
+   "category": "Calcutta Time (tzdb does not model)",
+   "dob": [
+    1935,
+    6,
+    15
+   ],
+   "tob": [
+    10,
+    0,
+    0
+   ],
+   "lat": 22.5726,
+   "lon": 88.3639,
+   "tz": 5.883333333333334,
+   "lagnaAbs": 122.88435987558596,
+   "grahas": [
+    60.18685491808959,
+    218.81240909902377,
+    167.61887821382706,
+    69.87804923537507,
+    201.50036137327163,
+    104.86101772187484,
+    317.2301139924582,
+    270.54524141945,
+    90.54524141945001
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 14,
+   "moonNak": 17
+  },
+  {
+   "name": "bombay-1952",
+   "category": "Bombay Time survival (tzdb does not model)",
+   "dob": [
+    1952,
+    3,
+    1
+   ],
+   "tob": [
+    9,
+    30,
+    0
+   ],
+   "lat": 19.076,
+   "lon": 72.8777,
+   "tz": 4.85,
+   "lagnaAbs": 15.902311667198617,
+   "grahas": [
+    317.3674901001499,
+    19.821497849844828,
+    202.06866223763208,
+    324.4841939420035,
+    353.0208376879383,
+    287.87353407784144,
+    170.65874006737994,
+    307.0804938523758,
+    127.08049385237581
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 6,
+   "moonNak": 2
+  },
+  {
+   "name": "hisar-1943-wartime",
+   "category": "wartime IST +6:30",
+   "dob": [
+    1943,
+    9,
+    10
+   ],
+   "tob": [
+    7,
+    45,
+    0
+   ],
+   "lat": 29.1492,
+   "lon": 75.7217,
+   "tz": 6.5,
+   "lagnaAbs": 150.50888387688522,
+   "grahas": [
+    143.40884204198082,
+    266.57362057107446,
+    45.86447004975161,
+    166.29591876660461,
+    112.36951337185769,
+    137.00005173487367,
+    62.76822689630018,
+    111.09843293143808,
+    291.0984329314381
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 11,
+   "moonNak": 20
+  },
+  {
+   "name": "delhi-1700-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "dob": [
+    1700,
+    3,
+    15
+   ],
+   "tob": [
+    8,
+    0,
+    0
+   ],
+   "lat": 28.6139,
+   "lon": 77.209,
+   "tz": 5.15,
+   "lagnaAbs": 11.793031714816486,
+   "grahas": [
+    334.893467887985,
+    273.3909510110728,
+    213.77747071196427,
+    324.27100984848994,
+    276.2683817112675,
+    3.5889021793830542,
+    317.4759539442972,
+    143.79567999061985,
+    323.7956799906199
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 25,
+   "moonNak": 21
+  },
+  {
+   "name": "madras-1880-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "dob": [
+    1880,
+    7,
+    4
+   ],
+   "tob": [
+    6,
+    15,
+    0
+   ],
+   "lat": 13.0827,
+   "lon": 80.2707,
+   "tz": 5.35,
+   "lagnaAbs": 87.73792250723459,
+   "grahas": [
+    80.18023254953322,
+    41.94351954987912,
+    117.33603569657363,
+    106.04785730814041,
+    355.36450323285123,
+    77.42516449771556,
+    5.592192658929106,
+    253.99781978235754,
+    73.99781978235751
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 27,
+   "moonNak": 4
+  },
+  {
+   "name": "rome-1582-cutover",
+   "category": "Gregorian cutover day",
+   "dob": [
+    1582,
+    10,
+    15
+   ],
+   "tob": [
+    12,
+    0,
+    0
+   ],
+   "lat": 41.9028,
+   "lon": 12.4964,
+   "tz": 0.8333333333333334,
+   "lagnaAbs": 252.50151934879412,
+   "grahas": [
+    183.66284279420336,
+    54.05422909097046,
+    88.34916359359357,
+    178.22856789906348,
+    294.2877860753259,
+    149.66780300497007,
+    316.58917258567243,
+    256.35441171843536,
+    76.35441171843536
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 20,
+   "moonNak": 5
+  },
+  {
+   "name": "athens-1000",
+   "category": "far past (year 1000)",
+   "dob": [
+    1000,
+    1,
+    1
+   ],
+   "tob": [
+    12,
+    0,
+    0
+   ],
+   "lat": 37.9838,
+   "lon": 23.7275,
+   "tz": 1.5833333333333333,
+   "lagnaAbs": 7.444795301357942,
+   "grahas": [
+    271.23122748339074,
+    119.68216581051736,
+    108.50939593815843,
+    263.4963552411919,
+    259.21683415969875,
+    304.2627899986746,
+    37.50754636285305,
+    16.272542867936934,
+    196.27254286793692
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 18,
+   "moonNak": 9
+  },
+  {
+   "name": "delhi-2300",
+   "category": "far future (2300)",
+   "dob": [
+    2300,
+    6,
+    15
+   ],
+   "tob": [
+    12,
+    0,
+    0
+   ],
+   "lat": 28.6139,
+   "lon": 77.209,
+   "tz": 5.5,
+   "lagnaAbs": 141.30393307358304,
+   "grahas": [
+    55.93783688352807,
+    14.552070181152954,
+    209.75656768536297,
+    47.921363055772204,
+    122.09689459358327,
+    11.25524539616849,
+    97.86185913025895,
+    45.978092550513935,
+    225.97809255051394
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 27,
+   "moonNak": 2
+  },
+  {
+   "name": "svalbard-2015",
+   "category": "high latitude 78N",
+   "dob": [
+    2015,
+    1,
+    15
+   ],
+   "tob": [
+    12,
+    0,
+    0
+   ],
+   "lat": 78.2232,
+   "lon": 15.6267,
+   "tz": 1.0,
+   "lagnaAbs": null,
+   "grahas": [
+    270.8986154871883,
+    204.4608328592713,
+    308.31002203974805,
+    289.78311677143665,
+    116.35120380598133,
+    290.75864640576185,
+    218.1661399733904,
+    170.10455244170078,
+    350.1045524417008
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 25,
+   "moonNak": 16
+  },
+  {
+   "name": "mcmurdo-2000",
+   "category": "Antarctic / polar night",
+   "dob": [
+    2000,
+    6,
+    21
+   ],
+   "tob": [
+    0,
+    0,
+    0
+   ],
+   "lat": -77.8419,
+   "lon": 166.6863,
+   "tz": 12.0,
+   "lagnaAbs": null,
+   "grahas": [
+    65.5979154540023,
+    284.30135450579064,
+    68.81731120411399,
+    85.79263175777815,
+    34.047953854534846,
+    68.08550821262921,
+    31.630417577360323,
+    92.1257896389788,
+    272.1257896389788
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 19,
+   "moonNak": 22
+  },
+  {
+   "name": "fiji-antimeridian",
+   "category": "antimeridian (+180)",
+   "dob": [
+    1999,
+    12,
+    31
+   ],
+   "tob": [
+    23,
+    59,
+    0
+   ],
+   "lat": -16.85,
+   "lon": 179.9833,
+   "tz": 12.0,
+   "lagnaAbs": 167.660641628768,
+   "grahas": [
+    255.50143274797603,
+    187.35657261948106,
+    303.34219121018407,
+    246.49401551313517,
+    1.3617434536948894,
+    216.5112014876067,
+    16.562240518422012,
+    101.24045238213603,
+    281.240452382136
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 25,
+   "moonNak": 15
+  },
+  {
+   "name": "kiritimati-plus14",
+   "category": "UTC+14 date line",
+   "dob": [
+    2005,
+    5,
+    5
+   ],
+   "tob": [
+    5,
+    5,
+    0
+   ],
+   "lat": 1.8721,
+   "lon": -157.4278,
+   "tz": 14.0,
+   "lagnaAbs": 359.54065011161606,
+   "grahas": [
+    20.31699449883511,
+    334.0643205295802,
+    308.6168025213633,
+    354.7571619077932,
+    166.4679785082297,
+    29.252340673190005,
+    88.13774244322461,
+    357.84619850178854,
+    177.84619850178854
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 27,
+   "moonNak": 26
+  },
+  {
+   "name": "dst-gap-ny-2026",
+   "category": "DST gap wall time (offset as entered)",
+   "dob": [
+    2026,
+    3,
+    8
+   ],
+   "tob": [
+    2,
+    30,
+    0
+   ],
+   "lat": 40.7128,
+   "lon": -74.006,
+   "tz": -5.0,
+   "lagnaAbs": 248.19480831533258,
+   "grahas": [
+    323.51286695169034,
+    199.7330483651971,
+    310.291078036863,
+    321.78665528679835,
+    80.87558419840508,
+    338.10580218298946,
+    338.3892373929929,
+    314.4348757945507,
+    134.4348757945507
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 20,
+   "moonNak": 15
+  },
+  {
+   "name": "moon-crossing-second",
+   "category": "Moon sign-crossing second",
+   "dob": [
+    1996,
+    5,
+    29
+   ],
+   "tob": [
+    16,
+    59,
+    37
+   ],
+   "lat": 29.1492,
+   "lon": 75.7217,
+   "tz": 5.5,
+   "lagnaAbs": 195.6151659517544,
+   "grahas": [
+    44.56627632397677,
+    180.00032149815397,
+    25.994095945716605,
+    25.947707742238535,
+    262.89527876931555,
+    62.78355573571161,
+    341.54577711119657,
+    170.7140636248762,
+    350.7140636248762
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 12,
+   "moonNak": 14
+  },
+  {
+   "name": "eclipse-total-2027-luxor",
+   "category": "total solar eclipse 2027",
+   "dob": [
+    2027,
+    8,
+    2
+   ],
+   "tob": [
+    12,
+    0,
+    0
+   ],
+   "lat": 25.6872,
+   "lon": 32.6396,
+   "tz": 2.0,
+   "lagnaAbs": 194.45986682758354,
+   "grahas": [
+    105.67312849502254,
+    105.61611368269125,
+    166.45194803620555,
+    95.6947138147708,
+    127.2546216479485,
+    103.03037436664725,
+    3.588049455785698,
+    287.29745949037874,
+    107.29745949037874
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 30,
+   "moonNak": 8
+  },
+  {
+   "name": "london-1850-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "dob": [
+    1850,
+    4,
+    10
+   ],
+   "tob": [
+    9,
+    20,
+    0
+   ],
+   "lat": 51.5074,
+   "lon": -0.1278,
+   "tz": -0.016666666666666666,
+   "lagnaAbs": 78.15106708132708,
+   "grahas": [
+    358.38743922727,
+    332.2831849977886,
+    79.97175556828101,
+    350.24949407786926,
+    142.66536591400853,
+    8.04190053900402,
+    350.28421465362214,
+    119.17136523255714,
+    299.17136523255715
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 28,
+   "moonNak": 25
+  },
+  {
+   "name": "paris-1900-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "dob": [
+    1900,
+    5,
+    20
+   ],
+   "tob": [
+    14,
+    10,
+    0
+   ],
+   "lat": 48.8566,
+   "lon": 2.3522,
+   "tz": 0.15,
+   "lagnaAbs": 157.7997810759308,
+   "grahas": [
+    36.603388338298544,
+    289.94837825778444,
+    9.94063506384421,
+    25.278718401355913,
+    224.4439730984163,
+    79.96451852436687,
+    251.5478563335434,
+    229.29908183280122,
+    49.29908183280122
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 22,
+   "moonNak": 22
+  },
+  {
+   "name": "wellington-1900-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "dob": [
+    1900,
+    11,
+    11
+   ],
+   "tob": [
+    11,
+    11,
+    0
+   ],
+   "lat": -41.2865,
+   "lon": 174.7762,
+   "tz": 11.65,
+   "lagnaAbs": 296.3281148840538,
+   "grahas": [
+    205.6646018387873,
+    78.82988025508838,
+    121.95231134421424,
+    223.73453758644808,
+    232.03973825298604,
+    165.91358826449763,
+    249.57431030390342,
+    220.05744202237227,
+    40.05744202237224
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 20,
+   "moonNak": 6
+  },
+  {
+   "name": "barrow-2018",
+   "category": "high latitude 71N",
+   "dob": [
+    2018,
+    12,
+    1
+   ],
+   "tob": [
+    13,
+    0,
+    0
+   ],
+   "lat": 71.2906,
+   "lon": -156.7886,
+   "tz": -9.0,
+   "lagnaAbs": null,
+   "grahas": [
+    225.54264801365787,
+    159.99581744823152,
+    315.9499206000732,
+    215.44654197504914,
+    221.09041542155177,
+    185.46214605465184,
+    253.81047188684337,
+    95.04359908528146,
+    275.04359908528147
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 25,
+   "moonNak": 12
+  },
+  {
+   "name": "ushuaia-1995",
+   "category": "southern high latitude",
+   "dob": [
+    1995,
+    6,
+    21
+   ],
+   "tob": [
+    10,
+    30,
+    0
+   ],
+   "lat": -54.8019,
+   "lon": -68.303,
+   "tz": -3.0,
+   "lagnaAbs": 71.50902510245656,
+   "grahas": [
+    65.92795421862733,
+    354.9936948656447,
+    139.47407404560732,
+    46.71745817228198,
+    224.27036472508055,
+    49.46789946017885,
+    330.7742762831958,
+    188.88589509525954,
+    8.88589509525957
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 25,
+   "moonNak": 27
+  },
+  {
+   "name": "reykjavik-2024",
+   "category": "high latitude",
+   "dob": [
+    2024,
+    2,
+    29
+   ],
+   "tob": [
+    23,
+    59,
+    0
+   ],
+   "lat": 64.1466,
+   "lon": -21.9426,
+   "tz": 0.0,
+   "lagnaAbs": 182.68095490589675,
+   "grahas": [
+    316.7011397228509,
+    196.28070088603414,
+    288.7331114049373,
+    318.1446017647702,
+    17.12604868586563,
+    292.309524573347,
+    315.7273115221125,
+    353.5065666760161,
+    173.50656667601606
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 20,
+   "moonNak": 15
+  },
+  {
+   "name": "jaipur-1750-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "dob": [
+    1750,
+    8,
+    15
+   ],
+   "tob": [
+    5,
+    40,
+    0
+   ],
+   "lat": 26.9124,
+   "lon": 75.7873,
+   "tz": 5.05,
+   "lagnaAbs": 122.78004255392491,
+   "grahas": [
+    121.58956616047546,
+    266.53372523718593,
+    121.91372387975716,
+    114.92252079081601,
+    14.957833801981113,
+    84.94332645484593,
+    215.27011115920772,
+    247.94786378203491,
+    67.94786378203491
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 13,
+   "moonNak": 20
+  },
+  {
+   "name": "beijing-1200-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "dob": [
+    1200,
+    4,
+    4
+   ],
+   "tob": [
+    11,
+    0,
+    0
+   ],
+   "lat": 39.9042,
+   "lon": 116.4074,
+   "tz": 7.766666666666667,
+   "lagnaAbs": 93.64789844936732,
+   "grahas": [
+    1.7311584019427912,
+    133.01397024615602,
+    293.4616984651796,
+    13.61372173184202,
+    222.37102131429492,
+    15.692543323471236,
+    329.87958575318873,
+    100.28456547816613,
+    280.28456547816614
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 11,
+   "moonNak": 10
+  },
+  {
+   "name": "cairo-1885-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "dob": [
+    1885,
+    10,
+    2
+   ],
+   "tob": [
+    15,
+    25,
+    0
+   ],
+   "lat": 30.0444,
+   "lon": 31.2357,
+   "tz": 2.0833333333333335,
+   "lagnaAbs": 299.58902508137794,
+   "grahas": [
+    167.2429846328068,
+    91.48973824984192,
+    107.17228933273957,
+    156.7013264234007,
+    149.1863885195772,
+    205.80313684694107,
+    75.8397556585388,
+    152.43745840200307,
+    332.4374584020031
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 24,
+   "moonNak": 7
+  },
+  {
+   "name": "sydney-1850-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "dob": [
+    1850,
+    9,
+    9
+   ],
+   "tob": [
+    20,
+    45,
+    0
+   ],
+   "lat": -33.8688,
+   "lon": 151.2093,
+   "tz": 10.083333333333334,
+   "lagnaAbs": 2.8947840710078516,
+   "grahas": [
+    144.59643484896552,
+    187.79347290255973,
+    169.29614219537504,
+    170.93931578614473,
+    157.94000427915515,
+    189.31779575555626,
+    358.06457307840253,
+    111.11365035524994,
+    291.11365035524994
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 4,
+   "moonNak": 15
+  },
+  {
+   "name": "newyork-1850-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "dob": [
+    1850,
+    12,
+    25
+   ],
+   "tob": [
+    18,
+    5,
+    0
+   ],
+   "lat": 40.7128,
+   "lon": -74.006,
+   "tz": -4.933333333333334,
+   "lagnaAbs": 91.48444937468017,
+   "grahas": [
+    252.11318260017336,
+    162.96895215466046,
+    244.7521633001832,
+    267.32452880551676,
+    178.47952773174796,
+    237.53949316959654,
+    352.4474790709173,
+    105.41622085035607,
+    285.41622085035607
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 23,
+   "moonNak": 13
+  },
+  {
+   "name": "moscow-1900-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "dob": [
+    1900,
+    2,
+    14
+   ],
+   "tob": [
+    7,
+    35,
+    0
+   ],
+   "lat": 55.7558,
+   "lon": 37.6173,
+   "tz": 2.5,
+   "lagnaAbs": 303.02000142332867,
+   "grahas": [
+    302.62389039700565,
+    118.63808760844236,
+    295.9399588982162,
+    306.0943918206656,
+    225.81857221067781,
+    338.29531545628663,
+    249.8622870401019,
+    234.35305705303622,
+    54.353057053036196
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 15,
+   "moonNak": 9
+  },
+  {
+   "name": "sunrise-exact-delhi",
+   "category": "exact sunrise birth",
+   "dob": [
+    1996,
+    5,
+    29
+   ],
+   "tob": [
+    5,
+    28,
+    33.2
+   ],
+   "lat": 28.6139,
+   "lon": 77.209,
+   "tz": 5.5,
+   "lagnaAbs": 44.10045876581855,
+   "grahas": [
+    44.10614581871772,
+    173.62454235440896,
+    25.64431781630901,
+    25.89572622234975,
+    262.9307559386944,
+    62.9555702904287,
+    341.5085525099145,
+    170.73949476305523,
+    350.73949476305523
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "tithi": 11,
+   "moonNak": 14
+  },
+  {
+   "name": "sunset-exact-delhi",
+   "category": "exact sunset birth",
+   "dob": [
+    1996,
+    5,
+    29
+   ],
+   "tob": [
+    19,
+    8,
+    46.6
+   ],
+   "lat": 28.6139,
+   "lon": 77.209,
+   "tz": 5.5,
+   "lagnaAbs": 224.64674641361958,
+   "grahas": [
+    44.652265460689534,
+    181.20321632135963,
+    26.05944569506179,
+    25.959337977262233,
+    262.8885805108833,
+    62.75044917701781,
+    341.55270267474094,
+    170.70931053549634,
+    350.70931053549634
+   ],
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
    "tithi": 12,
    "moonNak": 14
   }

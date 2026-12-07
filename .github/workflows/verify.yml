@@ -46,6 +46,24 @@ jobs:
             node "tests/$t.mjs"
           done
 
+      # Phase 0.3 oracle ladder: Skyfield reading JPL DE440 directly —
+      # independent code AND data from both Swiss and PyJHora. Catches
+      # ephemeris/porting bugs the agreement benchmark cannot. A real
+      # disagreement fails this step on purpose (see the docstring in
+      # site/tests/oracle_ladder.py — tolerances are never loosened).
+      - name: Cache the DE440s ephemeris kernel
+        uses: actions/cache@v4
+        with:
+          path: ~/skyfield-data
+          key: skyfield-de440s-v1
+
+      - name: Oracle ladder (Skyfield + JPL DE440)
+        working-directory: site
+        run: |
+          python3 -m pip install --quiet skyfield
+          node tests/dump_tropical.mjs
+          python3 tests/oracle_ladder.py
+
       - name: Install chrome-headless-shell for the e2e harness
         run: |
           set -e
