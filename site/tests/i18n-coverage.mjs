@@ -37,6 +37,14 @@ const items = [];
 for (const m of html.matchAll(/<(h2|h3|h4)([^>]*)>([\s\S]*?)<\/\1>/g)) items.push({ kind: m[1], attrs: m[2], inner: m[3] });
 for (const m of html.matchAll(/<span class="field-label"([^>]*)>([\s\S]*?)<\/span>/g)) items.push({ kind: "label", attrs: m[1], inner: m[2] });
 for (const m of html.matchAll(/<button([^>]*)>([\s\S]*?)<\/button>/g)) items.push({ kind: "button", attrs: m[1], inner: m[2] });
+// Final-QA extension (2026-12-06): <summary> elements are user-visible
+// labels too — the "Show Math & Source" / "What does this mean?" class
+// sat outside the sweep and stayed English in Hindi mode. They are
+// swept from now on; every one must carry a key.
+for (const m of html.matchAll(/<summary([^>]*)>([\s\S]*?)<\/summary>/g)) items.push({ kind: "summary", attrs: m[1], inner: m[2] });
+// Same extension for .setting-label spans (chart-toolbar labels —
+// Ayanamsa / Nodes / Transits / Aspects / SAV — the same blind spot).
+for (const m of html.matchAll(/<span class="setting-label"([^>]*)>([\s\S]*?)<\/span>/g)) items.push({ kind: "setting-label", attrs: m[1], inner: m[2] });
 
 let covered = 0, allowlisted = 0;
 for (const it of items) {

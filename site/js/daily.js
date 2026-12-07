@@ -64,6 +64,20 @@ export function gocharToday(engine, tzOffsetMinutes) {
 }
 
 // One-line highlight per transit Moon sign (classical theme, plain words).
+export const MOON_TRANSIT_THEMES_HI = [
+  "मेष में चंद्र: दिन का स्वर सीधा और ऊर्जावान।",
+  "वृषभ में चंद्र: दिन का स्वर स्थिर, सुख और धन की ओर।",
+  "मिथुन में चंद्र: दिन का स्वर बातूनी और जिज्ञासु।",
+  "कर्क में चंद्र: दिन का स्वर घर-परिवार की ओर।",
+  "सिंह में चंद्र: दिन का स्वर गर्वीला और अभिव्यंजक।",
+  "कन्या में चंद्र: दिन का स्वर सावधान और बारीकी-पसंद।",
+  "तुला में चंद्र: दिन का स्वर संतुलित और लोगों की ओर।",
+  "वृश्चिक में चंद्र: दिन का स्वर गहन और निजी।",
+  "धनु में चंद्र: दिन का स्वर खुला और सीखने की ओर।",
+  "मकर में चंद्र: दिन का स्वर काम और कर्तव्य की ओर।",
+  "कुम्भ में चंद्र: दिन का स्वर समूह और विचारों की ओर।",
+  "मीन में चंद्र: दिन का स्वर सौम्य और चिंतनशील।",
+];
 export const MOON_TRANSIT_THEMES = [
   "Moon in Aries: a direct, energetic tone to the day.",
   "Moon in Taurus: a steady, comfort-and-money tone to the day.",

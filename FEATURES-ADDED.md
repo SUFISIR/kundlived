@@ -1016,3 +1016,116 @@ parses the shipped CSS and asserts WCAG ratios for all 5 effective
 modes — text pairs ≥ 4.5:1, chart graphical pairs ≥ 3:1 — and the
 e2e switches every mode at 390px asserting the 56px header and
 zero horizontal overflow.
+
+## Final QA, Layout & Regression Audit (2026-12-06, owner's checklist)
+
+An independent audit round (separate CDP harness + hand-computed
+spot-checks, on top of the shipped suites) over the whole app at
+360/375/390px and desktop. Baseline was already green (Node 2,645 +
+e2e 232/232 + benchmark 103/103 + oracle ladder PASS); the audit
+found and fixed one real defect class, and verified the rest.
+
+### ISSUE FOUND & FIXED — Hindi mode left dynamic UI in English
+
+The i18n coverage sweep only ever swept static headings/labels, so
+whole classes of user-visible strings rendered in English even in
+Hindi mode, and the language toggle re-rendered only the main chart,
+leaving the rest of a generated result (and all of Daily) in the
+previous language. Fixes:
+
+- **Daily render path (app.js)** — bilingual ternaries for the
+  Panchanga table labels + sunrise note, Gochar headers +
+  Retrograde/Direct, the personal transit strip (also fixes an
+  English ordinal bug there: `${house}th` produced "1th/2th/3th";
+  now `ordinalEn`), the Batch 3 now-cards (Hora/Choghadiya/Rahu Kaal
+  incl. the polar note), Hora/Choghadiya/Trikalam tables, Tara Bala,
+  Chandra Bala, Bhadra, Panchaka, Panchaka Rahitha, the Muhurta
+  Shuddhi preset blocks, monthly/Sankranti/Grahan tables and the
+  Prasna note. Moon transit themes gained a Hindi array
+  (`MOON_TRANSIT_THEMES_HI` in daily.js).
+- **Calculator result** — folio title, on-device badge + note, house
+  convention line, the Sandhi boundary alert, "Running now" dasha
+  line, and the whole Sade Sati block (incl. a Hindi map for the
+  engine's closed set of phase names) are bilingual; the dosha
+  verdict lines (Manglik/Kaal Sarp/Pitra headings + present/absent +
+  cancellation verdicts) are bilingual.
+- **Static blind spots keyed** — all 37 "Show Math & Source"
+  summaries, the 4 "What does this mean?" explainer blocks
+  (summary + paragraph), the Hora note, Bala prefill note, Shuddhi
+  intro, Matching intro, manual-coordinates summary, the sensitivity
+  slider's static labels, the 6 chart-toolbar setting-labels
+  (Ayanamsa / Nodes / Live Transits / Aspects / SAV / Lunar Nodes)
+  and the Matching "Mode:" label now carry data-i18n keys with Hindi
+  strings in i18n.js.
+- **Toggle completeness** — `applyLang()` now re-renders the full
+  result via `renderAll(lastChart)` (reader's result tab and scroll
+  position preserved, no auto-scroll), repaints the drift-alarm note
+  from the stored comparison (`lastAudit`), and re-runs Daily when
+  it has been rendered. A mid-session toggle no longer leaves a
+  half-English page.
+- **Guard strengthened** — `tests/i18n-coverage.mjs` now also sweeps
+  `<summary>` and `.setting-label` elements (300 → 308 static
+  elements, 285 keyed, 0 uncovered), so this class cannot regress
+  silently again.
+
+Residual (reported, not hidden): long-form generated prose stays
+English in Hindi mode — dasha-notes.json classical themes, planet
+insight-card prose, the dosha reason/definition texts from
+features.js, "Show Math & Source" panel bodies (verbatim technical
+source text — PyJHora identifiers and formulas, kept auditable on
+purpose), chart aria-label summaries, and the Chart Receipt's
+engineering lines (proper nouns/versions). Translating those is a
+content project, not a label fix.
+
+### Verified clean (no issues found)
+
+- **Benchmark integrity** — 103/103 through the Web Worker job path
+  (verify-worker), 0.02° tolerance, Moon nakshatra + tithi exact;
+  oracle ladder PASS (the documented pre-1945 Moon DE431-vs-DE440
+  NOTE stands, tolerances untouched).
+- **Sandhi ±30 min slider** — dragged to −30/−17/0/+13/+30 on the
+  golden chart: Lagna/Moon/warning update in ≤54 ms, Moon flips
+  Virgo 29°42′ → Libra 0°16′ across the range, zero NaN/undefined
+  anywhere in the result view.
+- **Hand spot-checks** — Drishti sets worked by hand for the golden
+  chart (Mars@7→{1,2,10}, Jupiter@3→{7,9,11}, Saturn@6→{3,8,12},
+  Moon@12→{6}, Venus@9→{3}) match aspects.js exactly; Vargottama =
+  {Sun, Moon}, Mars not; a second chart (1950 Delhi) resolves all 81
+  AD midpoints to their own MD/AD and its first MD lord equals its
+  Moon-nakshatra lord.
+- **Layout** — header exactly 56px single-row at 360/375/390px on
+  all five views; zero horizontal overflow everywhere (one 360px
+  Daily reading of scrollWidth 362 was the device-metrics rounding
+  of the emulated viewport itself — overflow 0); Mahadasha dates
+  nowrap, single-line (9/9); gap above footer 24px; at full scroll
+  the footer's bottom sits exactly at the mobile dock's top (0px
+  clearance, by construction body padding-bottom 56px = dock 56px).
+  (An early audit probe reported the footer "hidden" — that was a
+  harness artifact: programmatic scrollTo clamps in headless-shell;
+  wheel-scrolling to the true bottom shows the designed geometry.)
+- **Controls & state** — every control in the owner's list is
+  exercised by the e2e (232/232): Tradition Lens ×4, workspace tabs
+  ×4, chart toggles, tap-to-inspect + Aspects + gochara overlay
+  together, Daily now-bars + all 4 scanner presets, Compatibility
+  deep panels, clickable ACG readout, Method search/pills/expand-all,
+  theme cycle + print from every mode (white bg, header/dock hidden
+  in print from Paper, Light and Dark alike).
+- **Console / network / PWA** — independent capture across load,
+  generation, all views and all 5 guide pages: zero JS exceptions,
+  zero console.error, zero same-origin HTTP ≥400, zero same-origin
+  failed fetches. The only failed requests were cross-origin and
+  environment-caused (this sandbox's tunnel blocks Google Fonts,
+  the Cloudflare beacon and the Render API — ERR_TUNNEL_CONNECTION_
+  FAILED; the app absorbed the API failure with zero exceptions,
+  exactly the designed "asleep is not an error" state). SW registers
+  and activates; a cold offline reload boots the full app from
+  cache. Footer carries AGPL-3.0 / Swiss Ephemeris GPL-3.0 with a
+  clean "Licences & Source" link; no raw GitHub URL text and no
+  SW-cache/debug strings are user-visible anywhere.
+
+### Totals after fixes
+
+Node battery **2,696 checks, 0 failed** (i18n-coverage grew
+234 → 285 with the widened sweep); e2e **232/232**; benchmark
+**103/103**; oracle ladder **PASS**. SW cache bumped to
+`kundlived-v12-final-qa`.
