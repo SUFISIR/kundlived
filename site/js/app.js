@@ -39,8 +39,8 @@ import { HI, STRINGS, LANGS, SIGNS_BY_LANG, PLANETS_BY_LANG, NAKSHATRAS_BY_LANG,
 import { buildReading } from "./plainreading.js";
 import { BABY_NAMES, NAMES_SOURCE_NOTE } from "./names-data.js";
 import { computeLensFacts, buildLalKitabReading, buildNumerologyReading, buildSangam } from "./threelenses.js";
-import dashaNotes from "./dasha-notes.json" with { type: "json" };
-import remediesData from "./remedies.json" with { type: "json" };
+import dashaNotes from "./dasha-notes-data.js";
+import remediesData from "./remedies-data.js";
 
 // --- Live Backend (owner: fill in the Render service URL once it exists;
 // see render.yaml + DEPLOY.md). While this is empty, the site runs purely
@@ -222,6 +222,15 @@ $("lonInput").addEventListener("change", updatePill);
 // v3-style autocomplete dropdown for the main place field (built-in list;
 // the Live Backend geocoding extension is staged in docs/live-backend-task.md)
 const cityList = $("cityList");
+// Mobile pick hardening (bug fix, Dec 2026): on touch browsers the
+// tap on a suggestion must register before the field's blur/scroll
+// eats it — a delegated pointerdown fires first and forwards to the
+// item's own click handler. Where pointer events are unavailable the
+// plain click path below still applies.
+cityList.addEventListener("pointerdown", (e) => {
+  const li = e.target.closest("li");
+  if (li) { e.preventDefault(); li.click(); }
+});
 $("placeInput").addEventListener("input", (e) => {
   // The gazetteer/web lookups go FIRST: the curated branch below
   // returns early when nothing curated matches, and a town that is
@@ -243,7 +252,7 @@ $("placeInput").addEventListener("input", (e) => {
 });
 document.addEventListener("click", (e) => { if (!e.target.closest(".autocomplete-wrap")) cityList.classList.remove("open"); });
 
-$("unsureCheck").addEventListener("change", (e) => { $("unsureNote").hidden = !e.target.checked; });
+$("unsureCheck").addEventListener("change", (e) => { const n = $("unsureNote"); n.hidden = !e.target.checked; n.classList.toggle("on", e.target.checked); });
 
 // Ayanamsa badge (orrery caption) follows the select immediately, not
 // only after a chart is generated.
@@ -2191,6 +2200,20 @@ function renderAll(chart) {
   $("statMoon").innerHTML = `${signName(moon.sign)} ${fmtDMS(moon.degree)}${moon.boundaryDist < 1 ? ' <em class="warn-dot" title="Within 1° of sign boundary (Sandhi)">!</em>' : ""}`;
   $("statNakshatra").textContent = `${nakName(moon.nakshatra.index)} · Pada ${moon.nakshatra.pada}`;
   $("statTithi").textContent = `${pakshaName(chart.panchanga.tithi.paksha)} ${tithiName(chart.panchanga.tithi.number - 1)} · ${varaShort(chart.panchanga.vara.index)}`;
+  // F4: share group — the URL carries ONLY the two sign names.
+  {
+    const shareUrl = `https://kundlived.pages.dev/share/${SIGNS[chart.lagna.sign].toLowerCase()}-${SIGNS[moon.sign].toLowerCase()}/`;
+    const shareText = `My KundliVed combination: Lagna ${SIGNS[chart.lagna.sign]} · Moon ${SIGNS[moon.sign]} — ${shareUrl}`;
+    const sg = $("shareGroup");
+    if (sg) {
+      sg.hidden = false;
+      $("shareWhats").href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+      $("shareCopy").onclick = () => { if (navigator.clipboard) navigator.clipboard.writeText(shareUrl); showToast(tx("Link copied — it contains only the two sign names.", "लिंक कॉपी हो गया — इसमें केवल दो राशि नाम हैं।", "दुवा कॉपी झाला — त्यात फक्त दोन राशी नावे आहेत.", "இணைப்பு நகலெடுக்கப்பட்டது — அதில் இரண்டு ராசி பெயர்கள் மட்டுமே உள்ளன.")); };
+      const nat = $("shareNative");
+      if (navigator.share) { nat.hidden = false; nat.onclick = () => navigator.share({ title: "KundliVed", text: shareText, url: shareUrl }).catch(() => {}); }
+      else nat.hidden = true;
+    }
+  }
   $("colAyanamsa").textContent = `${chart.settings.ayanamsaName} · ${fmtDMS(chart.ayanamsa)}`;
   $("nodeTxt").textContent = chart.settings.nodeConvention;
   $("colHouse").textContent = tx("Whole Sign (Rashi = Bhava)", "पूर्ण राशि (राशि = भाव)", "पूर्ण राशी (राशी = भाव)", "முழு ராசி (ராசி = பாவம்)");
@@ -2333,7 +2356,25 @@ $("loadSampleBtn").addEventListener("click", () => {
   $("ayanamsaSelect").value = "lahiri"; updatePill();
   computeFromForm(true);
 });
-$("printBtn").addEventListener("click", () => window.print());
+$("printBtn").addEventListener("click", () => {
+  // Print isolation (owner order, Dec 2026): "Print chart" prints ONLY
+  // the generated chart + its key results — never the whole page. With
+  // no chart yet, it must not dump the page either: ask first.
+  if (!lastChart) {
+    showToast(tx("Generate your chart first — then Print chart has something to print.",
+      "पहले अपनी कुंडली बनाएँ — फिर “कुंडली छापें” के पास छापने को कुछ होगा।",
+      "आधी तुमची कुंडली बनवा — मग “कुंडली छापा” कडे छापण्यासारखे काही असेल.",
+      "முதலில் உங்கள் ஜாதகத்தை உருவாக்கவும் — பிறகு “ஜாதகத்தை அச்சிடு”வுக்கு அச்சிட ஏதாவது இருக்கும்."));
+    return;
+  }
+  document.body.classList.add("printing-chart");
+  const cleanup = () => {
+    document.body.classList.remove("printing-chart");
+    window.removeEventListener("afterprint", cleanup);
+  };
+  window.addEventListener("afterprint", cleanup);
+  window.print();
+});
 
 // ---------- Phase B Pack 2: book-style Janma Patrika report ----------
 // Filled on-device from the live chart when the Export menu's "full
@@ -2415,7 +2456,13 @@ function buildJanmaReport() {
   return true;
 }
 $("printReportBtn")?.addEventListener("click", () => {
-  if (!buildJanmaReport()) return;
+  if (!buildJanmaReport()) {
+    showToast(tx("Generate your chart first — the full report is built from it.",
+      "पहले अपनी कुंडली बनाएँ — पूरी रिपोर्ट उसी से बनती है।",
+      "आधी तुमची कुंडली बनवा — पूर्ण अहवाल त्यावरूनच बनतो.",
+      "முதலில் உங்கள் ஜாதகத்தை உருவாக்கவும் — முழு அறிக்கை அதிலிருந்தே உருவாகிறது."));
+    return;
+  }
   const sec = $("janmaReport");
   sec.hidden = false;
   document.body.classList.add("printing-report");
@@ -2748,6 +2795,24 @@ function renderDailyPersonal(gc, dp) {
 // the panchanga — conventions are never applied silently.
 function dailySunMode() { return $("d-sunMode")?.value === "limb" ? "limb" : "disc"; }
 function dailyMonthSystem() { return $("d-monthSystem")?.value === "purnimanta" ? "purnimanta" : "amanta"; }
+// F5: single/multi-event ICS downloads, generated entirely in the
+// browser from values already on screen — no server, no user data
+// beyond the event itself.
+function icsEscapeKv(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,"); }
+function downloadIcs(filename, events) {
+  const fmt = (dt) => dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const now = fmt(new Date());
+  const body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//KundliVed//On-device//EN",
+    ...events.map((e, i) => ["BEGIN:VEVENT", `UID:kv-${Date.now()}-${i}@kundlived.pages.dev`, `DTSTAMP:${now}`, `DTSTART:${fmt(e.startUtc)}`, `DTEND:${fmt(e.endUtc)}`, `SUMMARY:${icsEscapeKv(e.title)}`, `DESCRIPTION:${icsEscapeKv(e.desc || "From KundliVed — https://kundlived.pages.dev/")}`, "END:VEVENT"].join("\r\n")),
+    "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([body], { type: "text/calendar" }));
+  a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+const kvLocalToUtc = (y, mo, d, hoursFloat, tzOffMin) => new Date(Date.UTC(y, mo - 1, d, 0, 0) + hoursFloat * 3600000 - tzOffMin * 60000);
+
 async function renderDaily() {
   const status = $("dailyStatus");
   try {
@@ -2773,10 +2838,21 @@ async function renderDaily() {
       <tr><td>${tx("Rahu Kaal", "राहु काल", "राहू काळ", "ராகு காலம்")}</td><td>${esc(dp.rahuKaal)}</td></tr>
       <tr><td>${tx("Abhijit Muhurta", "अभिजित मुहूर्त", "अभिजित मुहूर्त", "அபிஜித் முகூர்த்தம்")}</td><td>${bundle.abhijit && !bundle.abhijit.polar ? `${fmtHours(bundle.abhijit.start)} – ${fmtHours(bundle.abhijit.end)}` : "—"}</td></tr>
       </tbody></table>
+      <p><button type="button" class="btn-outline" id="calRahuBtn">${tx("Add Rahu Kaal to calendar", "राहु काल कैलेंडर में जोड़ें", "राहू काळ कॅलेंडरमध्ये जोडा", "ராகு காலத்தை காலண்டரில் சேர்")}</button></p>
       <p class="note-text">${tx("Panchanga values are taken at sunrise, the classical convention. (The birth chart above shows the Panchanga at the exact birth moment.) Abhijit Muhurta is the 8th of the day's 15 muhurtas — one muhurta = day-length ÷ 15 — so it is centred exactly on local midday.", "पंचांग के मान सूर्योदय पर लिए जाते हैं — यही शास्त्रीय परिपाटी है। (ऊपर की जन्म कुंडली में पंचांग ठीक जन्म क्षण का है।) अभिजित मुहूर्त दिन के 15 मुहूर्तों में से 8वाँ है — एक मुहूर्त = दिन की लंबाई ÷ 15 — इसलिए यह ठीक स्थानीय मध्याह्न पर केंद्रित होता है।", "पंचांगाची मूल्ये सूर्योदयावर घेतली जातात, हीच शास्त्रीय परिपाटी आहे. (वरील जन्म कुंडलीत पंचांग अचूक जन्म क्षणाचे आहे.) अभिजित मुहूर्त दिवसाच्या 15 मुहूर्तांपैकी 8वा आहे — एक मुहूर्त = दिवसाची लांबी ÷ 15 — म्हणून तो अचूक स्थानिक मध्यान्हावर केंद्रित असतो.", "பஞ்சாங்க மதிப்புகள் சூரிய உதயத்தில் எடுக்கப்படுகின்றன, அதுவே சாஸ்திர மரபு. (மேலே உள்ள பிறப்பு ஜாதகத்தில் பஞ்சாங்கம் சரியான பிறந்த தருணத்தினுடையது.) அபிஜித் முகூர்த்தம் நாளின் 15 முகூர்த்தங்களில் 8வது — ஒரு முகூர்த்தம் = நாள் நீளம் ÷ 15 — எனவே அது சரியாக உள்ளூர் நண்பகலில் மையப்படுத்தப்படுகிறது.")}</p>
       <p class="note-text">${tx("Conventions in use", "उपयोग हुई परिपाटियाँ", "वापरलेल्या परंपरा", "பயன்படுத்தப்படும் மரபுகள்")} — ${tx("sunrise", "सूर्योदय", "सूर्योदय", "சூரிய உதயம்")}: ${dailySunMode() === "limb" ? tx("printed panchanga (upper limb, with refraction)", "छपा पंचांग (ऊपरी किनारा, अपवर्तन सहित)", "छापील पंचांग (वरची किनार, अपवर्तनासह)", "அச்சிட்ட பஞ்சாங்கம் (மேல் விளிம்பு, ஒளிவிலகலுடன்)") : tx("PyJHora disc-centre (no refraction)", "PyJHora चक्र-केंद्र (बिना अपवर्तन)", "PyJHora चक्र-केंद्र (अपवर्तनाशिवाय)", "PyJHora வட்ட மையம் (ஒளிவிலகல் இல்லை)")} · ${tx("festival month naming", "त्योहार मास नामकरण", "सण महिना नामकरण", "பண்டிகை மாதப் பெயரிடல்")}: ${dailyMonthSystem() === "purnimanta" ? tx("Purnimanta", "पूर्णिमांत", "पूर्णिमांत", "பூர்ணிமாந்தம்") : tx("Amanta", "अमांत", "अमांत", "அமாந்தம்")}.</p>
       ${explainLink("/guides/what-is-panchang", "What is Panchang? Tithi, Nakshatra, Yoga, Karana, Vara", "पंचांग क्या है? तिथि, नक्षत्र, योग, करण, वार", "पंचांग म्हणजे काय? तिथी, नक्षत्र, योग, करण, वार", "பஞ்சாங்கம் என்றால் என்ன? திதி, நட்சத்திரம், யோகம், கரணம், வாரம்")}
       ${explainLink("/guides/what-is-rahu-kaal", "What is Rahu Kaal and how is it calculated?", "राहु काल क्या है और इसकी गणना कैसे होती है?", "राहू काळ म्हणजे काय आणि तो कसा मोजतात?", "ராகு காலம் என்றால் என்ன, அது எப்படி கணக்கிடப்படுகிறது?")}`;
+    $("calRahuBtn")?.addEventListener("click", () => {
+      const [rkS, rkE] = dp.rahuKaal.split(" – ");
+      const toH = (s) => { const [h, m] = s.split(":").map(Number); return h + m / 60; };
+      downloadIcs("kundlived-rahu-kaal.ics", [{
+        title: tx("Rahu Kaal", "राहु काल", "राहू काळ", "ராகு காலம்"),
+        desc: `Rahu Kaal ${dp.rahuKaal} — KundliVed Daily. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal`,
+        startUtc: kvLocalToUtc(y, mo, d, toH(rkS), place.tzOffsetMinutes),
+        endUtc: kvLocalToUtc(y, mo, d, toH(rkE), place.tzOffsetMinutes),
+      }]);
+    });
     const gc = bundle.gc;
     $("gocharTable").innerHTML = `<thead><tr><th>${tx("Graha", "ग्रह", "ग्रह", "கிரகம்")}</th><th>${tx("Sign", "राशि", "राशी", "ராசி")}</th><th>${tx("Degree", "अंश", "अंश", "பாகை")}</th><th>${tx("Nakshatra", "नक्षत्र", "नक्षत्र", "நட்சத்திரம்")}</th><th>${tx("Motion", "गति", "गती", "இயக்கம்")}</th></tr></thead><tbody>` +
       gc.rows.map((r) => `<tr><td>${planetName(r.name)}</td><td>${signName(r.sign)}</td><td class="num">${fmtDMS(r.degree)}</td><td>${nakName(r.nakshatra.index)} ${r.nakshatra.pada}</td><td>${r.retrograde ? (tx("Retrograde", "वक्री", "वक्री", "வக்ரம்")) : (tx("Direct", "मार्गी", "मार्गी", "நேர்கதி"))}</td></tr>`).join("") + `</tbody>`;
@@ -2795,6 +2871,20 @@ async function renderDaily() {
 // ---------- daily plus (Stage A: Hora/Choghadiya/Trikalam, Bala,
 // Bhadra, Panchaka, Muhurta Shuddhi, monthly table, Sankranti) ----------
 let lastDailyCtx = null;
+let lastScanPlace = null;
+// F5: muhurta "Add first window" buttons (delegated — the scan table
+// is re-rendered per scan; the place comes from the last scan run).
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest?.(".cal-muh");
+  if (!btn || !lastScanPlace) return;
+  const [yy, mm2, dd2] = btn.dataset.date.split("-").map(Number);
+  downloadIcs("kundlived-muhurta.ics", [{
+    title: `Muhurta window — ${btn.dataset.name}`,
+    desc: "A muhurta filter window from KundliVed — https://kundlived.pages.dev/",
+    startUtc: kvLocalToUtc(yy, mm2, dd2, parseFloat(btn.dataset.start), lastScanPlace.tzOffsetMinutes),
+    endUtc: kvLocalToUtc(yy, mm2, dd2, parseFloat(btn.dataset.end), lastScanPlace.tzOffsetMinutes),
+  }]);
+});
 // Batch 3: the three "now" cards (Hora / Choghadiya / Rahu Kaal) are
 // painted by paintNowCards() from the last COMPUTE_DAILY bundle — no
 // new computation, just the clock moving over the bundle's segments.
@@ -3001,6 +3091,16 @@ function renderDailyPlus(bundle, place, y, mo, d, dp) {
     let ch = `<thead><tr><th>${tx("Choghadiya", "चौघड़िया", "चौघडिया", "சோகடியா")}</th><th>${tx("Type", "प्रकार", "प्रकार", "வகை")}</th><th>${tx("Start", "आरंभ", "सुरुवात", "தொடக்கம்")}</th><th>${tx("End", "समाप्ति", "समाप्ती", "முடிவு")}</th><th></th></tr></thead><tbody>`;
     t.choghadiya.forEach((s, i) => { ch += `<tr${chogNow === s ? ' class="row-now"' : ""}><td>${i + 1}${s.night ? (tx(" (night)", " (रात्रि)", " (रात्र)", " (இரவு)")) : ""}</td><td>${esc(s.name)}</td><td class="num">${fmtHours(s.start)}</td><td class="num">${fmtHours(s.end)}</td><td>${s.good ? (tx("favourable", "शुभ", "शुभ", "சாதகம்")) : (tx("avoid", "वर्जित", "वर्जित", "தவிர்க்கவும்"))}</td></tr>`; });
     $("choghadiyaTable").innerHTML = ch + "</tbody>";
+    document.getElementById("calChogBtn")?.closest("p")?.remove();
+    $("choghadiyaTable").insertAdjacentHTML("afterend", `<p><button type="button" class="btn-outline" id="calChogBtn">${tx("Add today's Choghadiya to calendar", "आज की चौघड़िया कैलेंडर में जोड़ें", "आजची चौघडिया कॅलेंडरमध्ये जोडा", "இன்றைய சோகடியாவை காலண்டரில் சேர்")}</button></p>`);
+    $("calChogBtn").addEventListener("click", () => {
+      downloadIcs("kundlived-choghadiya.ics", t.choghadiya.map((s) => ({
+        title: `Choghadiya — ${s.name}`,
+        desc: "Choghadiya periods from KundliVed Daily — https://kundlived.pages.dev/guides/what-is-choghadiya",
+        startUtc: kvLocalToUtc(y, mo, d, s.start, place.tzOffsetMinutes),
+        endUtc: kvLocalToUtc(y, mo, d, s.end, place.tzOffsetMinutes),
+      })));
+    });
     $("trikalamBlock").innerHTML = `<p class="note-text">${tx(`Trikalam today — Rahu Kaal <strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong> · Yamaganda <strong>${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)}</strong> · Gulika Kaal <strong>${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</strong>. Each lasts 1/8 of the day length.`, `आज के त्रिकाल — राहु काल <strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong> · यमगण्ड <strong>${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)}</strong> · गुलिक काल <strong>${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</strong>। प्रत्येक दिन की लंबाई का 1/8 होता है।`, `आजचे त्रिकाल — राहू काळ <strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong> · यमगंड <strong>${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)}</strong> · गुलिका काळ <strong>${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</strong>. प्रत्येक दिवसाच्या लांबीच्या 1/8 काळ टिकतो.`, `இன்றைய திரிகாலம் — ராகு காலம் <strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong> · யமகண்டம் <strong>${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)}</strong> · குளிகை காலம் <strong>${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</strong>. ஒவ்வொன்றும் நாள் நீளத்தின் 1/8 காலம் நீடிக்கும்.`)}</p>`;
     $("trikalamBlock").innerHTML += explainLink("/guides/what-is-choghadiya", "What is Choghadiya? Gauri vs Shubha Hora explained", "चौघड़िया क्या है? गौरी और शुभ होरा का अंतर", "चौघडिया म्हणजे काय? गौरी आणि शुभ होरा यांतील फरक", "சோகடியா என்றால் என்ன? கௌரி மற்றும் சுப ஹோரை வேறுபாடு");
   }
@@ -3160,11 +3260,11 @@ function renderScanResult(res, moon) {
     return;
   }
   const yn = (b) => b ? "✓" : "✗";
-  let th = `<div class="table-scroll"><table class="kv-table"><thead><tr><th>${tx("Date", "तिथि", "तारीख", "தேதி")}</th><th>${tx("Windows (Choghadiya)", "अवधियाँ (चौघड़िया)", "कालावधी (चौघडिया)", "சாளரங்கள் (சோகடியா)")}</th><th>${tx("Filters", "फ़िल्टर", "गाळण", "வடிகட்டிகள்")}</th></tr></thead><tbody>`;
+  let th = `<div class="table-scroll"><table class="kv-table"><thead><tr><th>${tx("Date", "तिथि", "तारीख", "தேதி")}</th><th>${tx("Windows (Choghadiya)", "अवधियाँ (चौघड़िया)", "कालावधी (चौघडिया)", "சாளரங்கள் (சோகடியா)")}</th><th>${tx("Filters", "फ़िल्टर", "गाळण", "வடிகட்டிகள்")}</th><th></th></tr></thead><tbody>`;
   for (const r of passing) {
     const wins = r.windows.map((w) => `${esc(w.name)} ${fmtHours(w.start)}–${fmtHours(w.end)}`).join(" · ");
     const filters = `${tx("Tara", "तारा", "तारा", "தாரா")} ${yn(r.tara.good)} (${esc(r.tara.name)}) · ${tx("Chandra", "चंद्र", "चंद्र", "சந்திரன்")} ${yn(r.chandra.favourable)} (${tx(`${ordinal(r.chandra.house)} house`, `${r.chandra.house}वाँ भाव`, `${r.chandra.house}वा भाव`, `${ordinal(r.chandra.house)} house`)}) · ${tx("Panchaka", "पंचक", "पंचक", "பஞ்சகம்")} ${r.panchakaActive ? (tx("running", "चल रहा है", "सुरू आहे", "நடக்கிறது")) : (tx("clear", "नहीं", "नाही", "தெளிவு"))}`;
-    th += `<tr><td class="num">${esc(r.dateISO)}</td><td>${wins}</td><td class="note-text">${filters}</td></tr>`;
+    th += `<tr><td class="num">${esc(r.dateISO)}</td><td>${wins}</td><td class="note-text">${filters}</td><td>${r.windows.length ? `<button type="button" class="btn-outline cal-muh" data-date="${esc(r.dateISO)}" data-start="${r.windows[0].start}" data-end="${r.windows[0].end}" data-name="${esc(r.windows[0].name)}">${tx("Add first window", "पहली अवधि जोड़ें", "पहिली कालावधी जोडा", "முதல் சாளரத்தைச் சேர்")}</button>` : ""}</td></tr>`;
   }
   $("scanBlock").innerHTML = head + th + "</tbody></table></div>";
 }
@@ -3189,6 +3289,7 @@ $("scanForm")?.addEventListener("submit", async (e) => {
       natalNakIdx: moon.nakshatra.index, natalMoonSign: moon.sign,
       sunMode: dailySunMode(),
     });
+    lastScanPlace = place;
     renderScanResult(res, moon);
     status.textContent = "";
   } catch (err) {
@@ -3750,6 +3851,10 @@ function showToast(msg, ms = 2600) {
   setTimeout(() => { el.remove(); }, ms);
 }
 {
+  // Shell fallback stand-down flag: index.html carries a classic-script
+  // fallback for the drawer/modal in case this module ever fails to
+  // load; setting this tells it the real wiring is live.
+  window.__kvShellLive = true;
   const drawer = $("siteDrawer"), backdrop = $("drawerBackdrop");
   const openDrawer = () => {
     if (!drawer) return;

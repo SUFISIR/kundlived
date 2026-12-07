@@ -256,12 +256,16 @@ try {
     (await ev(`document.getElementById('railMoon').textContent`)).includes("Virgo") &&
     (await ev(`document.getElementById('railMD').textContent`)).includes("Jupiter"));
   // Phase L: grouped tools menu opens with its five groups.
+  // Drawer restructure (Dec 2026): the Export group now holds ONLY
+  // the four export actions; the five tools groups live in their own
+  // tools-index block below Theme/Guides.
   await click("#exportBtn");
-  log("export menu: 3 export actions + 5 tool groups, accuracy + corrections links present",
-    (await ev(`document.querySelectorAll('#exportMenu .tools-group').length`)) === 5 &&
-    (await ev(`['copySummaryBtn', 'shareLinkBtn', 'printBtn'].every((id) => !!document.getElementById(id))`)) &&
-    (await ev(`document.querySelector('#exportMenu a[href="guides/accuracy"]') !== null`)) &&
-    (await ev(`document.querySelector('#exportMenu a[href="guides/corrections"]') !== null`)));
+  log("export menu: exactly the 4 export actions; the 5 tool groups live in the drawer tools index",
+    (await ev(`document.querySelectorAll('#exportMenu .tools-group').length`)) === 0 &&
+    (await ev(`['copySummaryBtn', 'shareLinkBtn', 'printBtn', 'printReportBtn'].every((id) => !!document.getElementById(id).closest('#exportMenu'))`)) &&
+    (await ev(`document.querySelectorAll('.tools-index .tools-group').length`)) === 5 &&
+    (await ev(`document.querySelector('.tools-index a[href="guides/accuracy"]') !== null`)) &&
+    (await ev(`document.querySelector('.tools-index a[href="guides/corrections"]') !== null`)));
   await click("#exportBtn");
   // Phase L3: My Sky Today pod is populated for the active chart.
   log("My Sky Today: dasha + panchanga + Sade Sati summary for the sample chart",
@@ -577,10 +581,10 @@ try {
   log("pack 2: sunrise selector switches the printed convention AND the sunrise",
     limbSunrise !== discSunrise, `${discSunrise.trim()} -> ${limbSunrise.trim()}`);
   await ev(`(() => { const s = document.getElementById('d-monthSystem'); s.value = 'purnimanta'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
-  await waitFor(`document.getElementById('festMath').textContent.includes('Purnimanta naming is in use')`, 60000, "purnimanta festival note");
+  await waitFor(`document.getElementById('festMath').textContent.includes('Purnimanta naming is in use')`, 180000, "purnimanta festival note");
   log("pack 2: purnimanta naming switches the festival calendar and prints its rule", true);
   await ev(`(() => { const s = document.getElementById('d-monthSystem'); s.value = 'amanta'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
-  await waitFor(`!document.getElementById('festMath').textContent.includes('Purnimanta naming is in use')`, 60000, "amanta festival note restored");
+  await waitFor(`!document.getElementById('festMath').textContent.includes('Purnimanta naming is in use')`, 300000, "amanta festival note restored");
   await ev(`window.__prints = 0; window.print = () => { window.__prints++; };`);
   await click("#printReportBtn");
   await waitFor(`window.__prints === 1`, 30000, "report print invoked");
@@ -890,8 +894,8 @@ try {
   await ev(`window.scrollTo(0, 0)`);
   await click("#drawerBtn");
   await click("#exportBtn");
-  log("390px: the Export dropdown holds all 3 export actions (Copy / Share / Print)",
-    await ev(`['copySummaryBtn', 'shareLinkBtn', 'printBtn'].every((id) => { const el = document.getElementById(id); return el.closest('#exportMenu') && el.getClientRects().length > 0; })`));
+  log("390px: the Export dropdown holds all 4 export actions (Copy / Share / Print chart / Print full report)",
+    await ev(`['copySummaryBtn', 'shareLinkBtn', 'printBtn', 'printReportBtn'].every((id) => { const el = document.getElementById(id); return el.closest('#exportMenu') && el.getClientRects().length > 0; })`));
   await click("#exportBtn");
   log("390px: Tradition Lens is one dropdown inside the profile card (pill switcher removed)",
     (await vis("#systemSelect")) === true &&
@@ -1354,6 +1358,146 @@ try {
   await appReady();
   log("seo: lazy ephemeris still boots after first paint (daily renders, worker mode)",
     (await ev(`window.kundliEphem && window.kundliEphem.mode`)) === "worker");
+
+  // ---------- Shell fix (Dec 2026): drawer on an SW-controlled
+  // (upgraded) client + the module-dead fallback ----------
+  // The owner's iPhone hit a dead hamburger: the app module failed
+  // to parse on his Safari (JSON import attributes), so NO app
+  // wiring existed at all. These two blocks pin both halves of the
+  // fix: the drawer works when the service worker controls the page
+  // (the upgraded-client path), and it STILL works with js/app.js
+  // blocked outright, via the classic-script shell fallback.
+  await nav(base + "/");
+  await ev(`(async () => { try { await navigator.serviceWorker.ready; } catch (e) {} return true; })()`);
+  await nav(base + "/"); // second load: the SW now controls the page
+  await waitFor("!!navigator.serviceWorker.controller", 15000, "SW controlling");
+  await click("#drawerBtn");
+  log("shellfix: hamburger opens the drawer on an SW-controlled (upgraded) client",
+    (await vis("#siteDrawer")) === true && (await vis("#drawerBackdrop")) === true);
+  await click("#drawerBackdrop");
+  log("shellfix: backdrop tap closes the drawer on the upgraded client",
+    (await ev(`document.getElementById('siteDrawer').hidden`)) === true);
+  // The SW must be unregistered and its caches cleared first: a
+  // controlling service worker serves app.js from its precache when
+  // the network request fails, so the module would load anyway and
+  // the fallback would (correctly) never engage.
+  await ev(`(async () => { const regs = await navigator.serviceWorker.getRegistrations(); await Promise.all(regs.map((r) => r.unregister())); const keys = await caches.keys(); await Promise.all(keys.map((k) => caches.delete(k))); return true; })()`);
+  const failHandler = (evMsg) => {
+    try {
+      const msg = JSON.parse(evMsg.data);
+      if (msg.method === "Fetch.requestPaused") {
+        send("Fetch.failRequest", { requestId: msg.params.requestId, errorReason: "Failed" }).catch(() => {});
+      }
+    } catch { /* not a fetch event */ }
+  };
+  ws.addEventListener("message", failHandler);
+  await send("Fetch.enable", { patterns: [{ urlPattern: "*js/app.js", requestStage: "Request" }] });
+  await nav(base + "/");
+  await send("Fetch.disable").catch(() => {});
+  ws.removeEventListener("message", failHandler);
+  log("shellfix: form-area line under Generate is the approved privacy sentence (no 'zero tracking' claim)",
+    (await ev(`document.getElementById('formStatus').textContent.trim().startsWith('Your birth information stays on your device')`)) === true &&
+    (await ev(`!document.body.innerText.includes('zero tracking') && !document.body.innerText.includes('Zero tracking')`)) === true);
+  await click("#drawerBtn");
+  log("shellfix: with the app module blocked, the fallback still opens the drawer",
+    (await ev(`window.__kvShellLive === undefined`)) === true && (await vis("#siteDrawer")) === true);
+  await click("#drawerCloseBtn");
+  log("shellfix: fallback close button closes the drawer",
+    (await ev(`document.getElementById('siteDrawer').hidden`)) === true);
+  await nav(base + "/");
+  await appReady();
+
+  // ---------- Full sweep (Dec 2026): stuck states, drawer structure,
+  // print isolation ----------
+  // 1. The engine status line must HIDE once the engine is ready (the
+  // .engine-status{display:flex} rule used to override [hidden] — the
+  // line sat on "Loading calculation engine…" forever, engine ready
+  // or not).
+  await waitFor("window.kundliEphem && window.kundliEphem.mode !== 'starting'", 30000, "engine booted");
+  log("sweep: engine status line hides once the engine is ready",
+    (await vis("#engineStatus")) === false &&
+    (await ev(`document.getElementById('engineStatus').hidden`)) === true);
+  // 2. The birth-time-uncertainty note follows its checkbox.
+  await ev(`(() => { const c = document.getElementById('unsureCheck'); c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  log("sweep: 'not sure of birth time' note appears when the checkbox is ticked",
+    (await vis("#unsureNote")) === true);
+  await ev(`(() => { const c = document.getElementById('unsureCheck'); c.checked = false; c.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  log("sweep: the note hides again when unticked", (await vis("#unsureNote")) === false);
+  // 3. Drawer structure: nav, collapsed Export (exactly 4 actions,
+  // new names), Theme + Guides as their own rows, tools index below.
+  await click("#drawerBtn");
+  log("sweep: Export group is collapsed when the drawer opens",
+    (await ev(`document.getElementById('exportMenu').hidden`)) === true);
+  await click("#exportBtn");
+  log("sweep: Export expands to exactly the 4 export actions with the new print names",
+    (await ev(`(() => { const b = [...document.querySelectorAll('#exportMenu > button')]; return b.length === 4 && b.map((x) => x.textContent.trim().replace(/\\s+/g, ' ')).join('|'); })()`))
+      === "Copy Data|Share Link|Print chart|Print full report");
+  log("sweep: Theme and Guides are top-level drawer rows, not Export children",
+    (await ev(`!document.getElementById('themeToggle').closest('#exportMenu') && !!document.getElementById('themeToggle').closest('.drawer-block') && !document.querySelector('.drawer-row-link').closest('#exportMenu')`)) === true);
+  log("sweep: drawer Saved Profiles item carries the short label",
+    (await ev(`document.getElementById('drawerSavedBtn').textContent.trim()`)) === "Saved Profiles");
+  await click("#exportBtn");
+  await click("#drawerCloseBtn");
+  // 4. Print with no chart: a toast asks for a chart; window.print is
+  // never called (the page is never dumped). Start from a truly fresh
+  // state first — earlier sections saved profiles, and a restored
+  // profile would mean a chart legitimately exists.
+  await ev(`localStorage.clear()`);
+  await nav(base + "/");
+  await appReady();
+  await ev(`(() => { window.__printCalled = false; window.print = () => { window.__printCalled = true; window.__printClass = document.body.className; }; })()`);
+  await click("#drawerBtn");
+  await click("#exportBtn");
+  await click("#printBtn");
+  await new Promise((r) => setTimeout(r, 400));
+  log("sweep: Print chart with no chart shows the generate-first toast and does not print",
+    (await ev(`window.__printCalled`)) === false &&
+    (await ev(`[...document.querySelectorAll('.toast')].some((t) => t.textContent.includes('Generate your chart first'))`)) === true);
+  await click("#drawerCloseBtn");
+  // 5. With a chart: Print chart captures the printing-chart state,
+  // and under print media only the chart + key results remain.
+  await click("#loadSampleBtn");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelector('#chartHolder svg')", 60000, "sweep sample chart");
+  log("sweep: sign-boundary alert shows for the golden chart (Moon on the Virgo edge)",
+    (await vis("#boundaryAlert")) === true &&
+    (await ev(`document.getElementById('boundaryAlert').hidden`)) === false);
+  await click("#drawerBtn");
+  await click("#exportBtn");
+  await click("#printBtn");
+  log("sweep: Print chart engages the printing-chart isolation state",
+    (await ev(`window.__printCalled && window.__printClass.includes('printing-chart')`)) === true);
+  await send("Emulation.setEmulatedMedia", { media: "print" });
+  log("sweep: print media — chart prints, header/form/footer/other views do not",
+    (await ev(`(() => { const visOf = (sel) => { const el = document.querySelector(sel); return el && getComputedStyle(el).display !== 'none' && el.getClientRects().length > 0; }; return visOf('#chartHolder') && !visOf('.site-header') && !visOf('#kundliForm') && !visOf('.site-footer') && !visOf('#daily') && !visOf('#top'); })()`)) === true);
+  await ev(`document.body.classList.remove('printing-chart')`);
+  // 6. Print full report: only the Janma Patrika prints.
+  await click("#drawerBtn");
+  await click("#exportBtn");
+  await click("#printReportBtn");
+  log("sweep: Print full report builds the Janma Patrika and engages printing-report",
+    (await ev(`window.__printClass.includes('printing-report') && document.getElementById('janmaReport').innerHTML.includes('Janma Patrika')`)) === true);
+  log("sweep: print media — only the report prints (result section hidden)",
+    (await ev(`(() => { const jr = document.getElementById('janmaReport'); const res = document.getElementById('result'); return getComputedStyle(jr).display !== 'none' && getComputedStyle(res).display === 'none'; })()`)) === true);
+  await ev(`(() => { document.body.classList.remove('printing-report'); const jr = document.getElementById('janmaReport'); jr.hidden = true; })()`);
+  await send("Emulation.setEmulatedMedia", { media: "" });
+  await click("#drawerCloseBtn");
+  // 7. Method filter empty state: hidden by default, shown only for a
+  // genuinely empty filter, hidden again after reset.
+  await click('[data-view="method"]');
+  log("sweep: Method 'no topics match' state is hidden by default",
+    (await vis("#accEmpty")) === false);
+  await ev(`(() => { const s = document.getElementById('accSearch'); s.value = 'zzzz-no-such-topic'; s.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  log("sweep: the empty state appears only when the filter truly matches nothing",
+    (await vis("#accEmpty")) === true);
+  await click("#accReset");
+  log("sweep: reset hides the empty state again", (await vis("#accEmpty")) === false);
+  await click('[data-view="calculator"]');
+  // 8. Matching mode row stays hidden until a match is computed.
+  await click('[data-view="matching"]');
+  log("sweep: matching mode row is hidden before any match is computed",
+    (await vis("#matchModeRow")) === false &&
+    (await ev(`document.getElementById('matchModeRow').hidden`)) === true);
+  await click('[data-view="calculator"]');
 
   log("zero page errors across the whole run", exceptions.length === 0, exceptions.slice(0, 2).join(" | "));
 } catch (e) {

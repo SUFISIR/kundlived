@@ -451,7 +451,7 @@ section[id], .acc-item { scroll-margin-top: 96px; }
    kept styles.css's hardcoded #171233 navy — re-skin fully from the
    theme tokens so it is readable in BOTH themes. */
 .ac-list { background: var(--surface); border-color: var(--border); box-shadow: var(--lift); color: var(--text); }
-.ac-list li { color: var(--text); }
+.ac-list li { color: var(--text); cursor: pointer; }
 .ac-list li:hover, .ac-list li[aria-selected="true"] { background: var(--surface-2); color: var(--text); }
 .ac-list li span.meta { color: var(--text-muted); }
 
@@ -635,6 +635,28 @@ input[type="checkbox"], input[type="radio"],
   z-index: 200; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
   width: min(92vw, 34rem); pointer-events: none;
 }
+
+/* =====================================================================
+   Urgent sweep fix (Dec 2026): the `hidden` attribute must ALWAYS win.
+   Several components set `display` in their class rules (.engine-status
+   is display:flex, .alert-flag is display:flex, .kv-actions is
+   display:flex), which silently overrode the UA's [hidden] rule — the
+   "Loading calculation engine…" line could never hide even with the
+   engine ready, the sign-boundary alert could never hide, and the
+   matching mode row showed before any match existed. One global
+   guard fixes the whole class, present and future.
+   ===================================================================== */
+[hidden] { display: none !important; }
+
+/* Drawer restructure (Dec 2026): the Export group inside the drawer is
+   a simple stacked list of exactly four actions; Theme and Guides are
+   their own full-width rows; the tools index sits below them. */
+.site-drawer .export-menu {
+  display: flex; flex-direction: column; gap: 0.45rem; align-items: stretch;
+}
+.site-drawer .export-menu > .btn-outline { justify-content: flex-start; width: 100%; }
+.drawer-row-btn { width: 100%; justify-content: center; min-height: 44px; }
+.drawer-row-link { border-bottom: 1px solid var(--border); }
 .toast {
   background: var(--text); color: var(--bg);
   border-radius: 999px; padding: 0.6rem 1.1rem;
@@ -660,3 +682,12 @@ input[type="checkbox"], input[type="radio"],
   .site-header .logo b { font-size: 1.15rem; }
   .saved-pill, .site-header .lang-toggle { padding-left: 0.55rem; padding-right: 0.55rem; }
 }
+
+/* F round: share group + homepage trust strip */
+.share-group { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: .9rem 0 .2rem; }
+.share-group[hidden] { display: none !important; }
+.share-label { font-weight: 700; }
+.share-btn { border: 1px solid var(--kv-border, #E8DECB); background: var(--kv-surface, #fff); color: var(--kv-accent, #A61C1C); border-radius: .55rem; padding: .4rem .9rem; font-weight: 700; text-decoration: none; cursor: pointer; font: inherit; }
+.share-note { color: var(--kv-muted, #6B6257); font-size: .85rem; }
+.trust-strip { border: 1px solid var(--kv-border, #E8DECB); border-radius: .8rem; padding: .8rem 1rem; margin: 1.4rem 0 .4rem; }
+.cal-add { margin-left: .5rem; }

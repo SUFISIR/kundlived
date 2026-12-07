@@ -29,3 +29,14 @@
 
 /sw.js
   Cache-Control: no-cache
+
+# F round: the Panchang API is public and CORS-open (static files,
+# regenerated daily); the widget embed is the ONE path allowed to be
+# framed by other sites. Everything else keeps the default framing
+# behaviour (no global X-Frame-Options is set anywhere on this site).
+/api/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+
+/widget/embed/*
+  Content-Security-Policy: frame-ancestors *

@@ -309,7 +309,7 @@ Object.assign(HI, {
   fMonth: "महीना",
   bChange: "जन्म विवरण बदलें",
   bSample: "नमूना लोड करें",
-  bPrint: "प्रिंट / PDF सहेजें",
+  bPrint: "कुंडली छापें",
   bBtr: "सीमा बदलावों के लिए ±30 मिनट स्कैन करें",
   bVarsha: "वार्षिक कुंडली दिखाएँ",
   bMatch: "कुंडलियों का मिलान करें",
@@ -819,7 +819,7 @@ export const MR = {
   fMonth: "महिना",
   bChange: "जन्म तपशील बदला",
   bSample: "नमुना लोड करा",
-  bPrint: "प्रिंट / PDF जतन करा",
+  bPrint: "कुंडली छापा",
   bBtr: "सीमा बदलांसाठी ±30 मिनिटे स्कॅन करा",
   bVarsha: "वार्षिक कुंडली दाखवा",
   bMatch: "कुंडल्या जुळवा",
@@ -1314,7 +1314,7 @@ export const TA = {
   fMonth: "மாதம்",
   bChange: "பிறப்பு விவரங்களை மாற்றவும்",
   bSample: "மாதிரியை ஏற்றவும்",
-  bPrint: "அச்சிடவும் / PDF சேமிக்கவும்",
+  bPrint: "ஜாதகத்தை அச்சிடு",
   bBtr: "எல்லை மாற்றங்களுக்கு ±30 நிமிடங்கள் ஸ்கேன் செய்யவும்",
   bVarsha: "ஆண்டு ஜாதகத்தைக் காட்டவும்",
   bMatch: "ஜாதகங்களைப் பொருத்தவும்",
@@ -1660,7 +1660,7 @@ Object.assign(HI, {
   optSunLimb: "छपा पंचांग — ऊपरी किनारा, अपवर्तन सहित",
   optAmanta: "अमांत (मास अमावस्या पर समाप्त)",
   optPurnimanta: "पूर्णिमांत (मास पूर्णिमा पर समाप्त)",
-  bPrintReport: "प्रिंट / PDF सहेजें — पूर्ण रिपोर्ट",
+  bPrintReport: "पूरी रिपोर्ट छापें",
 });
 Object.assign(MR, {
   fSunMode: "सूर्योदय परंपरा",
@@ -1669,7 +1669,7 @@ Object.assign(MR, {
   optSunLimb: "छापील पंचांग — वरची किनार, अपवर्तनासह",
   optAmanta: "अमांत (महिना अमावस्येला संपतो)",
   optPurnimanta: "पूर्णिमांत (महिना पौर्णिमेला संपतो)",
-  bPrintReport: "प्रिंट / PDF जतन करा — पूर्ण अहवाल",
+  bPrintReport: "पूर्ण अहवाल छापा",
 });
 Object.assign(TA, {
   fSunMode: "சூரிய உதய மரபு",
@@ -1678,7 +1678,7 @@ Object.assign(TA, {
   optSunLimb: "அச்சிட்ட பஞ்சாங்கம் — மேல் விளிம்பு, ஒளிவிலகலுடன்",
   optAmanta: "அமாந்தம் (மாதம் அமாவாசையில் முடிகிறது)",
   optPurnimanta: "பூர்ணிமாந்தம் (மாதம் பௌர்ணமியில் முடிகிறது)",
-  bPrintReport: "அச்சிடு / PDF சேமி — முழு அறிக்கை",
+  bPrintReport: "முழு அறிக்கையை அச்சிடு",
 });
 
 // Redesign round: shell strings (Saved pill, drawer badge, profiles
@@ -1686,6 +1686,9 @@ Object.assign(TA, {
 // every other dictionary block.
 Object.assign(HI, {
   savedPill: "सहेजे हुए",
+  profSavedShort: "सहेजी गई प्रोफ़ाइल",
+  shareCopy: "लिंक कॉपी करें",
+  shareNative: "साझा करें…",
   savedProfilesTitle: "सहेजी गई प्रोफ़ाइल",
   saveCurrent: "+ वर्तमान विवरण सहेजें",
   newBadge: "नया",
@@ -1693,6 +1696,9 @@ Object.assign(HI, {
 });
 Object.assign(MR, {
   savedPill: "जतन केलेले",
+  profSavedShort: "जतन केलेल्या प्रोफाइल",
+  shareCopy: "दुवा कॉपी करा",
+  shareNative: "शेअर करा…",
   savedProfilesTitle: "जतन केलेल्या प्रोफाइल",
   saveCurrent: "+ सध्याचे तपशील जतन करा",
   newBadge: "नवीन",
@@ -1700,6 +1706,9 @@ Object.assign(MR, {
 });
 Object.assign(TA, {
   savedPill: "சேமித்தவை",
+  profSavedShort: "சேமித்த சுயவிவரங்கள்",
+  shareCopy: "இணைப்பை நகலெடு",
+  shareNative: "பகிர்…",
   savedProfilesTitle: "சேமித்த சுயவிவரங்கள்",
   saveCurrent: "+ தற்போதைய விவரங்களைச் சேமி",
   newBadge: "புதியது",

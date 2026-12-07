@@ -102,6 +102,7 @@
   <link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/">
   <link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/">
   <link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/">
+  <link rel="alternate" type="application/rss+xml" title="KundliVed — Daily Panchang (Delhi)" href="/feed.xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -158,9 +159,8 @@
         <a href="#daily" class="drawer-link" data-view="daily"><span data-i18n="navDaily">Daily &amp; Muhurta</span> <span class="new-badge" data-i18n="newBadge">NEW</span></a>
         <a href="#matching" class="drawer-link" data-view="matching" data-i18n="navMatching">Compatibility</a>
         <a href="#astro" class="drawer-link" data-view="astro" data-i18n="navAstro">Astrocartography</a>
-        <button type="button" class="drawer-link" id="drawerSavedBtn" data-i18n="profSaved">Saved profiles (this device only)</button>
+        <button type="button" class="drawer-link" id="drawerSavedBtn" data-i18n="profSavedShort">Saved Profiles</button>
         <a href="#method" class="drawer-link" data-view="method" data-i18n="navMethod">Method &amp; Guides</a>
-        <a href="guides/" class="drawer-link" data-i18n="navGuides">Guides</a>
       </nav>
       <div class="drawer-block">
         <div class="export-wrap">
@@ -173,20 +173,28 @@
             <button class="btn-outline" type="button" id="shareLinkBtn">
               <span id="shareBtnLabel">Share Link</span>
             </button>
-            <button class="btn-outline btn-gold-outline" type="button" id="printBtn">
+            <button class="btn-outline" type="button" id="printBtn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              <span data-i18n="bPrint">Print / Save PDF</span>
+              <span data-i18n="bPrint">Print chart</span>
             </button>
             <button class="btn-outline" type="button" id="printReportBtn">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-              <span data-i18n="bPrintReport">Print / Save PDF — full report</span>
+              <span data-i18n="bPrintReport">Print full report</span>
             </button>
-            <button type="button" class="btn-ghost theme-toggle" id="themeToggle" aria-label="Colour theme: Auto, Paper, Light or Dark">Theme: Auto</button>
-            <a class="btn-outline" href="/guides/" style="text-decoration:none">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-              <span data-i18n="navGuides">Guides</span>
-            </a>
-            <hr class="menu-sep">
+          </div>
+        </div>
+
+      </div>
+      <div class="drawer-block">
+        <button type="button" class="btn-ghost theme-toggle drawer-row-btn" id="themeToggle" aria-label="Colour theme: Auto, Paper, Light or Dark">Theme: Auto</button>
+      </div>
+      <div class="drawer-block">
+        <a class="drawer-link drawer-row-link" href="/guides/" style="text-decoration:none">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span data-i18n="navGuides">Guides</span>
+        </a>
+      </div>
+      <div class="drawer-block tools-index">
 <div class="tools-group">
             <h3 data-i18n="grpKundli">Kundli</h3>
             <a href="#top" data-goto="calculator:top" data-i18n="menuCalc">Kundli Calculator</a>
@@ -219,9 +227,6 @@
             <a href="#method" data-goto="method:numerologyGuide" data-i18n="menuNumerology">Numerology</a>
             <a href="#method" data-goto="method:sec-licences" data-i18n="menuLicences">Licences &amp; source</a>
           </div>
-          </div>
-        </div>
-
       </div>
       <div class="drawer-block">
         <hr class="menu-sep">
@@ -341,7 +346,7 @@
               </button>
             </div>
 
-            <p class="fine-print" id="formStatus" role="status">Calculated on this device. Zero cookies, zero tracking, zero database writes.</p>
+            <p class="fine-print" id="formStatus" role="status">Your birth information stays on your device. Saved profiles are stored locally in your browser. Calculations run on your device — your birth details are never uploaded.</p>
             <p class="fine-print engine-status" id="engineStatus" role="status"><span class="engine-dot" aria-hidden="true"></span> <span data-i18n="engineStatus">Loading calculation engine…</span></p>
 
           </form>
@@ -549,6 +554,19 @@
               <span><i class="swatch-asc"></i> Ascendant (Lagna)</span>
               <span><i class="swatch-ret"></i> (R) Retrograde</span>
               <span><i class="swatch-edge"></i> Sandhi (&lt;1° edge)</span>
+            </div>
+
+            <!-- F4 SHARE GROUP (privacy-safe): the links carry ONLY the
+                 two sign names — /share/{lagna}-{moon}/ — never a date,
+                 time, place or name. Wired in app.js after render. It
+                 sits under the chart so the reading-first geometry of
+                 the overview (Addition 7) is untouched. -->
+            <div class="share-group" id="shareGroup" hidden>
+              <span class="share-label">Share this combination</span>
+              <a class="share-btn" id="shareWhats" href="#" target="_blank" rel="noopener">WhatsApp</a>
+              <button type="button" class="share-btn" id="shareCopy" data-i18n="shareCopy">Copy link</button>
+              <button type="button" class="share-btn" id="shareNative" data-i18n="shareNative" hidden>Share…</button>
+              <span class="share-note">Signs only — no birth details in the link.</span>
             </div>
             <p class="note-text" data-i18n="aspectNote">Tap any planet in the chart to inspect it and draw its Drishti (aspect) lines. Aspects are whole-sign: every graha aspects the 7th house from itself; Mars also the 4th and 8th, Jupiter the 5th and 9th, Saturn the 3rd and 10th. Rahu and Ketu are drawn with the 7th aspect only — some traditions also give Rahu the 5th and 9th; the convention used is printed here rather than mixed silently.</p>
             <details class="explain">
@@ -1716,12 +1734,19 @@
           </div></div>
         </div>
       </section>
+
+      <!-- F3 trust strip: the privacy-first positioning pages. -->
+      <section class="trust-strip" aria-label="Why KundliVed is different">
+        <p><strong>Private by construction:</strong> your birth details never leave this device —
+        <a href="/private-kundli/">how that works</a> · <a href="/free-kundli-no-signup/">Free kundli, no sign-up</a> ·
+        <a href="/kundli-without-ads/">No ads, ever</a> · <a href="/kundli-alternative/">An alternative that shows its working</a></p>
+      </section>
     </main>
   </div>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>For study and guidance only. KundliVed is open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, GPL-3.0) — <a href="#sec-licences" id="footerSourceLink">Licences &amp; Source</a> · <a href="guides/accuracy">Accuracy</a> · <a href="guides/corrections">Corrections log</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="/press/">Press</a> · <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report a wrong number</a></span>
+      <span>For study and guidance only. KundliVed is open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, GPL-3.0) — <a href="#sec-licences" id="footerSourceLink">Licences &amp; Source</a> · <a href="guides/accuracy">Accuracy</a> · <a href="guides/corrections">Corrections log</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="/press/">Press</a> · <a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> · <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> · <a href="/follow/">Follow</a> · <a href="/feed.xml">RSS</a> · <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report a wrong number</a></span>
       <span>KundliVed · Free, transparent Vedic astrology — every number on this site can be audited.</span>
     </div>
   </footer>
@@ -1732,6 +1757,36 @@
        stylesheet shows ONLY this section for that print. -->
   <section id="janmaReport" hidden aria-label="Janma Patrika — full printed report"></section>
 
+  <!-- Shell fallback (bug fix, Dec 2026): the drawer + Saved modal
+       open/close wiring ALSO lives here, in a plain classic script
+       that every browser can parse. It exists because the app module
+       once failed to load on older Safari (an unsupported JSON
+       import attribute killed the whole module graph), leaving the
+       hamburger dead. app.js sets window.__kvShellLive when its own
+       wiring runs; this fallback then stands down. If the module
+       ever fails again, the shell still opens. -->
+  <script>
+    (function () {
+      var drawer = document.getElementById("siteDrawer");
+      var backdrop = document.getElementById("drawerBackdrop");
+      var btn = document.getElementById("drawerBtn");
+      var modal = document.getElementById("profilesModal");
+      function openDrawer() { if (drawer) drawer.hidden = false; if (backdrop) backdrop.hidden = false; if (btn) btn.setAttribute("aria-expanded", "true"); }
+      function closeDrawer() { if (drawer) drawer.hidden = true; if (backdrop) backdrop.hidden = true; if (btn) btn.setAttribute("aria-expanded", "false"); }
+      if (btn) btn.addEventListener("click", function () { if (window.__kvShellLive) return; if (drawer && drawer.hidden) openDrawer(); else closeDrawer(); });
+      var closeBtn = document.getElementById("drawerCloseBtn");
+      if (closeBtn) closeBtn.addEventListener("click", function () { if (!window.__kvShellLive) closeDrawer(); });
+      if (backdrop) backdrop.addEventListener("click", function () { if (!window.__kvShellLive) closeDrawer(); });
+      if (drawer) drawer.querySelectorAll("[data-view]").forEach(function (a) { a.addEventListener("click", function () { if (!window.__kvShellLive) closeDrawer(); }); });
+      var saved = document.getElementById("savedPillBtn");
+      if (saved) saved.addEventListener("click", function () { if (!window.__kvShellLive && modal) modal.hidden = false; });
+      var drawerSaved = document.getElementById("drawerSavedBtn");
+      if (drawerSaved) drawerSaved.addEventListener("click", function () { if (!window.__kvShellLive) { closeDrawer(); if (modal) modal.hidden = false; } });
+      var modalClose = document.getElementById("profilesModalClose");
+      if (modalClose) modalClose.addEventListener("click", function () { if (!window.__kvShellLive && modal) modal.hidden = true; });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !window.__kvShellLive) { closeDrawer(); if (modal) modal.hidden = true; } });
+    })();
+  </script>
   <script type="module" src="js/app.js"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "29b8e523f29647ccbcb18b961b1e46dc"}'></script><!-- End Cloudflare Web Analytics -->
 

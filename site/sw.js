@@ -13,7 +13,7 @@
 // the precache — they are large and prefix-sharded; the network-first
 // handler below runtime-caches each shard on first use, so a place
 // searched once stays searchable offline.
-const CACHE = "kundlived-v19-redesign";
+const CACHE = "kundlived-v21-phaseF";
 const SHELL = [
   "./",
   "./index.html",
@@ -29,6 +29,8 @@ const SHELL = [
   "./js/daily.js",
   "./js/dailyplus.js",
   "./js/dasha-notes.json",
+  "./js/dasha-notes-data.js",
+  "./js/remedies-data.js",
   "./js/dasha-tree.js",
   "./js/dashas.js",
   "./js/ephemeris-client.js",

@@ -10,7 +10,7 @@
  */
 import { SIGNS, NAKSHATRAS } from "./kundli.js";
 import { dignityOf } from "./features.js";
-import remediesData from "./remedies.json" with { type: "json" };
+import remediesData from "./remedies-data.js";
 
 export const SIGN_HI = ["मेष", "वृषभ", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुंभ", "मीन"];
 export const PLANET_HI = ["सूर्य", "चंद्र", "मंगल", "बुध", "गुरु", "शुक्र", "शनि", "राहु", "केतु"];

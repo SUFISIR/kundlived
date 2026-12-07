@@ -1811,7 +1811,13 @@ details.md-block.jump-hl { border-color: var(--marigold); box-shadow: 0 0 0 2px 
    that prints. */
 #janmaReport { display: none; }
 @media print {
-  body.printing-report > *:not(#janmaReport) { display: none !important; }
+  body.printing-report .cosmos-bg,
+  body.printing-report .site-header,
+  body.printing-report .site-footer,
+  body.printing-report #siteDrawer,
+  body.printing-report #drawerBackdrop,
+  body.printing-report main,
+  body.printing-report #result { display: none !important; }
   body.printing-report #janmaReport { display: block !important; }
   #janmaReport .jr-cover { text-align: center; padding-top: 18mm; }
   #janmaReport .jr-kicker { letter-spacing: .18em; text-transform: uppercase; font-size: 10pt; color: #B3261E; }
@@ -1830,6 +1836,27 @@ details.md-block.jump-hl { border-color: var(--marigold); box-shadow: 0 0 0 2px 
 
 /* Phase B: festival calendar + baby-name finder */
 .fest-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 0.6rem 0 1rem; }
+
+/* Print-chart isolation (owner order, Dec 2026): while
+   body.printing-chart is set by the "Print chart" action, a print
+   shows ONLY the generated chart + its key results — no top bar,
+   drawer, form, other views or footer. Light output is inherited
+   from the print variable overrides above. */
+@media print {
+  body.printing-chart .cosmos-bg,
+  body.printing-chart .site-header,
+  body.printing-chart .site-footer,
+  body.printing-chart #siteDrawer,
+  body.printing-chart #drawerBackdrop { display: none !important; }
+  body.printing-chart main > *:not(#result) { display: none !important; }
+  body.printing-chart #result { display: block !important; }
+  body.printing-chart #result .result-tabs,
+  body.printing-chart #result .profile-card,
+  body.printing-chart #result .source-banner,
+  body.printing-chart #result #plainSection,
+  body.printing-chart #result #lkBanner { display: none !important; }
+  body.printing-chart .result-tab-hidden { display: none !important; }
+}
 .fest-cell { min-height: 64px; border: 1px solid var(--border, #e3d9c2); border-radius: 8px; padding: 4px 5px; background: var(--surface, #fffdf6); overflow: hidden; }
 .fest-cell.fest-empty { border: none; background: transparent; }
 .fest-cell.fest-has { border-color: var(--gold, #C8921B); }
