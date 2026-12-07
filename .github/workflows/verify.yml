@@ -43,7 +43,7 @@ jobs:
                    verify-benchmark verify-btr verify-tz verify-review2 \
                    verify-plain verify-sangam verify-profiles i18n-coverage \
                    verify-phaseA verify-kp249 verify-yogas \
-                   verify-worker verify-themes verify-batch2 verify-batch3 verify-phaseB verify-phaseC verify-phaseD verify-phaseE verify-seo; do
+                   verify-worker verify-themes verify-batch2 verify-batch3 verify-phaseB verify-phaseB2 verify-phaseC verify-phaseD verify-phaseE verify-seo; do
             echo "=== $t ==="
             node "tests/$t.mjs"
           done

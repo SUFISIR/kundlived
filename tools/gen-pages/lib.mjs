@@ -12,6 +12,7 @@ import { abhijitMuhurta, dayTimings } from "../../site/js/dailyplus.js";
 import { nextEclipses } from "../../site/js/skypack.js";
 import { festivalCalendar } from "../../site/js/festivals.js";
 import { periodRashifal } from "../../site/js/rashifal-period.js";
+import { scanMuhurta, MUHURTA_PRESETS } from "../../site/js/muhurta-scan.js";
 import { PADA_SYLLABLES } from "../../site/js/features.js";
 import { PLACES } from "../../site/js/places.js";
 import { slugify, isoOf } from "./template.mjs";
@@ -77,6 +78,27 @@ export function computeFestivals(engine, year) {
 
 export function computeRashifal(engine, kind, anchor) {
   return periodRashifal(engine, kind, anchor, 330);
+}
+
+// ---- Phase B Pack 2: per-event muhurta finder pages ----
+// The pages are computed by the SAME scanner the app runs
+// (js/muhurta-scan.js) in its chart-free mode: no birth Moon exists
+// for a static page, so the personal filters (Tara Bala, Chandra
+// Bala) are not applied — the scanner reports personalApplied:
+// false and the pages print that disclosure beside the windows.
+// Windows = the preset's chart-independent filters only, computed
+// with the default (PyJHora disc-centre) sunrise convention. Never
+// a "best day" verdict.
+export const MUHURTA_CITIES = ["Delhi", "Mumbai", "Chennai", "Kolkata", "Bengaluru"]
+  .map((n) => GEN_CITIES.find((c) => c.name === n));
+export { MUHURTA_PRESETS };
+export function computeMuhurta(engine, activity, city, startISO, days = 90) {
+  const [y, m, d] = startISO.split("-").map(Number);
+  return scanMuhurta(engine, {
+    place: { lat: city.lat, lon: city.lon, tzOffsetMinutes: city.tzOffsetMinutes },
+    year: y, month: m, day: d, days, activity,
+    natalNakIdx: null, natalMoonSign: null,
+  });
 }
 
 /** Nakshatra reference data, all derived from engine constants and

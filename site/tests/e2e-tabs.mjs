@@ -545,6 +545,37 @@ try {
     !(await ev(`document.getElementById('scanBlock').textContent`)).toLowerCase().includes("best day"));
   await ev(`(() => { const dts = document.querySelectorAll('details.math-source'); dts.forEach((d) => { d.open = true; }); return dts.length; })()`);
   log("Show Math & Source toggles exist and open", (await ev(`document.querySelectorAll('details.math-source').length`)) >= 3);
+  // Phase B Pack 2: the Daily convention selectors re-render the view
+  // (the printed convention line must match the numbers), and the
+  // Janma Patrika report builds from the golden chart.
+  const srCell = `document.querySelector('#dailyPanchangaBlock tbody tr:nth-child(2) td:nth-child(2)').textContent`;
+  await ev(`(() => { const s = document.getElementById('d-sunMode'); s.value = 'limb'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await waitFor(`document.getElementById('dailyPanchangaBlock').textContent.includes('printed panchanga (upper limb')`, 30000, "limb conventions line");
+  const limbSunrise = await ev(srCell);
+  await ev(`(() => { const s = document.getElementById('d-sunMode'); s.value = 'disc'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await waitFor(`document.getElementById('dailyPanchangaBlock').textContent.includes('PyJHora disc-centre')`, 30000, "disc conventions line");
+  const discSunrise = await ev(srCell);
+  log("pack 2: sunrise selector switches the printed convention AND the sunrise",
+    limbSunrise !== discSunrise, `${discSunrise.trim()} -> ${limbSunrise.trim()}`);
+  await ev(`(() => { const s = document.getElementById('d-monthSystem'); s.value = 'purnimanta'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await waitFor(`document.getElementById('festMath').textContent.includes('Purnimanta naming is in use')`, 60000, "purnimanta festival note");
+  log("pack 2: purnimanta naming switches the festival calendar and prints its rule", true);
+  await ev(`(() => { const s = document.getElementById('d-monthSystem'); s.value = 'amanta'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await waitFor(`!document.getElementById('festMath').textContent.includes('Purnimanta naming is in use')`, 60000, "amanta festival note restored");
+  await ev(`window.__prints = 0; window.print = () => { window.__prints++; };`);
+  await click("#printReportBtn");
+  await waitFor(`window.__prints === 1`, 30000, "report print invoked");
+  const jrText = await ev(`document.getElementById('janmaReport').textContent`);
+  const jrSvgs = await ev(`document.querySelectorAll('#janmaReport svg').length`);
+  log("pack 2: Janma Patrika renders every section from the golden chart (incl. Chart Receipt)",
+    jrText.includes("Janma Patrika") && jrText.includes("Chart Receipt") && jrText.includes("Swiss Ephemeris")
+    && jrText.includes("Vimshottari") && jrText.includes("Shadbala") && jrText.includes("Sarvashtakavarga")
+    && jrText.includes("Panchanga at birth") && jrSvgs >= 2, `svgs=${jrSvgs}`);
+  await send("Emulation.setEmulatedMedia", { media: "print" });
+  const jrPrint = await ev(`(() => { const r = document.getElementById('janmaReport'); r.hidden = false; document.body.classList.add('printing-report'); const vis = getComputedStyle(r).display !== 'none'; const hdrGone = document.querySelector('.site-header').getClientRects().length === 0; document.body.classList.remove('printing-report'); r.hidden = true; return vis && hdrGone; })()`);
+  log("pack 2: under print media only the report shows (app chrome hidden)", jrPrint === true);
+  await send("Emulation.setEmulatedMedia", { media: "" });
+  await ev(`(() => { document.body.classList.remove('printing-report'); document.getElementById('janmaReport').hidden = true; })()`);
   await click('[data-view="calculator"]');
   await click('[data-rtab="overview"]');
 

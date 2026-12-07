@@ -260,16 +260,21 @@ export function createJobRunner(engine) {
       }
       case "COMPUTE_MONTHLY":
         return {
-          monthly: monthlyRiseSet(engine, payload.place, payload.year, payload.month),
+          monthly: monthlyRiseSet(engine, payload.place, payload.year, payload.month, payload.sunMode),
           sankranti: sankrantiCalendar(engine, payload.year, payload.place.tzOffsetMinutes),
         };
       case "COMPUTE_DAILY": {
         const { place, year: y, month: mo, day: d } = payload;
-        const dp = dailyPanchanga(engine, place, y, mo, d);
+        // Phase B Pack 2: the Daily view's sunrise convention
+        // ("disc" PyJHora default | "limb" printed panchanga) rides
+        // the payload; absent = disc, so every existing caller and
+        // the worker-parity suite see the historical bundle.
+        const sunMode = payload.sunMode === "limb" ? "limb" : "disc";
+        const dp = dailyPanchanga(engine, place, y, mo, d, sunMode);
         const gc = gocharToday(engine, place.tzOffsetMinutes);
         const rf = dailyRashifal(engine, place.tzOffsetMinutes);
-        const timings = dayTimings(engine, place, y, mo, d);
-        const abhijit = abhijitMuhurta(engine, place, y, mo, d);
+        const timings = dayTimings(engine, place, y, mo, d, sunMode);
+        const abhijit = abhijitMuhurta(engine, place, y, mo, d, sunMode);
         const bw = bhadraWindows(engine, place, y, mo, d);
         const jd0Ut = swe.julday(y, mo, d, 0) - place.tzOffsetMinutes / 1440;
         const bhadra = bw.map((w) => ({
@@ -277,8 +282,8 @@ export function createJobRunner(engine) {
           startDate: w.start.dateISO, endDate: w.end.dateISO,
         }));
         const panchaka = panchakaPeriod(engine, place, y, mo, d);
-        const rahitha = panchakaRahitha(engine, place, y, mo, d);
-        const monthly = monthlyRiseSet(engine, place, y, mo);
+        const rahitha = panchakaRahitha(engine, place, y, mo, d, sunMode);
+        const monthly = monthlyRiseSet(engine, place, y, mo, sunMode);
         const sankranti = sankrantiCalendar(engine, y, place.tzOffsetMinutes);
         const now = new Date();
         const jdNow = swe.julday(now.getUTCFullYear(), now.getUTCMonth() + 1, now.getUTCDate(), now.getUTCHours() + now.getUTCMinutes() / 60);
@@ -300,7 +305,10 @@ export function createJobRunner(engine) {
         return { dp, gc, rf, timings, abhijit, bhadra, panchaka, rahitha, monthly, sankranti, eclipses, prasnaChart };
       }
       case "COMPUTE_FESTIVALS":
-        return festivalCalendar(engine, payload.place, payload.year);
+        // Phase B Pack 2: opts { sunMode, monthSystem } — defaults
+        // reproduce the historical amanta + disc-centre calendar.
+        return festivalCalendar(engine, payload.place, payload.year,
+          { sunMode: payload.sunMode, monthSystem: payload.monthSystem });
       case "COMPUTE_RASHIFAL":
         return periodRashifal(engine, payload.kind, payload.anchor, payload.tzOffsetMinutes);
       case "COMPUTE_ACG":

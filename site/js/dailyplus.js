@@ -6,9 +6,13 @@
 // Every function mirrors PyJHora 5.0.6's panchanga/drik.py code paths
 // (tables copied from jhora/const.py) and is cross-checked in
 // tests/verify-stageA.mjs against tests/reference-stageA.json.
-// Sunrise convention (locked, same as the rest of the site): Swiss
-// rise_trans, centre of disc at the horizon, Hindu-rising bit, no
-// refraction — exactly PyJHora's convention, verified to the minute.
+// Sunrise convention (default, same as the rest of the site): Swiss
+// rise_trans, centre of disc at the horizon, no refraction — exactly
+// PyJHora's convention, verified to the minute. Phase B Pack 2 adds
+// an optional mode="limb" (upper limb + refraction, the printed-
+// panchanga convention) to the rise/set-based functions; the default
+// "disc" mode is byte-identical to the historical behaviour and is
+// what every verified suite exercises unless it opts in.
 // At polar latitudes rise_trans can return no event; every function
 // here propagates null instead of NaN and the UI prints a note.
 
@@ -19,6 +23,21 @@ import { SIGNS, NAKSHATRAS, norm360, nakshatraOf } from "./kundli.js";
 // NO_REFRACTION (512). Bit 128 matters for the Moon (its ecliptic
 // latitude shifts rise/set by minutes); the Sun is affected by <1 s.
 const RISE_FLAGS = 128 | 512 | 256;
+
+// Phase B Pack 2 — the "printed panchanga" sunrise convention: the
+// UPPER LIMB of the disc with standard refraction applied — what
+// most printed panchangas (and timeanddate-style tables) publish.
+// Dropping DISC_CENTER (256) and NO_REFRACTION (512) from the same
+// flag word is exactly that switch; bit 128 stays, as in PyJHora.
+// Measured on this engine: sunrise comes 3.5–7.3 minutes EARLIER
+// than the disc-centre value (latitude/season dependent), sunset
+// later by the same amount — the few-minutes difference the Daily
+// page's sunrise note has always described. The mode is a DISPLAY
+// convention for the Daily view only; chart computation (kundli.js /
+// advanced.js) always uses the PyJHora disc-centre convention.
+export const SUN_MODES = ["disc", "limb"];
+const RISE_FLAGS_PRINTED = 128;
+const riseFlags = (mode) => (mode === "limb" ? RISE_FLAGS_PRINTED : RISE_FLAGS);
 
 /* ------------------------------------------------------------------ */
 /* Rise/set helpers (same construction as daily.js / advanced.js)      */
@@ -36,17 +55,17 @@ function eventHours(engine, y, m, d, tzOffsetMinutes, lat, lon, body, rsmi) {
   if (!tret || !Number.isFinite(tret[0])) return null;
   return (tret[0] - jd0) * 24 + tzHours;
 }
-export function sunriseHours(engine, place, y, m, d) {
-  return eventHours(engine, y, m, d, place.tzOffsetMinutes, place.lat, place.lon, engine.swe.SE_SUN, engine.swe.SE_CALC_RISE | RISE_FLAGS);
+export function sunriseHours(engine, place, y, m, d, mode = "disc") {
+  return eventHours(engine, y, m, d, place.tzOffsetMinutes, place.lat, place.lon, engine.swe.SE_SUN, engine.swe.SE_CALC_RISE | riseFlags(mode));
 }
-export function sunsetHours(engine, place, y, m, d) {
-  return eventHours(engine, y, m, d, place.tzOffsetMinutes, place.lat, place.lon, engine.swe.SE_SUN, engine.swe.SE_CALC_SET | RISE_FLAGS);
+export function sunsetHours(engine, place, y, m, d, mode = "disc") {
+  return eventHours(engine, y, m, d, place.tzOffsetMinutes, place.lat, place.lon, engine.swe.SE_SUN, engine.swe.SE_CALC_SET | riseFlags(mode));
 }
-function moonriseHours(engine, place, y, m, d) {
-  return eventHours(engine, y, m, d, place.tzOffsetMinutes, place.lat, place.lon, engine.swe.SE_MOON, engine.swe.SE_CALC_RISE | RISE_FLAGS);
+function moonriseHours(engine, place, y, m, d, mode = "disc") {
+  return eventHours(engine, y, m, d, place.tzOffsetMinutes, place.lat, place.lon, engine.swe.SE_MOON, engine.swe.SE_CALC_RISE | riseFlags(mode));
 }
-function moonsetHours(engine, place, y, m, d) {
-  return eventHours(engine, y, m, d, place.tzOffsetMinutes, place.lat, place.lon, engine.swe.SE_MOON, engine.swe.SE_CALC_SET | RISE_FLAGS);
+function moonsetHours(engine, place, y, m, d, mode = "disc") {
+  return eventHours(engine, y, m, d, place.tzOffsetMinutes, place.lat, place.lon, engine.swe.SE_MOON, engine.swe.SE_CALC_SET | riseFlags(mode));
 }
 function nextDate(y, m, d) {
   const t = new Date(Date.UTC(y, m - 1, d) + 86400000);
@@ -96,13 +115,13 @@ const TRIKALAM_OFFSETS = {
   yamaganda: [0.5, 0.375, 0.25, 0.125, 0.0, 0.75, 0.625],
 };
 
-export function dayTimings(engine, place, y, m, d) {
+export function dayTimings(engine, place, y, m, d, mode = "disc") {
   const swe = engine.swe;
   const vara = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0 = Sunday
-  const sunrise = sunriseHours(engine, place, y, m, d);
-  const sunset = sunsetHours(engine, place, y, m, d);
+  const sunrise = sunriseHours(engine, place, y, m, d, mode);
+  const sunset = sunsetHours(engine, place, y, m, d, mode);
   const [ny, nm, nd] = nextDate(y, m, d);
-  const nextSunrise = sunriseHours(engine, place, ny, nm, nd);
+  const nextSunrise = sunriseHours(engine, place, ny, nm, nd, mode);
   if (sunrise === null || sunset === null || nextSunrise === null) {
     return { vara, sunrise, sunset, polar: true, hora: [], choghadiya: [], trikalam: null };
   }
@@ -140,9 +159,9 @@ export function dayTimings(engine, place, y, m, d) {
 /* midday ((sunrise + sunset) / 2). Declared definition, printed on   */
 /* the Daily page. Polar day/night: undefined, like Hora/Choghadiya.  */
 /* ------------------------------------------------------------------ */
-export function abhijitMuhurta(engine, place, y, m, d) {
-  const sunrise = sunriseHours(engine, place, y, m, d);
-  const sunset = sunsetHours(engine, place, y, m, d);
+export function abhijitMuhurta(engine, place, y, m, d, mode = "disc") {
+  const sunrise = sunriseHours(engine, place, y, m, d, mode);
+  const sunset = sunsetHours(engine, place, y, m, d, mode);
   if (sunrise === null || sunset === null) return { polar: true, start: null, end: null };
   const muhurta = (sunset - sunrise) / 15;
   return { polar: false, start: sunrise + 7 * muhurta, end: sunrise + 8 * muhurta };
@@ -273,10 +292,10 @@ export const PANCHAKA_BAD = { 1: "Mrithyu", 2: "Agni", 4: "Raja", 6: "Chora", 8:
 // Panchaka Rahitha windows: for each rising-sign window from sunrise,
 // remainder = (tithi + nakshatra + vaara + lagna rasi) mod 9, all
 // 1-based, evaluated at the window start (PyJHora panchaka_rahitha).
-export function panchakaRahitha(engine, place, y, m, d) {
+export function panchakaRahitha(engine, place, y, m, d, mode = "disc") {
   const swe = engine.swe;
   const tz = place.tzOffsetMinutes;
-  const sunrise = sunriseHours(engine, place, y, m, d);
+  const sunrise = sunriseHours(engine, place, y, m, d, mode);
   if (sunrise === null) return { polar: true, windows: [] };
   const jdSunriseUt = swe.julday(y, m, d, 0) - tz / 1440 + sunrise / 24;
   const ascSid = (jd) => {
@@ -322,16 +341,16 @@ export function panchakaRahitha(engine, place, y, m, d) {
 /* ------------------------------------------------------------------ */
 /* A4: monthly rise/set table + Sankranti calendar                     */
 /* ------------------------------------------------------------------ */
-export function monthlyRiseSet(engine, place, y, m) {
+export function monthlyRiseSet(engine, place, y, m, mode = "disc") {
   const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
   const rows = [];
   for (let d = 1; d <= days; d++) {
     rows.push({
       day: d,
-      sunrise: sunriseHours(engine, place, y, m, d),
-      sunset: sunsetHours(engine, place, y, m, d),
-      moonrise: moonriseHours(engine, place, y, m, d),
-      moonset: moonsetHours(engine, place, y, m, d),
+      sunrise: sunriseHours(engine, place, y, m, d, mode),
+      sunset: sunsetHours(engine, place, y, m, d, mode),
+      moonrise: moonriseHours(engine, place, y, m, d, mode),
+      moonset: moonsetHours(engine, place, y, m, d, mode),
     });
   }
   return rows;

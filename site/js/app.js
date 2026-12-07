@@ -207,7 +207,7 @@ for (const [key, latId, lonId, tzId] of [["g", "g-lat", "g-lon", "g-tz"], ["b", 
     if (!v) return;
     const [yy, mm2] = v.split("-").map(Number);
     try {
-      const m = await ephem.call("COMPUTE_MONTHLY", { place: lastDailyCtx.place, year: yy, month: mm2 });
+      const m = await ephem.call("COMPUTE_MONTHLY", { place: lastDailyCtx.place, year: yy, month: mm2, sunMode: dailySunMode() });
       renderMonthlySankranti(m.monthly, m.sankranti, yy, mm2, lastDaily);
     } catch { /* keep the current month on screen */ }
   });
@@ -2332,6 +2332,99 @@ $("loadSampleBtn").addEventListener("click", () => {
 });
 $("printBtn").addEventListener("click", () => window.print());
 
+// ---------- Phase B Pack 2: book-style Janma Patrika report ----------
+// Filled on-device from the live chart when the Export menu's "full
+// report" item is chosen; while body.printing-report is set, the
+// print stylesheet shows ONLY #janmaReport. Nothing new is computed:
+// every section reuses the chart / advanced data already on screen,
+// and the only prose is the existing Plain Words blocks, as-is.
+function buildJanmaReport() {
+  const chart = lastChart, meta = lastMeta, adv = lastAdv;
+  if (!chart || !meta || !adv) return false;
+  const r = receiptLines(chart, meta);
+  const p = chart.panchanga;
+  const grahaRows = chart.grahas.map((g) => `<tr><td>${planetName(g.name)}</td><td>${signName(SIGNS.indexOf(g.signName))}</td><td class="num">${fmtDMS(g.degree)}</td><td>${nakName(g.nakshatra.index)} · ${g.nakshatra.pada}</td><td class="num">${g.house}</td><td>${g.retrograde ? "R" : ""}</td></tr>`).join("");
+  const lagnaRow = `<tr><td><strong>Lagna</strong></td><td>${signName(chart.lagna.sign)}</td><td class="num">${fmtDMS(chart.lagna.degree)}</td><td>${nakName(chart.lagna.nakshatra.index)} · ${chart.lagna.nakshatra.pada}</td><td class="num">1</td><td></td></tr>`;
+  const mdRows = chart.vimshottari.mahadashas.map((md) => `<tr${md.isCurrent ? ' class="jr-current"' : ""}><td>${planetName(md.lord)}</td><td>${fmtDate(md.startDate)}</td><td>${fmtDate(md.endDate)}</td></tr>`).join("");
+  const curMd = chart.vimshottari.mahadashas.find((m) => m.isCurrent);
+  const adRows = curMd ? curMd.antardashas.map((ad) => `<tr${ad.isCurrent ? ' class="jr-current"' : ""}><td>${planetName(curMd.lord)} – ${planetName(ad.lord)}</td><td>${fmtDate(ad.startDate)}</td><td>${fmtDate(ad.endDate)}</td></tr>`).join("") : "";
+  const sbRows = PLANET_NAMES.slice(0, 7).map((n, i) => `<tr><td>${planetName(n)}</td><td class="num">${adv.shadbala.rupas[i].toFixed(2)}</td><td class="num">${adv.shadbala.minimums[i]}</td><td class="num">${adv.shadbala.ratios[i].toFixed(2)}</td></tr>`).join("");
+  const savRow = adv.ashtakavarga.sav.map((v) => `<td class="num">${v}</td>`).join("");
+  const srTxt = lastDeep && lastDeep.srH !== null && lastDeep.srH !== undefined ? fmtHours(lastDeep.srH) : "—";
+  const ssTxt = lastDeep && lastDeep.ssH !== null && lastDeep.ssH !== undefined ? fmtHours(lastDeep.ssH) : "—";
+  const plain = buildReading(chart, adv, lang).map((b) => `<div class="jr-block"><h3>${esc(b.title)}</h3>${b.paras.map((t) => `<p>${esc(t)}</p>`).join("")}<p class="jr-why"><strong>Why does it say this?</strong> ${esc(b.why)}</p></div>`).join("");
+  $("janmaReport").innerHTML = `
+  <div class="jr-cover">
+    <p class="jr-kicker">KundliVed · kundlived.pages.dev</p>
+    <h1>Janma Patrika</h1>
+    ${meta.name ? `<p class="jr-name">${esc(meta.name)}</p>` : ""}
+    <p class="jr-birth">${esc(meta.dateStr)} · ${esc(meta.timeStr)}<br>${esc(meta.placeStr)}</p>
+    <h2>Chart Receipt</h2>
+    <table class="kv-table jr-receipt"><tbody>
+      <tr><td>Engine</td><td>${esc(r.engine)}</td></tr>
+      <tr><td>Ephemeris basis</td><td>${esc(r.basis)}</td></tr>
+      <tr><td>Ayanamsa</td><td>${esc(r.ayanamsa)}</td></tr>
+      <tr><td>Rahu–Ketu</td><td>${esc(r.nodes)}</td></tr>
+      <tr><td>Houses</td><td>${esc(r.houses)}</td></tr>
+      <tr><td>ΔT</td><td>${esc(r.deltaT)}</td></tr>
+      <tr><td>Timezone</td><td>${esc(r.tz)}</td></tr>
+      <tr><td>Place used</td><td>${esc(r.place)}</td></tr>
+      <tr><td>Julian Day (UT)</td><td>${esc(r.jd)}</td></tr>
+    </tbody></table>
+    <p class="jr-note">Computed entirely in your browser. No birth data was sent to or stored on any server.</p>
+  </div>
+  <div class="jr-page">
+    <h2>Rashi chart (D1)</h2>
+    ${renderChartSvg(state.style, { ...occupantsFor(chart, "D1"), bindus: null })}
+    <h2>Navamsha chart (D9)</h2>
+    ${renderChartSvg(state.style, { ...occupantsFor(chart, "D9"), bindus: null })}
+  </div>
+  <div class="jr-page">
+    <h2>Grahas</h2>
+    <table class="kv-table"><thead><tr><th>Graha</th><th>Sign</th><th>Degree</th><th>Nakshatra · Pada</th><th>House</th><th></th></tr></thead><tbody>${lagnaRow}${grahaRows}</tbody></table>
+    <h2>Panchanga at birth</h2>
+    <table class="kv-table"><tbody>
+      <tr><td>Tithi</td><td>${esc(pakshaName(p.tithi.paksha))} ${esc(tithiName(p.tithi.number - 1))}</td></tr>
+      <tr><td>Vara</td><td>${esc(varaShort(p.vara.index))}</td></tr>
+      <tr><td>Yoga</td><td>${esc(yogaNameAt(p.yoga.number - 1))}</td></tr>
+      <tr><td>Karana</td><td>${esc(karanaName(p.karana.name))}</td></tr>
+      <tr><td>Sunrise / Sunset (birth day, birth place)</td><td>${srTxt} / ${ssTxt}</td></tr>
+    </tbody></table>
+  </div>
+  <div class="jr-page">
+    <h2>Vimshottari Dasha</h2>
+    <table class="kv-table"><thead><tr><th>Mahadasha</th><th>From</th><th>To</th></tr></thead><tbody>${mdRows}</tbody></table>
+    ${curMd ? `<h3>Antardashas of the current Mahadasha (${esc(planetName(curMd.lord))})</h3>
+    <table class="kv-table"><thead><tr><th>Period</th><th>From</th><th>To</th></tr></thead><tbody>${adRows}</tbody></table>` : ""}
+  </div>
+  <div class="jr-page">
+    <h2>Shadbala (summary)</h2>
+    <table class="kv-table"><thead><tr><th>Graha</th><th>Rupas</th><th>Minimum</th><th>Ratio</th></tr></thead><tbody>${sbRows}</tbody></table>
+    <h2>Ashtakavarga — Sarvashtakavarga</h2>
+    <table class="kv-table"><thead><tr>${SIGNS.map((_, i) => `<th>${signName(i).slice(0, 3)}</th>`).join("")}</tr></thead><tbody><tr>${savRow}</tr></tbody></table>
+    <p class="jr-note">Sarvashtakavarga total: ${adv.ashtakavarga.savTotal} (classical total 337).</p>
+  </div>
+  <div class="jr-page">
+    <h2>Plain Words</h2>
+    ${plain}
+    <p class="jr-note">For study and guidance only. Every number in this report can be audited on the Method page at kundlived.pages.dev.</p>
+  </div>`;
+  return true;
+}
+$("printReportBtn")?.addEventListener("click", () => {
+  if (!buildJanmaReport()) return;
+  const sec = $("janmaReport");
+  sec.hidden = false;
+  document.body.classList.add("printing-report");
+  const cleanup = () => {
+    document.body.classList.remove("printing-report");
+    sec.hidden = true;
+    window.removeEventListener("afterprint", cleanup);
+  };
+  window.addEventListener("afterprint", cleanup);
+  window.print();
+});
+
 // Copy summary (v3 feature) + share link (6.9)
 function summaryText() {
   if (!lastChart) return "";
@@ -2627,6 +2720,15 @@ function renderDailyPersonal(gc, dp) {
 }
 
 // ---------- daily (5c + 6.4 + 6.7) ----------
+// Phase B Pack 2: the Daily view's convention selectors. "disc" =
+// PyJHora's disc-centre sunrise (the default everywhere, and the one
+// the birth chart uses); "limb" = the printed-panchanga sunrise
+// (upper limb + refraction). The month system names the months in
+// the festival calendar (amanta default; purnimanta = month ends at
+// Purnima). Both ride the worker payloads and both are printed with
+// the panchanga — conventions are never applied silently.
+function dailySunMode() { return $("d-sunMode")?.value === "limb" ? "limb" : "disc"; }
+function dailyMonthSystem() { return $("d-monthSystem")?.value === "purnimanta" ? "purnimanta" : "amanta"; }
 async function renderDaily() {
   const status = $("dailyStatus");
   try {
@@ -2636,7 +2738,7 @@ async function renderDaily() {
     // Batch 1: the whole Daily bundle (panchanga, gochar, rashifal,
     // timings, Bala inputs, monthly table, sankranti, eclipses and the
     // Prasna chart) comes from one COMPUTE_DAILY worker job.
-    const bundle = await ephem.call("COMPUTE_DAILY", { place, year: y, month: mo, day: d });
+    const bundle = await ephem.call("COMPUTE_DAILY", { place, year: y, month: mo, day: d, sunMode: dailySunMode() });
     lastDaily = bundle;
     const dp = bundle.dp;
     const hiD = lang === "hi";
@@ -2652,7 +2754,8 @@ async function renderDaily() {
       <tr><td>${tx("Rahu Kaal", "राहु काल", "राहू काळ", "ராகு காலம்")}</td><td>${esc(dp.rahuKaal)}</td></tr>
       <tr><td>${tx("Abhijit Muhurta", "अभिजित मुहूर्त", "अभिजित मुहूर्त", "அபிஜித் முகூர்த்தம்")}</td><td>${bundle.abhijit && !bundle.abhijit.polar ? `${fmtHours(bundle.abhijit.start)} – ${fmtHours(bundle.abhijit.end)}` : "—"}</td></tr>
       </tbody></table>
-      <p class="note-text">${tx("Panchanga values are taken at sunrise, the classical convention. (The birth chart above shows the Panchanga at the exact birth moment.) Abhijit Muhurta is the 8th of the day's 15 muhurtas — one muhurta = day-length ÷ 15 — so it is centred exactly on local midday.", "पंचांग के मान सूर्योदय पर लिए जाते हैं — यही शास्त्रीय परिपाटी है। (ऊपर की जन्म कुंडली में पंचांग ठीक जन्म क्षण का है।) अभिजित मुहूर्त दिन के 15 मुहूर्तों में से 8वाँ है — एक मुहूर्त = दिन की लंबाई ÷ 15 — इसलिए यह ठीक स्थानीय मध्याह्न पर केंद्रित होता है।", "पंचांगाची मूल्ये सूर्योदयावर घेतली जातात, हीच शास्त्रीय परिपाटी आहे. (वरील जन्म कुंडलीत पंचांग अचूक जन्म क्षणाचे आहे.) अभिजित मुहूर्त दिवसाच्या 15 मुहूर्तांपैकी 8वा आहे — एक मुहूर्त = दिवसाची लांबी ÷ 15 — म्हणून तो अचूक स्थानिक मध्यान्हावर केंद्रित असतो.", "பஞ்சாங்க மதிப்புகள் சூரிய உதயத்தில் எடுக்கப்படுகின்றன, அதுவே சாஸ்திர மரபு. (மேலே உள்ள பிறப்பு ஜாதகத்தில் பஞ்சாங்கம் சரியான பிறந்த தருணத்தினுடையது.) அபிஜித் முகூர்த்தம் நாளின் 15 முகூர்த்தங்களில் 8வது — ஒரு முகூர்த்தம் = நாள் நீளம் ÷ 15 — எனவே அது சரியாக உள்ளூர் நண்பகலில் மையப்படுத்தப்படுகிறது.")}</p>`;
+      <p class="note-text">${tx("Panchanga values are taken at sunrise, the classical convention. (The birth chart above shows the Panchanga at the exact birth moment.) Abhijit Muhurta is the 8th of the day's 15 muhurtas — one muhurta = day-length ÷ 15 — so it is centred exactly on local midday.", "पंचांग के मान सूर्योदय पर लिए जाते हैं — यही शास्त्रीय परिपाटी है। (ऊपर की जन्म कुंडली में पंचांग ठीक जन्म क्षण का है।) अभिजित मुहूर्त दिन के 15 मुहूर्तों में से 8वाँ है — एक मुहूर्त = दिन की लंबाई ÷ 15 — इसलिए यह ठीक स्थानीय मध्याह्न पर केंद्रित होता है।", "पंचांगाची मूल्ये सूर्योदयावर घेतली जातात, हीच शास्त्रीय परिपाटी आहे. (वरील जन्म कुंडलीत पंचांग अचूक जन्म क्षणाचे आहे.) अभिजित मुहूर्त दिवसाच्या 15 मुहूर्तांपैकी 8वा आहे — एक मुहूर्त = दिवसाची लांबी ÷ 15 — म्हणून तो अचूक स्थानिक मध्यान्हावर केंद्रित असतो.", "பஞ்சாங்க மதிப்புகள் சூரிய உதயத்தில் எடுக்கப்படுகின்றன, அதுவே சாஸ்திர மரபு. (மேலே உள்ள பிறப்பு ஜாதகத்தில் பஞ்சாங்கம் சரியான பிறந்த தருணத்தினுடையது.) அபிஜித் முகூர்த்தம் நாளின் 15 முகூர்த்தங்களில் 8வது — ஒரு முகூர்த்தம் = நாள் நீளம் ÷ 15 — எனவே அது சரியாக உள்ளூர் நண்பகலில் மையப்படுத்தப்படுகிறது.")}</p>
+      <p class="note-text">${tx("Conventions in use", "उपयोग हुई परिपाटियाँ", "वापरलेल्या परंपरा", "பயன்படுத்தப்படும் மரபுகள்")} — ${tx("sunrise", "सूर्योदय", "सूर्योदय", "சூரிய உதயம்")}: ${dailySunMode() === "limb" ? tx("printed panchanga (upper limb, with refraction)", "छपा पंचांग (ऊपरी किनारा, अपवर्तन सहित)", "छापील पंचांग (वरची किनार, अपवर्तनासह)", "அச்சிட்ட பஞ்சாங்கம் (மேல் விளிம்பு, ஒளிவிலகலுடன்)") : tx("PyJHora disc-centre (no refraction)", "PyJHora चक्र-केंद्र (बिना अपवर्तन)", "PyJHora चक्र-केंद्र (अपवर्तनाशिवाय)", "PyJHora வட்ட மையம் (ஒளிவிலகல் இல்லை)")} · ${tx("festival month naming", "त्योहार मास नामकरण", "सण महिना नामकरण", "பண்டிகை மாதப் பெயரிடல்")}: ${dailyMonthSystem() === "purnimanta" ? tx("Purnimanta", "पूर्णिमांत", "पूर्णिमांत", "பூர்ணிமாந்தம்") : tx("Amanta", "अमांत", "अमांत", "அமாந்தம்")}.</p>`;
     const gc = bundle.gc;
     $("gocharTable").innerHTML = `<thead><tr><th>${tx("Graha", "ग्रह", "ग्रह", "கிரகம்")}</th><th>${tx("Sign", "राशि", "राशी", "ராசி")}</th><th>${tx("Degree", "अंश", "अंश", "பாகை")}</th><th>${tx("Nakshatra", "नक्षत्र", "नक्षत्र", "நட்சத்திரம்")}</th><th>${tx("Motion", "गति", "गती", "இயக்கம்")}</th></tr></thead><tbody>` +
       gc.rows.map((r) => `<tr><td>${planetName(r.name)}</td><td>${signName(r.sign)}</td><td class="num">${fmtDMS(r.degree)}</td><td>${nakName(r.nakshatra.index)} ${r.nakshatra.pada}</td><td>${r.retrograde ? (tx("Retrograde", "वक्री", "वक्री", "வக்ரம்")) : (tx("Direct", "मार्गी", "मार्गी", "நேர்கதி"))}</td></tr>`).join("") + `</tbody>`;
@@ -2721,10 +2824,12 @@ let festState = { yearOffset: 0, month: null, data: null, placeKey: "" };
 
 async function renderFestivals(place) {
   const year = new Date().getFullYear() + festState.yearOffset;
-  const key = `${place.lat},${place.lon},${place.tzOffsetMinutes}|${year}`;
+  // Phase B Pack 2: the festival cache key includes both Daily
+  // conventions, so switching either re-computes the calendar.
+  const key = `${place.lat},${place.lon},${place.tzOffsetMinutes}|${year}|${dailySunMode()}|${dailyMonthSystem()}`;
   if (festState.placeKey !== key) {
     festState.placeKey = key;
-    festState.data = await ephem.call("COMPUTE_FESTIVALS", { place, year });
+    festState.data = await ephem.call("COMPUTE_FESTIVALS", { place, year, sunMode: dailySunMode(), monthSystem: dailyMonthSystem() });
     const sel = $("festMonthSel");
     sel.innerHTML = MONTHS_EN.map((m, i) => `<option value="${i}">${MONTHS_L()[i]}</option>`).join("");
     if (festState.month == null) festState.month = festState.yearOffset === 0 ? new Date().getMonth() : 0;
@@ -2733,7 +2838,12 @@ async function renderFestivals(place) {
       `<p>Every date is computed by this site's own panchanga engine: the tithi at sunrise and, for each named festival, at its classical deciding moment (sunset, midday, midnight, afternoon). Amanta month naming: a lunar month takes the name of the solar ingress (sankranti) inside it; a month with no ingress is Adhika Maas. Ekadashi is read at arunodaya (pre-dawn) or sunrise. Where traditions differ, the difference is printed in the entry's note rather than hidden.</p>`,
       `<p>हर तिथि इसी साइट के पंचांग इंजन से गिनी गई है: सूर्योदय की तिथि, और हर त्योहार के लिए उसका निर्णय-क्षण (संध्या, मध्याह्न, मध्यरात्रि, अपराह्ण)। अमांत मास-नामकरण: मास उस संक्रांति से नाम पाता है जो उसमें पड़ती है; बिना संक्रांति वाला मास अधिक मास होता है। एकादशी अरोणोदय या सूर्योदय पर देखी जाती है। जहाँ परम्पराएँ भिन्न हैं, अंतर नोट में लिखा है।</p>`,
       `<p>प्रत्येक तारीख या साइटच्याच पंचांग इंजिनने गणली आहे: सूर्योदयाची तिथी, आणि प्रत्येक नामित सणासाठी त्याचा शास्त्रीय निर्णय-क्षण (संध्याकाळ, मध्यान्ह, मध्यरात्र, अपराह्ण). अमांत महिना-नामकरण: चंद्र महिना त्यात पडणाऱ्या सौर प्रवेशाचे (संक्रांतीचे) नाव घेतो; प्रवेश नसलेला महिना अधिक मास असतो. एकादशी अरोणोदय (पहाटेपूर्व) किंवा सूर्योदयावर वाचली जाते. जिथे परंपरा वेगळ्या आहेत, तिथे फरक नोंदीत छापला आहे, लपवलेला नाही.</p>`,
-      `<p>ஒவ்வொரு தேதியும் இந்த தளத்தின் சொந்த பஞ்சாங்க எஞ்சினால் கணக்கிடப்படுகிறது: சூரிய உதயத்தில் திதி மற்றும், ஒவ்வொரு பெயரிடப்பட்ட பண்டிகைக்கும், அதன் சாஸ்திர தீர்மான தருணம் (மாலை, நண்பகல், நள்ளிரவு, பிற்பகல்). அமாந்த மாதப் பெயரிடல்: ஒரு சந்திர மாதம் அதற்குள் வரும் சூரிய நுழைவின் (சங்கராந்தி) பெயரை எடுக்கிறது; நுழைவு இல்லாத மாதம் அதிக மாதம். ஏகாதசி அருணோதயத்தில் (விடியற்காலைக்கு முன்) அல்லது சூரிய உதயத்தில் படிக்கப்படுகிறது. மரபுகள் வேறுபடும் இடங்களில், வித்தியாசம் மறைக்கப்படாமல் பதிவில் அச்சிடப்படுகிறது.</p>`);
+      `<p>ஒவ்வொரு தேதியும் இந்த தளத்தின் சொந்த பஞ்சாங்க எஞ்சினால் கணக்கிடப்படுகிறது: சூரிய உதயத்தில் திதி மற்றும், ஒவ்வொரு பெயரிடப்பட்ட பண்டிகைக்கும், அதன் சாஸ்திர தீர்மான தருணம் (மாலை, நண்பகல், நள்ளிரவு, பிற்பகல்). அமாந்த மாதப் பெயரிடல்: ஒரு சந்திர மாதம் அதற்குள் வரும் சூரிய நுழைவின் (சங்கராந்தி) பெயரை எடுக்கிறது; நுழைவு இல்லாத மாதம் அதிக மாதம். ஏகாதசி அருணோதயத்தில் (விடியற்காலைக்கு முன்) அல்லது சூரிய உதயத்தில் படிக்கப்படுகிறது. மரபுகள் வேறுபடும் இடங்களில், வித்தியாசம் மறைக்கப்படாமல் பதிவில் அச்சிடப்படுகிறது.</p>`)
+      + (dailyMonthSystem() === "purnimanta" ? tx(
+        `<p><strong>Purnimanta naming is in use above.</strong> Rule: a purnimanta month runs from the day after one Purnima to the next Purnima, so a day in the bright half keeps its amanta month name, and a day in the dark half takes the following month's name. Festival dates do not move — the deciding rules are amanta-based and only the printed month names follow the purnimanta reckoning.</p>`,
+        `<p><strong>ऊपर पूर्णिमांत नामकरण उपयोग हुआ है।</strong> नियम: पूर्णिमांत मास एक पूर्णिमा के अगले दिन से अगली पूर्णिमा तक चलता है, इसलिए शुक्ल पक्ष के दिन का नाम अमांत जैसा ही रहता है, और कृष्ण पक्ष के दिन को अगले मास का नाम मिलता है। त्योहारों की तिथियाँ नहीं बदलतीं — निर्णय-नियम अमांत आधारित हैं, केवल छपे मास-नाम पूर्णिमांत पद्धति से हैं।</p>`,
+        `<p><strong>वर पूर्णिमांत नामकरण वापरले आहे.</strong> नियम: पूर्णिमांत महिना एका पौर्णिमेच्या दुसऱ्या दिवसापासून पुढच्या पौर्णिमेपर्यंत चालतो, म्हणून शुक्ल पक्षातील दिवसाचे नाव अमांतप्रमाणेच राहते, आणि कृष्ण पक्षातील दिवसाला पुढच्या महिन्याचे नाव मिळते. सणांच्या तारखा बदलत नाहीत — निर्णय-नियम अमांत-आधारित आहेत, फक्त छापलेली महिना-नावे पूर्णिमांत पद्धतीची आहेत.</p>`,
+        `<p><strong>மேலே பூர்ணிமாந்தப் பெயரிடல் பயன்படுத்தப்படுகிறது.</strong> விதி: ஒரு பூர்ணிமாந்த மாதம் ஒரு பௌர்ணமியின் மறுநாளிலிருந்து அடுத்த பௌர்ணமி வரை நீடிக்கிறது, எனவே வளர்பிறை நாள் அதன் அமாந்த மாதப் பெயரையே வைத்திருக்கிறது, தேய்பிறை நாள் அடுத்த மாதத்தின் பெயரை எடுக்கிறது. பண்டிகைத் தேதிகள் நகராது — தீர்மான விதிகள் அமாந்த அடிப்படையிலானவை, அச்சிடப்பட்ட மாதப் பெயர்கள் மட்டுமே பூர்ணிமாந்த முறையைப் பின்பற்றுகின்றன.</p>`) : "");
   }
   paintFestivals();
 }
@@ -2980,6 +3090,11 @@ function renderGrahanPrasna(bundle) {
 }
 
 $("dailyForm").addEventListener("submit", (e) => { e.preventDefault(); renderDaily(); });
+// Phase B Pack 2: changing either convention re-renders the Daily
+// view at once, so the printed convention line always matches the
+// numbers on screen.
+$("d-sunMode")?.addEventListener("change", () => renderDaily());
+$("d-monthSystem")?.addEventListener("change", () => renderDaily());
 
 // ---------- Batch 3: 30-day Muhurta scanner ----------
 // The scan itself runs in the worker (SCAN_MUHURTA — a loop over the
@@ -2991,7 +3106,15 @@ const SCAN_LABELS_BY_LANG = { hi: SCAN_LABELS_HI, mr: { travel: "प्रवा
 function fillScanActivities() {
   const sel = $("scanActivity");
   if (!sel) return;
-  const cur = sel.value || "travel";
+  // Phase B Pack 2: the static per-event muhurta pages deep-link
+  // here as /?muhurta=<activity>#daily — the first fill applies the
+  // requested preset (subsequent language re-renders keep the
+  // user's current choice).
+  if (pendingMuhurtaPreset) {
+    sel.dataset.pending = pendingMuhurtaPreset;
+    pendingMuhurtaPreset = null;
+  }
+  const cur = sel.dataset.pending || sel.value || "travel";
   sel.innerHTML = MUHURTA_ACTIVITIES.map((a) => `<option value="${a}">${(SCAN_LABELS_BY_LANG[lang] || {})[a] || MUHURTA_PRESETS[a].label}</option>`).join("");
   sel.value = MUHURTA_ACTIVITIES.includes(cur) ? cur : "travel";
   const math = $("scanMathText");
@@ -3041,6 +3164,7 @@ $("scanForm")?.addEventListener("submit", async (e) => {
       place, year: y, month: mo, day: d, days: 30,
       activity: $("scanActivity").value,
       natalNakIdx: moon.nakshatra.index, natalMoonSign: moon.sign,
+      sunMode: dailySunMode(),
     });
     renderScanResult(res, moon);
     status.textContent = "";
@@ -3418,6 +3542,14 @@ ephem.ready.then(async (m) => {
 let hashPayload = null;
 if (location.hash.startsWith("#chart=")) {
   try { hashPayload = JSON.parse(decodeURIComponent(location.hash.slice(7))); } catch { hashPayload = null; }
+}
+// Phase B Pack 2: /?muhurta=<activity> deep links from the static
+// per-event muhurta pages — validated against the declared presets
+// and applied by the first fillScanActivities() call.
+let pendingMuhurtaPreset = null;
+{
+  const m = new URLSearchParams(location.search).get("muhurta");
+  if (m && MUHURTA_ACTIVITIES.includes(m)) pendingMuhurtaPreset = m;
 }
 const q = hashPayload
   ? { get: (k) => (hashPayload[k] !== undefined ? String(hashPayload[k]) : null) }

@@ -23,6 +23,7 @@ import {
   getEngine, GEN_CITIES, DELHI, computeDay, computeFestivals, computeRashifal,
   nakshatraInfo, tithiInfo, SIGNS, TITHI_NAMES, slugify,
   ayanamsaValues, tithiWindow, saturnRuns, eclipsesOfYears, dayTimings, fmtDeg,
+  MUHURTA_CITIES, MUHURTA_PRESETS, computeMuhurta,
 } from "./lib.mjs";
 import { pageShell, esc, fmtDateLong, isoOf, addDays, SITE, MONTHS_LONG } from "./template.mjs";
 
@@ -1091,6 +1092,93 @@ seoPage("hi/index.html", {
 }
 
 /* ------------------------------------------------------------------ */
+/* 6c. Phase B Pack 2: per-event muhurta finder pages.                */
+/*                                                                    */
+/* Only the events the app scanner already declares a rule-set for    */
+/* (js/muhurta-scan.js MUHURTA_PRESETS: marriage, business, travel,   */
+/* study). Griha pravesh, vehicle purchase and namkaran have NO       */
+/* declared scanner rule-set, so they get no page — the hub says so.  */
+/* Windows are computed by the scanner itself in chart-free mode:     */
+/* the personal filters (Tara Bala, Chandra Bala) need a birth Moon   */
+/* and are NOT applied; every page prints that disclosure and the     */
+/* full rule-set. Filter windows only — never a best-day verdict.     */
+/* ------------------------------------------------------------------ */
+{
+  const fmtT = (h) => `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.round((h - Math.floor(h)) * 60) % 60).padStart(2, "0")}`;
+  const EVENTS = [
+    { activity: "marriage", slug: "marriage", en: "Marriage (Vivah)", hi: "विवाह" },
+    { activity: "business", slug: "business-start", en: "Business start", hi: "व्यापार / नया कार्य" },
+    { activity: "travel", slug: "travel", en: "Travel (Yatra)", hi: "यात्रा" },
+    { activity: "study", slug: "study", en: "Study & exams", hi: "अध्ययन / परीक्षा" },
+  ];
+  const honestyEN = (label) => `<p>These are <strong>filter windows only</strong>. No day on this page is ranked, and no day is called "best" — KundliVed's scanner filters days by a declared rule-set; it does not issue verdicts. The personal filters in the rule-set — <strong>Tara Bala and Chandra Bala</strong> — are computed from a birth Moon, which a public page does not have, so they are <strong>not applied here</strong>. A day listed here can still fail your personal scan. To apply every filter, run the same scan in the app with your own chart.</p>`;
+  const honestyHI = (label) => `<p>ये <strong>केवल फ़िल्टर अवधियाँ</strong> हैं। इस पृष्ठ पर कोई दिन क्रमबद्ध नहीं है, और कोई दिन "सर्वश्रेष्ठ" नहीं कहा गया — KundliVed का स्कैनर घोषित नियम-समूह से दिन छाँटता है; वह निर्णय नहीं देता। नियम-समूह के व्यक्तिगत फ़िल्टर — <strong>तारा बल और चन्द्र बल</strong> — जन्म चंद्र से गिने जाते हैं, जो सार्वजनिक पृष्ठ के पास नहीं होता, इसलिए वे <strong>यहाँ लागू नहीं हुए</strong>। यहाँ सूचीबद्ध दिन भी आपके व्यक्तिगत स्कैन में असफल हो सकता है। हर फ़िल्टर लागू करने के लिए अपनी कुंडली के साथ ऐप में यही स्कैन चलाएँ।</p>`;
+  for (const ev of EVENTS) {
+    const preset = MUHURTA_PRESETS[ev.activity];
+    const scans = MUHURTA_CITIES.map((city) => ({ city, res: computeMuhurta(engine, ev.activity, city, GEN_DATE, 90) }));
+    const applied = preset.dayFilters.filter((f) => f !== "tara" && f !== "chandra");
+    const faq = [
+      { q: `Are these the best days for ${ev.en.toLowerCase()}?`, a: `No. This page lists filter windows: the days in the next 90 days that pass the chart-independent parts of KundliVed's declared ${ev.en.toLowerCase()} rule-set. No day is ranked or called best, and the personal filters (Tara Bala, Chandra Bala) are applied only in the in-app scan with your own birth chart.` },
+      { q: `Why can the in-app scan disagree with this page?`, a: `The app scan adds your birth Moon: Tara Bala (the day's nakshatra counted from your birth nakshatra) and Chandra Bala (the Moon's house from your birth Moon sign). Those two filters are personal, so a static page cannot apply them — it says so on the page, next to the windows.` },
+      { q: `Which sunrise convention do these windows use?`, a: `The PyJHora convention — centre of the Sun's disc, no refraction — the same convention the KundliVed app uses by default. Printed panchangas that use apparent sunrise differ by a few minutes; the app's Daily view offers both conventions.` },
+    ];
+    const citySections = scans.map(({ city, res }) => {
+      const passing = res.days.filter((r) => r.pass);
+      const rows = passing.map((r) => `<tr><td>${fmtDateLong(r.dateISO)}</td><td>${r.windows.map((w) => `${esc(w.name)} ${fmtT(w.start)}–${fmtT(w.end)}`).join(" · ")}</td></tr>`).join("");
+      const data = JSON.stringify({ city: city.name, from: GEN_DATE, days: res.days.map((r) => ({ dateISO: r.dateISO, pass: r.pass, windows: r.windows })) });
+      return `<h2>${esc(city.name)}</h2>
+      <p>${passing.length} of 90 days pass the chart-independent filters for ${esc(city.name)}.</p>
+      ${passing.length ? `<table class="data"><thead><tr><th>Date</th><th>Windows (daytime Choghadiya)</th></tr></thead><tbody>${rows}</tbody></table>` : `<p>No day in this span passes.</p>`}
+      <script type="application/json" data-muhurta-city="${esc(city.name)}">${data}</script>`;
+    }).join("\n");
+    page(`muhurta/${ev.slug}/index.html`, {
+      title: `${ev.en} Muhurta — Next 90 Days of Filter Windows | KundliVed`,
+      description: `${ev.en} muhurta filter windows for the next 90 days in Delhi, Mumbai, Chennai, Kolkata and Bengaluru — computed by KundliVed's declared scanner rule-set, printed in full. Filter windows only, never a best-day verdict.`,
+      path: `/muhurta/${ev.slug}`,
+      crumbs: [["Home", "/"], ["Muhurta", "/muhurta/"], [ev.en, `/muhurta/${ev.slug}`]],
+      jsonld: [{ ...WA_TOOL, name: `KundliVed — ${ev.en} Muhurta Windows`, url: SITE + `/muhurta/${ev.slug}` }, faqLd(faq)],
+      body: `
+      <p class="kicker">Muhurta · Filter windows · Refreshed by the pipeline</p>
+      <h1>${esc(ev.en)} muhurta — filter windows for the next 90 days</h1>
+      <p>From ${fmtDateLong(GEN_DATE)}, for Delhi, Mumbai, Chennai, Kolkata and Bengaluru.
+      Every window below is computed by the same scanner code the KundliVed app runs
+      (site/js/muhurta-scan.js) — a generated page can never disagree with the app.</p>
+      ${honestyEN(ev.en)}
+      <p lang="hi">${honestyHI(ev.en)}</p>
+      <h2>The rule-set, printed in full</h2>
+      <p>${esc(preset.definition)}</p>
+      <p>Day filters applied on this page: ${applied.length ? applied.join(", ") : "none"} (the personal filters — tara, chandra — are declared in the rule-set but not applied here, for the reason above). A day passes when at least one good daytime Choghadiya segment${preset.segmentNames ? ` named ${preset.segmentNames.join(", ")}` : ""} remains after removing any overlap with Rahu Kaal and Bhadra. Sunrise convention: PyJHora disc-centre, no refraction.</p>
+      <p><a class="cta" href="/?muhurta=${ev.activity}#daily">Run this scan with your own chart — Tara &amp; Chandra Bala applied</a></p>
+      ${citySections}
+      <h2>Questions people ask</h2>
+      ${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}
+      <p><a href="/muhurta">All muhurta finder pages</a></p>`,
+    });
+  }
+  page("muhurta/index.html", {
+    title: "Muhurta Finder — Filter Windows by Event | KundliVed",
+    description: "Per-event muhurta filter windows — marriage, business start, travel, study — computed by KundliVed's declared scanner rule-sets for the next 90 days in five cities. Filter windows only, never a best-day verdict.",
+    path: "/muhurta",
+    crumbs: [["Home", "/"], ["Muhurta", "/muhurta/"]],
+    jsonld: [{ ...WA_TOOL, name: "KundliVed — Muhurta Finder", url: SITE + "/muhurta" }],
+    body: `
+    <p class="kicker">Muhurta · Filter windows</p>
+    <h1>Muhurta finder — filter windows by event</h1>
+    <p>One page per event the KundliVed scanner declares a rule-set for. Each page prints
+    its rule-set in full and the next 90 days of filter windows for five cities, computed by
+    the scanner itself. The personal filters (Tara Bala, Chandra Bala) are applied only in
+    the app, with your own chart — the pages say so, every time.</p>
+    <ul class="tight">${EVENTS.map((ev) => `<li><a href="/muhurta/${ev.slug}">${esc(ev.en)} muhurta windows</a> · <span lang="hi">${esc(ev.hi)}</span></li>`).join("")}</ul>
+    <p><strong>Not here, honestly:</strong> griha pravesh (house warming), vehicle purchase
+    and namkaran (naming) have no declared rule-set in the scanner, so they have no finder
+    page. KundliVed does not publish windows it cannot trace to a declared, checkable
+    rule-set; if a verified rule-set is added to the scanner, the page follows.</p>
+    <p lang="hi"><strong>ईमानदारी से अनुपस्थित:</strong> गृह प्रवेश, वाहन क्रय और नामकरण के लिए स्कैनर में कोई घोषित नियम-समूह नहीं है, इसलिए उनका फ़ाइंडर पृष्ठ नहीं है।</p>
+    <p><a class="cta" href="/#daily">Open the live Muhurta scanner</a></p>`,
+  });
+}
+
+/* ------------------------------------------------------------------ */
 /* 7. API index (the README, as JSON)                                  */
 /* ------------------------------------------------------------------ */
 write("api/v1/index.json", JSON.stringify({
@@ -1160,6 +1248,7 @@ write("api/v1/index.json", JSON.stringify({
     "sitemap-rashifal.xml": fam("/rashifal/"),
     "sitemap-learn.xml": [...fam("/nakshatra/"), ...fam("/tithi/"), ...fam("/guides/")],
     "sitemap-seo.xml": seoUrls.map((p) => SITE + p),
+    "sitemap-muhurta.xml": fam("/muhurta/"),
     "sitemap-app.xml": kept,
   };
   for (const [file, urls] of Object.entries(fams)) write(file, urlset(urls));

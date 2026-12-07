@@ -8,6 +8,12 @@
 import { SIGNS, NAKSHATRAS, TITHI_NAMES, YOGA_NAMES, VARA_NAMES, norm360, nakshatraOf, karanaOf } from "./kundli.js";
 
 const RISE_FLAGS = 32768 | 512 | 256; // HINDU_RISING | NO_REFRACTION | DISC_CENTER
+// Phase B Pack 2 "printed panchanga" variant (see dailyplus.js):
+// dropping NO_REFRACTION + DISC_CENTER leaves the upper-limb,
+// refraction-applied rise — measured 3.5–7.3 min earlier at sunrise
+// on this engine. Display convention for the Daily view only.
+const RISE_FLAGS_PRINTED = 32768;
+const riseFlags = (mode) => (mode === "limb" ? RISE_FLAGS_PRINTED : RISE_FLAGS);
 const PLANETS = [
   ["Sun", "SE_SUN"], ["Moon", "SE_MOON"], ["Mars", "SE_MARS"], ["Mercury", "SE_MERCURY"],
   ["Jupiter", "SE_JUPITER"], ["Venus", "SE_VENUS"], ["Saturn", "SE_SATURN"], ["Rahu", "SE_MEAN_NODE"],
@@ -126,11 +132,13 @@ export const MOON_TRANSIT_THEMES = [
 export const MOON_TRANSIT_THEMES_BY_LANG = { hi: MOON_TRANSIT_THEMES_HI, mr: MOON_TRANSIT_THEMES_MR, ta: MOON_TRANSIT_THEMES_TA };
 
 // --- Phase 6.4: Daily Panchanga for a chosen place/date ---
-export function dailyPanchanga(engine, place, y, m, d) {
+// sunMode (Phase B Pack 2): "disc" = PyJHora disc-centre (default,
+// unchanged); "limb" = printed-panchanga upper limb + refraction.
+export function dailyPanchanga(engine, place, y, m, d, sunMode = "disc") {
   const swe = engine.swe;
   const { lat, lon, tzOffsetMinutes } = place;
-  const sunrise = sunEventHours(engine, y, m, d, tzOffsetMinutes, lat, lon, swe.SE_CALC_RISE | RISE_FLAGS);
-  const sunset = sunEventHours(engine, y, m, d, tzOffsetMinutes, lat, lon, swe.SE_CALC_SET | RISE_FLAGS);
+  const sunrise = sunEventHours(engine, y, m, d, tzOffsetMinutes, lat, lon, swe.SE_CALC_RISE | riseFlags(sunMode));
+  const sunset = sunEventHours(engine, y, m, d, tzOffsetMinutes, lat, lon, swe.SE_CALC_SET | riseFlags(sunMode));
   // Panchanga is taken at sunrise (the classical convention).
   const srH = Math.floor(sunrise), srM = Math.round((sunrise - srH) * 60);
   const jdSr = jdForLocal(engine, y, m, d, srH, srM, tzOffsetMinutes);

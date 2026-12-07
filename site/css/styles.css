@@ -1816,6 +1816,28 @@ details.md-block.jump-hl { border-color: var(--marigold); box-shadow: 0 0 0 2px 
   body { background: #ffffff !important; }
 }
 
+/* Phase B Pack 2: the Janma Patrika report. Never shown on screen;
+   when body.printing-report is set for a print, it is the ONLY thing
+   that prints. */
+#janmaReport { display: none; }
+@media print {
+  body.printing-report > *:not(#janmaReport) { display: none !important; }
+  body.printing-report #janmaReport { display: block !important; }
+  #janmaReport .jr-cover { text-align: center; padding-top: 18mm; }
+  #janmaReport .jr-kicker { letter-spacing: .18em; text-transform: uppercase; font-size: 10pt; color: #B3261E; }
+  #janmaReport h1 { font-family: "Cormorant Garamond", serif; font-size: 34pt; margin: 6mm 0 2mm; color: #B3261E; }
+  #janmaReport h2 { font-family: "Cormorant Garamond", serif; font-size: 17pt; margin: 7mm 0 2.5mm; color: #7A1B14; border-bottom: 1px solid #C8921B; padding-bottom: 1mm; }
+  #janmaReport h3 { font-size: 12.5pt; margin: 5mm 0 2mm; }
+  #janmaReport .jr-name { font-family: "Cormorant Garamond", serif; font-size: 20pt; margin: 2mm 0; }
+  #janmaReport .jr-birth { font-size: 12pt; line-height: 1.6; }
+  #janmaReport .jr-receipt { text-align: left; margin: 4mm auto; max-width: 150mm; }
+  #janmaReport .jr-page { break-before: page; }
+  #janmaReport .jr-block { break-inside: avoid; margin-bottom: 4mm; }
+  #janmaReport .jr-why, #janmaReport .jr-note { font-size: 9.5pt; color: #444; }
+  #janmaReport .jr-current td { font-weight: 700; }
+  #janmaReport svg { max-width: 120mm; margin: 2mm auto; display: block; }
+}
+
 /* Phase B: festival calendar + baby-name finder */
 .fest-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 0.6rem 0 1rem; }
 .fest-cell { min-height: 64px; border: 1px solid var(--border, #e3d9c2); border-radius: 8px; padding: 4px 5px; background: var(--surface, #fffdf6); overflow: hidden; }

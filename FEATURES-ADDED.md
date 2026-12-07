@@ -1622,3 +1622,121 @@ slashed generated twins. The kept-set is now normalised to the
 served form *before* dedupe, the sitemap is back to exactly 194
 unique URLs, and verify-seo asserts loc uniqueness + the absence
 of slash-less directory locs.
+
+## Phase B — Completeness Pack 2 (final mega-roadmap pack)
+
+### 1. Regional panchanga bundle — DONE
+The Daily view gains two convention selectors, both threaded through
+the worker jobs (COMPUTE_DAILY / COMPUTE_MONTHLY / COMPUTE_FESTIVALS /
+SCAN_MUHURTA) as optional payload fields with the historical defaults,
+so every pre-existing caller and the worker-parity suite are
+untouched:
+
+- **Sunrise convention.** "disc" = the site's PyJHora convention
+  (Swiss rise_trans flags with disc-centre + no-refraction bits) —
+  unchanged default, and still the convention the birth chart uses.
+  "limb" = the printed-panchanga convention (upper limb + refraction;
+  the same base flags minus the 512|256 bits). Measured difference on
+  sampled places/dates: the printed sunrise is 3.5–7.3 minutes
+  EARLIER and the sunset later (Delhi 4.47, Hisar 4.43, Sydney 4.81,
+  Quito 3.52, London 7.15 min) — the "~4–5 min" the site already
+  explained, now selectable. verify-phaseB2 asserts the 3–8 min band
+  and direction on 6 samples and job parity for both modes. The
+  convention in use is printed with the panchanga (4 languages), and
+  the Daily form's sunrise note now describes the selector (EN + HI +
+  MR + TA). Scope honesty: the Moon's rise/set keep the disc-centre
+  convention in BOTH modes, because the verified Sankashti Chaturthi
+  dates hang on the moonrise flags; the monthly table's Math note
+  says exactly this.
+- **Month naming.** Amanta (default, unchanged) vs Purnimanta,
+  switchable for the calendar/festival views. Purnimanta tags are
+  derived from the same tithi data — Shukla-paksha day keeps its
+  amanta month name; Krishna-paksha day takes the following span's
+  name — and the rule is printed in the festival Math note. Festival
+  DATES never move (deciding rules stay amanta-based, as coded);
+  only printed month names change. Amavasya keeps the same name in
+  both reckonings, each with its own printed rule text. Adhika Maas
+  opens on its amanta span start in amanta mode and on the day after
+  the closing Purnima in purnimanta mode. verify-phaseB2 samples:
+  amanta "Ashwin Krishna Ekadashi" ↔ purnimanta "Kartik Krishna
+  Ekadashi"; Shukla Ekadashi and Purnima names identical; festival
+  date sets identical; Adhika Jyeshtha present in both.
+- Chart computation is never affected by either selector — display
+  conventions for the Daily view only.
+
+**Found, deliberately NOT fixed (reported):** the moonrise base bits
+differ between modules — festivals.js uses 32768|512|256 while
+dailyplus.js uses 128|512|256, an ~11-minute difference on Delhi's
+2026-12-07 moonrise (05:30 vs 05:19). Neither side was changed:
+the festival side's Sankashti dates are externally verified, and
+re-basing either module is a separate, verified change of its own.
+
+**Held from this item:** traditions whose rules cannot be derived
+from our own engine data — e.g. the Tamil Vakya panchangam (a
+separate traditional computation, not a flag variant of the Drik
+engine) and any almanac's proprietary ayanamsa. Unlock: a verifiable
+primary formulation computable from engine data.
+
+### 2. Per-event muhurta finder pages — DONE for the 4 declared events; HELD for 3 named events
+The Batch-3 scanner declares exactly four presets (marriage,
+business, travel, study). All four now have crawlable pages —
+/muhurta/ hub + /muhurta/marriage/, /muhurta/business-start/,
+/muhurta/travel/, /muhurta/study/ — each printing the preset's
+rule-set verbatim, the next 90 days of filter windows for Delhi,
+Mumbai, Chennai, Kolkata and Bengaluru, and a deep link into the app
+scanner (/?muhurta=<activity>#daily, applied to the scan form on
+boot). To compute them, the scanner gained an explicit chart-free
+mode (natalNakIdx AND natalMoonSign both null; exactly one null
+still throws): the personal filters (Tara Bala, Chandra Bala) are
+NOT applied, the result says personalApplied: false, and every page
+prints that disclosure in English AND Hindi next to the "filter
+windows only, never a best-day verdict" wording. Each city section
+embeds a machine-readable JSON block; verify-phaseB2 deep-compares
+all 20 blocks against fresh scanner runs for the pages' own anchor
+date. New sitemap family: sitemap-muhurta.xml.
+
+**HELD: griha pravesh, vehicle purchase, namkaran pages.** The
+brief named them, but the scanner declares no rule-set for them —
+the app's Shuddhi panel mentions Griha Pravesh only as a display
+filter, which is not a scanner preset. Building pages would require
+inventing unverifiable rules. The hub page says this plainly.
+Unlock: a verified rule-set added to the scanner with citations.
+
+### 3. Book-style Janma Patrika print report — DONE
+Export ▾ gains "Print / Save PDF — full report". The report is
+built entirely on-device from the live chart (buildJanmaReport in
+app.js) into a hidden #janmaReport section; while printing, the
+print stylesheet shows ONLY that section. Contents — nothing the app
+does not already compute: cover (birth details + the full Chart
+Receipt), D1 and D9 charts (the app's own SVG renderer), graha
+table, panchanga at birth + birth-day sunrise/sunset, Vimshottari
+mahadasha table + the current mahadasha's antardashas, Shadbala
+summary, Sarvashtakavarga summary, and the existing Plain Words
+blocks included as-is (no new interpretive prose). e2e proves it:
+from the golden chart, the report contains every section and ≥2
+chart SVGs, print is invoked once, and under emulated print media
+only the report is visible.
+
+### 4. Devotional lyrics library — HELD (re-recorded, not built)
+Copyright: the aarti/chalisa texts a lyrics library would carry are
+not verifiably public-domain in the editions in circulation, and
+KundliVed does not publish text it cannot clear. Unlock: verified
+public-domain texts with provenance, edition by edition.
+
+### Totals after Phase B Pack 2
+Node battery **3,146 checks, 0 failed** (3,062 + verify-phaseB2 81 +
+i18n-coverage 294 → 297); benchmark **103/103**; oracle ladder
+**PASS**; e2e **262/262** (258 + 4 new Pack 2 checks), zero page
+errors. SW `kundlived-v17-phaseB2`. Files under `site/`: **10,532**
+(limit 20,000). New suite verify-phaseB2 is wired into CI.
+
+**This closes the mega roadmap.** Everything not built anywhere in
+the programme is on the held list with its unlock condition: the
+Lal Kitab 120-year Varshphal grid (1952-edition scan), 3 of 9 Lal
+Kitab Rin (a non-conflicting formulation), the devotional lyrics
+library (cleared public-domain texts), XALEN engine adoption (must
+pass the benchmark + ladder), Astro-Databank AA cases (verifiable
+provenance), Sayanadi avastha sub-states (a legible printed table),
+"best date" muhurta verdicts (impossible by design — the texts
+conflict; only declared rule-set filters ship), the three muhurta
+pages above, and the Tamil Vakya panchangam.

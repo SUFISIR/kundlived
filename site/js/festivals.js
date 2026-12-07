@@ -16,6 +16,21 @@
 // that follows it). Krishna-paksha festivals are also labelled with
 // their purnimanta month name (amanta month + 1), the name much of
 // North India uses.
+//
+// Phase B Pack 2 options (both default to the historical behaviour):
+//  - sunMode "limb": every sunrise/sunset/moonrise in the calendar
+//    uses the printed-panchanga convention (upper limb + refraction,
+//    see dailyplus.js) instead of PyJHora's disc-centre. The deciding
+//    moments move with the sunrise, exactly as a printed calendar's
+//    would; the conventions used are echoed in the result.
+//  - monthSystem "purnimanta": month NAMES are the purnimanta ones
+//    (month ends with Purnima). The mapping rule, printed wherever
+//    the names are shown: a Shukla-paksha day carries the same month
+//    name in both reckonings; a Krishna-paksha day carries the NEXT
+//    amanta month's name in purnimanta (so amanta Ashwin Krishna is
+//    purnimanta Kartik). Observance DAYS never move — the classical
+//    deciding rules are amanta-based as coded; only the month labels
+//    change. An Adhika month keeps its name in both reckonings.
 
 import { SIGNS, TITHI_NAMES, norm360 } from "./kundli.js";
 import { sunriseHours, sunsetHours } from "./dailyplus.js";
@@ -44,14 +59,16 @@ function elongAt(engine, jd) {
 }
 const tithiNoAt = (engine, jd) => Math.floor(elongAt(engine, jd).elong / 12) + 1;
 
-function moonriseHours(engine, place, y, m, d) {
+function moonriseHours(engine, place, y, m, d, sunMode = "disc") {
   const swe = engine.swe;
   const jdLocal = swe.julday(y, m, d, 12);
   const g = swe.revjul(jdLocal, 1);
   const jd0 = swe.julday(g.year, g.month, g.day, 0);
   const tzHours = place.tzOffsetMinutes / 60;
+  // "limb" drops NO_REFRACTION + DISC_CENTER, as in dailyplus.js.
+  const flags = sunMode === "limb" ? 32768 : RISE_FLAGS;
   const tret = swe.rise_trans(jd0 - tzHours / 24, swe.SE_MOON, "", engine.FLAGS,
-    swe.SE_CALC_RISE | RISE_FLAGS, [place.lon, place.lat, 0], 0, 0);
+    swe.SE_CALC_RISE | flags, [place.lon, place.lat, 0], 0, 0);
   if (!tret) return null;
   return (tret[0] - jd0) * 24 + tzHours;
 }
@@ -133,12 +150,16 @@ const NAMED = [
 ];
 
 /**
- * festivalCalendar(engine, place, year)
- * place: { lat, lon, tzOffsetMinutes }. Returns entries for the civil
- * year at that place: { dateISO, name, kind, rule, note?, katha?,
- * tithiLabel }. kind: "festival" | "vrat" | "sankranti" | "info".
+ * festivalCalendar(engine, place, year, opts?)
+ * place: { lat, lon, tzOffsetMinutes }. opts: { sunMode: "disc" |
+ * "limb", monthSystem: "amanta" | "purnimanta" } — see the header.
+ * Returns entries for the civil year at that place: { dateISO, name,
+ * kind, rule, note?, katha?, tithiLabel } plus the conventions used.
+ * kind: "festival" | "vrat" | "sankranti" | "info".
  */
-export function festivalCalendar(engine, place, year) {
+export function festivalCalendar(engine, place, year, opts = {}) {
+  const sunMode = opts.sunMode === "limb" ? "limb" : "disc";
+  const monthSystem = opts.monthSystem === "purnimanta" ? "purnimanta" : "amanta";
   // Day records spanning the year with margins for month assignment.
   const days = [];
   const start = new Date(Date.UTC(year - 1, 11, 15));
@@ -146,8 +167,8 @@ export function festivalCalendar(engine, place, year) {
   for (let i = 0; i < total; i++) {
     const dt = new Date(start.getTime() + i * 86400000);
     const y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate();
-    const sr = sunriseHours(engine, place, y, m, d);
-    const ss = sunsetHours(engine, place, y, m, d);
+    const sr = sunriseHours(engine, place, y, m, d, sunMode);
+    const ss = sunsetHours(engine, place, y, m, d, sunMode);
     const rec = { y, m, d, dateISO: iso(y, m, d), sunrise: sr, sunset: ss, polar: sr === null || ss === null };
     if (!rec.polar) {
       const jdSr = jdLocal(engine, place, y, m, d, sr);
@@ -178,6 +199,34 @@ export function festivalCalendar(engine, place, year) {
       for (let i = from; i <= to; i++) monthOf[i] = { monthIdx: next, adhika: true, spanStart: from };
     }
   }
+  // Span table + the purnimanta tag of every day (Phase B Pack 2).
+  // Purnimanta month M = Krishna paksha of amanta M−1 + Shukla paksha
+  // of amanta M, so: Shukla day → its own span's tag; Krishna day →
+  // the FOLLOWING span's tag (an adhika span's Krishna days belong to
+  // the nija month that follows it, a nija span's Krishna days to the
+  // next month — adhika when the next span is adhika).
+  const spans = [];
+  for (let s = 0; s + 1 < amaIdx.length; s++) {
+    const first = monthOf[amaIdx[s] + 1];
+    spans.push(first ? { monthIdx: first.monthIdx, adhika: first.adhika } : { monthIdx: null, adhika: false });
+  }
+  const spanOf = new Array(days.length).fill(-1);
+  for (let s = 0; s + 1 < amaIdx.length; s++) for (let i = amaIdx[s] + 1; i <= amaIdx[s + 1]; i++) spanOf[i] = s;
+  const purOf = new Array(days.length).fill(null);
+  for (let i = 0; i < days.length; i++) {
+    const s = spanOf[i];
+    if (s < 0 || days[i].tithiSr === undefined) continue;
+    purOf[i] = days[i].tithiSr <= 15 ? spans[s] : (spans[s + 1] || spans[s]);
+  }
+  // First day carrying each adhika purnimanta tag (the purnimanta
+  // Adhika month opens the day after the previous month's Purnima).
+  const firstPurAdhika = new Map();
+  if (monthSystem === "purnimanta") {
+    for (let i = 0; i < days.length; i++) {
+      const p = purOf[i];
+      if (p && p.adhika && p.monthIdx !== null && p.monthIdx !== undefined && !firstPurAdhika.has(p.monthIdx)) firstPurAdhika.set(p.monthIdx, i);
+    }
+  }
   const tithiAtMoment = (rec, moment) => {
     if (rec.polar) return null;
     let hour;
@@ -198,6 +247,12 @@ export function festivalCalendar(engine, place, year) {
     const mo = monthOf[i];
     const monthName = mo && mo.monthIdx !== null && mo.monthIdx !== undefined ? LUNAR_MONTHS[mo.monthIdx] : null;
     const monthTag = mo && mo.adhika ? `Adhika ${monthName}` : monthName;
+    // The tag the chosen reckoning prints (Pack 2): amanta = mo;
+    // purnimanta = purOf[i]. Festival MATCHING below always uses the
+    // amanta mo — only display names follow the reckoning.
+    const act = monthSystem === "purnimanta" ? (purOf[i] || mo) : mo;
+    const actName = act && act.monthIdx !== null && act.monthIdx !== undefined ? LUNAR_MONTHS[act.monthIdx] : null;
+    const actTag = (act && act.adhika ? `Adhika ${actName}` : actName) || monthTag;
     // Sankranti (Sun sign change at sunrise)
     if (i > 0 && days[i - 1].sunSignSr !== undefined && rec.sunSignSr !== days[i - 1].sunSignSr) {
       entries.push({ dateISO: rec.dateISO, kind: "sankranti", name: `${SIGNS[rec.sunSignSr]} Sankranti`,
@@ -214,25 +269,31 @@ export function festivalCalendar(engine, place, year) {
       const jdAru = jdLocal(engine, place, rec.y, rec.m, rec.d, rec.sunrise - 1.6);
       const tAru = Math.floor(elongAt(engine, jdAru).elong / 12) + 1;
       const ekTithi = (t === 11 || t === 26) ? t : ((tAru === 11 || tAru === 26) ? tAru : null);
-      if (ekTithi !== null) entries.push({ dateISO: rec.dateISO, kind: "vrat", name: `${monthTag} ${ekTithi <= 15 ? "Shukla" : "Krishna"} Ekadashi`,
+      if (ekTithi !== null) entries.push({ dateISO: rec.dateISO, kind: "vrat", name: `${actTag} ${ekTithi <= 15 ? "Shukla" : "Krishna"} Ekadashi`,
         rule: `Ekadashi tithi (${TITHI_SHORT(ekTithi)}) prevailing at arunodaya (pre-dawn) or sunrise`,
         note: "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
         tithiLabel: TITHI_SHORT(ekTithi) });
-      if (t === 15) entries.push({ dateISO: rec.dateISO, kind: "vrat", name: `${monthTag} Purnima`,
+      if (t === 15) entries.push({ dateISO: rec.dateISO, kind: "vrat", name: `${actTag} Purnima`,
         rule: "Purnima (full moon) tithi prevailing at sunrise", tithiLabel: TITHI_SHORT(t) });
       if (t === 30) {
         const nextMo = monthOf[i + 1];
         const label = nextMo && nextMo.monthIdx !== null && nextMo.monthIdx !== undefined ? LUNAR_MONTHS[nextMo.monthIdx] : monthTag;
-        entries.push({ dateISO: rec.dateISO, kind: "vrat", name: `${label} Amavasya`,
-          rule: `Amavasya tithi prevailing at sunrise — the last day of amanta ${monthTag}; the Amavasya itself is named for the month that begins after it (${label})`,
-          tithiLabel: TITHI_SHORT(t) });
+        if (monthSystem === "purnimanta") {
+          entries.push({ dateISO: rec.dateISO, kind: "vrat", name: `${actTag} Amavasya`,
+            rule: `Amavasya tithi prevailing at sunrise — the closing day of purnimanta ${actTag} (the same day is the last day of amanta ${monthTag})`,
+            tithiLabel: TITHI_SHORT(t) });
+        } else {
+          entries.push({ dateISO: rec.dateISO, kind: "vrat", name: `${label} Amavasya`,
+            rule: `Amavasya tithi prevailing at sunrise — the last day of amanta ${monthTag}; the Amavasya itself is named for the month that begins after it (${label})`,
+            tithiLabel: TITHI_SHORT(t) });
+        }
       }
       // Pradosh: Trayodashi at sunset
       const tSet = tithiAtMoment(rec, "sunset");
       if (tSet === 13 || tSet === 28) entries.push({ dateISO: rec.dateISO, kind: "vrat", name: `Pradosh Vrat (${tSet === 13 ? "Shukla" : "Krishna"})`,
         rule: "Trayodashi tithi prevailing at pradosh (sunset)", tithiLabel: TITHI_SHORT(tSet) });
       // Sankashti: Krishna Chaturthi at moonrise
-      const mr = moonriseHours(engine, place, rec.y, rec.m, rec.d);
+      const mr = moonriseHours(engine, place, rec.y, rec.m, rec.d, sunMode);
       if (mr !== null) {
         const tMr = tithiNoAt(engine, jdLocal(engine, place, rec.y, rec.m, rec.d, mr));
         if (tMr === 19) entries.push({ dateISO: rec.dateISO, kind: "vrat", name: "Sankashti Chaturthi",
@@ -253,9 +314,14 @@ export function festivalCalendar(engine, place, year) {
         }
       }
     }
-    if (mo && mo.adhika && rec.d === days[mo.spanStart].d && rec.dateISO === days[mo.spanStart].dateISO) {
+    if (monthSystem === "amanta" && mo && mo.adhika && rec.d === days[mo.spanStart].d && rec.dateISO === days[mo.spanStart].dateISO) {
       entries.push({ dateISO: rec.dateISO, kind: "info", name: `Adhika Maas (${monthName}) begins`,
         rule: "This lunar month contains no sankranti (no Sun sign-entry), so it is intercalary — Adhika — and takes the name of the month that follows it",
+        tithiLabel: "" });
+    }
+    if (monthSystem === "purnimanta" && act && act.adhika && firstPurAdhika.get(act.monthIdx) === i) {
+      entries.push({ dateISO: rec.dateISO, kind: "info", name: `Adhika Maas (${actName}) begins`,
+        rule: "In purnimanta reckoning the intercalary month opens the day after the Purnima that closed the previous month: the bright half ahead contains no sankranti (no Sun sign-entry), so the month is Adhika and takes the name of the month that follows it",
         tithiLabel: "" });
     }
   });
@@ -269,5 +335,5 @@ export function festivalCalendar(engine, place, year) {
       katha: KATHA.holi, tithiLabel: "" });
   }
   entries.sort((a, b) => a.dateISO.localeCompare(b.dateISO));
-  return { year, entries };
+  return { year, entries, conventions: { sunMode, monthSystem } };
 }

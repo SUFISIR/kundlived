@@ -71,24 +71,47 @@ function nextDate(y, m, d) {
 // Scan `days` civil days starting at (y, m, d) at `place`
 // ({ lat, lon, tzOffsetMinutes }). natalNakIdx / natalMoonSign are
 // the person's birth nakshatra index (0–26) and Moon sign (0–11).
-export function scanMuhurta(engine, { place, year, month, day, days = 30, activity, natalNakIdx, natalMoonSign }) {
+//
+// Phase B Pack 2 additions:
+//  - sunMode ("disc" | "limb") threads the Daily view's sunrise
+//    convention through the single-day functions, so a scan always
+//    agrees with the page it was launched from.
+//  - Chart-free mode: natalNakIdx AND natalMoonSign both null. The
+//    personal filters (Tara Bala, Chandra Bala) cannot be computed
+//    without a birth Moon, so they are NOT applied — the result says
+//    personalApplied: false, per-day tara/chandra are null, and a
+//    day passes on the preset's chart-independent filters only
+//    (segment filter + Panchaka where the preset declares it). This
+//    mode exists for the static per-event finder pages, which print
+//    exactly this disclosure beside the windows. Passing exactly one
+//    of the pair is a caller bug and still throws.
+export function scanMuhurta(engine, { place, year, month, day, days = 30, activity, natalNakIdx, natalMoonSign, sunMode = "disc" }) {
   const preset = MUHURTA_PRESETS[activity];
   if (!preset) throw new Error(`Unknown muhurta activity: ${activity}`);
-  if (!Number.isInteger(natalNakIdx) || natalNakIdx < 0 || natalNakIdx > 26) throw new Error("scanMuhurta: natal nakshatra index required (0–26)");
-  if (!Number.isInteger(natalMoonSign) || natalMoonSign < 0 || natalMoonSign > 11) throw new Error("scanMuhurta: natal Moon sign required (0–11)");
+  const personal = natalNakIdx !== null && natalNakIdx !== undefined;
+  if (personal !== (natalMoonSign !== null && natalMoonSign !== undefined)) {
+    throw new Error("scanMuhurta: natal nakshatra and Moon sign must be given together (or both null for a chart-free scan)");
+  }
+  if (personal) {
+    if (!Number.isInteger(natalNakIdx) || natalNakIdx < 0 || natalNakIdx > 26) throw new Error("scanMuhurta: natal nakshatra index required (0–26)");
+    if (!Number.isInteger(natalMoonSign) || natalMoonSign < 0 || natalMoonSign > 11) throw new Error("scanMuhurta: natal Moon sign required (0–11)");
+  }
+  const appliedFilters = preset.dayFilters.filter((f) => personal || (f !== "tara" && f !== "chandra"));
   const swe = engine.swe;
   const out = [];
   let [y, m, d] = [year, month, day];
   for (let i = 0; i < days; i++) {
-    const dp = dailyPanchanga(engine, place, y, m, d);
-    const tb = taraBala(natalNakIdx, dp.nakshatra.index);
+    const dp = dailyPanchanga(engine, place, y, m, d, sunMode);
+    const tb = personal ? taraBala(natalNakIdx, dp.nakshatra.index) : null;
     const moonSignIdx = SIGNS.indexOf(dp.moonSign);
-    const cb = chandraBala(natalMoonSign, moonSignIdx);
-    const t = dayTimings(engine, place, y, m, d);
+    const cb = personal ? chandraBala(natalMoonSign, moonSignIdx) : null;
+    const t = dayTimings(engine, place, y, m, d, sunMode);
     const dateISO = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
     if (t.polar) {
       out.push({ dateISO, polar: true, pass: false, windows: [],
-        tara: { name: tb.name, good: tb.good }, chandra: { house: cb.house, favourable: cb.favourable }, panchakaActive: null });
+        tara: tb ? { name: tb.name, good: tb.good } : null,
+        chandra: cb ? { house: cb.house, favourable: cb.favourable } : null,
+        panchakaActive: null });
       [y, m, d] = nextDate(y, m, d);
       continue;
     }
@@ -106,15 +129,15 @@ export function scanMuhurta(engine, { place, year, month, day, days = 30, activi
     const windows = t.choghadiya
       .filter((c) => !c.night && segOk(c))
       .map((c) => ({ name: c.name, start: c.start, end: c.end }));
-    const dayOk = preset.dayFilters.every((f) =>
+    const dayOk = appliedFilters.every((f) =>
       f === "tara" ? tb.good : f === "chandra" ? cb.favourable : !pk.active);
     out.push({
       dateISO, polar: false, pass: dayOk && windows.length > 0, windows,
-      tara: { name: tb.name, good: tb.good },
-      chandra: { house: cb.house, favourable: cb.favourable },
+      tara: tb ? { name: tb.name, good: tb.good } : null,
+      chandra: cb ? { house: cb.house, favourable: cb.favourable } : null,
       panchakaActive: pk.active,
     });
     [y, m, d] = nextDate(y, m, d);
   }
-  return { activity, days: out, passedCount: out.filter((r) => r.pass).length };
+  return { activity, personalApplied: personal, appliedFilters, days: out, passedCount: out.filter((r) => r.pass).length };
 }
