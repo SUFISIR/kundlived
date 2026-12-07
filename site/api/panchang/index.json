@@ -1,0 +1,249 @@
+{
+ "name": "KundliVed Panchang API — today, per city",
+ "generatedAt": "2026-12-07",
+ "whatThisIs": "One static JSON file per city with TODAY's panchang, regenerated daily at 00:15 IST by the site's own engine. Free to use with attribution; no key, no quota. For dated history/forecast use /api/v1/panchanga/<city>/<date>.json.",
+ "endpoint": "/api/panchang/<city-slug>.json",
+ "cities": [
+  {
+   "name": "Delhi",
+   "slug": "delhi",
+   "state": "Delhi",
+   "url": "/api/panchang/delhi.json"
+  },
+  {
+   "name": "Mumbai",
+   "slug": "mumbai",
+   "state": "Maharashtra",
+   "url": "/api/panchang/mumbai.json"
+  },
+  {
+   "name": "Chennai",
+   "slug": "chennai",
+   "state": "Tamil Nadu",
+   "url": "/api/panchang/chennai.json"
+  },
+  {
+   "name": "Kolkata",
+   "slug": "kolkata",
+   "state": "West Bengal",
+   "url": "/api/panchang/kolkata.json"
+  },
+  {
+   "name": "Bengaluru",
+   "slug": "bengaluru",
+   "state": "Karnataka",
+   "url": "/api/panchang/bengaluru.json"
+  },
+  {
+   "name": "Hyderabad",
+   "slug": "hyderabad",
+   "state": "Telangana",
+   "url": "/api/panchang/hyderabad.json"
+  },
+  {
+   "name": "Ahmedabad",
+   "slug": "ahmedabad",
+   "state": "Gujarat",
+   "url": "/api/panchang/ahmedabad.json"
+  },
+  {
+   "name": "Pune",
+   "slug": "pune",
+   "state": "Maharashtra",
+   "url": "/api/panchang/pune.json"
+  },
+  {
+   "name": "Surat",
+   "slug": "surat",
+   "state": "Gujarat",
+   "url": "/api/panchang/surat.json"
+  },
+  {
+   "name": "Jaipur",
+   "slug": "jaipur",
+   "state": "Rajasthan",
+   "url": "/api/panchang/jaipur.json"
+  },
+  {
+   "name": "Lucknow",
+   "slug": "lucknow",
+   "state": "Uttar Pradesh",
+   "url": "/api/panchang/lucknow.json"
+  },
+  {
+   "name": "Kanpur",
+   "slug": "kanpur",
+   "state": "Uttar Pradesh",
+   "url": "/api/panchang/kanpur.json"
+  },
+  {
+   "name": "Nagpur",
+   "slug": "nagpur",
+   "state": "Maharashtra",
+   "url": "/api/panchang/nagpur.json"
+  },
+  {
+   "name": "Indore",
+   "slug": "indore",
+   "state": "Madhya Pradesh",
+   "url": "/api/panchang/indore.json"
+  },
+  {
+   "name": "Patna",
+   "slug": "patna",
+   "state": "Bihar",
+   "url": "/api/panchang/patna.json"
+  },
+  {
+   "name": "Vadodara",
+   "slug": "vadodara",
+   "state": "Gujarat",
+   "url": "/api/panchang/vadodara.json"
+  },
+  {
+   "name": "Bhopal",
+   "slug": "bhopal",
+   "state": "Madhya Pradesh",
+   "url": "/api/panchang/bhopal.json"
+  },
+  {
+   "name": "Coimbatore",
+   "slug": "coimbatore",
+   "state": "Tamil Nadu",
+   "url": "/api/panchang/coimbatore.json"
+  },
+  {
+   "name": "Ludhiana",
+   "slug": "ludhiana",
+   "state": "Punjab",
+   "url": "/api/panchang/ludhiana.json"
+  },
+  {
+   "name": "Agra",
+   "slug": "agra",
+   "state": "Uttar Pradesh",
+   "url": "/api/panchang/agra.json"
+  },
+  {
+   "name": "Nashik",
+   "slug": "nashik",
+   "state": "Maharashtra",
+   "url": "/api/panchang/nashik.json"
+  },
+  {
+   "name": "Faridabad",
+   "slug": "faridabad",
+   "state": "Haryana",
+   "url": "/api/panchang/faridabad.json"
+  },
+  {
+   "name": "Meerut",
+   "slug": "meerut",
+   "state": "Uttar Pradesh",
+   "url": "/api/panchang/meerut.json"
+  },
+  {
+   "name": "Rajkot",
+   "slug": "rajkot",
+   "state": "Gujarat",
+   "url": "/api/panchang/rajkot.json"
+  },
+  {
+   "name": "Varanasi",
+   "slug": "varanasi",
+   "state": "Uttar Pradesh",
+   "url": "/api/panchang/varanasi.json"
+  },
+  {
+   "name": "Hisar",
+   "slug": "hisar",
+   "state": "Haryana",
+   "url": "/api/panchang/hisar.json"
+  },
+  {
+   "name": "Chandigarh",
+   "slug": "chandigarh",
+   "state": "Chandigarh",
+   "url": "/api/panchang/chandigarh.json"
+  },
+  {
+   "name": "Ghaziabad",
+   "slug": "ghaziabad",
+   "state": "Uttar Pradesh",
+   "url": "/api/panchang/ghaziabad.json"
+  },
+  {
+   "name": "Prayagraj",
+   "slug": "prayagraj",
+   "state": "Uttar Pradesh",
+   "url": "/api/panchang/prayagraj.json"
+  },
+  {
+   "name": "Jodhpur",
+   "slug": "jodhpur",
+   "state": "Rajasthan",
+   "url": "/api/panchang/jodhpur.json"
+  },
+  {
+   "name": "Madurai",
+   "slug": "madurai",
+   "state": "Tamil Nadu",
+   "url": "/api/panchang/madurai.json"
+  },
+  {
+   "name": "Ranchi",
+   "slug": "ranchi",
+   "state": "Jharkhand",
+   "url": "/api/panchang/ranchi.json"
+  },
+  {
+   "name": "Raipur",
+   "slug": "raipur",
+   "state": "Chhattisgarh",
+   "url": "/api/panchang/raipur.json"
+  },
+  {
+   "name": "Guwahati",
+   "slug": "guwahati",
+   "state": "Assam",
+   "url": "/api/panchang/guwahati.json"
+  },
+  {
+   "name": "Kochi",
+   "slug": "kochi",
+   "state": "Kerala",
+   "url": "/api/panchang/kochi.json"
+  },
+  {
+   "name": "Thiruvananthapuram",
+   "slug": "thiruvananthapuram",
+   "state": "Kerala",
+   "url": "/api/panchang/thiruvananthapuram.json"
+  },
+  {
+   "name": "Amritsar",
+   "slug": "amritsar",
+   "state": "Punjab",
+   "url": "/api/panchang/amritsar.json"
+  },
+  {
+   "name": "Dehradun",
+   "slug": "dehradun",
+   "state": "Uttarakhand",
+   "url": "/api/panchang/dehradun.json"
+  },
+  {
+   "name": "Gorakhpur",
+   "slug": "gorakhpur",
+   "state": "Uttar Pradesh",
+   "url": "/api/panchang/gorakhpur.json"
+  },
+  {
+   "name": "Gwalior",
+   "slug": "gwalior",
+   "state": "Madhya Pradesh",
+   "url": "/api/panchang/gwalior.json"
+  }
+ ],
+ "attribution": "KundliVed (https://kundlived.pages.dev/)"
+}

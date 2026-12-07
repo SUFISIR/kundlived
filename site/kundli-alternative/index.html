@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Kundli Alternative That Shows Its Working | KundliVed</title>
+  <meta name="description" content="KundliVed as an alternative way to get a kundli: computed on your device, settings printed on every chart, a public 103-chart benchmark, open-source code, no ads, no sign-up.">
+  <link rel="canonical" href="https://kundlived.pages.dev/kundli-alternative/">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KundliVed">
+  <meta property="og:title" content="A Kundli Alternative That Shows Its Working | KundliVed">
+  <meta property="og:description" content="KundliVed as an alternative way to get a kundli: computed on your device, settings printed on every chart, a public 103-chart benchmark, open-source code, no ads, no sign-up.">
+  <meta property="og:url" content="https://kundlived.pages.dev/kundli-alternative/">
+  <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Kundli Alternative That Shows Its Working | KundliVed">
+  <meta name="twitter:description" content="KundliVed as an alternative way to get a kundli: computed on your device, settings printed on every chart, a public 103-chart benchmark, open-source code, no ads, no sign-up.">
+  <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"A Kundli Alternative That Shows Its Working | KundliVed","description":"KundliVed as an alternative way to get a kundli: computed on your device, settings printed on every chart, a public 103-chart benchmark, open-source code, no ads, no sign-up.","url":"https://kundlived.pages.dev/kundli-alternative/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"A Kundli Alternative","item":"https://kundlived.pages.dev/kundli-alternative/"}]},{"@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"name":"KundliVed — A Kundli Alternative","url":"https://kundlived.pages.dev/kundli-alternative/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does KundliVed do differently?","acceptedAnswer":{"@type":"Answer","text":"Four things, all checkable: calculations run on your device instead of a server; every chart prints its full settings (ayanamsa and value, node convention, house system, engine) on a Chart Receipt; the accuracy claim is a public 103-chart benchmark you can re-run; and the code is open source under AGPL-3.0."}},{"@type":"Question","name":"Is KundliVed free, completely?","acceptedAnswer":{"@type":"Answer","text":"Yes — the full calculator, matching, daily panchanga and reports, with no sign-up, no ads and no paid tier. It is a static site; there is nothing to unlock."}},{"@type":"Question","name":"How do I know the calculations are right?","acceptedAnswer":{"@type":"Answer","text":"Read the Method page: conventions are printed, the 103-chart benchmark against the reference implementation is published with its results, and an independent Skyfield/JPL DE440 ladder cross-checks the ephemeris. Where the site knowingly differs from a reference, the difference is documented, not hidden."}}]}]}</script>
+  <style>
+  :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; line-height:1.65; }
+  .wrap { max-width:46rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+  header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+  .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+  .logo b { color:var(--accent); }
+  nav.crumbs { font-size:.92rem; color:var(--muted); margin-bottom:1rem; }
+  nav.crumbs a { color:var(--accent); font-weight:600; text-decoration:none; }
+  h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.05rem; line-height:1.2; margin:.2rem 0 .6rem; }
+  h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.4rem; margin:1.8rem 0 .4rem; }
+  .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+  .muted { color:var(--muted); }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1rem 1.2rem; margin:1.4rem 0; }
+  .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+  .wa { display:inline-block; border:1px solid var(--accent); color:var(--accent); padding:.55rem 1.1rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+  table.data { width:100%; border-collapse:collapse; margin:.8rem 0; font-size:.95rem; }
+  table.data th, table.data td { text-align:left; padding:.38rem .5rem; border-bottom:1px solid var(--border); }
+  table.data th { color:var(--muted); font-weight:600; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:.7rem; margin:1rem 0; }
+  .fact { background:var(--surface); border:1px solid var(--border); border-radius:.6rem; padding:.6rem .8rem; }
+  .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
+  .fact .v { font-weight:700; font-size:1.05rem; }
+  ul.tight { margin:.4rem 0; padding-left:1.2rem; }
+  footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+  footer a, .card a { color:var(--accent); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="/">Kundli<b>Ved</b></a>
+      <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
+    </header>
+    <nav class="crumbs"><a href="/">Home</a> › <a href="/kundli-alternative/">A Kundli Alternative</a></nav>
+    
+    <p class="kicker">An Alternative, Stated Factually</p>
+    <h1>A kundli alternative that shows its working</h1>
+    <p>This page makes no claims about any other kundli service — only about this one, in terms
+    you can check. KundliVed is a kundli calculator built around verification: the numbers are
+    computed on your device by the Swiss Ephemeris, every chart states the conventions it was
+    computed under, and the accuracy claim is not an adjective but a published benchmark —
+    103 charts, computed against the reference implementation, results public, disagreements
+    documented rather than smoothed over.</p>
+    
+    <table class="data"><thead><tr><th>Question</th><th>KundliVed</th></tr></thead><tbody>
+      <tr><td>What happens to my birth details?</td><td>They never leave your device. Calculations run in your browser; saved profiles live in your browser's local storage, on your device only.</td></tr>
+      <tr><td>Ads?</td><td>None. No ad networks, no sponsored placements, nothing to sell you.</td></tr>
+      <tr><td>Sign-up?</td><td>None. No accounts, no email address, no password — there is nothing to sign up to.</td></tr>
+      <tr><td>Are the calculation settings shown?</td><td>Yes — every chart prints its ayanamsa and value, node convention, house system and engine (the Chart Receipt), and the Method page shows the working.</td></tr>
+      <tr><td>Source code?</td><td>Public, AGPL-3.0. The benchmark that verifies the numbers (103 charts) is public too.</td></tr>
+      <tr><td>What data does the site itself collect?</td><td>Cookieless aggregate visit counts (Cloudflare Web Analytics) — how many visits, roughly from where, never who. No cookies, no tracking, no ads.</td></tr>
+    </tbody></table>
+    <p>If you try KundliVed, try it the way it asks to be tried: generate a chart, read the
+    Chart Receipt, open the Method page, and check one number against any source you trust.
+    The site would rather lose you to a verified disagreement than keep you with an unchecked
+    claim — its <a href="/guides/corrections">corrections log</a> is where those disagreements
+    end up, in public.</p>
+    <h2>Questions people ask</h2>
+    <h3>What does KundliVed do differently?</h3><p>On-device calculation, a Chart Receipt on every chart, a public 103-chart benchmark, and open-source code (AGPL-3.0) — all checkable from this page's links.</p>
+    <h3>Is KundliVed free, completely?</h3><p>Yes. Full calculator, matching, daily panchanga and reports — no sign-up, no ads, no paid tier.</p>
+    <h3>How do I know the calculations are right?</h3><p>The Method page prints the conventions; the benchmark and the independent DE440 ladder are published; known differences are documented, not hidden.</p>
+    <p><a class="cta" href="/">Try the alternative — free kundli, settings printed</a></p>
+    
+    
+    <section class="related">
+      <h2>Related Tools &amp; Guides</h2>
+      <ul class="tight"><li><a href="/free-kundli-no-signup/">Free kundli, no sign-up</a> — The no-account, nothing-stored promise in full.</li><li><a href="/private-kundli/">Private kundli</a> — Privacy by construction, and how to verify it.</li><li><a href="/method/">Method &amp; the 103-chart benchmark</a> — How every number is calculated and verified.</li></ul>
+    </section>
+    <footer>
+      <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
+      sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
+      convention), printed openly on every page. These public pages contain no
+      personal data; the calculator itself never stores birth data.</p>
+      <p><a href="/">KundliVed</a> · <a href="/guides/accuracy">How we verify our numbers</a> ·
+      <a href="/api/v1/index.json">Static JSON API</a> · AGPL-3.0</p>
+      <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> ·
+      <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
+      <a href="/guides/">Guides</a></p>
+      <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
+      <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
+      <a href="/follow/">Follow KundliVed</a></p>
+    </footer>
+  </div>
+</body>
+</html>

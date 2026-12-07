@@ -1,0 +1,543 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KundliVed//Panchang Feed//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:KundliVed Panchang — Meerut
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-05@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Dwadashi · Chitra — Meerut Panchang
+DESCRIPTION:Tithi Dwadashi\, Nakshatra Chitra pada 4\, Yoga Saubhagya\, Karana Kaulava. Sunrise 07:02\, sunset 17:16. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-05@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261205T093500
+DTEND;TZID=Asia/Kolkata:20261205T105200
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 09:35 – 10:52 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-06@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:Trayodashi · Swati — Meerut Panchang
+DESCRIPTION:Tithi Trayodashi\, Nakshatra Swati pada 3\, Yoga Shobhana\, Karana Gara. Sunrise 07:03\, sunset 17:17. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-06@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261206T160000
+DTEND;TZID=Asia/Kolkata:20261206T171700
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 16:00 – 17:17 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-07@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Chaturdashi · Vishakha — Meerut Panchang
+DESCRIPTION:Tithi Chaturdashi\, Nakshatra Vishakha pada 3\, Yoga Atiganda\, Karana Vishti. Sunrise 07:03\, sunset 17:17. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-07@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261207T082000
+DTEND;TZID=Asia/Kolkata:20261207T093700
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 08:20 – 09:37 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-08@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Amavasya · Anuradha — Meerut Panchang
+DESCRIPTION:Tithi Amavasya\, Nakshatra Anuradha pada 3\, Yoga Sukarma\, Karana Chatushpada. Sunrise 07:04\, sunset 17:17. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-08@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261208T144400
+DTEND;TZID=Asia/Kolkata:20261208T160000
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 14:44 – 16:00 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-09@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:Pratipada · Jyeshtha — Meerut Panchang
+DESCRIPTION:Tithi Pratipada\, Nakshatra Jyeshtha pada 2\, Yoga Dhriti\, Karana Kimstughna. Sunrise 07:05\, sunset 17:17. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-09@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261209T121100
+DTEND;TZID=Asia/Kolkata:20261209T132700
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 12:11 – 13:27 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-10@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Pratipada · Moola — Meerut Panchang
+DESCRIPTION:Tithi Pratipada\, Nakshatra Moola pada 2\, Yoga Shula\, Karana Bava. Sunrise 07:05\, sunset 17:17. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-10@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261210T132800
+DTEND;TZID=Asia/Kolkata:20261210T144400
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 13:28 – 14:44 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-11@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Dwitiya · Purva Ashadha — Meerut Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Purva Ashadha pada 2\, Yoga Ganda\, Karana Kaulava. Sunrise 07:06\, sunset 17:17. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-11@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261211T105500
+DTEND;TZID=Asia/Kolkata:20261211T121200
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 10:55 – 12:12 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-12@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Tritiya · Uttara Ashadha — Meerut Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Uttara Ashadha pada 1\, Yoga Vriddhi\, Karana Gara. Sunrise 07:07\, sunset 17:18. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-12@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261212T093900
+DTEND;TZID=Asia/Kolkata:20261212T105600
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 09:39 – 10:56 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-13@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Chaturthi · Shravana — Meerut Panchang
+DESCRIPTION:Tithi Chaturthi\, Nakshatra Shravana pada 1\, Yoga Dhruva\, Karana Vishti. Sunrise 07:07\, sunset 17:18. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-13@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261213T160200
+DTEND;TZID=Asia/Kolkata:20261213T171800
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 16:02 – 17:18 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-14@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Panchami · Shravana — Meerut Panchang
+DESCRIPTION:Tithi Panchami\, Nakshatra Shravana pada 4\, Yoga Vyaghata\, Karana Balava. Sunrise 07:08\, sunset 17:18. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-14@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261214T082400
+DTEND;TZID=Asia/Kolkata:20261214T094100
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 08:24 – 09:41 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-15@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Shashthi · Dhanishta — Meerut Panchang
+DESCRIPTION:Tithi Shashthi\, Nakshatra Dhanishta pada 4\, Yoga Harshana\, Karana Kaulava. Sunrise 07:09\, sunset 17:19. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-15@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261215T144600
+DTEND;TZID=Asia/Kolkata:20261215T160200
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 14:46 – 16:02 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-16@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Saptami · Shatabhisha — Meerut Panchang
+DESCRIPTION:Tithi Saptami\, Nakshatra Shatabhisha pada 3\, Yoga Vajra\, Karana Gara. Sunrise 07:09\, sunset 17:19. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-16@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261216T121400
+DTEND;TZID=Asia/Kolkata:20261216T133000
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 12:14 – 13:30 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-17@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Ashtami · Purva Bhadrapada — Meerut Panchang
+DESCRIPTION:Tithi Ashtami\, Nakshatra Purva Bhadrapada pada 3\, Yoga Siddhi\, Karana Vishti. Sunrise 07:10\, sunset 17:19. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-17@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261217T133100
+DTEND;TZID=Asia/Kolkata:20261217T144700
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 13:31 – 14:47 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-18@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Navami · Uttara Bhadrapada — Meerut Panchang
+DESCRIPTION:Tithi Navami\, Nakshatra Uttara Bhadrapada pada 3\, Yoga Vyatipata\, Karana Balava. Sunrise 07:10\, sunset 17:20. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-18@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261218T105900
+DTEND;TZID=Asia/Kolkata:20261218T121500
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 10:59 – 12:15 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-19@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Dashami · Revati — Meerut Panchang
+DESCRIPTION:Tithi Dashami\, Nakshatra Revati pada 3\, Yoga Variyan\, Karana Taitila. Sunrise 07:11\, sunset 17:20. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-19@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261219T094300
+DTEND;TZID=Asia/Kolkata:20261219T105900
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 09:43 – 10:59 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-20@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Ekadashi · Ashwini — Meerut Panchang
+DESCRIPTION:Tithi Ekadashi\, Nakshatra Ashwini pada 3\, Yoga Parigha\, Karana Vanija. Sunrise 07:12\, sunset 17:21. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-20@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261220T160500
+DTEND;TZID=Asia/Kolkata:20261220T172100
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 16:05 – 17:21 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-21@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Dwadashi · Bharani — Meerut Panchang
+DESCRIPTION:Tithi Dwadashi\, Nakshatra Bharani pada 3\, Yoga Siddha\, Karana Balava. Sunrise 07:12\, sunset 17:21. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-21@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261221T082800
+DTEND;TZID=Asia/Kolkata:20261221T094400
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 08:28 – 09:44 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-22@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Trayodashi · Krittika — Meerut Panchang
+DESCRIPTION:Tithi Trayodashi\, Nakshatra Krittika pada 4\, Yoga Sadhya\, Karana Taitila. Sunrise 07:13\, sunset 17:22. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-22@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261222T144900
+DTEND;TZID=Asia/Kolkata:20261222T160600
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 14:49 – 16:06 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-23@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Chaturdashi · Rohini — Meerut Panchang
+DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana Vanija. Sunrise 07:13\, sunset 17:22. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-23@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261223T121800
+DTEND;TZID=Asia/Kolkata:20261223T133400
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 12:18 – 13:34 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-24@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Pratipada · Ardra — Meerut Panchang
+DESCRIPTION:Tithi Pratipada\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Balava. Sunrise 07:14\, sunset 17:23. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-24@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261224T133400
+DTEND;TZID=Asia/Kolkata:20261224T145000
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 13:34 – 14:50 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-25@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Dwitiya · Punarvasu — Meerut Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 2\, Yoga Brahma\, Karana Taitila. Sunrise 07:14\, sunset 17:23. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-25@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261225T110200
+DTEND;TZID=Asia/Kolkata:20261225T121900
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 11:02 – 12:19 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-26@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Tritiya · Pushya — Meerut Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Vanija. Sunrise 07:14\, sunset 17:24. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-26@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261226T094700
+DTEND;TZID=Asia/Kolkata:20261226T110300
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 09:47 – 11:03 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-27@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Chaturthi · Ashlesha — Meerut Panchang
+DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 3\, Yoga Vishkambha\, Karana Balava. Sunrise 07:15\, sunset 17:24. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-27@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261227T160800
+DTEND;TZID=Asia/Kolkata:20261227T172400
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 16:08 – 17:24 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-28@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Panchami · Magha — Meerut Panchang
+DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitila. Sunrise 07:15\, sunset 17:25. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-28@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261228T083100
+DTEND;TZID=Asia/Kolkata:20261228T094800
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 08:31 – 09:48 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-29@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Shashthi · Purva Phalguni — Meerut Panchang
+DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, Karana Vanija. Sunrise 07:16\, sunset 17:26. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-29@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261229T145300
+DTEND;TZID=Asia/Kolkata:20261229T160900
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 14:53 – 16:09 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-30@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Saptami · Uttara Phalguni — Meerut Panchang
+DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, Karana Bava. Sunrise 07:16\, sunset 17:26. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-30@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261230T122100
+DTEND;TZID=Asia/Kolkata:20261230T133700
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 12:21 – 13:37 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2026-12-31@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Ashtami · Hasta — Meerut Panchang
+DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaulava. Sunrise 07:16\, sunset 17:27. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2026-12-31@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261231T133800
+DTEND;TZID=Asia/Kolkata:20261231T145400
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 13:38 – 14:54 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2027-01-01@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Navami · Chitra — Meerut Panchang
+DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara. Sunrise 07:16\, sunset 17:28. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2027-01-01@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20270101T110600
+DTEND;TZID=Asia/Kolkata:20270101T122200
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 11:06 – 12:22 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2027-01-02@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Dashami · Swati — Meerut Panchang
+DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Vishti. Sunrise 07:17\, sunset 17:28. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2027-01-02@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20270102T095000
+DTEND;TZID=Asia/Kolkata:20270102T110600
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 09:50 – 11:06 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2027-01-03@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Ekadashi · Vishakha — Meerut Panchang
+DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Balava. Sunrise 07:17\, sunset 17:29. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2027-01-03@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20270103T161300
+DTEND;TZID=Asia/Kolkata:20270103T172900
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 16:13 – 17:29 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2027-01-04@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Dwadashi · Anuradha — Meerut Panchang
+DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Taitila. Sunrise 07:17\, sunset 17:30. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2027-01-04@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20270104T083400
+DTEND;TZID=Asia/Kolkata:20270104T095000
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 08:34 – 09:50 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2027-01-05@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Trayodashi · Jyeshtha — Meerut Panchang
+DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 2\, Yoga Ganda\, Karana Gara. Sunrise 07:17\, sunset 17:31. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2027-01-05@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20270105T145700
+DTEND;TZID=Asia/Kolkata:20270105T161400
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 14:57 – 16:14 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-meerut-2027-01-06@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Chaturdashi · Moola — Meerut Panchang
+DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana Vishti. Sunrise 07:17\, sunset 17:31. Full day: https://kundlived.pages.dev/panchanga/meerut/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-meerut-2027-01-06@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20270106T122400
+DTEND;TZID=Asia/Kolkata:20270106T134100
+SUMMARY:Rahu Kaal — Meerut
+DESCRIPTION:Rahu Kaal in Meerut: 12:24 – 13:41 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+END:VCALENDAR

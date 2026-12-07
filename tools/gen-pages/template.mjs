@@ -131,6 +131,9 @@ ${altTags ? altTags + "\n" : ""}  <link rel="icon" href="/icons/icon-192.png" ty
       <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> ·
       <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
       <a href="/guides/">Guides</a></p>
+      <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
+      <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
+      <a href="/follow/">Follow KundliVed</a></p>
     </footer>
   </div>
 </body>

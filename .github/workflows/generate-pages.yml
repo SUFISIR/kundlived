@@ -14,9 +14,16 @@ name: generate-pages
 
 on:
   schedule:
-    # Daily (SEO foundation round): the Rahu Kaal Today page and the
-    # rolling API window are date-anchored, so regeneration is daily.
-    - cron: "30 0 * * *" # daily 00:30 UTC
+    # F5: daily at 00:15 IST (= 18:45 UTC) — regenerates the today-shaped
+    # Panchang API (/api/panchang/*.json), the Panchang pages, the daily
+    # post (/daily/ + /out/daily-post.txt), the RSS feed (/feed.xml),
+    # the ICS calendar feeds and the sitemap lastmod values, then the
+    # commit below redeploys via the Git-connected Cloudflare Pages
+    # build. (Equivalent without GitHub Actions: a Cloudflare Pages
+    # deploy hook POSTed by any 00:15 IST scheduler would rebuild the
+    # same committed output; the Git route is used because generation
+    # itself must run where Node + the engine live.)
+    - cron: "45 18 * * *"
   workflow_dispatch:
 
 permissions:
@@ -32,6 +39,11 @@ jobs:
         with:
           node-version: 24
 
+      # F5: Pillow renders the daily Panchang share image (the generator
+      # falls back to a themed SVG when Pillow is unavailable).
+      - name: Install Pillow for the daily image
+        run: pip install pillow
+
       - name: Generate static pages + API
         run: node tools/gen-pages/generate.mjs
 
@@ -42,6 +54,10 @@ jobs:
       - name: Verify combined-round pages (structure, uniqueness, engine cross-check)
         working-directory: site
         run: node tests/verify-combined.mjs
+
+      - name: Verify F-round output (API, widget, hubs, share, feed, ICS)
+        working-directory: site
+        run: node tests/verify-phaseF.mjs
 
       - name: Commit regenerated output
         id: commit

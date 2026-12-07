@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kundli Without Ads — No Popups, No Sponsored Results</title>
+  <meta name="description" content="KundliVed carries no ads at all: no ad networks, no popups, no sponsored placements, no gemstone shop. A full kundli calculator that shows its settings and its working.">
+  <link rel="canonical" href="https://kundlived.pages.dev/kundli-without-ads/">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KundliVed">
+  <meta property="og:title" content="Kundli Without Ads — No Popups, No Sponsored Results">
+  <meta property="og:description" content="KundliVed carries no ads at all: no ad networks, no popups, no sponsored placements, no gemstone shop. A full kundli calculator that shows its settings and its working.">
+  <meta property="og:url" content="https://kundlived.pages.dev/kundli-without-ads/">
+  <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kundli Without Ads — No Popups, No Sponsored Results">
+  <meta name="twitter:description" content="KundliVed carries no ads at all: no ad networks, no popups, no sponsored placements, no gemstone shop. A full kundli calculator that shows its settings and its working.">
+  <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Kundli Without Ads — No Popups, No Sponsored Results","description":"KundliVed carries no ads at all: no ad networks, no popups, no sponsored placements, no gemstone shop. A full kundli calculator that shows its settings and its working.","url":"https://kundlived.pages.dev/kundli-without-ads/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"Kundli Without Ads","item":"https://kundlived.pages.dev/kundli-without-ads/"}]},{"@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"name":"KundliVed — Kundli Without Ads","url":"https://kundlived.pages.dev/kundli-without-ads/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are there really no ads anywhere on KundliVed?","acceptedAnswer":{"@type":"Answer","text":"None. No ad-network scripts, no banners, no popups, no sponsored listings, and nothing for sale — no gemstones, no paid reports, no premium tier. The page you calculate on is the whole product."}},{"@type":"Question","name":"How does the site run without ads?","acceptedAnswer":{"@type":"Answer","text":"It is a static site of plain files with an open-source engine; hosting a static site is cheap, and the project is a work of craft rather than a business. There is no revenue target to feed, so there is nothing to sell your attention to."}},{"@type":"Question","name":"Is anything tracked instead?","acceptedAnswer":{"@type":"Answer","text":"Visits are counted with cookieless aggregate analytics (how many, roughly where from — never who). No cookies, no tracking pixels, no advertising identifiers. Birth details never leave your device at all."}}]}]}</script>
+  <style>
+  :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; line-height:1.65; }
+  .wrap { max-width:46rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+  header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+  .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+  .logo b { color:var(--accent); }
+  nav.crumbs { font-size:.92rem; color:var(--muted); margin-bottom:1rem; }
+  nav.crumbs a { color:var(--accent); font-weight:600; text-decoration:none; }
+  h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.05rem; line-height:1.2; margin:.2rem 0 .6rem; }
+  h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.4rem; margin:1.8rem 0 .4rem; }
+  .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+  .muted { color:var(--muted); }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1rem 1.2rem; margin:1.4rem 0; }
+  .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+  .wa { display:inline-block; border:1px solid var(--accent); color:var(--accent); padding:.55rem 1.1rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+  table.data { width:100%; border-collapse:collapse; margin:.8rem 0; font-size:.95rem; }
+  table.data th, table.data td { text-align:left; padding:.38rem .5rem; border-bottom:1px solid var(--border); }
+  table.data th { color:var(--muted); font-weight:600; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:.7rem; margin:1rem 0; }
+  .fact { background:var(--surface); border:1px solid var(--border); border-radius:.6rem; padding:.6rem .8rem; }
+  .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
+  .fact .v { font-weight:700; font-size:1.05rem; }
+  ul.tight { margin:.4rem 0; padding-left:1.2rem; }
+  footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+  footer a, .card a { color:var(--accent); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="/">Kundli<b>Ved</b></a>
+      <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
+    </header>
+    <nav class="crumbs"><a href="/">Home</a> › <a href="/kundli-without-ads/">Kundli Without Ads</a></nav>
+    
+    <p class="kicker">No Ads · No Popups · Nothing For Sale</p>
+    <h1>Kundli without ads</h1>
+    <p>Open a typical kundli page and the chart is the small thing in the middle: banners above,
+    popups over, a gemstone shop beside, and a “talk to astrologer” button blinking at the edge.
+    KundliVed has none of that — not “fewer ads”, none. No ad networks are loaded, no sponsored
+    result is ranked above a real one, and there is no shop: no gemstones, no paid remedies,
+    no premium unlock, because there is nothing here being sold.</p>
+    <p>That is possible because of what the site is: static files and an open-source engine,
+    computed in your browser. A static site costs very little to serve, and this one was built
+    as a piece of craft. With no revenue to raise, the design answers only one question — is
+    the number right, and can you check it? Every chart prints its ayanamsa, node convention,
+    house system and engine; the benchmark behind the numbers is public; the code is public
+    (AGPL-3.0).</p>
+    <p>One honest line, because “ad-free” claims deserve it: the site counts its own visits
+    with cookieless aggregate analytics — totals, not people. No cookies, no tracking, no ads.
+    Your birth details are not part of even that: they are calculated on your device and never
+    transmitted.</p>
+    <h2>Questions people ask</h2>
+    <h3>Are there really no ads anywhere on KundliVed?</h3><p>None — no ad scripts, banners, popups or sponsored placements, and nothing for sale: no gemstones, no paid reports, no premium tier.</p>
+    <h3>How does the site run without ads?</h3><p>It is a static site with an open-source engine; serving static files is cheap, and the project has no revenue target to feed.</p>
+    <h3>Is anything tracked instead?</h3><p>Only cookieless aggregate visit counts. No cookies, no tracking pixels, no advertising identifiers — and birth details never leave your device.</p>
+    <p><a class="cta" href="/">Open the ad-free kundli calculator</a></p>
+    
+    
+    <section class="related">
+      <h2>Related Tools &amp; Guides</h2>
+      <ul class="tight"><li><a href="/free-kundli-no-signup/">Free kundli, no sign-up</a> — No accounts, no email — and nothing stored.</li><li><a href="/private-kundli/">Private kundli</a> — What happens to your birth details, verifiable in your own browser.</li><li><a href="/kundli-alternative/">A calmer kundli alternative</a> — The factual comparison, about KundliVed only.</li></ul>
+    </section>
+    <footer>
+      <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
+      sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
+      convention), printed openly on every page. These public pages contain no
+      personal data; the calculator itself never stores birth data.</p>
+      <p><a href="/">KundliVed</a> · <a href="/guides/accuracy">How we verify our numbers</a> ·
+      <a href="/api/v1/index.json">Static JSON API</a> · AGPL-3.0</p>
+      <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> ·
+      <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
+      <a href="/guides/">Guides</a></p>
+      <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
+      <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
+      <a href="/follow/">Follow KundliVed</a></p>
+    </footer>
+  </div>
+</body>
+</html>

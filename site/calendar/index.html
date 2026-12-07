@@ -62,6 +62,29 @@
   <h1>Festival calendars</h1>
   <ul class="tight"><li><a href="/calendar/2026/">2026 festival &amp; vrat calendar</a> — 114 observances, <a href="/calendar/festivals-2026.ics">.ics download</a>, <a href="/api/v1/festivals-2026.json">JSON</a></li><li><a href="/calendar/2027/">2027 festival &amp; vrat calendar</a> — 112 observances, <a href="/calendar/festivals-2027.ics">.ics download</a>, <a href="/api/v1/festivals-2027.json">JSON</a></li></ul>
   <p><a class="cta" href="/#daily">Open the live festival calendar</a></p>
+  <h2>Subscribe: Panchang, Sankranti &amp; Grahan feeds</h2>
+  <p>Three always-current calendar feeds, regenerated daily at 00:15 IST — subscribe once and
+  your calendar app keeps them fresh. They contain no personal data, only computed dates:</p>
+  <ul class="tight">
+    <li><a href="/calendar/panchang-delhi.ics">Daily Panchang — Delhi</a> (every city:
+    <code>/calendar/panchang-{city}.ics</code> for all 40 cities) — each day's tithi and
+    nakshatra as an all-day event, plus Rahu Kaal as a timed event.</li>
+    <li><a href="/calendar/sankranti.ics">Sankranti feed</a> — every solar ingress of 2026 and 2027.</li>
+    <li><a href="/calendar/grahan.ics">Grahan (eclipse) feed</a> — every solar and lunar eclipse of 2026 and 2027.</li>
+  </ul>
+  <h3>Google Calendar</h3>
+  <p>On a computer: open Google Calendar → Settings → <em>Add calendar</em> → <em>From URL</em> →
+  paste the feed address (for example <code>https://kundlived.pages.dev/calendar/panchang-delhi.ics</code>)
+  → <em>Add calendar</em>. Google refreshes subscribed calendars on its own schedule (usually
+  within a day), so a feed subscribed today may take some hours to appear in full.</p>
+  <h3>Apple Calendar (iPhone / Mac)</h3>
+  <p>iPhone: Settings → Calendar → Accounts → Add Account → Other → <em>Add Subscribed
+  Calendar</em> → paste the feed address. Mac: Calendar app → File → <em>New Calendar
+  Subscription</em> → paste the address and set auto-refresh to daily. On either platform you
+  can also simply tap a feed link above and choose to download the file, then import it as a
+  one-time snapshot — but a subscription stays current, a download does not.</p>
+  <p>Prefer headlines? The same daily post is on the <a href="/follow/">follow page</a> and in
+  the <a href="/feed.xml">RSS feed</a>.</p>
     
     
     <section class="related">
@@ -78,6 +101,9 @@
       <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> ·
       <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
       <a href="/guides/">Guides</a></p>
+      <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
+      <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
+      <a href="/follow/">Follow KundliVed</a></p>
     </footer>
   </div>
 </body>

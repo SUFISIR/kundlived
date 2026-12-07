@@ -1991,3 +1991,61 @@ Node battery **4,420 checks, 0 failed** (36 suites); benchmark
 **103/103**; oracle ladder **PASS**; e2e **270/270** (262
 pre-round + 8 new redesign checks), zero page errors. SW
 `kundlived-v19-redesign`. Files under `site/`: **10,672**.
+
+## Urgent shell fix + full sweep, then the F1–F5 features round (2026-12-07)
+
+**Urgent fix (owner-reported, iPhone Safari).** Root causes: (1) `js/app.js`
+and `js/plainreading.js` loaded two JSON data files with import attributes
+(`with { type: "json" }`) — a SyntaxError on Safari < 17.2 that kills the
+whole module graph (dead drawer, dead autocomplete, dead engine). The JSON
+now ships as generated JS data modules (`js/dasha-notes-data.js`,
+`js/remedies-data.js`); the .json files remain the source of truth and a
+suite asserts deep equality. (2) The `.engine-status{display:flex}` author
+rule (and the same bug class in `.alert-flag`, `.kv-actions`,
+`.info-callout`) overrode the `[hidden]` attribute, so "Loading calculation
+engine…" could never hide — a global `[hidden]{display:none!important}`
+guard in kundlived-theme.css fixes the class. (3) A classic-script shell
+fallback in index.html now binds the drawer/backdrop/Saved modal even if
+the module graph ever fails again (it stands down when app.js sets
+`window.__kvShellLive`). (4) The form-area line is the approved privacy
+sentence everywhere; no "zero tracking" wording remains. (5) Place
+autocomplete picks on pointerdown, so a mobile tap registers before blur.
+Drawer restructured per owner order: Export is one collapsed group with
+exactly Copy Data / Share Link / Print chart / Print full report (renamed
+in all 4 languages); Theme and Guides are their own rows; Saved Profiles
+opens the modal (no in-drawer library block). Print isolation is real:
+"Print chart" prints only chart + key results, "Print full report" only
+the Janma Patrika (both print stylesheets rewritten against the actual
+`.wrap` DOM after the sweep caught the redesign regression), and with no
+chart both show a generate-first toast instead of dumping the page.
+New suites: verify-shellfix (11) + a full-sweep e2e section.
+
+**F1** — Panchang widget (`/widget/` + framable `/widget/embed/`, powered-by
+always visible), today-shaped API `/api/panchang/{city}.json` ×40 +
+index (CORS `*` via `_headers`, 1-hour cache; the v1 dated API untouched),
+`/developers/` docs page (AGPL-3.0, attribution terms).
+**F2** — `/nakshatra/` + 27 upgraded pages and `/rashi/` + 12 pages
+(400+ unique words each: facts tables, attributed classical associations,
+calculation section, matching link, 4-FAQ + Article/FAQ JSON-LD, prev/next)
+plus the on-device `/nakshatra-finder/` tool.
+**F3** — `/kundli-without-ads/`, `/private-kundli/`, `/kundli-alternative/`
+new; `/free-kundli-no-signup/` upgraded (comparison table + "verify it
+yourself" Network-tab section on the set, homepage trust strip). The
+alternative page names no competitor.
+**F4** — 144 pre-generated `/share/{lagna}-{moon}/` pages (noindex, sign
+names only — no birth data in any link), each with its OWN generated
+1200×630 preview image (144 distinct PNGs), plus the in-app Share group
+(WhatsApp / Copy link / Web Share) under the chart.
+**F5** — Daily workflow moved to 00:15 IST (cron `45 18 * * *`, Pillow
+step): `/daily/` post EN+HI with copy button + 1080×1080 image +
+`/out/daily-post.txt`, 29 dated archive pages, `/feed.xml` (30 items),
+ICS feeds (40 city panchang + sankranti + grahan), `/calendar/`
+subscription guide, `/follow/`, and in-app Add-to-calendar buttons
+(Rahu Kaal, Choghadiya, muhurta windows — ICS built in the browser).
+verify-phaseF: 42 checks. SW `kundlived-v21-phaseF`.
+
+### Totals after the F round
+Node battery: all 37 suites green (incl. verify-combined 1,266 and
+verify-phaseF 42); benchmark **103/103** with the golden-control chart
+bit-identical to the pre-round snapshot; oracle ladder **PASS**; e2e
+**292/292**, zero page errors. Files under `site/`: **11,101**.

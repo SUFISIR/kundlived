@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private Kundli — Your Birth Details Never Leave You</title>
+  <meta name="description" content="KundliVed is a private kundli calculator by construction: the ephemeris runs in your browser, profiles stay in your browser, and you can verify all of it in the Network tab.">
+  <link rel="canonical" href="https://kundlived.pages.dev/private-kundli/">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KundliVed">
+  <meta property="og:title" content="Private Kundli — Your Birth Details Never Leave You">
+  <meta property="og:description" content="KundliVed is a private kundli calculator by construction: the ephemeris runs in your browser, profiles stay in your browser, and you can verify all of it in the Network tab.">
+  <meta property="og:url" content="https://kundlived.pages.dev/private-kundli/">
+  <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Private Kundli — Your Birth Details Never Leave You">
+  <meta name="twitter:description" content="KundliVed is a private kundli calculator by construction: the ephemeris runs in your browser, profiles stay in your browser, and you can verify all of it in the Network tab.">
+  <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Private Kundli — Your Birth Details Never Leave You","description":"KundliVed is a private kundli calculator by construction: the ephemeris runs in your browser, profiles stay in your browser, and you can verify all of it in the Network tab.","url":"https://kundlived.pages.dev/private-kundli/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"Private Kundli","item":"https://kundlived.pages.dev/private-kundli/"}]},{"@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"name":"KundliVed — Private Kundli","url":"https://kundlived.pages.dev/private-kundli/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What makes KundliVed private by construction, not just by promise?","acceptedAnswer":{"@type":"Answer","text":"The calculator is a static page plus a WebAssembly ephemeris. There is no server endpoint that receives birth data — the architecture has nowhere to send it. Promises can be broken quietly; a missing server cannot receive anything at all."}},{"@type":"Question","name":"Are saved profiles private too?","acceptedAnswer":{"@type":"Answer","text":"Yes. Profiles are stored in your browser's local storage on your own device, under your control, and are deleted when you delete them or clear the browser's data. They are never synced or backed up anywhere by KundliVed."}},{"@type":"Question","name":"What about share links?","acceptedAnswer":{"@type":"Answer","text":"The share pages carry only two sign names (Lagna sign and Moon sign) — never a date, time, place or name. The chart link the app copies for your own use keeps its data in the link fragment, which browsers never send to a server."}}]}]}</script>
+  <style>
+  :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; line-height:1.65; }
+  .wrap { max-width:46rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+  header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+  .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+  .logo b { color:var(--accent); }
+  nav.crumbs { font-size:.92rem; color:var(--muted); margin-bottom:1rem; }
+  nav.crumbs a { color:var(--accent); font-weight:600; text-decoration:none; }
+  h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.05rem; line-height:1.2; margin:.2rem 0 .6rem; }
+  h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.4rem; margin:1.8rem 0 .4rem; }
+  .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+  .muted { color:var(--muted); }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1rem 1.2rem; margin:1.4rem 0; }
+  .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+  .wa { display:inline-block; border:1px solid var(--accent); color:var(--accent); padding:.55rem 1.1rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+  table.data { width:100%; border-collapse:collapse; margin:.8rem 0; font-size:.95rem; }
+  table.data th, table.data td { text-align:left; padding:.38rem .5rem; border-bottom:1px solid var(--border); }
+  table.data th { color:var(--muted); font-weight:600; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:.7rem; margin:1rem 0; }
+  .fact { background:var(--surface); border:1px solid var(--border); border-radius:.6rem; padding:.6rem .8rem; }
+  .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
+  .fact .v { font-weight:700; font-size:1.05rem; }
+  ul.tight { margin:.4rem 0; padding-left:1.2rem; }
+  footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+  footer a, .card a { color:var(--accent); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="/">Kundli<b>Ved</b></a>
+      <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
+    </header>
+    <nav class="crumbs"><a href="/">Home</a> › <a href="/private-kundli/">Private Kundli</a></nav>
+    
+    <p class="kicker">Privacy By Construction</p>
+    <h1>Private kundli</h1>
+    <p>A birth chart is personal data of a particular kind: your exact date, time and place of
+    birth, the raw material of identity documents. Most calculators ask you to hand it to a
+    server and trust a policy page. KundliVed is built the other way — the ephemeris is a
+    WebAssembly file your browser downloads once, like an image, and every calculation runs
+    locally, in a worker on your device. There is no KundliVed server waiting to receive birth
+    details; the architecture has no inbox for them.</p>
+    <p>What stays on your device: the details you type, the charts you generate, and any
+    profiles you save (in your browser's local storage, deletable by you at any time). What
+    the site itself sees: cookieless aggregate visit counts — that someone visited, never who,
+    and never what they calculated. No cookies, no tracking, no ads.</p>
+    
+    <h2>How to verify this yourself</h2>
+    <p>Do not take our word for it — check, in two minutes, with the browser already on your
+    phone or computer:</p>
+    <ul class="tight">
+      <li>Open KundliVed, then open your browser's developer tools and its <strong>Network</strong>
+      tab (on desktop Chrome/Edge/Firefox: F12, then “Network”).</li>
+      <li>Generate a kundli. Watch the network list: the page loads its code and ephemeris files
+      once, and <strong>no request carries your birth date, time or place anywhere</strong> — the
+      calculation happens in the page, in a Web Worker, on your device.</li>
+      <li>Disconnect from the internet and reload: after the first visit the calculator still
+      works fully offline, because nothing about it needs a server.</li>
+      <li>Read the code: the whole site is open source (AGPL-3.0) —
+      <a href="https://github.com/SUFISIR/kundlived">the KundliVed repository on GitHub</a>.</li>
+    </ul>
+    <h2>Questions people ask</h2>
+    <h3>Private by construction — what does that mean?</h3><p>There is no server endpoint that receives birth data. The calculator is a static page plus a WebAssembly ephemeris; the missing server cannot receive anything at all.</p>
+    <h3>Are saved profiles private too?</h3><p>Yes — they live in your browser's local storage on your device, never synced, and deleting them is final.</p>
+    <h3>What about share links?</h3><p>Share pages carry only two sign names — Lagna sign and Moon sign. No date, time, place or name is ever in a shared link.</p>
+    <p><a class="cta" href="/">Make a private kundli — nothing leaves your device</a></p>
+    
+    
+    <section class="related">
+      <h2>Related Tools &amp; Guides</h2>
+      <ul class="tight"><li><a href="/free-kundli-no-signup/">Free kundli, no sign-up</a> — No accounts and nothing stored — the companion page.</li><li><a href="/kundli-without-ads/">Kundli without ads</a> — No ad networks watching either.</li><li><a href="/privacy/">Privacy policy</a> — The formal policy, in plain words.</li></ul>
+    </section>
+    <footer>
+      <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
+      sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
+      convention), printed openly on every page. These public pages contain no
+      personal data; the calculator itself never stores birth data.</p>
+      <p><a href="/">KundliVed</a> · <a href="/guides/accuracy">How we verify our numbers</a> ·
+      <a href="/api/v1/index.json">Static JSON API</a> · AGPL-3.0</p>
+      <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> ·
+      <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
+      <a href="/guides/">Guides</a></p>
+      <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
+      <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
+      <a href="/follow/">Follow KundliVed</a></p>
+    </footer>
+  </div>
+</body>
+</html>

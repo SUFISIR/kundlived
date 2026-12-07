@@ -1,0 +1,87 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KundliVed//Panchang Feed//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:KundliVed Grahan (Eclipses)
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:grahan-2026-02-17-Solar@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART:20260217T121153Z
+DTEND:20260217T131153Z
+SUMMARY:Solar eclipse — Annular
+DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:grahan-2026-03-03-Lunar@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART:20260303T113341Z
+DTEND:20260303T123341Z
+SUMMARY:Lunar eclipse — Total
+DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:grahan-2026-08-12-Solar@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART:20260812T174559Z
+DTEND:20260812T184559Z
+SUMMARY:Solar eclipse — Total
+DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:grahan-2026-08-28-Lunar@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART:20260828T041257Z
+DTEND:20260828T051257Z
+SUMMARY:Lunar eclipse — Partial
+DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:grahan-2027-02-06-Solar@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART:20270206T155938Z
+DTEND:20270206T165938Z
+SUMMARY:Solar eclipse — Annular
+DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:grahan-2027-02-20-Lunar@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART:20270220T231252Z
+DTEND:20270221T001252Z
+SUMMARY:Lunar eclipse — Penumbral
+DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:grahan-2027-07-18-Lunar@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART:20270718T160300Z
+DTEND:20270718T170300Z
+SUMMARY:Lunar eclipse — Penumbral
+DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:grahan-2027-08-02-Solar@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART:20270802T100641Z
+DTEND:20270802T110641Z
+SUMMARY:Solar eclipse — Total
+DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:grahan-2027-08-17-Lunar@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART:20270817T071351Z
+DTEND:20270817T081351Z
+SUMMARY:Lunar eclipse — Penumbral
+DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
+END:VEVENT
+END:VCALENDAR

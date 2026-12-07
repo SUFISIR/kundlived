@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Developers — Free Panchang API &amp; Widget | KundliVed</title>
+  <meta name="description" content="KundliVed's free Panchang API and embeddable widget: static JSON for 40 Indian cities, regenerated daily, CORS-open, attribution the only condition. AGPL-3.0 code.">
+  <link rel="canonical" href="https://kundlived.pages.dev/developers/">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KundliVed">
+  <meta property="og:title" content="Developers — Free Panchang API &amp; Widget | KundliVed">
+  <meta property="og:description" content="KundliVed's free Panchang API and embeddable widget: static JSON for 40 Indian cities, regenerated daily, CORS-open, attribution the only condition. AGPL-3.0 code.">
+  <meta property="og:url" content="https://kundlived.pages.dev/developers/">
+  <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Developers — Free Panchang API &amp; Widget | KundliVed">
+  <meta name="twitter:description" content="KundliVed's free Panchang API and embeddable widget: static JSON for 40 Indian cities, regenerated daily, CORS-open, attribution the only condition. AGPL-3.0 code.">
+  <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Developers — Free Panchang API & Widget | KundliVed","description":"KundliVed's free Panchang API and embeddable widget: static JSON for 40 Indian cities, regenerated daily, CORS-open, attribution the only condition. AGPL-3.0 code.","url":"https://kundlived.pages.dev/developers/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"Developers","item":"https://kundlived.pages.dev/developers/"}]},{"@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"name":"KundliVed — Developers","url":"https://kundlived.pages.dev/developers/"}]}</script>
+  <style>
+  :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; line-height:1.65; }
+  .wrap { max-width:46rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+  header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+  .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+  .logo b { color:var(--accent); }
+  nav.crumbs { font-size:.92rem; color:var(--muted); margin-bottom:1rem; }
+  nav.crumbs a { color:var(--accent); font-weight:600; text-decoration:none; }
+  h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.05rem; line-height:1.2; margin:.2rem 0 .6rem; }
+  h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.4rem; margin:1.8rem 0 .4rem; }
+  .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+  .muted { color:var(--muted); }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1rem 1.2rem; margin:1.4rem 0; }
+  .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+  .wa { display:inline-block; border:1px solid var(--accent); color:var(--accent); padding:.55rem 1.1rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+  table.data { width:100%; border-collapse:collapse; margin:.8rem 0; font-size:.95rem; }
+  table.data th, table.data td { text-align:left; padding:.38rem .5rem; border-bottom:1px solid var(--border); }
+  table.data th { color:var(--muted); font-weight:600; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:.7rem; margin:1rem 0; }
+  .fact { background:var(--surface); border:1px solid var(--border); border-radius:.6rem; padding:.6rem .8rem; }
+  .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
+  .fact .v { font-weight:700; font-size:1.05rem; }
+  ul.tight { margin:.4rem 0; padding-left:1.2rem; }
+  footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+  footer a, .card a { color:var(--accent); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="/">Kundli<b>Ved</b></a>
+      <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
+    </header>
+    <nav class="crumbs"><a href="/">Home</a> › <a href="/developers/">Developers</a></nav>
+    
+    <p class="kicker">Developers</p>
+    <h1>Free Panchang API &amp; widget</h1>
+    <p>Everything KundliVed computes for the public pages is also published as static files —
+    no server, no key, no quota, CORS open (<code>Access-Control-Allow-Origin: *</code>). The files
+    are regenerated daily at 00:15 IST by the same engine that runs the calculator
+    (Swiss Ephemeris 2.10.03, JPL DE431 basis, Lahiri ayanamsa), so the API can never disagree
+    with the site.</p>
+    <h2>Today's Panchang, per city</h2>
+    <p><code>GET /api/panchang/{city}.json</code> — one file per city for the 40 largest Indian
+    cities, listed in <a href="/api/panchang/index.json">/api/panchang/index.json</a>. Example:
+    <a href="/api/panchang/delhi.json">/api/panchang/delhi.json</a>. Fields: date, weekday,
+    sunrise, sunset, tithi (name + number), nakshatra (name, pada, lord), yoga, karana, Moon sign,
+    Rahu Kaal, Yamaganda, Gulika, the ayanamsa name and value, the ephemeris, and an attribution
+    string. Cache for an hour; the file changes once a day.</p>
+    <h2>Dated Panchanga (the v1 API)</h2>
+    <p><code>GET /api/v1/panchanga/{city}/{YYYY-MM-DD}.json</code> covers a rolling window
+    (two days back, a year forward) for 26 cities, and <code>/api/v1/festivals-{year}.json</code>
+    publishes the computed festival years. The index of everything is
+    <a href="/api/v1/index.json">/api/v1/index.json</a>.</p>
+    <h2>The widget</h2>
+    <p>One iframe line embeds today's Panchang anywhere — see the
+    <a href="/widget/">widget page</a> for the live preview and the copy-paste code. The embed
+    target is <code>/widget/embed/?city=delhi&amp;size=compact</code> (sizes compact/full, optional
+    <code>theme=light|dark</code>). It sets no cookies and runs no tracking; its
+    “Powered by KundliVed” link is part of the embed and may not be removed.</p>
+    <h2>Terms</h2>
+    <p>Free for any use — personal, commercial, in apps — under two conditions: keep the
+    attribution visible (the widget's Powered-by line, or a “Data: KundliVed” credit beside API
+    data), and use it reasonably (cache the files; they are static and cheap, but a million
+    uncached hits a day is not reasonable use). The site's code is open source under
+    AGPL-3.0 — <a href="https://github.com/SUFISIR/kundlived">the KundliVed repository on GitHub</a>; the Swiss Ephemeris
+    library it drives is GPL-3.0. Panchanga values carry their conventions in every file:
+    limbs at sunrise, disc-centre sunrise with no refraction (the PyJHora convention).</p>
+    <p>Found a wrong number? <a href="/contact/">Tell us</a> — corrections are published in the
+    <a href="/guides/corrections">corrections log</a>.</p>
+    
+    
+    <section class="related">
+      <h2>Related Tools &amp; Guides</h2>
+      <ul class="tight"><li><a href="/">Free Kundli Calculator</a> — Your full birth chart — vargas, dashas, Shadbala — computed in your browser — nothing stored on any server.</li><li><a href="/panchang/">Daily Panchanga &amp; Muhurta</a> — Today's tithi, nakshatra, Rahu Kaal and muhurta windows for your city.</li><li><a href="/ayanamsa-comparison/">Ayanamsa Comparison — Lahiri vs KP vs Raman vs True Chitra</a> — See the four ayanamsas side by side, in degrees, and what the difference does to a chart.</li><li><a href="/method/">Method &amp; the 103-Chart Benchmark</a> — How every number is calculated, and the published benchmark that verifies it.</li></ul>
+    </section>
+    <footer>
+      <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
+      sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
+      convention), printed openly on every page. These public pages contain no
+      personal data; the calculator itself never stores birth data.</p>
+      <p><a href="/">KundliVed</a> · <a href="/guides/accuracy">How we verify our numbers</a> ·
+      <a href="/api/v1/index.json">Static JSON API</a> · AGPL-3.0</p>
+      <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> ·
+      <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
+      <a href="/guides/">Guides</a></p>
+      <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
+      <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
+      <a href="/follow/">Follow KundliVed</a></p>
+    </footer>
+  </div>
+</body>
+</html>

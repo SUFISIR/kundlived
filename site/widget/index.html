@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Panchang Widget for Your Website | KundliVed</title>
+  <meta name="description" content="Embed today's Panchang — tithi, nakshatra, yoga, karana, Rahu Kaal, sunrise and sunset — on any website, free. Pick a city, size and theme; copy one line of code.">
+  <link rel="canonical" href="https://kundlived.pages.dev/widget/">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KundliVed">
+  <meta property="og:title" content="Free Panchang Widget for Your Website | KundliVed">
+  <meta property="og:description" content="Embed today's Panchang — tithi, nakshatra, yoga, karana, Rahu Kaal, sunrise and sunset — on any website, free. Pick a city, size and theme; copy one line of code.">
+  <meta property="og:url" content="https://kundlived.pages.dev/widget/">
+  <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Panchang Widget for Your Website | KundliVed">
+  <meta name="twitter:description" content="Embed today's Panchang — tithi, nakshatra, yoga, karana, Rahu Kaal, sunrise and sunset — on any website, free. Pick a city, size and theme; copy one line of code.">
+  <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Free Panchang Widget for Your Website | KundliVed","description":"Embed today's Panchang — tithi, nakshatra, yoga, karana, Rahu Kaal, sunrise and sunset — on any website, free. Pick a city, size and theme; copy one line of code.","url":"https://kundlived.pages.dev/widget/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"Panchang Widget","item":"https://kundlived.pages.dev/widget/"}]},{"@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"name":"KundliVed — Panchang Widget","url":"https://kundlived.pages.dev/widget/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the KundliVed widget really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The widget and the Panchang API are free for any website, with attribution (the 'Powered by KundliVed' line the embed always shows). No key, no account, no quota — the data is a static file regenerated daily."}},{"@type":"Question","name":"Does the widget track my visitors?","acceptedAnswer":{"@type":"Answer","text":"No. The embed is a static page plus a static JSON file: no cookies, no tracking scripts, no data collected from your visitors. KundliVed itself counts its own page visits with cookieless aggregate analytics only."}},{"@type":"Question","name":"Which cities and fields does it show?","acceptedAnswer":{"@type":"Answer","text":"40 Indian cities. Compact shows tithi, nakshatra, yoga, karana, sunrise, sunset and Rahu Kaal; full adds Yamaganda, Gulika and the Moon sign. Values are computed daily by KundliVed's own engine (Swiss Ephemeris, Lahiri ayanamsa)."}}]}]}</script>
+  <style>
+  :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; line-height:1.65; }
+  .wrap { max-width:46rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+  header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+  .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+  .logo b { color:var(--accent); }
+  nav.crumbs { font-size:.92rem; color:var(--muted); margin-bottom:1rem; }
+  nav.crumbs a { color:var(--accent); font-weight:600; text-decoration:none; }
+  h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.05rem; line-height:1.2; margin:.2rem 0 .6rem; }
+  h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.4rem; margin:1.8rem 0 .4rem; }
+  .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+  .muted { color:var(--muted); }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1rem 1.2rem; margin:1.4rem 0; }
+  .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+  .wa { display:inline-block; border:1px solid var(--accent); color:var(--accent); padding:.55rem 1.1rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+  table.data { width:100%; border-collapse:collapse; margin:.8rem 0; font-size:.95rem; }
+  table.data th, table.data td { text-align:left; padding:.38rem .5rem; border-bottom:1px solid var(--border); }
+  table.data th { color:var(--muted); font-weight:600; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:.7rem; margin:1rem 0; }
+  .fact { background:var(--surface); border:1px solid var(--border); border-radius:.6rem; padding:.6rem .8rem; }
+  .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
+  .fact .v { font-weight:700; font-size:1.05rem; }
+  ul.tight { margin:.4rem 0; padding-left:1.2rem; }
+  footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+  footer a, .card a { color:var(--accent); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="/">Kundli<b>Ved</b></a>
+      <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
+    </header>
+    <nav class="crumbs"><a href="/">Home</a> › <a href="/widget/">Panchang Widget</a></nav>
+    
+    <p class="kicker">Free Widget</p>
+    <h1>The KundliVed Panchang widget</h1>
+    <p>Put today's Panchang on your own website — tithi, nakshatra, yoga, karana, Rahu Kaal,
+    sunrise and sunset for any of 40 Indian cities, refreshed daily at 00:15 IST. Choose a city,
+    a size and a theme, preview it live, and copy the single line of code. The embed always
+    shows its “Powered by KundliVed” link; that attribution is the whole price.</p>
+    <div class="card">
+      <label>City <select id="wCity"><option value="delhi">Delhi</option><option value="mumbai">Mumbai</option><option value="chennai">Chennai</option><option value="kolkata">Kolkata</option><option value="bengaluru">Bengaluru</option><option value="hyderabad">Hyderabad</option><option value="ahmedabad">Ahmedabad</option><option value="pune">Pune</option><option value="surat">Surat</option><option value="jaipur">Jaipur</option><option value="lucknow">Lucknow</option><option value="kanpur">Kanpur</option><option value="nagpur">Nagpur</option><option value="indore">Indore</option><option value="patna">Patna</option><option value="vadodara">Vadodara</option><option value="bhopal">Bhopal</option><option value="coimbatore">Coimbatore</option><option value="ludhiana">Ludhiana</option><option value="agra">Agra</option><option value="nashik">Nashik</option><option value="faridabad">Faridabad</option><option value="meerut">Meerut</option><option value="rajkot">Rajkot</option><option value="varanasi">Varanasi</option><option value="hisar">Hisar</option><option value="chandigarh">Chandigarh</option><option value="ghaziabad">Ghaziabad</option><option value="prayagraj">Prayagraj</option><option value="jodhpur">Jodhpur</option><option value="madurai">Madurai</option><option value="ranchi">Ranchi</option><option value="raipur">Raipur</option><option value="guwahati">Guwahati</option><option value="kochi">Kochi</option><option value="thiruvananthapuram">Thiruvananthapuram</option><option value="amritsar">Amritsar</option><option value="dehradun">Dehradun</option><option value="gorakhpur">Gorakhpur</option><option value="gwalior">Gwalior</option></select></label>
+      <label>Size <select id="wSize"><option value="compact">Compact</option><option value="full">Full</option></select></label>
+      <label>Theme <select id="wTheme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <p><iframe id="wPreview" title="Panchang widget preview" style="width:100%;max-width:430px;height:430px;border:0" src="/widget/embed/?city=delhi&size=compact"></iframe></p>
+      <p><textarea id="wCode" rows="3" readonly style="width:100%"></textarea></p>
+      <p><button type="button" class="cta" id="wCopy" style="border:0;cursor:pointer">Copy embed code</button></p>
+    </div>
+    <script>
+      (function () {
+        var city = document.getElementById("wCity"), size = document.getElementById("wSize"), theme = document.getElementById("wTheme");
+        function sync() {
+          var src = "/widget/embed/?city=" + city.value + "&size=" + size.value + (theme.value !== "auto" ? "&theme=" + theme.value : "");
+          document.getElementById("wPreview").src = src;
+          document.getElementById("wCode").value = '<iframe src="https://kundlived.pages.dev' + src + '" style="width:100%;max-width:430px;height:430px;border:0" title="Today\'s Panchang — KundliVed" loading="lazy"></iframe>';
+        }
+        [city, size, theme].forEach(function (el) { el.addEventListener("change", sync); });
+        sync();
+        document.getElementById("wCopy").addEventListener("click", function () {
+          var ta = document.getElementById("wCode"); ta.select();
+          if (navigator.clipboard) navigator.clipboard.writeText(ta.value);
+          this.textContent = "Copied!";
+          var b = this; setTimeout(function () { b.textContent = "Copy embed code"; }, 2000);
+        });
+      })();
+    </script>
+    <h2>Questions people ask</h2>
+    <h3>Is the KundliVed widget really free?</h3><p>Yes — free for any website with attribution; no key, no account, no quota. The data is a static file regenerated daily.</p>
+    <h3>Does the widget track my visitors?</h3><p>No. The embed is a static page plus a static JSON file: no cookies, no tracking scripts, nothing collected from your visitors.</p>
+    <h3>Which cities and fields does it show?</h3><p>40 Indian cities; compact shows tithi, nakshatra, yoga, karana, sunrise, sunset and Rahu Kaal, and full adds Yamaganda, Gulika and the Moon sign.</p>
+    <p>Building something instead? The same data is a <a href="/developers/">free JSON API</a>.</p>
+    
+    
+    <section class="related">
+      <h2>Related Tools &amp; Guides</h2>
+      <ul class="tight"><li><a href="/">Free Kundli Calculator</a> — Your full birth chart — vargas, dashas, Shadbala — computed in your browser — nothing stored on any server.</li><li><a href="/panchang/">Daily Panchanga &amp; Muhurta</a> — Today's tithi, nakshatra, Rahu Kaal and muhurta windows for your city.</li><li><a href="/ayanamsa-comparison/">Ayanamsa Comparison — Lahiri vs KP vs Raman vs True Chitra</a> — See the four ayanamsas side by side, in degrees, and what the difference does to a chart.</li><li><a href="/method/">Method &amp; the 103-Chart Benchmark</a> — How every number is calculated, and the published benchmark that verifies it.</li></ul>
+    </section>
+    <footer>
+      <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
+      sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
+      convention), printed openly on every page. These public pages contain no
+      personal data; the calculator itself never stores birth data.</p>
+      <p><a href="/">KundliVed</a> · <a href="/guides/accuracy">How we verify our numbers</a> ·
+      <a href="/api/v1/index.json">Static JSON API</a> · AGPL-3.0</p>
+      <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> ·
+      <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
+      <a href="/guides/">Guides</a></p>
+      <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
+      <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
+      <a href="/follow/">Follow KundliVed</a></p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's Panchang — KundliVed Widget</title>
+<meta name="robots" content="noindex, follow">
+<style>
+  :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
+  [data-theme="dark"] { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; }
+  * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui, sans-serif; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 16px; margin:8px; }
+  h1 { font-size:1.05rem; margin:0 0 2px; } .sub { color:var(--muted); font-size:.85rem; margin:0 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  td { padding:.28rem 0; border-bottom:1px solid var(--border); } td.k { color:var(--muted); width:42%; }
+  .foot { margin-top:10px; font-size:.85rem; } a { color:var(--accent); font-weight:700; text-decoration:none; }
+  .compact table td { padding:.16rem 0; } .compact .opt { display:none; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <h1>Today's Panchang</h1>
+  <p class="sub" id="sub">Loading…</p>
+  <table><tbody id="rows"></tbody></table>
+  <p class="foot">Powered by <a href="https://kundlived.pages.dev/" target="_blank" rel="noopener">KundliVed</a> — free, no sign-up, nothing stored.</p>
+</div>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var city = (q.get("city") || "delhi").toLowerCase();
+    var size = q.get("size") === "full" ? "full" : "compact";
+    var theme = q.get("theme");
+    if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+    if (size === "compact") document.getElementById("card").classList.add("compact");
+    fetch("/api/panchang/" + encodeURIComponent(city) + ".json")
+      .then(function (r) { if (!r.ok) throw new Error("bad city"); return r.json(); })
+      .then(function (d) {
+        document.getElementById("sub").textContent = d.city + " · " + d.weekday + " · " + d.date;
+        var rows = [
+          ["Tithi", d.tithi.name], ["Nakshatra", d.nakshatra.name + " (pada " + d.nakshatra.pada + ")"],
+          ["Yoga", d.yoga], ["Karana", d.karana],
+          ["Sunrise", d.sunrise], ["Sunset", d.sunset], ["Rahu Kaal", d.rahuKaal]
+        ];
+        if (size === "full") rows.push(["Yamaganda", d.yamaganda], ["Gulika", d.gulika], ["Moon sign", d.moonSign]);
+        document.getElementById("rows").innerHTML = rows.map(function (r) {
+          return "<tr><td class='k'>" + r[0] + "</td><td>" + r[1] + "</td></tr>";
+        }).join("");
+      })
+      .catch(function () {
+        document.getElementById("sub").textContent = "Panchang unavailable for this city — see kundlived.pages.dev";
+      });
+  })();
+</script>
+</body>
+</html>

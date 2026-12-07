@@ -1,0 +1,31 @@
+{
+ "city": "Madurai",
+ "citySlug": "madurai",
+ "state": "Tamil Nadu",
+ "date": "2026-12-07",
+ "weekday": "Monday (Somavara)",
+ "sunrise": "06:25",
+ "sunset": "17:52",
+ "tithi": {
+  "name": "Chaturdashi",
+  "number": 29
+ },
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Atiganda",
+ "karana": "Vishti",
+ "moonSign": "Libra",
+ "rahuKaal": "07:51 – 09:17",
+ "yamaganda": "10:42 – 12:08",
+ "gulika": "13:34 – 15:00",
+ "ayanamsa": {
+  "name": "Lahiri (Chitrapaksha)",
+  "valueDeg": 24.2333
+ },
+ "ephemeris": "Swiss Ephemeris 2.10.03 (JPL DE431)",
+ "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",
+ "attribution": "KundliVed (https://kundlived.pages.dev/)"
+}

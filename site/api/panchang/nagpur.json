@@ -1,0 +1,31 @@
+{
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "state": "Maharashtra",
+ "date": "2026-12-07",
+ "weekday": "Monday (Somavara)",
+ "sunrise": "06:41",
+ "sunset": "17:27",
+ "tithi": {
+  "name": "Chaturdashi",
+  "number": 29
+ },
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Atiganda",
+ "karana": "Vishti",
+ "moonSign": "Libra",
+ "rahuKaal": "08:02 – 09:23",
+ "yamaganda": "10:44 – 12:04",
+ "gulika": "13:25 – 14:46",
+ "ayanamsa": {
+  "name": "Lahiri (Chitrapaksha)",
+  "valueDeg": 24.2333
+ },
+ "ephemeris": "Swiss Ephemeris 2.10.03 (JPL DE431)",
+ "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",
+ "attribution": "KundliVed (https://kundlived.pages.dev/)"
+}

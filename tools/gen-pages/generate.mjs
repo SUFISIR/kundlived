@@ -21,10 +21,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   getEngine, GEN_CITIES, CITY40, DELHI, computeDay, computeDayFull, computeFestivals, computeRashifal,
-  nakshatraInfo, tithiInfo, SIGNS, TITHI_NAMES, slugify,
+  nakshatraInfo, tithiInfo, SIGNS, NAKSHATRAS, TITHI_NAMES, slugify,
   ayanamsaValues, tithiWindow, saturnRuns, eclipsesOfYears, dayTimings, fmtDeg,
   MUHURTA_CITIES, MUHURTA_PRESETS, computeMuhurta,
 } from "./lib.mjs";
+import { NAKSHATRAS_HI, TITHI_BY_LANG } from "../../site/js/i18n.js";
 import { pageShell, esc, fmtDateLong, isoOf, addDays, SITE, MONTHS_LONG } from "./template.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -367,7 +368,30 @@ page("calendar/index.html", {
   <p class="kicker">Festivals &amp; Vrats</p>
   <h1>Festival calendars</h1>
   <ul class="tight">${FEST_YEARS.map((y) => `<li><a href="/calendar/${y}.html">${y} festival &amp; vrat calendar</a> — ${festByYear[y].length} observances, <a href="/calendar/festivals-${y}.ics">.ics download</a>, <a href="/api/v1/festivals-${y}.json">JSON</a></li>`).join("")}</ul>
-  <p><a class="cta" href="/#daily">Open the live festival calendar</a></p>`,
+  <p><a class="cta" href="/#daily">Open the live festival calendar</a></p>
+  <h2>Subscribe: Panchang, Sankranti &amp; Grahan feeds</h2>
+  <p>Three always-current calendar feeds, regenerated daily at 00:15 IST — subscribe once and
+  your calendar app keeps them fresh. They contain no personal data, only computed dates:</p>
+  <ul class="tight">
+    <li><a href="/calendar/panchang-delhi.ics">Daily Panchang — Delhi</a> (every city:
+    <code>/calendar/panchang-{city}.ics</code> for all 40 cities) — each day's tithi and
+    nakshatra as an all-day event, plus Rahu Kaal as a timed event.</li>
+    <li><a href="/calendar/sankranti.ics">Sankranti feed</a> — every solar ingress of ${FEST_YEARS.join(" and ")}.</li>
+    <li><a href="/calendar/grahan.ics">Grahan (eclipse) feed</a> — every solar and lunar eclipse of ${FEST_YEARS.join(" and ")}.</li>
+  </ul>
+  <h3>Google Calendar</h3>
+  <p>On a computer: open Google Calendar → Settings → <em>Add calendar</em> → <em>From URL</em> →
+  paste the feed address (for example <code>https://kundlived.pages.dev/calendar/panchang-delhi.ics</code>)
+  → <em>Add calendar</em>. Google refreshes subscribed calendars on its own schedule (usually
+  within a day), so a feed subscribed today may take some hours to appear in full.</p>
+  <h3>Apple Calendar (iPhone / Mac)</h3>
+  <p>iPhone: Settings → Calendar → Accounts → Add Account → Other → <em>Add Subscribed
+  Calendar</em> → paste the feed address. Mac: Calendar app → File → <em>New Calendar
+  Subscription</em> → paste the address and set auto-refresh to daily. On either platform you
+  can also simply tap a feed link above and choose to download the file, then import it as a
+  one-time snapshot — but a subscription stays current, a download does not.</p>
+  <p>Prefer headlines? The same daily post is on the <a href="/follow/">follow page</a> and in
+  the <a href="/feed.xml">RSS feed</a>.</p>`,
 });
 
 /* ------------------------------------------------------------------ */
@@ -451,42 +475,264 @@ for (const r of delhiSeries) {
   if (!tithiNext.has(r.tithiNo)) tithiNext.set(r.tithiNo, []);
   if (tithiNext.get(r.tithiNo).length < 3) tithiNext.get(r.tithiNo).push(r.date);
 }
+/* ---- F2: Nakshatra + Rashi hubs (upgraded reference pages) --------
+ * The Phase C nakshatra pages were span/lord stubs. The F round
+ * upgrades them in place (same URLs, no duplicates) to full
+ * reference pages — 400+ unique words each: computed quick facts,
+ * the classical deity/symbol/gana attributions (the nakshatra lists
+ * of the Taittiriya tradition, as tabulated in the muhurta texts),
+ * traditional associations in plain words, the calculation method
+ * with the star's own numbers, a matching link, a 4-question FAQ,
+ * and prev/next navigation. Rashi pages follow the same pattern.
+ * Traditional meanings are labelled for study and guidance only;
+ * nothing here is a prediction. */
+const NAK_META = [
+  ["Ashvins, the divine physicians", "a horse's head", "Deva", "the twin horsemen who arrive before the dawn — the tradition links this star with beginnings, speed and the healing arts, and it is the first station of the Moon's monthly round."],
+  ["Yama, lord of dharma and the ancestors", "a yoni, the vessel of birth", "Manushya", "the vessel that carries life forward — the tradition links Bharani with creation, restraint and the strength to bear weight, and its deity Yama with duty and consequence."],
+  ["Agni, the sacred fire", "a razor, or a flame", "Rakshasa", "the fire that cooks, purifies and cuts — the tradition links Krittika with sharpness, appetite and purification, and its six stars are the Pleiades, mothers of Kartikeya in the old stories."],
+  ["Brahma (Prajapati), the creator", "a cart, or a chariot", "Manushya", "the cart that carries the harvest home — the tradition links Rohini with growth, beauty, fertility and steady accumulation; the Moon is said to favour this station above the others."],
+  ["Soma, the Moon and the sacred draught", "a deer's head", "Deva", "the deer's head, ever alert and ever moving — the tradition links Mrigashira with searching, gentleness and curiosity, a star of travellers and seekers."],
+  ["Rudra, the storm form of Shiva", "a teardrop", "Manushya", "the teardrop of the storm — the tradition links Ardra with intensity, effort after sorrow and renewal; its bright star is the one western astronomy calls Betelgeuse."],
+  ["Aditi, mother of the gods", "a quiver of arrows, or a house", "Deva", "the house that shelters and the quiver that provides — the tradition links Punarvasu with return, restoration and the homecoming after a journey or a loss."],
+  ["Brihaspati, preceptor of the gods", "a flower, or a cow's udder", "Deva", "the nourishing flower — the classical lists call Pushya the finest of the nakshatras for beginning undertakings, and the tradition links it with devotion, teaching and quiet prosperity."],
+  ["the Nagas, the serpent deities", "a coiled serpent", "Rakshasa", "the serpent's embrace — the tradition links Ashlesha with intuition, intensity and things hidden; its stars form the head of the water-snake Hydra."],
+  ["the Pitris, the deified ancestors", "a throne, or a palanquin", "Rakshasa", "the ancestral throne — the tradition links Magha with lineage, authority and the weight of what is inherited, and its bright star is Regulus."],
+  ["Bhaga, god of fortune and delight", "a hammock, the front legs of a bed", "Manushya", "the hammock of rest and pleasure — the tradition links Purva Phalguni with love, leisure, creativity and the enjoyment of what earlier effort earned."],
+  ["Aryaman, god of contracts and companionship", "the back legs of a bed", "Manushya", "the bed completed — the tradition links Uttara Phalguni with partnership, patronage and lasting agreements; what is begun here is traditionally expected to endure."],
+  ["Savitar, the Sun as impeller", "a hand, or a fist", "Deva", "the open hand — the tradition links Hasta with skill, craft, resourcefulness and work done by one's own hands; its five stars are the fingers themselves."],
+  ["Vishwakarma (Tvashtar), the divine architect", "a bright pearl, or a jewel", "Rakshasa", "the single bright jewel — the tradition links Chitra with form, artistry and the making of beautiful things; its star is Spica, the ear of grain in the Virgin's hand."],
+  ["Vayu, the wind", "a young sprout swaying in the wind", "Deva", "the sprout that bends and does not break — the tradition links Swati with independence, flexibility and learning to move with changing weather; its star is Arcturus."],
+  ["Indra and Agni together", "a triumphal arch, or a potter's wheel", "Rakshasa", "the arch of victory — the tradition links Vishakha with ambition, purpose and the patience to split effort between two goals before one wins out."],
+  ["Mitra, god of friendship and alliance", "a lotus, or a staff", "Deva", "the lotus of friendship — the tradition links Anuradha with discipline, devotion and success earned far from home; it follows Vishakha as effort follows ambition."],
+  ["Indra, king of the gods", "an umbrella, or a circular amulet", "Rakshasa", "the umbrella of rank — the tradition links Jyeshtha, 'the eldest', with seniority, protection and responsibility carried for others, sometimes before oneself."],
+  ["Nirriti, goddess of dissolution", "a bunch of tied roots", "Rakshasa", "the tied roots — the tradition links Moola, 'the root', with uprooting, investigation and getting to the bottom of things; it sits at the galactic centre's direction."],
+  ["Apas, the waters", "a fan, or a winnowing basket", "Manushya", "the winnowing fan over water — the tradition links Purva Ashadha with pride, emotional depth and the conviction that does not yield; Venus is its classical ruling planet."],
+  ["the Vishvadevas, the universal gods", "an elephant's tusk, or a small bed", "Manushya", "the tusk that does not bend — the tradition links Uttara Ashadha with integrity, endurance and victories that last; it is called the universal star in the old lists."],
+  ["Vishnu, the preserver", "an ear, or three footprints", "Deva", "the listening ear — the tradition links Shravana with learning by hearing, reputation and teaching; the three footprints are Vishnu's three strides across the worlds."],
+  ["the eight Vasus, gods of the elements", "a drum, or a flute", "Rakshasa", "the drum that gathers the crowd — the tradition links Dhanishta with music, rhythm, community and wealth that comes through the group rather than alone."],
+  ["Varuna, lord of the waters and the night sky", "an empty circle", "Rakshasa", "the empty circle that contains everything — the tradition links Shatabhisha with healing, secrecy, research and the hundred physicians of Varuna's court."],
+  ["Aja Ekapada, the one-footed goat", "the front legs of a funeral cot, or a sword", "Manushya", "the sword at the cot's front — the tradition links Purva Bhadrapada with intensity, transformation and the fire that ends one form so another can begin."],
+  ["Ahirbudhnya, the serpent of the depths", "the back legs of a funeral cot", "Manushya", "the serpent in the deep water — the tradition links Uttara Bhadrapada with depth, stillness, kundalini imagery and the patience of things that move slowly and surely."],
+  ["Pushan, god of travellers and nourishment", "a pair of fish, or a small drum", "Deva", "the two fish swimming together — the tradition links Revati, the last station, with journeys completed, nourishment and a safe arrival; the Moon leaves it and begins the round again."],
+];
+const faqPageLd = (faq) => ({ "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
+const ordSuffix = (num) => (num % 10 === 1 && num !== 11) ? "st" : (num % 10 === 2 && num !== 12) ? "nd" : (num % 10 === 3 && num !== 13) ? "rd" : "th";
+const NAK_ARTICLE_LD = (name, desc, slug) => ({
+  "@type": "Article",
+  headline: `${name} Nakshatra — Lord, Deity, Padas & Name Syllables`,
+  description: desc,
+  mainEntityOfPage: SITE + `/nakshatra/${slug}/`,
+  author: { "@type": "Organization", name: "KundliVed", url: SITE + "/" },
+  publisher: { "@type": "Organization", name: "KundliVed", url: SITE + "/" },
+});
 for (let n = 0; n < 27; n++) {
   const info = nakshatraInfo(n);
   const slug = slugify(info.name);
+  const [deity, symbol, gana, note] = NAK_META[n];
+  const prev = nakshatraInfo((n + 26) % 27), next = nakshatraInfo((n + 1) % 27);
+  const desc = `${info.name} nakshatra: ruled by ${info.lord}, deity ${deity.split(",")[0]}, symbol ${symbol}. Sidereal span ${info.startDeg.toFixed(2)}°–${info.endDeg.toFixed(2)}°, four padas with navamsa signs and name syllables — computed by KundliVed.`;
+  const faq = [
+    { q: `What is the ${info.name} nakshatra?`, a: `${info.name} is nakshatra ${n + 1} of the 27 — the Moon's station spanning ${info.startDeg.toFixed(2)}° to ${info.endDeg.toFixed(2)}° of the sidereal zodiac, across ${info.signsSpanned.join(" and ")}. Its Vimshottari lord is ${info.lord}, so a person born with the Moon here begins the dasha sequence with ${info.lord}'s period.` },
+    { q: `Who is the deity of ${info.name}, and what is its symbol?`, a: `The classical nakshatra lists name ${deity} as the deity of ${info.name}, and its symbol is ${symbol}. Its gana (temperament class) is ${gana}. These attributions come from the tradition's own tables and are given for study and guidance only.` },
+    { q: `What are the four padas of ${info.name} and their name syllables?`, a: `Each pada covers 3°20′: pada 1 (${info.padas[0].startDeg.toFixed(2)}°–${info.padas[0].endDeg.toFixed(2)}°, syllable ${info.padas[0].syllable}, navamsa ${info.padas[0].navamsaSign}), pada 2 (${info.padas[1].syllable}, navamsa ${info.padas[1].navamsaSign}), pada 3 (${info.padas[2].syllable}, navamsa ${info.padas[2].navamsaSign}) and pada 4 (${info.padas[3].syllable}, navamsa ${info.padas[3].navamsaSign}). The syllable is the classical starting sound suggested for a name when the Moon is in that pada.` },
+    { q: `When is the Moon in ${info.name} next?`, a: `At sunrise in Delhi the Moon is next in ${info.name} on ${(nakNext.get(info.name) || []).map(fmtDateLong).join("; ") || "—"}. The Moon crosses each nakshatra in a little over a day, so it returns roughly every 27⅓ days; KundliVed computes these dates from the ephemeris, never from a printed table.` },
+  ];
   page(`nakshatra/${slug}.html`, {
-    title: `${info.name} Nakshatra — Span, Lord, Padas & Name Syllables | KundliVed`,
-    description: `${info.name} nakshatra spans ${info.startDeg.toFixed(2)}°–${info.endDeg.toFixed(2)}° of the sidereal zodiac, ruled by ${info.lord} in the Vimshottari order. Its four padas, their navamsa signs and the classical name syllables — plus the next dates the Moon is here.`,
+    title: `${info.name} Nakshatra — Lord, Deity, Padas & Syllables | KundliVed`,
+    description: desc,
     path: `/nakshatra/${slug}.html`,
     crumbs: [["Home", "/"], ["Nakshatras", "/nakshatra/"], [info.name, `/nakshatra/${slug}.html`]],
-    waText: `${info.name} nakshatra — lord ${info.lord}, padas & syllables:`,
+    jsonld: [NAK_ARTICLE_LD(info.name, desc, slug), faqPageLd(faq)],
+    waText: `${info.name} nakshatra — lord ${info.lord}, deity ${deity.split(",")[0]}, padas & syllables:`,
+    related: [
+      [`${prev.name} nakshatra`, `/nakshatra/${slugify(prev.name)}/`, "The station before this one in the Moon's round."],
+      [`${next.name} nakshatra`, `/nakshatra/${slugify(next.name)}/`, "The station after this one in the Moon's round."],
+      ["Find your nakshatra by birth date", "/nakshatra-finder/", "A free on-device lookup — your Moon's nakshatra and rashi from your date of birth."],
+      ["Kundli matching (Gun Milan)", "/kundli-matching/", "How the janma nakshatra is scored in Ashtakoota matching."],
+    ],
     body: `
     <p class="kicker">Nakshatra ${n + 1} of 27</p>
-    <h1>${esc(info.name)}</h1>
-    <div class="facts">
-      <div class="fact"><div class="k">Sidereal span</div><div class="v">${info.startDeg.toFixed(2)}° – ${info.endDeg.toFixed(2)}°</div></div>
-      <div class="fact"><div class="k">Signs spanned</div><div class="v">${info.signsSpanned.join(" – ")}</div></div>
-      <div class="fact"><div class="k">Vimshottari lord</div><div class="v">${esc(info.lord)}</div></div>
-      <div class="fact"><div class="k">Moon here next</div><div class="v">${(nakNext.get(info.name) || []).map(fmtDateLong).join("; ") || "—"}</div></div>
-    </div>
+    <h1>${esc(info.name)} Nakshatra</h1>
+    <p>${esc(info.name)} is the ${n + 1}${ordSuffix(n + 1)} of the twenty-seven nakshatras — the
+    lunar stations the Moon crosses on its monthly round of the sidereal zodiac. It spans
+    ${info.startDeg.toFixed(2)}° to ${info.endDeg.toFixed(2)}°, lying across ${info.signsSpanned.join(" and ")},
+    and its Vimshottari lord is ${esc(info.lord)}: a chart whose Moon stands here opens its dasha
+    sequence with ${esc(info.lord)}'s period, the balance of that period set by how far the Moon has
+    travelled through the star. In the classical lists its deity is ${esc(deity)} and its symbol is
+    ${esc(symbol)} — ${esc(note)}</p>
+    <h2>Quick facts</h2>
+    <table class="data"><tbody>
+      <tr><th>Ruling planet (Vimshottari lord)</th><td>${esc(info.lord)}</td></tr>
+      <tr><th>Deity</th><td>${esc(deity)}</td></tr>
+      <tr><th>Symbol</th><td>${esc(symbol)}</td></tr>
+      <tr><th>Gana (temperament class)</th><td>${esc(gana)}</td></tr>
+      <tr><th>Sidereal span</th><td>${info.startDeg.toFixed(2)}° – ${info.endDeg.toFixed(2)}° (${info.signsSpanned.join(" – ")})</td></tr>
+      <tr><th>Name syllables (padas 1–4)</th><td>${info.padas.map((p) => esc(p.syllable)).join(" · ")}</td></tr>
+      <tr><th>Moon here next (Delhi, at sunrise)</th><td>${(nakNext.get(info.name) || []).map(fmtDateLong).join("; ") || "—"}</td></tr>
+    </tbody></table>
+    <h2>Traditional associations</h2>
+    <p>The associations printed for ${esc(info.name)} — ${esc(note)} — are the tradition's own
+    characterisations, carried in the nakshatra lists and the muhurta literature that follows them.
+    KundliVed prints them <em>for study and guidance only</em>: they describe the symbolism a
+    classical astrologer would read from this station, not a promise about any person born under it.
+    Two people with the Moon in ${esc(info.name)} can have entirely different charts — the nakshatra is one
+    layer among the sign, the house, the lord's condition and the dasha running, and no honest
+    reading stops at one layer.</p>
     <h2>The four padas</h2>
     <table class="data"><thead><tr><th>Pada</th><th>Span (sidereal)</th><th>Navamsa sign</th><th>Name syllable</th></tr></thead><tbody>
     ${info.padas.map((p) => `<tr><td>${p.pada}</td><td>${p.startDeg.toFixed(2)}° – ${p.endDeg.toFixed(2)}°</td><td>${esc(p.navamsaSign)}</td><td>${esc(p.syllable)}</td></tr>`).join("")}
     </tbody></table>
-    <p class="muted">The Moon's nakshatra at your birth starts your Vimshottari dasha sequence with
-    ${esc(info.lord)}'s period. "Moon here next" is computed for Delhi at sunrise from ${GEN_DATE}.</p>
+    <p>Each pada is one quarter of the star — 3°20′ of arc. The pada decides the Moon's navamsa
+    (D9) sign, which is why two births in the same nakshatra can carry different navamsa charts,
+    and it carries the classical name syllable: the sound a traditional naming (namkaran) would
+    start from for a child born with the Moon in that quarter.</p>
+    <h2>How KundliVed calculates it</h2>
+    <p>The twenty-seven nakshatras are equal divisions of the sidereal circle: 360° ÷ 27 = 13°20′
+    each, counted from 0° Aries sidereal. ${esc(info.name)} therefore begins where the Moon's sidereal
+    longitude (Lahiri ayanamsa, Swiss Ephemeris) passes ${info.startDeg.toFixed(2)}° and ends at
+    ${info.endDeg.toFixed(2)}°. KundliVed computes the Moon's longitude from the ephemeris for the
+    exact moment asked — a birth moment for a janma nakshatra, sunrise for a panchanga day — and
+    reads the station and pada straight off that longitude; the "Moon here next" dates above are
+    found by scanning Delhi sunrises forward from today. The same code runs the
+    <a href="/">free kundli calculator</a>, and its positions are verified against a published
+    103-chart benchmark — see <a href="/method/">Method</a>.</p>
+    <h2>${esc(info.name)} in matching</h2>
+    <p>In Ashtakoota (Gun Milan) matching, the janma nakshatra drives three of the eight kootas —
+    Gana (this star's class is ${esc(gana)}), Yoni and Nadi, the largest single score of the eight.
+    KundliVed's <a href="/kundli-matching/">kundli matching tool</a> scores all eight from both
+    charts and prints every rule it applies, including the classical cancellations.</p>
+    <h2>Questions people ask</h2>
+    ${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}
+    <p><a href="/nakshatra/${slugify(prev.name)}/">← ${esc(prev.name)}</a> · <a href="/nakshatra/${slugify(next.name)}/">${esc(next.name)} →</a> · <a href="/nakshatra/">All 27 nakshatras</a></p>
     <p><a class="cta" href="/">Find your own Janma Nakshatra — free kundli</a></p>`,
   });
 }
 page("nakshatra/index.html", {
-  title: "The 27 Nakshatras — Spans, Lords, Padas & Syllables | KundliVed",
-  description: "Reference pages for all 27 nakshatras: sidereal span, Vimshottari lord, the four padas with navamsa signs and classical name syllables, and the next dates the Moon transits each star.",
+  title: "The 27 Nakshatras — Lords, Deities, Padas & Syllables | KundliVed",
+  description: "All 27 nakshatras with ruling planet, deity, symbol, gana, sidereal span, the four padas and classical name syllables — plus a free tool to find your own nakshatra by birth date.",
   path: "/nakshatra/",
   crumbs: [["Home", "/"], ["Nakshatras", "/nakshatra/"]],
+  waText: "The 27 nakshatras — lords, deities, padas & name syllables:",
   body: `
   <p class="kicker">Reference</p>
   <h1>The 27 nakshatras</h1>
-  <ul class="tight">${Array.from({ length: 27 }, (_, n) => { const i = nakshatraInfo(n); return `<li><a href="/nakshatra/${slugify(i.name)}.html">${esc(i.name)}</a> <span class="muted">— lord ${esc(i.lord)}, ${i.signsSpanned.join("–")}</span></li>`; }).join("")}</ul>`,
+  <p>The nakshatras are the twenty-seven equal stations of the Moon — 13°20′ each — laid over the
+  twelve rashis. Your janma (birth) nakshatra, the station your Moon occupied at birth, starts your
+  Vimshottari dasha sequence and carries the classical name syllable. Find yours with the
+  <a href="/nakshatra-finder/">nakshatra-by-date finder</a>, or open any station below for its full
+  reference page: lord, deity, symbol, gana, padas and the next dates the Moon is there.</p>
+  <table class="data"><thead><tr><th>#</th><th>Nakshatra</th><th>Lord</th><th>Deity</th><th>Gana</th><th>Signs</th></tr></thead><tbody>
+  ${Array.from({ length: 27 }, (_, n) => { const i = nakshatraInfo(n); return `<tr><td>${n + 1}</td><td><a href="/nakshatra/${slugify(i.name)}/">${esc(i.name)}</a></td><td>${esc(i.lord)}</td><td>${esc(NAK_META[n][0].split(",")[0])}</td><td>${esc(NAK_META[n][2])}</td><td>${i.signsSpanned.join("–")}</td></tr>`; }).join("")}
+  </tbody></table>
+  <p><a class="cta" href="/nakshatra-finder/">Find my nakshatra &amp; rashi by birth date</a></p>`,
+});
+
+/* ---- F2: the twelve rashi pages ---- */
+const RASHI_META = [
+  ["Mars", "Fire", "Movable", "the ram — the tradition reads Mesha as the sign of initiative and first impulse: cardinal fire, exalting the Sun, where the year of the sidereal zodiac begins."],
+  ["Venus", "Earth", "Fixed", "the bull — the tradition reads Vrishabha as the sign of accumulation and sense: fixed earth, exalting the Moon, holding what Mesha's spark begins."],
+  ["Mercury", "Air", "Dual", "the twins — the tradition reads Mithuna as the sign of exchange and curiosity: dual air, ruled by Mercury, learning by asking and by pairing opposites."],
+  ["Moon", "Water", "Movable", "the crab — the tradition reads Karka as the sign of home and memory: cardinal water, the Moon's own sign, where Jupiter is exalted."],
+  ["Sun", "Fire", "Fixed", "the lion — the tradition reads Simha as the sign of sovereignty and display: fixed fire, the Sun's own sign, the throne room of the zodiac."],
+  ["Mercury", "Earth", "Dual", "the maiden — the tradition reads Kanya as the sign of discrimination and craft: dual earth, where Mercury is both ruler and exalted, sorting grain from husk."],
+  ["Venus", "Air", "Movable", "the scales — the tradition reads Tula as the sign of balance and exchange: cardinal air, where Saturn is exalted and the Sun falls, weighing self against other."],
+  ["Mars", "Water", "Fixed", "the scorpion — the tradition reads Vrischika as the sign of depth and secrecy: fixed water, where the Moon falls, guarding what the surface never shows."],
+  ["Jupiter", "Fire", "Dual", "the archer — the tradition reads Dhanu as the sign of law, teaching and the far horizon: dual fire, Jupiter's sign, aiming the arrow at a distant truth."],
+  ["Saturn", "Earth", "Movable", "the sea-goat — the tradition reads Makara as the sign of structure and ascent: cardinal earth, Saturn's sign, where Mars is exalted and ambition climbs slowly."],
+  ["Saturn", "Air", "Fixed", "the water-bearer — the tradition reads Kumbha as the sign of the collective and the stored vessel: fixed air, Saturn's second sign, pouring out what was gathered for the group."],
+  ["Jupiter", "Water", "Dual", "the two fish — the tradition reads Meena as the sign of dissolution and compassion: dual water, Jupiter's second sign, where Venus is exalted and the zodiac's round completes."],
+];
+for (let s = 0; s < 12; s++) {
+  const sign = SIGNS[s];
+  const slug = slugify(sign);
+  const [lord, element, modality, note] = RASHI_META[s];
+  const prev = SIGNS[(s + 11) % 12], next = SIGNS[(s + 1) % 12];
+  const contained = [];
+  for (let n = 0; n < 27; n++) {
+    const inf = nakshatraInfo(n);
+    if (inf.startDeg < (s + 1) * 30 && inf.endDeg > s * 30) {
+      contained.push({ name: inf.name, slug: slugify(inf.name), part: inf.signsSpanned.length > 1
+        ? (Math.floor(inf.startDeg / 30) === s ? `padas 1–${inf.padas.filter((p) => Math.floor(p.startDeg / 30) === s).length}` : `padas ${5 - inf.padas.filter((p) => Math.floor(p.startDeg / 30) === s).length}–4`)
+        : "all four padas" });
+    }
+  }
+  const desc = `${sign} rashi (sign ${s + 1}): lord ${lord}, ${element.toLowerCase()} sign, ${modality.toLowerCase()} quality, holding ${contained.map((c) => c.name).join(", ")}. How KundliVed calculates with it — whole-sign houses, Lahiri ayanamsa.`;
+  const faq = [
+    { q: `What is the ${sign} rashi?`, a: `${sign} is sign ${s + 1} of the twelve rashis — the sidereal sector from ${s * 30}° to ${(s + 1) * 30}°. It is a ${modality.toLowerCase()} ${element.toLowerCase()} sign ruled by ${lord}, and it holds ${contained.map((c) => c.name).join(", ")}.` },
+    { q: `Which nakshatras fall in ${sign}?`, a: `${contained.map((c) => `${c.name} (${c.part})`).join("; ")}. A nakshatra is 13°20′ wide and a rashi is 30°, so most rashis hold two full nakshatras and parts of two more — the pada detail is on each nakshatra's own page.` },
+    { q: `What does it mean if my Moon is in ${sign}?`, a: `It makes ${sign} your janma rashi (Moon sign) — the sign daily, weekly and monthly rashifal is read from, and the anchor for gochara (transit) counting in the Phaladeepika tradition. What it means in a full reading depends on the whole chart: the lord ${lord}'s placement, the house ${sign} falls in from your Lagna, and the dasha running. KundliVed's calculator shows all of it, computed — the traditional associations of the sign itself are given on this page for study and guidance only.` },
+    { q: `How does KundliVed use the ${sign} sign?`, a: `KundliVed uses whole-sign houses: the sign holding the Lagna is the first house and each following sign the next house, so ${sign} is read by its position from the Lagna. All longitudes are sidereal (Lahiri ayanamsa) from the Swiss Ephemeris, verified against a published 103-chart benchmark.` },
+  ];
+  page(`rashi/${slug}.html`, {
+    title: `${sign} Rashi — Lord, Element, Nakshatras & Meaning | KundliVed`,
+    description: desc,
+    path: `/rashi/${slug}.html`,
+    crumbs: [["Home", "/"], ["Rashis", "/rashi/"], [sign, `/rashi/${slug}.html`]],
+    jsonld: [{ "@type": "Article", headline: `${sign} Rashi — Lord, Element, Nakshatras`, description: desc, mainEntityOfPage: SITE + `/rashi/${slug}/`, author: { "@type": "Organization", name: "KundliVed", url: SITE + "/" }, publisher: { "@type": "Organization", name: "KundliVed", url: SITE + "/" } }, faqPageLd(faq)],
+    waText: `${sign} rashi — lord ${lord}, ${element}, ${modality}:`,
+    related: [
+      [`${prev} rashi`, `/rashi/${slugify(prev)}/`, "The sign before this one."],
+      [`${next} rashi`, `/rashi/${slugify(next)}/`, "The sign after this one."],
+      [`${sign} rashifal`, "/rashifal/", "Daily, weekly and monthly readings read from the Moon sign."],
+      ["Find your rashi by birth date", "/nakshatra-finder/", "Your Moon sign (janma rashi) and nakshatra from your date of birth — on-device."],
+    ],
+    body: `
+    <p class="kicker">Rashi ${s + 1} of 12</p>
+    <h1>${esc(sign)} Rashi</h1>
+    <p>${esc(sign)} is the ${s + 1}${ordSuffix(s + 1)} rashi — the sidereal sector from
+    ${s * 30}° to ${(s + 1) * 30}° of the zodiac. Its lord is ${esc(lord)}; it is a ${esc(modality.toLowerCase())}
+    ${esc(element.toLowerCase())} sign. The nakshatras ${contained.map((c) => c.name).join(", ")} fall wholly or partly
+    inside it. In the classical picture it is ${esc(note)}</p>
+    <h2>Quick facts</h2>
+    <table class="data"><tbody>
+      <tr><th>Lord (rashi pati)</th><td>${esc(lord)}</td></tr>
+      <tr><th>Element</th><td>${esc(element)}</td></tr>
+      <tr><th>Modality (quality)</th><td>${esc(modality)}${modality === "Movable" ? " (chara)" : modality === "Fixed" ? " (sthira)" : " (dwiswabhava)"}</td></tr>
+      <tr><th>Sidereal span</th><td>${s * 30}° – ${(s + 1) * 30}°</td></tr>
+      <tr><th>Nakshatras inside</th><td>${contained.map((c) => `<a href="/nakshatra/${c.slug}/">${esc(c.name)}</a>`).join(" · ")}</td></tr>
+    </tbody></table>
+    <h2>Traditional associations</h2>
+    <p>Classically, ${esc(sign)} is ${esc(note)} These are the tradition's characterisations,
+    printed <em>for study and guidance only</em>. A rashi never acts alone in a real chart: its lord's
+    sign and house, the grahas standing in it, and the house it forms from the Lagna decide how —
+    and how much — it speaks. KundliVed's <a href="/">free calculator</a> computes all of that from
+    your birth moment; this page is the reference for the sign itself.</p>
+    <h2>The nakshatras in ${esc(sign)}</h2>
+    <table class="data"><thead><tr><th>Nakshatra</th><th>Portion in ${esc(sign)}</th><th>Lord</th></tr></thead><tbody>
+    ${contained.map((c) => { const inf = nakshatraInfo(NAKSHATRAS.indexOf(c.name)); return `<tr><td><a href="/nakshatra/${c.slug}/">${esc(c.name)}</a></td><td>${esc(c.part)}</td><td>${esc(inf.lord)}</td></tr>`; }).join("")}
+    </tbody></table>
+    <h2>How KundliVed calculates it</h2>
+    <p>Rashis are the twelve equal 30° divisions of the sidereal zodiac, counted from 0° Aries with
+    the Lahiri ayanamsa applied to the Swiss Ephemeris longitudes. ${esc(sign)} is the sector a graha
+    occupies when its sidereal longitude lies between ${s * 30}° and ${(s + 1) * 30}°. KundliVed uses
+    whole-sign houses throughout: whichever rashi holds the Lagna is the first house, and ${esc(sign)}'s
+    house is counted from there, sign by sign. Moon-sign readings (rashifal, gochara) count from the
+    rashi holding the Moon instead. Every position is computed on-device or by this site's own
+    generator from the same engine — and verified against the published
+    <a href="/method/">103-chart benchmark</a>.</p>
+    <h2>Questions people ask</h2>
+    ${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}
+    <p><a href="/rashi/${slugify(prev)}/">← ${esc(prev)}</a> · <a href="/rashi/${slugify(next)}/">${esc(next)} →</a> · <a href="/rashi/">All 12 rashis</a></p>
+    <p><a class="cta" href="/">See ${esc(sign)} in your own chart — free kundli</a></p>`,
+  });
+}
+page("rashi/index.html", {
+  title: "The 12 Rashis — Lords, Elements & Nakshatras | KundliVed",
+  description: "All twelve rashis (Vedic signs): lord, element, modality and the nakshatras each contains — with a free tool to find your own Moon sign by birth date.",
+  path: "/rashi/",
+  crumbs: [["Home", "/"], ["Rashis", "/rashi/"]],
+  waText: "The 12 rashis — lords, elements & nakshatras:",
+  body: `
+  <p class="kicker">Reference</p>
+  <h1>The 12 rashis</h1>
+  <p>The rashis are the twelve 30° signs of the sidereal zodiac. The sign holding your Moon is your
+  janma rashi — the sign rashifal is read from; the sign holding your Lagna frames the houses. Find
+  yours with the <a href="/nakshatra-finder/">birth-date finder</a>, or open any sign for its full
+  reference page.</p>
+  <table class="data"><thead><tr><th>#</th><th>Rashi</th><th>Lord</th><th>Element</th><th>Modality</th></tr></thead><tbody>
+  ${SIGNS.map((sign, s) => `<tr><td>${s + 1}</td><td><a href="/rashi/${slugify(sign)}/">${esc(sign)}</a></td><td>${esc(RASHI_META[s][0])}</td><td>${esc(RASHI_META[s][1])}</td><td>${esc(RASHI_META[s][2])}</td></tr>`).join("")}
+  </tbody></table>
+  <p><a class="cta" href="/nakshatra-finder/">Find my rashi &amp; nakshatra by birth date</a></p>`,
 });
 for (let t = 1; t <= 30; t++) {
   const info = tithiInfo(t);
@@ -1644,6 +1890,733 @@ seoPage("hi/index.html", {
       <li>Privacy: no accounts, no stored birth data, no ads; cookieless aggregate visit counts only</li>
       <li>Contact: <a href="/contact/">contact page</a></li>
     </ul>`,
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* 6f. F round: F1 widget + today-API, F2 finder tool, F3 privacy    */
+/*     positioning, F4 share pages, F5 daily post + feed + ICS.      */
+/*                                                                    */
+/* Everything here computes through the same engine (lib.mjs). The   */
+/* share pages are written with write()+pageShell directly (not      */
+/* page()) so they stay OUT of generatedUrls and therefore out of    */
+/* every sitemap — they carry robots noindex by design.              */
+/* ------------------------------------------------------------------ */
+{
+  const GH = "https://github.com/SUFISIR/kundlived";
+  const AYAN_NAME = "Lahiri (Chitrapaksha)";
+  const EPHEM = "Swiss Ephemeris 2.10.03 (JPL DE431)";
+  const jdNoon = engine.swe.julday(GY, GM, GD, 6.5); // 12:00 IST
+  const lahiriDeg = Number(ayanamsaValues(engine, jdNoon).find((a) => a.key === "lahiri").value.toFixed(4));
+  const icsEscF = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+  const icsStamp = `${GEN_DATE.replace(/-/g, "")}T000000Z`;
+
+  /* ---------- F1: today's Panchang API (/api/panchang/) ---------- */
+  const apiCities = [];
+  for (const city of CITY40) {
+    const full = computeDayFull(engine, city, GY, GM, GD);
+    const rec = {
+      city: city.name, citySlug: city.slug, state: city.state,
+      date: full.date, weekday: full.vara,
+      sunrise: full.sunrise, sunset: full.sunset,
+      tithi: { name: full.tithi, number: full.tithiNo },
+      nakshatra: { name: full.nakshatra.name, pada: full.nakshatra.pada, lord: full.nakshatra.lord },
+      yoga: full.yoga, karana: full.karana,
+      moonSign: full.moonSign,
+      rahuKaal: full.rahuKaal, yamaganda: full.yamaganda, gulika: full.gulika,
+      ayanamsa: { name: AYAN_NAME, valueDeg: lahiriDeg },
+      ephemeris: EPHEM,
+      conventions: "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",
+      attribution: "KundliVed (https://kundlived.pages.dev/)",
+    };
+    write(`api/panchang/${city.slug}.json`, JSON.stringify(rec, null, 1) + "\n");
+    apiCities.push({ name: city.name, slug: city.slug, state: city.state, url: `/api/panchang/${city.slug}.json` });
+  }
+  write("api/panchang/index.json", JSON.stringify({
+    name: "KundliVed Panchang API — today, per city",
+    generatedAt: GEN_DATE,
+    whatThisIs: "One static JSON file per city with TODAY's panchang, regenerated daily at 00:15 IST by the site's own engine. Free to use with attribution; no key, no quota. For dated history/forecast use /api/v1/panchanga/<city>/<date>.json.",
+    endpoint: "/api/panchang/<city-slug>.json",
+    cities: apiCities,
+    attribution: "KundliVed (https://kundlived.pages.dev/)",
+  }, null, 1) + "\n");
+
+  /* ---------- F1: widget pages ---------- */
+  const cityOptions = CITY40.map((c) => `<option value="${c.slug}">${esc(c.name)}</option>`).join("");
+  write("widget/embed/index.html", `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's Panchang — KundliVed Widget</title>
+<meta name="robots" content="noindex, follow">
+<style>
+  :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
+  [data-theme="dark"] { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; }
+  * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui, sans-serif; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 16px; margin:8px; }
+  h1 { font-size:1.05rem; margin:0 0 2px; } .sub { color:var(--muted); font-size:.85rem; margin:0 0 10px; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  td { padding:.28rem 0; border-bottom:1px solid var(--border); } td.k { color:var(--muted); width:42%; }
+  .foot { margin-top:10px; font-size:.85rem; } a { color:var(--accent); font-weight:700; text-decoration:none; }
+  .compact table td { padding:.16rem 0; } .compact .opt { display:none; }
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <h1>Today's Panchang</h1>
+  <p class="sub" id="sub">Loading…</p>
+  <table><tbody id="rows"></tbody></table>
+  <p class="foot">Powered by <a href="https://kundlived.pages.dev/" target="_blank" rel="noopener">KundliVed</a> — free, no sign-up, nothing stored.</p>
+</div>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var city = (q.get("city") || "delhi").toLowerCase();
+    var size = q.get("size") === "full" ? "full" : "compact";
+    var theme = q.get("theme");
+    if (theme === "dark" || theme === "light") document.documentElement.dataset.theme = theme;
+    else if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+    if (size === "compact") document.getElementById("card").classList.add("compact");
+    fetch("/api/panchang/" + encodeURIComponent(city) + ".json")
+      .then(function (r) { if (!r.ok) throw new Error("bad city"); return r.json(); })
+      .then(function (d) {
+        document.getElementById("sub").textContent = d.city + " · " + d.weekday + " · " + d.date;
+        var rows = [
+          ["Tithi", d.tithi.name], ["Nakshatra", d.nakshatra.name + " (pada " + d.nakshatra.pada + ")"],
+          ["Yoga", d.yoga], ["Karana", d.karana],
+          ["Sunrise", d.sunrise], ["Sunset", d.sunset], ["Rahu Kaal", d.rahuKaal]
+        ];
+        if (size === "full") rows.push(["Yamaganda", d.yamaganda], ["Gulika", d.gulika], ["Moon sign", d.moonSign]);
+        document.getElementById("rows").innerHTML = rows.map(function (r) {
+          return "<tr><td class='k'>" + r[0] + "</td><td>" + r[1] + "</td></tr>";
+        }).join("");
+      })
+      .catch(function () {
+        document.getElementById("sub").textContent = "Panchang unavailable for this city — see kundlived.pages.dev";
+      });
+  })();
+</script>
+</body>
+</html>
+`);
+  seoPage("widget/index.html", {
+    title: "Free Panchang Widget for Your Website | KundliVed",
+    description: "Embed today's Panchang — tithi, nakshatra, yoga, karana, Rahu Kaal, sunrise and sunset — on any website, free. Pick a city, size and theme; copy one line of code.",
+    path: "/widget",
+    crumbs: [["Home", "/"], ["Panchang Widget", "/widget/"]],
+    jsonld: [{ ...WA_TOOL, name: "KundliVed — Panchang Widget", url: SITE + "/widget/" }, faqLd([
+      { q: "Is the KundliVed widget really free?", a: "Yes. The widget and the Panchang API are free for any website, with attribution (the 'Powered by KundliVed' line the embed always shows). No key, no account, no quota — the data is a static file regenerated daily." },
+      { q: "Does the widget track my visitors?", a: "No. The embed is a static page plus a static JSON file: no cookies, no tracking scripts, no data collected from your visitors. KundliVed itself counts its own page visits with cookieless aggregate analytics only." },
+      { q: "Which cities and fields does it show?", a: "40 Indian cities. Compact shows tithi, nakshatra, yoga, karana, sunrise, sunset and Rahu Kaal; full adds Yamaganda, Gulika and the Moon sign. Values are computed daily by KundliVed's own engine (Swiss Ephemeris, Lahiri ayanamsa)." },
+    ])],
+    body: `
+    <p class="kicker">Free Widget</p>
+    <h1>The KundliVed Panchang widget</h1>
+    <p>Put today's Panchang on your own website — tithi, nakshatra, yoga, karana, Rahu Kaal,
+    sunrise and sunset for any of 40 Indian cities, refreshed daily at 00:15 IST. Choose a city,
+    a size and a theme, preview it live, and copy the single line of code. The embed always
+    shows its “Powered by KundliVed” link; that attribution is the whole price.</p>
+    <div class="card">
+      <label>City <select id="wCity">${cityOptions}</select></label>
+      <label>Size <select id="wSize"><option value="compact">Compact</option><option value="full">Full</option></select></label>
+      <label>Theme <select id="wTheme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <p><iframe id="wPreview" title="Panchang widget preview" style="width:100%;max-width:430px;height:430px;border:0" src="/widget/embed/?city=delhi&size=compact"></iframe></p>
+      <p><textarea id="wCode" rows="3" readonly style="width:100%"></textarea></p>
+      <p><button type="button" class="cta" id="wCopy" style="border:0;cursor:pointer">Copy embed code</button></p>
+    </div>
+    <script>
+      (function () {
+        var city = document.getElementById("wCity"), size = document.getElementById("wSize"), theme = document.getElementById("wTheme");
+        function sync() {
+          var src = "/widget/embed/?city=" + city.value + "&size=" + size.value + (theme.value !== "auto" ? "&theme=" + theme.value : "");
+          document.getElementById("wPreview").src = src;
+          document.getElementById("wCode").value = '<iframe src="https://kundlived.pages.dev' + src + '" style="width:100%;max-width:430px;height:430px;border:0" title="Today\\'s Panchang — KundliVed" loading="lazy"></iframe>';
+        }
+        [city, size, theme].forEach(function (el) { el.addEventListener("change", sync); });
+        sync();
+        document.getElementById("wCopy").addEventListener("click", function () {
+          var ta = document.getElementById("wCode"); ta.select();
+          if (navigator.clipboard) navigator.clipboard.writeText(ta.value);
+          this.textContent = "Copied!";
+          var b = this; setTimeout(function () { b.textContent = "Copy embed code"; }, 2000);
+        });
+      })();
+    </script>
+    <h2>Questions people ask</h2>
+    <h3>Is the KundliVed widget really free?</h3><p>Yes — free for any website with attribution; no key, no account, no quota. The data is a static file regenerated daily.</p>
+    <h3>Does the widget track my visitors?</h3><p>No. The embed is a static page plus a static JSON file: no cookies, no tracking scripts, nothing collected from your visitors.</p>
+    <h3>Which cities and fields does it show?</h3><p>40 Indian cities; compact shows tithi, nakshatra, yoga, karana, sunrise, sunset and Rahu Kaal, and full adds Yamaganda, Gulika and the Moon sign.</p>
+    <p>Building something instead? The same data is a <a href="/developers/">free JSON API</a>.</p>`,
+  });
+
+  /* ---------- F1: /developers/ ---------- */
+  seoPage("developers/index.html", {
+    title: "Developers — Free Panchang API & Widget | KundliVed",
+    description: "KundliVed's free Panchang API and embeddable widget: static JSON for 40 Indian cities, regenerated daily, CORS-open, attribution the only condition. AGPL-3.0 code.",
+    path: "/developers",
+    crumbs: [["Home", "/"], ["Developers", "/developers/"]],
+    jsonld: [{ ...WA_TOOL, name: "KundliVed — Developers", url: SITE + "/developers/" }],
+    body: `
+    <p class="kicker">Developers</p>
+    <h1>Free Panchang API &amp; widget</h1>
+    <p>Everything KundliVed computes for the public pages is also published as static files —
+    no server, no key, no quota, CORS open (<code>Access-Control-Allow-Origin: *</code>). The files
+    are regenerated daily at 00:15 IST by the same engine that runs the calculator
+    (Swiss Ephemeris 2.10.03, JPL DE431 basis, Lahiri ayanamsa), so the API can never disagree
+    with the site.</p>
+    <h2>Today's Panchang, per city</h2>
+    <p><code>GET /api/panchang/{city}.json</code> — one file per city for the 40 largest Indian
+    cities, listed in <a href="/api/panchang/index.json">/api/panchang/index.json</a>. Example:
+    <a href="/api/panchang/delhi.json">/api/panchang/delhi.json</a>. Fields: date, weekday,
+    sunrise, sunset, tithi (name + number), nakshatra (name, pada, lord), yoga, karana, Moon sign,
+    Rahu Kaal, Yamaganda, Gulika, the ayanamsa name and value, the ephemeris, and an attribution
+    string. Cache for an hour; the file changes once a day.</p>
+    <h2>Dated Panchanga (the v1 API)</h2>
+    <p><code>GET /api/v1/panchanga/{city}/{YYYY-MM-DD}.json</code> covers a rolling window
+    (two days back, a year forward) for 26 cities, and <code>/api/v1/festivals-{year}.json</code>
+    publishes the computed festival years. The index of everything is
+    <a href="/api/v1/index.json">/api/v1/index.json</a>.</p>
+    <h2>The widget</h2>
+    <p>One iframe line embeds today's Panchang anywhere — see the
+    <a href="/widget/">widget page</a> for the live preview and the copy-paste code. The embed
+    target is <code>/widget/embed/?city=delhi&amp;size=compact</code> (sizes compact/full, optional
+    <code>theme=light|dark</code>). It sets no cookies and runs no tracking; its
+    “Powered by KundliVed” link is part of the embed and may not be removed.</p>
+    <h2>Terms</h2>
+    <p>Free for any use — personal, commercial, in apps — under two conditions: keep the
+    attribution visible (the widget's Powered-by line, or a “Data: KundliVed” credit beside API
+    data), and use it reasonably (cache the files; they are static and cheap, but a million
+    uncached hits a day is not reasonable use). The site's code is open source under
+    AGPL-3.0 — <a href="${GH}">the KundliVed repository on GitHub</a>; the Swiss Ephemeris
+    library it drives is GPL-3.0. Panchanga values carry their conventions in every file:
+    limbs at sunrise, disc-centre sunrise with no refraction (the PyJHora convention).</p>
+    <p>Found a wrong number? <a href="/contact/">Tell us</a> — corrections are published in the
+    <a href="/guides/corrections">corrections log</a>.</p>`,
+  });
+
+  /* ---------- F2: the birth-date finder tool ---------- */
+  seoPage("nakshatra-finder/index.html", {
+    title: "Find Your Nakshatra & Rashi by Birth Date | KundliVed",
+    description: "Free on-device finder: enter your date of birth and see your Moon's nakshatra, pada and rashi (Moon sign) — computed in your browser, nothing uploaded.",
+    path: "/nakshatra-finder",
+    crumbs: [["Home", "/"], ["Nakshatra Finder", "/nakshatra-finder/"]],
+    jsonld: [{ ...WA_TOOL, name: "KundliVed — Nakshatra & Rashi Finder", url: SITE + "/nakshatra-finder/" }],
+    body: `
+    <p class="kicker">Free Tool · Runs On Your Device</p>
+    <h1>Find your nakshatra &amp; rashi by birth date</h1>
+    <p>Your janma nakshatra and janma rashi are set by the Moon's position at your birth. Enter
+    your date of birth below — the calculation runs in your browser with the same engine as the
+    <a href="/">full kundli calculator</a>, and nothing is uploaded anywhere.</p>
+    <div class="card">
+      <label>Date of birth <input type="date" id="fDob"></label>
+      <label>Time of birth (if known) <input type="time" id="fTob" value="12:00"></label>
+      <p><button type="button" class="cta" id="fGo" style="border:0;cursor:pointer">Find my nakshatra &amp; rashi</button></p>
+      <div id="fOut" aria-live="polite"></div>
+      <p class="muted">No time known? The finder uses noon. The Moon moves about 13° a day, so
+      if your result sits within a degree of a sign or nakshatra edge, the exact birth time
+      decides — the <a href="/">full calculator</a> shows both frames in that case.</p>
+    </div>
+    <h2>Nakshatra by date (any day)</h2>
+    <p>Which nakshatra is the Moon in on a given date? Pick a date to see the station prevailing
+    at sunrise in Delhi that day — the panchanga convention.</p>
+    <div class="card">
+      <label>Date <input type="date" id="fDate2"></label>
+      <p><button type="button" class="cta" id="fGo2" style="border:0;cursor:pointer">Show the day's nakshatra</button></p>
+      <div id="fOut2" aria-live="polite"></div>
+    </div>
+    <script type="module">
+      const out = document.getElementById("fOut"), out2 = document.getElementById("fOut2");
+      let mods = null;
+      async function load() {
+        if (mods) return mods;
+        const [k, d] = await Promise.all([import("/js/kundli.js"), import("/js/daily.js")]);
+        const engine = await k.createKundliEngine();
+        mods = { k, d, engine };
+        return mods;
+      }
+      const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      document.getElementById("fGo").addEventListener("click", async () => {
+        const dv = document.getElementById("fDob").value, tv = document.getElementById("fTob").value || "12:00";
+        if (!dv) { out.textContent = "Please pick a date of birth first."; return; }
+        out.textContent = "Calculating on your device…";
+        try {
+          const { k, engine } = await load();
+          const [y, m, dd] = dv.split("-").map(Number), [hh, mm] = tv.split(":").map(Number);
+          const chart = engine.computeChart({ year: y, month: m, day: dd, hour: hh, minute: mm, second: 0, lat: 28.6139, lon: 77.209, tzOffsetMinutes: 330 });
+          const moon = chart.grahas[1];
+          const sign = k.SIGNS[moon.sign], nak = k.NAKSHATRAS[moon.nakshatra.index];
+          const edge = Math.min(moon.degree, 30 - moon.degree) < 1 || (moon.nakshatra.within < 1 || moon.nakshatra.within > 12.333);
+          out.innerHTML = "<p><strong>Janma nakshatra:</strong> <a href='/nakshatra/" + slug(nak) + "/'>" + nak + "</a>, pada " + moon.nakshatra.pada +
+            "<br><strong>Janma rashi (Moon sign):</strong> <a href='/rashi/" + slug(sign) + "/'>" + sign + "</a></p>" +
+            (edge ? "<p><strong>Close to an edge:</strong> your Moon is within a degree of a boundary, so the exact birth time matters — generate the <a href='/'>full kundli</a> to see both frames.</p>" : "") +
+            "<p>Your Vimshottari dasha sequence opens with " + moon.nakshatra.lord + ". For the complete chart — Lagna, houses, dashas, strengths — run the <a href='/'>free kundli calculator</a>.</p>";
+        } catch (e) { out.textContent = "The calculator could not load — check the connection and try again."; }
+      });
+      document.getElementById("fGo2").addEventListener("click", async () => {
+        const dv = document.getElementById("fDate2").value;
+        if (!dv) { out2.textContent = "Please pick a date first."; return; }
+        out2.textContent = "Calculating on your device…";
+        try {
+          const { k, d, engine } = await load();
+          const [y, m, dd] = dv.split("-").map(Number);
+          const p = d.dailyPanchanga(engine, { lat: 28.6139, lon: 77.209, tzOffsetMinutes: 330 }, y, m, dd);
+          const nak = p.nakshatra.name;
+          out2.innerHTML = "<p>At sunrise in Delhi on " + dv + " the Moon is in <strong><a href='/nakshatra/" + slug(nak) + "/'>" + nak + "</a></strong> (pada " + p.nakshatra.pada + "), tithi " + p.tithi + ", Moon sign " + p.moonSign + ". Full day: <a href='/panchanga/delhi/'>Delhi panchanga</a>.</p>";
+        } catch (e) { out2.textContent = "The calculator could not load — check the connection and try again."; }
+      });
+    </script>
+    <p>Reference: <a href="/nakshatra/">all 27 nakshatras</a> · <a href="/rashi/">all 12 rashis</a> ·
+    <a href="/guides/nakshatra-basics">nakshatra basics, the guide</a>.</p>`,
+  });
+
+  /* ---------- F3: privacy-first positioning pages ---------- */
+  const verifySection = `
+    <h2>How to verify this yourself</h2>
+    <p>Do not take our word for it — check, in two minutes, with the browser already on your
+    phone or computer:</p>
+    <ul class="tight">
+      <li>Open KundliVed, then open your browser's developer tools and its <strong>Network</strong>
+      tab (on desktop Chrome/Edge/Firefox: F12, then “Network”).</li>
+      <li>Generate a kundli. Watch the network list: the page loads its code and ephemeris files
+      once, and <strong>no request carries your birth date, time or place anywhere</strong> — the
+      calculation happens in the page, in a Web Worker, on your device.</li>
+      <li>Disconnect from the internet and reload: after the first visit the calculator still
+      works fully offline, because nothing about it needs a server.</li>
+      <li>Read the code: the whole site is open source (AGPL-3.0) —
+      <a href="${GH}">the KundliVed repository on GitHub</a>.</li>
+    </ul>`;
+  const compareTable = `
+    <table class="data"><thead><tr><th>Question</th><th>KundliVed</th></tr></thead><tbody>
+      <tr><td>What happens to my birth details?</td><td>They never leave your device. Calculations run in your browser; saved profiles live in your browser's local storage, on your device only.</td></tr>
+      <tr><td>Ads?</td><td>None. No ad networks, no sponsored placements, nothing to sell you.</td></tr>
+      <tr><td>Sign-up?</td><td>None. No accounts, no email address, no password — there is nothing to sign up to.</td></tr>
+      <tr><td>Are the calculation settings shown?</td><td>Yes — every chart prints its ayanamsa and value, node convention, house system and engine (the Chart Receipt), and the Method page shows the working.</td></tr>
+      <tr><td>Source code?</td><td>Public, AGPL-3.0. The benchmark that verifies the numbers (103 charts) is public too.</td></tr>
+      <tr><td>What data does the site itself collect?</td><td>Cookieless aggregate visit counts (Cloudflare Web Analytics) — how many visits, roughly from where, never who. No cookies, no tracking, no ads.</td></tr>
+    </tbody></table>`;
+  seoPage("free-kundli-no-signup/index.html", {
+    title: "Free Kundli, No Sign-Up — Nothing Stored | KundliVed",
+    description: "A complete janma kundli with no sign-up, no email, no account — birth details never leave your device. Vargas, dashas, Shadbala and matching included.",
+    path: "/free-kundli-no-signup",
+    crumbs: [["Home", "/"], ["Free Kundli, No Sign-Up", "/free-kundli-no-signup/"]],
+    jsonld: [{ ...WA_TOOL, name: "KundliVed — Free Kundli, No Sign-Up", url: SITE + "/free-kundli-no-signup/" }, faqLd([
+      { q: "Do I really not need an account?", a: "Really. There is no account system on KundliVed at all — no email field, no password, nothing to verify. Open the page and calculate." },
+      { q: "Where do my birth details go?", a: "Nowhere. The Swiss Ephemeris runs as WebAssembly in your browser; your date, time and place are typed into a page that computes locally. Saved profiles are stored in your own browser, on your device." },
+      { q: "What do I get without signing up?", a: "Everything the site has: the full chart with vargas D1–D60, Vimshottari and other dashas, Shadbala, Ashtakavarga, yogas, Lal Kitab and KP views, matching, daily panchanga and PDF reports." },
+      { q: "Can I save my chart for later without an account?", a: "Yes — save it as a profile in your own browser (stored on your device only), print it, or download the full Janma Patrika report. Nothing is uploaded, so nothing needs an account to hold it." },
+    ])],
+    related: [
+      ["Private kundli — your data stays yours", "/private-kundli/", "Exactly what happens to your birth details, and how to verify it in your own browser."],
+      ["Kundli without ads", "/kundli-without-ads/", "No ad networks, no sponsored results — and how the site runs without them."],
+      ["A calmer kundli alternative", "/kundli-alternative/", "What KundliVed does differently, stated factually."],
+      ["Privacy policy", "/privacy/", "The whole policy, in plain words."],
+    ],
+    body: `
+    <p class="kicker">Free · No Sign-Up · Nothing Stored</p>
+    <h1>Free kundli, no sign-up</h1>
+    <p>Most kundli sites ask for an email before they show you a chart — or show the chart and
+    keep the details. KundliVed asks for nothing: there is no account to create because there is
+    no server collecting anything. Type your birth details, and the Swiss Ephemeris — running as
+    WebAssembly inside your own browser — computes the chart on the spot. Close the tab and the
+    details are gone; save a profile and it is stored in your browser, on your device, nowhere
+    else.</p>
+    <p>Nothing is held back for members, because there are no members: the full chart with its
+    vargas, dasha timelines, Shadbala and Ashtakavarga, the Lal Kitab and KP views, kundli
+    matching and the daily panchanga are all simply there. Every chart prints its settings —
+    ayanamsa and value, node convention, house system, engine — on its Chart Receipt, and the
+    numbers are verified against a public 103-chart benchmark.</p>
+    ${compareTable}
+    ${verifySection}
+    <h2>Questions people ask</h2>
+    <h3>Do I really not need an account?</h3><p>Really. There is no account system on KundliVed at all — no email field, no password, nothing to verify. Open the page and calculate.</p>
+    <h3>Where do my birth details go?</h3><p>Nowhere. The calculation runs in your browser; saved profiles are stored in your own browser, on your device.</p>
+    <h3>What do I get without signing up?</h3><p>Everything the site has — full chart, vargas, dashas, Shadbala, matching, daily panchanga and reports.</p>
+    <h3>Can I save my chart for later without an account?</h3><p>Yes — save a profile in your own browser (on your device only), print the chart, or download the full report. Nothing is uploaded, so nothing needs an account to hold it.</p>
+    <p><a class="cta" href="/">Make your free kundli — no sign-up</a></p>`,
+  });
+  seoPage("kundli-without-ads/index.html", {
+    title: "Kundli Without Ads — No Popups, No Sponsored Results",
+    description: "KundliVed carries no ads at all: no ad networks, no popups, no sponsored placements, no gemstone shop. A full kundli calculator that shows its settings and its working.",
+    path: "/kundli-without-ads",
+    crumbs: [["Home", "/"], ["Kundli Without Ads", "/kundli-without-ads/"]],
+    jsonld: [{ ...WA_TOOL, name: "KundliVed — Kundli Without Ads", url: SITE + "/kundli-without-ads/" }, faqLd([
+      { q: "Are there really no ads anywhere on KundliVed?", a: "None. No ad-network scripts, no banners, no popups, no sponsored listings, and nothing for sale — no gemstones, no paid reports, no premium tier. The page you calculate on is the whole product." },
+      { q: "How does the site run without ads?", a: "It is a static site of plain files with an open-source engine; hosting a static site is cheap, and the project is a work of craft rather than a business. There is no revenue target to feed, so there is nothing to sell your attention to." },
+      { q: "Is anything tracked instead?", a: "Visits are counted with cookieless aggregate analytics (how many, roughly where from — never who). No cookies, no tracking pixels, no advertising identifiers. Birth details never leave your device at all." },
+    ])],
+    related: [
+      ["Free kundli, no sign-up", "/free-kundli-no-signup/", "No accounts, no email — and nothing stored."],
+      ["Private kundli", "/private-kundli/", "What happens to your birth details, verifiable in your own browser."],
+      ["A calmer kundli alternative", "/kundli-alternative/", "The factual comparison, about KundliVed only."],
+    ],
+    body: `
+    <p class="kicker">No Ads · No Popups · Nothing For Sale</p>
+    <h1>Kundli without ads</h1>
+    <p>Open a typical kundli page and the chart is the small thing in the middle: banners above,
+    popups over, a gemstone shop beside, and a “talk to astrologer” button blinking at the edge.
+    KundliVed has none of that — not “fewer ads”, none. No ad networks are loaded, no sponsored
+    result is ranked above a real one, and there is no shop: no gemstones, no paid remedies,
+    no premium unlock, because there is nothing here being sold.</p>
+    <p>That is possible because of what the site is: static files and an open-source engine,
+    computed in your browser. A static site costs very little to serve, and this one was built
+    as a piece of craft. With no revenue to raise, the design answers only one question — is
+    the number right, and can you check it? Every chart prints its ayanamsa, node convention,
+    house system and engine; the benchmark behind the numbers is public; the code is public
+    (AGPL-3.0).</p>
+    <p>One honest line, because “ad-free” claims deserve it: the site counts its own visits
+    with cookieless aggregate analytics — totals, not people. No cookies, no tracking, no ads.
+    Your birth details are not part of even that: they are calculated on your device and never
+    transmitted.</p>
+    <h2>Questions people ask</h2>
+    <h3>Are there really no ads anywhere on KundliVed?</h3><p>None — no ad scripts, banners, popups or sponsored placements, and nothing for sale: no gemstones, no paid reports, no premium tier.</p>
+    <h3>How does the site run without ads?</h3><p>It is a static site with an open-source engine; serving static files is cheap, and the project has no revenue target to feed.</p>
+    <h3>Is anything tracked instead?</h3><p>Only cookieless aggregate visit counts. No cookies, no tracking pixels, no advertising identifiers — and birth details never leave your device.</p>
+    <p><a class="cta" href="/">Open the ad-free kundli calculator</a></p>`,
+  });
+  seoPage("private-kundli/index.html", {
+    title: "Private Kundli — Your Birth Details Never Leave You",
+    description: "KundliVed is a private kundli calculator by construction: the ephemeris runs in your browser, profiles stay in your browser, and you can verify all of it in the Network tab.",
+    path: "/private-kundli",
+    crumbs: [["Home", "/"], ["Private Kundli", "/private-kundli/"]],
+    jsonld: [{ ...WA_TOOL, name: "KundliVed — Private Kundli", url: SITE + "/private-kundli/" }, faqLd([
+      { q: "What makes KundliVed private by construction, not just by promise?", a: "The calculator is a static page plus a WebAssembly ephemeris. There is no server endpoint that receives birth data — the architecture has nowhere to send it. Promises can be broken quietly; a missing server cannot receive anything at all." },
+      { q: "Are saved profiles private too?", a: "Yes. Profiles are stored in your browser's local storage on your own device, under your control, and are deleted when you delete them or clear the browser's data. They are never synced or backed up anywhere by KundliVed." },
+      { q: "What about share links?", a: "The share pages carry only two sign names (Lagna sign and Moon sign) — never a date, time, place or name. The chart link the app copies for your own use keeps its data in the link fragment, which browsers never send to a server." },
+    ])],
+    related: [
+      ["Free kundli, no sign-up", "/free-kundli-no-signup/", "No accounts and nothing stored — the companion page."],
+      ["Kundli without ads", "/kundli-without-ads/", "No ad networks watching either."],
+      ["Privacy policy", "/privacy/", "The formal policy, in plain words."],
+    ],
+    body: `
+    <p class="kicker">Privacy By Construction</p>
+    <h1>Private kundli</h1>
+    <p>A birth chart is personal data of a particular kind: your exact date, time and place of
+    birth, the raw material of identity documents. Most calculators ask you to hand it to a
+    server and trust a policy page. KundliVed is built the other way — the ephemeris is a
+    WebAssembly file your browser downloads once, like an image, and every calculation runs
+    locally, in a worker on your device. There is no KundliVed server waiting to receive birth
+    details; the architecture has no inbox for them.</p>
+    <p>What stays on your device: the details you type, the charts you generate, and any
+    profiles you save (in your browser's local storage, deletable by you at any time). What
+    the site itself sees: cookieless aggregate visit counts — that someone visited, never who,
+    and never what they calculated. No cookies, no tracking, no ads.</p>
+    ${verifySection}
+    <h2>Questions people ask</h2>
+    <h3>Private by construction — what does that mean?</h3><p>There is no server endpoint that receives birth data. The calculator is a static page plus a WebAssembly ephemeris; the missing server cannot receive anything at all.</p>
+    <h3>Are saved profiles private too?</h3><p>Yes — they live in your browser's local storage on your device, never synced, and deleting them is final.</p>
+    <h3>What about share links?</h3><p>Share pages carry only two sign names — Lagna sign and Moon sign. No date, time, place or name is ever in a shared link.</p>
+    <p><a class="cta" href="/">Make a private kundli — nothing leaves your device</a></p>`,
+  });
+  seoPage("kundli-alternative/index.html", {
+    title: "A Kundli Alternative That Shows Its Working | KundliVed",
+    description: "KundliVed as an alternative way to get a kundli: computed on your device, settings printed on every chart, a public 103-chart benchmark, open-source code, no ads, no sign-up.",
+    path: "/kundli-alternative",
+    crumbs: [["Home", "/"], ["A Kundli Alternative", "/kundli-alternative/"]],
+    jsonld: [{ ...WA_TOOL, name: "KundliVed — A Kundli Alternative", url: SITE + "/kundli-alternative/" }, faqLd([
+      { q: "What does KundliVed do differently?", a: "Four things, all checkable: calculations run on your device instead of a server; every chart prints its full settings (ayanamsa and value, node convention, house system, engine) on a Chart Receipt; the accuracy claim is a public 103-chart benchmark you can re-run; and the code is open source under AGPL-3.0." },
+      { q: "Is KundliVed free, completely?", a: "Yes — the full calculator, matching, daily panchanga and reports, with no sign-up, no ads and no paid tier. It is a static site; there is nothing to unlock." },
+      { q: "How do I know the calculations are right?", a: "Read the Method page: conventions are printed, the 103-chart benchmark against the reference implementation is published with its results, and an independent Skyfield/JPL DE440 ladder cross-checks the ephemeris. Where the site knowingly differs from a reference, the difference is documented, not hidden." },
+    ])],
+    related: [
+      ["Free kundli, no sign-up", "/free-kundli-no-signup/", "The no-account, nothing-stored promise in full."],
+      ["Private kundli", "/private-kundli/", "Privacy by construction, and how to verify it."],
+      ["Method & the 103-chart benchmark", "/method/", "How every number is calculated and verified."],
+    ],
+    body: `
+    <p class="kicker">An Alternative, Stated Factually</p>
+    <h1>A kundli alternative that shows its working</h1>
+    <p>This page makes no claims about any other kundli service — only about this one, in terms
+    you can check. KundliVed is a kundli calculator built around verification: the numbers are
+    computed on your device by the Swiss Ephemeris, every chart states the conventions it was
+    computed under, and the accuracy claim is not an adjective but a published benchmark —
+    103 charts, computed against the reference implementation, results public, disagreements
+    documented rather than smoothed over.</p>
+    ${compareTable}
+    <p>If you try KundliVed, try it the way it asks to be tried: generate a chart, read the
+    Chart Receipt, open the Method page, and check one number against any source you trust.
+    The site would rather lose you to a verified disagreement than keep you with an unchecked
+    claim — its <a href="/guides/corrections">corrections log</a> is where those disagreements
+    end up, in public.</p>
+    <h2>Questions people ask</h2>
+    <h3>What does KundliVed do differently?</h3><p>On-device calculation, a Chart Receipt on every chart, a public 103-chart benchmark, and open-source code (AGPL-3.0) — all checkable from this page's links.</p>
+    <h3>Is KundliVed free, completely?</h3><p>Yes. Full calculator, matching, daily panchanga and reports — no sign-up, no ads, no paid tier.</p>
+    <h3>How do I know the calculations are right?</h3><p>The Method page prints the conventions; the benchmark and the independent DE440 ladder are published; known differences are documented, not hidden.</p>
+    <p><a class="cta" href="/">Try the alternative — free kundli, settings printed</a></p>`,
+  });
+
+  /* ---------- F4: 144 share pages (noindex, sign names only) ------ */
+  const shareShell = ({ lagna, moon }) => {
+    const pair = `${lagna} Lagna · ${moon} Moon`;
+    const url = SITE + `/share/${slugify(lagna)}-${slugify(moon)}/`;
+    const img = SITE + `/share/img/${slugify(lagna)}-${slugify(moon)}.png`;
+    const desc = `Lagna in ${lagna}, Moon in ${moon} — a KundliVed chart combination. What the pairing means, plus a free kundli maker that stores nothing.`;
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(pair)} — KundliVed</title>
+  <meta name="description" content="${esc(desc)}">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="${url}">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KundliVed">
+  <meta property="og:title" content="${esc(pair)}">
+  <meta property="og:description" content="${esc(desc)}">
+  <meta property="og:url" content="${url}">
+  <meta property="og:image" content="${img}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(pair)}">
+  <meta name="twitter:description" content="${esc(desc)}">
+  <meta name="twitter:image" content="${img}">
+  <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [
+    { "@type": "WebPage", name: `${pair} — KundliVed`, description: desc, url },
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+      { "@type": "ListItem", position: 2, name: pair, item: url } ] },
+  ] })}</script>
+  <style>
+    :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter, system-ui, sans-serif; line-height:1.65; }
+    .wrap { max-width:40rem; margin:0 auto; padding:2rem 1.1rem 3rem; text-align:center; }
+    .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+    .logo b { color:var(--accent); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:2rem 1.4rem; margin-top:1.6rem; }
+    h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.2rem; margin:.2rem 0 .6rem; }
+    .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+    .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.75rem 1.4rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:1rem; }
+    .wa { display:inline-block; border:1px solid var(--accent); color:var(--accent); padding:.55rem 1.1rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+    a { color:var(--accent); } .muted { color:var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="logo" href="/">Kundli<b>Ved</b></a>
+    <div class="card">
+      <p class="kicker">A KundliVed Combination</p>
+      <h1>${esc(pair)}</h1>
+      <p>This chart pairs a <a href="/rashi/${slugify(lagna)}/">${esc(lagna)}</a> Lagna — the sign
+      rising at birth, which frames the houses — with the Moon in
+      <a href="/rashi/${slugify(moon)}/">${esc(moon)}</a>, the janma rashi that rashifal and
+      transit-counting read from. In the classical picture the Lagna sign colours the native's
+      approach to the world, while the Moon sign colours the inner weather; how the two work
+      together depends on the whole chart — the lords, the houses between them, and the dasha
+      running. This page carries only the two sign names, by design: no birth date, time, place
+      or name is ever in a KundliVed share link.</p>
+      <p><a class="cta" href="/">Make your own kundli (free, nothing stored)</a></p>
+      <p><a class="wa" href="https://wa.me/?text=${encodeURIComponent(`My KundliVed combination: ${pair} — ` + url)}" rel="noopener">Share on WhatsApp</a></p>
+      <p class="muted">Computed openly — Swiss Ephemeris, Lahiri ayanamsa, settings printed on
+      every chart. For study and guidance only.</p>
+    </div>
+  </div>
+</body>
+</html>
+`;
+  };
+  for (const lagna of SIGNS) {
+    for (const moon of SIGNS) {
+      write(`share/${slugify(lagna)}-${slugify(moon)}/index.html`, shareShell({ lagna, moon }));
+    }
+  }
+
+  /* ---------- F5: daily post, RSS feed, calendar feeds ----------- */
+  const delhiToday = computeDayFull(engine, DELHI, GY, GM, GD);
+  const pakshaOf = (no) => (no === 15 ? "Purnima" : no === 30 ? "Amavasya" : no < 15 ? "Shukla Paksha" : "Krishna Paksha");
+  const postText = (rec, dateISO) => {
+    const en = `KundliVed Daily Panchang — ${fmtDateLong(dateISO)} (Delhi)\nTithi: ${pakshaOf(rec.tithiNo)} ${rec.tithi} · Nakshatra: ${rec.nakshatra.name} (pada ${rec.nakshatra.pada}) · Yoga: ${rec.yoga} · Karana: ${rec.karana}\nSunrise ${rec.sunrise} · Sunset ${rec.sunset} · Rahu Kaal ${rec.rahuKaal}\nFull panchang: ${SITE}/panchanga/delhi/`;
+    const hi = `कुंडलीवेद दैनिक पंचांग — ${fmtDateLong(dateISO)} (दिल्ली)\nतिथि: ${TITHI_HI_FULL(rec)} · नक्षत्र: ${NAK_HI_MAP[rec.nakshatra.name] || rec.nakshatra.name} · योग: ${rec.yoga} · करण: ${rec.karana}\nसूर्योदय ${rec.sunrise} · सूर्यास्त ${rec.sunset} · राहु काल ${rec.rahuKaal}\nपूरा पंचांग: ${SITE}/panchanga/delhi/`;
+    return { en, hi };
+  };
+  const TITHI_HI_FULL = (rec) => `${rec.tithiNo <= 15 ? "शुक्ल पक्ष" : "कृष्ण पक्ष"} ${TITHI_BY_LANG.hi[rec.tithiNo - 1]}`;
+  const NAK_HI_MAP = Object.fromEntries(NAKSHATRAS.map((n, i) => [n, NAKSHATRAS_HI[i]]));
+  const todayPost = postText(delhiToday, GEN_DATE);
+  write("out/daily-post.txt", todayPost.en + "\n\n" + todayPost.hi + "\n");
+  // The daily image: PIL when available, else a themed SVG.
+  let dailyImgPath = "/images/daily-panchang.svg";
+  try {
+    const { execFileSync } = await import("node:child_process");
+    const spec = { dateLong: fmtDateLong(GEN_DATE), tithi: `${pakshaOf(delhiToday.tithiNo)} ${delhiToday.tithi}`, nakshatra: `${delhiToday.nakshatra.name} · Pada ${delhiToday.nakshatra.pada}`, yoga: delhiToday.yoga, karana: delhiToday.karana, sunrise: delhiToday.sunrise, sunset: delhiToday.sunset, rahuKaal: delhiToday.rahuKaal };
+    fs.writeFileSync("/tmp/kv-daily-spec.json", JSON.stringify(spec));
+    execFileSync("python3", [path.join(ROOT, "tools/gen-pages/make-daily-image.py"), "/tmp/kv-daily-spec.json", path.join(SITE_DIR, "images/daily-panchang.png")], { stdio: "pipe", timeout: 60000 });
+    dailyImgPath = "/images/daily-panchang.png";
+  } catch {
+    write("images/daily-panchang.svg", `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080"><rect width="1080" height="1080" fill="#FAF6EC"/><rect x="36" y="36" width="1008" height="1008" rx="32" fill="#FFFFFF" stroke="#E8DECB" stroke-width="3"/><text x="540" y="150" text-anchor="middle" font-family="Georgia, serif" font-size="52" font-weight="bold" fill="#1F1B16">❖ KundliVed</text><text x="540" y="230" text-anchor="middle" font-family="sans-serif" font-size="30" fill="#C68B17">TODAY'S PANCHANG · DELHI</text><text x="540" y="320" text-anchor="middle" font-family="Georgia, serif" font-size="54" fill="#1F1B16">${esc(fmtDateLong(GEN_DATE))}</text><text x="540" y="450" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#A61C1C">Tithi: ${esc(delhiToday.tithi)}</text><text x="540" y="540" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#A61C1C">Nakshatra: ${esc(delhiToday.nakshatra.name)}</text><text x="540" y="630" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#A61C1C">Rahu Kaal: ${esc(delhiToday.rahuKaal)}</text><text x="540" y="950" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#6B6257">kundlived.pages.dev</text></svg>\n`);
+  }
+  const dailyBody = (rec, dateISO, isToday) => `
+    <p class="kicker">Daily Panchang · Delhi</p>
+    <h1>Daily Panchang — ${fmtDateLong(dateISO)}</h1>
+    <div class="facts">
+      <div class="fact"><div class="k">Tithi</div><div class="v">${esc(pakshaOf(rec.tithiNo))} ${esc(rec.tithi)}</div></div>
+      <div class="fact"><div class="k">Nakshatra</div><div class="v">${esc(rec.nakshatra.name)} · Pada ${rec.nakshatra.pada}</div></div>
+      <div class="fact"><div class="k">Yoga</div><div class="v">${esc(rec.yoga)}</div></div>
+      <div class="fact"><div class="k">Karana</div><div class="v">${esc(rec.karana)}</div></div>
+      <div class="fact"><div class="k">Sunrise · Sunset</div><div class="v">${esc(rec.sunrise)} · ${esc(rec.sunset)}</div></div>
+      <div class="fact"><div class="k">Rahu Kaal</div><div class="v">${esc(rec.rahuKaal)}</div></div>
+    </div>
+    <p><img src="${dailyImgPath}" alt="Today's Panchang card for Delhi — ${esc(fmtDateLong(dateISO))}" style="max-width:100%;border-radius:1rem" ${isToday ? "" : "loading=\"lazy\""}></p>
+    <p><a class="cta" href="${dailyImgPath}" download>Download image</a>
+    <a class="wa" href="/panchanga/delhi/">Full Delhi panchanga — the whole month</a></p>
+    <h2>Today's post (English)</h2>
+    <pre id="postEn" style="white-space:pre-wrap">${esc(postText(rec, dateISO).en)}</pre>
+    <p><button type="button" class="cta" id="copyPost" style="border:0;cursor:pointer">Copy text</button></p>
+    <h2>आज का पोस्ट (हिंदी)</h2>
+    <pre style="white-space:pre-wrap">${esc(postText(rec, dateISO).hi)}</pre>
+    <script>
+      document.getElementById("copyPost").addEventListener("click", function () {
+        var t = document.getElementById("postEn").textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(t);
+        this.textContent = "Copied!";
+        var b = this; setTimeout(function () { b.textContent = "Copy text"; }, 2000);
+      });
+    </script>
+    <p class="muted">Computed by KundliVed's own engine for Delhi (disc-centre sunrise, no
+    refraction — the PyJHora convention), regenerated daily at 00:15 IST. Follow along via the
+    <a href="/feed.xml">RSS feed</a>, the <a href="/calendar/">calendar feeds</a> or the
+    <a href="/follow/">follow page</a>.</p>`;
+  seoPage("daily/index.html", {
+    title: `Daily Panchang Post — ${fmtDateLong(GEN_DATE)} | KundliVed`,
+    description: `Today's panchang post for Delhi: ${pakshaOf(delhiToday.tithiNo)} ${delhiToday.tithi} tithi, ${delhiToday.nakshatra.name} nakshatra, ${delhiToday.yoga} yoga, Rahu Kaal ${delhiToday.rahuKaal} — in English and Hindi, with a shareable image.`,
+    path: "/daily",
+    crumbs: [["Home", "/"], ["Daily Panchang Post", "/daily/"]],
+    jsonld: [{ ...WA_TOOL, name: "KundliVed — Daily Panchang Post", url: SITE + "/daily/" }],
+    body: dailyBody(delhiToday, GEN_DATE, true),
+  });
+  // Dated archive (the RSS feed's targets): the past 30 days, Delhi.
+  const feedItems = [];
+  for (let back = 0; back < 30; back++) {
+    const iso = addDays(GEN_DATE, -back);
+    const [yy, mm2, dd2] = iso.split("-").map(Number);
+    const rec = computeDayFull(engine, DELHI, yy, mm2, dd2);
+    if (back > 0) {
+      page(`daily/${iso}/index.html`, {
+        title: `Daily Panchang — ${fmtDateLong(iso)} (Delhi) | KundliVed`,
+        description: `Delhi panchang for ${fmtDateLong(iso)}: ${pakshaOf(rec.tithiNo)} ${rec.tithi} tithi, ${rec.nakshatra.name} nakshatra, Rahu Kaal ${rec.rahuKaal} — computed by KundliVed.`,
+        path: `/daily/${iso}/`,
+        crumbs: [["Home", "/"], ["Daily Panchang Post", "/daily/"], [iso, `/daily/${iso}/`]],
+        body: dailyBody(rec, iso, false),
+        related: [],
+      });
+    }
+    feedItems.push({ iso, rec, link: back === 0 ? "/daily/" : `/daily/${iso}/` });
+  }
+  const rssEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  write("feed.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>KundliVed — Daily Panchang (Delhi)</title>
+<link>${SITE}/daily/</link>
+<atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+<description>Today's tithi, nakshatra, yoga and Rahu Kaal for Delhi, computed daily by KundliVed's own engine.</description>
+<language>en</language>
+<lastBuildDate>${new Date(GEN_DATE + "T00:15:00+05:30").toUTCString()}</lastBuildDate>
+${feedItems.map(({ iso, rec, link }) => `<item>
+<title>Daily Panchang — ${fmtDateLong(iso)}: ${rssEsc(pakshaOf(rec.tithiNo))} ${rssEsc(rec.tithi)}, ${rssEsc(rec.nakshatra.name)}</title>
+<link>${SITE}${link}</link>
+<guid isPermaLink="true">${SITE}${link}</guid>
+<pubDate>${new Date(iso + "T00:15:00+05:30").toUTCString()}</pubDate>
+<description>${rssEsc(postText(rec, iso).en)}</description>
+</item>`).join("\n")}
+</channel>
+</rss>
+`);
+  /* ICS feeds */
+  const vtz = ["BEGIN:VTIMEZONE", "TZID:Asia/Kolkata", "BEGIN:STANDARD", "DTSTART:19700101T000000", "TZOFFSETFROM:+0530", "TZOFFSETTO:+0530", "TZNAME:IST", "END:STANDARD", "END:VTIMEZONE"];
+  const calHead = (name) => ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//KundliVed//Panchang Feed//EN", "CALSCALE:GREGORIAN", `X-WR-CALNAME:${name}`, ...vtz];
+  for (const city of CITY40) {
+    const lines = calHead(`KundliVed Panchang — ${city.name}`);
+    for (let off = -2; off <= 30; off++) {
+      const iso = addDays(GEN_DATE, off);
+      const [yy, mm2, dd2] = iso.split("-").map(Number);
+      const rec = computeDayFull(engine, city, yy, mm2, dd2);
+      const d = iso.replace(/-/g, "");
+      lines.push("BEGIN:VEVENT", `UID:panchang-${city.slug}-${iso}@kundlived.pages.dev`, `DTSTAMP:${icsStamp}`,
+        `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${addDays(iso, 1).replace(/-/g, "")}`,
+        `SUMMARY:${icsEscF(`${rec.tithi} · ${rec.nakshatra.name} — ${city.name} Panchang`)}`,
+        `DESCRIPTION:${icsEscF(`Tithi ${rec.tithi}, Nakshatra ${rec.nakshatra.name} pada ${rec.nakshatra.pada}, Yoga ${rec.yoga}, Karana ${rec.karana}. Sunrise ${rec.sunrise}, sunset ${rec.sunset}. Full day: ${SITE}/panchanga/${city.slug}/`)}`,
+        "END:VEVENT");
+      const [rkS, rkE] = rec.rahuKaal.split(" – ");
+      if (rkS && rkE) {
+        lines.push("BEGIN:VEVENT", `UID:rahukaal-${city.slug}-${iso}@kundlived.pages.dev`, `DTSTAMP:${icsStamp}`,
+          `DTSTART;TZID=Asia/Kolkata:${d}T${rkS.replace(":", "")}00`,
+          `DTEND;TZID=Asia/Kolkata:${d}T${rkE.replace(":", "")}00`,
+          `SUMMARY:${icsEscF(`Rahu Kaal — ${city.name}`)}`,
+          `DESCRIPTION:${icsEscF(`Rahu Kaal in ${city.name}: ${rec.rahuKaal} IST. How it is calculated: ${SITE}/guides/what-is-rahu-kaal`)}`,
+          "END:VEVENT");
+      }
+    }
+    lines.push("END:VCALENDAR");
+    write(`calendar/panchang-${city.slug}.ics`, lines.join("\r\n") + "\r\n");
+  }
+  {
+    const lines = calHead("KundliVed Sankranti");
+    for (const year of FEST_YEARS) {
+      for (const e of (festByYear[year] || []).filter((x) => x.kind === "sankranti")) {
+        const d = e.dateISO.replace(/-/g, "");
+        lines.push("BEGIN:VEVENT", `UID:sankranti-${e.dateISO}-${slugify(e.name)}@kundlived.pages.dev`, `DTSTAMP:${icsStamp}`,
+          `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${addDays(e.dateISO, 1).replace(/-/g, "")}`,
+          `SUMMARY:${icsEscF(e.name)}`,
+          `DESCRIPTION:${icsEscF(`${e.rule || ""} Calendar: ${SITE}/calendar/`)}`,
+          "END:VEVENT");
+      }
+    }
+    lines.push("END:VCALENDAR");
+    write("calendar/sankranti.ics", lines.join("\r\n") + "\r\n");
+  }
+  {
+    const lines = calHead("KundliVed Grahan (Eclipses)");
+    for (const e of eclipsesOfYears(engine, FEST_YEARS)) {
+      const start = new Date((e.jd - 2440587.5) * 86400000);
+      const end = new Date(start.getTime() + 3600000);
+      const fmtUtc = (dt) => dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      lines.push("BEGIN:VEVENT", `UID:grahan-${e.dateISO}-${e.kind}@kundlived.pages.dev`, `DTSTAMP:${icsStamp}`,
+        `DTSTART:${fmtUtc(start)}`, `DTEND:${fmtUtc(end)}`,
+        `SUMMARY:${icsEscF(`${e.kind} eclipse — ${e.type}`)}`,
+        `DESCRIPTION:${icsEscF(`Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: ${SITE}/panchang-2026-2027/`)}`,
+        "END:VEVENT");
+    }
+    lines.push("END:VCALENDAR");
+    write("calendar/grahan.ics", lines.join("\r\n") + "\r\n");
+  }
+
+  /* ---------- F5: /follow/ ---------- */
+  seoPage("follow/index.html", {
+    title: "Follow KundliVed — RSS, Calendars, Widget & API",
+    description: "Every way to follow KundliVed: the daily Panchang RSS feed, subscribable calendar feeds (Panchang, Sankranti, Grahan), the embeddable widget and the free API.",
+    path: "/follow",
+    crumbs: [["Home", "/"], ["Follow KundliVed", "/follow/"]],
+    jsonld: [{ ...WA_TOOL, name: "KundliVed — Follow", url: SITE + "/follow/" }],
+    body: `
+    <p class="kicker">Follow Along</p>
+    <h1>Follow KundliVed</h1>
+    <p>No accounts, no mailing list, no notifications to sell you — the old, open ways instead.
+    Everything below is free and carries no tracking.</p>
+    <h2>Daily Panchang by RSS</h2>
+    <p><a href="/feed.xml">/feed.xml</a> — the last 30 days of the <a href="/daily/">daily
+    Panchang post</a> (Delhi: tithi, nakshatra, yoga, Rahu Kaal), one entry a day at 00:15 IST.
+    Add it to any feed reader.</p>
+    <h2>Calendar feeds (subscribe once, updates itself)</h2>
+    <ul class="tight">
+      <li><a href="/calendar/panchang-delhi.ics">Panchang — Delhi</a> (one per city for all 40
+      cities: <code>/calendar/panchang-{city}.ics</code>) — daily tithi/nakshatra plus a timed
+      Rahu Kaal event.</li>
+      <li><a href="/calendar/sankranti.ics">Sankranti feed</a> — every solar ingress of 2026–2027.</li>
+      <li><a href="/calendar/grahan.ics">Grahan (eclipse) feed</a> — every solar and lunar eclipse of 2026–2027.</li>
+    </ul>
+    <p>The <a href="/calendar/">calendar page</a> explains how to subscribe in Google Calendar
+    and Apple Calendar.</p>
+    <h2>On your own website</h2>
+    <p>The <a href="/widget/">Panchang widget</a> embeds today's Panchang anywhere with one line
+    of code, and the <a href="/developers/">free API</a> serves the same data as JSON.</p>
+    <h2>On the site itself</h2>
+    <p>The <a href="/panchanga/delhi/">city panchanga pages</a> refresh daily, the
+    <a href="/calendar/">festival calendars</a> cover 2026–2027 in full, and corrections are
+    published in the <a href="/guides/corrections">corrections log</a>.</p>`,
   });
 }
 

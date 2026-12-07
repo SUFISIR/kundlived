@@ -1,0 +1,543 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KundliVed//Panchang Feed//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:KundliVed Panchang — Ranchi
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-05@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Dwadashi · Chitra — Ranchi Panchang
+DESCRIPTION:Tithi Dwadashi\, Nakshatra Chitra pada 4\, Yoga Saubhagya\, Karana Kaulava. Sunrise 06:20\, sunset 16:58. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-05@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261205T085900
+DTEND;TZID=Asia/Kolkata:20261205T101900
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 08:59 – 10:19 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-06@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:Trayodashi · Swati — Ranchi Panchang
+DESCRIPTION:Tithi Trayodashi\, Nakshatra Swati pada 3\, Yoga Shobhana\, Karana Gara. Sunrise 06:20\, sunset 16:58. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-06@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261206T153800
+DTEND;TZID=Asia/Kolkata:20261206T165800
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 15:38 – 16:58 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-07@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Chaturdashi · Vishakha — Ranchi Panchang
+DESCRIPTION:Tithi Chaturdashi\, Nakshatra Vishakha pada 3\, Yoga Atiganda\, Karana Vishti. Sunrise 06:21\, sunset 16:58. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-07@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261207T074100
+DTEND;TZID=Asia/Kolkata:20261207T090000
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 07:41 – 09:00 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-08@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Amavasya · Anuradha — Ranchi Panchang
+DESCRIPTION:Tithi Amavasya\, Nakshatra Anuradha pada 3\, Yoga Sukarma\, Karana Chatushpada. Sunrise 06:22\, sunset 16:58. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-08@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261208T141900
+DTEND;TZID=Asia/Kolkata:20261208T153900
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 14:19 – 15:39 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-09@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:Pratipada · Jyeshtha — Ranchi Panchang
+DESCRIPTION:Tithi Pratipada\, Nakshatra Jyeshtha pada 2\, Yoga Dhriti\, Karana Kimstughna. Sunrise 06:22\, sunset 16:59. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-09@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261209T114000
+DTEND;TZID=Asia/Kolkata:20261209T130000
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 11:40 – 13:00 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-10@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261210
+DTEND;VALUE=DATE:20261211
+SUMMARY:Pratipada · Moola — Ranchi Panchang
+DESCRIPTION:Tithi Pratipada\, Nakshatra Moola pada 2\, Yoga Shula\, Karana Bava. Sunrise 06:23\, sunset 16:59. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-10@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261210T130000
+DTEND;TZID=Asia/Kolkata:20261210T142000
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 13:00 – 14:20 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-11@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Dwitiya · Purva Ashadha — Ranchi Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Purva Ashadha pada 1\, Yoga Ganda\, Karana Kaulava. Sunrise 06:23\, sunset 16:59. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-11@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261211T102200
+DTEND;TZID=Asia/Kolkata:20261211T114100
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 10:22 – 11:41 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-12@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261213
+SUMMARY:Tritiya · Uttara Ashadha — Ranchi Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Uttara Ashadha pada 1\, Yoga Vriddhi\, Karana Gara. Sunrise 06:24\, sunset 17:00. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-12@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261212T090300
+DTEND;TZID=Asia/Kolkata:20261212T102200
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 09:03 – 10:22 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-13@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261213
+DTEND;VALUE=DATE:20261214
+SUMMARY:Chaturthi · Shravana — Ranchi Panchang
+DESCRIPTION:Tithi Chaturthi\, Nakshatra Shravana pada 1\, Yoga Dhruva\, Karana Vishti. Sunrise 06:25\, sunset 17:00. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-13@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261213T154000
+DTEND;TZID=Asia/Kolkata:20261213T170000
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 15:40 – 17:00 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-14@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Panchami · Shravana — Ranchi Panchang
+DESCRIPTION:Tithi Panchami\, Nakshatra Shravana pada 4\, Yoga Vyaghata\, Karana Balava. Sunrise 06:25\, sunset 17:00. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-14@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261214T074500
+DTEND;TZID=Asia/Kolkata:20261214T090400
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 07:45 – 09:04 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-15@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20261216
+SUMMARY:Shashthi · Dhanishta — Ranchi Panchang
+DESCRIPTION:Tithi Shashthi\, Nakshatra Dhanishta pada 4\, Yoga Harshana\, Karana Kaulava. Sunrise 06:26\, sunset 17:01. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-15@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261215T142200
+DTEND;TZID=Asia/Kolkata:20261215T154100
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 14:22 – 15:41 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-16@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261216
+DTEND;VALUE=DATE:20261217
+SUMMARY:Saptami · Shatabhisha — Ranchi Panchang
+DESCRIPTION:Tithi Saptami\, Nakshatra Shatabhisha pada 3\, Yoga Vajra\, Karana Gara. Sunrise 06:27\, sunset 17:01. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-16@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261216T114400
+DTEND;TZID=Asia/Kolkata:20261216T130300
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 11:44 – 13:03 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-17@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Ashtami · Purva Bhadrapada — Ranchi Panchang
+DESCRIPTION:Tithi Ashtami\, Nakshatra Purva Bhadrapada pada 3\, Yoga Siddhi\, Karana Vishti. Sunrise 06:27\, sunset 17:01. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-17@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261217T130400
+DTEND;TZID=Asia/Kolkata:20261217T142300
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 13:04 – 14:23 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-18@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Navami · Uttara Bhadrapada — Ranchi Panchang
+DESCRIPTION:Tithi Navami\, Nakshatra Uttara Bhadrapada pada 3\, Yoga Vyatipata\, Karana Balava. Sunrise 06:28\, sunset 17:02. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-18@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261218T102500
+DTEND;TZID=Asia/Kolkata:20261218T114500
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 10:25 – 11:45 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-19@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Dashami · Revati — Ranchi Panchang
+DESCRIPTION:Tithi Dashami\, Nakshatra Revati pada 3\, Yoga Variyan\, Karana Taitila. Sunrise 06:28\, sunset 17:02. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-19@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261219T090700
+DTEND;TZID=Asia/Kolkata:20261219T102600
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 09:07 – 10:26 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-20@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Ekadashi · Ashwini — Ranchi Panchang
+DESCRIPTION:Tithi Ekadashi\, Nakshatra Ashwini pada 3\, Yoga Parigha\, Karana Vanija. Sunrise 06:29\, sunset 17:03. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-20@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261220T154300
+DTEND;TZID=Asia/Kolkata:20261220T170300
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 15:43 – 17:03 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-21@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Dwadashi · Bharani — Ranchi Panchang
+DESCRIPTION:Tithi Dwadashi\, Nakshatra Bharani pada 3\, Yoga Siddha\, Karana Bava. Sunrise 06:29\, sunset 17:03. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-21@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261221T074800
+DTEND;TZID=Asia/Kolkata:20261221T090800
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 07:48 – 09:08 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-22@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261222
+DTEND;VALUE=DATE:20261223
+SUMMARY:Trayodashi · Krittika — Ranchi Panchang
+DESCRIPTION:Tithi Trayodashi\, Nakshatra Krittika pada 4\, Yoga Sadhya\, Karana Taitila. Sunrise 06:30\, sunset 17:04. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-22@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261222T142500
+DTEND;TZID=Asia/Kolkata:20261222T154400
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 14:25 – 15:44 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-23@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Chaturdashi · Rohini — Ranchi Panchang
+DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana Vanija. Sunrise 06:30\, sunset 17:04. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-23@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261223T114700
+DTEND;TZID=Asia/Kolkata:20261223T130600
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 11:47 – 13:06 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-24@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Purnima · Ardra — Ranchi Panchang
+DESCRIPTION:Tithi Purnima\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bava. Sunrise 06:31\, sunset 17:05. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-24@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261224T130700
+DTEND;TZID=Asia/Kolkata:20261224T142600
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 13:07 – 14:26 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-25@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Dwitiya · Punarvasu — Ranchi Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 1\, Yoga Brahma\, Karana Taitila. Sunrise 06:31\, sunset 17:05. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-25@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261225T102900
+DTEND;TZID=Asia/Kolkata:20261225T114800
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 10:29 – 11:48 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-26@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Tritiya · Pushya — Ranchi Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Vanija. Sunrise 06:32\, sunset 17:06. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-26@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261226T091000
+DTEND;TZID=Asia/Kolkata:20261226T102900
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 09:10 – 10:29 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-27@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Chaturthi · Ashlesha — Ranchi Panchang
+DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 2\, Yoga Vishkambha\, Karana Bava. Sunrise 06:32\, sunset 17:06. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-27@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261227T154700
+DTEND;TZID=Asia/Kolkata:20261227T170600
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 15:47 – 17:06 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-28@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Panchami · Magha — Ranchi Panchang
+DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitila. Sunrise 06:32\, sunset 17:07. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-28@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261228T075200
+DTEND;TZID=Asia/Kolkata:20261228T091100
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 07:52 – 09:11 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-29@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Shashthi · Purva Phalguni — Ranchi Panchang
+DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, Karana Vanija. Sunrise 06:33\, sunset 17:08. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-29@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261229T142900
+DTEND;TZID=Asia/Kolkata:20261229T154800
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 14:29 – 15:48 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-30@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Saptami · Uttara Phalguni — Ranchi Panchang
+DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, Karana Bava. Sunrise 06:33\, sunset 17:08. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-30@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261230T115100
+DTEND;TZID=Asia/Kolkata:20261230T131000
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 11:51 – 13:10 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2026-12-31@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Ashtami · Hasta — Ranchi Panchang
+DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaulava. Sunrise 06:33\, sunset 17:09. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2026-12-31@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20261231T131100
+DTEND;TZID=Asia/Kolkata:20261231T143000
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 13:11 – 14:30 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2027-01-01@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Navami · Chitra — Ranchi Panchang
+DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara. Sunrise 06:34\, sunset 17:09. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2027-01-01@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20270101T103200
+DTEND;TZID=Asia/Kolkata:20270101T115200
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 10:32 – 11:52 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2027-01-02@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Dashami · Swati — Ranchi Panchang
+DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Vishti. Sunrise 06:34\, sunset 17:10. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2027-01-02@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20270102T091300
+DTEND;TZID=Asia/Kolkata:20270102T103300
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 09:13 – 10:33 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2027-01-03@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Ekadashi · Vishakha — Ranchi Panchang
+DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Balava. Sunrise 06:34\, sunset 17:11. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2027-01-03@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20270103T155100
+DTEND;TZID=Asia/Kolkata:20270103T171100
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 15:51 – 17:11 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2027-01-04@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Dwadashi · Anuradha — Ranchi Panchang
+DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Taitila. Sunrise 06:35\, sunset 17:11. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2027-01-04@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20270104T075400
+DTEND;TZID=Asia/Kolkata:20270104T091400
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 07:54 – 09:14 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2027-01-05@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Trayodashi · Jyeshtha — Ranchi Panchang
+DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 1\, Yoga Ganda\, Karana Gara. Sunrise 06:35\, sunset 17:12. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2027-01-05@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20270105T143300
+DTEND;TZID=Asia/Kolkata:20270105T155200
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 14:33 – 15:52 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ranchi-2027-01-06@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Chaturdashi · Moola — Ranchi Panchang
+DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana Vishti. Sunrise 06:35\, sunset 17:13. Full day: https://kundlived.pages.dev/panchanga/ranchi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ranchi-2027-01-06@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;TZID=Asia/Kolkata:20270106T115400
+DTEND;TZID=Asia/Kolkata:20270106T131400
+SUMMARY:Rahu Kaal — Ranchi
+DESCRIPTION:Rahu Kaal in Ranchi: 11:54 – 13:14 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+END:VCALENDAR

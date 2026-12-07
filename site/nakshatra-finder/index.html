@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find Your Nakshatra &amp; Rashi by Birth Date | KundliVed</title>
+  <meta name="description" content="Free on-device finder: enter your date of birth and see your Moon's nakshatra, pada and rashi (Moon sign) — computed in your browser, nothing uploaded.">
+  <link rel="canonical" href="https://kundlived.pages.dev/nakshatra-finder/">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KundliVed">
+  <meta property="og:title" content="Find Your Nakshatra &amp; Rashi by Birth Date | KundliVed">
+  <meta property="og:description" content="Free on-device finder: enter your date of birth and see your Moon's nakshatra, pada and rashi (Moon sign) — computed in your browser, nothing uploaded.">
+  <meta property="og:url" content="https://kundlived.pages.dev/nakshatra-finder/">
+  <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Find Your Nakshatra &amp; Rashi by Birth Date | KundliVed">
+  <meta name="twitter:description" content="Free on-device finder: enter your date of birth and see your Moon's nakshatra, pada and rashi (Moon sign) — computed in your browser, nothing uploaded.">
+  <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Find Your Nakshatra & Rashi by Birth Date | KundliVed","description":"Free on-device finder: enter your date of birth and see your Moon's nakshatra, pada and rashi (Moon sign) — computed in your browser, nothing uploaded.","url":"https://kundlived.pages.dev/nakshatra-finder/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"Nakshatra Finder","item":"https://kundlived.pages.dev/nakshatra-finder/"}]},{"@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"name":"KundliVed — Nakshatra & Rashi Finder","url":"https://kundlived.pages.dev/nakshatra-finder/"}]}</script>
+  <style>
+  :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; line-height:1.65; }
+  .wrap { max-width:46rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+  header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+  .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+  .logo b { color:var(--accent); }
+  nav.crumbs { font-size:.92rem; color:var(--muted); margin-bottom:1rem; }
+  nav.crumbs a { color:var(--accent); font-weight:600; text-decoration:none; }
+  h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.05rem; line-height:1.2; margin:.2rem 0 .6rem; }
+  h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.4rem; margin:1.8rem 0 .4rem; }
+  .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+  .muted { color:var(--muted); }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1rem 1.2rem; margin:1.4rem 0; }
+  .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+  .wa { display:inline-block; border:1px solid var(--accent); color:var(--accent); padding:.55rem 1.1rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+  table.data { width:100%; border-collapse:collapse; margin:.8rem 0; font-size:.95rem; }
+  table.data th, table.data td { text-align:left; padding:.38rem .5rem; border-bottom:1px solid var(--border); }
+  table.data th { color:var(--muted); font-weight:600; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:.7rem; margin:1rem 0; }
+  .fact { background:var(--surface); border:1px solid var(--border); border-radius:.6rem; padding:.6rem .8rem; }
+  .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
+  .fact .v { font-weight:700; font-size:1.05rem; }
+  ul.tight { margin:.4rem 0; padding-left:1.2rem; }
+  footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+  footer a, .card a { color:var(--accent); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="/">Kundli<b>Ved</b></a>
+      <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
+    </header>
+    <nav class="crumbs"><a href="/">Home</a> › <a href="/nakshatra-finder/">Nakshatra Finder</a></nav>
+    
+    <p class="kicker">Free Tool · Runs On Your Device</p>
+    <h1>Find your nakshatra &amp; rashi by birth date</h1>
+    <p>Your janma nakshatra and janma rashi are set by the Moon's position at your birth. Enter
+    your date of birth below — the calculation runs in your browser with the same engine as the
+    <a href="/">full kundli calculator</a>, and nothing is uploaded anywhere.</p>
+    <div class="card">
+      <label>Date of birth <input type="date" id="fDob"></label>
+      <label>Time of birth (if known) <input type="time" id="fTob" value="12:00"></label>
+      <p><button type="button" class="cta" id="fGo" style="border:0;cursor:pointer">Find my nakshatra &amp; rashi</button></p>
+      <div id="fOut" aria-live="polite"></div>
+      <p class="muted">No time known? The finder uses noon. The Moon moves about 13° a day, so
+      if your result sits within a degree of a sign or nakshatra edge, the exact birth time
+      decides — the <a href="/">full calculator</a> shows both frames in that case.</p>
+    </div>
+    <h2>Nakshatra by date (any day)</h2>
+    <p>Which nakshatra is the Moon in on a given date? Pick a date to see the station prevailing
+    at sunrise in Delhi that day — the panchanga convention.</p>
+    <div class="card">
+      <label>Date <input type="date" id="fDate2"></label>
+      <p><button type="button" class="cta" id="fGo2" style="border:0;cursor:pointer">Show the day's nakshatra</button></p>
+      <div id="fOut2" aria-live="polite"></div>
+    </div>
+    <script type="module">
+      const out = document.getElementById("fOut"), out2 = document.getElementById("fOut2");
+      let mods = null;
+      async function load() {
+        if (mods) return mods;
+        const [k, d] = await Promise.all([import("/js/kundli.js"), import("/js/daily.js")]);
+        const engine = await k.createKundliEngine();
+        mods = { k, d, engine };
+        return mods;
+      }
+      const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      document.getElementById("fGo").addEventListener("click", async () => {
+        const dv = document.getElementById("fDob").value, tv = document.getElementById("fTob").value || "12:00";
+        if (!dv) { out.textContent = "Please pick a date of birth first."; return; }
+        out.textContent = "Calculating on your device…";
+        try {
+          const { k, engine } = await load();
+          const [y, m, dd] = dv.split("-").map(Number), [hh, mm] = tv.split(":").map(Number);
+          const chart = engine.computeChart({ year: y, month: m, day: dd, hour: hh, minute: mm, second: 0, lat: 28.6139, lon: 77.209, tzOffsetMinutes: 330 });
+          const moon = chart.grahas[1];
+          const sign = k.SIGNS[moon.sign], nak = k.NAKSHATRAS[moon.nakshatra.index];
+          const edge = Math.min(moon.degree, 30 - moon.degree) < 1 || (moon.nakshatra.within < 1 || moon.nakshatra.within > 12.333);
+          out.innerHTML = "<p><strong>Janma nakshatra:</strong> <a href='/nakshatra/" + slug(nak) + "/'>" + nak + "</a>, pada " + moon.nakshatra.pada +
+            "<br><strong>Janma rashi (Moon sign):</strong> <a href='/rashi/" + slug(sign) + "/'>" + sign + "</a></p>" +
+            (edge ? "<p><strong>Close to an edge:</strong> your Moon is within a degree of a boundary, so the exact birth time matters — generate the <a href='/'>full kundli</a> to see both frames.</p>" : "") +
+            "<p>Your Vimshottari dasha sequence opens with " + moon.nakshatra.lord + ". For the complete chart — Lagna, houses, dashas, strengths — run the <a href='/'>free kundli calculator</a>.</p>";
+        } catch (e) { out.textContent = "The calculator could not load — check the connection and try again."; }
+      });
+      document.getElementById("fGo2").addEventListener("click", async () => {
+        const dv = document.getElementById("fDate2").value;
+        if (!dv) { out2.textContent = "Please pick a date first."; return; }
+        out2.textContent = "Calculating on your device…";
+        try {
+          const { k, d, engine } = await load();
+          const [y, m, dd] = dv.split("-").map(Number);
+          const p = d.dailyPanchanga(engine, { lat: 28.6139, lon: 77.209, tzOffsetMinutes: 330 }, y, m, dd);
+          const nak = p.nakshatra.name;
+          out2.innerHTML = "<p>At sunrise in Delhi on " + dv + " the Moon is in <strong><a href='/nakshatra/" + slug(nak) + "/'>" + nak + "</a></strong> (pada " + p.nakshatra.pada + "), tithi " + p.tithi + ", Moon sign " + p.moonSign + ". Full day: <a href='/panchanga/delhi/'>Delhi panchanga</a>.</p>";
+        } catch (e) { out2.textContent = "The calculator could not load — check the connection and try again."; }
+      });
+    </script>
+    <p>Reference: <a href="/nakshatra/">all 27 nakshatras</a> · <a href="/rashi/">all 12 rashis</a> ·
+    <a href="/guides/nakshatra-basics">nakshatra basics, the guide</a>.</p>
+    
+    
+    <section class="related">
+      <h2>Related Tools &amp; Guides</h2>
+      <ul class="tight"><li><a href="/">Free Kundli Calculator</a> — Your full birth chart — vargas, dashas, Shadbala — computed in your browser — nothing stored on any server.</li><li><a href="/panchang/">Daily Panchanga &amp; Muhurta</a> — Today's tithi, nakshatra, Rahu Kaal and muhurta windows for your city.</li><li><a href="/ayanamsa-comparison/">Ayanamsa Comparison — Lahiri vs KP vs Raman vs True Chitra</a> — See the four ayanamsas side by side, in degrees, and what the difference does to a chart.</li><li><a href="/method/">Method &amp; the 103-Chart Benchmark</a> — How every number is calculated, and the published benchmark that verifies it.</li></ul>
+    </section>
+    <footer>
+      <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
+      sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
+      convention), printed openly on every page. These public pages contain no
+      personal data; the calculator itself never stores birth data.</p>
+      <p><a href="/">KundliVed</a> · <a href="/guides/accuracy">How we verify our numbers</a> ·
+      <a href="/api/v1/index.json">Static JSON API</a> · AGPL-3.0</p>
+      <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> ·
+      <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
+      <a href="/guides/">Guides</a></p>
+      <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
+      <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
+      <a href="/follow/">Follow KundliVed</a></p>
+    </footer>
+  </div>
+</body>
+</html>

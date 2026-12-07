@@ -1,0 +1,31 @@
+{
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "state": "Uttar Pradesh",
+ "date": "2026-12-07",
+ "weekday": "Monday (Somavara)",
+ "sunrise": "06:47",
+ "sunset": "17:12",
+ "tithi": {
+  "name": "Chaturdashi",
+  "number": 29
+ },
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Atiganda",
+ "karana": "Vishti",
+ "moonSign": "Libra",
+ "rahuKaal": "08:05 – 09:23",
+ "yamaganda": "10:41 – 11:59",
+ "gulika": "13:18 – 14:36",
+ "ayanamsa": {
+  "name": "Lahiri (Chitrapaksha)",
+  "valueDeg": 24.2333
+ },
+ "ephemeris": "Swiss Ephemeris 2.10.03 (JPL DE431)",
+ "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",
+ "attribution": "KundliVed (https://kundlived.pages.dev/)"
+}
