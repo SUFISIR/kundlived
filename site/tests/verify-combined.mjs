@@ -184,7 +184,7 @@ check("contact carries the [CONTACT EMAIL] placeholder", read("contact/index.htm
     check(`app.js links the guide ${g}`, app.includes(`/guides/${g}`));
   }
   const sw = read("sw.js");
-  check("sw cache is kundlived-v22-inspection", sw.includes('const CACHE = "kundlived-v22-inspection"'));
+  check("sw cache is kundlived-v23-auditfix", sw.includes('const CACHE = "kundlived-v23-auditfix"'));
   for (const g of ["what-is-rahu-kaal", "what-is-choghadiya", "tara-bala-chandra-bala",
     "mean-node-vs-true-node", "what-is-gun-milan", "what-is-panchang"]) {
     check(`sw precaches guides/${g}.html`, sw.includes(`./guides/${g}.html`));

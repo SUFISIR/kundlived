@@ -8,12 +8,15 @@
 // engine files under lib/swisseph/ are cache-first AND written into the
 // cache on first fetch, so after the first load the whole site —
 // engine included — works fully offline.
-// Birth data is never sent anywhere by the app itself.
+// The service worker itself never sends birth data anywhere; it only
+// caches the app's own static files. (The app's one optional network
+// exception — the opt-in cloud cross-check — is the app's doing, off
+// by default, and never routed through this worker's cache.)
 // Phase E: the GeoNames place shards under data/places/ are NOT in
 // the precache — they are large and prefix-sharded; the network-first
 // handler below runtime-caches each shard on first use, so a place
 // searched once stays searchable offline.
-const CACHE = "kundlived-v22-inspection";
+const CACHE = "kundlived-v23-auditfix";
 const SHELL = [
   "./",
   "./index.html",
@@ -122,8 +125,12 @@ self.addEventListener("fetch", (event) => {
 
   // Everything else (HTML/CSS/JS): network-first; only successful
   // responses are cached, so a 404/500 can never poison the cache.
+  // cache:"no-cache" (audit round): the fetch must revalidate with
+  // the server instead of being satisfied from the browser's HTTP
+  // cache — /js/* and /css/* are unhashed filenames and are served
+  // no-cache for the same reason (see _headers).
   event.respondWith(
-    fetch(event.request).then((res) => {
+    fetch(event.request, { cache: "no-cache" }).then((res) => {
       if (res && res.status === 200) {
         const copy = res.clone();
         caches.open(CACHE).then((cache) => cache.put(event.request, copy));

@@ -7,9 +7,14 @@ KundliVed API verification — run against a locally running server:
 Checks POST /api/kundli for the golden chart against qa/golden-chart.json
 (positions within 0.01 deg, SAV exact, dasha dates exact) and POST
 /api/milan against the two reference pairs from engine-test/gun_milan.py.
+Also checks the audit-round hardening: malformed inputs must answer
+HTTP 422 (never 500), oversized bodies 413, and a burst must trip the
+per-IP rate limit (429). The burst runs LAST — after it, this client IP
+is throttled for up to a minute.
 """
 import json
 import sys
+import urllib.error
 import urllib.request
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8937"
@@ -20,6 +25,17 @@ def post(path, payload):
                                  headers={"Content-Type": "application/json"}, method="POST")
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read())
+
+
+def post_status(path, payload):
+    """POST and return the HTTP status code, whatever it is."""
+    req = urllib.request.Request(BASE + path, data=json.dumps(payload).encode(),
+                                 headers={"Content-Type": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status
+    except urllib.error.HTTPError as e:
+        return e.code
 
 
 def main():
@@ -68,6 +84,42 @@ def main():
     m2 = post("/api/milan", {"girl": {"dob": "2000-01-01", "tob": "12:00", "tzOffsetMinutes": 330},
                              "boy": {"dob": "1998-02-14", "tob": "08:15", "tzOffsetMinutes": 330}})
     ok("milan Pair B = 26.5", m2["total"] == 26.5, str(m2["total"]))
+
+    # --- Audit-round hardening: malformed input → 422, never 500 -------
+    base = {"dob": "1996-05-29", "tob": "16:59", "lat": 29.1492, "lon": 75.7217, "tz": "Asia/Kolkata"}
+    bad_cases = [
+        ("kundli dob wrong order", {**base, "dob": "29-05-1996"}),
+        ("kundli dob Feb 30", {**base, "dob": "1996-02-30"}),
+        ("kundli tob 25:99", {**base, "tob": "25:99"}),
+        ("kundli lat 129", {**base, "lat": 129.1}),
+        ("kundli lon -181", {**base, "lon": -181.0}),
+        ("kundli unknown tz", {**base, "tz": "Nowhere/Zone"}),
+        ("kundli tzOffsetMinutes 9999", {**base, "tzOffsetMinutes": 9999}),
+        ("kundli ayanamsa bogus", {**base, "ayanamsa": "Bogus"}),
+        ("kundli node bogus", {**base, "node": "Bogus"}),
+    ]
+    for name, payload in bad_cases:
+        ok(f"{name} → 422", post_status("/api/kundli", payload) == 422)
+    ok("milan dob malformed → 422", post_status("/api/milan", {
+        "girl": {"dob": "x", "tob": "10:30", "tzOffsetMinutes": 330},
+        "boy": {"dob": "1996-05-29", "tob": "16:59", "tzOffsetMinutes": 330}}) == 422)
+    ok("milan tzOffsetMinutes 9999 → 422", post_status("/api/milan", {
+        "girl": {"dob": "1995-08-15", "tob": "10:30", "tzOffsetMinutes": 9999},
+        "boy": {"dob": "1996-05-29", "tob": "16:59", "tzOffsetMinutes": 330}}) == 422)
+    ok("kundli valid still → 200", post_status("/api/kundli", base) == 200)
+
+    # Oversized body → 413 (16 KB cap in the request-guards middleware).
+    big = {**base, "pad": "x" * 20000}
+    ok("kundli oversized body → 413", post_status("/api/kundli", big) == 413)
+
+    # Rate limit burst → 429 (default cap: 60 /api requests per minute
+    # per IP; this suite has already used some of the window). Runs last.
+    got_429 = False
+    for _ in range(100):
+        if post_status("/api/kundli", base) == 429:
+            got_429 = True
+            break
+    ok("rate limit burst → 429", got_429)
 
     print(f"\n== API verify: {passed} passed, {failed} failed ==")
     sys.exit(1 if failed else 0)

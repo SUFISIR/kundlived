@@ -74,7 +74,7 @@
       {
         "@type": "Question",
         "name": "Is my birth data stored or sent to a server?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. KundliVed calculates your chart in your own browser with the Swiss Ephemeris. Birth details are never stored in any database or tied to an account; saved profiles live only in your browser's local storage, on your device." }
+        "acceptedAnswer": { "@type": "Answer", "text": "No. KundliVed calculates your chart in your own browser with the Swiss Ephemeris. Birth details are never stored in any database or tied to an account; saved profiles live only in your browser's local storage, on your device. An optional cloud cross-check is available in Advanced settings and is off by default — only if you switch it on are your birth date, time and coordinates sent to the verification API for that one check, and the API stores nothing." }
       },
       {
         "@type": "Question",
@@ -343,6 +343,10 @@
                 <select id="tzSelect"></select>
               </label>
               <p class="note-text">Note: when you pick a place from the list, KundliVed derives the offset for your birth date from that place's IANA timezone — including daylight-saving and historical changes (for example India's wartime UTC+6:30 in 1941–45). This manual timezone only applies when you type coordinates by hand; for births before modern timezone rules (roughly before 1906) the real local offset may still differ, and the offset used is always printed on the chart.</p>
+              <label class="check-row">
+                <input type="checkbox" id="cloudCheckToggle">
+                <span data-i18n="cloudCheck">Cloud cross-check (optional, off by default): verify this chart against an independent server copy of the same ephemeris. Only if you switch this on are your birth date, time and coordinates sent to the KundliVed verification API for that one check — the API stores nothing. Leave it off and no birth details ever leave this device.</span>
+              </label>
             </details>
 
             <div class="form-actions">
@@ -359,7 +363,7 @@
             <p class="fine-print engine-status" id="engineStatus" role="status"><span class="engine-dot" aria-hidden="true"></span> <span data-i18n="engineStatus">Loading calculation engine…</span></p>
 
           </form>
-          <p class="privacy-line" data-i18n="privacy">Your birth information stays on your device. Saved profiles are stored locally in your browser. Calculations run on your device — your birth details are never uploaded.</p>
+          <p class="privacy-line" data-i18n="privacy">Your birth information stays on your device. Saved profiles are stored locally in your browser. Calculations run on your device. The optional cloud cross-check in Advanced settings is off by default — nothing is sent anywhere unless you switch it on; if you do, your birth date, time and coordinates go to the verification API for that one check and are never stored.</p>
         </div>
 
         <!-- SIGNATURE CELESTIAL ORRERY -->
@@ -382,7 +386,7 @@
       <section id="result" class="result-section" aria-live="polite" tabindex="-1" hidden>
         <div class="source-banner" id="sampleBanner">
           <span class="badge-pill" id="sourceBadge">On-device engine</span>
-          <span id="sourceNote">This chart was calculated live in your browser by the Swiss Ephemeris engine. Nothing was sent to a server.</span>
+          <span id="sourceNote">This chart was calculated live in your browser by the Swiss Ephemeris engine.</span>
           <span id="auditNote" class="note-text"></span>
         </div>
 
@@ -1746,7 +1750,7 @@
 
       <!-- F3 trust strip: the privacy-first positioning pages. -->
       <section class="trust-strip" aria-label="Why KundliVed is different">
-        <p><strong>Private by construction:</strong> your birth details never leave this device —
+        <p><strong>Private by construction:</strong> your birth details stay on this device —
         <a href="/private-kundli/">how that works</a> · <a href="/free-kundli-no-signup/">Free kundli, no sign-up</a> ·
         <a href="/kundli-without-ads/">No ads, ever</a> · <a href="/kundli-alternative/">An alternative that shows its working</a></p>
       </section>
@@ -1779,7 +1783,12 @@
       var drawer = document.getElementById("siteDrawer");
       var backdrop = document.getElementById("drawerBackdrop");
       var btn = document.getElementById("drawerBtn");
-      var modal = document.getElementById("profilesModal");
+      // profilesModal is parsed AFTER this script (it sits below the
+      // module tag), so it must be looked up lazily, inside the
+      // handlers — an eager getElementById here is always null and the
+      // fallback's Saved-modal wiring would silently never work
+      // (audit round, Dec 2026). The same applies to its close button.
+      var modal = function () { return document.getElementById("profilesModal"); };
       function openDrawer() { if (drawer) drawer.hidden = false; if (backdrop) backdrop.hidden = false; if (btn) btn.setAttribute("aria-expanded", "true"); }
       function closeDrawer() { if (drawer) drawer.hidden = true; if (backdrop) backdrop.hidden = true; if (btn) btn.setAttribute("aria-expanded", "false"); }
       if (btn) btn.addEventListener("click", function () { if (window.__kvShellLive) return; if (drawer && drawer.hidden) openDrawer(); else closeDrawer(); });
@@ -1788,12 +1797,16 @@
       if (backdrop) backdrop.addEventListener("click", function () { if (!window.__kvShellLive) closeDrawer(); });
       if (drawer) drawer.querySelectorAll("[data-view]").forEach(function (a) { a.addEventListener("click", function () { if (!window.__kvShellLive) closeDrawer(); }); });
       var saved = document.getElementById("savedPillBtn");
-      if (saved) saved.addEventListener("click", function () { if (!window.__kvShellLive && modal) modal.hidden = false; });
+      if (saved) saved.addEventListener("click", function () { var m = modal(); if (!window.__kvShellLive && m) m.hidden = false; });
       var drawerSaved = document.getElementById("drawerSavedBtn");
-      if (drawerSaved) drawerSaved.addEventListener("click", function () { if (!window.__kvShellLive) { closeDrawer(); if (modal) modal.hidden = false; } });
-      var modalClose = document.getElementById("profilesModalClose");
-      if (modalClose) modalClose.addEventListener("click", function () { if (!window.__kvShellLive && modal) modal.hidden = true; });
-      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !window.__kvShellLive) { closeDrawer(); if (modal) modal.hidden = true; } });
+      if (drawerSaved) drawerSaved.addEventListener("click", function () { var m = modal(); if (!window.__kvShellLive) { closeDrawer(); if (m) m.hidden = false; } });
+      document.addEventListener("click", function (e) {
+        if (window.__kvShellLive) return;
+        if (e.target && e.target.id === "profilesModalClose") { var m = modal(); if (m) m.hidden = true; }
+        var m2 = modal();
+        if (m2 && e.target === m2) m2.hidden = true;
+      });
+      document.addEventListener("keydown", function (e) { var m = modal(); if (e.key === "Escape" && !window.__kvShellLive) { closeDrawer(); if (m) m.hidden = true; } });
     })();
   </script>
   <script type="module" src="js/app.js"></script>
@@ -1826,7 +1839,7 @@
                 <button class="btn-ghost" type="button" id="profileRenameBtn" data-i18n="profRename">Rename</button>
                 <button class="btn-ghost" type="button" id="profileDeleteBtn" data-i18n="profDelete">Delete</button>
               </div>
-              <p class="note-text" data-i18n="profNote">Profiles are stored only in this browser, on this device. They are never sent to any server — saving, switching or deleting a profile makes no network request.</p>
+              <p class="note-text" data-i18n="profNote">Profiles are stored only in this browser, on this device. The list itself is never uploaded, and saving or deleting a profile makes no network request.</p>
               <p class="note-text" id="profileStatus" role="status"></p>
             </div>
 

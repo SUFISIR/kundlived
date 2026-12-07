@@ -24,11 +24,11 @@ is distribution of the program. Under GPL-3.0 that means, in plain terms:
   KundliVed's route to meeting this is its public GitHub repository,
   which will contain the engine files together with their source, with
   the site's footer linking to that source (see §2 for the exact footer
-  wording). *Status note (2026-12-06): the GitHub repo is not created
-  yet — it is an owner account step in the project README — so this
-  duty is planned-for, not yet discharged. The site should not be
-  treated as licence-complete for public distribution until the repo is
-  public and the footer link is live.*
+  wording). *Status note (updated 2026-12-07): the GitHub repository
+  is public (https://github.com/SUFISIR/kundlived, created 2026-12-06)
+  and the live site's footer links to it, so this duty is discharged —
+  it stays discharged only while the repo remains public and the
+  footer link stays live and points at the code that is running.*
 - **The licence text must be included** with the distribution. It is:
   the full GPL-3.0 text ships in the repo at
   `site/lib/swisseph/LICENSE`.
@@ -71,12 +71,11 @@ checked before relying on it.
   together.
 - AGPL-3.0 adds one duty beyond GPL-3.0 that matters for a website:
   people who use the software **over a network** must also be offered
-  its source. Once created, the public GitHub repository satisfies
+  its source. The public GitHub repository satisfies
   source-availability for **both** the AGPL-3.0 site code and the
   GPL-3.0 engine, as long as the footer link to the source stays live
-  and points at the code that is actually running. Until that repo
-  exists (see the status note in §1), this is the project's intended
-  and required route, not a completed step.
+  and points at the code that is actually running. (The repository is
+  public since 2026-12-06 — see the status note in §1.)
 - For consistency, every page footer (and the design) should use the
   same single sentence:
 

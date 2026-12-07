@@ -18,12 +18,19 @@ Full plan: `~/workspace/your_files/kundli-website-roadmap-all-in-one/kundli-webs
 - **TRANSPARENCY RULE:** every chart and PDF prints its ayanamsa + value,
   node convention, and engine + version. The big sites hide these; we print
   them on the chart itself.
-- **Hosting:** Cloudflare Pages; code on GitHub (repo creation is an owner
-  account step — not yet done).
-- **Compute route:** Route 1 Browser-WASM is primary (birth data never
-  leaves the visitor's device); Route 2 Python API behind Cloudflare is
-  the fallback if the WASM port fails the golden-chart gate.
-- **Privacy:** visitor birth data is never stored by default.
+- **Hosting:** Cloudflare Pages (live at https://kundlived.pages.dev,
+  auto-deploys on every push to `main`); code on GitHub —
+  https://github.com/SUFISIR/kundlived (public).
+- **Compute route:** Browser-WASM is the primary and default route —
+  charts are calculated on the visitor's own device. The Python API
+  (Render) is NOT a fallback: it is an optional, strictly opt-in cloud
+  cross-check (Advanced settings, default OFF) that recomputes the same
+  chart server-side and only flags disagreement; the on-device result
+  is always the one shown.
+- **Privacy:** visitor birth data is never stored anywhere. It is sent
+  nowhere either, unless the visitor switches the cross-check on —
+  then the birth date, time and coordinates go to the verification API
+  for that one check, and the API stores nothing.
 - **Hard exclusion:** NO death / longevity predictions anywhere, ever.
 - **Accuracy basis (verified 2026-12-06):** our PyJHora numbers match
   Prokerala, AstroSage and GrahAI within 0.01–0.05°; a 5-engine benchmark
@@ -47,7 +54,7 @@ Full plan: `~/workspace/your_files/kundli-website-roadmap-all-in-one/kundli-webs
 - `engine-test/` — compute-route experiments (WASM feasibility spike)
 - `qa/` — golden-chart QA pack: `golden-chart.json` (frozen reference
   values), `check_golden_chart.py` (runnable check), `RESULTS.md`
-- `site/` — the website itself (Phase 1; placeholder for now)
+- `site/` — the website itself (the full production site, deployed as-is)
 
 ## Reference data
 
@@ -58,10 +65,10 @@ Full plan: `~/workspace/your_files/kundli-website-roadmap-all-in-one/kundli-webs
 ## Status (2026-12-06, after the owner's "Do all now")
 
 - GitHub repo: **https://github.com/SUFISIR/kundlived** (public, pushed).
-- Cloudflare Pages project `kundlived` exists; the Git connection needs
-  one owner dashboard step (install the Cloudflare Pages GitHub App) —
-  exact clicks in `DEPLOY.md`. Until then the site is deploy-ready but
-  not yet serving.
+- Cloudflare Pages project `kundlived` is connected to the repo and
+  LIVE at https://kundlived.pages.dev — every push to `main` deploys
+  automatically (the `verify` workflow must be green; see `DEPLOY.md`
+  for the current deployment picture).
 - Phases 0–5 complete (gates: 21/21, 58/58, 70/70, plus 57 Phase 3/5/6
   checks and 26 headless-browser checks). See `FINAL-REPORT.md`.
 
@@ -99,7 +106,9 @@ Full plan: `~/workspace/your_files/kundli-website-roadmap-all-in-one/kundli-webs
   Open-Meteo geocoding appended to the built-in city list; badges for
   combust (with Sun distance), graha yuddha and vargottama; chart
   switcher D1 | D9 | Moon | Sun; SAV Bindus overlay; dasha progress
-  bar. `KUNDLI_API_URL` in `site/js/app.js` stays empty until the
-  owner creates the Render service and supplies its URL.
+  bar. `KUNDLI_API_URL` in `site/js/app.js` points at the live Render
+  service (https://kundlived-api.onrender.com); since the Dec 2026
+  audit round the cross-check it powers is strictly opt-in (default
+  OFF — see the Privacy bullet above).
 - Left out (judgment rule): Muhurta (could not be verified) — see
   FINAL-REPORT.md "Left out — and why".

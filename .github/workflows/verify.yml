@@ -103,3 +103,28 @@ jobs:
       - name: Browser e2e (CDP harness)
         working-directory: site
         run: node tests/e2e-tabs.mjs
+
+  # Backend verification (audit round): the FastAPI service gets its own
+  # job — install api/requirements.txt, boot the app, wait for /health,
+  # then run api/verify_api.py (golden chart + Milan pairs + the 422 /
+  # 413 / 429 hardening checks). A fresh server matters: the rate-limit
+  # burst check assumes a clean per-IP window.
+  verify-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install API dependencies
+        run: pip install -r api/requirements.txt
+
+      - name: Boot the API and run api/verify_api.py
+        run: |
+          set -e
+          uvicorn api.main:app --port 8937 --no-access-log &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8937/health > /dev/null && break || sleep 1; done
+          curl -fsS http://127.0.0.1:8937/health
+          python3 api/verify_api.py http://127.0.0.1:8937

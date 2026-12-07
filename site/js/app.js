@@ -2193,7 +2193,7 @@ function renderAll(chart) {
   $("folioTitle").textContent = meta.name ? `${tx("Birth Chart", "जन्म कुंडली", "जन्म कुंडली", "பிறப்பு ஜாதகம்")} — ${meta.name}` : (tx("Birth Chart", "जन्म कुंडली", "जन्म कुंडली", "பிறப்பு ஜாதகம்"));
   $("folioMeta").textContent = `${meta.dateStr} · ${meta.timeStr} · ${meta.placeStr} (${meta.lat.toFixed(4)}°, ${meta.lon.toFixed(4)}° · ${fmtTz(meta.tz)})`;
   $("sourceBadge").textContent = tx("On-device engine", "डिवाइस पर ही गणना", "डिव्हाइसवरच गणना", "சாதனத்திலேயே கணக்கீடு");
-  $("sourceNote").textContent = tx("This chart was calculated live in your browser by the Swiss Ephemeris engine (swisseph-wasm). Nothing was sent to a server.", "यह कुंडली आपके ब्राउज़र में ही Swiss Ephemeris इंजन (swisseph-wasm) से लाइव गणना की गई। सर्वर पर कुछ नहीं भेजा गया।", "ही कुंडली तुमच्या ब्राउझरमध्येच Swiss Ephemeris इंजिनने (swisseph-wasm) थेट गणली गेली. सर्व्हरवर काहीही पाठवले गेले नाही.", "இந்த ஜாதகம் உங்கள் உலாவியிலேயே Swiss Ephemeris எஞ்சினால் (swisseph-wasm) நேரடியாகக் கணக்கிடப்பட்டது. சர்வருக்கு எதுவும் அனுப்பப்படவில்லை.");
+  $("sourceNote").textContent = tx("This chart was calculated live in your browser by the Swiss Ephemeris engine (swisseph-wasm).", "यह कुंडली आपके ब्राउज़र में ही Swiss Ephemeris इंजन (swisseph-wasm) से लाइव गणना की गई।", "ही कुंडली तुमच्या ब्राउझरमध्येच Swiss Ephemeris इंजिनने (swisseph-wasm) थेट गणली गेली.", "இந்த ஜாதகம் உங்கள் உலாவியிலேயே Swiss Ephemeris எஞ்சினால் (swisseph-wasm) நேரடியாகக் கணக்கிடப்பட்டது.");
   const moon = chart.grahas.find((g) => g.name === "Moon");
   const lagBd = Math.min(chart.lagna.degree, 30 - chart.lagna.degree);
   $("statLagna").innerHTML = `${signName(chart.lagna.sign)} ${fmtDMS(chart.lagna.degree)}${lagBd < 1 ? ' <em class="warn-dot" title="Lagna within 1° of a sign boundary (Sandhi)">!</em>' : ""}`;
@@ -2252,13 +2252,41 @@ function renderAll(chart) {
   pendingResultScroll = true;
 }
 
+// Cloud cross-check consent (audit round, Dec 2026): strictly OPT-IN.
+// The toggle lives in Advanced settings (#cloudCheckToggle) and
+// defaults OFF; the choice persists on this device only. While off,
+// cloudCrossCheck returns before any fetch — no birth date, time or
+// coordinates ever leave the device, and every privacy statement on
+// the site is written to be literally true in both modes.
+const CLOUD_CHECK_KEY = "kv-cloud-check";
+const cloudCheckEnabled = () => { try { return localStorage.getItem(CLOUD_CHECK_KEY) === "1"; } catch { return false; } };
+{
+  const t = $("cloudCheckToggle");
+  if (t) {
+    t.checked = cloudCheckEnabled();
+    t.addEventListener("change", () => {
+      try { localStorage.setItem(CLOUD_CHECK_KEY, t.checked ? "1" : "0"); } catch { /* private mode: session-only choice */ }
+      if (lastInput) cloudCrossCheck(lastInput);
+    });
+  }
+}
+
 // Cloud cross-check (async, background; never blocks the on-device result).
 // Three audit states per the upgrade spec: matched / unavailable-or-sleeping
-// (not an error) / real delta flagged. Tolerance: 0.01 deg (hard number).
+// (not an error) / real delta flagged — plus the opt-out state above.
+// Tolerance: 0.01 deg (hard number).
 let crossCheckCtl = null; // aborts the previous in-flight cloud check
-let lastAudit = null; // { result, configured } — repainted on language toggle
+let lastAudit = null; // { result, configured, userOff } — repainted on language toggle
 async function cloudCrossCheck(input) {
   const note = $("auditNote");
+  if (!cloudCheckEnabled()) {
+    if (crossCheckCtl) crossCheckCtl.abort();
+    lastAudit = { result: null, configured: true, userOff: true };
+    const n = auditNoteText(null, true, lang, true);
+    note.textContent = " " + n.text;
+    note.style.color = "";
+    return;
+  }
   if (!KUNDLI_API_URL) {
     lastAudit = { result: null, configured: false };
     const n = auditNoteText(null, false, lang);
@@ -3327,7 +3355,7 @@ $("privacyDetail").innerHTML = `
     <li><strong>Historical timezones:</strong> when you pick a place from the list (or from web suggestions), KundliVed derives the UTC offset for your exact birth date from the place's IANA timezone in the standard tz database — daylight-saving changes and historical rules are included, for example India's wartime UTC+6:30 periods in 1941–45 and the 1942–45 changes elsewhere. Only when you type coordinates and a timezone entirely by hand does the fixed offset you selected apply; for births before modern timezone rules (roughly before 1906), even the database works from local mean time conventions, so very old births carry that much extra uncertainty — the offset used is always printed on the chart.</li>
     <li><strong>Place list:</strong> the built-in list covers major Indian cities and towns plus a few international ones; any other place can be entered by coordinates.</li>
     <li><strong>Interpretation:</strong> this site calculates charts and shows classical significations. It does not predict death or lifespan, and it does not guarantee outcomes in health, legal or money matters. No honest calculator can.</li>
-    <li><strong>Visit counting:</strong> this site uses Cloudflare Web Analytics for aggregate visit counts only — no cookies, no personal data, and nothing that identifies a visitor. Your birth details are still never sent to or stored by anyone. / विज़िट गिनती: यह साइट केवल कुल विज़िट संख्या के लिए Cloudflare Web Analytics का उपयोग करती है — कोई कुकी नहीं, कोई व्यक्तिगत डेटा नहीं, और कुछ भी ऐसा नहीं जो किसी विज़िटर की पहचान करे। आपकी जन्म-जानकारी फिर भी कभी किसी को भेजी या रखी नहीं जाती।</li>
+    <li><strong>Visit counting:</strong> this site uses Cloudflare Web Analytics for aggregate visit counts only — no cookies, no personal data, and nothing that identifies a visitor. Your birth details are never stored by anyone, and they are sent nowhere unless you switch on the optional cloud cross-check in Advanced settings (off by default). / विज़िट गिनती: यह साइट केवल कुल विज़िट संख्या के लिए Cloudflare Web Analytics का उपयोग करती है — कोई कुकी नहीं, कोई व्यक्तिगत डेटा नहीं, और कुछ भी ऐसा नहीं जो किसी विज़िटर की पहचान करे। आपकी जन्म-जानकारी कभी किसी के पास रखी नहीं जाती, और कहीं भेजी भी नहीं जाती — जब तक आप उन्नत सेटिंग में वैकल्पिक क्लाउड क्रॉस-चेक चालू न करें (डिफ़ॉल्ट रूप से बंद)।</li>
   </ul>`;
 $("methodDetail").innerHTML += `
   <h3>Classical references</h3>
@@ -3387,7 +3415,7 @@ function applyLang() {
     renderAll(lastChart);
     setResultTab(tab);
     if (lastAudit) {
-      const n = auditNoteText(lastAudit.result, lastAudit.configured, lang);
+      const n = auditNoteText(lastAudit.result, lastAudit.configured, lang, !!lastAudit.userOff);
       const note = $("auditNote");
       note.textContent = " " + n.text;
       note.style.color = n.state === "delta" ? "var(--sindoor)" : n.state === "matched" ? "var(--emerald)" : "";
@@ -3538,23 +3566,12 @@ document.querySelectorAll("[data-view]").forEach((a) => {
     document.addEventListener("click", (e) => { if (!menu.hidden && !menu.contains(e.target)) close(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
     menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => close()));
-    menu.querySelectorAll("[data-goto]").forEach((a) => {
-      a.addEventListener("click", (e) => {
-        e.preventDefault();
-        const [view, target] = a.dataset.goto.split(":");
-        if (target?.startsWith("sec-")) {
-          if (currentView !== "method") setView("method", { scroll: false, updateHash: false });
-          openAccSection(target);
-          return;
-        }
-        if (view && view !== currentView) setView(view, { scroll: false });
-        const el = target ? document.getElementById(target) : null;
-        requestAnimationFrame(() => {
-          if (el && !el.hidden && el.offsetParent !== null) el.scrollIntoView({ behavior: "smooth", block: "start" });
-          else document.querySelector("main")?.scrollIntoView({ behavior: "smooth", block: "start" });
-        });
-      });
-    });
+    // NOTE (audit round): the [data-goto] deep-link binding used to sit
+    // here, querying this export menu — but the 11 data-goto links live
+    // in the drawer's .tools-index, NOT in #exportMenu, so it matched
+    // zero elements and the deep links were dead (hash changed, drawer
+    // stayed open, no scroll/section). The binding now lives in the
+    // drawer block below, where closeDrawer exists.
   }
 }
 window.addEventListener("hashchange", () => {
@@ -3884,6 +3901,27 @@ function showToast(msg, ms = 2600) {
   $("drawerCloseBtn")?.addEventListener("click", closeDrawer);
   backdrop?.addEventListener("click", closeDrawer);
   drawer?.querySelectorAll("[data-view]").forEach((a) => a.addEventListener("click", closeDrawer));
+  // Tools-index deep links (audit round): bind [data-goto] where the
+  // links actually live — inside #siteDrawer — and close the drawer
+  // before switching views / opening a Method section / scrolling.
+  drawer?.querySelectorAll("[data-goto]").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeDrawer();
+      const [view, target] = a.dataset.goto.split(":");
+      if (target?.startsWith("sec-")) {
+        if (currentView !== "method") setView("method", { scroll: false, updateHash: false });
+        openAccSection(target);
+        return;
+      }
+      if (view && view !== currentView) setView(view, { scroll: false });
+      const el = target ? document.getElementById(target) : null;
+      requestAnimationFrame(() => {
+        if (el && !el.hidden && el.offsetParent !== null) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        else document.querySelector("main")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  });
 
   const modal = $("profilesModal");
   const openProfiles = () => { if (modal) modal.hidden = false; };

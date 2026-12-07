@@ -13,7 +13,7 @@
  *    India) cross-checked against the PyJHora venv's Swiss Ephemeris
  *    (tests/pyjhora_ref.py): all positions within 0.05°.
  */
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -21,7 +21,14 @@ import { createKundliEngine, SIGNS } from "../js/kundli.js";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const GOLDEN = JSON.parse(readFileSync(join(HERE, "../../qa/golden-chart.json"), "utf8"));
-const VENV_PY = "/home/hatch/workspace/research_notes/kundli-github-upgrade-20261206/venv/bin/python";
+// Python for the pyswisseph oracle (tests/pyjhora_ref.py): $PYTHON
+// wins; the owner's research venv is used when it exists (local runs
+// and CI, which provisions that exact path); otherwise plain python3
+// (audit round — the hardcoded path made the suite owner-machine-only).
+const VENV_PY = process.env.PYTHON
+  || (existsSync("/home/hatch/workspace/research_notes/kundli-github-upgrade-20261206/venv/bin/python")
+    ? "/home/hatch/workspace/research_notes/kundli-github-upgrade-20261206/venv/bin/python"
+    : "python3");
 
 const results = [];
 function check(item, ok, detail = "") {

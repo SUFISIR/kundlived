@@ -909,7 +909,7 @@ const CORE_ROUTES = [
       { q: "Which ayanamsa does KundliVed use?", a: "Lahiri (Chitrapaksha) by default — the value is printed on every chart to the arc-second. Raman, KP (Krishnamurti) and True Chitra can be selected in the calculator, and the chart reprints its receipt with the new value." },
       { q: "What is the Sandhi (sign-boundary) warning?", a: "A graha or Lagna within 1° of a sign edge is flagged as Sandhi, with the exact birth-time margin shown: the ±30-minute sensitivity slider shows whether a small time change would move it across the edge. KundliVed's own reference chart is a live example — the Moon sits minutes from the Virgo–Libra boundary at the recorded birth time, and both frames are shown rather than one being hidden." },
       { q: "How accurate are the calculations?", a: "A 103-chart golden benchmark (polar, eclipse, DST-gap, LMT and historical births) agrees with the reference implementation within 0.02° on every case — the largest per-chart difference measured is 0.0051°. An independent Skyfield + JPL DE440 ladder agrees within about 0.001° for the modern era; the one documented divergence is the pre-1945 Moon, where the site's DE431 ephemeris differs from DE440 by up to ~25 arc-seconds in 1900 — published on the Accuracy page, not hidden." },
-      { q: "Is my birth data stored?", a: "No. Charts are calculated in your browser with the Swiss Ephemeris (WebAssembly). Birth data is never sent to or stored on a server; saved profiles live only in your browser's local storage, on your device." },
+      { q: "Is my birth data stored?", a: "No. Charts are calculated in your browser with the Swiss Ephemeris (WebAssembly), and nothing is stored on any server; saved profiles live only in your browser's local storage, on your device. The calculator also offers an optional cloud cross-check (Advanced settings, off by default): only if you switch it on are your birth date, time and coordinates sent to the verification API for that one check, and the API stores nothing." },
       { q: "Why do other sites show different degrees?", a: "Usually a different convention, not an error: the ayanamsa variant (Lahiri, Raman, KP and True Chitra differ by up to about a degree), mean vs true Rahu–Ketu (up to about 1.5°), or the sunrise convention behind daily timings. KundliVed prints its conventions on every chart so the comparison is always visible." },
     ],
   },
@@ -1746,7 +1746,7 @@ seoPage("hi/index.html", {
       { q: "Do I need to create an account or give an email?", a: "No. There is no account system, no email field and no sign-up anywhere on KundliVed. The calculator opens and computes; that is the whole transaction." },
       { q: "If there is no account, where does my chart live?", a: "In your browser, on your device. Charts are computed locally by the Swiss Ephemeris (WebAssembly); profiles you choose to save are kept in your browser's local storage, never on a server." },
       { q: "Is the no-sign-up kundli a reduced version?", a: "No — it is the full calculator: all sixteen vargas, seven dasha systems, Shadbala, Ashtakavarga, KP sub-lords, matching, daily panchanga and the Deep Sky engines, with the Chart Receipt printed on the result." },
-      { q: "How can I check that nothing is uploaded?", a: "Open your browser's developer tools, go to the Network tab, and generate a chart: the only requests are the site's own static files (the engine and its data). No request carries your birth details anywhere. The Privacy page walks through this check step by step." },
+      { q: "How can I check that nothing is uploaded?", a: "Open your browser's developer tools, go to the Network tab, and generate a chart: with the optional cloud cross-check left off (the default), the only requests are the site's own static files (the engine and its data) and no request carries your birth details anywhere. The Privacy page walks through this check step by step." },
     ];
     seoPage("free-kundli-no-signup/index.html", {
       title: "Free Kundli, No Sign-Up — Full Chart in Your Browser",
@@ -1805,7 +1805,7 @@ seoPage("hi/index.html", {
     <h2>The principles</h2>
     <ul class="tight">
       <li><strong>Every setting printed.</strong> Each chart carries its ayanamsa and value, node convention, house system and engine — plus a Chart Receipt with the Julian Day and the timezone actually applied.</li>
-      <li><strong>Nothing stored.</strong> Calculation happens in your browser (Swiss Ephemeris, WebAssembly). Birth data is never sent to or kept on a server; saved profiles live only in your browser, on your device.</li>
+      <li><strong>Nothing stored.</strong> Calculation happens in your browser (Swiss Ephemeris, WebAssembly). Birth data is never kept on a server, and it is sent nowhere unless you switch on the optional cloud cross-check in Advanced settings (off by default) — that check sends the birth date, time and coordinates to the verification API once, and the API stores nothing; saved profiles live only in your browser, on your device.</li>
       <li><strong>Open source.</strong> The site is published under the AGPL-3.0 licence in <a href="${GH}">the KundliVed repository on GitHub</a>; the calculation engine is the Swiss Ephemeris (GPL-3.0).</li>
       <li><strong>Verified in public.</strong> A 103-chart golden benchmark, an independent Skyfield/JPL DE440 oracle ladder, and a public corrections log — see the <a href="/method/">Method page</a> and the <a href="/guides/accuracy">accuracy guide</a>.</li>
       <li><strong>No invented authority.</strong> Traditional readings are labelled as the tradition's; the site makes no predictions about death, health or legal outcomes, and sells nothing — no gemstones, no remedies, no premium tier.</li>
@@ -1824,13 +1824,22 @@ seoPage("hi/index.html", {
     <p class="kicker">Privacy</p>
     <h1>Privacy — what KundliVed does with your data</h1>
     <p><strong>The short version:</strong> your birth details are calculated on your own
-    device and are never sent to, or stored on, a server. There are no accounts, no cookies
+    device and are never stored on a server — and they are sent nowhere either, unless you
+    switch on the optional cloud cross-check described below. There are no accounts, no cookies
     set by KundliVed, no advertising and no cross-site tracking.</p>
     <h2>How calculation works</h2>
     <p>The Swiss Ephemeris runs as WebAssembly inside your browser. When you enter a birth
     date, time and place, the arithmetic happens on your phone or computer; the numbers never
     travel. If you save a profile, it is stored in your browser's local storage — on your
     device, under your control, removable by clearing site data.</p>
+    <h2>The one exception — only if you switch it on</h2>
+    <p>Advanced settings in the calculator carry an optional <strong>cloud cross-check</strong>:
+    it recomputes the same chart with an independent server copy of the ephemeris and flags
+    any disagreement. It is <strong>off by default</strong>. Only if you switch it on does the
+    calculator send your birth date, time and coordinates to the KundliVed verification API
+    for that one check. The API is stateless: it stores nothing, keeps no logs of request
+    bodies, and its answer is used only to compare numbers — the chart you see is always the
+    one calculated on your device.</p>
     <h2>Sharing links</h2>
     <p>If you use the app's Share Link button, the link it creates carries the chart details
     in the part of the URL after the # sign. Fragments after # are not sent to web servers —
@@ -1844,8 +1853,11 @@ seoPage("hi/index.html", {
     <h2>How to verify this yourself</h2>
     <p>Open your browser's developer tools (in Chrome: menu → More tools → Developer tools),
     select the <strong>Network</strong> tab, then generate a chart. You will see requests for
-    the site's own static files — the engine, its data files, the styles — and nothing
-    carrying your birth details anywhere. The claim on this page is checkable in two minutes,
+    the site's own static files — the engine, its data files, the styles — and, with the
+    cloud cross-check left off (the default), nothing carrying your birth details anywhere.
+    If you switch the cross-check on, you will see exactly one request to the verification
+    API carrying the birth date, time and coordinates — that visibility is the point of
+    making it a toggle. The claim on this page is checkable in two minutes,
     and we would rather you checked it than believed it.</p>
     <p>Questions: the <a href="/contact/">Contact page</a>. Wrong number in a chart? The
     <a href="${REPORT_URL}">report channel</a> is public.</p>`,
@@ -1886,12 +1898,12 @@ seoPage("hi/index.html", {
     <p>KundliVed is a free, open-source Vedic astrology calculator that runs entirely in the
     browser. Every chart prints its own settings — ayanamsa value, node convention, house
     system, engine — and a Chart Receipt, and the engine's accuracy is fenced by a published
-    103-chart benchmark and an independent Skyfield/JPL DE440 cross-check. Birth data is never
-    stored or sent to a server. There are no accounts, no ads and no premium tier.</p>
+    103-chart benchmark and an independent Skyfield/JPL DE440 cross-check. Birth data is never stored on a server, and it is sent
+    nowhere unless the visitor switches on the optional cloud cross-check (off by default). There are no accounts, no ads and no premium tier.</p>
     <h2>Paste-ready blurb</h2>
     <div class="card"><p>KundliVed (kundlived.pages.dev) is a free Vedic birth-chart
     calculator with an unusual promise: every number shows its working. Charts are computed
-    in your browser with the Swiss Ephemeris — nothing is uploaded, there is no sign-up, and
+    in your browser with the Swiss Ephemeris — the calculation itself uploads nothing, there is no sign-up, and
     each result prints a “Chart Receipt” (ayanamsa, conventions, engine versions) so anyone
     can audit it. It covers the full classical toolkit — 16 varga charts, seven dasha
     systems, Shadbala, KP sub-lords, kundli matching, daily panchanga and a muhurta scanner —
@@ -2197,8 +2209,10 @@ seoPage("hi/index.html", {
       <li>Open KundliVed, then open your browser's developer tools and its <strong>Network</strong>
       tab (on desktop Chrome/Edge/Firefox: F12, then “Network”).</li>
       <li>Generate a kundli. Watch the network list: the page loads its code and ephemeris files
-      once, and <strong>no request carries your birth date, time or place anywhere</strong> — the
-      calculation happens in the page, in a Web Worker, on your device.</li>
+      once, and — with the optional cloud cross-check left off (the default) — <strong>no request carries your birth date, time or place anywhere</strong>: the
+      calculation happens in the page, in a Web Worker, on your device. Switch the cross-check
+      on and you will see exactly one request to the verification API, carrying the birth
+      date, time and coordinates for that check.</li>
       <li>Disconnect from the internet and reload: after the first visit the calculator still
       works fully offline, because nothing about it needs a server.</li>
       <li>Read the code: the whole site is open source (AGPL-3.0) —
@@ -2206,7 +2220,7 @@ seoPage("hi/index.html", {
     </ul>`;
   const compareTable = `
     <table class="data"><thead><tr><th>Question</th><th>KundliVed</th></tr></thead><tbody>
-      <tr><td>What happens to my birth details?</td><td>They never leave your device. Calculations run in your browser; saved profiles live in your browser's local storage, on your device only.</td></tr>
+      <tr><td>What happens to my birth details?</td><td>They stay on your device. Calculations run in your browser; saved profiles live in your browser's local storage, on your device only. The single optional exception is the cloud cross-check in Advanced settings (off by default), which sends the birth date, time and coordinates to the verification API for one check and stores nothing.</td></tr>
       <tr><td>Ads?</td><td>None. No ad networks, no sponsored placements, nothing to sell you.</td></tr>
       <tr><td>Sign-up?</td><td>None. No accounts, no email address, no password — there is nothing to sign up to.</td></tr>
       <tr><td>Are the calculation settings shown?</td><td>Yes — every chart prints its ayanamsa and value, node convention, house system and engine (the Chart Receipt), and the Method page shows the working.</td></tr>
@@ -2215,14 +2229,14 @@ seoPage("hi/index.html", {
     </tbody></table>`;
   seoPage("free-kundli-no-signup/index.html", {
     title: "Free Kundli, No Sign-Up — Nothing Stored | KundliVed",
-    description: "A complete janma kundli with no sign-up, no email, no account — birth details never leave your device. Vargas, dashas, Shadbala and matching included.",
+    description: "A complete janma kundli with no sign-up, no email, no account — birth details stay on your device. Vargas, dashas, Shadbala and matching included.",
     path: "/free-kundli-no-signup",
     crumbs: [["Home", "/"], ["Free Kundli, No Sign-Up", "/free-kundli-no-signup/"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Free Kundli, No Sign-Up", url: SITE + "/free-kundli-no-signup/" }, faqLd([
       { q: "Do I really not need an account?", a: "Really. There is no account system on KundliVed at all — no email field, no password, nothing to verify. Open the page and calculate." },
-      { q: "Where do my birth details go?", a: "Nowhere. The Swiss Ephemeris runs as WebAssembly in your browser; your date, time and place are typed into a page that computes locally. Saved profiles are stored in your own browser, on your device." },
+      { q: "Where do my birth details go?", a: "Nowhere, by default. The Swiss Ephemeris runs as WebAssembly in your browser; your date, time and place are typed into a page that computes locally, and saved profiles are stored in your own browser, on your device. The one optional exception is the cloud cross-check in Advanced settings (off by default): only if you switch it on are the date, time and coordinates sent to the verification API for that check, and it stores nothing." },
       { q: "What do I get without signing up?", a: "Everything the site has: the full chart with vargas D1–D60, Vimshottari and other dashas, Shadbala, Ashtakavarga, yogas, Lal Kitab and KP views, matching, daily panchanga and PDF reports." },
-      { q: "Can I save my chart for later without an account?", a: "Yes — save it as a profile in your own browser (stored on your device only), print it, or download the full Janma Patrika report. Nothing is uploaded, so nothing needs an account to hold it." },
+      { q: "Can I save my chart for later without an account?", a: "Yes — save it as a profile in your own browser (stored on your device only), print it, or download the full Janma Patrika report. Your saved profile is uploaded nowhere, so nothing needs an account to hold it." },
     ])],
     related: [
       ["Private kundli — your data stays yours", "/private-kundli/", "Exactly what happens to your birth details, and how to verify it in your own browser."],
@@ -2235,7 +2249,7 @@ seoPage("hi/index.html", {
     <h1>Free kundli, no sign-up</h1>
     <p>Most kundli sites ask for an email before they show you a chart — or show the chart and
     keep the details. KundliVed asks for nothing: there is no account to create because there is
-    no server collecting anything. Type your birth details, and the Swiss Ephemeris — running as
+    no server storing anything. Type your birth details, and the Swiss Ephemeris — running as
     WebAssembly inside your own browser — computes the chart on the spot. Close the tab and the
     details are gone; save a profile and it is stored in your browser, on your device, nowhere
     else.</p>
@@ -2248,9 +2262,9 @@ seoPage("hi/index.html", {
     ${verifySection}
     <h2>Questions people ask</h2>
     <h3>Do I really not need an account?</h3><p>Really. There is no account system on KundliVed at all — no email field, no password, nothing to verify. Open the page and calculate.</p>
-    <h3>Where do my birth details go?</h3><p>Nowhere. The calculation runs in your browser; saved profiles are stored in your own browser, on your device.</p>
+    <h3>Where do my birth details go?</h3><p>Nowhere, by default. The calculation runs in your browser; saved profiles are stored in your own browser, on your device. The one optional exception is the cloud cross-check in Advanced settings (off by default), which sends the date, time and coordinates to the verification API for that check only, and stores nothing.</p>
     <h3>What do I get without signing up?</h3><p>Everything the site has — full chart, vargas, dashas, Shadbala, matching, daily panchanga and reports.</p>
-    <h3>Can I save my chart for later without an account?</h3><p>Yes — save a profile in your own browser (on your device only), print the chart, or download the full report. Nothing is uploaded, so nothing needs an account to hold it.</p>
+    <h3>Can I save my chart for later without an account?</h3><p>Yes — save a profile in your own browser (on your device only), print the chart, or download the full report. Your saved profile is uploaded nowhere, so nothing needs an account to hold it.</p>
     <p><a class="cta" href="/">Make your free kundli — no sign-up</a></p>`,
   });
   seoPage("kundli-without-ads/index.html", {
@@ -2284,21 +2298,22 @@ seoPage("hi/index.html", {
     (AGPL-3.0).</p>
     <p>One honest line, because “ad-free” claims deserve it: the site counts its own visits
     with cookieless aggregate analytics — totals, not people. No cookies, no tracking, no ads.
-    Your birth details are not part of even that: they are calculated on your device and never
-    transmitted.</p>
+    Your birth details are not part of even that: they are calculated on your device and, by
+    default, never transmitted — the optional cloud cross-check in Advanced settings is the
+    one exception, and it stays off unless you switch it on.</p>
     <h2>Questions people ask</h2>
     <h3>Are there really no ads anywhere on KundliVed?</h3><p>None — no ad scripts, banners, popups or sponsored placements, and nothing for sale: no gemstones, no paid reports, no premium tier.</p>
     <h3>How does the site run without ads?</h3><p>It is a static site with an open-source engine; serving static files is cheap, and the project has no revenue target to feed.</p>
-    <h3>Is anything tracked instead?</h3><p>Only cookieless aggregate visit counts. No cookies, no tracking pixels, no advertising identifiers — and birth details never leave your device.</p>
+    <h3>Is anything tracked instead?</h3><p>Only cookieless aggregate visit counts. No cookies, no tracking pixels, no advertising identifiers — and birth details stay on your device.</p>
     <p><a class="cta" href="/">Open the ad-free kundli calculator</a></p>`,
   });
   seoPage("private-kundli/index.html", {
-    title: "Private Kundli — Your Birth Details Never Leave You",
+    title: "Private Kundli — Calculated on Your Device",
     description: "A private kundli calculator by construction: the ephemeris runs in your browser, profiles stay in your browser — verify it in the Network tab.",
     path: "/private-kundli",
     crumbs: [["Home", "/"], ["Private Kundli", "/private-kundli/"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Private Kundli", url: SITE + "/private-kundli/" }, faqLd([
-      { q: "What makes KundliVed private by construction, not just by promise?", a: "The calculator is a static page plus a WebAssembly ephemeris. There is no server endpoint that receives birth data — the architecture has nowhere to send it. Promises can be broken quietly; a missing server cannot receive anything at all." },
+      { q: "What makes KundliVed private by construction, not just by promise?", a: "The calculator is a static page plus a WebAssembly ephemeris: computing needs no server at all, and by default nothing is sent anywhere. The one optional exception is the cloud cross-check (off by default) — a single verification endpoint the calculator speaks to only when you switch the check on, which stores nothing. Promises can be broken quietly; a check that is off by default, and visible in the Network tab when on, cannot run quietly." },
       { q: "Are saved profiles private too?", a: "Yes. Profiles are stored in your browser's local storage on your own device, under your control, and are deleted when you delete them or clear the browser's data. They are never synced or backed up anywhere by KundliVed." },
       { q: "What about share links?", a: "The share pages carry only two sign names (Lagna sign and Moon sign) — never a date, time, place or name. The chart link the app copies for your own use keeps its data in the link fragment, which browsers never send to a server." },
     ])],
@@ -2314,18 +2329,19 @@ seoPage("hi/index.html", {
     birth, the raw material of identity documents. Most calculators ask you to hand it to a
     server and trust a policy page. KundliVed is built the other way — the ephemeris is a
     WebAssembly file your browser downloads once, like an image, and every calculation runs
-    locally, in a worker on your device. There is no KundliVed server waiting to receive birth
-    details; the architecture has no inbox for them.</p>
+    locally, in a worker on your device. No KundliVed server receives birth
+    details by default; the architecture's only inbox is a single optional cross-check
+    endpoint, and the calculator speaks to it only if you switch that check on.</p>
     <p>What stays on your device: the details you type, the charts you generate, and any
     profiles you save (in your browser's local storage, deletable by you at any time). What
     the site itself sees: cookieless aggregate visit counts — that someone visited, never who,
     and never what they calculated. No cookies, no tracking, no ads.</p>
     ${verifySection}
     <h2>Questions people ask</h2>
-    <h3>Private by construction — what does that mean?</h3><p>There is no server endpoint that receives birth data. The calculator is a static page plus a WebAssembly ephemeris; the missing server cannot receive anything at all.</p>
+    <h3>Private by construction — what does that mean?</h3><p>Computing needs no server endpoint at all. The calculator is a static page plus a WebAssembly ephemeris; the one optional verification endpoint is used only if you switch the cloud cross-check on (it is off by default), and it stores nothing.</p>
     <h3>Are saved profiles private too?</h3><p>Yes — they live in your browser's local storage on your device, never synced, and deleting them is final.</p>
     <h3>What about share links?</h3><p>Share pages carry only two sign names — Lagna sign and Moon sign. No date, time, place or name is ever in a shared link.</p>
-    <p><a class="cta" href="/">Make a private kundli — nothing leaves your device</a></p>`,
+    <p><a class="cta" href="/">Make a private kundli — calculated on your device</a></p>`,
   });
   seoPage("kundli-alternative/index.html", {
     title: "A Kundli Alternative That Shows Its Working | KundliVed",

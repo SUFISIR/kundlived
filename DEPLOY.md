@@ -1,66 +1,63 @@
 # KundliVed — Deployment status & owner steps
 
-**Status (2026-12-06):**
+**Status (2026-12-07, audit round):**
 - ✅ GitHub repo (public): https://github.com/SUFISIR/kundlived — full project pushed (site in `site/`, QA packs, docs).
-- ✅ Cloudflare Pages project **kundlived** created — address reserved: **kundlived.pages.dev**
-- ⏳ First deployment is waiting on ONE owner action (below). No code problem: the site itself is verified (Phase 1 gate 58/58).
-
-## Why an owner action is needed
-
-Connecting the Pages project to GitHub through the API fails with
-Cloudflare error 8000011 ("internal issue with your Cloudflare Pages Git
-installation") — the **Cloudflare Pages GitHub App is not installed** on
-the GitHub account SUFISIR. Only the account owner can install/authorise
-a GitHub App; no API token or connector can do it. Automated direct
-upload was also attempted and is not possible from here (the connector
-cannot read local files, and its OAuth grant cannot mint API tokens).
-
-## Option A — Connect Git (recommended; ~2 minutes, one time)
-
-After this, every `git push` to the repo deploys the site automatically.
-
-1. Open https://dash.cloudflare.com and log in (kumarrohtash0701@gmail.com).
-2. In the left menu, open **Workers & Pages**, then click the project **kundlived**.
-3. Open the **Settings** tab → **Builds & deployments** → **Connect to Git**
-   (or use the "Connect to Git" prompt on the project's Deployments page).
-4. Choose **GitHub** → **Install & Authorize** the Cloudflare Pages app on
-   the GitHub account **SUFISIR**, giving it access to the **kundlived** repository.
-5. Build settings: Production branch **main** · Build command **(leave empty)** ·
-   Build output directory **site**.
-6. Save. Cloudflare builds automatically; the site goes live at
-   **https://kundlived.pages.dev**.
-
-## Option B — Manual upload (works immediately, one-time)
-
-1. Download the repo from https://github.com/SUFISIR/kundlived (Code → Download ZIP) and unzip.
-2. https://dash.cloudflare.com → **Workers & Pages** → **kundlived** →
-   **Create deployment** → **Upload assets**.
-3. Drag in the **contents of the `site/` folder** (index.html, css, js, lib — not the folder itself).
-4. **Deploy**. Site is live at **https://kundlived.pages.dev**.
-   (Repeat this after future updates, or use Option A once and forget it.)
+- ✅ Cloudflare Pages project **kundlived** is connected to the repo and
+  LIVE at **https://kundlived.pages.dev** — every push to `main`
+  deploys automatically. Build settings: production branch `main`,
+  no build command, build output directory `site`.
+- ✅ CI: the `verify` workflow runs the full Node battery + e2e +
+  oracle ladder, plus a `verify-api` job that boots the FastAPI
+  service and runs `api/verify_api.py` (golden chart, Milan pairs and
+  the 422/413/429 hardening checks).
+- ✅ Response headers ship from `site/_headers`: `/js/*` and `/css/*`
+  are `no-cache` (unhashed filenames), immutable caching only for
+  `/lib/*`, `/icons/*`, `/*.wasm`; security headers (nosniff,
+  referrer policy, permissions policy, frame protection, CSP) apply
+  site-wide, with `/widget/embed/*` explicitly frameable.
+- ✅ The API backend is LIVE on Render at
+  **https://kundlived-api.onrender.com** and `KUNDLI_API_URL` in
+  `site/js/app.js` already points at it. Since the Dec 2026 audit
+  round, the cloud cross-check it powers is **strictly opt-in**
+  (Advanced settings, default OFF): with the toggle off, no birth
+  details leave the visitor's device at all.
+- ⚠️ One owner action remains: **branch protection on `main`** is not
+  enabled (GitHub Settings → Branches → Add rule: require the
+  `verify` workflow checks before merging). Everything else deploys
+  without owner steps.
 
 ## Repo layout for Cloudflare Pages
 
 - Web root = `site/` (set as "Build output directory"; no build command).
 - `qa/`, `engine-test/`, `docs/` are the project's open-source QA story — they are in the repo but are not served.
+- ⚠️ Cloudflare Pages rejects any single file over 25 MB and fails the
+  deployment silently (check-run only). CI guards this limit; never
+  commit ephemeris kernels or other large binaries under `site/`.
 
-## Optional: the live API backend on Render (owner step, ~3 minutes)
+## The API backend on Render (already deployed)
 
-The site works fully without this (it calculates in the visitor's
-browser). The API adds an independent cloud cross-check of every chart.
-The repo already contains `render.yaml` and the `api/` service
-(verified locally, 18/18 — see `api/VERIFY-API.md`).
+The site works fully without the API (it calculates in the visitor's
+browser). The API is a stateless cross-check mirror: strict input
+validation (HTTP 422 on malformed input), a 16 KB body cap, a per-IP
+rate limit (HTTP 429) and a bounded ephemeris-lock wait (HTTP 503).
+It stores nothing and runs with `--no-access-log`.
 
-1. Open https://render.com and **Sign in with GitHub** (account SUFISIR).
-2. Click **New** → **Blueprint**.
-3. Pick the **kundlived** repository and click **Apply**. Render reads
-   `render.yaml` and creates the free `kundlived-api` web service.
-4. Wait for the first deploy to finish (a few minutes). Your service
-   address will look like `https://kundlived-api.onrender.com`.
-5. Send that address back to Muse (or paste it yourself into
-   `site/js/app.js` as the value of `KUNDLI_API_URL`, then commit/push).
-   From then on, every chart is cross-checked against the cloud engine
-   and the audit note under the chart shows the result.
-   Note: the free service sleeps after ~15 minutes idle and takes
-   ~30–60 seconds to wake; the audit note handles that case and the
-   on-device chart is always shown instantly regardless.
+If the service ever needs recreating: https://render.com → **New** →
+**Blueprint** → pick the **kundlived** repository → **Apply** (Render
+reads `render.yaml` and creates the free `kundlived-api` service).
+Note: the free service sleeps after ~15 minutes idle and takes
+~30–60 seconds to wake; the audit note under the chart handles that
+case and the on-device chart is always shown instantly regardless.
+
+---
+
+## Historical record — how the Pages project was first connected
+
+Kept for the record; none of this is pending any more. Connecting the
+Pages project to GitHub through the API originally failed with
+Cloudflare error 8000011 because the Cloudflare Pages GitHub App was
+not installed on the GitHub account SUFISIR. The owner installed it
+from the Cloudflare dashboard (**Workers & Pages → kundlived →
+Settings → Builds & deployments → Connect to Git → GitHub → Install &
+Authorize**, production branch `main`, build output directory
+`site`), after which pushes began deploying automatically.

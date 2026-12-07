@@ -1,4 +1,6 @@
 fastapi==0.115.6
 uvicorn==0.34.0
 pyswisseph==2.10.3.2
-PyJHora==5.0.6
+# PyJHora is NOT a runtime dependency: nothing in api/ imports it (the
+# service mirrors PyJHora's conventions with its own pyswisseph code).
+# It lives only in the offline reference/benchmark tooling.

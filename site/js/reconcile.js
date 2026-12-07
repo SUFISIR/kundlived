@@ -24,16 +24,21 @@ export function compareWithApi(localChart, apiChart) {
   return { state: diffs.length ? "delta" : "matched", diffs, tolerance: RECONCILE_TOLERANCE_DEG };
 }
 
-// The three audit-note states (wording is part of the spec).
+// The audit-note states (wording is part of the spec).
 // Gemini-review fix 6: the note now says in plain words what the check
 // IS — a drift alarm between two independent implementations of the
 // same ephemeris. The chart shown is always the on-device one; the
 // server only flags disagreement, and it is never a second opinion on
 // the astrology. (The substrings "may be asleep", "matched ✓" and
 // "real difference" are locked by tests/verify-phase3-6.mjs.)
+// Audit round (Dec 2026): a fourth state, "optout" — the cloud
+// cross-check is strictly opt-in (Advanced settings, default OFF).
+// While off, cloudCrossCheck returns before any fetch: no birth data
+// leaves the device, and this note says exactly that.
 const AUDIT_STRINGS = {
   en: {
     off: "Drift alarm is not switched on for this site yet. The chart shown is the on-device calculation (the primary engine), verified against PyJHora 5.0.6 — a server copy of the same ephemeris would only flag disagreement between the two implementations; it would not be a second opinion on the astrology.",
+    optout: "Cloud cross-check is OFF (your choice in Advanced settings) — this chart was calculated entirely on your device and no birth details were sent anywhere. Switching the check on sends the birth date, time and coordinates to the verification API for that one comparison; the API stores nothing.",
     asleep: "Drift alarm unavailable right now — the free cloud service may be asleep. The chart shown is the on-device calculation (the primary engine); the server check only flags disagreement between two implementations of the same ephemeris, so its silence is not an error and nothing is wrong with this chart.",
     matched: (tol) => `Drift alarm: matched ✓ — a second, independent implementation of the same ephemeris (PyJHora on the server) agrees with this device within ${tol}° on the Lagna and every graha. This checks the arithmetic only, not the astrology — the chart shown is always the on-device one.`,
     delta: (parts, tol) => `Drift alarm: a real difference was found — ${parts}. Tolerance is ${tol}°. The on-device chart is shown; please report this if it repeats.`,
@@ -41,6 +46,7 @@ const AUDIT_STRINGS = {
   },
   hi: {
     off: "ड्रिफ्ट अलार्म इस साइट के लिए अभी चालू नहीं है। दिखाई गई कुंडली इस डिवाइस की गणना है (मुख्य इंजन), जो PyJHora 5.0.6 से सत्यापित है — सर्वर पर उसी एफेमेरिस की दूसरी प्रति केवल दोनों गणनाओं के बीच असहमति बताएगी; वह ज्योतिष पर दूसरी राय नहीं होगी।",
+    optout: "क्लाउड क्रॉस-चेक बंद है (उन्नत सेटिंग में आपकी पसंद) — यह कुंडली पूरी तरह आपके डिवाइस पर ही गणना की गई है और कोई जन्म विवरण कहीं नहीं भेजा गया। चेक चालू करने पर उस एक तुलना के लिए जन्म तिथि, समय और निर्देशांक सत्यापन API को भेजे जाते हैं; API कुछ भी संग्रहीत नहीं करता।",
     asleep: "ड्रिफ्ट अलार्म अभी उपलब्ध नहीं है — मुफ़्त क्लाउड सेवा सो रही हो सकती है (may be asleep)। दिखाई गई कुंडली इस डिवाइस की गणना है (मुख्य इंजन); सर्वर-जाँच केवल उसी एफेमेरिस के दो कार्यान्वयनों के बीच असहमति बताती है, इसलिए उसकी चुप्पी कोई त्रुटि नहीं है और इस कुंडली में कुछ गलत नहीं है।",
     matched: (tol) => `ड्रिफ्ट अलार्म: matched ✓ — उसी एफेमेरिस का दूसरा, स्वतंत्र कार्यान्वयन (सर्वर पर PyJHora) इस डिवाइस से लग्न और हर ग्रह पर ${tol}° के भीतर सहमत है। यह केवल गणित की जाँच है, ज्योतिष की नहीं — दिखाई जाने वाली कुंडली हमेशा इस डिवाइस वाली ही होती है।`,
     delta: (parts, tol) => `ड्रिफ्ट अलार्म: एक वास्तविक अंतर (real difference) मिला — ${parts}। सहनसीमा ${tol}° है। इस डिवाइस की कुंडली ही दिखाई गई है; यह दोबारा हो तो कृपया बताएं।`,
@@ -48,6 +54,7 @@ const AUDIT_STRINGS = {
   },
   mr: {
     off: "ड्रिफ्ट अलार्म या साइटसाठी अद्याप चालू नाही. दाखवलेली कुंडली या डिव्हाइसची गणना आहे (मुख्य इंजिन), PyJHora 5.0.6 ने पडताळलेली — सर्व्हरवरील त्याच एफेमेरिसची दुसरी प्रत फक्त दोन अंमलबजावणींमधील असहमती दाखवेल; ती ज्योतिषावर दुसरे मत नसेल.",
+    optout: "क्लाउड क्रॉस-चेक बंद आहे (प्रगत सेटिंग्जमधील तुमची निवड) — ही कुंडली पूर्णपणे तुमच्या डिव्हाइसवरच गणली गेली आहे आणि कोणतीही जन्म-माहिती कुठेही पाठवली गेली नाही. चेक चालू केल्यावर त्या एका तुलनेसाठी जन्मतारीख, वेळ आणि निर्देशांक सत्यापन API कडे पाठवले जातात; API काहीही साठवत नाही.",
     asleep: "ड्रिफ्ट अलार्म सध्या अनुपलब्ध आहे — मोफत क्लाउड सेवा झोपलेली असू शकते. दाखवलेली कुंडली या डिव्हाइसची गणना आहे (मुख्य इंजिन); सर्व्हर-तपासणी फक्त त्याच एफेमेरिसच्या दोन अंमलबजावणींमधील असहमती दाखवते, म्हणून तिची शांतता चूक नाही आणि या कुंडलीत काहीही चूक नाही.",
     matched: (tol) => `ड्रिफ्ट अलार्म: matched ✓ — त्याच एफेमेरिसची दुसरी, स्वतंत्र अंमलबजावणी (सर्व्हरवर PyJHora) या डिव्हाइसशी लग्न आणि प्रत्येक ग्रहावर ${tol}° च्या आत सहमत आहे. ही फक्त गणिताची तपासणी आहे, ज्योतिषाची नाही — दाखवली जाणारी कुंडली नेहमी या डिव्हाइसचीच असते.`,
     delta: (parts, tol) => `ड्रिफ्ट अलार्म: खरा फरक सापडला — ${parts}. सहनसीमा ${tol}° आहे. या डिव्हाइसची कुंडली दाखवली आहे; पुन्हा झाले तर कृपया कळवा.`,
@@ -55,14 +62,16 @@ const AUDIT_STRINGS = {
   },
   ta: {
     off: "டிரிஃப்ட் அலாரம் இந்த தளத்திற்கு இன்னும் இயக்கப்படவில்லை. காட்டப்படும் ஜாதகம் இந்த சாதனத்தின் கணக்கீடு (முதன்மை எஞ்சின்), PyJHora 5.0.6 ஆல் சரிபார்க்கப்பட்டது — சர்வரில் உள்ள அதே எபிமெரிஸின் மற்றொரு நகல் இரண்டு செயலாக்கங்களுக்கு இடையிலான வேறுபாட்டை மட்டுமே காட்டும்; அது ஜோதிடத்தின் மீதான இரண்டாவது கருத்து அல்ல.",
+    optout: "கிளவுட் குறுக்கு-சரிபார்ப்பு அணைக்கப்பட்டுள்ளது (மேம்பட்ட அமைப்புகளில் உங்கள் தேர்வு) — இந்த ஜாதகம் முழுவதும் உங்கள் சாதனத்திலேயே கணக்கிடப்பட்டது, எந்தப் பிறப்பு விவரமும் எங்கும் அனுப்பப்படவில்லை. சரிபார்ப்பை இயக்கினால், அந்த ஒரு ஒப்பீட்டிற்காகப் பிறந்த தேதி, நேரம் மற்றும் ஆயங்கள் சரிபார்ப்பு API க்கு அனுப்பப்படும்; API எதையும் சேமிப்பதில்லை.",
     asleep: "டிரிஃப்ட் அலாரம் இப்போது கிடைக்கவில்லை — இலவச கிளவுட் சேவை தூங்கிக்கொண்டிருக்கலாம். காட்டப்படும் ஜாதகம் இந்த சாதனத்தின் கணக்கீடு (முதன்மை எஞ்சின்); சர்வர் சரிபார்ப்பு அதே எபிமெரிஸின் இரண்டு செயலாக்கங்களுக்கு இடையிலான வேறுபாட்டை மட்டுமே காட்டுகிறது, எனவே அதன் அமைதி ஒரு பிழை அல்ல, இந்த ஜாதகத்தில் எதுவும் தவறில்லை.",
     matched: (tol) => `டிரிஃப்ட் அலாரம்: matched ✓ — அதே எபிமெரிஸின் இரண்டாவது, சுயாதீன செயலாக்கம் (சர்வரில் PyJHora) இந்த சாதனத்துடன் லக்னம் மற்றும் ஒவ்வொரு கிரகத்திலும் ${tol}° க்குள் ஒத்துப்போகிறது. இது கணிதத்தை மட்டுமே சரிபார்க்கிறது, ஜோதிடத்தை அல்ல — காட்டப்படும் ஜாதகம் எப்போதும் இந்த சாதனத்தினுடையதே.`,
     delta: (parts, tol) => `டிரிஃப்ட் அலாரம்: உண்மையான வித்தியாசம் கண்டறியப்பட்டது — ${parts}. சகிப்புத்தன்மை ${tol}°. இந்த சாதனத்தின் ஜாதகம் காட்டப்படுகிறது; மீண்டும் நடந்தால் தெரிவிக்கவும்.`,
     differsBy: (name, d) => `${name} இல் ${d}° வித்தியாசம்`,
   }
 };
-export function auditNoteText(result, configured, lang = "en") {
+export function auditNoteText(result, configured, lang = "en", userOff = false) {
   const S = AUDIT_STRINGS[lang] || AUDIT_STRINGS.en;
+  if (userOff) return { state: "optout", text: S.optout };
   if (!configured) return { state: "unavailable", text: S.off };
   if (!result) return { state: "unavailable", text: S.asleep };
   if (result.state === "matched") return { state: "matched", text: S.matched(RECONCILE_TOLERANCE_DEG) };

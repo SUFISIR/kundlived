@@ -242,6 +242,11 @@ try {
   await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "chart render");
   log("Load sample → golden chart renders in UI", true);
   log("UI Moon is Virgo (golden)", (await ev(`document.getElementById('statMoon').textContent`)).includes("Virgo"));
+  // Audit round: the cloud cross-check is opt-in and OFF by default —
+  // the toggle is unchecked and the audit note states nothing was sent.
+  log("audit round: cloud cross-check OFF by default (toggle unchecked, audit note says so)",
+    (await ev(`document.getElementById('cloudCheckToggle').checked`)) === false &&
+    (await ev(`document.getElementById('auditNote').textContent`)).includes("Cloud cross-check is OFF"));
   // Phase 0.1: the Chart Receipt prints the verified engine facts.
   log("chart receipt: engine version, DE431 basis, tz + JD lines",
     (await ev(`document.getElementById('rcEngine').textContent`)).includes("2.10.03") &&
@@ -267,6 +272,23 @@ try {
     (await ev(`document.querySelector('.tools-index a[href="guides/accuracy"]') !== null`)) &&
     (await ev(`document.querySelector('.tools-index a[href="guides/corrections"]') !== null`)));
   await click("#exportBtn");
+  // Audit round: the tools-index deep links must actually work (they
+  // were bound to #exportMenu, which contains none of them, so they
+  // only changed the hash and left the drawer open). Clicking one now
+  // closes the drawer, switches the view and lands on the target.
+  await click('.tools-index a[data-goto="daily:rashifalPanel"]');
+  log("tools-index deep link: closes the drawer, switches to Daily, lands on the rashifal panel",
+    (await ev(`document.getElementById('siteDrawer').hidden`)) === true &&
+    (await vis("#daily")) === true &&
+    (await ev(`document.getElementById('rashifalPanel').getClientRects().length > 0`)) === true);
+  await click("#drawerBtn");
+  await click('.tools-index a[data-goto="method:sec-benchmark"]');
+  log("tools-index deep link: a Method section link opens its accordion section and closes the drawer",
+    (await ev(`document.getElementById('siteDrawer').hidden`)) === true &&
+    (await vis("#method")) === true &&
+    (await ev(`document.getElementById('sec-benchmark').classList.contains('open')`)) === true);
+  await click("#drawerBtn");
+  await click('#siteDrawer [data-view="calculator"]');
   // Phase L3: My Sky Today pod is populated for the active chart.
   log("My Sky Today: dasha + panchanga + Sade Sati summary for the sample chart",
     (await ev(`document.getElementById('mySkySummary').textContent`)).includes("My Sky Today") &&

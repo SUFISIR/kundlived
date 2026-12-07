@@ -1,16 +1,36 @@
-# KundliVed — Cloudflare Pages response headers (Combined round).
-# Long, immutable caching for the static asset trees: the service
-# worker (network-first for HTML/CSS/JS, cache-first for the engine)
-# is the update mechanism, and sw.js itself is no-cache below, so a
-# new deployment's cache-name bump reaches every client on its next
-# visit. HTML and the service worker must never be cached by the
-# browser's HTTP cache, or a stale shell could outlive its worker.
+# KundliVed — Cloudflare Pages response headers.
+# Caching (audit round, Dec 2026): /js/* and /css/* filenames are NOT
+# content-hashed, so a 1-year immutable HTTP cache could pin a stale
+# app.js/styles.css in the browser even after a new deployment — they
+# are now no-cache (revalidate on every load; the service worker stays
+# the offline mechanism and fetches network-first with
+# cache:"no-cache", so it never serves a stale HTTP-cache entry
+# either). Immutable caching stays only for the trees that change
+# solely with a versioned deployment and are pinned by the service
+# worker's cache name: /lib/* (vendored engine build), /icons/* and
+# /*.wasm. HTML and sw.js itself are no-cache, as before.
+#
+# Security headers for /*: nosniff, a strict referrer policy, no
+# geolocation/microphone/camera, frame protection, and a CSP tuned to
+# what the site actually loads (inline shell script, the WASM engine,
+# Google Fonts, the Cloudflare beacon, the Open-Meteo geocoder and —
+# only when a visitor opts in — the verification API). The widget
+# embed path overrides the CSP below with frame-ancestors * (modern
+# browsers honour it over X-Frame-Options), so third-party embedding
+# of the widget keeps working.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://kundlived-api.onrender.com https://geocoding-api.open-meteo.com https://cloudflareinsights.com; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
 
 /css/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: no-cache
 
 /js/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: no-cache
 
 /lib/*
   Cache-Control: public, max-age=31536000, immutable
@@ -32,8 +52,7 @@
 
 # F round: the Panchang API is public and CORS-open (static files,
 # regenerated daily); the widget embed is the ONE path allowed to be
-# framed by other sites. Everything else keeps the default framing
-# behaviour (no global X-Frame-Options is set anywhere on this site).
+# framed by other sites.
 /api/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=3600

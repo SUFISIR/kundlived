@@ -52,7 +52,7 @@ check("F1: embed page exists, powered-by link always present", embed.includes("P
 check("F1: embed page is noindex", embed.includes('content="noindex, follow"'));
 const headers = read("_headers");
 check("F1: _headers opens CORS for /api/*", /\/api\/\*[\s\S]*?Access-Control-Allow-Origin: \*/.test(headers));
-check("F1: _headers allows framing only for /widget/embed/*", /\/widget\/embed\/\*[\s\S]*?frame-ancestors \*/.test(headers) && !/frame-ancestors/.test(headers.replace(/\/widget\/embed\/\*[\s\S]*?frame-ancestors \*/, "")));
+check("F1: _headers allows framing only for /widget/embed/*", /\/widget\/embed\/\*[\s\S]*?frame-ancestors \*/.test(headers) && /frame-ancestors 'self'/.test(headers) && (headers.split("\n").filter((l) => !l.trim().startsWith("#")).join("\n").match(/frame-ancestors/g) || []).length === 2);
 check("F1: developers page documents API + AGPL", exists("developers/index.html") && read("developers/index.html").includes("AGPL-3.0"));
 
 /* ---- F2: nakshatra + rashi ---- */

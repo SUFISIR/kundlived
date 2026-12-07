@@ -16,14 +16,18 @@ Privacy: the service is stateless. It stores nothing and does not log
 request bodies (run uvicorn with --no-access-log; see api/README.md).
 """
 import math
+import os
 import threading
-from datetime import date, time
+import time
+from datetime import date, datetime
+from typing import Literal
 from zoneinfo import ZoneInfo
 
 import swisseph as swe
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
 
 # --- CORS: allowed origins (edit this one line to add a domain) -----------
 ALLOWED_ORIGINS = ["https://kundlived.pages.dev", "http://localhost:8000", "http://127.0.0.1:8000", "http://localhost:5173", "http://127.0.0.1:5173"]
@@ -35,6 +39,42 @@ app.add_middleware(
     allow_methods=["POST", "GET"],
     allow_headers=["Content-Type"],
 )
+
+# --- Request guards (audit round, Dec 2026) -------------------------------
+# Lightweight, in-process protection for the compute endpoints: a hard
+# request-body cap and a per-IP fixed-window rate limit. The client key
+# is the first X-Forwarded-For hop when present (the service runs behind
+# Render's proxy, where request.client is the proxy for everyone);
+# the limit is deliberately generous for real visitors and only trips
+# on bursts. KV_RATE_LIMIT_PER_MIN overrides it (tests use the default).
+MAX_BODY_BYTES = 16 * 1024
+RATE_LIMIT_PER_MIN = int(os.environ.get("KV_RATE_LIMIT_PER_MIN", "60"))
+_rate_hits: dict[str, list[float]] = {}
+_rate_lock = threading.Lock()
+
+
+@app.middleware("http")
+async def request_guards(request: Request, call_next):
+    if request.url.path.startswith("/api/"):
+        cl = request.headers.get("content-length")
+        if cl is not None:
+            try:
+                if int(cl) > MAX_BODY_BYTES:
+                    return JSONResponse({"detail": "Request body too large."}, status_code=413)
+            except ValueError:
+                return JSONResponse({"detail": "Invalid Content-Length header."}, status_code=400)
+        xff = request.headers.get("x-forwarded-for", "")
+        ip = xff.split(",")[0].strip() if xff else (request.client.host if request.client else "unknown")
+        now = time.monotonic()
+        with _rate_lock:
+            hits = [t for t in _rate_hits.get(ip, []) if now - t < 60.0]
+            if len(hits) >= RATE_LIMIT_PER_MIN:
+                retry = max(1, int(60.0 - (now - hits[0])) + 1)
+                return JSONResponse({"detail": "Too many requests — please slow down and retry shortly."},
+                                    status_code=429, headers={"Retry-After": str(retry)})
+            hits.append(now)
+            _rate_hits[ip] = hits
+    return await call_next(request)
 
 FLAGS = swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_TRUEPOS | swe.FLG_NOGDEFL | swe.FLG_NONUT | swe.FLG_SPEED
 AVG_GREGORIAN_YEAR = 365.2425
@@ -54,6 +94,32 @@ AYANAMSA_MODES = {"Lahiri": swe.SIDM_LAHIRI, "KP": swe.SIDM_KRISHNAMURTI, "Raman
 # serialized through this lock so concurrent requests using different
 # ayanamsas can never race.
 SWE_LOCK = threading.Lock()
+
+
+def _acquire_swe_lock():
+    """Take SWE_LOCK with a bounded wait: a backed-up queue must answer
+    503 quickly instead of hanging every worker thread indefinitely."""
+    if not SWE_LOCK.acquire(timeout=5.0):
+        raise HTTPException(status_code=503,
+                            detail="Server busy — the ephemeris queue is full; please retry in a few seconds.")
+
+
+def _parse_dob_tob(dob: str, tob: str):
+    """Strict YYYY-MM-DD / HH:MM parsing → (y, mo, d, hh, mm).
+
+    Anything malformed or calendrically impossible (Feb 30, 25:99, a
+    reordered date) is a client error: HTTP 422, never an unhandled 500.
+    """
+    try:
+        y, mo, d = (int(x) for x in dob.split("-"))
+        hh, mm = (int(x) for x in tob.split(":"))
+        date(y, mo, d)  # rejects impossible calendar dates
+        if not (0 <= hh <= 23 and 0 <= mm <= 59):
+            raise ValueError("time of birth out of range")
+    except (ValueError, AttributeError) as e:
+        raise HTTPException(status_code=422,
+                            detail=f"Invalid dob/tob: expected dob as YYYY-MM-DD and tob as HH:MM (24-hour). ({e})")
+    return y, mo, d, hh, mm
 
 
 def norm360(x):
@@ -211,12 +277,12 @@ class KundliRequest(BaseModel):
     dob: str  # "YYYY-MM-DD"
     tob: str  # "HH:MM"
     approximateTime: bool = False
-    lat: float
-    lon: float
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
     tz: str = "Asia/Kolkata"  # IANA name, e.g. "Asia/Kolkata"
-    tzOffsetMinutes: int | None = None  # manual UTC offset; wins over tz when set
-    ayanamsa: str = "Lahiri"  # "Lahiri" | "KP" | "Raman" | "True Chitra"
-    node: str = "Mean"  # "Mean" | "True"
+    tzOffsetMinutes: int | None = Field(default=None, ge=-720, le=840)  # manual UTC offset; wins over tz when set
+    ayanamsa: Literal["Lahiri", "KP", "Raman", "True Chitra"] = "Lahiri"
+    node: Literal["Mean", "True"] = "Mean"
 
 
 @app.get("/health")
@@ -227,23 +293,27 @@ def health():
 @app.post("/api/kundli")
 def kundli(req: KundliRequest):
     # Serialize all Swiss Ephemeris work through SWE_LOCK (see above).
-    with SWE_LOCK:
+    _acquire_swe_lock()
+    try:
         return _kundli_impl(req)
+    finally:
+        SWE_LOCK.release()
 
 
 def _kundli_impl(req: KundliRequest):
-    y, mo, d = (int(x) for x in req.dob.split("-"))
-    hh, mm = (int(x) for x in req.tob.split(":"))
+    y, mo, d, hh, mm = _parse_dob_tob(req.dob, req.tob)
     if req.approximateTime:
         hh, mm = 12, 0
     # UTC offset (minutes) at the birth moment: an explicit manual offset
     # wins (custom coordinates with a hand-picked zone); otherwise the
     # IANA database resolves it, DST included.
-    from datetime import datetime
     if req.tzOffsetMinutes is not None:
         tz_minutes = req.tzOffsetMinutes
     else:
-        offset = datetime(y, mo, d, hh, mm, tzinfo=ZoneInfo(req.tz)).utcoffset()
+        try:
+            offset = datetime(y, mo, d, hh, mm, tzinfo=ZoneInfo(req.tz)).utcoffset()
+        except (ValueError, KeyError):
+            raise HTTPException(status_code=422, detail=f"Unknown IANA timezone: {req.tz!r}")
         tz_minutes = int(offset.total_seconds() // 60)
     utc_hour = hh + mm / 60.0 - tz_minutes / 60.0
     jd_ut = swe.julday(y, mo, d, utc_hour)
@@ -338,7 +408,7 @@ from api.milan import gun_milan as _gun_milan, sidereal_moon as _sidereal_moon
 class PersonInput(BaseModel):
     dob: str  # "YYYY-MM-DD"
     tob: str  # "HH:MM"
-    tzOffsetMinutes: int = 330
+    tzOffsetMinutes: int = Field(default=330, ge=-720, le=840)
 
 
 class MilanRequest(BaseModel):
@@ -348,11 +418,18 @@ class MilanRequest(BaseModel):
 
 @app.post("/api/milan")
 def milan(req: MilanRequest):
-    def moon_of(p: PersonInput):
-        y, mo, d = (int(x) for x in p.dob.split("-"))
-        hh, mm = (int(x) for x in p.tob.split(":"))
-        return _sidereal_moon(y, mo, d, hh, mm, p.tzOffsetMinutes)
-    with SWE_LOCK:
-        result = _gun_milan(moon_of(req.girl), moon_of(req.boy))
+    # Parse first (malformed input → 422 without touching the lock);
+    # the Moon computations stay INSIDE SWE_LOCK because sidereal_moon
+    # sets the global sidereal mode, exactly as before.
+    girl = _parse_dob_tob(req.girl.dob, req.girl.tob)
+    boy = _parse_dob_tob(req.boy.dob, req.boy.tob)
+    _acquire_swe_lock()
+    try:
+        result = _gun_milan(
+            _sidereal_moon(*girl, req.girl.tzOffsetMinutes),
+            _sidereal_moon(*boy, req.boy.tzOffsetMinutes),
+        )
+    finally:
+        SWE_LOCK.release()
     result["source"] = "api-mirror"
     return result
