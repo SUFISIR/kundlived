@@ -2813,8 +2813,15 @@ function downloadIcs(filename, events) {
 }
 const kvLocalToUtc = (y, mo, d, hoursFloat, tzOffMin) => new Date(Date.UTC(y, mo - 1, d, 0, 0) + hoursFloat * 3600000 - tzOffMin * 60000);
 
+let dailyRenderSeq = 0;
 async function renderDaily() {
   const status = $("dailyStatus");
+  // Render-sequence guard: two overlapping Daily renders (a control
+  // toggled while the previous bundle is still computing) must not
+  // let the older render paint over the newer one — its conventions
+  // line is read from the CURRENT control values at paint time, so a
+  // stale bundle would pair the new line with old numbers.
+  const seq = ++dailyRenderSeq;
   try {
     const dv = $("d-date").value;
     const [y, mo, d] = dv ? dv.split("-").map(Number) : (() => { const n = new Date(); return [n.getFullYear(), n.getMonth() + 1, n.getDate()]; })();
@@ -2823,6 +2830,7 @@ async function renderDaily() {
     // timings, Bala inputs, monthly table, sankranti, eclipses and the
     // Prasna chart) comes from one COMPUTE_DAILY worker job.
     const bundle = await ephem.call("COMPUTE_DAILY", { place, year: y, month: mo, day: d, sunMode: dailySunMode() });
+    if (seq !== dailyRenderSeq) return; // a newer render has taken over
     lastDaily = bundle;
     const dp = bundle.dp;
     const hiD = lang === "hi";
@@ -2940,7 +2948,9 @@ async function renderFestivals(place) {
   const key = `${place.lat},${place.lon},${place.tzOffsetMinutes}|${year}|${dailySunMode()}|${dailyMonthSystem()}`;
   if (festState.placeKey !== key) {
     festState.placeKey = key;
-    festState.data = await ephem.call("COMPUTE_FESTIVALS", { place, year, sunMode: dailySunMode(), monthSystem: dailyMonthSystem() });
+    const data = await ephem.call("COMPUTE_FESTIVALS", { place, year, sunMode: dailySunMode(), monthSystem: dailyMonthSystem() });
+    if (festState.placeKey !== key) return; // superseded while computing
+    festState.data = data;
     const sel = $("festMonthSel");
     sel.innerHTML = MONTHS_EN.map((m, i) => `<option value="${i}">${MONTHS_L()[i]}</option>`).join("");
     if (festState.month == null) festState.month = festState.yearOffset === 0 ? new Date().getMonth() : 0;
