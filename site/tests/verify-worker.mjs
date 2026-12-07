@@ -19,8 +19,9 @@
  *     computeChart at the shifted input, and its ayanamsa shift is
  *     consistent with ayanamsaValue.
  *  5. COMPUTE_DAILY matches direct daily-module calls.
- *  6. SCAN_MUHURTA (reserved for Batch 3) fails cleanly with a
- *     not-implemented error instead of crashing the runner.
+ *  6. SCAN_MUHURTA (implemented in Batch 3) runs through the job
+ *     path and agrees with the direct module call; an unknown job
+ *     type still fails cleanly instead of crashing the runner.
  */
 import fs from "node:fs";
 import { createKundliEngine, revjulCalc } from "../js/kundli.js";
@@ -194,11 +195,17 @@ check(`benchmark-through-jobs: ${bPass}/${ref.cases.length} pass`, bPass === ref
   check("pratyantars shape: 9 rows", Array.isArray(pd.rows) && pd.rows.length === 9);
 }
 
-// ---- 6. SCAN_MUHURTA reserved stub ------------------------------------
+// ---- 6. SCAN_MUHURTA (Batch 3) through the job path ------------------
 {
+  const { scanMuhurta } = await import("../js/muhurta-scan.js");
+  const payload = { place: { lat: 29.1492, lon: 75.7217, tzOffsetMinutes: 330 }, year: 2026, month: 12, day: 7, days: 30, activity: "travel", natalNakIdx: 13, natalMoonSign: 5 };
+  const viaJob = structuredClone(await run("SCAN_MUHURTA", payload));
+  const direct = scanMuhurta(engine, payload);
+  check("SCAN_MUHURTA: job result equals direct module call", deepEqual(viaJob, direct));
+  check("SCAN_MUHURTA: 30 day rows", viaJob.days.length === 30 && viaJob.passedCount === viaJob.days.filter((r) => r.pass).length);
   let msg = "";
-  try { await run("SCAN_MUHURTA", {}); } catch (e) { msg = e.message; }
-  check("SCAN_MUHURTA: clean not-implemented error", /not implemented/i.test(msg), msg);
+  try { await run("SCAN_MUHURTA", { ...payload, activity: "bogus" }); } catch (e) { msg = e.message; }
+  check("SCAN_MUHURTA: unknown activity fails cleanly", /Unknown muhurta activity/.test(msg), msg);
   let msg2 = "";
   try { await run("NOPE_UNKNOWN", {}); } catch (e) { msg2 = e.message; }
   check("unknown job type: clean error", /Unknown ephemeris job type/.test(msg2), msg2);

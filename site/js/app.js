@@ -13,6 +13,9 @@ import { PLACES, findPlace } from "./places.js";
 import { renderChartSvg } from "./charts.js";
 import { PLANET_NAMES, KARAKA_NAMES, VARGA_FACTORS, VARGA_NAMES } from "./advanced.js";
 import { gunMilan, deepCompare } from "./matching.js";
+import { d9Synastry, sandhiOverlaps, ordinal } from "./matchdeep.js";
+import { linesNearPoint } from "./acg-near.js";
+import { MUHURTA_ACTIVITIES, MUHURTA_PRESETS } from "./muhurta-scan.js";
 import { kp249Lookup } from "./kp249.js";
 import { evaluateYogas, factsFromChart } from "./yogas-eval.js";
 import { significators, cuspalInterlinks } from "./kpdeep.js";
@@ -1284,6 +1287,29 @@ const acgColors = () => {
 };
 const acgEnabled = new Set(["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"]);
 let acgPan = 0; // horizontal pan of the ACG map, in SVG units (drag)
+// Batch 3: the inspected point (map tap or gazetteer city) whose
+// nearby lines are listed under the map.
+let acgTap = null;
+const ACG_KIND_GLOSS = { MC: "culminating — on the meridian above", IC: "anti-culminating — on the meridian below", ASC: "rising on the eastern horizon", DSC: "setting on the western horizon" };
+const ACG_THEMES = { Sun: "vitality and visibility", Moon: "home and the public", Mars: "energy and drive", Mercury: "trade, study and messages", Jupiter: "growth and teachers", Venus: "comfort and relationships", Saturn: "work and discipline", Rahu: "ambition and foreign places", Ketu: "detachment and research" };
+function renderAcgNearby() {
+  const box = $("acgNearby");
+  if (!box) return;
+  if (!acgTap || !lastAcg) { box.innerHTML = ""; return; }
+  const hi = lang === "hi";
+  const rows = linesNearPoint(lastAcg, acgTap.lat, acgTap.lon, 300);
+  const where = acgTap.name ? esc(acgTap.name)
+    : `${Math.abs(acgTap.lat).toFixed(2)}°${acgTap.lat >= 0 ? "N" : "S"}, ${Math.abs(acgTap.lon).toFixed(2)}°${acgTap.lon >= 0 ? "E" : "W"}`;
+  if (!rows.length) {
+    box.innerHTML = `<p class="note-text">${hi ? `${where} के 300 km के भीतर कोई ग्रह-रेखा नहीं है।` : `No planetary line passes within 300 km of ${where}.`}</p>`;
+    return;
+  }
+  box.innerHTML = `<p>${hi ? `${where} के 300 km के भीतर की रेखाएँ:` : `Lines within 300 km of ${where}:`}</p>` +
+    `<div class="table-scroll"><table class="kv-table"><tbody>` +
+    rows.map((r) => `<tr><td>${planetName(r.name)} ${r.kind}</td><td class="note-text">${esc(ACG_KIND_GLOSS[r.kind])} · ${hi ? "पारंपरिक विषय" : "traditional theme"}: ${esc(ACG_THEMES[r.name])}</td><td class="num">${r.distanceKm} km</td></tr>`).join("") +
+    `</tbody></table></div>` +
+    `<p class="note-text">${hi ? "ये विषय परंपरा के आरोपण हैं, वैसे ही छपे हैं — यह साइट किसी स्थान को किसी के लिए शुभ या अशुभ नहीं कहती।" : "The themes are the tradition's attributions, printed as such — this site makes no claim that any place is lucky or unlucky for anyone."}</p>`;
+}
 // Batch 1: ACG line data comes from the COMPUTE_ACG job, cached per
 // chart; paintAstro draws from the cached plain data.
 let lastAcg = null, lastAcgChart = null, acgFetchPending = false;
@@ -1308,6 +1334,17 @@ function renderAstro() {
       const n = e.target.dataset.acg; if (!n) return;
       if (e.target.checked) acgEnabled.add(n); else acgEnabled.delete(n);
       renderAstro();
+    });
+  }
+  const pick = $("acgCityPick");
+  if (pick && !pick.dataset.built) {
+    pick.dataset.built = "1";
+    pick.innerHTML = `<option value="">—</option>` + PLACES.map((p, i) => `<option value="${i}">${esc(p.name)}, ${esc(p.state)}</option>`).join("");
+    pick.addEventListener("change", () => {
+      if (pick.value === "") return;
+      const p = PLACES[Number(pick.value)];
+      acgTap = { lat: p.lat, lon: p.lon, name: `${p.name}, ${p.state}` };
+      if (lastAcg && lastAcgChart === lastChart) paintAstro(lastAcg);
     });
   }
   if (lastAcg && lastAcgChart === lastChart) { paintAstro(lastAcg); return; }
@@ -1348,6 +1385,9 @@ function paintAstro(data) {
     svg += line(p.ascCurve, c, "ASC", p.name) + line(p.dscCurve, c, "DSC", p.name);
     svg += `<text x="${X(p.mc) + 3}" y="14" fill="${c}" font-size="10">${p.name} MC</text>`;
   }
+  if (acgTap) {
+    svg += `<circle cx="${X(acgTap.lon)}" cy="${Y(acgTap.lat)}" r="5.5" fill="none" stroke="#B3261E" stroke-width="2"/><circle cx="${X(acgTap.lon)}" cy="${Y(acgTap.lat)}" r="1.8" fill="#B3261E"/>`;
+  }
   // The world is drawn three times side by side inside a clipped,
   // pannable group, so dragging (mouse or touch) wraps seamlessly.
   $("acgMap").innerHTML =
@@ -1363,20 +1403,37 @@ function paintAstro(data) {
       ? `${name} ${kind} line at longitude ${val}° (constant at all latitudes). RA ${p.ra.toFixed(2)}°, Dec ${p.dec.toFixed(2)}°.`
       : `${name} ${kind} curve — the graha on the ${kind === "ASC" ? "rising" : "setting"} horizon at each latitude. RA ${p.ra.toFixed(2)}°, Dec ${p.dec.toFixed(2)}°.`;
   }));
-  // Drag to pan (pointer events cover mouse + touch).
+  // Drag to pan (pointer events cover mouse + touch). A press that
+  // barely moves is a TAP (Batch 3): it sets the inspected point and
+  // lists the lines within 300 km of it.
   const svgEl = $("acgSvg"), world = $("acgWorld");
   let drag = null;
-  svgEl.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, pan: acgPan }; try { svgEl.setPointerCapture?.(e.pointerId); } catch { /* synthetic pointers */ } });
+  svgEl.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, pan: acgPan, moved: false }; try { svgEl.setPointerCapture?.(e.pointerId); } catch { /* synthetic pointers */ } });
   svgEl.addEventListener("pointermove", (e) => {
     if (!drag) return;
+    if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) > 6) drag.moved = true;
+    if (!drag.moved) return;
     const scale = W / svgEl.getBoundingClientRect().width;
     acgPan = ((drag.pan + (e.clientX - drag.x) * scale) % W + W) % W;
     world.setAttribute("transform", `translate(${acgPan - W} 0)`);
   });
-  const endDrag = () => { drag = null; };
+  const endDrag = (e) => {
+    if (drag && !drag.moved && e && e.type === "pointerup") {
+      const rect = svgEl.getBoundingClientRect();
+      const vx = (e.clientX - rect.left) * (W / rect.width);
+      const vy = (e.clientY - rect.top) * (H / rect.height);
+      const cx = (((vx - acgPan) % W) + W) % W;
+      acgTap = { lat: Math.max(-90, Math.min(90, 90 - (vy / H) * 180)), lon: (cx / W) * 360 - 180, name: null };
+      drag = null;
+      paintAstro(data);
+      return;
+    }
+    drag = null;
+  };
   svgEl.addEventListener("pointerup", endDrag);
   svgEl.addEventListener("pointercancel", endDrag);
   world.setAttribute("transform", `translate(${acgPan - W} 0)`);
+  renderAcgNearby();
 }
 
 $("astroGoBtn")?.addEventListener("click", () => setView("calculator"));
@@ -2363,6 +2420,38 @@ $("matchBtn").addEventListener("click", async () => {
     const mangalNote = { topic: "Mangal Dosha comparison", text: `Partner A: ${mStatus(gm2)}. Partner B: ${mStatus(bm2)}. Classical matching texts give weight to both partners carrying a similar Mangal status; the cancellations listed in each chart's own Dosha section apply here too.` };
     $("deepCompareBlock").innerHTML = [...notes, mangalNote].map((n) => `<p><strong>${esc(n.topic)}:</strong> ${esc(n.text)}</p>`).join("");
 
+    // Batch 3: Navamsa (D9) synastry — placements are facts from the
+    // two charts' own D9s; the reading notes are the tradition's and
+    // are labelled as such.
+    const syn9 = d9Synastry(gChart, bChart, "Partner A", "Partner B");
+    const d9Table = (s, otherLabel) => {
+      let th = `<p><strong>${s.label}</strong> — D9 Lagna ${signName(s.d9Lagna)} (lord ${planetName(s.d9LagnaLord)})</p><div class="table-scroll"><table class="kv-table"><thead><tr><th>Point</th><th>Graha</th><th>D9 sign</th><th>House in own D9</th><th>House in ${otherLabel}'s D9</th><th>${otherLabel}'s grahas in that sign</th></tr></thead><tbody>`;
+      for (const p of s.points) {
+        th += `<tr><td>${esc(p.point)}</td><td>${planetName(p.planet)}</td><td>${signName(p.sign)}</td><td class="num">${p.houseInOwnD9}</td><td class="num">${p.houseInOtherD9}</td><td>${p.otherOccupants.length ? p.otherOccupants.map(planetName).join(", ") : "—"}</td></tr>`;
+      }
+      return th + "</tbody></table></div>";
+    };
+    $("d9SynastryBlock").innerHTML =
+      `<p class="note-text">The Navamsa is the classical marriage chart. The table is factual — each partner's D9 Lagna lord, Venus and Moon, and where those D9 signs fall in the other partner's Navamsa. The notes below are the classical tradition's readings of those placements, labelled as tradition, not as this site's claims.</p>` +
+      d9Table(syn9.a, "Partner B") + d9Table(syn9.b, "Partner A") +
+      syn9.notes.map((n) => `<p>${esc(n)}</p>`).join("");
+
+    // Batch 3: Dasha-Sandhi overlap — both partners' period changes
+    // over the next 10 years, flagging windows where BOTH change
+    // within 30 days. A timing note, not a prediction.
+    const nowJd = Date.now() / 86400000 + 2440587.5;
+    const so = sandhiOverlaps(gChart, bChart, nowJd, 10, 30);
+    const changeList = (label, rows) => `<div><p><strong>${label}</strong></p>` +
+      (rows.length
+        ? `<div class="table-scroll"><table class="kv-table"><tbody>` + rows.map((c) => `<tr><td class="num">${esc(c.date)}</td><td>${esc(c.level)}: ${planetName(c.from)} → ${planetName(c.to)}${c.level === "Antardasha" ? ` (${planetName(c.mdLord)} Mahadasha)` : ""}</td></tr>`).join("") + "</tbody></table></div>"
+        : `<p class="note-text">No period change in the window.</p>`) + "</div>";
+    $("dashaSandhiBlock").innerHTML =
+      `<p class="note-text">Period boundaries (sandhi) are traditionally read as sensitive transition points. When <em>both</em> partners change Mahadasha or Antardasha within 30 days of each other, the overlap is flagged below — as a timing note only, not a prediction about the relationship.</p>` +
+      `<div class="grid-2">${changeList("Partner A — period changes", so.aChanges)}${changeList("Partner B — period changes", so.bChanges)}</div>` +
+      (so.pairs.length
+        ? so.pairs.map((p) => `<p><strong>Sandhi overlap:</strong> Partner A changes ${esc(p.a.level)} (${planetName(p.a.from)} → ${planetName(p.a.to)}) on ${esc(p.a.date)} and Partner B changes ${esc(p.b.level)} (${planetName(p.b.from)} → ${planetName(p.b.to)}) on ${esc(p.b.date)} — ${p.gapDays} days apart.</p>`).join("")
+        : `<p>No sandhi-overlap window in the next 10 years: the two partners never both change period within 30 days of each other.</p>`);
+
     // Synastry + Composite (Stage C) — separate Western-method panel.
     const syn = computeSynastry(gChart, bChart);
     let st = `<thead><tr><th>Partner A's point</th><th>Partner B's point</th><th>Aspect</th><th>Orb</th></tr></thead><tbody>`;
@@ -2467,8 +2556,9 @@ async function renderDaily() {
       <tr><td>Karana</td><td>${esc(dp.karana)}</td></tr>
       <tr><td>Moon sign</td><td>${signName(SIGNS_SAFE(dp.moonSign))}</td></tr>
       <tr><td>Rahu Kaal</td><td>${esc(dp.rahuKaal)}</td></tr>
+      <tr><td>${lang === "hi" ? "अभिजित मुहूर्त" : "Abhijit Muhurta"}</td><td>${bundle.abhijit && !bundle.abhijit.polar ? `${fmtHours(bundle.abhijit.start)} – ${fmtHours(bundle.abhijit.end)}` : "—"}</td></tr>
       </tbody></table>
-      <p class="note-text">Panchanga values are taken at sunrise, the classical convention. (The birth chart above shows the Panchanga at the exact birth moment.)</p>`;
+      <p class="note-text">Panchanga values are taken at sunrise, the classical convention. (The birth chart above shows the Panchanga at the exact birth moment.) Abhijit Muhurta is the 8th of the day's 15 muhurtas — one muhurta = day-length ÷ 15 — so it is centred exactly on local midday.</p>`;
     const gc = bundle.gc;
     $("gocharTable").innerHTML = `<thead><tr><th>Graha</th><th>Sign</th><th>Degree</th><th>Nakshatra</th><th>Motion</th></tr></thead><tbody>` +
       gc.rows.map((r) => `<tr><td>${planetName(r.name)}</td><td>${signName(r.sign)}</td><td class="num">${fmtDMS(r.degree)}</td><td>${nakName(r.nakshatra.index)} ${r.nakshatra.pada}</td><td>${r.retrograde ? "Retrograde" : "Direct"}</td></tr>`).join("") + `</tbody>`;
@@ -2485,6 +2575,49 @@ async function renderDaily() {
 // ---------- daily plus (Stage A: Hora/Choghadiya/Trikalam, Bala,
 // Bhadra, Panchaka, Muhurta Shuddhi, monthly table, Sankranti) ----------
 let lastDailyCtx = null;
+// Batch 3: the three "now" cards (Hora / Choghadiya / Rahu Kaal) are
+// painted by paintNowCards() from the last COMPUTE_DAILY bundle — no
+// new computation, just the clock moving over the bundle's segments.
+// The Choghadiya and Hora cards carry a LIVE remaining-time bar;
+// a 60-second timer repaints the cards so the bar and the "time
+// left" text stay honest while the page sits open.
+function paintNowCards() {
+  const bundle = lastDaily, ctx = lastDailyCtx;
+  if (!bundle || !ctx) return;
+  const { place, y, mo, d } = ctx;
+  const t = bundle.timings;
+  const hi = lang === "hi";
+  const nowLocal = new Date(Date.now() + place.tzOffsetMinutes * 60000);
+  const isToday = nowLocal.getUTCFullYear() === y && nowLocal.getUTCMonth() + 1 === mo && nowLocal.getUTCDate() === d;
+  const nowH = nowLocal.getUTCHours() + nowLocal.getUTCMinutes() / 60 + nowLocal.getUTCSeconds() / 3600;
+  const segAt = (segs, h) => segs.find((s) => h >= s.start && h < s.end) || null;
+  if (t.polar) {
+    const note = `<p class="note-text">No sunrise or sunset on this date at this latitude (polar day/night) — Hora, Choghadiya and Rahu Kaal are undefined for this day. Panchanga, transits and the Bala/Bhadra/Panchaka checks below still apply.</p>`;
+    $("dailyHoraNow").innerHTML = note; $("dailyChogNow").innerHTML = note; $("dailyRahuCard").innerHTML = note;
+    return;
+  }
+  const adjH = nowH < t.sunrise ? nowH + 24 : nowH;
+  const horaNow = isToday ? segAt(t.hora, adjH) : null;
+  const chogNow = isToday ? segAt(t.choghadiya, adjH) : null;
+  const bar = (seg) => {
+    const pct = Math.max(0, Math.min(100, ((adjH - seg.start) / (seg.end - seg.start)) * 100));
+    const leftMin = Math.max(0, Math.round((seg.end - adjH) * 60));
+    const leftTxt = leftMin >= 60 ? `${Math.floor(leftMin / 60)}h ${String(leftMin % 60).padStart(2, "0")}m` : `${leftMin} min`;
+    return `<div class="nowbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${pct.toFixed(1)}%"></i></div>` +
+      `<p class="note-text">${hi ? `${leftTxt} शेष · समाप्ति ${fmtHours(seg.end)}` : `${leftTxt} left · ends ${fmtHours(seg.end)}`}</p>`;
+  };
+  $("dailyHoraNow").innerHTML = horaNow
+    ? `<p><strong>${esc(horaNow.lordName)} Hora</strong> · ${fmtHours(horaNow.start)}–${fmtHours(horaNow.end)}${horaNow.good ? " · benefic lord" : ""}</p>${bar(horaNow)}`
+    : `<p class="note-text">${isToday ? "—" : "Pick today's date to see the current hora."} Day's first hora: ${esc(t.hora[0].lordName)} from ${fmtHours(t.sunrise)}.</p>`;
+  $("dailyChogNow").innerHTML = chogNow
+    ? `<p><strong>${esc(chogNow.name)}</strong> · ${fmtHours(chogNow.start)}–${fmtHours(chogNow.end)} · ${chogNow.good ? "favourable" : "avoid for new starts"}</p>${bar(chogNow)}`
+    : `<p class="note-text">${isToday ? "—" : "Pick today's date to see the current choghadiya."} Day starts with ${esc(t.choghadiya[0].name)} at ${fmtHours(t.sunrise)}.</p>`;
+  const rk = t.trikalam.rahu;
+  const inRk = isToday && nowH >= rk.start && nowH < rk.end;
+  $("dailyRahuCard").innerHTML = `<p><strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong>${inRk ? " · <strong>running now</strong>" : ""}</p><p class="note-text">Traditionally avoided for starting new ventures. Yamaganda ${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)} · Gulika ${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</p>`;
+}
+setInterval(() => { if (lastDailyCtx) paintNowCards(); }, 60000);
+
 function renderDailyPlus(bundle, place, y, mo, d, dp) {
   lastDailyCtx = { place, y, mo, d };
   const t = bundle.timings;
@@ -2495,24 +2628,16 @@ function renderDailyPlus(bundle, place, y, mo, d, dp) {
   const isToday = nowLocal.getUTCFullYear() === y && nowLocal.getUTCMonth() + 1 === mo && nowLocal.getUTCDate() === d;
   const nowH = nowLocal.getUTCHours() + nowLocal.getUTCMinutes() / 60;
   const segAt = (segs, h) => segs.find((s) => h >= s.start && h < s.end) || null;
+  paintNowCards();
+  fillScanActivities();
 
   if (t.polar) {
-    const note = `<p class="note-text">No sunrise or sunset on this date at this latitude (polar day/night) — Hora, Choghadiya and Rahu Kaal are undefined for this day. Panchanga, transits and the Bala/Bhadra/Panchaka checks below still apply.</p>`;
-    $("dailyHoraNow").innerHTML = note; $("dailyChogNow").innerHTML = note; $("dailyRahuCard").innerHTML = note;
     $("horaTable").innerHTML = ""; $("choghadiyaTable").innerHTML = ""; $("trikalamBlock").innerHTML = "";
     $("shuddhiBlock").innerHTML = `<p class="note-text">Muhurta Shuddhi needs sunrise-based segments, which do not exist on a polar day/night date.</p>`;
   } else {
     const horaNow = isToday ? segAt(t.hora, nowH < t.sunrise ? nowH + 24 : nowH) : null;
     const chogNow = isToday ? segAt(t.choghadiya, nowH < t.sunrise ? nowH + 24 : nowH) : null;
-    $("dailyHoraNow").innerHTML = horaNow
-      ? `<p><strong>${esc(horaNow.lordName)} Hora</strong> · ${fmtHours(horaNow.start)}–${fmtHours(horaNow.end)}${horaNow.good ? " · benefic lord" : ""}</p>`
-      : `<p class="note-text">${isToday ? "—" : "Pick today's date to see the current hora."} Day's first hora: ${esc(t.hora[0].lordName)} from ${fmtHours(t.sunrise)}.</p>`;
-    $("dailyChogNow").innerHTML = chogNow
-      ? `<p><strong>${esc(chogNow.name)}</strong> · ${fmtHours(chogNow.start)}–${fmtHours(chogNow.end)} · ${chogNow.good ? "favourable" : "avoid for new starts"}</p>`
-      : `<p class="note-text">${isToday ? "—" : "Pick today's date to see the current choghadiya."} Day starts with ${esc(t.choghadiya[0].name)} at ${fmtHours(t.sunrise)}.</p>`;
     const rk = t.trikalam.rahu;
-    const inRk = isToday && nowH >= rk.start && nowH < rk.end;
-    $("dailyRahuCard").innerHTML = `<p><strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong>${inRk ? " · <strong>running now</strong>" : ""}</p><p class="note-text">Traditionally avoided for starting new ventures. Yamaganda ${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)} · Gulika ${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</p>`;
 
     let hh = `<thead><tr><th>Hora</th><th>Lord</th><th>Start</th><th>End</th><th></th></tr></thead><tbody>`;
     t.hora.forEach((s, i) => { hh += `<tr${horaNow === s ? ' class="row-now"' : ""}><td>${i + 1}${s.night ? " (night)" : ""}</td><td>${esc(s.lordName)}</td><td class="num">${fmtHours(s.start)}</td><td class="num">${fmtHours(s.end)}</td><td>${s.good ? "benefic" : ""}</td></tr>`; });
@@ -2609,6 +2734,73 @@ function renderGrahanPrasna(bundle) {
 }
 
 $("dailyForm").addEventListener("submit", (e) => { e.preventDefault(); renderDaily(); });
+
+// ---------- Batch 3: 30-day Muhurta scanner ----------
+// The scan itself runs in the worker (SCAN_MUHURTA — a loop over the
+// daily modules). This panel only sends the Daily form's place/date
+// and the ACTIVE chart's birth Moon, and renders the filter windows
+// that come back. No chart → no scan: the Moon is never invented.
+const SCAN_LABELS_HI = { travel: "यात्रा", business: "व्यापार / नया कार्य", study: "अध्ययन / परीक्षा", marriage: "विवाह" };
+function fillScanActivities() {
+  const sel = $("scanActivity");
+  if (!sel) return;
+  const cur = sel.value || "travel";
+  sel.innerHTML = MUHURTA_ACTIVITIES.map((a) => `<option value="${a}">${lang === "hi" ? SCAN_LABELS_HI[a] : MUHURTA_PRESETS[a].label}</option>`).join("");
+  sel.value = MUHURTA_ACTIVITIES.includes(cur) ? cur : "travel";
+  const math = $("scanMathText");
+  if (math && !math.dataset.filled) {
+    math.dataset.filled = "1";
+    math.textContent = "Filter presets (exactly as coded in js/muhurta-scan.js): " +
+      MUHURTA_ACTIVITIES.map((a) => `${MUHURTA_PRESETS[a].label} — ${MUHURTA_PRESETS[a].definition}`).join(" ");
+  }
+}
+function renderScanResult(res, moon) {
+  const hi = lang === "hi";
+  const passing = res.days.filter((r) => r.pass);
+  const head = `<p>${hi
+    ? `30 दिनों में से <strong>${res.passedCount}</strong> दिन इस फ़िल्टर-समूह से गुज़रे — जन्म चंद्र: ${nakName(moon.nakshatra.index)}, ${signName(moon.sign)} राशि। ये केवल फ़िल्टर अवधियाँ हैं; कोई दिन क्रमबद्ध या “सर्वश्रेष्ठ” नहीं है।`
+    : `<strong>${res.passedCount} of 30 days</strong> pass every filter in this preset — for a birth Moon in ${nakName(moon.nakshatra.index)} (${signName(moon.sign)}). These are filter windows only; no day is ranked or called best.`}</p>`;
+  if (!passing.length) {
+    $("scanBlock").innerHTML = head + `<p class="note-text">${hi ? "इस अवधि में कोई दिन सभी फ़िल्टरों से नहीं गुज़रा।" : "No day in this span passes all the filters."}</p>`;
+    return;
+  }
+  const yn = (b) => b ? "✓" : "✗";
+  let th = `<div class="table-scroll"><table class="kv-table"><thead><tr><th>${hi ? "तिथि" : "Date"}</th><th>${hi ? "अवधियाँ (चौघड़िया)" : "Windows (Choghadiya)"}</th><th>${hi ? "फ़िल्टर" : "Filters"}</th></tr></thead><tbody>`;
+  for (const r of passing) {
+    const wins = r.windows.map((w) => `${esc(w.name)} ${fmtHours(w.start)}–${fmtHours(w.end)}`).join(" · ");
+    const filters = `${hi ? "तारा" : "Tara"} ${yn(r.tara.good)} (${esc(r.tara.name)}) · ${hi ? "चंद्र" : "Chandra"} ${yn(r.chandra.favourable)} (${hi ? `${r.chandra.house}वाँ भाव` : `${ordinal(r.chandra.house)} house`}) · ${hi ? "पंचक" : "Panchaka"} ${r.panchakaActive ? (hi ? "चल रहा है" : "running") : (hi ? "नहीं" : "clear")}`;
+    th += `<tr><td class="num">${esc(r.dateISO)}</td><td>${wins}</td><td class="note-text">${filters}</td></tr>`;
+  }
+  $("scanBlock").innerHTML = head + th + "</tbody></table></div>";
+}
+$("scanForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const status = $("scanStatus");
+  const hi = lang === "hi";
+  if (!lastChart) {
+    status.textContent = "";
+    $("scanBlock").innerHTML = `<p class="note-text">${hi
+      ? "पहले ऊपर कुंडली बनाएँ (या सहेजी हुई प्रोफ़ाइल खोलें) — स्कैन के लिए आपके जन्म चंद्र का नक्षत्र व राशि चाहिए, और यह उन्हें कभी गढ़ता नहीं है।"
+      : "Generate a chart above first (or restore a saved profile) — the scan needs your birth Moon's nakshatra and sign, and it never invents them."}</p>`;
+    return;
+  }
+  const moon = lastChart.grahas.find((g) => g.name === "Moon");
+  const dv = $("d-date").value;
+  const [y, mo, d] = dv ? dv.split("-").map(Number) : (() => { const n = new Date(); return [n.getFullYear(), n.getMonth() + 1, n.getDate()]; })();
+  const place = { lat: parseFloat($("d-lat").value), lon: parseFloat($("d-lon").value), tzOffsetMinutes: offsetForForm("d", "d-tz", y, mo, d, 12, 0) };
+  status.textContent = hi ? "वर्कर में 30 दिन स्कैन हो रहे हैं…" : "Scanning 30 days in the worker…";
+  try {
+    const res = await ephem.call("SCAN_MUHURTA", {
+      place, year: y, month: mo, day: d, days: 30,
+      activity: $("scanActivity").value,
+      natalNakIdx: moon.nakshatra.index, natalMoonSign: moon.sign,
+    });
+    renderScanResult(res, moon);
+    status.textContent = "";
+  } catch (err) {
+    status.textContent = `Scan failed: ${err.message}`;
+  }
+});
 { const n = new Date(); $("d-date").value = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; }
 
 // ---------- method section (Phase 3) ----------

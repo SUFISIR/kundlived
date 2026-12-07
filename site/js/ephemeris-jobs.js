@@ -17,9 +17,10 @@
  * COMPUTE_TRIGGERS, COMPUTE_SKYCAL, COMPUTE_MASA,
  * COMPUTE_EPHEMERIS_CSV, COMPUTE_VARSHAPHAL, COMPUTE_SENSITIVITY,
  * COMPUTE_BTR, COMPUTE_SADE_SATI, COMPUTE_RULING, COMPUTE_PRATYANTARS,
- * COMPUTE_GOCHAR, COMPUTE_DAILY, COMPUTE_ACG, COMPUTE_LIFEWEATHER.
- * SCAN_MUHURTA is reserved for Batch 3 and returns a clean
- * not-implemented error until then.
+ * COMPUTE_GOCHAR, COMPUTE_DAILY, COMPUTE_ACG, COMPUTE_LIFEWEATHER,
+ * SCAN_MUHURTA (Batch 3: the 30-day muhurta filter scanner — a loop
+ * over the same daily modules COMPUTE_DAILY bundles, run in the
+ * worker so 30 days of panchanga work never touches the UI thread).
  */
 import { SIGNS, YOGA_NAMES, VIM_ORDER, VIM_YEARS, norm360, nakshatraOf, navamsaSign } from "./kundli.js";
 import { computeAdvanced } from "./advanced.js";
@@ -29,7 +30,8 @@ import { ayanamsaValue, pratyantarsOf, timeSensitivity, btrScan } from "./featur
 import { yoginiDasha, charaDasha, kalachakraDasha, sudarshanaChakra } from "./dashas.js";
 import { timeUpagrahas, specialLagnas, nextEclipses } from "./skypack.js";
 import { gocharToday, dailyPanchanga, sadeSati, dailyRashifal } from "./daily.js";
-import { dayTimings, bhadraWindows, panchakaPeriod, panchakaRahitha, monthlyRiseSet, sankrantiCalendar, sunriseHours, sunsetHours } from "./dailyplus.js";
+import { dayTimings, bhadraWindows, panchakaPeriod, panchakaRahitha, monthlyRiseSet, sankrantiCalendar, sunriseHours, sunsetHours, abhijitMuhurta } from "./dailyplus.js";
+import { scanMuhurta } from "./muhurta-scan.js";
 import { gocharTriggers, lifetimeEclipseHits, ayanamsaExplorer, fixedStars, lifeMap, skyCalendar, declinations, masaPravesha, ephemerisCsv, sadeSatiLifetime } from "./phasea.js";
 import { solarReturnJd, chartAtJd, varshesha, muddaDasha, tithiPraveshaJd } from "./varshaphal.js";
 import { acgData, lifeWeather } from "./visuals.js";
@@ -265,6 +267,7 @@ export function createJobRunner(engine) {
         const gc = gocharToday(engine, place.tzOffsetMinutes);
         const rf = dailyRashifal(engine, place.tzOffsetMinutes);
         const timings = dayTimings(engine, place, y, mo, d);
+        const abhijit = abhijitMuhurta(engine, place, y, mo, d);
         const bw = bhadraWindows(engine, place, y, mo, d);
         const jd0Ut = swe.julday(y, mo, d, 0) - place.tzOffsetMinutes / 1440;
         const bhadra = bw.map((w) => ({
@@ -292,15 +295,18 @@ export function createJobRunner(engine) {
           lat: place.lat, lon: place.lon, tzOffsetMinutes: place.tzOffsetMinutes, placeName: place.name || "",
         };
         const prasnaChart = engine.computeChart(pInput);
-        return { dp, gc, rf, timings, bhadra, panchaka, rahitha, monthly, sankranti, eclipses, prasnaChart };
+        return { dp, gc, rf, timings, abhijit, bhadra, panchaka, rahitha, monthly, sankranti, eclipses, prasnaChart };
       }
       case "COMPUTE_ACG":
         return { data: acgData(engine, payload.chart) };
       case "COMPUTE_LIFEWEATHER":
         return { rows: lifeWeather(engine, payload.chart, payload.adv, payload.years) };
       case "SCAN_MUHURTA":
-        // Reserved in the protocol for Batch 3 (30-day muhurta scanner).
-        throw new Error("SCAN_MUHURTA is not implemented yet — it arrives with the Batch 3 muhurta scanner.");
+        // Batch 3: payload { place, year, month, day, days, activity,
+        // natalNakIdx, natalMoonSign } — see js/muhurta-scan.js. The
+        // scan is a loop over the daily modules, so its windows agree
+        // with the single-day Daily views by construction.
+        return scanMuhurta(engine, payload);
       default:
         throw new Error(`Unknown ephemeris job type: ${type}`);
     }

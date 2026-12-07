@@ -394,6 +394,17 @@ try {
     (await vis("#astro")) === true &&
     (await ev(`document.querySelectorAll('#acgMap svg line, #acgMap svg path').length`)) > 20 &&
     (await ev(`document.getElementById('astroProfileText').textContent`)).includes("29/5/1996"));
+  // Batch 3: clickable astrocartography — gazetteer city + map tap.
+  await ev(`(() => { const s = document.getElementById('acgCityPick'); const o = [...s.options].find((x) => x.text.startsWith('Ranchi')); s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await waitFor("document.getElementById('acgNearby').textContent.includes('Mercury DSC')", 20000, "acg nearby Ranchi");
+  log("batch 3: picking Ranchi lists its lines within 300 km (Mercury DSC + Mars DSC with distances)",
+    (await ev(`document.getElementById('acgNearby').textContent`)).includes("Mars DSC") &&
+    (await ev(`document.getElementById('acgNearby').textContent`)).includes("km"));
+  log("batch 3: nearby readout keeps the no-lucky-place line",
+    (await ev(`document.getElementById('acgNearby').textContent`)).includes("no claim that any place is lucky"));
+  await ev(`(() => { const s = document.getElementById('acgSvg'); const r = s.getBoundingClientRect(); const x = r.left + r.width * 0.3, y = r.top + r.height * 0.4; s.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: x, clientY: y })); s.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, clientX: x, clientY: y })); })()`);
+  await waitFor("document.getElementById('acgNearby').textContent.includes('300 km') && !document.getElementById('acgNearby').textContent.includes('Ranchi')", 20000, "acg tap readout");
+  log("batch 3: tapping the map sets an inspected point and refreshes the readout", true);
   await click('[data-view="method"]');
   await ev(`(() => { document.getElementById('numDate').value = '1996-05-29'; document.getElementById('numBtn').click(); })()`);
   await waitFor(`document.querySelectorAll('#benchmarkBlock tbody tr').length === 103`, 15000, "benchmark table");
@@ -476,6 +487,26 @@ try {
   // personal transit strip counted from the natal Moon + Lagna.
   log("Daily personal strip: transits counted from natal Moon + Lagna",
     await ev(`!document.getElementById('dailyPersonal').hidden && document.getElementById('dailyPersonalBlock').textContent.includes('from your Moon') && document.getElementById('dailyPersonalBlock').textContent.includes('Virgo')`));
+  // Batch 3: Abhijit row, live remaining-time bars, muhurta scanner.
+  log("batch 3: Daily Panchanga shows the Abhijit Muhurta row",
+    (await ev(`document.getElementById('dailyPanchangaBlock').textContent`)).includes("Abhijit"));
+  // Pin the Daily date to the place-local today (Hisar) so the "now"
+  // cards are in their live state regardless of the test machine's TZ.
+  await ev(`(() => { const n = new Date(Date.now() + 330 * 60000); document.getElementById('d-date').value = n.toISOString().slice(0, 10); document.getElementById('dailyForm').requestSubmit(); })()`);
+  await waitFor(`document.querySelectorAll('#horaTable tbody tr').length === 24`, 30000, "hora table (place-local today)");
+  log("batch 3: Hora + Choghadiya now-cards carry live remaining-time bars",
+    (await ev(`document.querySelectorAll('#dailyHoraNow .nowbar, #dailyChogNow .nowbar').length`)) === 2 &&
+    (await ev(`document.getElementById('dailyChogNow').textContent`)).includes("left · ends") &&
+    (await ev(`document.querySelector('#dailyHoraNow .nowbar').getAttribute('role')`)) === "progressbar");
+  await ev(`document.getElementById('scanForm').requestSubmit()`);
+  await waitFor("document.getElementById('scanBlock').textContent.includes('of 30 days')", 60000, "muhurta scan results");
+  log("batch 3: muhurta scanner lists filter windows for the golden Moon (travel preset)",
+    (await ev(`document.querySelectorAll('#scanBlock tbody tr').length`)) > 0 &&
+    (await ev(`document.getElementById('scanBlock').textContent`)).includes("Tara ✓") &&
+    (await ev(`document.getElementById('scanBlock').textContent`)).includes("filter windows only"));
+  log("batch 3: scanner prints its filter presets and never ranks a day",
+    (await ev(`document.getElementById('scanMathText').textContent`)).includes("Filter presets") &&
+    !(await ev(`document.getElementById('scanBlock').textContent`)).toLowerCase().includes("best day"));
   await ev(`(() => { const dts = document.querySelectorAll('details.math-source'); dts.forEach((d) => { d.open = true; }); return dts.length; })()`);
   log("Show Math & Source toggles exist and open", (await ev(`document.querySelectorAll('details.math-source').length`)) >= 3);
   await click('[data-view="calculator"]');
@@ -524,6 +555,16 @@ try {
   await click("#modeAshtakoota");
   log("Stage C: Ashtakoota mode restores the classical panel",
     (await vis("#matchResultPanel")) === true && (await vis("#synastryPanel")) === false);
+  // Batch 3: D9 synastry + Dasha-Sandhi panels inside the Milan result.
+  log("batch 3: D9 synastry renders both partners' Navamsa tables (Partner A: Aquarius D9 Lagna, lord Saturn)",
+    (await ev(`document.querySelectorAll('#d9SynastryBlock table').length`)) >= 2 &&
+    (await ev(`document.getElementById('d9SynastryBlock').textContent`)).includes("Aquarius") &&
+    (await ev(`document.getElementById('d9SynastryBlock').textContent`)).includes("Saturn") &&
+    (await ev(`document.getElementById('d9SynastryBlock').textContent`)).includes("Venus"));
+  log("batch 3: Dasha-Sandhi panel lists period changes and states an overlap verdict",
+    (await ev(`document.querySelectorAll('#dashaSandhiBlock table tr').length`)) > 0 &&
+    /Sandhi overlap:|No sandhi-overlap/.test(await ev(`document.getElementById('dashaSandhiBlock').textContent`)) &&
+    (await ev(`document.getElementById('dashaSandhiBlock').textContent`)).includes("timing note"));
 
   // ---------- D. Hindi toggle translates tabs ----------
   await click('[data-view="calculator"]');
@@ -534,6 +575,10 @@ try {
   log("Hindi: swept section headings translate too (Daily Panchanga, Glossary)",
     (await ev(`document.querySelector('[data-i18n="hDailyPanchanga"]').textContent`)).includes("दैनिक पंचांग") &&
     (await ev(`document.querySelector('[data-i18n="glossaryTitle"]').textContent`)).includes("शब्दावली"));
+  log("Hindi: Batch 3 headings translate (Muhurta scanner, D9 synastry, Dasha-Sandhi)",
+    (await ev(`document.querySelector('[data-i18n="hScan"]').textContent`)).includes("मुहूर्त स्कैनर") &&
+    (await ev(`document.querySelector('[data-i18n="hD9Synastry"]').textContent`)).includes("नवांश") &&
+    (await ev(`document.querySelector('[data-i18n="hDashaSandhi"]').textContent`)).includes("दशा-संधि"));
   await click("#langToggle");
 
   // ---------- E. Print media reveals everything ----------

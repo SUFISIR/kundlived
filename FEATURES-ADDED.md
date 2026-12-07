@@ -699,6 +699,125 @@ plus app/index/CSS growth; no new WASM or data files).
 
 ---
 
+## Batch 3 — Daily Muhurta, Deep Compatibility & Astrocartography (2026-12-06)
+
+Owner's batch queue, Batch 3 of 3, on the verified Batch 2 base.
+Final regression: **Node battery 2,645 checks, 0 failed** (Batch 2's
+2,556 + verify-worker 46 → 48 + i18n-coverage 227 → 234 + the new
+verify-batch3 suite, 80); **e2e 232/232** (was 222; +10 Batch 3
+checks); benchmark 103/103; oracle ladder PASS locally (worst body
+Mercury 0.00102°; the documented 1900 Moon DE431-vs-DE440 25.4″ note
+reproduced). SW cache: `kundlived-v11-batch3` (the three new modules
+added to the shell precache). Payload (site/ excl. tests/):
+4,011,530 → 4,048,982 bytes (**+37,452, +0.9%**).
+
+### 1. Live Panchanga + 30-day Muhurta scanner — DONE
+
+**Abhijit Muhurta** (new `abhijitMuhurta` in dailyplus.js): the 8th
+of the day's 15 muhurtas (one muhurta = day-length ÷ 15), centred
+exactly on local midday; undefined on polar dates. It rides the
+COMPUTE_DAILY bundle and renders as a row in the Daily Panchanga
+table with the definition printed in the panel note. The suite
+asserts centre == (sunrise + sunset)/2 and width == day-length/15
+to 1e-9 on three place-days.
+
+**Live remaining-time bars**: the Hora-now and Choghadiya-now cards
+are now painted by one `paintNowCards()` from the last COMPUTE_DAILY
+bundle (no new computation — the clock moving over the bundle's own
+segments), each carrying a progress bar (role=progressbar) and a
+"time left · ends HH:MM" line in EN/HI; a 60-second timer repaints
+the three now-cards while the page sits open. The e2e pins the
+Daily date to the place-local today (Hisar) before asserting the
+bars, so the check is timezone-proof.
+
+**SCAN_MUHURTA implemented** (new pure module `js/muhurta-scan.js`;
+the Batch 1 stub is gone). The worker job loops the EXISTING
+single-day functions (dailyPanchanga, dayTimings, bhadraWindows,
+panchakaPeriod, taraBala, chandraBala) over 30 days from the Daily
+form's date at the Daily location — it is a loop over the single-day
+views, not a second implementation. Activities are DECLARED FILTER
+PRESETS, printed in full in the panel's Math & Source note (the
+note text is generated from the module's own MUHURTA_PRESETS, so
+print and code cannot drift): segment filter for all presets =
+daytime favourable Choghadiya overlapping neither Rahu Kaal nor
+Bhadra (Business restricts segment names to Labha/Amrit/Shubha, as
+the Shuddhi panel does); day filters — travel: Tara Bala favourable
++ Panchaka not running; business: Chandra Bala favourable; study:
+Tara + Chandra; marriage: Tara + Chandra + Panchaka not running.
+**Honesty rule kept**: the panel and results say "filter windows
+only" in both languages; no day is ranked and none is called best
+or auspicious (an e2e check asserts the wording). The scan requires
+the active chart's birth Moon (nakshatra + sign) — with no chart it
+refuses and says why, in EN/HI; it never invents a Moon.
+Verification (verify-batch3): for the golden profile, Hisar, 30
+days from 2026-12-07, all four presets — every day's pass flag and
+window list equals an independent recomputation in the suite from
+the single-day modules with the preset table restated; no listed
+window touches Rahu Kaal or Bhadra; bad inputs throw cleanly; a
+polar (Tromsø, June) span returns 30 unpassed polar rows.
+verify-worker's old stub check was replaced (not weakened): the job
+now returns results deep-equal to the direct module call.
+
+### 2. Deep Compatibility — DONE
+
+The pre-existing pieces were verified reachable and are surfaced in
+the Milan result as before: saved-profile pickers on both forms,
+Mangal Dosha with cancellations (in the deeper-comparison block),
+and the Nadi/Bhakoota cancellation flags with reasons (matchFlags).
+Added, both computed from the two charts the match already builds
+(no new engine):
+
+**Navamsa (D9) synastry** (new pure module `js/matchdeep.js`): for
+each partner — D9 Lagna + its lord, Venus, Moon: D9 sign, house in
+their own D9, house in the OTHER partner's D9, and the other's D9
+grahas sharing that sign, as two factual tables; reading notes
+follow, explicitly labelled as the classical tradition's. Suite:
+golden hand expectations (D9 Lagna Aquarius, lord Saturn; Venus in
+Libra D9 — own sign; Moon vargottama Virgo) plus every row
+re-derived inline from the raw chart d9Sign data.
+
+**Dasha-Sandhi overlap**: both partners' Mahadasha/Antardasha
+change dates over the next 10 years (the charts' own preformatted
+dates), with windows where BOTH change within 30 days flagged as a
+"sandhi overlap — traditionally read as a sensitive transition
+window", labelled a timing note, not a prediction. Suite: synthetic
+trees prove the flag (10 days apart flagged; 40 days not; a 5-day
+window flags nothing; the first MD start is not a change) and the
+real pair proves the change lists are exactly the charts'
+boundaries in the window (incl. the golden Jupiter Venus → Sun
+change) and the flagged pairs equal a brute-force cross-product.
+
+### 3. Clickable Astrocartography cities — DONE
+
+New pure module `js/acg-near.js`: distances from a point to the
+DRAWN line geometry — the pole-to-pole meridian segment for MC/IC
+(when the perpendicular foot falls on the anti-meridian side, the
+nearest segment point is a pole) and the rendered 2°-latitude
+polyline for ASC/DSC (great-circle point-to-segment). UI: tapping
+the map (a press that barely moves — drag-pan is untouched) sets an
+inspected point with a marker, and a gazetteer picker (the same 95
+places) sets it by city; the readout lists every line within
+300 km, nearest first, with kind gloss (culminating / rising / …)
+and the graha's traditional theme labelled as the tradition's
+attribution; the view's "no place is lucky or unlucky" line is
+repeated under the readout. Suite: a point on the Moon MC meridian
+reports 0 km; a curve vertex reports 0 km; meridian distances match
+a brute-force haversine minimisation over the meridian for all 9
+grahas; ASC distance agrees with a finely (0.25°) re-derived true
+curve within 6 km; Hisar–Delhi ≈ 158 km; antipodes = π·R; Ranchi
+regression (Mercury DSC ≈ 25.9 km, Mars DSC ≈ 36.6 km); Hisar has
+no line within 300 km for the golden chart. E2e: Ranchi pick lists
+Mercury DSC + Mars DSC with the honesty line; a synthetic map tap
+moves the readout to the tapped point.
+
+**Placement note (judgment call, reported):** the scanner's start
+date is the Daily form's selected date (which defaults to today),
+so "the next 30 days" is counted from the day the user is looking
+at — the results header states the span's basis (the birth Moon)
+and the no-ranking rule in both languages.
+
+---
+
 ## Batch 2 — Interactive Kundli Depth (2026-12-06)
 
 Owner's batch queue, Batch 2 of 3, on the verified Batch 1 base.

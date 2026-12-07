@@ -1104,6 +1104,10 @@
           <div id="matchFlags"></div>
           <div class="panel-head" style="margin-top:1rem"><h3 data-i18n="hDeepCompare">Deeper comparison (beyond the score)</h3></div>
           <div id="deepCompareBlock"></div>
+          <div class="panel-head" style="margin-top:1rem"><h3 data-i18n="hD9Synastry">Navamsa (D9) synastry</h3></div>
+          <div id="d9SynastryBlock"></div>
+          <div class="panel-head" style="margin-top:1rem"><h3 data-i18n="hDashaSandhi">Dasha-Sandhi overlap (next 10 years)</h3></div>
+          <div id="dashaSandhiBlock"></div>
         </div>
         <div class="panel" id="synastryPanel" hidden>
           <div class="panel-head"><h3 data-i18n="hSynastry">Synastry &amp; Composite (Western method)</h3></div>
@@ -1232,6 +1236,24 @@
           <div id="shuddhiBlock"></div>
         </div>
         <div class="panel">
+          <div class="panel-head"><h3 data-i18n="hScan">30-Day Muhurta Scanner — filter windows</h3></div>
+          <p class="note-text" data-i18n="scanIntro">This scanner lists only the windows that pass a declared set of classical filters. No day is ranked, and no day is called “best” or “auspicious” — a day either passes every filter in the chosen preset or it is not listed. Each preset is printed in full in the Math &amp; Source note below.</p>
+          <form class="mini-form" id="scanForm">
+            <div class="form-row">
+              <label class="field"><span class="field-label" data-i18n="fScanActivity">Activity</span><select id="scanActivity"></select></label>
+            </div>
+            <div class="kv-actions no-print">
+              <button class="btn-primary" type="submit"><span data-i18n="bScanRun">Scan the next 30 days</span></button>
+              <span class="note-text" id="scanStatus" role="status"></span>
+            </div>
+          </form>
+          <div id="scanBlock"></div>
+          <details class="math-source"><summary>Show Math &amp; Source</summary>
+            <p id="scanMathText"></p>
+            <p>The scan runs in the ephemeris Web Worker as a loop over the same single-day functions this page uses (dailyPanchanga, dayTimings, bhadraWindows, panchakaPeriod — all PyJHora-mirrored), so a scanned day agrees with this page's own panels for that day by construction. Tara Bala and Chandra Bala are taken from your active chart's birth Moon (nakshatra and sign) — if no chart has been generated, the scan refuses to run rather than invent a Moon.</p>
+          </details>
+        </div>
+        <div class="panel">
           <div class="panel-head"><h3 data-i18n="hMonthly">Monthly rise/set table &amp; Sankranti calendar</h3></div>
           <div class="kv-actions no-print">
             <label class="field"><span class="field-label" data-i18n="fMonth">Month</span><input type="month" id="monthInput"></label>
@@ -1278,6 +1300,11 @@
           <div class="kv-actions no-print" id="acgFilters"></div>
           <div id="acgMap"></div>
           <p class="muted" id="acgInfo">Click a line for its data.</p>
+          <div class="panel-head" style="margin-top:1rem"><h3 data-i18n="hAcgNear">Lines near a place</h3></div>
+          <form class="mini-form" id="acgCityForm">
+            <label class="field"><span class="field-label" data-i18n="fAcgCity">Pick a city (or tap the map)</span><select id="acgCityPick"><option value="">—</option></select></label>
+          </form>
+          <div id="acgNearby"></div>
           <details class="math-source"><summary>Show Math &amp; Source</summary>
             <p>For each graha: apparent equatorial coordinates (RA, Dec) from the Swiss Ephemeris at the birth moment (UT), and GMST at that moment. MC longitude = RA − GMST (constant at all latitudes); IC = MC + 180°. ASC/DSC curves: at latitude φ, cos H = −tan φ · tan Dec; ASC longitude = RA − H − GMST, DSC = RA + H − GMST; where |tan φ · tan Dec| &gt; 1 the graha never rises/sets at that latitude and the curve stops. Verified in the build suite by re-deriving RA/Dec from ecliptic coordinates and brute-forcing horizon altitudes to ~0°.</p>
           </details>

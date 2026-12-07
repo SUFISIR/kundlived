@@ -135,6 +135,20 @@ export function dayTimings(engine, place, y, m, d) {
 }
 
 /* ------------------------------------------------------------------ */
+/* A1b: Abhijit Muhurta (Batch 3) — the 8th of the day's 15 muhurtas. */
+/* One muhurta = day-length / 15; the 8th is centred exactly on local */
+/* midday ((sunrise + sunset) / 2). Declared definition, printed on   */
+/* the Daily page. Polar day/night: undefined, like Hora/Choghadiya.  */
+/* ------------------------------------------------------------------ */
+export function abhijitMuhurta(engine, place, y, m, d) {
+  const sunrise = sunriseHours(engine, place, y, m, d);
+  const sunset = sunsetHours(engine, place, y, m, d);
+  if (sunrise === null || sunset === null) return { polar: true, start: null, end: null };
+  const muhurta = (sunset - sunrise) / 15;
+  return { polar: false, start: sunrise + 7 * muhurta, end: sunrise + 8 * muhurta };
+}
+
+/* ------------------------------------------------------------------ */
 /* A2: Tara Bala / Chandra Bala (pure functions of two positions)      */
 /* ------------------------------------------------------------------ */
 // Tara names by (inclusive count from birth star to day star) mod 9 —

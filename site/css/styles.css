@@ -1355,6 +1355,22 @@ svg { max-width: 100%; }
   border-radius: var(--r-pill);
 }
 
+/* Batch 3: live remaining-time bar in the Daily "now" cards. */
+.nowbar {
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: rgba(164, 156, 200, 0.25);
+  overflow: hidden;
+  margin: 0.45rem 0 0.3rem;
+}
+
+.nowbar i {
+  display: block;
+  height: 100%;
+  background: var(--marigold);
+  border-radius: var(--r-pill);
+}
+
 .today-note {
   font-size: var(--fs-micro);
   color: var(--mist);

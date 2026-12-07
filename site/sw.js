@@ -9,7 +9,7 @@
 // cache on first fetch, so after the first load the whole site —
 // engine included — works fully offline.
 // Birth data is never sent anywhere by the app itself.
-const CACHE = "kundlived-v10-batch2-depth";
+const CACHE = "kundlived-v11-batch3";
 const SHELL = [
   "./",
   "./index.html",
@@ -37,7 +37,10 @@ const SHELL = [
   "./js/kpdeep.js",
   "./js/kundli.js",
   "./js/lalkitab.js",
+  "./js/acg-near.js",
   "./js/matching.js",
+  "./js/matchdeep.js",
+  "./js/muhurta-scan.js",
   "./js/numerology.js",
   "./js/phasea.js",
   "./js/places.js",
