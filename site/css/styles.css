@@ -1514,3 +1514,27 @@ nav a.view-tab.active:hover { color: #1a1405; }
   .result-tab-hidden { display: block !important; }
   .result-tabs { display: none !important; }
 }
+
+/* ---------- Gemini-review fix round ---------- */
+/* Engine loading state: a small pulsing dot + line inside the form. */
+.engine-status { display: flex; align-items: center; gap: 0.45rem; }
+.engine-dot {
+  width: 0.55rem; height: 0.55rem; border-radius: 50%;
+  background: var(--gold, #C8921B); flex: none;
+  animation: engine-pulse 1.1s ease-in-out infinite;
+}
+@keyframes engine-pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .engine-dot { animation: none; } }
+
+/* On-device profile library (fix 1) */
+.profiles-box {
+  margin-top: 1rem; padding-top: 1rem;
+  border-top: 1px dashed var(--border, #d8c9a3);
+}
+.profile-switch {
+  max-width: 11rem; font: inherit; font-size: 0.85rem;
+  background: transparent; border: none; color: inherit; cursor: pointer;
+}
+.guide-links { margin: 0.5rem 0 0; padding-left: 1.1rem; }
+.guide-links li { margin: 0.25rem 0; }
+.colophon-link { margin-top: 0.6rem; }

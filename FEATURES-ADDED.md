@@ -324,3 +324,86 @@ Highlights:
   blockHtml's new `open` argument, opening every Lal Kitab /
   Numerology block — fixed with explicit arrow wrappers; the new
   default-collapsed e2e check is what caught it.
+
+## Gemini-review fix round (owner order: "Fix everything")
+Applied from the external Gemini deep review (gemini-review.md),
+under the owner's standing rule — solid items applied, doubtful ones
+skipped and reported. SW cache bumped to kundlived-v6-gemini-fixes.
+
+1. **Multi-profile library** — new `js/profiles.js`: multiple named
+   birth profiles in localStorage ONLY. The module has no network or
+   DOM code at all (locked by tests/verify-profiles.mjs source scans:
+   no fetch/XHR/sendBeacon/WebSocket). Header pill is now a switcher
+   (select + Change); the form carries Save / Load / Rename / Delete
+   with the privacy stated beside the controls; every successful
+   generation becomes the active profile and is restored (form +
+   regenerated chart) on the next visit; deleting the active profile
+   falls back to the most recent remaining one; Matching Partner A/B
+   can each be filled from a saved profile. New suite
+   verify-profiles 31/31 (round-trips, persistence, corrupt-storage
+   degradation, privacy scans, wiring locks) + e2e profile flows
+   incl. a zero-network-request delta assertion for rename/delete.
+2. **Hero slimmed** — lead cut to one promise line + one transparency
+   line ("No sign-up · nothing stored · every setting printed on
+   your chart — details in Method"), EN + Hindi; the form is the
+   first substantial block (mobile already hid the lead/orrery).
+3. **SEO pack** — robots.txt + sitemap.xml; canonical; JSON-LD
+   WebApplication + FAQPage in the head; three static crawlable
+   guide pages under site/guides/ (how-to-read-your-chart,
+   what-is-sade-sati, why-numbers-differ) built from the site's own
+   guide content in the Parchment theme, linked from the Guides view
+   and the sitemap. No framework migration.
+4. **"Why do other sites show different numbers?"** — new Method
+   accordion item #sec-why-differ (EN + Hindi): ayanamsa variants,
+   mean vs true node, sunrise conventions, and the Drik Panchang
+   +0.17° lagna offset stated honestly; one-line link from the
+   chart's transparency colophon. Accordion is now 11 items (e2e
+   counts updated to match — content grew, no assertion weakened).
+5. **Sunrise-convention line** on the Daily Hora/Choghadiya panel
+   (EN + Hindi): printed panchangas use apparent (refraction-
+   adjusted, upper-limb) sunrise; KundliVed prints PyJHora's
+   disc-centre convention; a few minutes' difference is expected.
+6. **Audit note reworded** as a "drift alarm" between two
+   independent implementations of the same ephemeris (EN + Hindi);
+   the on-device chart is always the one shown and the server only
+   flags disagreement — never a second opinion on the astrology.
+   The three states and the test-locked substrings ("may be
+   asleep", "matched ✓", "real difference") are unchanged.
+7. **Performance / low-end** — visible "Preparing the ephemeris…"
+   status in the form (form fully typable meanwhile; clears when
+   the engine is in, honest failure text if it cannot load);
+   <link rel="preload"> for swisseph.wasm + swisseph.data. All
+   first-party JS was already deferred ES modules. Initial payload
+   (index.html + both CSS + all JS/JSON + ephemeris glue/WASM/data):
+   3,484,459 → 3,519,285 bytes (+1.0%, the new features; the 2.79 MB
+   ephemeris is unchanged and now preloaded). The guide pages
+   (+17,218 bytes total) are separate documents, not app payload.
+8. **Chart accessibility** — charts.js now builds a full text
+   summary per chart (Lagna, Moon sign, every graha's sign + house
+   in words, retrograde marked) used as the SVG's aria-label AND an
+   in-SVG <desc>, plus a visually-hidden .chart-summary sibling;
+   the main chart's SVG is aria-describedby-linked to its summary
+   and to the graha table's caption (#grahaCaption). E2E asserts
+   the labels on the main + varga charts.
+9. **Plain-reading intro line** (EN + Hindi) above the Plain Words
+   blocks: the blocks describe different facets of one chart and
+   can pull in different directions — the tension is normal, and
+   the last block (Taqat/Dhyan) shows where the chart balances.
+   Block contents unchanged.
+10. **Guides grouping** — Palmistry + Numerology now sit under a
+    separated "Traditional Arts — separate from the calculated
+    chart" heading (EN + Hindi) with their honest labels untouched;
+    nothing moved domains, nothing deleted.
+
+**Skipped, by the owner's standing rule (considered, not done):**
+Lal Kitab 120-year grid (unverifiable against a citable source);
+changing the sunrise convention itself (PyJHora parity — item 5
+adds the explanation only); framework/SSR migration (item 3 is the
+pragmatic substitute); additional languages (out of scope this
+round); custom domain (owner's purchase decision).
+
+**Final regression: Node battery 1,710 checks, 0 failed** (58 + 70
++ 57 + 56 + 84 + 17 + 560 + 17 + 183 + 165 + 38 + 55 + 9 + 34
+benchmark + 4 BTR + 17 tz + 16 review2 + 26 plain + 21 sangam + 31
+profiles + 192 i18n-coverage) **and e2e 175/175** (was 151; +24 new
+checks, accordion counts updated 10 → 11 for the new Method item).

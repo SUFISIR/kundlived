@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Do Other Sites Show Different Kundli Numbers? — KundliVed Guide</title>
+  <meta name="description" content="Different kundli sites show different degrees for the same birth — usually a different convention, not an error: ayanamsa variants, mean vs true Rahu–Ketu, sunrise conventions, and the known Drik Panchang lagna offset, explained in plain words.">
+  <link rel="canonical" href="https://kundlived.pages.dev/guides/why-numbers-differ.html">
+  <link rel="icon" href="../icons/icon-192.png" type="image/png">
+  <style>
+    :root { --bg:#FBF5E6; --surface:#FFFDF6; --ink:#2A1B16; --muted:#6B5848; --accent:#B3261E; --gold:#C8921B; --border:#E3D5B8; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Source Sans 3", system-ui, sans-serif; line-height:1.65; }
+    .wrap { max-width:44rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+    .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+    .logo b { color:var(--accent); }
+    nav a { color:var(--accent); font-weight:600; text-decoration:none; }
+    h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.1rem; line-height:1.2; margin:.2rem 0 .6rem; }
+    h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.45rem; margin:1.8rem 0 .4rem; }
+    .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+    .muted { color:var(--muted); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:.7rem; padding:1rem 1.2rem; margin:1.4rem 0; }
+    .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+    footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+    footer a, .card a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="../index.html">Kundli<b>Ved</b></a>
+      <nav><a href="../index.html#top">Open the calculator →</a></nav>
+    </header>
+
+    <p class="kicker">KundliVed Guide</p>
+    <h1>Why do other sites show different numbers?</h1>
+    <p class="muted">You entered the same birth date, time and place into two kundli sites and got different degrees. Before assuming one of them is broken, check the four conventions below — they explain almost every mismatch, and KundliVed prints its own settings on every chart precisely so this comparison is possible.</p>
+
+    <h2>1. Ayanamsa variants</h2>
+    <p>Lahiri, Raman, KP and True Chitra differ by up to about a degree. A site that does not state its ayanamsa can show different degrees from ours without either being wrong — KundliVed prints its ayanamsa on every chart, to the arc-second, and you can switch it in the form above the chart.</p>
+
+    <h2>2. Mean vs true node</h2>
+    <p>Rahu–Ketu come in two standard forms: the mean (averaged) node and the true (instantaneous) node, which can differ by about 1.5°. KundliVed uses the mean node by default (the PyJHora convention) and prints that on the chart; the switch under the chart selects the true node instead.</p>
+
+    <h2>3. Sunrise conventions</h2>
+    <p>Tithi, vara and the daily timings depend on when sunrise is taken — the centre of the Sun's disc at the horizon (the PyJHora convention, used here) or the refraction-adjusted upper limb (most printed panchangas). Times can shift by a few minutes; planet positions are unaffected.</p>
+
+    <h2>4. The Drik Panchang lagna offset</h2>
+    <p>In our published benchmark, Drik Panchang's lagna runs about +0.17° ahead of the Swiss Ephemeris consensus. That is their convention differing, not their error and not ours — their convention differs from ours; ours is printed on every chart, so you always know which numbers are being compared.</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">Compare your chart, settings visible</h2>
+      <p>KundliVed even has a “Compare With Another Software” tool: enter the degrees another site shows, and it shows the difference and the likely reason. Free, no sign-up, calculated in your browser.</p>
+      <a class="cta" href="../index.html#top">Generate your kundli</a>
+    </div>
+
+    <footer>
+      <p>More guides: <a href="how-to-read-your-chart.html">How to read your chart in 5 steps</a> · <a href="what-is-sade-sati.html">What is Sade Sati?</a></p>
+      <p>KundliVed — free, transparent Vedic astrology. For study and guidance only.</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -20,6 +20,50 @@
   <meta name="twitter:description" content="Free kundli with every setting printed on the chart. Nothing stored.">
   <meta name="twitter:image" content="https://kundlived.pages.dev/images/og-card.png">
   <title>KundliVed — Precision Vedic Birth Chart &amp; Ephemeris</title>
+  <link rel="canonical" href="https://kundlived.pages.dev/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "KundliVed",
+    "url": "https://kundlived.pages.dev/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Precision Vedic birth chart (kundli) calculator with transparent settings: Lahiri ayanamsa printed on every chart, Swiss Ephemeris computed in your browser, birth data never stored or sent to a server.",
+    "inLanguage": ["en", "hi"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is my birth data stored or sent to a server?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. KundliVed calculates your chart in your own browser with the Swiss Ephemeris. Birth details are never stored in any database or tied to an account; saved profiles live only in your browser, on your device." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do other sites show different degrees for the same birth?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Usually a different convention, not an error: the ayanamsa variant (Lahiri, Raman, KP, True Chitra differ by up to about a degree), mean vs true Rahu–Ketu (up to about 1.5°), or the sunrise convention used for daily timings. KundliVed prints its ayanamsa, node mode and conventions on every chart so the comparison is always visible." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which ayanamsa does KundliVed use?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Lahiri (Chitrapaksha) by default — the value is printed on the chart to the arc-second. Raman, KP (Krishnamurti) and True Chitra can be selected before generating." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is KundliVed free?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes — completely free, no sign-up and no paywall. The code is open source under AGPL-3.0 and the calculation engine is the Swiss Ephemeris (GPL-3.0)." }
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" href="lib/swisseph/wasm/swisseph.wasm" as="fetch" type="application/wasm" crossorigin>
+  <link rel="preload" href="lib/swisseph/wasm/swisseph.data" as="fetch" crossorigin>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,6 +97,7 @@
       <div class="profile-pill" id="profilePill" hidden>
         <span class="profile-dot" aria-hidden="true"></span>
         <span id="profilePillText">—</span>
+        <select id="profileSwitch" class="profile-switch" aria-label="Switch saved profile"></select>
         <button type="button" class="btn-ghost profile-change" id="profileChangeBtn" data-i18n="bChange">Change</button>
       </div>
     </header>
@@ -69,7 +114,8 @@
           </div>
           <h1 data-i18n="pageTitle">Your sky, the exact moment you <em>arrived.</em></h1>
           <p class="lead" data-i18n="privacyNote">
-            A transparent Vedic birth chart with every astronomical setting printed right on the folio. No sign-up, no paywall, nothing stored — your birth details never leave this device.
+            Your Vedic birth chart — precise calculation, right here in your browser.<br>
+            No sign-up · nothing stored · every setting printed on your chart — details in Method.
           </p>
 
           <form id="kundliForm" class="intake-card" autocomplete="off" novalidate>
@@ -158,6 +204,28 @@
             </div>
 
             <p class="fine-print" id="formStatus" role="status">Calculated on this device. Zero cookies, zero tracking, zero database writes.</p>
+            <p class="fine-print engine-status" id="engineStatus" role="status"><span class="engine-dot" aria-hidden="true"></span> <span data-i18n="engineStatus">Preparing the ephemeris…</span></p>
+
+            <div class="profiles-box" id="profilesBox">
+              <div class="form-row">
+                <label class="field">
+                  <span class="field-label" data-i18n="profSaved">Saved profiles (this device only)</span>
+                  <select id="profileLibSelect" aria-label="Saved profiles"></select>
+                </label>
+                <label class="field">
+                  <span class="field-label" data-i18n="profName">Profile name</span>
+                  <input id="profileNameInput" type="text" maxlength="60" placeholder="e.g., Aarav Sharma">
+                </label>
+              </div>
+              <div class="kv-actions no-print">
+                <button class="btn-outline" type="button" id="profileSaveBtn" data-i18n="profSave">Save current as profile</button>
+                <button class="btn-outline" type="button" id="profileLoadBtn" data-i18n="profLoad">Load selected</button>
+                <button class="btn-ghost" type="button" id="profileRenameBtn" data-i18n="profRename">Rename</button>
+                <button class="btn-ghost" type="button" id="profileDeleteBtn" data-i18n="profDelete">Delete</button>
+              </div>
+              <p class="note-text" data-i18n="profNote">Profiles are stored only in this browser, on this device. They are never sent to any server — saving, switching or deleting a profile makes no network request.</p>
+              <p class="note-text" id="profileStatus" role="status"></p>
+            </div>
           </form>
         </div>
 
@@ -266,6 +334,7 @@
           </nav>
           <div class="hissa" id="hissaVedic">
             <h4 class="hissa-title" data-i18n="hissa1">Hissa 1 — Vedic (Parashari) in plain words</h4>
+            <p class="muted" data-i18n="plainIntro">One honest note: the blocks below describe different facets of one chart, and they can pull in different directions — that tension is normal. The last block (Taqat / Dhyan — strengths &amp; focus) shows where the chart itself finds its balance.</p>
             <div id="plainBlocks"></div>
           </div>
           <div class="hissa" id="hissaLalKitab">
@@ -334,6 +403,7 @@
               <div><dt>House System</dt><dd id="colHouse">Whole Sign (Rashi = Bhava)</dd></div>
               <div><dt>Ephemeris</dt><dd id="colEngine">Swiss Ephemeris (swisseph-wasm 0.1.0) · verified against PyJHora 5.0.6</dd></div>
             </dl>
+            <p class="note-text colophon-link"><a href="#sec-why-differ" id="whyDifferLink" data-i18n="whyDifferLink">Why do other sites show different numbers?</a></p>
           </div>
 
           <!-- RIGHT: GRAHA TABLE, SENSITIVITY FLAGS & DASHA -->
@@ -344,8 +414,8 @@
             </div>
 
             <div class="table-scroll">
-              <table class="graha-table">
-                <caption class="sr-only">Sidereal planetary longitudes, signs, nakshatras and padas, and house placements</caption>
+              <table class="graha-table" id="grahaTable">
+                <caption class="sr-only" id="grahaCaption">Sidereal planetary longitudes, signs, nakshatras and padas, and house placements</caption>
                 <thead>
                   <tr>
                     <th scope="col">Graha</th>
@@ -703,6 +773,7 @@
           <div class="panel">
             <div class="panel-head"><h3 data-i18n="hPartnerA">Partner A</h3></div>
             <form class="mini-form" id="girlForm">
+              <label class="field"><span class="field-label" data-i18n="profUse">Use a saved profile</span><select id="g-profilePick"><option value="">—</option></select></label>
               <div class="form-row">
                 <label class="field"><span class="field-label" data-i18n="dob">Date of birth</span><input type="date" id="g-date" required></label>
                 <label class="field"><span class="field-label" data-i18n="tob">Time of birth</span><input type="time" id="g-time" required></label>
@@ -718,6 +789,7 @@
           <div class="panel">
             <div class="panel-head"><h3 data-i18n="hPartnerB">Partner B</h3></div>
             <form class="mini-form" id="boyForm">
+              <label class="field"><span class="field-label" data-i18n="profUse">Use a saved profile</span><select id="b-profilePick"><option value="">—</option></select></label>
               <div class="form-row">
                 <label class="field"><span class="field-label" data-i18n="dob">Date of birth</span><input type="date" id="b-date" required></label>
                 <label class="field"><span class="field-label" data-i18n="tob">Time of birth</span><input type="time" id="b-time" required></label>
@@ -832,6 +904,7 @@
         <div class="panel">
           <div class="panel-head"><h3 data-i18n="hHoraChog">Hora &amp; Gauri Choghadiya</h3></div>
           <p class="note-text">Hora: the day and night are each divided into 12 equal parts ruled in the Chaldean order; the first hora of a day belongs to the weekday lord. Gauri Choghadiya: day and night are each divided into 8 equal parts. Both use this place's sunrise and sunset (centre of disc at the horizon — the PyJHora convention, printed on the Method page).</p>
+          <p class="note-text" data-i18n="sunriseNote">A note on the sunrise convention: most printed panchangas use apparent sunrise (refraction-adjusted, upper limb of the Sun); KundliVed prints PyJHora's disc-centre convention, so the times here can differ from a printed panchanga by a few minutes. The convention in use is always printed.</p>
           <div class="grid-2">
             <div class="table-scroll"><table class="kv-table" id="horaTable"></table></div>
             <div class="table-scroll"><table class="kv-table" id="choghadiyaTable"></table></div>
@@ -1045,6 +1118,23 @@
           </div></div>
         </div>
 
+        <div class="acc-item" id="sec-why-differ" data-category="accuracy" data-keywords="why differ different numbers other sites ayanamsa variant mean true node sunrise convention drik panchang lagna offset compare mismatch">
+          <h3 class="acc-head"><button type="button" class="acc-trigger" aria-expanded="false">
+            <span class="acc-badge" data-i18n="accPillAcc">Accuracy &amp; Benchmarks</span>
+            <span class="acc-title" data-i18n="whyDifferT">Why do other sites show different numbers?</span>
+            <span class="acc-sum" data-i18n="whyDifferS">Ayanamsa variants, mean vs true node, sunrise conventions — and the known Drik Panchang lagna offset, in plain words.</span>
+            <span class="acc-chevron" aria-hidden="true">▾</span>
+          </button></h3>
+          <div class="acc-body"><div class="acc-body-inner">
+        <div class="panel" id="whyDifferDetail">
+          <p data-i18n="whyP1"><strong>Ayanamsa variants.</strong> Lahiri, Raman, KP and True Chitra differ by up to about a degree. A site that does not state its ayanamsa can show different degrees from ours without either being wrong — KundliVed prints its ayanamsa on every chart, to the arc-second, and you can switch it in the form above the chart.</p>
+          <p data-i18n="whyP2"><strong>Mean vs true node.</strong> Rahu–Ketu come in two standard forms: the mean (averaged) node and the true (instantaneous) node, which can differ by about 1.5°. KundliVed uses the mean node by default (the PyJHora convention) and prints that on the chart; the switch under the chart selects the true node instead.</p>
+          <p data-i18n="whyP3"><strong>Sunrise conventions.</strong> Tithi, vara and the daily timings depend on when sunrise is taken — the centre of the Sun's disc at the horizon (the PyJHora convention, used here) or the refraction-adjusted upper limb (most printed panchangas). Times can shift by a few minutes; planet positions are unaffected.</p>
+          <p data-i18n="whyP4"><strong>The Drik Panchang lagna offset.</strong> In our published benchmark, Drik Panchang's lagna runs about +0.17° ahead of the Swiss Ephemeris consensus. That is their convention differing, not their error and not ours — their convention differs from ours; ours is printed on every chart, so you always know which numbers are being compared.</p>
+        </div>
+          </div></div>
+        </div>
+
         <div class="acc-item" id="sec-privacy" data-category="limits" data-keywords="limits privacy retention storage cookies tracking honest historical timezone lmt interpretation prediction place list">
           <h3 class="acc-head"><button type="button" class="acc-trigger" aria-expanded="false">
             <span class="acc-badge" data-i18n="accPillLimits">Limits &amp; Privacy</span>
@@ -1073,6 +1163,11 @@
           <p class="folio-kicker">Guides</p>
           <h2 data-i18n="guidesTitle">Guides — learn the language of your chart</h2>
           <p class="note-text">Short, honest introductions. The glossary and the reading lesson use only the terms this site itself shows you; the palmistry and numerology guides are traditional knowledge sections, clearly separated from the calculated chart.</p>
+          <ul class="guide-links">
+            <li><a href="guides/how-to-read-your-chart.html" data-i18n="guideLink1">Guide: How to read your chart in 5 steps</a></li>
+            <li><a href="guides/what-is-sade-sati.html" data-i18n="guideLink2">Guide: What is Sade Sati?</a></li>
+            <li><a href="guides/why-numbers-differ.html" data-i18n="guideLink3">Guide: Why do other sites show different numbers?</a></li>
+          </ul>
         </div>
 
 <div class="acc-item" id="sec-learn" data-category="calculation" data-keywords="learn guide how to read chart five steps glossary gochar tara bala choghadiya panchaka sandhi hora rahu kaal sade sati beginner worked example">
@@ -1110,6 +1205,11 @@
         </div>
 
           </div></div>
+        </div>
+<div class="section-intro" id="traditionalArtsHead">
+          <p class="folio-kicker" data-i18n="artsKick">Traditional Arts</p>
+          <h3 data-i18n="artsTitle">Traditional Arts — separate from the calculated chart</h3>
+          <p class="note-text" data-i18n="artsNote">Palmistry and numerology are traditional knowledge, kept in their own section. They are not calculated from your birth chart, and their readings are never mixed into the chart's results.</p>
         </div>
 <div class="acc-item" id="sec-palmistry" data-category="palmistry" data-keywords="palmistry hast rekha hand lines heart head life fate samudrika mounts venus jupiter saturn apollo mercury luna mars">
           <h3 class="acc-head"><button type="button" class="acc-trigger" aria-expanded="false">

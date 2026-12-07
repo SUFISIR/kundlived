@@ -135,7 +135,40 @@ export function renderEast(data) {
   return svg;
 }
 
+/* ---------------- Accessibility summary (Gemini-review fix 8) ----------------
+ * Every chart SVG carries a full text summary: the same information the
+ * grid shows visually — Lagna, Moon sign, and each graha's sign + house
+ * in words — as the svg's aria-label, an in-SVG <desc>, and a
+ * visually-hidden sibling span, so screen-reader users get the chart
+ * without needing the picture. Occupant labels arrive as abbreviations
+ * ("Su", "Mo(R)", "As"); expand them here. */
+const ABBR_NAMES = {
+  As: "Lagna (Ascendant)", Su: "Sun", Mo: "Moon", Ma: "Mars", Me: "Mercury",
+  Ju: "Jupiter", Ve: "Venus", Sa: "Saturn", Ra: "Rahu", Ke: "Ketu",
+};
+export function chartSummaryText(style, data) {
+  const parts = [`${data.label} chart, ${style} Indian style. Lagna (Ascendant) in ${SIGNS[data.lagnaSign]}.`];
+  const moonSign = (() => {
+    for (let s = 0; s < 12; s++) if ((data.occupants[s] || []).some((l) => l.replace("(R)", "") === "Mo")) return SIGNS[s];
+    return null;
+  })();
+  if (moonSign) parts.push(`Moon sign (Chandra Rashi): ${moonSign}.`);
+  const placed = [];
+  for (let s = 0; s < 12; s++) {
+    for (const raw of data.occupants[s] || []) {
+      const retro = raw.includes("(R)");
+      const name = ABBR_NAMES[raw.replace("(R)", "")];
+      if (!name || raw.replace("(R)", "") === "As") continue;
+      placed.push(`${name} in ${SIGNS[s]}, house ${houseOf(data.lagnaSign, s)}${retro ? ", retrograde" : ""}`);
+    }
+  }
+  if (placed.length) parts.push(placed.join("; ") + ".");
+  return parts.join(" ");
+}
+
 export function renderChartSvg(style, data) {
   const inner = style === "south" ? renderSouth(data) : style === "east" ? renderEast(data) : renderNorth(data);
-  return `<svg class="chart-svg" viewBox="0 0 360 360" role="img" aria-label="${data.label} chart (${style} Indian style)">${inner}</svg>`;
+  const summary = chartSummaryText(style, data).replace(/"/g, "&quot;");
+  return `<svg class="chart-svg" viewBox="0 0 360 360" role="img" aria-label="${summary}"><desc>${summary}</desc>${inner}</svg>` +
+    `<span class="sr-only chart-summary">${summary}</span>`;
 }

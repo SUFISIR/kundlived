@@ -389,24 +389,24 @@ try {
   // category pills, expand/collapse all, empty state, print, deep link.
   log("Accordion: first item open by default, others closed",
     await ev(`document.getElementById('sec-calculation').classList.contains('open') && !document.getElementById('sec-benchmark').classList.contains('open') && document.querySelector('#sec-calculation .acc-trigger').getAttribute('aria-expanded') === 'true'`));
-  log("Accordion: 10 items, count reads 'Showing 10 of 10 topics'",
-    (await ev(`document.querySelectorAll('.acc-item').length`)) === 10 &&
-    (await ev(`document.getElementById('accCount').textContent`)).includes("10 of 10"));
+  log("Accordion: 11 items, count reads 'Showing 11 of 11 topics'",
+    (await ev(`document.querySelectorAll('.acc-item').length`)) === 11 &&
+    (await ev(`document.getElementById('accCount').textContent`)).includes("11 of 11"));
   await ev(`document.querySelector('[data-acc-target="sec-transparency"]').click()`);
   log("Accordion: summary card 01 jumps to + expands Transparency",
     await ev(`document.getElementById('sec-transparency').classList.contains('open')`));
   await ev(`(() => { const s = document.getElementById('accSearch'); s.value = 'tromso'; s.dispatchEvent(new Event('input', { bubbles: true })); })()`);
   log("Accordion: search auto-opens the unique match and filters the rest",
-    await ev(`document.getElementById('sec-benchmark').classList.contains('open') && document.getElementById('sec-calculation').classList.contains('filtered-out') && document.getElementById('accCount').textContent.includes('1 of 10')`));
+    await ev(`document.getElementById('sec-benchmark').classList.contains('open') && document.getElementById('sec-calculation').classList.contains('filtered-out') && document.getElementById('accCount').textContent.includes('1 of 11')`));
   await ev(`(() => { const s = document.getElementById('accSearch'); s.value = 'zzzz'; s.dispatchEvent(new Event('input', { bubbles: true })); })()`);
   log("Accordion: no-match search shows the empty state",
-    await ev(`!document.getElementById('accEmpty').hidden && document.getElementById('accCount').textContent.includes('0 of 10')`));
+    await ev(`!document.getElementById('accEmpty').hidden && document.getElementById('accCount').textContent.includes('0 of 11')`));
   await click("#accReset");
   log("Accordion: Reset restores all topics",
-    await ev(`document.querySelectorAll('.acc-item:not(.filtered-out)').length === 10 && document.getElementById('accEmpty').hidden`));
+    await ev(`document.querySelectorAll('.acc-item:not(.filtered-out)').length === 11 && document.getElementById('accEmpty').hidden`));
   await click('[data-acc-cat="licences"]');
   log("Accordion: category pill filters to Licences only",
-    await ev(`!document.getElementById('sec-licences').classList.contains('filtered-out') && document.getElementById('sec-palmistry').classList.contains('filtered-out') && document.getElementById('accCount').textContent.includes('1 of 10')`));
+    await ev(`!document.getElementById('sec-licences').classList.contains('filtered-out') && document.getElementById('sec-palmistry').classList.contains('filtered-out') && document.getElementById('accCount').textContent.includes('1 of 11')`));
   await click('[data-acc-cat="all"]');
   await click("#accToggleAll");
   log("Accordion: Expand all opens every visible item, label flips to Collapse all",
@@ -715,6 +715,95 @@ try {
     await ev(`(() => { const l = document.getElementById('cityList'); const li = l.querySelector('li'); return getComputedStyle(l).backgroundColor === 'rgb(42, 29, 23)' && getComputedStyle(li).color === 'rgb(245, 235, 221)'; })()`));
   await click("#themeToggle"); // Dark -> Auto
   await click("#themeToggle"); // Auto -> Light
+
+  // ---------- G4. Gemini-review fix round ----------
+  await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+  await ev(`localStorage.removeItem('kv-profiles'); localStorage.removeItem('kv-active-profile');`);
+  await nav(base + "/");
+  await appReady();
+  log("fix 2: hero lead is slim — promise + one transparency line",
+    await ev(`(() => { const t = document.querySelector('.lead').textContent.replace(/\\s+/g, ' ').trim(); return t.includes('No sign-up · nothing stored · every setting printed on your chart') && t.length < 220; })()`));
+  log("fix 7: engine status line clears once the ephemeris is ready (no silent wait)",
+    await ev(`document.getElementById('engineStatus').hidden === true`));
+  log("fix 3: robots.txt + sitemap.xml served with the 3 guide pages listed",
+    (await ev(`fetch('/robots.txt').then((r) => r.text())`)).includes("Sitemap:") &&
+    (await ev(`fetch('/sitemap.xml').then((r) => r.text())`)).includes("guides/why-numbers-differ.html"));
+  log("fix 3: static guide page is crawlable HTML with the Drik Panchang offset explained",
+    (await ev(`fetch('/guides/why-numbers-differ.html').then((r) => r.text())`)).includes("+0.17"));
+  log("fix 3: head carries canonical + JSON-LD (WebApplication + FAQPage)",
+    await ev(`!!document.querySelector('link[rel="canonical"]') && document.querySelectorAll('script[type="application/ld+json"]').length === 2`));
+  // Profiles: generation auto-remembers the active profile on-device.
+  await click("#loadSampleBtn");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "sample for profiles");
+  log("fix 1: generating a chart remembers it as the active on-device profile",
+    await ev(`(() => { const list = JSON.parse(localStorage.getItem('kv-profiles') || '[]'); return list.length === 1 && localStorage.getItem('kv-active-profile') === list[0].id && list[0].date === '1996-05-29'; })()`));
+  log("fix 6: audit note speaks plainly — a drift alarm between two implementations of the same ephemeris",
+    await ev(`(() => { const t = document.getElementById('auditNote').textContent; return t.includes('Drift alarm') && t.includes('same ephemeris'); })()`));
+  log("fix 8: main chart SVG has a full text summary (Lagna + Moon + houses in words)",
+    await ev(`(() => { const s = document.querySelector('#chartHolder svg'); const l = s?.getAttribute('aria-label') || ''; return s?.getAttribute('role') === 'img' && l.includes('Lagna (Ascendant) in Libra') && l.includes('Moon in Virgo, house 12') && l.includes('Sun in Taurus, house 8'); })()`));
+  log("fix 8: chart is describedby its text summary + the graha table caption; summary span present",
+    await ev(`(() => { const s = document.querySelector('#chartHolder svg'); const d = s?.getAttribute('aria-describedby') || ''; const sum = document.getElementById('chartSummaryMain'); return d.includes('chartSummaryMain') && d.includes('grahaCaption') && !!sum && sum.textContent.includes('Moon in Virgo') && !!document.getElementById('grahaTable'); })()`));
+  await click('[data-rtab="vargas"]');
+  log("fix 8: varga charts carry the same accessible summary",
+    await ev(`(() => { const s = document.querySelector('#vargaGrid svg'); const l = s?.getAttribute('aria-label') || ''; return s?.getAttribute('role') === 'img' && l.length > 60 && l.includes('Lagna (Ascendant) in'); })()`));
+  await click('[data-rtab="core"]');
+  log("fix 9: plain-reading intro line names the tension between blocks",
+    await ev(`document.querySelector('[data-i18n="plainIntro"]').textContent.includes('pull in different directions')`));
+  // Explicit save of a second, named profile.
+  await ev(`(() => { document.getElementById('profileNameInput').value = 'Test Person'; document.getElementById('profileSaveBtn').click(); })()`);
+  log("fix 1: Save creates a named profile; library select lists both profiles",
+    await ev(`(() => { const list = JSON.parse(localStorage.getItem('kv-profiles') || '[]'); return list.length === 2 && list.some((p) => p.name === 'Test Person') && document.getElementById('profileLibSelect').options.length === 2 && document.getElementById('profileStatus').textContent.includes('saved on this device'); })()`));
+  // Privacy: pure library operations (rename, deleting a stored
+  // profile) issue no network requests at all — measured as a zero
+  // delta in the page's resource log across both actions.
+  await ev(`(() => { const lib = document.getElementById('profileLibSelect'); const named = [...lib.options].find((o) => o.textContent.includes('Test Person')); lib.value = named.value; lib.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  const resCount0 = await ev(`performance.getEntriesByType('resource').length`);
+  await ev(`(() => { document.getElementById('profileNameInput').value = 'Renamed Person'; document.getElementById('profileRenameBtn').click(); })()`);
+  log("fix 1: rename updates the stored profile in place",
+    await ev(`JSON.parse(localStorage.getItem('kv-profiles') || '[]').some((p) => p.name === 'Renamed Person')`));
+  await ev(`(() => { const lib = document.getElementById('profileLibSelect'); const auto = [...lib.options].find((o) => !o.textContent.includes('Renamed Person')); lib.value = auto.value; lib.dispatchEvent(new Event('change', { bubbles: true })); document.getElementById('profileDeleteBtn').click(); })()`);
+  log("fix 1: delete removes a stored profile from the device",
+    await ev(`(() => { const list = JSON.parse(localStorage.getItem('kv-profiles') || '[]'); return list.length === 1 && list[0].name === 'Renamed Person'; })()`));
+  log("fix 1 privacy: rename + delete made zero network requests",
+    (await ev(`performance.getEntriesByType('resource').length`)) === resCount0);
+  // Deleting the ACTIVE profile falls back to the remaining one.
+  await ev(`(() => { document.getElementById('profileNameInput').value = 'Second Person'; document.getElementById('profileSaveBtn').click(); })()`);
+  await ev(`(() => { const lib = document.getElementById('profileLibSelect'); const second = [...lib.options].find((o) => o.textContent.includes('Second Person')); lib.value = second.value; lib.dispatchEvent(new Event('change', { bubbles: true })); document.getElementById('profileDeleteBtn').click(); })()`);
+  await waitFor("document.getElementById('result').classList.contains('on')", 60000, "fallback profile load");
+  log("fix 1: deleting the active profile falls back to the remaining profile",
+    await ev(`(() => { const list = JSON.parse(localStorage.getItem('kv-profiles') || '[]'); return list.length === 1 && list[0].name === 'Renamed Person' && localStorage.getItem('kv-active-profile') === list[0].id; })()`));
+  // Pill switcher + matching picker follow the library.
+  log("fix 1: header pill switcher lists the saved profile and points at the active one",
+    await ev(`(() => { const sw = document.getElementById('profileSwitch'); return sw.options.length === 1 && sw.value === localStorage.getItem('kv-active-profile'); })()`));
+  await ev(`(() => { const pick = document.getElementById('g-profilePick'); pick.value = JSON.parse(localStorage.getItem('kv-profiles'))[0].id; pick.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  log("fix 1: Matching Partner A can be filled from a saved profile",
+    await ev(`document.getElementById('g-date').value === '1996-05-29' && document.getElementById('g-time').value === '16:59' && document.getElementById('g-lat').value === '29.1492'`));
+  // Persistence: a fresh visit restores the active profile and its chart.
+  await nav(base + "/");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "profile restore on revisit");
+  log("fix 1: revisit restores the active profile — form filled + chart regenerated",
+    await ev(`document.getElementById('placeInput').value.includes('Hisar') && document.getElementById('statMoon').textContent.includes('Virgo')`));
+  // Daily sunrise-convention line.
+  await click('[data-view="daily"]');
+  log("fix 5: Daily Hora panel prints the sunrise-convention difference line",
+    await ev(`(() => { const el = document.querySelector('[data-i18n="sunriseNote"]'); return !!el && el.textContent.includes('refraction-adjusted, upper limb') && el.textContent.includes('disc-centre'); })()`));
+  await click('[data-view="calculator"]');
+  // Why-differ card via the transparency-strip link.
+  await click("#whyDifferLink");
+  await waitFor(`document.getElementById('sec-why-differ').classList.contains('open')`, 5000, "why-differ deep link");
+  log("fix 4: transparency-strip link opens the 'Why do other sites…' card in Method",
+    (await vis("#method")) === true &&
+    await ev(`document.getElementById('whyDifferDetail').textContent.includes('Drik Panchang') && document.getElementById('whyDifferDetail').textContent.includes('Mean vs true node')`));
+  log("fix 10: Palmistry + Numerology sit under the 'Traditional Arts' heading, after it in the DOM",
+    await ev(`(() => { const h = document.getElementById('traditionalArtsHead'); return !!h && h.textContent.includes('separate from the calculated chart') && (h.compareDocumentPosition(document.getElementById('sec-palmistry')) & 4) !== 0 && (h.compareDocumentPosition(document.getElementById('sec-numerology')) & 4) !== 0; })()`));
+  log("fix 3: Guides view links the 3 static guide pages",
+    await ev(`['guides/how-to-read-your-chart.html', 'guides/what-is-sade-sati.html', 'guides/why-numbers-differ.html'].every((u) => !!document.querySelector('.guide-links a[href="' + u + '"]'))`));
+  // Leave the shared browser profile pristine for the next run.
+  await ev(`localStorage.removeItem('kv-profiles'); localStorage.removeItem('kv-active-profile');`);
+  await nav(base + "/");
+  await appReady();
+  log("fix 1 cleanup: with the library cleared, the next visit starts empty again",
+    await ev(`document.getElementById('placeInput').value === '' && !document.getElementById('result').classList.contains('on')`));
 
   // ---------- H. Module harness ----------
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });

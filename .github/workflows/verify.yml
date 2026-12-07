@@ -41,7 +41,7 @@ jobs:
                    verify-stageE verify-stageF verify-stageG verify-stageH \
                    verify-stageI verify-stageJ \
                    verify-benchmark verify-btr verify-tz verify-review2 \
-                   verify-plain verify-sangam i18n-coverage; do
+                   verify-plain verify-sangam verify-profiles i18n-coverage; do
             echo "=== $t ==="
             node "tests/$t.mjs"
           done

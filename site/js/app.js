@@ -26,6 +26,7 @@ import { tzOffsetMinutesFor } from "./tz.js";
 import { yoginiDasha, charaDasha, kalachakraDasha, sudarshanaChakra, argala } from "./dashas.js";
 import { solarReturnJd, chartAtJd, varshesha, muddaDasha, tithiPraveshaJd } from "./varshaphal.js";
 import { compareWithApi, auditNoteText } from "./reconcile.js";
+import { loadProfiles, getActiveId, setActiveId, getActiveProfile, upsertProfile, deleteProfile, renameProfile, newProfileId } from "./profiles.js";
 import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, HI } from "./i18n.js";
 import { buildReading } from "./plainreading.js";
 import { computeLensFacts, buildLalKitabReading, buildNumerologyReading, buildSangam } from "./threelenses.js";
@@ -375,6 +376,14 @@ function occupantsFor(chart, div) {
 function renderMainChart() {
   if (!lastChart) return;
   $("chartHolder").innerHTML = renderChartSvg(state.style, occupantsFor(lastChart, state.div));
+  // Accessibility (Gemini-review fix 8): the main chart's SVG is
+  // programmatically associated with its own text summary and with the
+  // graha table's caption, so assistive tech can move between the
+  // picture, the summary and the full positions table.
+  const svg = $("chartHolder").querySelector("svg");
+  const sum = $("chartHolder").querySelector(".chart-summary");
+  if (sum) sum.id = "chartSummaryMain";
+  if (svg) svg.setAttribute("aria-describedby", "chartSummaryMain grahaCaption");
   wireHighlight();
 }
 function wireHighlight() {
@@ -835,6 +844,7 @@ async function computeFromForm(fromSample = false) {
       lat, lon, tz: input.tzOffsetMinutes,
     };
     syncProfile(input, chart);
+    rememberActiveProfile();
     renderAll(chart);
     renderDaily(); // refresh Daily: personal transit strip + Bala defaults follow the new chart
     cloudCrossCheck(input);
@@ -1169,6 +1179,192 @@ function syncProfile(input, chart) {
   }
 }
 
+// ---------- on-device profile library (Gemini-review fix 1) ----------
+// Multiple named birth profiles in this browser's localStorage ONLY.
+// profiles.js has no network code at all: saving, switching, renaming
+// and deleting cannot send birth data anywhere. The generated chart's
+// cloud drift-alarm check is a separate, pre-existing feature and is
+// not part of the library.
+const profileStore = window.localStorage;
+let formProfileId = null; // id of the profile currently loaded in the form, if any
+
+function readFormProfile(nameOverride) {
+  const date = $("dobInput").value, time = $("tobInput").value;
+  const lat = parseFloat($("latInput").value), lon = parseFloat($("lonInput").value);
+  if (!date || !time || Number.isNaN(lat) || Number.isNaN(lon)) return null;
+  return {
+    id: formProfileId || newProfileId(),
+    name: String(nameOverride ?? $("nameInput").value).trim() || "Chart",
+    date, time,
+    place: $("placeInput").value.trim(),
+    lat, lon,
+    tz: parseInt($("tzSelect").value, 10),
+    iana: selectedIanaTz,
+    ayanamsa: $("ayanamsaSelect").value,
+    node: state.node,
+  };
+}
+
+function fillFormFromProfile(p) {
+  if (!p) return;
+  formProfileId = p.id;
+  $("nameInput").value = p.name && p.name !== "Chart" ? p.name : "";
+  $("dobInput").value = p.date;
+  $("tobInput").value = p.time;
+  $("placeInput").value = p.place || "";
+  $("latInput").value = p.lat;
+  $("lonInput").value = p.lon;
+  selectedIanaTz = p.iana || null;
+  if (p.iana && p.date && p.time) {
+    const [yy, mo, dd] = p.date.split("-").map(Number);
+    const [hh, mi] = p.time.split(":").map(Number);
+    const off = tzOffsetMinutesFor(p.iana, yy, mo, dd, hh, mi);
+    if (off !== null) ensureTzOption($("tzSelect"), off, p.iana);
+  }
+  if (![...$("tzSelect").options].some((o) => o.value === String(p.tz))) ensureTzOption($("tzSelect"), p.tz, p.iana || null);
+  $("tzSelect").value = String(p.tz);
+  if (p.ayanamsa && $("ayanamsaSelect").value !== p.ayanamsa) {
+    $("ayanamsaSelect").value = p.ayanamsa;
+    $("ayanamsaSelect").dispatchEvent(new Event("change"));
+  }
+  if (p.node && state.node !== p.node) {
+    state.node = p.node;
+    document.querySelectorAll("[data-node]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.node === state.node)));
+  }
+  updatePill();
+}
+
+function paintProfileSelects() {
+  const list = loadProfiles(profileStore);
+  const activeId = getActiveId(profileStore);
+  const opts = list.map((p) => `<option value="${esc(p.id)}">${esc(p.name)} · ${esc(p.date)}</option>`).join("");
+  const lib = $("profileLibSelect");
+  if (lib) {
+    const cur = lib.value;
+    lib.innerHTML = opts;
+    if (list.some((p) => p.id === cur)) lib.value = cur;
+    else if (activeId && list.some((p) => p.id === activeId)) lib.value = activeId;
+  }
+  const sw = $("profileSwitch");
+  if (sw) {
+    sw.innerHTML = opts || `<option value="">—</option>`;
+    if (activeId && list.some((p) => p.id === activeId)) sw.value = activeId;
+    sw.hidden = list.length === 0;
+  }
+  for (const id of ["g-profilePick", "b-profilePick"]) {
+    const sel = $(id);
+    if (!sel) continue;
+    const cur = sel.value;
+    sel.innerHTML = `<option value="">—</option>` + opts;
+    if (list.some((p) => p.id === cur)) sel.value = cur;
+  }
+}
+
+function profileSay(en, hi) {
+  const el = $("profileStatus");
+  if (el) el.textContent = lang === "hi" ? hi : en;
+}
+
+// Every successful generation becomes the active profile, so a
+// returning visitor finds their chart again (restored on load below).
+function rememberActiveProfile() {
+  const p = readFormProfile();
+  if (!p) return;
+  formProfileId = p.id;
+  upsertProfile(profileStore, p);
+  setActiveId(profileStore, p.id);
+  paintProfileSelects();
+}
+
+function loadProfileIntoForm(id, { generate = true } = {}) {
+  const p = loadProfiles(profileStore).find((x) => x.id === id);
+  if (!p) return;
+  fillFormFromProfile(p);
+  setActiveId(profileStore, p.id);
+  paintProfileSelects();
+  profileSay(`Loaded profile: ${p.name}`, `प्रोफ़ाइल लोड हुई: ${p.name}`);
+  if (generate) computeFromForm();
+}
+
+// On a plain visit (no share link), restore the active profile so the
+// visitor's chart is simply there again — computed on this device.
+function restoreActiveProfile() {
+  const p = getActiveProfile(profileStore);
+  if (!p) return;
+  fillFormFromProfile(p);
+  computeFromForm();
+}
+
+{
+  $("profileSaveBtn")?.addEventListener("click", () => {
+    const p = readFormProfile($("profileNameInput").value || undefined);
+    if (!p) { profileSay("Fill in the date, time and place first.", "पहले तिथि, समय और स्थान भरें।"); return; }
+    p.id = newProfileId(); // an explicit Save always creates a named entry
+    formProfileId = p.id;
+    upsertProfile(profileStore, p);
+    setActiveId(profileStore, p.id);
+    paintProfileSelects();
+    const lib = $("profileLibSelect"); if (lib) lib.value = p.id;
+    profileSay(`Profile saved on this device: ${p.name}`, `प्रोफ़ाइल इस डिवाइस पर सहेजी गई: ${p.name}`);
+  });
+  $("profileLoadBtn")?.addEventListener("click", () => {
+    const id = $("profileLibSelect")?.value;
+    if (id) loadProfileIntoForm(id);
+  });
+  $("profileLibSelect")?.addEventListener("change", () => {
+    const p = loadProfiles(profileStore).find((x) => x.id === $("profileLibSelect").value);
+    if (p) $("profileNameInput").value = p.name;
+  });
+  $("profileRenameBtn")?.addEventListener("click", () => {
+    const id = $("profileLibSelect")?.value;
+    const name = $("profileNameInput")?.value.trim();
+    if (!id || !name) { profileSay("Pick a profile and type its new name first.", "पहले प्रोफ़ाइल चुनें और नया नाम लिखें।"); return; }
+    if (renameProfile(profileStore, id, name)) {
+      paintProfileSelects();
+      profileSay(`Renamed to: ${name}`, `नया नाम: ${name}`);
+    }
+  });
+  $("profileDeleteBtn")?.addEventListener("click", () => {
+    const id = $("profileLibSelect")?.value;
+    if (!id) return;
+    const p = loadProfiles(profileStore).find((x) => x.id === id);
+    deleteProfile(profileStore, id);
+    if (formProfileId === id) formProfileId = null;
+    paintProfileSelects();
+    profileSay(`Profile deleted from this device: ${p ? p.name : id}`, `प्रोफ़ाइल इस डिवाइस से हटाई गई: ${p ? p.name : id}`);
+    // If the deleted profile was the active one, fall back to the most
+    // recent remaining profile and load it, so the pill, the form and
+    // the next visit all agree on whose chart is on screen.
+    const rest = loadProfiles(profileStore);
+    if (!getActiveId(profileStore) && rest.length) loadProfileIntoForm(rest[rest.length - 1].id);
+  });
+  $("profileSwitch")?.addEventListener("change", () => {
+    const id = $("profileSwitch").value;
+    if (id) {
+      if (currentView !== "calculator") setView("calculator", { scroll: false });
+      loadProfileIntoForm(id);
+    }
+  });
+  const fillPartner = (prefix, p) => {
+    $(`${prefix}-date`).value = p.date;
+    $(`${prefix}-time`).value = p.time;
+    $(`${prefix}-place`).value = p.place || "";
+    $(`${prefix}-lat`).value = p.lat;
+    $(`${prefix}-lon`).value = p.lon;
+    setFormIana(prefix, p.iana || null);
+    ensureTzOption($(`${prefix}-tz`), p.tz, p.iana || null);
+  };
+  $("g-profilePick")?.addEventListener("change", () => {
+    const p = loadProfiles(profileStore).find((x) => x.id === $("g-profilePick").value);
+    if (p) fillPartner("g", p);
+  });
+  $("b-profilePick")?.addEventListener("change", () => {
+    const p = loadProfiles(profileStore).find((x) => x.id === $("b-profilePick").value);
+    if (p) fillPartner("b", p);
+  });
+  paintProfileSelects();
+}
+
 function renderAll(chart) {
   if (currentView !== "calculator") setView("calculator", { scroll: false });
   setResultTab("core");
@@ -1224,13 +1420,13 @@ let crossCheckCtl = null; // aborts the previous in-flight cloud check
 async function cloudCrossCheck(input) {
   const note = $("auditNote");
   if (!KUNDLI_API_URL) {
-    const n = auditNoteText(null, false);
+    const n = auditNoteText(null, false, lang);
     note.textContent = " " + n.text;
     return;
   }
   if (crossCheckCtl) crossCheckCtl.abort();
   const ctl = (crossCheckCtl = new AbortController());
-  note.textContent = " Checking with cloud engine…";
+  note.textContent = lang === "hi" ? " ड्रिफ्ट अलार्म: जाँच हो रही है…" : " Drift alarm: checking the same ephemeris on the server…";
   note.style.color = "";
   try {
     const ayMap = { lahiri: "Lahiri", kp: "KP", raman: "Raman", truechitra: "True Chitra" };
@@ -1252,12 +1448,12 @@ async function cloudCrossCheck(input) {
     if (!res.ok) throw new Error("api " + res.status);
     const data = await res.json();
     const cmp = compareWithApi(lastChart, data.chart);
-    const n = auditNoteText(cmp, true);
+    const n = auditNoteText(cmp, true, lang);
     note.textContent = " " + n.text;
     note.style.color = n.state === "delta" ? "var(--sindoor)" : n.state === "matched" ? "var(--emerald)" : "";
   } catch (err) {
     if (err && err.name === "AbortError") return; // superseded by a newer chart
-    const n = auditNoteText(null, true);
+    const n = auditNoteText(null, true, lang);
     note.textContent = " " + n.text;
     note.style.color = "";
   }
@@ -1863,6 +2059,18 @@ setView(viewFromHash(location.hash) || "calculator", { scroll: false, updateHash
 // ---------- init: query params (share links, 6.9) ----------
 updatePill();
 renderDaily();
+// Engine loading state (Gemini-review fix 7): the form is typable from
+// the first paint; this line reports the ephemeris download honestly
+// instead of leaving a silent wait, and clears when the engine is in.
+getEngine().then(() => {
+  const es = $("engineStatus");
+  if (es) es.hidden = true;
+}).catch(() => {
+  const es = $("engineStatus");
+  if (es) es.innerHTML = lang === "hi"
+    ? "एफेमेरिस लोड नहीं हो सकी — कनेक्शन जांचकर पेज फिर से लोड करें।"
+    : "The ephemeris could not be loaded — check the connection and reload the page.";
+});
 let hashPayload = null;
 if (location.hash.startsWith("#chart=")) {
   try { hashPayload = JSON.parse(decodeURIComponent(location.hash.slice(7))); } catch { hashPayload = null; }
@@ -1885,6 +2093,10 @@ if (q.get("date") && q.get("time") && q.get("lat") && q.get("lon")) {
   }
   updatePill();
   computeFromForm();
+} else {
+  // No share link: restore the visitor's active on-device profile, if
+  // they have one, so their chart is waiting for them (fix 1).
+  restoreActiveProfile();
 }
 
 // ---------- method accordion (Addition 3) ----------
