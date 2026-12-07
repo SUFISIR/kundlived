@@ -689,9 +689,9 @@ benchmark** + 4 BTR + 17 tz + 16 review2 + 26 plain + 21 sangam + 31
 profiles + 223 i18n-coverage + **326 phaseA + 74 kp249 + 32 yogas**)
 **and e2e 198/198** (was 180; net +18 after replacing the drawer/pill/
 sub-tab checks with dock/card/4-tab checks and adding the Round-2
-block). Benchmark 103/103 unchanged. Oracle ladder: unchanged code
-path; the DE440 kernel cannot download inside this VM (SSL
-interception), so the ladder's green run is the CI one on this push.
+block). Benchmark 103/103 unchanged. Oracle ladder PASS locally
+(SKYFIELD_EPH pointed at the cached DE440s kernel; the documented
+1900 Moon DE431-vs-DE440 note reproduced) and in CI.
 SW cache: `kundlived-v8-phaseA-folio`. Payload (all files under site/
 excl. tests/, like-for-like vs Round 1): 3,841,447 → 3,950,431 bytes
 (**+108,984, +2.8%** — phasea.js, kp249.js, yogas-eval.js, yogas.json
