@@ -1,0 +1,217 @@
+/* KundliVed — Phase 2 design system (redesign.css).
+   Load order: tokens.css → styles.css → kundlived-theme.css → THIS
+   file (last). It standardises the Part 6 component system on top of
+   the existing tokens: every value below is a theme variable or a
+   tokens.css primitive/component token — no new colours, no new
+   fonts, no layout restructure (hero/results layouts are Phases
+   3–4). All four themes (Auto / Paper / Light / Dark) flow through
+   the same variables, so every rule here is theme-agnostic.
+   REVERSIBILITY: removing the single <link> to this file in
+   index.html restores the v23 appearance exactly. */
+
+/* ---------- Foundations ---------- */
+::selection { background: var(--gold-soft); color: var(--text); }
+
+/* ---------- 1. Page containers ---------- */
+.wrap { max-width: var(--wrap-max); }
+
+/* ---------- 2. Header ---------- */
+.site-header {
+  box-shadow: var(--shadow-bar);
+  backdrop-filter: blur(10px) saturate(1.05);
+  -webkit-backdrop-filter: blur(10px) saturate(1.05);
+}
+.header-right { gap: var(--p-space-2); align-items: center; }
+
+/* ---------- 3. Navigation (header view tabs) ---------- */
+nav a.view-tab {
+  border-radius: var(--p-radius-m);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+/* ---------- 4. Drawer ---------- */
+.site-drawer { box-shadow: var(--shadow-pop); }
+.drawer-top { letter-spacing: 0.01em; }
+.drawer-link { transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.drawer-block { padding-top: var(--p-space-2); }
+
+/* ---------- 5. Buttons ---------- */
+button, .btn, [type="submit"] {
+  border-radius: var(--btn-radius);
+  padding: var(--btn-pad);
+  transition: background-color var(--dur) var(--ease),
+              border-color var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease);
+}
+.btn-primary {
+  background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-border);
+}
+.btn-primary:hover {
+  background: var(--btn-bg-hover); border-color: var(--btn-bg-hover);
+  box-shadow: var(--shadow-card);
+}
+button.secondary, .btn-secondary, .btn-outline, .btn-ghost, .btn-gold-outline {
+  transition: background-color var(--dur) var(--ease),
+              border-color var(--dur) var(--ease),
+              color var(--dur) var(--ease);
+}
+button:disabled, .btn:disabled, [type="submit"]:disabled,
+button[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+.saved-pill, .coord-pill, .tools-btn {
+  transition: border-color var(--dur) var(--ease),
+              background-color var(--dur) var(--ease);
+}
+
+/* ---------- 6. Inputs & selects ---------- */
+input, select, textarea {
+  background: var(--field-bg); color: var(--field-ink);
+  border-color: var(--field-border); border-radius: var(--field-radius);
+  padding: var(--field-pad);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.field { gap: var(--p-space-1); }
+.field-label { font-weight: 600; }
+
+/* ---------- 7. Form rows ---------- */
+.form-row { gap: var(--p-space-3); }
+.form-actions { gap: var(--p-space-3); }
+
+/* ---------- 8. Cards & panels ---------- */
+.card, .panel, .folio, article {
+  border-color: var(--pod-border);
+  border-radius: var(--pod-radius);
+  box-shadow: var(--shadow-card);
+}
+.intake-card {
+  border-color: var(--pod-border);
+  border-radius: var(--pod-radius);
+  box-shadow: var(--shadow-pop);
+}
+.planet-card, .yoga-card, .sangam-card {
+  border: 1px solid var(--pod-border);
+  border-radius: var(--p-radius-m);
+  box-shadow: var(--shadow-card);
+}
+.panel-head { margin-bottom: var(--p-space-3); }
+.folio-kicker {
+  color: var(--pod-kicker); text-transform: uppercase;
+  letter-spacing: 0.08em; font-size: 0.78rem; font-weight: 700;
+}
+
+/* ---------- 9. Panels (menus & popovers share the menu tokens) --- */
+.export-menu, .tools-menu, .ac-list {
+  background: var(--menu-bg);
+  border: 1px solid var(--menu-border);
+  border-radius: var(--p-radius-m);
+  box-shadow: var(--menu-shadow);
+}
+
+/* ---------- 10. Tabs & segmented controls ---------- */
+.result-tabs { gap: var(--p-space-1); }
+.result-tabs [role="tab"] {
+  background: var(--tab-bg); color: var(--tab-ink);
+  border-color: var(--tab-border); border-radius: 999px;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.result-tabs [role="tab"].active {
+  background: var(--tab-active-bg); color: var(--tab-active-ink);
+  border-color: var(--tab-active-bg);
+}
+.seg, .system-switcher { border-color: var(--tab-border); }
+.seg button, .system-switcher button {
+  background: var(--tab-bg); color: var(--tab-ink); border-color: var(--tab-border);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.seg button[aria-pressed="true"], .system-switcher button.active {
+  background: var(--tab-active-bg); color: var(--tab-active-ink);
+  border-color: var(--tab-active-bg);
+}
+
+/* ---------- 11. Tables ---------- */
+th { background: var(--table-head-bg); }
+th, td { border-bottom-color: var(--table-row-line); }
+.table-wrap, .table-scroll, .matrix-scroll {
+  border-radius: var(--p-radius-m);
+  scrollbar-width: thin;
+}
+@media screen and (min-width: 62rem) {
+  /* Sticky table heads are deferred to Phase 6: the sticky site
+     header's height is not yet pinned to --header-h at desktop
+     widths, so a sticky <th> could slide underneath it. */
+  tbody tr { transition: background-color var(--dur) var(--ease); }
+  tbody tr:hover { background: color-mix(in srgb, var(--color-surface-2) 65%, transparent); }
+}
+
+/* ---------- 12. Accordions ---------- */
+details { border-radius: var(--p-radius-m); }
+details > summary { border-radius: var(--p-radius-m); }
+.acc-item { box-shadow: var(--shadow-card); }
+.acc-trigger { transition: background-color var(--dur) var(--ease); }
+.rc-trigger { border-radius: var(--p-radius-s); }
+
+/* ---------- 13. Badges & status indicators ---------- */
+.tag { border-radius: var(--p-radius-s); }
+.chip { transition: border-color var(--dur) var(--ease); }
+.new-badge, .acc-badge { padding: var(--badge-pad); font-size: 0.72rem; }
+.engine-status {
+  background: var(--color-surface-2); border: 1px solid var(--color-border);
+  border-radius: 999px; padding: 0.3rem 0.8rem;
+}
+.engine-dot, .warn-dot, .profile-dot { border-radius: 50%; flex: none; }
+.note, .disclaimer, .alert-flag, .info-callout, .plain-why {
+  border-radius: 0 var(--p-radius-m) var(--p-radius-m) 0;
+}
+
+/* ---------- 14. Modals ---------- */
+.modal-backdrop { backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.modal-card {
+  border-color: var(--pod-border); border-radius: var(--pod-radius);
+  box-shadow: var(--shadow-pop);
+}
+
+/* ---------- 15. Toasts ---------- */
+.toast-wrap { gap: var(--p-space-2); }
+.toast { box-shadow: var(--shadow-pop); }
+
+/* ---------- 16. Chart containers ---------- */
+.chart-frame {
+  background: var(--field-bg); border-color: var(--pod-border);
+  border-radius: var(--p-radius-m); box-shadow: var(--shadow-card);
+}
+.chart-svg { max-width: 100%; height: auto; }
+.chart-legend { gap: var(--p-space-2); }
+
+/* ---------- 17. Summary rail ---------- */
+#summaryRail {
+  background: var(--rail-bg); border: 1px solid var(--rail-border);
+  border-radius: var(--rail-radius); box-shadow: var(--shadow-card);
+  padding: var(--p-space-4);
+}
+
+/* ---------- 18. Chart receipt ---------- */
+#chartReceipt {
+  background: var(--receipt-bg); border: 1px solid var(--receipt-border);
+  border-radius: var(--p-radius-m); color: var(--receipt-ink);
+  padding: var(--p-space-4);
+}
+.colophon { border-top-color: var(--receipt-border); }
+
+/* ---------- 19. Panchanga strip ---------- */
+.p-item {
+  border: 1px solid var(--pod-border); border-radius: var(--p-radius-m);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- 20. Footer ---------- */
+footer { padding-top: var(--p-space-5); }
+.footer-inner { gap: var(--p-space-3); align-items: baseline; }
+
+/* ---------- Print: the design layer must not wash the folio ------ */
+@media print {
+  .card, .panel, .folio, article, .intake-card, .planet-card,
+  .yoga-card, .sangam-card, .acc-item, .chart-frame, .p-item,
+  #summaryRail, .modal-card, .toast {
+    box-shadow: none !important;
+  }
+  .site-header, .modal-backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

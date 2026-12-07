@@ -1,6 +1,6 @@
 {
  "background_color": "#FBF5E6",
- "description": "Accurate kundli calculated in your browser with Swiss Ephemeris. Ayanamsa, node convention and engine printed on every chart. Birth data never leaves your device.",
+ "description": "Accurate kundli calculated in your browser with Swiss Ephemeris. Ayanamsa, node convention and engine printed on every chart. Birth data stays on your device — the optional cloud cross-check in Advanced settings is off by default, and sends birth details only if you switch it on.",
  "display": "standalone",
  "icons": [
   {

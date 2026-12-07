@@ -16,7 +16,7 @@
 // the precache — they are large and prefix-sharded; the network-first
 // handler below runtime-caches each shard on first use, so a place
 // searched once stays searchable offline.
-const CACHE = "kundlived-v23-auditfix";
+const CACHE = "kundlived-v24-designsystem";
 const SHELL = [
   "./",
   "./index.html",
@@ -24,6 +24,7 @@ const SHELL = [
   "./css/tokens.css",
   "./css/styles.css",
   "./kundlived-theme.css",
+  "./css/redesign.css",
   "./yogas.json",
   "./js/advanced.js",
   "./js/app.js",
