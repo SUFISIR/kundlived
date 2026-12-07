@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-17",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "07:13",
+ "sunset": "17:52",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Siddhi",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "13:53 – 15:12",
+ "abhijitMuhurta": "12:11 – 12:54"
+}

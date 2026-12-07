@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-01",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:01",
+ "sunset": "18:40",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Vajra",
+ "karana": "Taitila",
+ "moonSign": "Scorpio",
+ "rahuKaal": "08:29 – 09:56",
+ "abhijitMuhurta": "12:27 – 13:14"
+}

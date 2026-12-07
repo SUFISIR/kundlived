@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-12",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:06",
+ "sunset": "18:27",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
+ "moonSign": "Gemini",
+ "rahuKaal": "07:38 – 09:11",
+ "abhijitMuhurta": "11:52 – 12:41"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-12",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:27",
+ "sunset": "19:14",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Siddhi",
+ "karana": "Balava",
+ "moonSign": "Virgo",
+ "rahuKaal": "08:53 – 10:37",
+ "abhijitMuhurta": "11:53 – 12:48"
+}

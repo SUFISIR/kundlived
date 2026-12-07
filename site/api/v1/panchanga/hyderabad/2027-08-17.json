@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-17",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:02",
+ "sunset": "18:37",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Shobhana",
+ "karana": "Bava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "15:28 – 17:02",
+ "abhijitMuhurta": "11:54 – 12:45"
+}

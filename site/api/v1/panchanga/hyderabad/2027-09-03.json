@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-03",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:05",
+ "sunset": "18:24",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 3,
+  "lord": "Moon"
+ },
+ "yoga": "Shubha",
+ "karana": "Gara",
+ "moonSign": "Virgo",
+ "rahuKaal": "10:43 – 12:15",
+ "abhijitMuhurta": "11:50 – 12:40"
+}

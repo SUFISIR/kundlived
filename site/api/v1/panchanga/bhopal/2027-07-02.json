@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-02",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:42",
+ "sunset": "19:06",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Ganda",
+ "karana": "Vanija",
+ "moonSign": "Taurus",
+ "rahuKaal": "10:43 – 12:24",
+ "abhijitMuhurta": "11:57 – 12:51"
+}

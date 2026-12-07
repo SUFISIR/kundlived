@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-01",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:22",
+ "sunset": "16:54",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Ganda",
+ "karana": "Gara",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "11:38 – 12:57",
+ "abhijitMuhurta": "11:17 – 11:59"
+}

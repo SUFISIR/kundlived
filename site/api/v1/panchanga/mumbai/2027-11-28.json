@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-28",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:57",
+ "sunset": "17:55",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Sukarma",
+ "karana": "Naga",
+ "moonSign": "Scorpio",
+ "rahuKaal": "16:33 – 17:55",
+ "abhijitMuhurta": "12:04 – 12:48"
+}

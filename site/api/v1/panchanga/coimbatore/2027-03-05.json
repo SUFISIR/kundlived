@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-05",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:38",
+ "sunset": "18:28",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Parigha",
+ "karana": "Taitila",
+ "moonSign": "Capricorn",
+ "rahuKaal": "11:05 – 12:33",
+ "abhijitMuhurta": "12:10 – 12:57"
+}

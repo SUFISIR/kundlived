@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-01",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:21",
+ "sunset": "17:22",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 4,
+  "lord": "Saturn"
+ },
+ "yoga": "Shobhana",
+ "karana": "Gara",
+ "moonSign": "Scorpio",
+ "rahuKaal": "07:44 – 09:06",
+ "abhijitMuhurta": "11:30 – 12:14"
+}

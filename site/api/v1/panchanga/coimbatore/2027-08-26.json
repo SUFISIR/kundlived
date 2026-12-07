@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-26",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:15",
+ "sunset": "18:32",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Harshana",
+ "karana": "Taitila",
+ "moonSign": "Taurus",
+ "rahuKaal": "13:56 – 15:28",
+ "abhijitMuhurta": "11:59 – 12:48"
+}

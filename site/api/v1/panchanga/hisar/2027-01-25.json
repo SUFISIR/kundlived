@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-25",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:23",
+ "sunset": "17:55",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Shobhana",
+ "karana": "Vishti",
+ "moonSign": "Leo",
+ "rahuKaal": "08:42 – 10:01",
+ "abhijitMuhurta": "12:18 – 13:00"
+}

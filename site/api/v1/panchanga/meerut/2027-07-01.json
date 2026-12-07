@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-01",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:28",
+ "sunset": "19:17",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Dhriti",
+ "karana": "Kaulava",
+ "moonSign": "Taurus",
+ "rahuKaal": "14:06 – 15:50",
+ "abhijitMuhurta": "11:55 – 12:50"
+}

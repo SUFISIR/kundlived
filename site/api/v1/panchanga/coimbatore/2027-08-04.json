@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-04",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:14",
+ "sunset": "18:42",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Variyan",
+ "karana": "Kaulava",
+ "moonSign": "Leo",
+ "rahuKaal": "12:28 – 14:01",
+ "abhijitMuhurta": "12:03 – 12:53"
+}

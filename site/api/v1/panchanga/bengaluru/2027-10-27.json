@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-27",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:15",
+ "sunset": "17:51",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Indra",
+ "karana": "Gara",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:03 – 13:30",
+ "abhijitMuhurta": "11:40 – 12:26"
+}

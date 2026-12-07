@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-06",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:02",
+ "sunset": "17:17",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 4,
+  "lord": "Rahu"
+ },
+ "yoga": "Vajra",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "08:19 – 09:36",
+ "abhijitMuhurta": "11:49 – 12:30"
+}

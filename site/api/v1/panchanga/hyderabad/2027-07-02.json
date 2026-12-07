@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-02",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:49",
+ "sunset": "18:50",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Ganda",
+ "karana": "Vanija",
+ "moonSign": "Taurus",
+ "rahuKaal": "10:42 – 12:20",
+ "abhijitMuhurta": "11:53 – 12:46"
+}

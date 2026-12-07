@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-09",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:05",
+ "sunset": "17:20",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Dhriti",
+ "karana": "Kimstughna",
+ "moonSign": "Scorpio",
+ "rahuKaal": "12:12 – 13:29",
+ "abhijitMuhurta": "11:52 – 12:33"
+}

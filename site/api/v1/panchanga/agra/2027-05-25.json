@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-25",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:29",
+ "sunset": "19:00",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Shukla",
+ "karana": "Kaulava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "15:37 – 17:18",
+ "abhijitMuhurta": "11:47 – 12:42"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-23",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:39",
+ "sunset": "19:07",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 2,
+  "lord": "Ketu"
+ },
+ "yoga": "Sadhya",
+ "karana": "Vanija",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "17:26 – 19:07",
+ "abhijitMuhurta": "11:56 – 12:50"
+}

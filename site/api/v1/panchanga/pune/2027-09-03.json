@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-03",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:23",
+ "sunset": "18:44",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 3,
+  "lord": "Moon"
+ },
+ "yoga": "Shubha",
+ "karana": "Gara",
+ "moonSign": "Virgo",
+ "rahuKaal": "11:01 – 12:33",
+ "abhijitMuhurta": "12:09 – 12:58"
+}

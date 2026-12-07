@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-27",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:12",
+ "sunset": "18:16",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Siddhi",
+ "karana": "Taitila",
+ "moonSign": "Scorpio",
+ "rahuKaal": "09:13 – 10:43",
+ "abhijitMuhurta": "11:50 – 12:38"
+}

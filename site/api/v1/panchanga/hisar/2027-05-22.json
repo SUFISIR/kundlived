@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-22",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:36",
+ "sunset": "19:11",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Siddha",
+ "karana": "Taitila",
+ "moonSign": "Scorpio",
+ "rahuKaal": "09:00 – 10:41",
+ "abhijitMuhurta": "11:56 – 12:51"
+}

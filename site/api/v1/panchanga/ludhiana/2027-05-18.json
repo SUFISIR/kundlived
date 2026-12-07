@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-18",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:34",
+ "sunset": "19:12",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Taitila",
+ "moonSign": "Libra",
+ "rahuKaal": "15:47 – 17:29",
+ "abhijitMuhurta": "11:55 – 12:50"
+}

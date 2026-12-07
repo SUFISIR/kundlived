@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-25",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "07:18",
+ "sunset": "17:56",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Brahma",
+ "karana": "Taitila",
+ "moonSign": "Gemini",
+ "rahuKaal": "11:17 – 12:37",
+ "abhijitMuhurta": "12:15 – 12:58"
+}

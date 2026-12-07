@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-20",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:14",
+ "sunset": "17:57",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Aries",
+ "rahuKaal": "16:37 – 17:57",
+ "abhijitMuhurta": "12:14 – 12:57"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-15",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:41",
+ "sunset": "18:31",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Priti",
+ "karana": "Vanija",
+ "moonSign": "Taurus",
+ "rahuKaal": "08:10 – 09:38",
+ "abhijitMuhurta": "12:12 – 13:00"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-06",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:22",
+ "sunset": "18:28",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Siddha",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "10:16 – 11:55",
+ "abhijitMuhurta": "11:29 – 12:21"
+}

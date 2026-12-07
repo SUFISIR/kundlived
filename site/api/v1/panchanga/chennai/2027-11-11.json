@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-11",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:09",
+ "sunset": "17:36",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 4,
+  "lord": "Saturn"
+ },
+ "yoga": "Vajra",
+ "karana": "Balava",
+ "moonSign": "Pisces",
+ "rahuKaal": "13:18 – 14:44",
+ "abhijitMuhurta": "11:29 – 12:15"
+}

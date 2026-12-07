@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-20",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:28",
+ "sunset": "18:56",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 3,
+  "lord": "Moon"
+ },
+ "yoga": "Priti",
+ "karana": "Taitila",
+ "moonSign": "Capricorn",
+ "rahuKaal": "15:34 – 17:15",
+ "abhijitMuhurta": "11:45 – 12:39"
+}

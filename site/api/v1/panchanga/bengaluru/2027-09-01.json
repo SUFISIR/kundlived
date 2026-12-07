@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-01",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:12",
+ "sunset": "18:27",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Siddha",
+ "karana": "Kimstughna",
+ "moonSign": "Leo",
+ "rahuKaal": "12:19 – 13:51",
+ "abhijitMuhurta": "11:55 – 12:44"
+}

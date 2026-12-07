@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-15",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:50",
+ "sunset": "18:42",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Priti",
+ "karana": "Vanija",
+ "moonSign": "Taurus",
+ "rahuKaal": "08:19 – 09:48",
+ "abhijitMuhurta": "12:22 – 13:10"
+}

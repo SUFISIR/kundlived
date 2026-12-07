@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-10",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:11",
+ "sunset": "18:20",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Dhriti",
+ "karana": "Vishti",
+ "moonSign": "Gemini",
+ "rahuKaal": "06:49 – 08:28",
+ "abhijitMuhurta": "11:19 – 12:12"
+}

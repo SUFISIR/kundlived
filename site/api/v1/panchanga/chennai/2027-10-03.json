@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-03",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:01",
+ "sunset": "17:54",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Vanija",
+ "moonSign": "Libra",
+ "rahuKaal": "16:25 – 17:54",
+ "abhijitMuhurta": "11:34 – 12:21"
+}

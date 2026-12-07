@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-10",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:05",
+ "sunset": "18:16",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Siddha",
+ "karana": "Vanija",
+ "moonSign": "Pisces",
+ "rahuKaal": "12:40 – 14:04",
+ "abhijitMuhurta": "12:18 – 13:03"
+}

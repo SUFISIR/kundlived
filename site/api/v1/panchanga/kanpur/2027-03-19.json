@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-19",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:18",
+ "sunset": "18:15",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Sukarma",
+ "karana": "Bava",
+ "moonSign": "Cancer",
+ "rahuKaal": "10:47 – 12:16",
+ "abhijitMuhurta": "11:52 – 12:40"
+}

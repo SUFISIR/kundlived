@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-15",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:34",
+ "sunset": "18:25",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Priti",
+ "karana": "Vanija",
+ "moonSign": "Taurus",
+ "rahuKaal": "08:03 – 09:32",
+ "abhijitMuhurta": "12:06 – 12:53"
+}

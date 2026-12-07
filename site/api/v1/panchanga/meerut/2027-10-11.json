@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-11",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:21",
+ "sunset": "17:50",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Shula",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "07:47 – 09:13",
+ "abhijitMuhurta": "11:42 – 12:28"
+}

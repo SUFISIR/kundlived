@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-14",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:01",
+ "sunset": "18:07",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Sukarma",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "15:06 – 16:36",
+ "abhijitMuhurta": "11:40 – 12:28"
+}

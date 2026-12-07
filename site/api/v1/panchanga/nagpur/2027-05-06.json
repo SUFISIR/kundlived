@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-06",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:44",
+ "sunset": "18:36",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Ayushman",
+ "karana": "Naga",
+ "moonSign": "Aries",
+ "rahuKaal": "13:47 – 15:23",
+ "abhijitMuhurta": "11:44 – 12:36"
+}

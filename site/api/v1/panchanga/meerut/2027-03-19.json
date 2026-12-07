@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-19",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:28",
+ "sunset": "18:25",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Sukarma",
+ "karana": "Bava",
+ "moonSign": "Cancer",
+ "rahuKaal": "10:57 – 12:27",
+ "abhijitMuhurta": "12:03 – 12:51"
+}

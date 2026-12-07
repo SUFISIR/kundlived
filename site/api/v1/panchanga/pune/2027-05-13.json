@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-13",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:05",
+ "sunset": "18:56",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Vishti",
+ "moonSign": "Cancer",
+ "rahuKaal": "14:07 – 15:43",
+ "abhijitMuhurta": "12:05 – 12:56"
+}

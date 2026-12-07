@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-18",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:38",
+ "sunset": "17:53",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Balava",
+ "moonSign": "Pisces",
+ "rahuKaal": "10:51 – 12:16",
+ "abhijitMuhurta": "11:53 – 12:38"
+}

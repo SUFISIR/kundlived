@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-07",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:31",
+ "sunset": "18:35",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Sadhya",
+ "karana": "Kaulava",
+ "moonSign": "Virgo",
+ "rahuKaal": "08:47 – 10:25",
+ "abhijitMuhurta": "11:37 – 12:29"
+}

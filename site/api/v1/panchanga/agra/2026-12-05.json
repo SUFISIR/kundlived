@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-05",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:57",
+ "sunset": "17:19",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Kaulava",
+ "moonSign": "Libra",
+ "rahuKaal": "09:32 – 10:50",
+ "abhijitMuhurta": "11:47 – 12:29"
+}

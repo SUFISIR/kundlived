@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-05",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:04",
+ "sunset": "17:45",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Ayushman",
+ "karana": "Kaulava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "14:49 – 16:17",
+ "abhijitMuhurta": "11:31 – 12:17"
+}

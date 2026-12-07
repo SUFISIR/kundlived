@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-28",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:09",
+ "sunset": "17:46",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Priti",
+ "karana": "Taitila",
+ "moonSign": "Leo",
+ "rahuKaal": "08:29 – 09:48",
+ "abhijitMuhurta": "12:06 – 12:49"
+}

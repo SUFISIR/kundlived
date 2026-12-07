@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-11",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "07:06",
+ "sunset": "17:17",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Ganda",
+ "karana": "Kaulava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "10:55 – 12:12",
+ "abhijitMuhurta": "11:51 – 12:32"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-28",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:11",
+ "sunset": "18:53",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Sadhya",
+ "karana": "Bava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "12:32 – 14:07",
+ "abhijitMuhurta": "12:07 – 12:57"
+}

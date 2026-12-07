@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-01",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "04:59",
+ "sunset": "18:21",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Dhriti",
+ "karana": "Kaulava",
+ "moonSign": "Taurus",
+ "rahuKaal": "13:20 – 15:00",
+ "abhijitMuhurta": "11:13 – 12:07"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-10",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:51",
+ "sunset": "18:50",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Virgo",
+ "rahuKaal": "09:06 – 10:44",
+ "abhijitMuhurta": "11:55 – 12:47"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-09",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:31",
+ "sunset": "19:17",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Variyan",
+ "karana": "Taitila",
+ "moonSign": "Leo",
+ "rahuKaal": "10:41 – 12:24",
+ "abhijitMuhurta": "11:56 – 12:51"
+}

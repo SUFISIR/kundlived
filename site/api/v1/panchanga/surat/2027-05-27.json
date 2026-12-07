@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-27",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:01",
+ "sunset": "19:10",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Indra",
+ "karana": "Vishti",
+ "moonSign": "Capricorn",
+ "rahuKaal": "14:14 – 15:53",
+ "abhijitMuhurta": "12:09 – 13:02"
+}

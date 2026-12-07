@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-12",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:00",
+ "sunset": "17:28",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "14:51 – 16:09",
+ "abhijitMuhurta": "11:53 – 12:35"
+}

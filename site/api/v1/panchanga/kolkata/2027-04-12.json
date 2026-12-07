@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-12",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:23",
+ "sunset": "17:51",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
+ "moonSign": "Gemini",
+ "rahuKaal": "06:56 – 08:30",
+ "abhijitMuhurta": "11:12 – 12:02"
+}

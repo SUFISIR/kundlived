@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-22",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:15",
+ "sunset": "18:16",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Ganda",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "07:45 – 09:15",
+ "abhijitMuhurta": "11:51 – 12:40"
+}

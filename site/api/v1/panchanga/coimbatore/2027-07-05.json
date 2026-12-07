@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-05",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:07",
+ "sunset": "18:45",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 4,
+  "lord": "Jupiter"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Balava",
+ "moonSign": "Cancer",
+ "rahuKaal": "07:42 – 09:17",
+ "abhijitMuhurta": "12:01 – 12:51"
+}

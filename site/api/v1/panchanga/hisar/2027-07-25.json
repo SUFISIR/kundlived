@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-25",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:47",
+ "sunset": "19:19",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Sukarma",
+ "karana": "Vanija",
+ "moonSign": "Pisces",
+ "rahuKaal": "17:38 – 19:19",
+ "abhijitMuhurta": "12:06 – 13:00"
+}

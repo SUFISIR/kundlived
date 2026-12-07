@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-11",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:00",
+ "sunset": "17:27",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Siddhi",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "08:19 – 09:37",
+ "abhijitMuhurta": "11:53 – 12:34"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-13",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:31",
+ "sunset": "18:10",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Taitila",
+ "moonSign": "Aquarius",
+ "rahuKaal": "12:20 – 13:48",
+ "abhijitMuhurta": "11:57 – 12:44"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-25",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:17",
+ "sunset": "17:28",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Shukla",
+ "karana": "Bava",
+ "moonSign": "Leo",
+ "rahuKaal": "07:40 – 09:04",
+ "abhijitMuhurta": "11:30 – 12:14"
+}

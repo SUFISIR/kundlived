@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-23",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "07:26",
+ "sunset": "18:17",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 4,
+  "lord": "Saturn"
+ },
+ "yoga": "Priti",
+ "karana": "Kaulava",
+ "moonSign": "Cancer",
+ "rahuKaal": "10:08 – 11:30",
+ "abhijitMuhurta": "12:29 – 13:13"
+}

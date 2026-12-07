@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-06",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:41",
+ "sunset": "18:17",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Shiva",
+ "karana": "Vanija",
+ "moonSign": "Capricorn",
+ "rahuKaal": "09:35 – 11:02",
+ "abhijitMuhurta": "12:06 – 12:52"
+}

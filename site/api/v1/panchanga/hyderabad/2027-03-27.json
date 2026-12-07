@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-27",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:18",
+ "sunset": "18:24",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Siddhi",
+ "karana": "Taitila",
+ "moonSign": "Scorpio",
+ "rahuKaal": "09:20 – 10:50",
+ "abhijitMuhurta": "11:57 – 12:45"
+}

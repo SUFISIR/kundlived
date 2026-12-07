@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-20",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:41",
+ "sunset": "19:05",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Parigha",
+ "karana": "Bava",
+ "moonSign": "Libra",
+ "rahuKaal": "14:04 – 15:44",
+ "abhijitMuhurta": "11:56 – 12:50"
+}

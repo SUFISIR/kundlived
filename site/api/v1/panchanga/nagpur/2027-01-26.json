@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-26",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:56",
+ "sunset": "17:56",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Atiganda",
+ "karana": "Kaulava",
+ "moonSign": "Virgo",
+ "rahuKaal": "15:11 – 16:33",
+ "abhijitMuhurta": "12:04 – 12:48"
+}

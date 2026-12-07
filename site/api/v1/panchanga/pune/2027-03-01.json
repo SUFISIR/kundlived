@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-01",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:57",
+ "sunset": "18:36",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Vajra",
+ "karana": "Taitila",
+ "moonSign": "Scorpio",
+ "rahuKaal": "08:24 – 09:52",
+ "abhijitMuhurta": "12:23 – 13:10"
+}

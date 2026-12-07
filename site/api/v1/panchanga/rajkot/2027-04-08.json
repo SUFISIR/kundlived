@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-08",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:37",
+ "sunset": "19:00",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Balava",
+ "moonSign": "Aries",
+ "rahuKaal": "14:21 – 15:54",
+ "abhijitMuhurta": "12:24 – 13:13"
+}

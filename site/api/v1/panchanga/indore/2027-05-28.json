@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-28",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:46",
+ "sunset": "19:01",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Bava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "10:44 – 12:23",
+ "abhijitMuhurta": "11:57 – 12:50"
+}

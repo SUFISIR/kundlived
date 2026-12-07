@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-12",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:53",
+ "sunset": "18:10",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Shobhana",
+ "karana": "Bava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "16:38 – 18:10",
+ "abhijitMuhurta": "11:37 – 12:27"
+}

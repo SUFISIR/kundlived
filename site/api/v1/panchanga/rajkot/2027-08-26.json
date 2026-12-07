@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-26",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:31",
+ "sunset": "19:05",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Harshana",
+ "karana": "Taitila",
+ "moonSign": "Taurus",
+ "rahuKaal": "14:22 – 15:57",
+ "abhijitMuhurta": "12:23 – 13:13"
+}

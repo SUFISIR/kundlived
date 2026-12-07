@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-17",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:37",
+ "sunset": "19:18",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Siddha",
+ "karana": "Gara",
+ "moonSign": "Scorpio",
+ "rahuKaal": "14:10 – 15:53",
+ "abhijitMuhurta": "12:00 – 12:55"
+}

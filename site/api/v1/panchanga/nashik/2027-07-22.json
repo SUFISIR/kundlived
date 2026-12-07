@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-22",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:10",
+ "sunset": "19:12",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Bava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "14:18 – 15:56",
+ "abhijitMuhurta": "12:15 – 13:07"
+}

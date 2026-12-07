@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-07",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:27",
+ "sunset": "18:48",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Vanija",
+ "moonSign": "Scorpio",
+ "rahuKaal": "15:42 – 17:15",
+ "abhijitMuhurta": "12:13 – 13:02"
+}

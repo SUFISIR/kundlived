@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-18",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:33",
+ "sunset": "18:11",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Ayushman",
+ "karana": "Balava",
+ "moonSign": "Gemini",
+ "rahuKaal": "13:50 – 15:17",
+ "abhijitMuhurta": "11:59 – 12:46"
+}

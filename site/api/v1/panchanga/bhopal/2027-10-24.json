@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-24",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:24",
+ "sunset": "17:44",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Shubha",
+ "karana": "Gara",
+ "moonSign": "Cancer",
+ "rahuKaal": "16:19 – 17:44",
+ "abhijitMuhurta": "11:41 – 12:27"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-17",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:00",
+ "sunset": "18:06",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Priti",
+ "karana": "Vishti",
+ "moonSign": "Gemini",
+ "rahuKaal": "12:33 – 13:56",
+ "abhijitMuhurta": "12:11 – 12:55"
+}

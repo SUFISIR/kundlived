@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-29",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:46",
+ "sunset": "18:00",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Priti",
+ "karana": "Chatushpada",
+ "moonSign": "Libra",
+ "rahuKaal": "10:59 – 12:23",
+ "abhijitMuhurta": "12:00 – 12:45"
+}

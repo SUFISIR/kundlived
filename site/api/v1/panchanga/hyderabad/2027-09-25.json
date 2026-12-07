@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-25",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:08",
+ "sunset": "18:06",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Gemini",
+ "rahuKaal": "09:08 – 10:38",
+ "abhijitMuhurta": "11:43 – 12:31"
+}

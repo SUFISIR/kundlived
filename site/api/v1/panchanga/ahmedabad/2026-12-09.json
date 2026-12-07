@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-09",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:13",
+ "sunset": "17:50",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Dhriti",
+ "karana": "Kimstughna",
+ "moonSign": "Scorpio",
+ "rahuKaal": "12:31 – 13:51",
+ "abhijitMuhurta": "12:10 – 12:53"
+}

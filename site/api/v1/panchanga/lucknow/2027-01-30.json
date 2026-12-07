@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-30",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:56",
+ "sunset": "17:42",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Ganda",
+ "karana": "Taitila",
+ "moonSign": "Libra",
+ "rahuKaal": "09:38 – 10:58",
+ "abhijitMuhurta": "11:58 – 12:41"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-22",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:40",
+ "sunset": "17:55",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Sadhya",
+ "karana": "Taitila",
+ "moonSign": "Taurus",
+ "rahuKaal": "15:06 – 16:30",
+ "abhijitMuhurta": "11:55 – 12:40"
+}

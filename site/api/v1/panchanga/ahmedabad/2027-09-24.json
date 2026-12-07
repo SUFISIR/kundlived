@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-24",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:32",
+ "sunset": "18:30",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Variyan",
+ "karana": "Taitila",
+ "moonSign": "Gemini",
+ "rahuKaal": "11:01 – 12:31",
+ "abhijitMuhurta": "12:07 – 12:55"
+}

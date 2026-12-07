@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-04",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:00",
+ "sunset": "18:23",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Shubha",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "16:50 – 18:23",
+ "abhijitMuhurta": "11:47 – 12:36"
+}

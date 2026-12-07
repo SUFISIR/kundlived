@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-08",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:12",
+ "sunset": "18:19",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
+ "moonSign": "Taurus",
+ "rahuKaal": "08:29 – 10:07",
+ "abhijitMuhurta": "11:19 – 12:12"
+}

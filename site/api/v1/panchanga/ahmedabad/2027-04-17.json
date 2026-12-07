@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-17",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:21",
+ "sunset": "18:57",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Vishti",
+ "moonSign": "Leo",
+ "rahuKaal": "09:30 – 11:05",
+ "abhijitMuhurta": "12:14 – 13:04"
+}

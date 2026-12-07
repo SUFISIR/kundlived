@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-12",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:25",
+ "sunset": "17:39",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Gara",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "09:13 – 10:38",
+ "abhijitMuhurta": "11:39 – 12:24"
+}

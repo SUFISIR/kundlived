@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-14",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:41",
+ "sunset": "19:24",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Shubha",
+ "karana": "Vishti",
+ "moonSign": "Scorpio",
+ "rahuKaal": "12:32 – 14:15",
+ "abhijitMuhurta": "12:05 – 13:00"
+}

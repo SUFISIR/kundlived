@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-27",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:06",
+ "sunset": "17:17",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Indra",
+ "karana": "Gara",
+ "moonSign": "Virgo",
+ "rahuKaal": "11:41 – 13:05",
+ "abhijitMuhurta": "11:19 – 12:04"
+}

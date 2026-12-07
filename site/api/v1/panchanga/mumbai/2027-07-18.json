@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-18",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:14",
+ "sunset": "19:15",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Vishti",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "17:37 – 19:15",
+ "abhijitMuhurta": "12:18 – 13:10"
+}

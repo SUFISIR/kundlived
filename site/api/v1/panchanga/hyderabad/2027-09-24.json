@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-24",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:08",
+ "sunset": "18:07",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Variyan",
+ "karana": "Taitila",
+ "moonSign": "Gemini",
+ "rahuKaal": "10:38 – 12:08",
+ "abhijitMuhurta": "11:44 – 12:32"
+}

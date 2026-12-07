@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-25",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:35",
+ "sunset": "17:45",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Shukla",
+ "karana": "Bava",
+ "moonSign": "Leo",
+ "rahuKaal": "07:59 – 09:23",
+ "abhijitMuhurta": "11:48 – 12:33"
+}

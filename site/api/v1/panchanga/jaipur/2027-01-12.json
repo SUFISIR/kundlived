@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-12",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:21",
+ "sunset": "17:48",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "15:11 – 16:30",
+ "abhijitMuhurta": "12:14 – 12:55"
+}

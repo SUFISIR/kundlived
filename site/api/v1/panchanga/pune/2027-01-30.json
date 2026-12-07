@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-30",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "07:12",
+ "sunset": "18:23",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Ganda",
+ "karana": "Taitila",
+ "moonSign": "Libra",
+ "rahuKaal": "10:00 – 11:23",
+ "abhijitMuhurta": "12:25 – 13:10"
+}

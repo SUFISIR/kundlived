@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-09",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:04",
+ "sunset": "17:57",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Dhriti",
+ "karana": "Kimstughna",
+ "moonSign": "Scorpio",
+ "rahuKaal": "12:30 – 13:52",
+ "abhijitMuhurta": "12:08 – 12:52"
+}

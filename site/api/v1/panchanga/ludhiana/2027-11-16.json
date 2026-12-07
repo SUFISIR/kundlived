@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-16",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:57",
+ "sunset": "17:24",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Shiva",
+ "karana": "Vanija",
+ "moonSign": "Taurus",
+ "rahuKaal": "14:47 – 16:06",
+ "abhijitMuhurta": "11:50 – 12:31"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-07",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:03",
+ "sunset": "19:10",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Gara",
+ "moonSign": "Gemini",
+ "rahuKaal": "07:42 – 09:20",
+ "abhijitMuhurta": "12:11 – 13:03"
+}

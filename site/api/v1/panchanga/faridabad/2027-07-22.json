@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-22",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:40",
+ "sunset": "19:13",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Bava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "14:08 – 15:50",
+ "abhijitMuhurta": "11:59 – 12:54"
+}

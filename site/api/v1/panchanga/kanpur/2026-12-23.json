@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-23",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:57",
+ "sunset": "17:17",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Shubha",
+ "karana": "Vanija",
+ "moonSign": "Taurus",
+ "rahuKaal": "12:07 – 13:25",
+ "abhijitMuhurta": "11:46 – 12:28"
+}

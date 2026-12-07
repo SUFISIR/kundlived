@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-30",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:24",
+ "sunset": "18:29",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Variyan",
+ "karana": "Balava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "15:28 – 16:58",
+ "abhijitMuhurta": "12:02 – 12:51"
+}

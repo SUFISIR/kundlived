@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-13",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:09",
+ "sunset": "18:22",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Vishti",
+ "moonSign": "Cancer",
+ "rahuKaal": "13:25 – 15:04",
+ "abhijitMuhurta": "11:19 – 12:12"
+}

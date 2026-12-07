@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-12",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:35",
+ "sunset": "17:50",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Gara",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "09:24 – 10:48",
+ "abhijitMuhurta": "11:50 – 12:35"
+}

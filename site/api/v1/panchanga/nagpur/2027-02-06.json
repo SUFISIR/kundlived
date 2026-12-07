@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-06",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:52",
+ "sunset": "18:02",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Chatushpada",
+ "moonSign": "Capricorn",
+ "rahuKaal": "09:40 – 11:04",
+ "abhijitMuhurta": "12:05 – 12:50"
+}

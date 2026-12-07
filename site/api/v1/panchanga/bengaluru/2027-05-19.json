@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-19",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:57",
+ "sunset": "18:35",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Variyan",
+ "karana": "Vanija",
+ "moonSign": "Libra",
+ "rahuKaal": "12:16 – 13:50",
+ "abhijitMuhurta": "11:50 – 12:41"
+}

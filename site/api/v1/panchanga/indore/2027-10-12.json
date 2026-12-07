@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-12",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:25",
+ "sunset": "18:00",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Ganda",
+ "karana": "Balava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "15:06 – 16:33",
+ "abhijitMuhurta": "11:49 – 12:36"
+}

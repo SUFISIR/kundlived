@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-16",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:12",
+ "sunset": "17:55",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Vajra",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "12:34 – 13:54",
+ "abhijitMuhurta": "12:12 – 12:55"
+}

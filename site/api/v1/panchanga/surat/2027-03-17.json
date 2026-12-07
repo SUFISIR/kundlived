@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-17",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:49",
+ "sunset": "18:45",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Taitila",
+ "moonSign": "Gemini",
+ "rahuKaal": "12:47 – 14:16",
+ "abhijitMuhurta": "12:23 – 13:11"
+}

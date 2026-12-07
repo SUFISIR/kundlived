@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-07",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:24",
+ "sunset": "18:41",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Vanija",
+ "moonSign": "Scorpio",
+ "rahuKaal": "15:37 – 17:09",
+ "abhijitMuhurta": "12:08 – 12:57"
+}

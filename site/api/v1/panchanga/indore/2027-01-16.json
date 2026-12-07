@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-16",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "07:13",
+ "sunset": "17:59",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 2,
+  "lord": "Ketu"
+ },
+ "yoga": "Siddha",
+ "karana": "Bava",
+ "moonSign": "Aries",
+ "rahuKaal": "09:54 – 11:15",
+ "abhijitMuhurta": "12:14 – 12:57"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-23",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:02",
+ "sunset": "18:35",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Sadhya",
+ "karana": "Vanija",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "17:01 – 18:35",
+ "abhijitMuhurta": "11:53 – 12:44"
+}

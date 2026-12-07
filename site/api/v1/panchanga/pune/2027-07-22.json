@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-22",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:12",
+ "sunset": "19:09",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Bava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "14:18 – 15:55",
+ "abhijitMuhurta": "12:15 – 13:06"
+}

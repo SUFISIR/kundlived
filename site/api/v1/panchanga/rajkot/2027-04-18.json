@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-18",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:28",
+ "sunset": "19:04",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Dhruva",
+ "karana": "Balava",
+ "moonSign": "Leo",
+ "rahuKaal": "17:29 – 19:04",
+ "abhijitMuhurta": "12:21 – 13:11"
+}

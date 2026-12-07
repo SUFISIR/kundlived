@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-18",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:46",
+ "sunset": "17:59",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Ayushman",
+ "karana": "Balava",
+ "moonSign": "Gemini",
+ "rahuKaal": "13:46 – 15:10",
+ "abhijitMuhurta": "12:00 – 12:45"
+}

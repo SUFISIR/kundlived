@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-02",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:18",
+ "sunset": "18:02",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Taitila",
+ "moonSign": "Libra",
+ "rahuKaal": "09:14 – 10:42",
+ "abhijitMuhurta": "11:46 – 12:33"
+}

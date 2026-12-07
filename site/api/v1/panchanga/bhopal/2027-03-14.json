@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-14",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:34",
+ "sunset": "18:25",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Taitila",
+ "moonSign": "Taurus",
+ "rahuKaal": "16:56 – 18:25",
+ "abhijitMuhurta": "12:06 – 12:53"
+}

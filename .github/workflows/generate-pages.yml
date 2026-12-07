@@ -1,0 +1,50 @@
+name: generate-pages
+
+# Phase C: weekly regeneration of the static SEO pages + static JSON
+# API (tools/gen-pages). The generator computes everything from the
+# site's own engine modules, the Phase C sampling suite verifies the
+# output against the live engine, and only then is the result
+# committed — the Git-connected Cloudflare Pages deploy picks it up
+# like any other push. Generation never runs inside the Pages build.
+#
+# Note: commits made with GITHUB_TOKEN do not re-trigger the verify
+# workflow (GitHub's recursion guard). That is acceptable here: this
+# workflow itself runs verify-phaseC before committing, and these
+# commits change generated data only, never app code.
+
+on:
+  schedule:
+    - cron: "30 0 * * 1" # Mondays 00:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Generate static pages + API
+        run: node tools/gen-pages/generate.mjs
+
+      - name: Verify generated output against the live engine
+        working-directory: site
+        run: node tests/verify-phaseC.mjs
+
+      - name: Commit regenerated output
+        run: |
+          git config user.name "kundlived-bot"
+          git config user.email "actions@github.com"
+          git add -A site
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Phase C weekly regeneration ($(date -u +%F))"
+            git push
+          fi

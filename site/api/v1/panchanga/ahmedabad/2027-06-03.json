@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-03",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:57",
+ "sunset": "19:18",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Atiganda",
+ "karana": "Vanija",
+ "moonSign": "Aries",
+ "rahuKaal": "14:17 – 15:57",
+ "abhijitMuhurta": "12:11 – 13:04"
+}

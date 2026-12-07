@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-05",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:23",
+ "sunset": "19:21",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Leo",
+ "rahuKaal": "14:29 – 16:07",
+ "abhijitMuhurta": "12:26 – 13:18"
+}

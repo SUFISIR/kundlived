@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-29",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:18",
+ "sunset": "18:02",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Ayushman",
+ "karana": "Vanija",
+ "moonSign": "Leo",
+ "rahuKaal": "15:21 – 16:42",
+ "abhijitMuhurta": "12:19 – 13:02"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-01",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:36",
+ "sunset": "18:51",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Shiva",
+ "karana": "Vanija",
+ "moonSign": "Capricorn",
+ "rahuKaal": "14:15 – 15:47",
+ "abhijitMuhurta": "12:19 – 13:08"
+}

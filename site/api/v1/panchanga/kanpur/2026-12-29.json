@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-29",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:59",
+ "sunset": "17:21",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Ayushman",
+ "karana": "Vanija",
+ "moonSign": "Leo",
+ "rahuKaal": "14:46 – 16:03",
+ "abhijitMuhurta": "11:49 – 12:31"
+}

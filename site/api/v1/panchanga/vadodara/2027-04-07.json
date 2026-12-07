@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-07",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:28",
+ "sunset": "18:50",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Indra",
+ "karana": "Kimstughna",
+ "moonSign": "Pisces",
+ "rahuKaal": "12:39 – 14:12",
+ "abhijitMuhurta": "12:14 – 13:04"
+}

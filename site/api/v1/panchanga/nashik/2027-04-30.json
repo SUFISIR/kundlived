@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-30",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:10",
+ "sunset": "18:54",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Shukla",
+ "karana": "Gara",
+ "moonSign": "Capricorn",
+ "rahuKaal": "10:56 – 12:32",
+ "abhijitMuhurta": "12:06 – 12:57"
+}

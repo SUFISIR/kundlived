@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-04",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:45",
+ "sunset": "18:16",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Variyan",
+ "karana": "Balava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "13:57 – 15:23",
+ "abhijitMuhurta": "12:08 – 12:54"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-28",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:15",
+ "sunset": "18:31",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 4,
+  "lord": "Rahu"
+ },
+ "yoga": "Siddhi",
+ "karana": "Balava",
+ "moonSign": "Gemini",
+ "rahuKaal": "09:19 – 10:51",
+ "abhijitMuhurta": "11:58 – 12:47"
+}

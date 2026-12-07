@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-07",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:08",
+ "sunset": "18:40",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Siddhi",
+ "karana": "Vanija",
+ "moonSign": "Leo",
+ "rahuKaal": "11:54 – 13:35",
+ "abhijitMuhurta": "11:27 – 12:21"
+}

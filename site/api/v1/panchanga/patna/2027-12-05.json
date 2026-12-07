@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-05",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:25",
+ "sunset": "16:54",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Harshana",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "15:35 – 16:54",
+ "abhijitMuhurta": "11:18 – 12:00"
+}

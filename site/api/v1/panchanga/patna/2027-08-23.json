@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-23",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:29",
+ "sunset": "18:14",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Gara",
+ "moonSign": "Aries",
+ "rahuKaal": "07:05 – 08:40",
+ "abhijitMuhurta": "11:26 – 12:17"
+}

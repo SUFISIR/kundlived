@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-12",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:01",
+ "sunset": "18:36",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
+ "moonSign": "Gemini",
+ "rahuKaal": "07:35 – 09:10",
+ "abhijitMuhurta": "11:53 – 12:44"
+}

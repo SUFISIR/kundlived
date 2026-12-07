@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-22",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:15",
+ "sunset": "19:14",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Bava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "14:22 – 15:59",
+ "abhijitMuhurta": "12:18 – 13:10"
+}

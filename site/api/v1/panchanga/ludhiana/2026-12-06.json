@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-06",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:14",
+ "sunset": "17:20",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 4,
+  "lord": "Rahu"
+ },
+ "yoga": "Shobhana",
+ "karana": "Gara",
+ "moonSign": "Libra",
+ "rahuKaal": "16:04 – 17:20",
+ "abhijitMuhurta": "11:57 – 12:37"
+}

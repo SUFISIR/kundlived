@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-13",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:15",
+ "sunset": "17:51",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Dhruva",
+ "karana": "Vishti",
+ "moonSign": "Capricorn",
+ "rahuKaal": "16:32 – 17:51",
+ "abhijitMuhurta": "12:12 – 12:54"
+}

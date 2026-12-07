@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-13",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:35",
+ "sunset": "18:53",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Vishti",
+ "moonSign": "Cancer",
+ "rahuKaal": "13:54 – 15:34",
+ "abhijitMuhurta": "11:47 – 12:41"
+}

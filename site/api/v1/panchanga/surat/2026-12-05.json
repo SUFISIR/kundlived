@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-05",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "07:05",
+ "sunset": "17:52",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Kaulava",
+ "moonSign": "Libra",
+ "rahuKaal": "09:47 – 11:08",
+ "abhijitMuhurta": "12:07 – 12:50"
+}

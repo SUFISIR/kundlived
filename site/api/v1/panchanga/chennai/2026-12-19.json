@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-19",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:28",
+ "sunset": "17:42",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Variyan",
+ "karana": "Taitila",
+ "moonSign": "Pisces",
+ "rahuKaal": "09:17 – 10:41",
+ "abhijitMuhurta": "11:43 – 12:28"
+}

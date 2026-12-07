@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-25",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:06",
+ "sunset": "18:51",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Balava",
+ "moonSign": "Taurus",
+ "rahuKaal": "12:28 – 14:04",
+ "abhijitMuhurta": "12:03 – 12:54"
+}

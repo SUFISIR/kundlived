@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-18",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:49",
+ "sunset": "18:46",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Atiganda",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "14:17 – 15:47",
+ "abhijitMuhurta": "12:24 – 13:11"
+}

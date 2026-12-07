@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-01",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:06",
+ "sunset": "19:22",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Balava",
+ "moonSign": "Pisces",
+ "rahuKaal": "16:03 – 17:43",
+ "abhijitMuhurta": "12:18 – 13:11"
+}

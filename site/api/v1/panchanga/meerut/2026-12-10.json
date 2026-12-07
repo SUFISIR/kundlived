@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-10",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "07:05",
+ "sunset": "17:17",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 2,
+  "lord": "Ketu"
+ },
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:28 – 14:44",
+ "abhijitMuhurta": "11:51 – 12:32"
+}

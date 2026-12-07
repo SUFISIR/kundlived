@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-19",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:17",
+ "sunset": "17:42",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Brahma",
+ "karana": "Vishti",
+ "moonSign": "Taurus",
+ "rahuKaal": "15:06 – 16:24",
+ "abhijitMuhurta": "12:09 – 12:50"
+}

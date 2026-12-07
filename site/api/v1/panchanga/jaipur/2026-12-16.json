@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-16",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:12",
+ "sunset": "17:31",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Vajra",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "12:22 – 13:39",
+ "abhijitMuhurta": "12:01 – 12:42"
+}

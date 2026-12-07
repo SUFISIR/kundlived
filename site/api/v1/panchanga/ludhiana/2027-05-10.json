@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-10",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:39",
+ "sunset": "19:06",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Dhriti",
+ "karana": "Vishti",
+ "moonSign": "Gemini",
+ "rahuKaal": "07:20 – 09:01",
+ "abhijitMuhurta": "11:56 – 12:50"
+}

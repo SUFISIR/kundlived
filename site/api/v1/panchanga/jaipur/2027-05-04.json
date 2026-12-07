@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-04",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:50",
+ "sunset": "18:57",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Gara",
+ "moonSign": "Pisces",
+ "rahuKaal": "15:40 – 17:18",
+ "abhijitMuhurta": "11:57 – 12:50"
+}

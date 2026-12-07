@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-20",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:39",
+ "sunset": "19:14",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 3,
+  "lord": "Moon"
+ },
+ "yoga": "Priti",
+ "karana": "Taitila",
+ "moonSign": "Capricorn",
+ "rahuKaal": "15:51 – 17:33",
+ "abhijitMuhurta": "12:00 – 12:54"
+}

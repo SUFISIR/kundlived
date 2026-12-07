@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-24",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:50",
+ "sunset": "19:15",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Atiganda",
+ "karana": "Taitila",
+ "moonSign": "Pisces",
+ "rahuKaal": "09:12 – 10:52",
+ "abhijitMuhurta": "12:06 – 13:00"
+}

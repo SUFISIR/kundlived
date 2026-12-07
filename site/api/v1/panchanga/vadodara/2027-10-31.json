@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-31",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:44",
+ "sunset": "17:57",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 4,
+  "lord": "Jupiter"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Kaulava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "16:33 – 17:57",
+ "abhijitMuhurta": "11:58 – 12:43"
+}

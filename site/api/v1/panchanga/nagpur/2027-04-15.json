@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-15",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:58",
+ "sunset": "18:29",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 4,
+  "lord": "Saturn"
+ },
+ "yoga": "Dhriti",
+ "karana": "Kaulava",
+ "moonSign": "Cancer",
+ "rahuKaal": "13:47 – 15:21",
+ "abhijitMuhurta": "11:48 – 12:38"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-13",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:38",
+ "sunset": "17:05",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Dhruva",
+ "karana": "Vishti",
+ "moonSign": "Capricorn",
+ "rahuKaal": "15:47 – 17:05",
+ "abhijitMuhurta": "11:31 – 12:13"
+}

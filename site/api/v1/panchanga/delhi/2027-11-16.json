@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-16",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:48",
+ "sunset": "17:23",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Shiva",
+ "karana": "Vanija",
+ "moonSign": "Taurus",
+ "rahuKaal": "14:44 – 16:03",
+ "abhijitMuhurta": "11:44 – 12:26"
+}

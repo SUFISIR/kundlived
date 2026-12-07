@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-18",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:56",
+ "sunset": "18:53",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Atiganda",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "14:24 – 15:54",
+ "abhijitMuhurta": "12:31 – 13:19"
+}

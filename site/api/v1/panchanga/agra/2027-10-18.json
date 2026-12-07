@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-18",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:22",
+ "sunset": "17:43",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Siddhi",
+ "karana": "Vishti",
+ "moonSign": "Taurus",
+ "rahuKaal": "07:47 – 09:12",
+ "abhijitMuhurta": "11:40 – 12:25"
+}

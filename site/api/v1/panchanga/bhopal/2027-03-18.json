@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-18",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:30",
+ "sunset": "18:26",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Atiganda",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "13:58 – 15:27",
+ "abhijitMuhurta": "12:04 – 12:52"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-17",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:47",
+ "sunset": "17:31",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Siddhi",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "13:30 – 14:50",
+ "abhijitMuhurta": "11:48 – 12:31"
+}

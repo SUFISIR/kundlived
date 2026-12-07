@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-24",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:14",
+ "sunset": "18:12",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Variyan",
+ "karana": "Taitila",
+ "moonSign": "Gemini",
+ "rahuKaal": "10:43 – 12:13",
+ "abhijitMuhurta": "11:49 – 12:37"
+}

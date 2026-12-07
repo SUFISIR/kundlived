@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-15",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "07:29",
+ "sunset": "17:42",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Shiva",
+ "karana": "Vanija",
+ "moonSign": "Pisces",
+ "rahuKaal": "11:19 – 12:35",
+ "abhijitMuhurta": "12:15 – 12:56"
+}

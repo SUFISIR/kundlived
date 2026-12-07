@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-17",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:47",
+ "sunset": "19:04",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Indra",
+ "karana": "Vanija",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "09:07 – 10:46",
+ "abhijitMuhurta": "11:59 – 12:52"
+}

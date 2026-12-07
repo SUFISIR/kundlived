@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-01",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:58",
+ "sunset": "18:36",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Vajra",
+ "karana": "Taitila",
+ "moonSign": "Scorpio",
+ "rahuKaal": "08:25 – 09:52",
+ "abhijitMuhurta": "12:24 – 13:10"
+}

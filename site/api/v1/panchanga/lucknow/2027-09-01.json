@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-01",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:49",
+ "sunset": "18:23",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Siddha",
+ "karana": "Kimstughna",
+ "moonSign": "Leo",
+ "rahuKaal": "12:06 – 13:40",
+ "abhijitMuhurta": "11:41 – 12:31"
+}

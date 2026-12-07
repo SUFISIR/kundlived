@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-07",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:08",
+ "sunset": "18:54",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Bava",
+ "moonSign": "Aries",
+ "rahuKaal": "10:55 – 12:31",
+ "abhijitMuhurta": "12:05 – 12:56"
+}

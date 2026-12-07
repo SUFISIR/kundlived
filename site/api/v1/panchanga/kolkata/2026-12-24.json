@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-24",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:17",
+ "sunset": "16:54",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Shukla",
+ "karana": "Bava",
+ "moonSign": "Gemini",
+ "rahuKaal": "12:55 – 14:15",
+ "abhijitMuhurta": "11:14 – 11:57"
+}

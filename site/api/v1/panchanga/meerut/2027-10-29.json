@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-29",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:33",
+ "sunset": "17:32",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Priti",
+ "karana": "Chatushpada",
+ "moonSign": "Libra",
+ "rahuKaal": "10:40 – 12:02",
+ "abhijitMuhurta": "11:40 – 12:24"
+}

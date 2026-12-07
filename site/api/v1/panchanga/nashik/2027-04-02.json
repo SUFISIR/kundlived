@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-02",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:31",
+ "sunset": "18:45",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Siddha",
+ "karana": "Bava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "11:06 – 12:38",
+ "abhijitMuhurta": "12:14 – 13:03"
+}

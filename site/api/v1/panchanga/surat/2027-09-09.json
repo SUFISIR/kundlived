@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-09",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:27",
+ "sunset": "18:44",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 2,
+  "lord": "Ketu"
+ },
+ "yoga": "Ayushman",
+ "karana": "Kaulava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "14:08 – 15:40",
+ "abhijitMuhurta": "12:11 – 13:00"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-08",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:05",
+ "sunset": "17:20",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Sukarma",
+ "karana": "Chatushpada",
+ "moonSign": "Scorpio",
+ "rahuKaal": "14:46 – 16:03",
+ "abhijitMuhurta": "11:52 – 12:33"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-06",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "07:13",
+ "sunset": "18:08",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Chatushpada",
+ "moonSign": "Capricorn",
+ "rahuKaal": "09:57 – 11:19",
+ "abhijitMuhurta": "12:19 – 13:02"
+}

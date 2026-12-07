@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-24",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:39",
+ "sunset": "18:42",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Dhruva",
+ "karana": "Gara",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:41 – 14:11",
+ "abhijitMuhurta": "12:16 – 13:05"
+}

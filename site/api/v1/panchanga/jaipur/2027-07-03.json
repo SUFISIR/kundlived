@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-03",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:41",
+ "sunset": "19:20",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Shakuni",
+ "moonSign": "Gemini",
+ "rahuKaal": "09:06 – 10:48",
+ "abhijitMuhurta": "12:03 – 12:58"
+}

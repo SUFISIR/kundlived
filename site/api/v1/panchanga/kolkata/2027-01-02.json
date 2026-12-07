@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-02",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:20",
+ "sunset": "16:59",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Sukarma",
+ "karana": "Vishti",
+ "moonSign": "Libra",
+ "rahuKaal": "09:00 – 10:20",
+ "abhijitMuhurta": "11:19 – 12:01"
+}

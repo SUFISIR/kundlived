@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-14",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:24",
+ "sunset": "17:48",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Dhruva",
+ "karana": "Gara",
+ "moonSign": "Pisces",
+ "rahuKaal": "13:32 – 14:57",
+ "abhijitMuhurta": "11:43 – 12:29"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-20",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:40",
+ "sunset": "17:44",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Balava",
+ "moonSign": "Aries",
+ "rahuKaal": "07:11 – 08:41",
+ "abhijitMuhurta": "11:18 – 12:06"
+}

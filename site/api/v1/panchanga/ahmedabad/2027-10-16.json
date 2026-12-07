@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-16",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:40",
+ "sunset": "18:10",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 2,
+  "lord": "Ketu"
+ },
+ "yoga": "Harshana",
+ "karana": "Balava",
+ "moonSign": "Aries",
+ "rahuKaal": "09:32 – 10:59",
+ "abhijitMuhurta": "12:02 – 12:48"
+}

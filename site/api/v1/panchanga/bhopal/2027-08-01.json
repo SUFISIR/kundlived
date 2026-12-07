@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-01",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:54",
+ "sunset": "18:58",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Vajra",
+ "karana": "Vishti",
+ "moonSign": "Gemini",
+ "rahuKaal": "17:20 – 18:58",
+ "abhijitMuhurta": "12:00 – 12:52"
+}

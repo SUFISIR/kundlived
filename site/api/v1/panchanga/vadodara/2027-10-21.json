@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-21",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:39",
+ "sunset": "18:04",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Shiva",
+ "karana": "Vanija",
+ "moonSign": "Gemini",
+ "rahuKaal": "13:47 – 15:12",
+ "abhijitMuhurta": "11:58 – 12:44"
+}

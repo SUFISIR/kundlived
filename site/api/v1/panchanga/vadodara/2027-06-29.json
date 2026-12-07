@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-29",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:00",
+ "sunset": "19:21",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 2,
+  "lord": "Ketu"
+ },
+ "yoga": "Atiganda",
+ "karana": "Vanija",
+ "moonSign": "Aries",
+ "rahuKaal": "16:00 – 17:41",
+ "abhijitMuhurta": "12:13 – 13:07"
+}

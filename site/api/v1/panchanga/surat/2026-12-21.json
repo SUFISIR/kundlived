@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-21",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:15",
+ "sunset": "17:58",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Siddha",
+ "karana": "Balava",
+ "moonSign": "Aries",
+ "rahuKaal": "08:35 – 09:55",
+ "abhijitMuhurta": "12:15 – 12:58"
+}

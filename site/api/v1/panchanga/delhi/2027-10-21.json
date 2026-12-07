@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-21",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:29",
+ "sunset": "17:42",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Shiva",
+ "karana": "Vanija",
+ "moonSign": "Gemini",
+ "rahuKaal": "13:29 – 14:53",
+ "abhijitMuhurta": "11:43 – 12:28"
+}

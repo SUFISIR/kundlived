@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-19",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:49",
+ "sunset": "17:54",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Dhruva",
+ "karana": "Vishti",
+ "moonSign": "Aries",
+ "rahuKaal": "16:23 – 17:54",
+ "abhijitMuhurta": "11:27 – 12:16"
+}

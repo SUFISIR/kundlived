@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-11",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:12",
+ "sunset": "18:20",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Shobhana",
+ "karana": "Vanija",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "09:14 – 10:45",
+ "abhijitMuhurta": "11:52 – 12:40"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-21",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "07:32",
+ "sunset": "18:23",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Gara",
+ "moonSign": "Gemini",
+ "rahuKaal": "14:19 – 15:40",
+ "abhijitMuhurta": "12:36 – 13:19"
+}

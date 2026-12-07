@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-17",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "07:13",
+ "sunset": "17:32",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Siddhi",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "13:40 – 14:57",
+ "abhijitMuhurta": "12:02 – 12:43"
+}

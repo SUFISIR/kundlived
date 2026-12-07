@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-15",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:51",
+ "sunset": "17:11",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Harshana",
+ "karana": "Kaulava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "14:36 – 15:53",
+ "abhijitMuhurta": "11:40 – 12:21"
+}

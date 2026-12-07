@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-22",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:06",
+ "sunset": "17:43",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Sadhya",
+ "karana": "Taitila",
+ "moonSign": "Taurus",
+ "rahuKaal": "15:04 – 16:23",
+ "abhijitMuhurta": "12:03 – 12:46"
+}

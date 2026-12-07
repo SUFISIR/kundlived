@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-15",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:18",
+ "sunset": "17:06",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Parigha",
+ "karana": "Kaulava",
+ "moonSign": "Taurus",
+ "rahuKaal": "07:39 – 09:00",
+ "abhijitMuhurta": "11:20 – 12:04"
+}

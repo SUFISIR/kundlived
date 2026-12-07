@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-08",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:16",
+ "sunset": "19:04",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Shubha",
+ "karana": "Gara",
+ "moonSign": "Libra",
+ "rahuKaal": "17:28 – 19:04",
+ "abhijitMuhurta": "12:14 – 13:06"
+}

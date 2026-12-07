@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-20",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:44",
+ "sunset": "17:42",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Aries",
+ "rahuKaal": "16:20 – 17:42",
+ "abhijitMuhurta": "11:51 – 12:35"
+}

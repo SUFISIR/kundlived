@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-28",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:16",
+ "sunset": "18:07",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Sadhya",
+ "karana": "Vanija",
+ "moonSign": "Leo",
+ "rahuKaal": "15:09 – 16:38",
+ "abhijitMuhurta": "11:48 – 12:35"
+}

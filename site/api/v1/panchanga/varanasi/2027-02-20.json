@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-20",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:33",
+ "sunset": "17:50",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Shobhana",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:22 – 10:47",
+ "abhijitMuhurta": "11:49 – 12:34"
+}

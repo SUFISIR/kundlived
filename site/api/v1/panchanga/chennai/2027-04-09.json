@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-09",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:03",
+ "sunset": "18:17",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Priti",
+ "karana": "Taitila",
+ "moonSign": "Aries",
+ "rahuKaal": "10:38 – 12:10",
+ "abhijitMuhurta": "11:46 – 12:35"
+}

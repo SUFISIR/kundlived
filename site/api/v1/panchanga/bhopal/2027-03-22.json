@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-22",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:26",
+ "sunset": "18:28",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Ganda",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "07:56 – 09:27",
+ "abhijitMuhurta": "12:03 – 12:51"
+}

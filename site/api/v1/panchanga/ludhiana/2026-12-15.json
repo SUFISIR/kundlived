@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-15",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:21",
+ "sunset": "17:22",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Harshana",
+ "karana": "Kaulava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "14:51 – 16:06",
+ "abhijitMuhurta": "12:01 – 12:41"
+}

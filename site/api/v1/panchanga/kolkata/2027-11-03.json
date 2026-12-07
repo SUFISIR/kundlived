@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-03",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:45",
+ "sunset": "16:54",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Sukarma",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "11:19 – 12:43",
+ "abhijitMuhurta": "10:57 – 11:42"
+}

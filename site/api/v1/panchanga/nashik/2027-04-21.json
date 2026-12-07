@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-21",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:16",
+ "sunset": "18:51",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Vajra",
+ "karana": "Balava",
+ "moonSign": "Libra",
+ "rahuKaal": "12:33 – 14:08",
+ "abhijitMuhurta": "12:08 – 12:58"
+}

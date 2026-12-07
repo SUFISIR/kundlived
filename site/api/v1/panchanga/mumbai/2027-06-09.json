@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-09",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:04",
+ "sunset": "19:11",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Balava",
+ "moonSign": "Cancer",
+ "rahuKaal": "12:37 – 14:16",
+ "abhijitMuhurta": "12:11 – 13:03"
+}

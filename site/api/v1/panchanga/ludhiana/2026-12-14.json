@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-14",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:20",
+ "sunset": "17:21",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Balava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "08:35 – 09:50",
+ "abhijitMuhurta": "12:01 – 12:41"
+}

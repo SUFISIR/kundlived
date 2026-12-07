@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-11",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:52",
+ "sunset": "18:54",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Shula",
+ "karana": "Kaulava",
+ "moonSign": "Gemini",
+ "rahuKaal": "15:38 – 17:16",
+ "abhijitMuhurta": "11:57 – 12:49"
+}

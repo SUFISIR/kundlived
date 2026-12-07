@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-11",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:22",
+ "sunset": "18:07",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Siddhi",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "08:43 – 10:03",
+ "abhijitMuhurta": "12:23 – 13:06"
+}

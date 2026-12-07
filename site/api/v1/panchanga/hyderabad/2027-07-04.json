@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-04",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:49",
+ "sunset": "18:50",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Dhruva",
+ "karana": "Naga",
+ "moonSign": "Gemini",
+ "rahuKaal": "17:13 – 18:50",
+ "abhijitMuhurta": "11:54 – 12:46"
+}

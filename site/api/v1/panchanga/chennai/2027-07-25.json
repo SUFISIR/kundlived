@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-25",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:56",
+ "sunset": "18:34",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Sukarma",
+ "karana": "Vanija",
+ "moonSign": "Pisces",
+ "rahuKaal": "16:59 – 18:34",
+ "abhijitMuhurta": "11:50 – 12:40"
+}

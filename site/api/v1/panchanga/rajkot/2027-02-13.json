@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-13",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "07:23",
+ "sunset": "18:38",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Shukla",
+ "karana": "Gara",
+ "moonSign": "Aries",
+ "rahuKaal": "10:12 – 11:36",
+ "abhijitMuhurta": "12:38 – 13:23"
+}

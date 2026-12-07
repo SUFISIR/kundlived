@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-28",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:59",
+ "sunset": "19:06",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Ganda",
+ "karana": "Gara",
+ "moonSign": "Aries",
+ "rahuKaal": "12:32 – 14:11",
+ "abhijitMuhurta": "12:06 – 12:59"
+}

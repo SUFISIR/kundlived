@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-24",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:13",
+ "sunset": "19:08",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Atiganda",
+ "karana": "Taitila",
+ "moonSign": "Pisces",
+ "rahuKaal": "09:27 – 11:04",
+ "abhijitMuhurta": "12:15 – 13:06"
+}

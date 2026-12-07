@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-15",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:47",
+ "sunset": "18:40",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Priti",
+ "karana": "Vanija",
+ "moonSign": "Taurus",
+ "rahuKaal": "08:16 – 09:45",
+ "abhijitMuhurta": "12:20 – 13:07"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-18",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:06",
+ "sunset": "19:28",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Shubha",
+ "karana": "Vishti",
+ "moonSign": "Scorpio",
+ "rahuKaal": "11:07 – 12:47",
+ "abhijitMuhurta": "12:21 – 13:14"
+}

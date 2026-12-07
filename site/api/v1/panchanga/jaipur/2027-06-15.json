@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-15",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:36",
+ "sunset": "19:17",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Parigha",
+ "karana": "Bava",
+ "moonSign": "Libra",
+ "rahuKaal": "15:52 – 17:35",
+ "abhijitMuhurta": "11:59 – 12:54"
+}

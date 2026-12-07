@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-10",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:50",
+ "sunset": "17:31",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Harshana",
+ "karana": "Vishti",
+ "moonSign": "Pisces",
+ "rahuKaal": "12:10 – 13:30",
+ "abhijitMuhurta": "11:49 – 12:32"
+}

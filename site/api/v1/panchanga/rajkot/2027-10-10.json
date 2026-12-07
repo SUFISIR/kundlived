@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-10",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:44",
+ "sunset": "18:22",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Dhriti",
+ "karana": "Gara",
+ "moonSign": "Capricorn",
+ "rahuKaal": "16:55 – 18:22",
+ "abhijitMuhurta": "12:10 – 12:57"
+}

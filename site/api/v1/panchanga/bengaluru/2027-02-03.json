@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-03",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:49",
+ "sunset": "18:17",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Harshana",
+ "karana": "Taitila",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "12:33 – 13:59",
+ "abhijitMuhurta": "12:10 – 12:56"
+}

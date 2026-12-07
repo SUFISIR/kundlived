@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-12",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "07:15",
+ "sunset": "17:25",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Gara",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "09:48 – 11:04",
+ "abhijitMuhurta": "12:00 – 12:41"
+}

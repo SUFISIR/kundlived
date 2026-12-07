@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-27",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:38",
+ "sunset": "18:34",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Siddha",
+ "karana": "Vanija",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "15:20 – 16:57",
+ "abhijitMuhurta": "11:40 – 12:32"
+}

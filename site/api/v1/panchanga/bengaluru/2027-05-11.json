@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-11",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:59",
+ "sunset": "18:33",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Shula",
+ "karana": "Kaulava",
+ "moonSign": "Gemini",
+ "rahuKaal": "15:24 – 16:58",
+ "abhijitMuhurta": "11:50 – 12:41"
+}

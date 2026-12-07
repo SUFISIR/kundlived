@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-06",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:47",
+ "sunset": "17:12",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Shobhana",
+ "karana": "Gara",
+ "moonSign": "Libra",
+ "rahuKaal": "15:53 – 17:12",
+ "abhijitMuhurta": "11:38 – 12:20"
+}

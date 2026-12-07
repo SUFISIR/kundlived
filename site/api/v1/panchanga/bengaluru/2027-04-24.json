@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-24",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:05",
+ "sunset": "18:29",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 4,
+  "lord": "Saturn"
+ },
+ "yoga": "Variyan",
+ "karana": "Bava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "09:11 – 10:44",
+ "abhijitMuhurta": "11:53 – 12:42"
+}

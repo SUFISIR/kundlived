@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-27",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:14",
+ "sunset": "19:07",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Shula",
+ "karana": "Kaulava",
+ "moonSign": "Aries",
+ "rahuKaal": "15:54 – 17:31",
+ "abhijitMuhurta": "12:15 – 13:06"
+}

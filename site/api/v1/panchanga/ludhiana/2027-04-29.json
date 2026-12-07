@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-29",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:48",
+ "sunset": "18:59",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Shubha",
+ "karana": "Kaulava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "14:03 – 15:41",
+ "abhijitMuhurta": "11:57 – 12:50"
+}

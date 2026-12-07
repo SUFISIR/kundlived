@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-06",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:35",
+ "sunset": "18:49",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Shula",
+ "karana": "Balava",
+ "moonSign": "Gemini",
+ "rahuKaal": "17:10 – 18:49",
+ "abhijitMuhurta": "11:45 – 12:38"
+}

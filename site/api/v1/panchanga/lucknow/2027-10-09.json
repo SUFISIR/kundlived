@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-09",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:06",
+ "sunset": "17:40",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Sukarma",
+ "karana": "Kaulava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "08:59 – 10:26",
+ "abhijitMuhurta": "11:30 – 12:16"
+}

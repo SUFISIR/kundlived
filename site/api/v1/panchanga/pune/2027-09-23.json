@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-23",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:27",
+ "sunset": "18:26",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Balava",
+ "moonSign": "Gemini",
+ "rahuKaal": "13:56 – 15:26",
+ "abhijitMuhurta": "12:02 – 12:50"
+}

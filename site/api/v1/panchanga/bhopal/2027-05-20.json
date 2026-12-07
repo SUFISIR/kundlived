@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-20",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:41",
+ "sunset": "18:52",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Parigha",
+ "karana": "Bava",
+ "moonSign": "Libra",
+ "rahuKaal": "13:55 – 15:34",
+ "abhijitMuhurta": "11:50 – 12:43"
+}

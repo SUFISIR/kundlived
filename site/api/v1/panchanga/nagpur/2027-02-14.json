@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-14",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:48",
+ "sunset": "18:07",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Brahma",
+ "karana": "Vishti",
+ "moonSign": "Aries",
+ "rahuKaal": "16:42 – 18:07",
+ "abhijitMuhurta": "12:05 – 12:50"
+}

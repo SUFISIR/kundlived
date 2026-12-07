@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-17",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:45",
+ "sunset": "17:52",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Siddha",
+ "karana": "Bava",
+ "moonSign": "Gemini",
+ "rahuKaal": "12:19 – 13:42",
+ "abhijitMuhurta": "11:57 – 12:41"
+}

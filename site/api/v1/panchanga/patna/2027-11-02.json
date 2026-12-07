@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-02",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:01",
+ "sunset": "17:04",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 4,
+  "lord": "Mercury"
+ },
+ "yoga": "Atiganda",
+ "karana": "Vishti",
+ "moonSign": "Scorpio",
+ "rahuKaal": "14:18 – 15:41",
+ "abhijitMuhurta": "11:10 – 11:54"
+}

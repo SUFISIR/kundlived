@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-30",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:19",
+ "sunset": "19:08",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Shukla",
+ "karana": "Gara",
+ "moonSign": "Capricorn",
+ "rahuKaal": "11:08 – 12:44",
+ "abhijitMuhurta": "12:18 – 13:09"
+}

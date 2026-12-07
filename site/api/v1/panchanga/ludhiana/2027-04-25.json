@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-25",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:52",
+ "sunset": "18:56",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 4,
+  "lord": "Mercury"
+ },
+ "yoga": "Parigha",
+ "karana": "Kaulava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "17:18 – 18:56",
+ "abhijitMuhurta": "11:58 – 12:50"
+}

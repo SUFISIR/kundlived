@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-16",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:13",
+ "sunset": "17:56",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 2,
+  "lord": "Ketu"
+ },
+ "yoga": "Harshana",
+ "karana": "Balava",
+ "moonSign": "Aries",
+ "rahuKaal": "09:09 – 10:37",
+ "abhijitMuhurta": "11:41 – 12:28"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-19",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:39",
+ "sunset": "17:59",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Brahma",
+ "karana": "Vishti",
+ "moonSign": "Taurus",
+ "rahuKaal": "15:09 – 16:34",
+ "abhijitMuhurta": "11:56 – 12:42"
+}

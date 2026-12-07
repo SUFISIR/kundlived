@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-18",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:33",
+ "sunset": "16:58",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Balava",
+ "moonSign": "Pisces",
+ "rahuKaal": "10:27 – 11:45",
+ "abhijitMuhurta": "11:25 – 12:06"
+}

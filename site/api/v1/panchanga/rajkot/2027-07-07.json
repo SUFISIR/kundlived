@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-07",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:12",
+ "sunset": "19:30",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Siddhi",
+ "karana": "Vanija",
+ "moonSign": "Leo",
+ "rahuKaal": "12:51 – 14:31",
+ "abhijitMuhurta": "12:25 – 13:18"
+}

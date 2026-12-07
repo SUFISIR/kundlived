@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-19",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:48",
+ "sunset": "19:17",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Balava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "07:29 – 09:10",
+ "abhijitMuhurta": "12:06 – 13:00"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-19",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:34",
+ "sunset": "16:58",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Variyan",
+ "karana": "Taitila",
+ "moonSign": "Pisces",
+ "rahuKaal": "09:10 – 10:28",
+ "abhijitMuhurta": "11:25 – 12:07"
+}

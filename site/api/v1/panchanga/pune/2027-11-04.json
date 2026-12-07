@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-04",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:39",
+ "sunset": "17:56",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Dhriti",
+ "karana": "Kaulava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:42 – 15:07",
+ "abhijitMuhurta": "11:55 – 12:40"
+}

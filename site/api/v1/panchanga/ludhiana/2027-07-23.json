@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-23",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:42",
+ "sunset": "19:23",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Shobhana",
+ "karana": "Balava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "10:50 – 12:32",
+ "abhijitMuhurta": "12:05 – 13:00"
+}

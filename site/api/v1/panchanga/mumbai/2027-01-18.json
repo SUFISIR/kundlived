@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-18",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:18",
+ "sunset": "18:19",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Shubha",
+ "karana": "Gara",
+ "moonSign": "Taurus",
+ "rahuKaal": "08:41 – 10:03",
+ "abhijitMuhurta": "12:26 – 13:10"
+}

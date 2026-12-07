@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-10",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:01",
+ "sunset": "18:10",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Gara",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "10:34 – 12:05",
+ "abhijitMuhurta": "11:41 – 12:30"
+}

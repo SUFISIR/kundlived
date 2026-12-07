@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-04",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:11",
+ "sunset": "18:40",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Shukla",
+ "karana": "Vishti",
+ "moonSign": "Libra",
+ "rahuKaal": "09:18 – 10:52",
+ "abhijitMuhurta": "12:00 – 12:50"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-30",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:09",
+ "sunset": "18:04",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:36 – 13:58",
+ "abhijitMuhurta": "12:15 – 12:58"
+}

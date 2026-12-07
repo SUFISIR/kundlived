@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-18",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:45",
+ "sunset": "18:48",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Sadhya",
+ "karana": "Vishti",
+ "moonSign": "Scorpio",
+ "rahuKaal": "10:39 – 12:17",
+ "abhijitMuhurta": "11:51 – 12:43"
+}

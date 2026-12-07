@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-30",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:48",
+ "sunset": "18:25",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "07:22 – 08:57",
+ "abhijitMuhurta": "11:41 – 12:32"
+}

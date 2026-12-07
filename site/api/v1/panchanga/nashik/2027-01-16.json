@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-16",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "07:16",
+ "sunset": "18:12",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 2,
+  "lord": "Ketu"
+ },
+ "yoga": "Siddha",
+ "karana": "Bava",
+ "moonSign": "Aries",
+ "rahuKaal": "10:00 – 11:22",
+ "abhijitMuhurta": "12:22 – 13:06"
+}

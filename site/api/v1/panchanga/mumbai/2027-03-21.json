@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-21",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:45",
+ "sunset": "18:46",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Shula",
+ "karana": "Gara",
+ "moonSign": "Leo",
+ "rahuKaal": "17:16 – 18:46",
+ "abhijitMuhurta": "12:21 – 13:09"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-08",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:51",
+ "sunset": "19:11",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Balava",
+ "moonSign": "Leo",
+ "rahuKaal": "14:11 – 15:51",
+ "abhijitMuhurta": "12:04 – 12:58"
+}

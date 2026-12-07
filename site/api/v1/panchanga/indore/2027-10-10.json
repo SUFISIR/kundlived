@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-10",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:24",
+ "sunset": "18:02",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 3,
+  "lord": "Moon"
+ },
+ "yoga": "Dhriti",
+ "karana": "Gara",
+ "moonSign": "Capricorn",
+ "rahuKaal": "16:35 – 18:02",
+ "abhijitMuhurta": "11:50 – 12:36"
+}

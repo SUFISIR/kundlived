@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-21",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:12",
+ "sunset": "17:21",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Siddha",
+ "karana": "Balava",
+ "moonSign": "Aries",
+ "rahuKaal": "08:28 – 09:44",
+ "abhijitMuhurta": "11:56 – 12:37"
+}

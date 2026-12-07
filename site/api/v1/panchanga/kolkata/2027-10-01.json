@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-01",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:31",
+ "sunset": "17:20",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Indra",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "09:57 – 11:26",
+ "abhijitMuhurta": "11:02 – 11:49"
+}

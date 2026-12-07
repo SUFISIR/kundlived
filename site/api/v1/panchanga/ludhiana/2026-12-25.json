@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-25",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "07:26",
+ "sunset": "17:26",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Brahma",
+ "karana": "Taitila",
+ "moonSign": "Gemini",
+ "rahuKaal": "11:11 – 12:26",
+ "abhijitMuhurta": "12:06 – 12:46"
+}

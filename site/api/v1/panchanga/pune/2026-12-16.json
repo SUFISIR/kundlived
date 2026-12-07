@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-16",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:03",
+ "sunset": "17:56",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Vajra",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "12:30 – 13:51",
+ "abhijitMuhurta": "12:08 – 12:51"
+}

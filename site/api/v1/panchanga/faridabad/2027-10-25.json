@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-25",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:31",
+ "sunset": "17:38",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Shukla",
+ "karana": "Bava",
+ "moonSign": "Leo",
+ "rahuKaal": "07:54 – 09:17",
+ "abhijitMuhurta": "11:42 – 12:26"
+}

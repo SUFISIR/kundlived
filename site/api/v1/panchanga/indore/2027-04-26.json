@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-26",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:01",
+ "sunset": "18:47",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Shiva",
+ "karana": "Taitila",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "07:37 – 09:13",
+ "abhijitMuhurta": "11:59 – 12:50"
+}

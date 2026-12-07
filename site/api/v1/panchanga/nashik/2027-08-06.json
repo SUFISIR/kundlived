@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-06",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:15",
+ "sunset": "19:05",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Siddha",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "11:04 – 12:40",
+ "abhijitMuhurta": "12:15 – 13:06"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-22",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:37",
+ "sunset": "17:44",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Siddha",
+ "karana": "Bava",
+ "moonSign": "Gemini",
+ "rahuKaal": "10:47 – 12:10",
+ "abhijitMuhurta": "11:48 – 12:33"
+}

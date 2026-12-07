@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-05",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:30",
+ "sunset": "17:54",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Harshana",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "16:28 – 17:54",
+ "abhijitMuhurta": "11:49 – 12:35"
+}

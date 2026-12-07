@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-22",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:07",
+ "sunset": "18:33",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Sukarma",
+ "karana": "Taitila",
+ "moonSign": "Leo",
+ "rahuKaal": "08:33 – 09:59",
+ "abhijitMuhurta": "12:28 – 13:13"
+}

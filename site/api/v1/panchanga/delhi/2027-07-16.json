@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-16",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:37",
+ "sunset": "19:16",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 4,
+  "lord": "Mercury"
+ },
+ "yoga": "Brahma",
+ "karana": "Taitila",
+ "moonSign": "Scorpio",
+ "rahuKaal": "10:44 – 12:27",
+ "abhijitMuhurta": "11:59 – 12:54"
+}

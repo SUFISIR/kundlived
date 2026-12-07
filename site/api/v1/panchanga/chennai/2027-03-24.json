@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-24",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:14",
+ "sunset": "18:16",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Dhruva",
+ "karana": "Gara",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:15 – 13:45",
+ "abhijitMuhurta": "11:51 – 12:39"
+}

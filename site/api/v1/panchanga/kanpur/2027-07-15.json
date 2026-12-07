@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-15",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:29",
+ "sunset": "18:59",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Shukla",
+ "karana": "Balava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "13:55 – 15:37",
+ "abhijitMuhurta": "11:47 – 12:41"
+}

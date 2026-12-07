@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-31",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:49",
+ "sunset": "18:21",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Vanija",
+ "moonSign": "Scorpio",
+ "rahuKaal": "16:55 – 18:21",
+ "abhijitMuhurta": "12:12 – 12:58"
+}

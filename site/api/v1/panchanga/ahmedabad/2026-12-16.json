@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-16",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:17",
+ "sunset": "17:53",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Vajra",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "12:35 – 13:54",
+ "abhijitMuhurta": "12:14 – 12:56"
+}

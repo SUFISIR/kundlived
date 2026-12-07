@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-07",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:56",
+ "sunset": "17:38",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Siddha",
+ "karana": "Shakuni",
+ "moonSign": "Aquarius",
+ "rahuKaal": "16:11 – 17:38",
+ "abhijitMuhurta": "11:24 – 12:11"
+}

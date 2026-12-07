@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-09",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:21",
+ "sunset": "17:54",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Sukarma",
+ "karana": "Kaulava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "09:14 – 10:41",
+ "abhijitMuhurta": "11:44 – 12:31"
+}

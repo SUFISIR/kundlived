@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-04",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:01",
+ "sunset": "18:31",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Gara",
+ "moonSign": "Pisces",
+ "rahuKaal": "15:24 – 16:57",
+ "abhijitMuhurta": "11:51 – 12:41"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-30",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:01",
+ "sunset": "18:41",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "07:36 – 09:11",
+ "abhijitMuhurta": "11:56 – 12:47"
+}

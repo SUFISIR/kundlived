@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-12",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:57",
+ "sunset": "19:21",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Siddhi",
+ "karana": "Balava",
+ "moonSign": "Virgo",
+ "rahuKaal": "09:18 – 10:59",
+ "abhijitMuhurta": "12:12 – 13:06"
+}

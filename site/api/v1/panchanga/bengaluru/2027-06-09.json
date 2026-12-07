@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-09",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:56",
+ "sunset": "18:41",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Balava",
+ "moonSign": "Cancer",
+ "rahuKaal": "12:18 – 13:54",
+ "abhijitMuhurta": "11:53 – 12:44"
+}

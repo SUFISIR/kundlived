@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-16",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:25",
+ "sunset": "18:44",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Vajra",
+ "karana": "Vanija",
+ "moonSign": "Virgo",
+ "rahuKaal": "17:04 – 18:44",
+ "abhijitMuhurta": "11:38 – 12:31"
+}

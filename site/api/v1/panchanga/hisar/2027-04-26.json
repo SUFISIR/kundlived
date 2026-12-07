@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-26",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:54",
+ "sunset": "18:55",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Shiva",
+ "karana": "Taitila",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "07:32 – 09:09",
+ "abhijitMuhurta": "11:59 – 12:51"
+}

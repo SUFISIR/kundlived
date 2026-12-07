@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-14",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:02",
+ "sunset": "17:56",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Balava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "08:23 – 09:45",
+ "abhijitMuhurta": "12:07 – 12:50"
+}

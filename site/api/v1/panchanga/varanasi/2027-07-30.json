@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-30",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:27",
+ "sunset": "18:40",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Dhruva",
+ "karana": "Kaulava",
+ "moonSign": "Taurus",
+ "rahuKaal": "10:25 – 12:04",
+ "abhijitMuhurta": "11:38 – 12:30"
+}

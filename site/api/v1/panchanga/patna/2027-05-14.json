@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-14",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:08",
+ "sunset": "18:23",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Dhruva",
+ "karana": "Balava",
+ "moonSign": "Leo",
+ "rahuKaal": "10:06 – 11:45",
+ "abhijitMuhurta": "11:19 – 12:12"
+}

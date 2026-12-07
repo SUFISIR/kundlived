@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-27",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:01",
+ "sunset": "18:19",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Vajra",
+ "karana": "Vishti",
+ "moonSign": "Gemini",
+ "rahuKaal": "10:38 – 12:10",
+ "abhijitMuhurta": "11:45 – 12:35"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-11",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:18",
+ "sunset": "18:14",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Siddhi",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "08:40 – 10:02",
+ "abhijitMuhurta": "12:24 – 13:08"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-12",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:04",
+ "sunset": "19:20",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Siddha",
+ "karana": "Kaulava",
+ "moonSign": "Libra",
+ "rahuKaal": "07:44 – 09:23",
+ "abhijitMuhurta": "12:16 – 13:09"
+}

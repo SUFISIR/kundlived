@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-10",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:18",
+ "sunset": "17:35",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 3,
+  "lord": "Moon"
+ },
+ "yoga": "Vajra",
+ "karana": "Taitila",
+ "moonSign": "Capricorn",
+ "rahuKaal": "16:17 – 17:35",
+ "abhijitMuhurta": "12:06 – 12:47"
+}

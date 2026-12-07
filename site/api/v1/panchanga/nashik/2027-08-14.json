@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-14",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:18",
+ "sunset": "19:00",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Priti",
+ "karana": "Kaulava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "09:28 – 11:04",
+ "abhijitMuhurta": "12:14 – 13:04"
+}

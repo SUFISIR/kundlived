@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-21",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:08",
+ "sunset": "18:33",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Atiganda",
+ "karana": "Balava",
+ "moonSign": "Leo",
+ "rahuKaal": "17:07 – 18:33",
+ "abhijitMuhurta": "12:28 – 13:13"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-30",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:32",
+ "sunset": "19:02",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Parigha",
+ "karana": "Vishti",
+ "moonSign": "Cancer",
+ "rahuKaal": "08:06 – 09:39",
+ "abhijitMuhurta": "12:22 – 13:12"
+}

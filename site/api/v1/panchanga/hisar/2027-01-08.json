@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-08",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "07:26",
+ "sunset": "17:41",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Kimstughna",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "11:16 – 12:33",
+ "abhijitMuhurta": "12:13 – 12:54"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-18",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:04",
+ "sunset": "18:10",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Gara",
+ "moonSign": "Pisces",
+ "rahuKaal": "09:06 – 10:37",
+ "abhijitMuhurta": "11:43 – 12:31"
+}

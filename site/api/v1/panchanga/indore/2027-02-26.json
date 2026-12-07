@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-26",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:54",
+ "sunset": "18:24",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 4,
+  "lord": "Rahu"
+ },
+ "yoga": "Dhruva",
+ "karana": "Gara",
+ "moonSign": "Libra",
+ "rahuKaal": "11:13 – 12:39",
+ "abhijitMuhurta": "12:16 – 13:02"
+}

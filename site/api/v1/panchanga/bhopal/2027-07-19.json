@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-19",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:48",
+ "sunset": "19:04",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Balava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "07:28 – 09:07",
+ "abhijitMuhurta": "12:00 – 12:53"
+}

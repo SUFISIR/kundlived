@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-11",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:11",
+ "sunset": "17:53",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Shula",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "07:39 – 09:07",
+ "abhijitMuhurta": "11:39 – 12:26"
+}

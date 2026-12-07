@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-27",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:15",
+ "sunset": "17:27",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Balava",
+ "moonSign": "Cancer",
+ "rahuKaal": "16:11 – 17:27",
+ "abhijitMuhurta": "12:01 – 12:42"
+}

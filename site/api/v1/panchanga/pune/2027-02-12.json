@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-12",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "07:07",
+ "sunset": "18:30",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Shubha",
+ "karana": "Kaulava",
+ "moonSign": "Aries",
+ "rahuKaal": "11:23 – 12:48",
+ "abhijitMuhurta": "12:26 – 13:11"
+}

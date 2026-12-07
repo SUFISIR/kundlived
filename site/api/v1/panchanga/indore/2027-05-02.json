@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-02",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:57",
+ "sunset": "18:50",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Indra",
+ "karana": "Bava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "17:13 – 18:50",
+ "abhijitMuhurta": "11:57 – 12:49"
+}

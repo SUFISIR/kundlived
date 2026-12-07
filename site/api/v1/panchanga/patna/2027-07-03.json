@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-03",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:06",
+ "sunset": "18:40",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Shakuni",
+ "moonSign": "Gemini",
+ "rahuKaal": "08:30 – 10:11",
+ "abhijitMuhurta": "11:26 – 12:20"
+}

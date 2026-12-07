@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-05",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:52",
+ "sunset": "18:25",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Parigha",
+ "karana": "Taitila",
+ "moonSign": "Capricorn",
+ "rahuKaal": "11:12 – 12:38",
+ "abhijitMuhurta": "12:15 – 13:01"
+}

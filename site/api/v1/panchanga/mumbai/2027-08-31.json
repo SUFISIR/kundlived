@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-31",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:26",
+ "sunset": "18:50",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 2,
+  "lord": "Ketu"
+ },
+ "yoga": "Shiva",
+ "karana": "Chatushpada",
+ "moonSign": "Leo",
+ "rahuKaal": "15:44 – 17:17",
+ "abhijitMuhurta": "12:14 – 13:03"
+}

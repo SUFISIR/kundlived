@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-01",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:02",
+ "sunset": "19:14",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Shula",
+ "karana": "Kaulava",
+ "moonSign": "Taurus",
+ "rahuKaal": "14:17 – 15:56",
+ "abhijitMuhurta": "12:12 – 13:05"
+}

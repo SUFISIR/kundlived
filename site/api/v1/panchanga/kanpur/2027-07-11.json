@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-11",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:27",
+ "sunset": "19:00",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Shiva",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "17:19 – 19:00",
+ "abhijitMuhurta": "11:46 – 12:41"
+}

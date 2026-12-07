@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-24",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "07:17",
+ "sunset": "17:35",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Shukla",
+ "karana": "Balava",
+ "moonSign": "Gemini",
+ "rahuKaal": "13:43 – 15:00",
+ "abhijitMuhurta": "12:05 – 12:46"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-09",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:33",
+ "sunset": "17:34",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "14:49 – 16:11",
+ "abhijitMuhurta": "11:41 – 12:26"
+}

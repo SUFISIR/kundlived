@@ -1207,3 +1207,64 @@ i18n-coverage 285 → 294); e2e **238/238**; benchmark **103/103**;
 oracle ladder **PASS** (worst body Mercury 0.00102°; the documented
 1900 Moon DE431-vs-DE440 note reproduced). SW cache bumped to
 `kundlived-v13-phaseB`.
+
+## Mega Phase C — SEO scale: static data pages, feeds, static JSON API (2026-12-07)
+
+New pipeline `tools/gen-pages/` (generate.mjs + lib.mjs + template.mjs):
+everything is computed from the site's OWN engine modules (the same
+code the app and the Node suites run — one source of truth) and the
+output is COMMITTED into `site/`; generation runs in GitHub Actions
+(`.github/workflows/generate-pages.yml`, Mondays 00:30 UTC + manual),
+never inside the Cloudflare Pages build, so the Git-connected deploy
+is untouched. The generator counts every file under `site/` and
+fails above 19,000 (Pages free limit 20,000).
+
+- **Static JSON API** — `/api/v1/panchanga/<city>/<date>.json`:
+  rolling window (anchor −2d … +364d) × 26 cities (India's top 25
+  panchanga cities from the gazetteer + Hisar) = 9,542 files, plus
+  `festivals-2026.json` / `festivals-2027.json` (full computed years)
+  and `index.json`, which prints the conventions (Lahiri, PyJHora
+  sunrise, engine) — the transparency rule applies to the API too.
+  Per-date files are immutable, so weekly runs only add/prune the
+  rolled week.
+- **Panchanga pages** — 26 city pages (today's full panchanga +
+  the whole current month, day-by-day tithi/nakshatra/sunrise/
+  sunset/Rahu Kaal) + hub. Each city's data is its own.
+- **Festival pages** — year hubs for 2026 + 2027 (every entry),
+  one page per named festival (~17/year: date, deciding rule,
+  convention notes, katha), grouped vrat tables (Ekadashi, Purnima,
+  Amavasya, Pradosh, Sankashti, Sankranti), and downloadable
+  `festivals-<year>.ics` (RFC 5545, one VEVENT per entry).
+- **Rashifal archive pages** — current weekly + monthly for all 12
+  Moon signs (24 sign pages + 3 hubs), each printing the transit
+  facts (slow-planet houses, dated ingresses) the text was built
+  from — the Phase B COMPUTE_RASHIFAL output, verbatim.
+- **Reference pages** — 27 nakshatra pages (span, Vimshottari lord,
+  pada table with navamsa signs + name syllables from the engine's
+  own functions, next Moon-transit dates computed for Delhi) and
+  30 tithi pages (paksha, elongation span, karanas via karanaOf,
+  next sunrise dates), each with a hub; plus a generated
+  `/guides/` Learn index.
+- **Sitemaps** — `sitemap.xml` stays a full urlset (existing checks
+  read it) and now carries all generated URLs (170 total); per-family
+  sitemaps (panchanga/calendar/rashifal/learn/app) + `sitemap-index.xml`
+  added; robots.txt references both.
+- **Sharing** — every generated page carries family OG tags (shared
+  og-card) and a WhatsApp share link whose text IS the result
+  (today's tithi/Rahu Kaal, the festival date, the rashifal's first
+  line).
+
+New suite `tests/verify-phaseC.mjs` (57 checks, wired into both
+workflows): sampled API JSON deep-compared against live engine
+output (3 cities × 3 dates), festival JSON byte-equal to a live
+festivalCalendar run, ICS event count, rashifal pages carrying the
+live period text + facts, sitemap crawl (every listed URL resolves
+to a real file), and the 19,000-file budget.
+
+### Totals after Phase C
+
+Node battery **2,826 checks, 0 failed** (2,769 + verify-phaseC 57);
+e2e **238/238**; benchmark **103/103**; oracle ladder **PASS**
+(worst body Mercury 0.00102°; 1900 Moon note reproduced). Total
+files under `site/`: **9,841** (Pages limit 20,000). No app code
+changed, so the SW cache stays `kundlived-v13-phaseB`.

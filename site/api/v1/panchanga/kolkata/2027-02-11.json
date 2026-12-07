@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-11",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:14",
+ "sunset": "17:26",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Sadhya",
+ "karana": "Bava",
+ "moonSign": "Pisces",
+ "rahuKaal": "13:14 – 14:38",
+ "abhijitMuhurta": "11:28 – 12:13"
+}

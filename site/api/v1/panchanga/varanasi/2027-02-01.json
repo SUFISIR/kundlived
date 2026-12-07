@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-01",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:45",
+ "sunset": "17:38",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Dhruva",
+ "karana": "Vishti",
+ "moonSign": "Scorpio",
+ "rahuKaal": "08:06 – 09:28",
+ "abhijitMuhurta": "11:49 – 12:33"
+}

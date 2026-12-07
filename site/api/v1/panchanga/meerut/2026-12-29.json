@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-29",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:16",
+ "sunset": "17:26",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Ayushman",
+ "karana": "Vanija",
+ "moonSign": "Leo",
+ "rahuKaal": "14:53 – 16:09",
+ "abhijitMuhurta": "12:00 – 12:41"
+}

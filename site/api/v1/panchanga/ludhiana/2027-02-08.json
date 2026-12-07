@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-08",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:17",
+ "sunset": "18:03",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Parigha",
+ "karana": "Balava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "08:38 – 09:59",
+ "abhijitMuhurta": "12:19 – 13:02"
+}

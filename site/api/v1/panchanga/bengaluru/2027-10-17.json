@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-17",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:13",
+ "sunset": "17:56",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Vajra",
+ "karana": "Taitila",
+ "moonSign": "Aries",
+ "rahuKaal": "16:28 – 17:56",
+ "abhijitMuhurta": "11:41 – 12:28"
+}

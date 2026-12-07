@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-15",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:54",
+ "sunset": "17:28",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Parigha",
+ "karana": "Kaulava",
+ "moonSign": "Taurus",
+ "rahuKaal": "08:13 – 09:32",
+ "abhijitMuhurta": "11:50 – 12:32"
+}

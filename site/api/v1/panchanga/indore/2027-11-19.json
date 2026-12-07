@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-19",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:45",
+ "sunset": "17:37",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Shukla",
+ "karana": "Gara",
+ "moonSign": "Cancer",
+ "rahuKaal": "10:50 – 12:11",
+ "abhijitMuhurta": "11:49 – 12:33"
+}

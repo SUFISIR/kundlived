@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-27",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:11",
+ "sunset": "17:57",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Siddha",
+ "karana": "Vanija",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "14:46 – 16:21",
+ "abhijitMuhurta": "11:08 – 11:59"
+}

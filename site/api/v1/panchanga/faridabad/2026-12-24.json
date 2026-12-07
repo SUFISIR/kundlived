@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-24",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "07:14",
+ "sunset": "17:26",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Shukla",
+ "karana": "Balava",
+ "moonSign": "Gemini",
+ "rahuKaal": "13:36 – 14:53",
+ "abhijitMuhurta": "11:59 – 12:40"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-21",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:05",
+ "sunset": "17:59",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Siddha",
+ "karana": "Balava",
+ "moonSign": "Aries",
+ "rahuKaal": "08:27 – 09:49",
+ "abhijitMuhurta": "12:10 – 12:54"
+}

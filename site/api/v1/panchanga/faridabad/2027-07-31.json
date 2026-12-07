@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-31",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:45",
+ "sunset": "19:08",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Gara",
+ "moonSign": "Gemini",
+ "rahuKaal": "09:06 – 10:46",
+ "abhijitMuhurta": "12:00 – 12:53"
+}

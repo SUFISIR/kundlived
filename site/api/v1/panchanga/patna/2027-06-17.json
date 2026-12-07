@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-17",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:02",
+ "sunset": "18:38",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Siddha",
+ "karana": "Gara",
+ "moonSign": "Scorpio",
+ "rahuKaal": "13:32 – 15:14",
+ "abhijitMuhurta": "11:23 – 12:17"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-12",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:34",
+ "sunset": "18:29",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Indra",
+ "karana": "Vishti",
+ "moonSign": "Aries",
+ "rahuKaal": "11:02 – 12:32",
+ "abhijitMuhurta": "12:08 – 12:55"
+}

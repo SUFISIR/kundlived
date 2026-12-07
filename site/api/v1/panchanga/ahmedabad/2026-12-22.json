@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-22",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:20",
+ "sunset": "17:55",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Sadhya",
+ "karana": "Taitila",
+ "moonSign": "Taurus",
+ "rahuKaal": "15:17 – 16:36",
+ "abhijitMuhurta": "12:16 – 12:59"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-30",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:05",
+ "sunset": "18:48",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "07:40 – 09:16",
+ "abhijitMuhurta": "12:01 – 12:52"
+}

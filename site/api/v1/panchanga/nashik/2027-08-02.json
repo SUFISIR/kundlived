@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-02",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:14",
+ "sunset": "19:07",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Siddhi",
+ "karana": "Naga",
+ "moonSign": "Cancer",
+ "rahuKaal": "07:50 – 09:27",
+ "abhijitMuhurta": "12:15 – 13:06"
+}

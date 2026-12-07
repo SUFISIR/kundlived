@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-05",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "07:18",
+ "sunset": "18:24",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Siddhi",
+ "karana": "Shakuni",
+ "moonSign": "Capricorn",
+ "rahuKaal": "11:28 – 12:51",
+ "abhijitMuhurta": "12:29 – 13:13"
+}

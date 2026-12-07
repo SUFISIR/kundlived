@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-07",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:58",
+ "sunset": "17:19",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Atiganda",
+ "karana": "Vishti",
+ "moonSign": "Libra",
+ "rahuKaal": "08:16 – 09:33",
+ "abhijitMuhurta": "11:48 – 12:29"
+}

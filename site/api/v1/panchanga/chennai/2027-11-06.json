@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-06",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:07",
+ "sunset": "17:37",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Ganda",
+ "karana": "Vishti",
+ "moonSign": "Capricorn",
+ "rahuKaal": "09:00 – 10:26",
+ "abhijitMuhurta": "11:29 – 12:15"
+}

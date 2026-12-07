@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-19",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:20",
+ "sunset": "18:55",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Gara",
+ "moonSign": "Virgo",
+ "rahuKaal": "07:55 – 09:29",
+ "abhijitMuhurta": "12:12 – 13:03"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-19",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "07:05",
+ "sunset": "17:41",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Variyan",
+ "karana": "Taitila",
+ "moonSign": "Pisces",
+ "rahuKaal": "09:44 – 11:03",
+ "abhijitMuhurta": "12:02 – 12:44"
+}

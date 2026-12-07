@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-04",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:49",
+ "sunset": "18:27",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Variyan",
+ "karana": "Balava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "14:05 – 15:33",
+ "abhijitMuhurta": "12:15 – 13:01"
+}

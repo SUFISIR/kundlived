@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-28",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "07:30",
+ "sunset": "18:28",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Dhriti",
+ "karana": "Vishti",
+ "moonSign": "Virgo",
+ "rahuKaal": "14:21 – 15:44",
+ "abhijitMuhurta": "12:37 – 13:21"
+}

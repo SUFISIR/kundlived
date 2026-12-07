@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-06",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:31",
+ "sunset": "18:51",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Brahma",
+ "karana": "Chatushpada",
+ "moonSign": "Pisces",
+ "rahuKaal": "15:46 – 17:18",
+ "abhijitMuhurta": "12:16 – 13:06"
+}

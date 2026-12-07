@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-07",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:08",
+ "sunset": "18:37",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Indra",
+ "karana": "Kimstughna",
+ "moonSign": "Pisces",
+ "rahuKaal": "12:23 – 13:56",
+ "abhijitMuhurta": "11:58 – 12:48"
+}

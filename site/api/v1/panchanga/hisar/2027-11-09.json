@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-09",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:49",
+ "sunset": "17:31",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "14:51 – 16:11",
+ "abhijitMuhurta": "11:49 – 12:32"
+}

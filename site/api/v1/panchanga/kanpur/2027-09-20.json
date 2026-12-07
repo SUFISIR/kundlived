@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-20",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:59",
+ "sunset": "18:04",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Balava",
+ "moonSign": "Aries",
+ "rahuKaal": "07:30 – 09:00",
+ "abhijitMuhurta": "11:37 – 12:26"
+}

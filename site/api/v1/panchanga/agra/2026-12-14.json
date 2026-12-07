@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-14",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:03",
+ "sunset": "17:21",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Balava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "08:20 – 09:37",
+ "abhijitMuhurta": "11:51 – 12:33"
+}

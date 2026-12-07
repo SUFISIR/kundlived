@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-31",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:20",
+ "sunset": "18:24",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Vanija",
+ "moonSign": "Scorpio",
+ "rahuKaal": "17:01 – 18:24",
+ "abhijitMuhurta": "12:29 – 13:14"
+}

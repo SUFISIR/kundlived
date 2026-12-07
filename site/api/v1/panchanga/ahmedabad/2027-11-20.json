@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-20",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:59",
+ "sunset": "17:50",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Brahma",
+ "karana": "Vishti",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:42 – 11:03",
+ "abhijitMuhurta": "12:03 – 12:46"
+}

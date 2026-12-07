@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-27",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:08",
+ "sunset": "18:02",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Balava",
+ "moonSign": "Cancer",
+ "rahuKaal": "16:40 – 18:02",
+ "abhijitMuhurta": "12:13 – 12:57"
+}

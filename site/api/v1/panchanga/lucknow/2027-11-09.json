@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-09",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:25",
+ "sunset": "17:14",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "14:32 – 15:53",
+ "abhijitMuhurta": "11:28 – 12:11"
+}

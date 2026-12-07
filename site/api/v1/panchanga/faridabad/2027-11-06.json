@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-06",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:39",
+ "sunset": "17:28",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Ganda",
+ "karana": "Vishti",
+ "moonSign": "Capricorn",
+ "rahuKaal": "09:21 – 10:43",
+ "abhijitMuhurta": "11:42 – 12:25"
+}

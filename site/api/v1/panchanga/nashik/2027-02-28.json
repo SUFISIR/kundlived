@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-28",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:59",
+ "sunset": "18:35",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Harshana",
+ "karana": "Balava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "17:08 – 18:35",
+ "abhijitMuhurta": "12:24 – 13:10"
+}

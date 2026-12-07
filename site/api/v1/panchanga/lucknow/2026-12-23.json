@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-23",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:55",
+ "sunset": "17:14",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Shubha",
+ "karana": "Vanija",
+ "moonSign": "Taurus",
+ "rahuKaal": "12:05 – 13:22",
+ "abhijitMuhurta": "11:44 – 12:25"
+}

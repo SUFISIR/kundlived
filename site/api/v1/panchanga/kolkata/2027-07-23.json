@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-23",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:07",
+ "sunset": "18:17",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Shobhana",
+ "karana": "Balava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "10:04 – 11:42",
+ "abhijitMuhurta": "11:16 – 12:09"
+}

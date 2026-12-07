@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-17",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:30",
+ "sunset": "18:59",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Indra",
+ "karana": "Gara",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "08:52 – 10:33",
+ "abhijitMuhurta": "11:47 – 12:41"
+}

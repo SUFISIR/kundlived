@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-25",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:59",
+ "sunset": "18:45",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Priti",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "10:46 – 12:22",
+ "abhijitMuhurta": "11:56 – 12:47"
+}

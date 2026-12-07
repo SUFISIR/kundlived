@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-19",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:13",
+ "sunset": "16:55",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Shukla",
+ "karana": "Gara",
+ "moonSign": "Cancer",
+ "rahuKaal": "10:14 – 11:34",
+ "abhijitMuhurta": "11:13 – 11:56"
+}

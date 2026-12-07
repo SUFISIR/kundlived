@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-30",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:27",
+ "sunset": "18:24",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Shukla",
+ "karana": "Gara",
+ "moonSign": "Capricorn",
+ "rahuKaal": "10:18 – 11:55",
+ "abhijitMuhurta": "11:29 – 12:21"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-17",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:01",
+ "sunset": "18:20",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Priti",
+ "karana": "Vishti",
+ "moonSign": "Gemini",
+ "rahuKaal": "12:40 – 14:05",
+ "abhijitMuhurta": "12:18 – 13:03"
+}

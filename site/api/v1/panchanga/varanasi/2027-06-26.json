@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-26",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:13",
+ "sunset": "18:48",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Ayushman",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "08:37 – 10:19",
+ "abhijitMuhurta": "11:33 – 12:28"
+}

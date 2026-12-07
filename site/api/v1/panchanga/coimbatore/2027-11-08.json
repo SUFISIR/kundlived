@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-08",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:19",
+ "sunset": "17:52",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Dhruva",
+ "karana": "Taitila",
+ "moonSign": "Aquarius",
+ "rahuKaal": "07:45 – 09:12",
+ "abhijitMuhurta": "11:42 – 12:28"
+}

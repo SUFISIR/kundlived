@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-27",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:07",
+ "sunset": "18:02",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 4,
+  "lord": "Mercury"
+ },
+ "yoga": "Siddha",
+ "karana": "Kaulava",
+ "moonSign": "Cancer",
+ "rahuKaal": "07:36 – 09:05",
+ "abhijitMuhurta": "11:40 – 12:28"
+}

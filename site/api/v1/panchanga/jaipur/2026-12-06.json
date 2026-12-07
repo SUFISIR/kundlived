@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-06",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:06",
+ "sunset": "17:29",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Shobhana",
+ "karana": "Gara",
+ "moonSign": "Libra",
+ "rahuKaal": "16:11 – 17:29",
+ "abhijitMuhurta": "11:56 – 12:38"
+}

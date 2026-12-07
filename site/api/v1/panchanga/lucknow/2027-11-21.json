@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-21",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:33",
+ "sunset": "17:09",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 2,
+  "lord": "Ketu"
+ },
+ "yoga": "Indra",
+ "karana": "Kaulava",
+ "moonSign": "Leo",
+ "rahuKaal": "15:50 – 17:09",
+ "abhijitMuhurta": "11:30 – 12:13"
+}

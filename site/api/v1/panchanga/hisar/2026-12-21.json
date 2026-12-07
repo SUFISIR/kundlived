@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-21",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:20",
+ "sunset": "17:29",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Siddha",
+ "karana": "Balava",
+ "moonSign": "Aries",
+ "rahuKaal": "08:36 – 09:53",
+ "abhijitMuhurta": "12:04 – 12:45"
+}

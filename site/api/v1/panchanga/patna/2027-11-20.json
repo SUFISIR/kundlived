@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-20",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:14",
+ "sunset": "16:55",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Brahma",
+ "karana": "Vishti",
+ "moonSign": "Cancer",
+ "rahuKaal": "08:54 – 10:14",
+ "abhijitMuhurta": "11:13 – 11:56"
+}

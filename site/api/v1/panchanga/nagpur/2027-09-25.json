@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-25",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:06",
+ "sunset": "18:04",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Gemini",
+ "rahuKaal": "09:05 – 10:35",
+ "abhijitMuhurta": "11:41 – 12:29"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-31",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:14",
+ "sunset": "17:55",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Vanija",
+ "moonSign": "Scorpio",
+ "rahuKaal": "16:35 – 17:55",
+ "abhijitMuhurta": "12:13 – 12:56"
+}

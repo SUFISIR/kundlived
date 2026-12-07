@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-23",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:25",
+ "sunset": "18:57",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Gara",
+ "moonSign": "Aries",
+ "rahuKaal": "07:59 – 09:33",
+ "abhijitMuhurta": "12:16 – 13:06"
+}

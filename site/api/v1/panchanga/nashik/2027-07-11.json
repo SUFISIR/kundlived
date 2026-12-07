@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-11",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:06",
+ "sunset": "19:14",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Shiva",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "17:35 – 19:14",
+ "abhijitMuhurta": "12:14 – 13:06"
+}

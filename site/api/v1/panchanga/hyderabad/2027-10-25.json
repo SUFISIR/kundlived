@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-25",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:15",
+ "sunset": "17:44",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Shukla",
+ "karana": "Bava",
+ "moonSign": "Leo",
+ "rahuKaal": "07:41 – 09:07",
+ "abhijitMuhurta": "11:37 – 12:23"
+}

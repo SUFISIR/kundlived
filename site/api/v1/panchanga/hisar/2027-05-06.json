@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-06",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:45",
+ "sunset": "19:01",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Ayushman",
+ "karana": "Naga",
+ "moonSign": "Aries",
+ "rahuKaal": "14:03 – 15:42",
+ "abhijitMuhurta": "11:57 – 12:50"
+}

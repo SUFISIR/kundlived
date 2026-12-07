@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-08",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:53",
+ "sunset": "18:44",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Shubha",
+ "karana": "Gara",
+ "moonSign": "Libra",
+ "rahuKaal": "17:08 – 18:44",
+ "abhijitMuhurta": "11:53 – 12:44"
+}

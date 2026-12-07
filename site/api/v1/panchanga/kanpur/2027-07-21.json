@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-21",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:32",
+ "sunset": "18:57",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Ayushman",
+ "karana": "Vanija",
+ "moonSign": "Capricorn",
+ "rahuKaal": "12:14 – 13:55",
+ "abhijitMuhurta": "11:48 – 12:41"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-17",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:12",
+ "sunset": "18:16",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Ganda",
+ "karana": "Taitila",
+ "moonSign": "Pisces",
+ "rahuKaal": "10:43 – 12:14",
+ "abhijitMuhurta": "11:50 – 12:38"
+}

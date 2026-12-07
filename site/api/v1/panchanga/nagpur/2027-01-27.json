@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-27",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:56",
+ "sunset": "17:56",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Sukarma",
+ "karana": "Gara",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:26 – 13:48",
+ "abhijitMuhurta": "12:04 – 12:48"
+}

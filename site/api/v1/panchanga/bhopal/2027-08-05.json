@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-05",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:56",
+ "sunset": "18:56",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Leo",
+ "rahuKaal": "14:03 – 15:41",
+ "abhijitMuhurta": "12:00 – 12:52"
+}

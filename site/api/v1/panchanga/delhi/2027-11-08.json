@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-08",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:41",
+ "sunset": "17:27",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Dhruva",
+ "karana": "Taitila",
+ "moonSign": "Aquarius",
+ "rahuKaal": "08:02 – 09:23",
+ "abhijitMuhurta": "11:43 – 12:26"
+}

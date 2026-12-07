@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-25",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:04",
+ "sunset": "18:31",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Balava",
+ "moonSign": "Taurus",
+ "rahuKaal": "12:18 – 13:51",
+ "abhijitMuhurta": "11:53 – 12:43"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-07",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:03",
+ "sunset": "17:17",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Atiganda",
+ "karana": "Vishti",
+ "moonSign": "Libra",
+ "rahuKaal": "08:20 – 09:37",
+ "abhijitMuhurta": "11:50 – 12:30"
+}

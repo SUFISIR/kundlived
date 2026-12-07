@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-24",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:36",
+ "sunset": "17:09",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Priti",
+ "karana": "Balava",
+ "moonSign": "Virgo",
+ "rahuKaal": "11:52 – 13:11",
+ "abhijitMuhurta": "11:31 – 12:13"
+}

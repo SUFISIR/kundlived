@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-24",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:46",
+ "sunset": "17:44",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Shukla",
+ "karana": "Bava",
+ "moonSign": "Gemini",
+ "rahuKaal": "13:37 – 14:59",
+ "abhijitMuhurta": "11:53 – 12:37"
+}

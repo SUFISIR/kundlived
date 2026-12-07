@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-05",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:44",
+ "sunset": "18:36",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Priti",
+ "karana": "Vishti",
+ "moonSign": "Aries",
+ "rahuKaal": "12:10 – 13:46",
+ "abhijitMuhurta": "11:44 – 12:36"
+}

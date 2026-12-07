@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-27",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:59",
+ "sunset": "17:43",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Sukarma",
+ "karana": "Gara",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:21 – 13:41",
+ "abhijitMuhurta": "11:59 – 12:42"
+}

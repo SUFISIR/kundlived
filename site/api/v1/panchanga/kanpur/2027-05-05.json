@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-05",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:32",
+ "sunset": "18:38",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Priti",
+ "karana": "Vishti",
+ "moonSign": "Aries",
+ "rahuKaal": "12:05 – 13:43",
+ "abhijitMuhurta": "11:39 – 12:31"
+}

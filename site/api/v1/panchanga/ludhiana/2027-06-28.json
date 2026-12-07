@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-28",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:30",
+ "sunset": "19:29",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Shobhana",
+ "karana": "Taitila",
+ "moonSign": "Pisces",
+ "rahuKaal": "07:14 – 08:59",
+ "abhijitMuhurta": "12:01 – 12:57"
+}

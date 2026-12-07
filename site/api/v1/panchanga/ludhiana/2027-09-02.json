@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-02",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:07",
+ "sunset": "18:45",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Sadhya",
+ "karana": "Balava",
+ "moonSign": "Virgo",
+ "rahuKaal": "14:00 – 15:35",
+ "abhijitMuhurta": "12:00 – 12:51"
+}

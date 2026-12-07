@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-28",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:05",
+ "sunset": "18:40",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Shobhana",
+ "karana": "Taitila",
+ "moonSign": "Pisces",
+ "rahuKaal": "06:46 – 08:28",
+ "abhijitMuhurta": "11:25 – 12:19"
+}

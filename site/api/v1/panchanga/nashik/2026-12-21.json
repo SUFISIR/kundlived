@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-21",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:09",
+ "sunset": "17:56",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Siddha",
+ "karana": "Balava",
+ "moonSign": "Aries",
+ "rahuKaal": "08:29 – 09:50",
+ "abhijitMuhurta": "12:11 – 12:54"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-27",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:18",
+ "sunset": "17:37",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Balava",
+ "moonSign": "Cancer",
+ "rahuKaal": "16:19 – 17:37",
+ "abhijitMuhurta": "12:07 – 12:48"
+}

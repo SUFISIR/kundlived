@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-04",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:31",
+ "sunset": "18:12",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Shula",
+ "karana": "Taitila",
+ "moonSign": "Scorpio",
+ "rahuKaal": "08:51 – 10:11",
+ "abhijitMuhurta": "12:30 – 13:12"
+}

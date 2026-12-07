@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-27",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:21",
+ "sunset": "18:14",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 4,
+  "lord": "Mercury"
+ },
+ "yoga": "Siddha",
+ "karana": "Kaulava",
+ "moonSign": "Cancer",
+ "rahuKaal": "07:50 – 09:19",
+ "abhijitMuhurta": "11:53 – 12:41"
+}

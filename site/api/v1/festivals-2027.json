@@ -1,0 +1,846 @@
+{
+ "year": 2027,
+ "place": "Delhi, India (canonical location for festival dates)",
+ "conventions": "Amanta lunar months; each festival's deciding rule is printed in its rule field.",
+ "entries": [
+  {
+   "dateISO": "2027-01-15",
+   "kind": "sankranti",
+   "name": "Capricorn Sankranti",
+   "rule": "The Sun enters sidereal Capricorn (Lahiri) on this date at this place",
+   "tithiLabel": "Saptami"
+  },
+  {
+   "dateISO": "2027-01-19",
+   "kind": "vrat",
+   "name": "Pausha Shukla Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-01-20",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Shukla)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-01-22",
+   "kind": "vrat",
+   "name": "Pausha Purnima",
+   "rule": "Purnima (full moon) tithi prevailing at sunrise",
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-01-25",
+   "kind": "vrat",
+   "name": "Sankashti Chaturthi",
+   "rule": "Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)",
+   "tithiLabel": "Chaturthi"
+  },
+  {
+   "dateISO": "2027-02-02",
+   "kind": "vrat",
+   "name": "Pausha Krishna Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-02-03",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Krishna)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-02-06",
+   "kind": "vrat",
+   "name": "Magha Amavasya",
+   "rule": "Amavasya tithi prevailing at sunrise — the last day of amanta Pausha; the Amavasya itself is named for the month that begins after it (Magha)",
+   "tithiLabel": "Amavasya"
+  },
+  {
+   "dateISO": "2027-02-14",
+   "kind": "sankranti",
+   "name": "Aquarius Sankranti",
+   "rule": "The Sun enters sidereal Aquarius (Lahiri) on this date at this place",
+   "tithiLabel": "Ashtami"
+  },
+  {
+   "dateISO": "2027-02-17",
+   "kind": "vrat",
+   "name": "Magha Shukla Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-02-18",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Shukla)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-03-03",
+   "kind": "vrat",
+   "name": "Magha Krishna Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-03-04",
+   "kind": "vrat",
+   "name": "Magha Krishna Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-03-05",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Krishna)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-03-06",
+   "kind": "festival",
+   "name": "Maha Shivaratri",
+   "rule": "Chaturdashi prevailing at nishita (midnight) — Magha (amanta) / Phalguna (purnimanta)",
+   "note": "Sunrise alone would often give the following day; the published convention is the midnight one, used here.",
+   "katha": "Traditional account: Maha Shivaratri is the great night of Shiva, kept with an all-night vigil; accounts link it to Shiva's marriage to Parvati and to the night of his cosmic dance. The fast is traditionally broken the next morning.",
+   "tithiLabel": "Chaturdashi"
+  },
+  {
+   "dateISO": "2027-03-08",
+   "kind": "vrat",
+   "name": "Phalguna Amavasya",
+   "rule": "Amavasya tithi prevailing at sunrise — the last day of amanta Magha; the Amavasya itself is named for the month that begins after it (Phalguna)",
+   "tithiLabel": "Amavasya"
+  },
+  {
+   "dateISO": "2027-03-16",
+   "kind": "sankranti",
+   "name": "Pisces Sankranti",
+   "rule": "The Sun enters sidereal Pisces (Lahiri) on this date at this place",
+   "tithiLabel": "Ashtami"
+  },
+  {
+   "dateISO": "2027-03-18",
+   "kind": "vrat",
+   "name": "Phalguna Shukla Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-03-20",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Shukla)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-03-21",
+   "kind": "festival",
+   "name": "Holika Dahan",
+   "rule": "Phalguna Purnima prevailing at pradosh (sunset); the bonfire is lit that evening",
+   "note": "The Dahan muhurta additionally avoids Bhadra (Vishti karana). When Bhadra occupies the evening — as in 2026 — the fire is lit late at night after Bhadra ends, and many printed calendars therefore list Holika Dahan a day later (3 Mar 2026) and Holi on 4 Mar. Both conventions are shown, not hidden: this calendar dates by the pradosh-Purnima rule.",
+   "katha": "Traditional account: Holika Dahan recalls Prahlada, the young devotee of Vishnu, who survived the fire meant to destroy him while his aunt Holika perished; the colour play of the next day is linked in tradition to Krishna's playful Holi with Radha.",
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-03-22",
+   "kind": "vrat",
+   "name": "Phalguna Purnima",
+   "rule": "Purnima (full moon) tithi prevailing at sunrise",
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-03-22",
+   "kind": "festival",
+   "name": "Holi (Dhulandi)",
+   "rule": "The day after Holika Dahan — Phalguna Purnima's following morning in most regions",
+   "note": "Some regions play colours on the Purnima day itself; the two-day split is printed, not hidden.",
+   "katha": "Traditional account: Holika Dahan recalls Prahlada, the young devotee of Vishnu, who survived the fire meant to destroy him while his aunt Holika perished; the colour play of the next day is linked in tradition to Krishna's playful Holi with Radha.",
+   "tithiLabel": ""
+  },
+  {
+   "dateISO": "2027-03-25",
+   "kind": "vrat",
+   "name": "Sankashti Chaturthi",
+   "rule": "Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)",
+   "tithiLabel": "Chaturthi"
+  },
+  {
+   "dateISO": "2027-04-02",
+   "kind": "vrat",
+   "name": "Phalguna Krishna Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-04-04",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Krishna)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-04-06",
+   "kind": "vrat",
+   "name": "Chaitra Amavasya",
+   "rule": "Amavasya tithi prevailing at sunrise — the last day of amanta Phalguna; the Amavasya itself is named for the month that begins after it (Chaitra)",
+   "tithiLabel": "Amavasya"
+  },
+  {
+   "dateISO": "2027-04-07",
+   "kind": "festival",
+   "name": "Chaitra Navratri begins · Ugadi / Gudi Padwa",
+   "rule": "Chaitra Shukla Pratipada at sunrise — the lunar new year day in the amanta reckoning",
+   "note": null,
+   "katha": null,
+   "tithiLabel": "Pratipada"
+  },
+  {
+   "dateISO": "2027-04-15",
+   "kind": "sankranti",
+   "name": "Aries Sankranti",
+   "rule": "The Sun enters sidereal Aries (Lahiri) on this date at this place",
+   "tithiLabel": "Navami"
+  },
+  {
+   "dateISO": "2027-04-15",
+   "kind": "festival",
+   "name": "Ram Navami",
+   "rule": "Shukla Navami prevailing at madhyahna (local midday)",
+   "note": "Some published calendars use the sunrise Navami and can differ by a day.",
+   "katha": "Traditional account: Ram Navami celebrates the birth of Rama in Ayodhya, placed by tradition at midday on the Navami of bright Chaitra; temples read the Ramayana through the nine days that begin with Chaitra Pratipada.",
+   "tithiLabel": "Navami"
+  },
+  {
+   "dateISO": "2027-04-17",
+   "kind": "vrat",
+   "name": "Chaitra Shukla Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-04-18",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Shukla)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-04-20",
+   "kind": "vrat",
+   "name": "Chaitra Purnima",
+   "rule": "Purnima (full moon) tithi prevailing at sunrise",
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-04-20",
+   "kind": "festival",
+   "name": "Hanuman Jayanti",
+   "rule": "Chaitra Purnima at sunrise",
+   "note": "Some regions observe Hanuman Jayanti on other dates (e.g. Kartik Krishna Chaturdashi in parts of the North); the Chaitra Purnima convention is the most widespread.",
+   "katha": "Traditional account: Hanuman Jayanti celebrates the birth of Hanuman, the devoted servant of Rama; the Chaitra Purnima observance is the most widespread, though some regions keep other dates — the convention is printed with the date.",
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-04-24",
+   "kind": "vrat",
+   "name": "Sankashti Chaturthi",
+   "rule": "Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)",
+   "tithiLabel": "Chaturthi"
+  },
+  {
+   "dateISO": "2027-05-02",
+   "kind": "vrat",
+   "name": "Chaitra Krishna Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-05-04",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Krishna)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-05-06",
+   "kind": "vrat",
+   "name": "Vaishakha Amavasya",
+   "rule": "Amavasya tithi prevailing at sunrise — the last day of amanta Chaitra; the Amavasya itself is named for the month that begins after it (Vaishakha)",
+   "tithiLabel": "Amavasya"
+  },
+  {
+   "dateISO": "2027-05-16",
+   "kind": "sankranti",
+   "name": "Taurus Sankranti",
+   "rule": "The Sun enters sidereal Taurus (Lahiri) on this date at this place",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-05-16",
+   "kind": "vrat",
+   "name": "Vaishakha Shukla Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-05-17",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Shukla)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-05-20",
+   "kind": "vrat",
+   "name": "Vaishakha Purnima",
+   "rule": "Purnima (full moon) tithi prevailing at sunrise",
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-05-23",
+   "kind": "vrat",
+   "name": "Sankashti Chaturthi",
+   "rule": "Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)",
+   "tithiLabel": "Chaturthi"
+  },
+  {
+   "dateISO": "2027-05-24",
+   "kind": "vrat",
+   "name": "Sankashti Chaturthi",
+   "rule": "Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)",
+   "tithiLabel": "Chaturthi"
+  },
+  {
+   "dateISO": "2027-06-01",
+   "kind": "vrat",
+   "name": "Vaishakha Krishna Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-06-02",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Krishna)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-06-04",
+   "kind": "vrat",
+   "name": "Jyeshtha Amavasya",
+   "rule": "Amavasya tithi prevailing at sunrise — the last day of amanta Vaishakha; the Amavasya itself is named for the month that begins after it (Jyeshtha)",
+   "tithiLabel": "Amavasya"
+  },
+  {
+   "dateISO": "2027-06-14",
+   "kind": "vrat",
+   "name": "Jyeshtha Shukla Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-06-16",
+   "kind": "sankranti",
+   "name": "Gemini Sankranti",
+   "rule": "The Sun enters sidereal Gemini (Lahiri) on this date at this place",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-06-16",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Shukla)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-06-18",
+   "kind": "vrat",
+   "name": "Jyeshtha Purnima",
+   "rule": "Purnima (full moon) tithi prevailing at sunrise",
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-06-19",
+   "kind": "vrat",
+   "name": "Jyeshtha Purnima",
+   "rule": "Purnima (full moon) tithi prevailing at sunrise",
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-06-22",
+   "kind": "vrat",
+   "name": "Sankashti Chaturthi",
+   "rule": "Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)",
+   "tithiLabel": "Chaturthi"
+  },
+  {
+   "dateISO": "2027-06-30",
+   "kind": "vrat",
+   "name": "Jyeshtha Krishna Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-07-01",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Krishna)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-07-04",
+   "kind": "vrat",
+   "name": "Ashadha Amavasya",
+   "rule": "Amavasya tithi prevailing at sunrise — the last day of amanta Jyeshtha; the Amavasya itself is named for the month that begins after it (Ashadha)",
+   "tithiLabel": "Amavasya"
+  },
+  {
+   "dateISO": "2027-07-14",
+   "kind": "vrat",
+   "name": "Ashadha Shukla Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-07-15",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Shukla)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-07-18",
+   "kind": "sankranti",
+   "name": "Cancer Sankranti",
+   "rule": "The Sun enters sidereal Cancer (Lahiri) on this date at this place",
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-07-18",
+   "kind": "vrat",
+   "name": "Ashadha Purnima",
+   "rule": "Purnima (full moon) tithi prevailing at sunrise",
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-07-18",
+   "kind": "festival",
+   "name": "Guru Purnima",
+   "rule": "Ashadha Purnima at sunrise",
+   "note": null,
+   "katha": null,
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-07-22",
+   "kind": "vrat",
+   "name": "Sankashti Chaturthi",
+   "rule": "Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)",
+   "tithiLabel": "Chaturthi"
+  },
+  {
+   "dateISO": "2027-07-30",
+   "kind": "vrat",
+   "name": "Ashadha Krishna Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-07-31",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Krishna)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-08-02",
+   "kind": "vrat",
+   "name": "Shravana Amavasya",
+   "rule": "Amavasya tithi prevailing at sunrise — the last day of amanta Ashadha; the Amavasya itself is named for the month that begins after it (Shravana)",
+   "tithiLabel": "Amavasya"
+  },
+  {
+   "dateISO": "2027-08-06",
+   "kind": "festival",
+   "name": "Nag Panchami",
+   "rule": "Shukla Panchami prevailing at madhyahna (local midday)",
+   "note": null,
+   "katha": null,
+   "tithiLabel": "Panchami"
+  },
+  {
+   "dateISO": "2027-08-12",
+   "kind": "vrat",
+   "name": "Shravana Shukla Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-08-14",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Shukla)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-08-17",
+   "kind": "vrat",
+   "name": "Shravana Purnima",
+   "rule": "Purnima (full moon) tithi prevailing at sunrise",
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-08-17",
+   "kind": "festival",
+   "name": "Raksha Bandhan",
+   "rule": "Shravana Purnima at sunrise",
+   "note": "The thread ceremony traditionally avoids Bhadra and prefers aparahna, which can narrow the usable window on the day.",
+   "katha": "Traditional account: on Shravana Purnima a sister ties a rakhi (sacred thread) on her brother's wrist as a bond of protection and affection; old accounts include Draupadi tying a strip of her sari on Krishna's injured wrist.",
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-08-18",
+   "kind": "sankranti",
+   "name": "Leo Sankranti",
+   "rule": "The Sun enters sidereal Leo (Lahiri) on this date at this place",
+   "tithiLabel": "Pratipada"
+  },
+  {
+   "dateISO": "2027-08-20",
+   "kind": "vrat",
+   "name": "Sankashti Chaturthi",
+   "rule": "Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)",
+   "tithiLabel": "Chaturthi"
+  },
+  {
+   "dateISO": "2027-08-24",
+   "kind": "festival",
+   "name": "Krishna Janmashtami",
+   "rule": "Ashtami prevailing at nishita (midnight) — Shravana (amanta) / Bhadrapada (purnimanta)",
+   "note": "Vaishnava observance additionally requires Rohini nakshatra and an Ashtami unmixed with Saptami, so Smarta and Vaishnava dates can differ by a day.",
+   "katha": "Traditional account: Krishna is believed to have been born at midnight in Mathura, in the prison cell of Kamsa, to Devaki and Vasudeva, on the Ashtami of the dark fortnight with the Moon in Rohini. Devotees fast through the day and break the fast after the midnight observance.",
+   "tithiLabel": "Ashtami"
+  },
+  {
+   "dateISO": "2027-08-28",
+   "kind": "vrat",
+   "name": "Shravana Krishna Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-08-29",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Krishna)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-08-31",
+   "kind": "vrat",
+   "name": "Bhadrapada Amavasya",
+   "rule": "Amavasya tithi prevailing at sunrise — the last day of amanta Shravana; the Amavasya itself is named for the month that begins after it (Bhadrapada)",
+   "tithiLabel": "Amavasya"
+  },
+  {
+   "dateISO": "2027-09-04",
+   "kind": "festival",
+   "name": "Ganesh Chaturthi",
+   "rule": "Shukla Chaturthi prevailing at madhyahna (local midday)",
+   "note": "Sunrise alone can give a day later; the midday convention is the published one.",
+   "katha": "Traditional account: Ganesh Chaturthi celebrates the birth of Ganesha, the remover of obstacles; the clay image is welcomed at midday — the hour tradition assigns to his birth — and immersed at the festival's close (Anant Chaturdashi in the public festival).",
+   "tithiLabel": "Chaturthi"
+  },
+  {
+   "dateISO": "2027-09-11",
+   "kind": "vrat",
+   "name": "Bhadrapada Shukla Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-09-13",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Shukla)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-09-15",
+   "kind": "vrat",
+   "name": "Bhadrapada Purnima",
+   "rule": "Purnima (full moon) tithi prevailing at sunrise",
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-09-18",
+   "kind": "sankranti",
+   "name": "Virgo Sankranti",
+   "rule": "The Sun enters sidereal Virgo (Lahiri) on this date at this place",
+   "tithiLabel": "Dwitiya"
+  },
+  {
+   "dateISO": "2027-09-19",
+   "kind": "vrat",
+   "name": "Sankashti Chaturthi",
+   "rule": "Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)",
+   "tithiLabel": "Chaturthi"
+  },
+  {
+   "dateISO": "2027-09-26",
+   "kind": "vrat",
+   "name": "Bhadrapada Krishna Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-09-27",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Krishna)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-09-30",
+   "kind": "vrat",
+   "name": "Ashwin Amavasya",
+   "rule": "Amavasya tithi prevailing at sunrise — the last day of amanta Bhadrapada; the Amavasya itself is named for the month that begins after it (Ashwin)",
+   "tithiLabel": "Amavasya"
+  },
+  {
+   "dateISO": "2027-10-09",
+   "kind": "festival",
+   "name": "Dussehra (Vijayadashami)",
+   "rule": "Shukla Dashami prevailing at aparahna (afternoon)",
+   "note": "Sunrise alone can give a day later; the aparahna convention is the published one.",
+   "katha": "Traditional account: Vijayadashami marks two victories — Durga's over the buffalo-demon Mahishasura, completing the nine nights, and Rama's over Ravana. Effigies of Ravana are burnt in the North; in Mysuru the day crowns the royal Dasara procession.",
+   "tithiLabel": "Dashami"
+  },
+  {
+   "dateISO": "2027-10-11",
+   "kind": "vrat",
+   "name": "Ashwin Shukla Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-10-12",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Shukla)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-10-15",
+   "kind": "vrat",
+   "name": "Ashwin Purnima",
+   "rule": "Purnima (full moon) tithi prevailing at sunrise",
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-10-18",
+   "kind": "sankranti",
+   "name": "Libra Sankranti",
+   "rule": "The Sun enters sidereal Libra (Lahiri) on this date at this place",
+   "tithiLabel": "Tritiya"
+  },
+  {
+   "dateISO": "2027-10-18",
+   "kind": "vrat",
+   "name": "Sankashti Chaturthi",
+   "rule": "Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)",
+   "tithiLabel": "Chaturthi"
+  },
+  {
+   "dateISO": "2027-10-19",
+   "kind": "festival",
+   "name": "Karva Chauth",
+   "rule": "Krishna Chaturthi at sunrise — Ashwin (amanta) / Kartik (purnimanta)",
+   "note": "The fast is broken at local moonrise, which differs by city.",
+   "katha": "Traditional account: on Karva Chauth married women traditionally fast from sunrise to moonrise for the wellbeing of their husbands, breaking the fast after sighting the Moon; the day's tales, told at the evening gathering, centre on devoted wives of legend such as Veeravati.",
+   "tithiLabel": "Chaturthi"
+  },
+  {
+   "dateISO": "2027-10-25",
+   "kind": "vrat",
+   "name": "Ashwin Krishna Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-10-27",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Krishna)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-10-27",
+   "kind": "festival",
+   "name": "Dhanteras",
+   "rule": "Trayodashi prevailing at pradosh (sunset), two days before Diwali in the same cycle",
+   "note": null,
+   "katha": "Traditional account: Dhanteras opens the five days of Diwali; tradition links it to Dhanvantari, the physician of the gods, who is said to have emerged from the churning of the ocean bearing the pot of amrita, and to the worship of Lakshmi and Kubera for health and prosperity.",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-10-29",
+   "kind": "vrat",
+   "name": "Kartik Amavasya",
+   "rule": "Amavasya tithi prevailing at sunrise — the last day of amanta Ashwin; the Amavasya itself is named for the month that begins after it (Kartik)",
+   "tithiLabel": "Amavasya"
+  },
+  {
+   "dateISO": "2027-10-29",
+   "kind": "festival",
+   "name": "Diwali (Lakshmi Puja)",
+   "rule": "Amavasya prevailing at pradosh (sunset), in the Amavasya cycle named Kartik in purnimanta reckoning",
+   "note": "When Amavasya covers two consecutive evenings, regions genuinely split the date — this calendar takes the first such evening.",
+   "katha": "Traditional account: Diwali marks Rama's return to Ayodhya after fourteen years of exile, when the city is said to have lit rows of lamps to welcome him; the same night is kept for Lakshmi, goddess of prosperity, and in the Krishna tradition for the lifting of Mount Govardhan (celebrated the next day).",
+   "tithiLabel": "Amavasya"
+  },
+  {
+   "dateISO": "2027-11-10",
+   "kind": "vrat",
+   "name": "Kartik Shukla Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-11-11",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Shukla)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-11-14",
+   "kind": "vrat",
+   "name": "Kartik Purnima",
+   "rule": "Purnima (full moon) tithi prevailing at sunrise",
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-11-17",
+   "kind": "sankranti",
+   "name": "Scorpio Sankranti",
+   "rule": "The Sun enters sidereal Scorpio (Lahiri) on this date at this place",
+   "tithiLabel": "Chaturthi"
+  },
+  {
+   "dateISO": "2027-11-17",
+   "kind": "vrat",
+   "name": "Sankashti Chaturthi",
+   "rule": "Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)",
+   "tithiLabel": "Chaturthi"
+  },
+  {
+   "dateISO": "2027-11-24",
+   "kind": "vrat",
+   "name": "Kartik Krishna Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-11-25",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Krishna)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-11-28",
+   "kind": "vrat",
+   "name": "Margashirsha Amavasya",
+   "rule": "Amavasya tithi prevailing at sunrise — the last day of amanta Kartik; the Amavasya itself is named for the month that begins after it (Margashirsha)",
+   "tithiLabel": "Amavasya"
+  },
+  {
+   "dateISO": "2027-12-09",
+   "kind": "vrat",
+   "name": "Margashirsha Shukla Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-12-11",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Shukla)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-12-13",
+   "kind": "vrat",
+   "name": "Margashirsha Purnima",
+   "rule": "Purnima (full moon) tithi prevailing at sunrise",
+   "tithiLabel": "Purnima"
+  },
+  {
+   "dateISO": "2027-12-16",
+   "kind": "vrat",
+   "name": "Sankashti Chaturthi",
+   "rule": "Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)",
+   "tithiLabel": "Chaturthi"
+  },
+  {
+   "dateISO": "2027-12-17",
+   "kind": "sankranti",
+   "name": "Sagittarius Sankranti",
+   "rule": "The Sun enters sidereal Sagittarius (Lahiri) on this date at this place",
+   "tithiLabel": "Chaturthi"
+  },
+  {
+   "dateISO": "2027-12-23",
+   "kind": "vrat",
+   "name": "Margashirsha Krishna Ekadashi",
+   "rule": "Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise",
+   "note": "Vaishnava observance follows additional rules (Dashami-viddha) and can differ by a day in some years. When the tithi spans two sunrises, traditions differ on the observance day. Parana (breaking the fast) is traditionally on the following Dwadashi morning, after sunrise and before the Dwadashi tithi ends.",
+   "tithiLabel": "Ekadashi"
+  },
+  {
+   "dateISO": "2027-12-25",
+   "kind": "vrat",
+   "name": "Pradosh Vrat (Krishna)",
+   "rule": "Trayodashi tithi prevailing at pradosh (sunset)",
+   "tithiLabel": "Trayodashi"
+  },
+  {
+   "dateISO": "2027-12-27",
+   "kind": "vrat",
+   "name": "Margashirsha Amavasya",
+   "rule": "Amavasya tithi prevailing at sunrise — the last day of amanta Margashirsha; the Amavasya itself is named for the month that begins after it (Margashirsha)",
+   "tithiLabel": "Amavasya"
+  }
+ ]
+}

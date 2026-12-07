@@ -1,0 +1,902 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KundliVed//Festival Calendar//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:KundliVed Festivals 2027
+BEGIN:VEVENT
+UID:2027-01-15-capricorn-sankranti@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Capricorn Sankranti
+DESCRIPTION:The Sun enters sidereal Capricorn (Lahiri) on this date at this place
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-19-pausha-shukla-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Pausha Shukla Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-20-pradosh-vrat-shukla@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Pradosh Vrat (Shukla)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-22-pausha-purnima@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Pausha Purnima
+DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-25-sankashti-chaturthi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Sankashti Chaturthi
+DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-02-pausha-krishna-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Pausha Krishna Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-03-pradosh-vrat-krishna@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270203
+DTEND;VALUE=DATE:20270204
+SUMMARY:Pradosh Vrat (Krishna)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-06-magha-amavasya@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:Magha Amavasya
+DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Pausha\; the Amavasya itself is named for the month that begins after it (Magha)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-14-aquarius-sankranti@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:Aquarius Sankranti
+DESCRIPTION:The Sun enters sidereal Aquarius (Lahiri) on this date at this place
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-17-magha-shukla-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:Magha Shukla Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-18-pradosh-vrat-shukla@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:Pradosh Vrat (Shukla)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-03-magha-krishna-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270304
+SUMMARY:Magha Krishna Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-04-magha-krishna-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Magha Krishna Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-05-pradosh-vrat-krishna@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:Pradosh Vrat (Krishna)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-06-maha-shivaratri@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Maha Shivaratri
+DESCRIPTION:Chaturdashi prevailing at nishita (midnight) — Magha (amanta) / Phalguna (purnimanta)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-08-phalguna-amavasya@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:Phalguna Amavasya
+DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Magha\; the Amavasya itself is named for the month that begins after it (Phalguna)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-16-pisces-sankranti@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270316
+DTEND;VALUE=DATE:20270317
+SUMMARY:Pisces Sankranti
+DESCRIPTION:The Sun enters sidereal Pisces (Lahiri) on this date at this place
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-18-phalguna-shukla-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Phalguna Shukla Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-20-pradosh-vrat-shukla@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Pradosh Vrat (Shukla)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-21-holika-dahan@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Holika Dahan
+DESCRIPTION:Phalguna Purnima prevailing at pradosh (sunset)\; the bonfire is lit that evening
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-22-phalguna-purnima@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:Phalguna Purnima
+DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-22-holi-dhulandi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:Holi (Dhulandi)
+DESCRIPTION:The day after Holika Dahan — Phalguna Purnima's following morning in most regions
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-25-sankashti-chaturthi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+SUMMARY:Sankashti Chaturthi
+DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-02-phalguna-krishna-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:Phalguna Krishna Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-04-pradosh-vrat-krishna@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:Pradosh Vrat (Krishna)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-06-chaitra-amavasya@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:Chaitra Amavasya
+DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Phalguna\; the Amavasya itself is named for the month that begins after it (Chaitra)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-07-chaitra-navratri-begins-ugadi-gudi-padwa@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+SUMMARY:Chaitra Navratri begins · Ugadi / Gudi Padwa
+DESCRIPTION:Chaitra Shukla Pratipada at sunrise — the lunar new year day in the amanta reckoning
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-15-aries-sankranti@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Aries Sankranti
+DESCRIPTION:The Sun enters sidereal Aries (Lahiri) on this date at this place
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-15-ram-navami@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+SUMMARY:Ram Navami
+DESCRIPTION:Shukla Navami prevailing at madhyahna (local midday)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-17-chaitra-shukla-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:Chaitra Shukla Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-18-pradosh-vrat-shukla@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:Pradosh Vrat (Shukla)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-20-chaitra-purnima@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:Chaitra Purnima
+DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-20-hanuman-jayanti@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:Hanuman Jayanti
+DESCRIPTION:Chaitra Purnima at sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-24-sankashti-chaturthi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:Sankashti Chaturthi
+DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-02-chaitra-krishna-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270502
+DTEND;VALUE=DATE:20270503
+SUMMARY:Chaitra Krishna Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-04-pradosh-vrat-krishna@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270504
+DTEND;VALUE=DATE:20270505
+SUMMARY:Pradosh Vrat (Krishna)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-06-vaishakha-amavasya@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:Vaishakha Amavasya
+DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Chaitra\; the Amavasya itself is named for the month that begins after it (Vaishakha)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-16-taurus-sankranti@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:Taurus Sankranti
+DESCRIPTION:The Sun enters sidereal Taurus (Lahiri) on this date at this place
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-16-vaishakha-shukla-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:Vaishakha Shukla Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-17-pradosh-vrat-shukla@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Pradosh Vrat (Shukla)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-20-vaishakha-purnima@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Vaishakha Purnima
+DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-23-sankashti-chaturthi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270523
+DTEND;VALUE=DATE:20270524
+SUMMARY:Sankashti Chaturthi
+DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-24-sankashti-chaturthi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270524
+DTEND;VALUE=DATE:20270525
+SUMMARY:Sankashti Chaturthi
+DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-01-vaishakha-krishna-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Vaishakha Krishna Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-02-pradosh-vrat-krishna@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270603
+SUMMARY:Pradosh Vrat (Krishna)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-04-jyeshtha-amavasya@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270605
+SUMMARY:Jyeshtha Amavasya
+DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Vaishakha\; the Amavasya itself is named for the month that begins after it (Jyeshtha)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-14-jyeshtha-shukla-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+SUMMARY:Jyeshtha Shukla Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-16-gemini-sankranti@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:Gemini Sankranti
+DESCRIPTION:The Sun enters sidereal Gemini (Lahiri) on this date at this place
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-16-pradosh-vrat-shukla@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:Pradosh Vrat (Shukla)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-18-jyeshtha-purnima@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270619
+SUMMARY:Jyeshtha Purnima
+DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-19-jyeshtha-purnima@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:Jyeshtha Purnima
+DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-22-sankashti-chaturthi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270622
+DTEND;VALUE=DATE:20270623
+SUMMARY:Sankashti Chaturthi
+DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-30-jyeshtha-krishna-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Jyeshtha Krishna Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-01-pradosh-vrat-krishna@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:Pradosh Vrat (Krishna)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-04-ashadha-amavasya@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+SUMMARY:Ashadha Amavasya
+DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Jyeshtha\; the Amavasya itself is named for the month that begins after it (Ashadha)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-14-ashadha-shukla-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270714
+DTEND;VALUE=DATE:20270715
+SUMMARY:Ashadha Shukla Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-15-pradosh-vrat-shukla@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270716
+SUMMARY:Pradosh Vrat (Shukla)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-18-cancer-sankranti@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270718
+DTEND;VALUE=DATE:20270719
+SUMMARY:Cancer Sankranti
+DESCRIPTION:The Sun enters sidereal Cancer (Lahiri) on this date at this place
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-18-ashadha-purnima@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270718
+DTEND;VALUE=DATE:20270719
+SUMMARY:Ashadha Purnima
+DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-18-guru-purnima@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270718
+DTEND;VALUE=DATE:20270719
+SUMMARY:Guru Purnima
+DESCRIPTION:Ashadha Purnima at sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-22-sankashti-chaturthi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270722
+DTEND;VALUE=DATE:20270723
+SUMMARY:Sankashti Chaturthi
+DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-30-ashadha-krishna-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:Ashadha Krishna Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-07-31-pradosh-vrat-krishna@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270801
+SUMMARY:Pradosh Vrat (Krishna)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-02-shravana-amavasya@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:Shravana Amavasya
+DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Ashadha\; the Amavasya itself is named for the month that begins after it (Shravana)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-06-nag-panchami@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270807
+SUMMARY:Nag Panchami
+DESCRIPTION:Shukla Panchami prevailing at madhyahna (local midday)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-12-shravana-shukla-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270812
+DTEND;VALUE=DATE:20270813
+SUMMARY:Shravana Shukla Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-14-pradosh-vrat-shukla@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+SUMMARY:Pradosh Vrat (Shukla)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-17-shravana-purnima@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:Shravana Purnima
+DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-17-raksha-bandhan@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:Raksha Bandhan
+DESCRIPTION:Shravana Purnima at sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-18-leo-sankranti@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270818
+DTEND;VALUE=DATE:20270819
+SUMMARY:Leo Sankranti
+DESCRIPTION:The Sun enters sidereal Leo (Lahiri) on this date at this place
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-20-sankashti-chaturthi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270820
+DTEND;VALUE=DATE:20270821
+SUMMARY:Sankashti Chaturthi
+DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-24-krishna-janmashtami@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270824
+DTEND;VALUE=DATE:20270825
+SUMMARY:Krishna Janmashtami
+DESCRIPTION:Ashtami prevailing at nishita (midnight) — Shravana (amanta) / Bhadrapada (purnimanta)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-28-shravana-krishna-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270829
+SUMMARY:Shravana Krishna Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-29-pradosh-vrat-krishna@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270829
+DTEND;VALUE=DATE:20270830
+SUMMARY:Pradosh Vrat (Krishna)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-08-31-bhadrapada-amavasya@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:Bhadrapada Amavasya
+DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Shravana\; the Amavasya itself is named for the month that begins after it (Bhadrapada)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-04-ganesh-chaturthi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270905
+SUMMARY:Ganesh Chaturthi
+DESCRIPTION:Shukla Chaturthi prevailing at madhyahna (local midday)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-11-bhadrapada-shukla-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:Bhadrapada Shukla Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-13-pradosh-vrat-shukla@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:Pradosh Vrat (Shukla)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-15-bhadrapada-purnima@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Bhadrapada Purnima
+DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-18-virgo-sankranti@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270918
+DTEND;VALUE=DATE:20270919
+SUMMARY:Virgo Sankranti
+DESCRIPTION:The Sun enters sidereal Virgo (Lahiri) on this date at this place
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-19-sankashti-chaturthi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270919
+DTEND;VALUE=DATE:20270920
+SUMMARY:Sankashti Chaturthi
+DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-26-bhadrapada-krishna-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270926
+DTEND;VALUE=DATE:20270927
+SUMMARY:Bhadrapada Krishna Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-27-pradosh-vrat-krishna@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270927
+DTEND;VALUE=DATE:20270928
+SUMMARY:Pradosh Vrat (Krishna)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-09-30-ashwin-amavasya@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:Ashwin Amavasya
+DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Bhadrapada\; the Amavasya itself is named for the month that begins after it (Ashwin)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-09-dussehra-vijayadashami@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+SUMMARY:Dussehra (Vijayadashami)
+DESCRIPTION:Shukla Dashami prevailing at aparahna (afternoon)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-11-ashwin-shukla-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:Ashwin Shukla Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-12-pradosh-vrat-shukla@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271012
+DTEND;VALUE=DATE:20271013
+SUMMARY:Pradosh Vrat (Shukla)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-15-ashwin-purnima@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Ashwin Purnima
+DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-18-libra-sankranti@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271019
+SUMMARY:Libra Sankranti
+DESCRIPTION:The Sun enters sidereal Libra (Lahiri) on this date at this place
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-18-sankashti-chaturthi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271018
+DTEND;VALUE=DATE:20271019
+SUMMARY:Sankashti Chaturthi
+DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-19-karva-chauth@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271019
+DTEND;VALUE=DATE:20271020
+SUMMARY:Karva Chauth
+DESCRIPTION:Krishna Chaturthi at sunrise — Ashwin (amanta) / Kartik (purnimanta)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-25-ashwin-krishna-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271025
+DTEND;VALUE=DATE:20271026
+SUMMARY:Ashwin Krishna Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-27-pradosh-vrat-krishna@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271027
+DTEND;VALUE=DATE:20271028
+SUMMARY:Pradosh Vrat (Krishna)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-27-dhanteras@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271027
+DTEND;VALUE=DATE:20271028
+SUMMARY:Dhanteras
+DESCRIPTION:Trayodashi prevailing at pradosh (sunset)\, two days before Diwali in the same cycle
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-29-kartik-amavasya@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:Kartik Amavasya
+DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Ashwin\; the Amavasya itself is named for the month that begins after it (Kartik)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-10-29-diwali-lakshmi-puja@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:Diwali (Lakshmi Puja)
+DESCRIPTION:Amavasya prevailing at pradosh (sunset)\, in the Amavasya cycle named Kartik in purnimanta reckoning
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-10-kartik-shukla-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271110
+DTEND;VALUE=DATE:20271111
+SUMMARY:Kartik Shukla Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-11-pradosh-vrat-shukla@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271112
+SUMMARY:Pradosh Vrat (Shukla)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-14-kartik-purnima@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:Kartik Purnima
+DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-17-scorpio-sankranti@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271117
+DTEND;VALUE=DATE:20271118
+SUMMARY:Scorpio Sankranti
+DESCRIPTION:The Sun enters sidereal Scorpio (Lahiri) on this date at this place
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-17-sankashti-chaturthi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271117
+DTEND;VALUE=DATE:20271118
+SUMMARY:Sankashti Chaturthi
+DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-24-kartik-krishna-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271124
+DTEND;VALUE=DATE:20271125
+SUMMARY:Kartik Krishna Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-25-pradosh-vrat-krishna@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271125
+DTEND;VALUE=DATE:20271126
+SUMMARY:Pradosh Vrat (Krishna)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-11-28-margashirsha-amavasya@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271128
+DTEND;VALUE=DATE:20271129
+SUMMARY:Margashirsha Amavasya
+DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Kartik\; the Amavasya itself is named for the month that begins after it (Margashirsha)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-09-margashirsha-shukla-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271209
+DTEND;VALUE=DATE:20271210
+SUMMARY:Margashirsha Shukla Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-11-pradosh-vrat-shukla@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+SUMMARY:Pradosh Vrat (Shukla)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-13-margashirsha-purnima@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:Margashirsha Purnima
+DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-16-sankashti-chaturthi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+SUMMARY:Sankashti Chaturthi
+DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken after moonrise)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-17-sagittarius-sankranti@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271217
+DTEND;VALUE=DATE:20271218
+SUMMARY:Sagittarius Sankranti
+DESCRIPTION:The Sun enters sidereal Sagittarius (Lahiri) on this date at this place
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-23-margashirsha-krishna-ekadashi@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271223
+DTEND;VALUE=DATE:20271224
+SUMMARY:Margashirsha Krishna Ekadashi
+DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunrise
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-25-pradosh-vrat-krishna@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Pradosh Vrat (Krishna)
+DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-12-27-margashirsha-amavasya@kundlived.pages.dev
+DTSTAMP:20261207T000000Z
+DTSTART;VALUE=DATE:20271227
+DTEND;VALUE=DATE:20271228
+SUMMARY:Margashirsha Amavasya
+DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Margashirsha\; the Amavasya itself is named for the month that begins after it (Margashirsha)
+END:VEVENT
+END:VCALENDAR

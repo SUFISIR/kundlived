@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-15",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:45",
+ "sunset": "18:21",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Indra",
+ "karana": "Balava",
+ "moonSign": "Taurus",
+ "rahuKaal": "08:12 – 09:39",
+ "abhijitMuhurta": "12:10 – 12:57"
+}

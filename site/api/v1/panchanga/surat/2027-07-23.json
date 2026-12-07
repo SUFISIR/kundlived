@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-23",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:12",
+ "sunset": "19:17",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Shobhana",
+ "karana": "Balava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "11:06 – 12:45",
+ "abhijitMuhurta": "12:18 – 13:11"
+}

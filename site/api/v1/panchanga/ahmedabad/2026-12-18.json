@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-18",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "07:18",
+ "sunset": "17:53",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Balava",
+ "moonSign": "Pisces",
+ "rahuKaal": "11:16 – 12:36",
+ "abhijitMuhurta": "12:15 – 12:57"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-11",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:49",
+ "sunset": "18:39",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 4,
+  "lord": "Mercury"
+ },
+ "yoga": "Brahma",
+ "karana": "Gara",
+ "moonSign": "Pisces",
+ "rahuKaal": "14:13 – 15:42",
+ "abhijitMuhurta": "12:21 – 13:08"
+}

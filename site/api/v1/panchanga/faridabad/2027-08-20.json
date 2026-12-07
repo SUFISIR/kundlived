@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-20",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:56",
+ "sunset": "18:51",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 4,
+  "lord": "Jupiter"
+ },
+ "yoga": "Dhriti",
+ "karana": "Vanija",
+ "moonSign": "Pisces",
+ "rahuKaal": "10:47 – 12:24",
+ "abhijitMuhurta": "11:58 – 12:49"
+}

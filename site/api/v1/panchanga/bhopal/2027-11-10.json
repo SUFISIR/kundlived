@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-10",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:34",
+ "sunset": "17:33",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Harshana",
+ "karana": "Vishti",
+ "moonSign": "Pisces",
+ "rahuKaal": "12:04 – 13:26",
+ "abhijitMuhurta": "11:42 – 12:26"
+}

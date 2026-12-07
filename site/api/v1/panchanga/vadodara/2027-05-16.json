@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-16",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:01",
+ "sunset": "19:06",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Vajra",
+ "karana": "Vishti",
+ "moonSign": "Virgo",
+ "rahuKaal": "17:28 – 19:06",
+ "abhijitMuhurta": "12:07 – 12:59"
+}

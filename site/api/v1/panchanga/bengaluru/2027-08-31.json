@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-31",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:12",
+ "sunset": "18:27",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Shiva",
+ "karana": "Chatushpada",
+ "moonSign": "Leo",
+ "rahuKaal": "15:23 – 16:55",
+ "abhijitMuhurta": "11:55 – 12:44"
+}

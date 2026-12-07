@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-05",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:07",
+ "sunset": "18:30",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Indra",
+ "karana": "Balava",
+ "moonSign": "Libra",
+ "rahuKaal": "16:57 – 18:30",
+ "abhijitMuhurta": "11:54 – 12:43"
+}

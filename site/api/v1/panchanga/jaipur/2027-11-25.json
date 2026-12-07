@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-25",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:57",
+ "sunset": "17:29",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Ayushman",
+ "karana": "Taitila",
+ "moonSign": "Libra",
+ "rahuKaal": "13:32 – 14:51",
+ "abhijitMuhurta": "11:52 – 12:34"
+}

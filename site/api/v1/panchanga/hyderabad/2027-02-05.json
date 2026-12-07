@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-05",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:50",
+ "sunset": "18:09",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Siddhi",
+ "karana": "Shakuni",
+ "moonSign": "Capricorn",
+ "rahuKaal": "11:05 – 12:30",
+ "abhijitMuhurta": "12:07 – 12:52"
+}

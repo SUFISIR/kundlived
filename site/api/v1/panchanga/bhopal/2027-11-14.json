@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-14",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:37",
+ "sunset": "17:32",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Variyan",
+ "karana": "Bava",
+ "moonSign": "Aries",
+ "rahuKaal": "16:10 – 17:32",
+ "abhijitMuhurta": "11:42 – 12:26"
+}

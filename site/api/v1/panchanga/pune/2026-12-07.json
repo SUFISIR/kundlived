@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-07",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:57",
+ "sunset": "17:53",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Atiganda",
+ "karana": "Vishti",
+ "moonSign": "Libra",
+ "rahuKaal": "08:19 – 09:41",
+ "abhijitMuhurta": "12:04 – 12:47"
+}

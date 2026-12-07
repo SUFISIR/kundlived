@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-05",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:27",
+ "sunset": "18:46",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Indra",
+ "karana": "Balava",
+ "moonSign": "Libra",
+ "rahuKaal": "17:14 – 18:46",
+ "abhijitMuhurta": "12:12 – 13:01"
+}

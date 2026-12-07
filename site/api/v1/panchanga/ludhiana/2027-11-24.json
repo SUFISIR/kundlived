@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-24",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:04",
+ "sunset": "17:21",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Priti",
+ "karana": "Balava",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:12 – 13:30",
+ "abhijitMuhurta": "11:52 – 12:33"
+}

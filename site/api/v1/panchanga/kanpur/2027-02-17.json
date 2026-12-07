@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-17",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:47",
+ "sunset": "17:58",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Priti",
+ "karana": "Vanija",
+ "moonSign": "Gemini",
+ "rahuKaal": "12:22 – 13:46",
+ "abhijitMuhurta": "12:00 – 12:45"
+}

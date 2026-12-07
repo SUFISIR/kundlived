@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-16",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:07",
+ "sunset": "19:02",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Vajra",
+ "karana": "Vishti",
+ "moonSign": "Virgo",
+ "rahuKaal": "17:25 – 19:02",
+ "abhijitMuhurta": "12:09 – 13:00"
+}

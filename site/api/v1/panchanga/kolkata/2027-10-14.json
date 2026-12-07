@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-14",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:36",
+ "sunset": "17:08",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Dhruva",
+ "karana": "Gara",
+ "moonSign": "Pisces",
+ "rahuKaal": "12:49 – 14:15",
+ "abhijitMuhurta": "10:59 – 11:45"
+}

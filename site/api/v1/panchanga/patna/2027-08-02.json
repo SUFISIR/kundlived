@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-02",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:20",
+ "sunset": "18:30",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Siddhi",
+ "karana": "Chatushpada",
+ "moonSign": "Cancer",
+ "rahuKaal": "06:59 – 08:37",
+ "abhijitMuhurta": "11:29 – 12:21"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-07",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:50",
+ "sunset": "17:29",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Balava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "16:09 – 17:29",
+ "abhijitMuhurta": "11:48 – 12:31"
+}
