@@ -106,6 +106,7 @@ const nav = async (url) => {
 const vis = (sel) => ev(`(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (!el) return "missing"; const cs = getComputedStyle(el); return cs.display !== "none" && cs.visibility !== "hidden" && el.getClientRects().length > 0; })()`);
 const click = (sel) => ev(`document.querySelector(${JSON.stringify(sel)}).click()`);
 const appReady = () => waitFor("document.querySelectorAll('#gocharTable tr').length > 0", 45000, "app init (daily render)");
+const setLens = (v) => ev(`(() => { const s = document.getElementById('systemSelect'); s.value = '${v}'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
 
 let pass = 0, fail = 0;
 const out = [];
@@ -200,12 +201,13 @@ try {
     (await ev(`document.getElementById('railMoon').textContent`)).includes("Virgo") &&
     (await ev(`document.getElementById('railMD').textContent`)).includes("Jupiter"));
   // Phase L: grouped tools menu opens with its five groups.
-  await click("#toolsBtn");
-  log("tools menu: 5 groups, accuracy + corrections links present",
-    (await ev(`document.querySelectorAll('#toolsMenu .tools-group').length`)) === 5 &&
-    (await ev(`document.querySelector('#toolsMenu a[href="guides/accuracy.html"]') !== null`)) &&
-    (await ev(`document.querySelector('#toolsMenu a[href="guides/corrections.html"]') !== null`)));
-  await click("#toolsBtn");
+  await click("#exportBtn");
+  log("export menu: 3 export actions + 5 tool groups, accuracy + corrections links present",
+    (await ev(`document.querySelectorAll('#exportMenu .tools-group').length`)) === 5 &&
+    (await ev(`['copySummaryBtn', 'shareLinkBtn', 'printBtn'].every((id) => !!document.getElementById(id))`)) &&
+    (await ev(`document.querySelector('#exportMenu a[href="guides/accuracy.html"]') !== null`)) &&
+    (await ev(`document.querySelector('#exportMenu a[href="guides/corrections.html"]') !== null`)));
+  await click("#exportBtn");
   // Phase L3: My Sky Today pod is populated for the active chart.
   log("My Sky Today: dasha + panchanga + Sade Sati summary for the sample chart",
     (await ev(`document.getElementById('mySkySummary').textContent`)).includes("My Sky Today") &&
@@ -278,26 +280,25 @@ try {
   await ev(`(() => { const s = document.getElementById('ayanamsaSelect'); s.value = 'lahiri'; s.dispatchEvent(new Event('change', { bubbles: true })); document.getElementById('kundliForm').requestSubmit(); })()`);
   await waitFor(`document.getElementById('colAyanamsa').textContent.includes('Lahiri')`, 60000, "Lahiri restore");
   log("ayanamsa restored to Lahiri for the remaining checks", true);
-  log("Core sub-tab default: strip+workspace visible, advanced hidden",
+  log("Overview sub-tab default: strip+workspace visible, advanced hidden",
     (await vis("#result .panchang-strip")) === true && (await vis("#result .workspace-grid")) === true && (await vis("#advancedSection")) === false);
-  await click('[data-rtab="vargas"]');
-  log("sub-tab Vargas: #advancedSection shows, workspace hides",
-    (await vis("#advancedSection")) === true && (await vis("#result .workspace-grid")) === false);
-  await click('[data-rtab="dosha"]');
-  log("sub-tab Dosha: dosha+sadesati+remedies+baby show, advanced hides",
+  await click('[data-rtab="yogas"]');
+  log("sub-tab Yogas & Strengths: advanced + dosha group show together, workspace hides",
+    (await vis("#advancedSection")) === true && (await vis("#result .workspace-grid")) === false &&
     (await vis("#doshaSection")) === true && (await vis("#sadesatiSection")) === true &&
-    (await vis("#remediesSection")) === true && (await vis("#babySection")) === true && (await vis("#advancedSection")) === false);
-  await click('[data-rtab="kp"]');
+    (await vis("#remediesSection")) === true && (await vis("#babySection")) === true);
+  await setLens("kp");
   await ev(`document.getElementById('btrBtn').click()`);
   await waitFor(`document.querySelectorAll('#btrBlock tbody tr').length >= 3`, 30000, "btr transitions");
   log("BTR helper: boundary transitions listed for the golden chart",
     (await ev(`document.querySelectorAll('#btrBlock tbody tr').length`)) >= 3 &&
     (await ev(`document.getElementById('btrBlock').textContent`)).includes("D9 Lagna"));
-  log("sub-tab KP: sensitivity+kp+compare show, dosha hides",
+  log("Tradition Lens KP: sensitivity+kp+compare show, dosha hides",
     (await vis("#sensitivitySection")) === true && (await vis("#kpSection")) === true &&
     (await vis("#compareSection")) === true && (await vis("#doshaSection")) === false);
-  await click('[data-rtab="core"]');
-  log("sub-tab Core again: workspace shows, KP hides",
+  await setLens("classical");
+  await click('[data-rtab="overview"]');
+  log("sub-tab Overview again: workspace shows, KP hides",
     (await vis("#result .workspace-grid")) === true && (await vis("#kpSection")) === false);
 
   // Moon chart + SAV overlay + sensitivity slider (original E2E topics)
@@ -307,17 +308,18 @@ try {
   await click("#savOn");
   await waitFor("document.querySelector('#chartHolder svg')", 10000, "sav overlay svg");
   log("SAV bindus overlay renders", true);
-  await click('[data-rtab="kp"]');
+  await setLens("kp");
   await ev(`(() => { const s = document.getElementById('sensSlider'); s.value = "10"; s.dispatchEvent(new Event('input', { bubbles: true })); })()`);
   await waitFor(`document.getElementById('sensSliderLabel').textContent.includes('+10')`, 5000, "slider label");
   log("sensitivity slider reacts (+10 min label)", true);
-  await click('[data-rtab="core"]');
+  await setLens("classical");
+  await click('[data-rtab="overview"]');
 
   // generation while another view is active → switches to Calculator + Core
   await click('[data-view="matching"]');
   await ev(`document.getElementById('kundliForm').requestSubmit()`);
   await waitFor("document.getElementById('result').classList.contains('on')", 60000, "re-render");
-  log("generate from Matching view switches to Calculator + Core sub-tab",
+  log("generate from Matching view switches to Calculator + Overview sub-tab",
     (await vis("#top")) === true && (await vis("#matching")) === false &&
     (await vis("#result .workspace-grid")) === true && (await vis("#advancedSection")) === false);
 
@@ -332,7 +334,7 @@ try {
   log("profile pill syncs Daily Bala birth star/sign selects",
     (await ev(`document.getElementById('tbBirthNak').options.length`)) === 27 &&
     (await ev(`document.getElementById('tbBirthSign').options.length`)) === 12);
-  await click('[data-rtab="vargas"]');
+  await click('[data-rtab="yogas"]');
   log("Prastara table renders 9 rows (8 contributors + BAV total)",
     (await ev(`document.querySelectorAll('#prastaraTable tbody tr').length`)) === 9 &&
     (await ev(`document.querySelectorAll('#pindaTable tbody tr').length`)) === 7);
@@ -344,12 +346,12 @@ try {
   await ev(`(() => { const s = document.getElementById('vargaPicker'); s.value = '24'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
   log("Stage B: varga picker switches to D24",
     (await ev(`document.querySelector('#vargaFullTable thead').textContent`)).includes("D24"));
-  await click('[data-system-pill="bnn"]');
-  log("Stage C: BNN pill shows BNN section, hides Midpoints (system filter)",
+  await setLens("bnn");
+  log("Stage C: BNN lens shows BNN section, hides Midpoints (system filter)",
     (await vis("#bnnSection")) === true && (await vis("#midpointsSection")) === false &&
     (await ev(`document.querySelectorAll('#bnnTrinal tbody tr').length`)) === 9);
-  await click('[data-system-pill="lalkitab"]');
-  log("Stage C: Lal Kitab pill shows the provenance banner",
+  await setLens("lalkitab");
+  log("Stage C: Lal Kitab lens shows the provenance banner",
     (await ev(`document.getElementById('lkBanner').hidden`)) === false);
   log("Stage H: Lal Kitab section renders (9 rows, rin 6, cycle 27)",
     (await vis("#lalkitabSection")) === true &&
@@ -357,23 +359,24 @@ try {
     (await ev(`document.querySelectorAll('#lkRinTable tbody tr').length`)) === 6 &&
     (await ev(`document.querySelectorAll('#lkCycleTable tbody tr').length`)) === 27 &&
     (await ev(`document.querySelector('#lkChartHolder svg') !== null`)) === true);
-  await click('[data-system-pill="kp"]');
-  log("Stage E: KP pill shows KP-deep (RP 7 rows, significators 12, interlinks 12)",
+  await setLens("kp");
+  log("Stage E: KP lens shows KP-deep (RP 7 rows, significators 12, interlinks 12)",
     (await vis("#kpSection")) === true &&
     (await ev(`document.querySelectorAll('#rpTable tbody tr').length`)) === 7 &&
     (await ev(`document.querySelectorAll('#sigTable tbody tr').length`)) === 12 &&
     (await ev(`document.querySelectorAll('#interlinkTable tbody tr').length`)) === 12);
-  await click('[data-system-pill="classical"]');
+  await setLens("classical");
+  await click('[data-rtab="dasha"]');
   log("Stage D: dasha pack tables render (Yogini 24 / Chara 12 / Argala 12)",
     (await ev(`document.querySelectorAll('#yoginiTable tbody tr').length`)) === 24 &&
     (await ev(`document.querySelectorAll('#charaTable tbody tr').length`)) === 12 &&
     (await ev(`document.querySelectorAll('#kalachakraTable tbody tr').length`)) === 9 &&
     (await ev(`document.querySelectorAll('#argalaTable tbody tr').length`)) === 12 &&
     (await ev(`document.getElementById('jaiminiLine').textContent`)).includes("Upapada"));
-  await click('[data-rtab="dosha"]');
+  await click('[data-rtab="yogas"]');
   log("Stage D: bhanga audit lists Kemadruma/Neecha conditions",
     (await ev(`document.getElementById('bhangaBlock').textContent`)).includes("Kemadruma"));
-  await click('[data-system-pill="classical"]');
+  await click('[data-rtab="dasha"]');
   log("Stage F: varshaphal renders (return line, annual chart, mudda 12 rows, varshesha)",
     (await ev(`document.getElementById('varshaReturnLine').textContent`)).includes("Solar return") &&
     (await ev(`document.querySelector('#varshaChartHolder svg') !== null`)) === true &&
@@ -455,7 +458,7 @@ try {
   await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "chart restore after accordion tests");
   log("state restored after accordion deep-link test", true);
   await click('[data-view="calculator"]');
-  await click('[data-rtab="core"]');
+  await click('[data-rtab="overview"]');
   await click('[data-view="daily"]');
   await waitFor(`document.querySelectorAll('#horaTable tbody tr').length === 24`, 30000, "hora table");
   log("Daily: Hora table has 24 rows, Choghadiya 16 rows",
@@ -476,7 +479,7 @@ try {
   await ev(`(() => { const dts = document.querySelectorAll('details.math-source'); dts.forEach((d) => { d.open = true; }); return dts.length; })()`);
   log("Show Math & Source toggles exist and open", (await ev(`document.querySelectorAll('details.math-source').length`)) >= 3);
   await click('[data-view="calculator"]');
-  await click('[data-rtab="core"]');
+  await click('[data-rtab="overview"]');
 
   // Review round 2, item 7: a 1943 Hisar birth must derive the wartime
   // UTC+6:30 offset from the IANA zone — not today's +5:30.
@@ -527,7 +530,7 @@ try {
   await click("#langToggle");
   log("Hindi: view tab + sub-tab labels translate",
     (await ev(`document.querySelector('[data-view="daily"]').textContent`)).includes("दैनिक") &&
-    (await ev(`document.querySelector('[data-rtab="vargas"]').textContent`)).includes("वर्ग व बल"));
+    (await ev(`document.querySelector('[data-rtab="yogas"]').textContent`)).includes("योग व बल"));
   log("Hindi: swept section headings translate too (Daily Panchanga, Glossary)",
     (await ev(`document.querySelector('[data-i18n="hDailyPanchanga"]').textContent`)).includes("दैनिक पंचांग") &&
     (await ev(`document.querySelector('[data-i18n="glossaryTitle"]').textContent`)).includes("शब्दावली"));
@@ -594,14 +597,13 @@ try {
   await send("Emulation.setDeviceMetricsOverride", { width: 360, height: 740, deviceScaleFactor: 2, mobile: true });
   await nav(base + "/");
   await appReady();
-  await click("#menuBtn"); // Addition 4: view tabs live in the drawer on mobile
   const geom = await ev(`(() => {
     const r = (id) => { const el = document.getElementById(id); if (!el) return null; const b = el.getBoundingClientRect(); return { top: b.top + scrollY - scrollY, bottom: b.bottom, topV: b.top }; };
     return {
       scrollW: document.documentElement.scrollWidth,
       orrery: getComputedStyle(document.querySelector('.orrery-stage')).display,
       dob: r('dobInput'), tob: r('tobInput'), place: r('placeInput'), submit: r('submitBtn'),
-      tabs: [...document.querySelectorAll('[data-view]')].map((a) => a.getClientRects().length > 0),
+      tabs: [...document.querySelectorAll('#mobileDock [data-view]')].map((a) => a.getClientRects().length > 0),
     };
   })()`);
   if (PROBE) console.log("GEOM " + JSON.stringify(geom));
@@ -611,10 +613,11 @@ try {
     geom.dob.bottom <= 740 && geom.tob.bottom <= 740 && geom.place.bottom <= 740,
     `dob=${Math.round(geom.dob.bottom)} tob=${Math.round(geom.tob.bottom)} place=${Math.round(geom.place.bottom)}`);
   log("360px: Generate button above the fold", geom.submit.bottom <= 740, `submit bottom=${Math.round(geom.submit.bottom)}`);
-  log("360px: all view tabs reachable (in the open drawer)", geom.tabs.every(Boolean));
-  await click("#menuBtn"); // close the drawer again
-  log("360px: compact sticky header ≈56px with hamburger visible",
-    await ev(`(() => { const h = document.querySelector('.site-header').getBoundingClientRect().height; return h >= 48 && h <= 66; })()`));
+  log("360px: all 5 modules reachable in the fixed bottom dock", geom.tabs.every(Boolean) && geom.tabs.length === 5);
+  log("360px: sticky header is exactly 56px, single row, no hamburger (dock replaced the drawer)",
+    await ev(`(() => { const h = document.querySelector('.site-header'); const r = h.getBoundingClientRect(); return r.height === 56 && !document.getElementById('menuBtn') && [...h.children].every((c) => { const b = c.getBoundingClientRect(); return b.top >= r.top - 1 && b.bottom <= r.bottom + 1; }); })()`));
+  log("360px: content is not covered by the dock (body bottom padding = dock height)",
+    await ev(`parseFloat(getComputedStyle(document.body).paddingBottom) >= 56`));
   // Review round 2 phone tests: native pickers, all three chart styles
   // fit at 360px, Sandhi warnings (Moon on the sample; a crafted
   // near-boundary Lagna), tables scroll in their own containers, and
@@ -661,38 +664,36 @@ try {
   log("390px: Date/Time/Ayanamsa inputs not clipped", m390.dobR <= 390 && m390.tobR <= 390 && m390.ayaR <= 390,
     `dob right=${Math.round(m390.dobR)} tob right=${Math.round(m390.tobR)} ayanamsa right=${Math.round(m390.ayaR)}`);
   log("390px: light palette on the small screen", m390.bodyBg === "rgb(251, 245, 230)");
-  log("390px: sticky header is compact (≈56px), only logo + language + hamburger in the bar",
-    m390.headerH >= 48 && m390.headerH <= 66 &&
-    (await vis("#menuBtn")) === true && (await vis("#langToggle")) === true && (await vis('[data-view="daily"]')) === false);
+  log("390px: sticky header is exactly 56px, single row; header nav hidden, dock + language visible",
+    m390.headerH === 56 &&
+    (await vis("#langToggle")) === true && (await vis("#viewNav")) === false && (await vis("#mobileDock")) === true);
   log("390px: first heading starts below the sticky header (no overlap)",
     await ev(`document.querySelector('#top h1').getBoundingClientRect().top >= document.querySelector('.site-header').getBoundingClientRect().bottom - 1`));
-  await click("#menuBtn");
-  log("390px: drawer opens and lists all 5 views",
-    await ev(`document.getElementById('viewNav').classList.contains('drawer-open')`) &&
-    (await vis('[data-view="daily"]')) === true && (await vis('[data-view="astro"]')) === true);
-  await click('[data-view="daily"]');
-  log("390px: picking a view in the drawer switches view + closes drawer",
-    (await vis("#daily")) === true &&
-    !(await ev(`document.getElementById('viewNav').classList.contains('drawer-open')`)));
-  await click('[data-view="calculator"]');
+  await click('#mobileDock [data-view="daily"]');
+  log("390px: tapping a dock module switches the view",
+    (await vis("#daily")) === true && (await vis("#top")) === false);
+  await click('#mobileDock [data-view="calculator"]');
   await click("#loadSampleBtn");
   await waitFor("document.getElementById('result').classList.contains('on') && document.querySelector('#chartHolder svg')", 60000, "390 sample chart");
   log("390px: profile pill lives in the page flow, not the sticky header",
     await ev(`!document.getElementById('profilePill').closest('header') && getComputedStyle(document.getElementById('profilePill')).position === 'static'`));
-  await ev(`window.scrollTo(0, 900)`);
+  await ev(`(() => { const p = document.getElementById('profilePill'); window.scrollTo(0, p.getBoundingClientRect().top + scrollY + p.getBoundingClientRect().height + 400); })()`);
+  await new Promise((r) => setTimeout(r, 600));
   log("390px: profile pill scrolls away while the header stays",
     await ev(`document.getElementById('profilePill').getBoundingClientRect().bottom < document.querySelector('.site-header').getBoundingClientRect().bottom && document.querySelector('.site-header').getBoundingClientRect().top === 0`));
   await ev(`window.scrollTo(0, 0)`);
-  log("390px: export actions in one compact scrollable row (all 3 reachable)",
-    await ev(`getComputedStyle(document.querySelector('.folio-actions')).overflowX === 'auto' && ['copySummaryBtn', 'shareLinkBtn', 'printBtn'].every((id) => document.getElementById(id).getClientRects().length > 0)`));
-  log("390px: system switcher is a dropdown on mobile (pill row hidden)",
+  await click("#exportBtn");
+  log("390px: the Export dropdown holds all 3 export actions (Copy / Share / Print)",
+    await ev(`['copySummaryBtn', 'shareLinkBtn', 'printBtn'].every((id) => { const el = document.getElementById(id); return el.closest('#exportMenu') && el.getClientRects().length > 0; })`));
+  await click("#exportBtn");
+  log("390px: Tradition Lens is one dropdown inside the profile card (pill switcher removed)",
     (await vis("#systemSelect")) === true &&
-    (await ev(`getComputedStyle(document.querySelector('.system-switcher')).display`)) === "none");
+    (await ev(`document.querySelector('.system-switcher') === null && !!document.getElementById('systemSelect').closest('#profilePill')`)) === true);
   await ev(`(() => { const s = document.getElementById('systemSelect'); s.value = 'lalkitab'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
   log("390px: system dropdown switches to Lal Kitab",
     (await ev(`document.getElementById('lkBanner').hidden`)) === false);
   await ev(`(() => { const s = document.getElementById('systemSelect'); s.value = 'classical'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
-  await click('[data-rtab="core"]');
+  await click('[data-rtab="overview"]');
   log("390px: summary cards render as a compact 2x2 grid",
     await ev(`getComputedStyle(document.querySelector('.panchang-strip')).gridTemplateColumns.split(' ').length === 2 && document.querySelectorAll('.p-item')[2].getBoundingClientRect().top > document.querySelectorAll('.p-item')[0].getBoundingClientRect().top`));
   // Addition 7 supersedes the Addition-4 chart-distance check: the
@@ -701,8 +702,8 @@ try {
   // geometry instead: reading starts within ~1 viewport of the result
   // opening, and the D1 chart follows the reading with no extra chrome
   // in between.
-  log("390px: plain reading starts within 1 viewport of the result opening; D1 chart follows it directly",
-    await ev(`(() => { const y = (el) => el.getBoundingClientRect().top + scrollY; const r = y(document.getElementById('result')); const p = document.getElementById('plainSection'); const c = y(document.querySelector('#chartHolder')); return (y(p) - r) / innerHeight <= 1.0 && c >= y(p) && (c - (y(p) + p.getBoundingClientRect().height)) / innerHeight <= 0.6; })()`));
+  log("390px: plain reading starts within ~1 viewport of the result opening (profile card + tab bar from the Folio shell sit above it); D1 chart follows it directly",
+    await ev(`(() => { const y = (el) => el.getBoundingClientRect().top + scrollY; const r = y(document.getElementById('result')); const p = document.getElementById('plainSection'); const c = y(document.querySelector('#chartHolder')); return (y(p) - r) / innerHeight <= 1.2 && c >= y(p) && (c - (y(p) + p.getBoundingClientRect().height)) / innerHeight <= 0.6; })()`));
   await click("#themeToggle"); // Light -> Dark
   await waitFor(`getComputedStyle(document.body).backgroundColor === 'rgb(30, 21, 17)'`, 5000, "390 dark bg");
   log("390px: dark palette applies + still no overflow",
@@ -768,10 +769,10 @@ try {
     await ev(`(() => { const s = document.querySelector('#chartHolder svg'); const l = s?.getAttribute('aria-label') || ''; return s?.getAttribute('role') === 'img' && l.includes('Lagna (Ascendant) in Libra') && l.includes('Moon in Virgo, house 12') && l.includes('Sun in Taurus, house 8'); })()`));
   log("fix 8: chart is describedby its text summary + the graha table caption; summary span present",
     await ev(`(() => { const s = document.querySelector('#chartHolder svg'); const d = s?.getAttribute('aria-describedby') || ''; const sum = document.getElementById('chartSummaryMain'); return d.includes('chartSummaryMain') && d.includes('grahaCaption') && !!sum && sum.textContent.includes('Moon in Virgo') && !!document.getElementById('grahaTable'); })()`));
-  await click('[data-rtab="vargas"]');
+  await click('[data-rtab="yogas"]');
   log("fix 8: varga charts carry the same accessible summary",
     await ev(`(() => { const s = document.querySelector('#vargaGrid svg'); const l = s?.getAttribute('aria-label') || ''; return s?.getAttribute('role') === 'img' && l.length > 60 && l.includes('Lagna (Ascendant) in'); })()`));
-  await click('[data-rtab="core"]');
+  await click('[data-rtab="overview"]');
   log("fix 9: plain-reading intro line names the tension between blocks",
     await ev(`document.querySelector('[data-i18n="plainIntro"]').textContent.includes('pull in different directions')`));
   // Explicit save of a second, named profile.
@@ -829,6 +830,99 @@ try {
   await appReady();
   log("fix 1 cleanup: with the library cleared, the next visit starts empty again",
     await ev(`document.getElementById('placeInput').value === '' && !document.getElementById('result').classList.contains('on')`));
+
+  // ---------- G5. Mega Round 2: items 9-16 ----------
+  await click("#loadSampleBtn");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "round-2 sample");
+  // Item 9: auditable yoga cards.
+  await click('[data-rtab="yogas"]');
+  await waitFor("document.querySelectorAll('#yogaBlock .yoga-card').length >= 3", 20000, "yoga cards");
+  log("item 9: yoga cards render with rule text + facts + BPHS source (Ruchaka stands)",
+    await ev(`(() => { const cards = [...document.querySelectorAll('#yogaBlock .yoga-card')]; const r = cards.find((c) => c.textContent.includes('Ruchaka Yoga')); return !!r && r.textContent.includes('Rule (from yogas.json)') && r.textContent.includes('Chart facts') && r.textContent.includes('Brihat Parashara Hora Shastra') && r.textContent.includes('Mars is in Aries'); })()`));
+  log("item 9: Kemadruma card shows its bhanga evaluation explicitly (formed but cancelled)",
+    await ev(`(() => { const k = [...document.querySelectorAll('#yogaBlock .yoga-card')].find((c) => c.textContent.includes('Kemadruma')); return !!k && k.textContent.includes('Formed but cancelled') && k.textContent.includes('Cancellation (bhanga)'); })()`));
+  log("item 9: Dhana combinations stay in the separated legacy list (not a card)",
+    await ev(`!document.querySelector('#yogaBlock').textContent.includes('Dhana') || ![...document.querySelectorAll('#yogaBlock .yoga-card')].some((c) => c.textContent.includes('Dhana'))`));
+  // Item 10: KP 249 display.
+  await setLens("kp");
+  log("item 10: KP 249 tables applied to this chart (12 cusps + 9 grahas, with row numbers)",
+    (await ev(`document.querySelectorAll('#kp249CuspTable tbody tr').length`)) === 12 &&
+    (await ev(`document.querySelectorAll('#kp249GrahaTable tbody tr').length`)) === 9 &&
+    (await ev(`document.getElementById('kp249GrahaTable').textContent`)).includes("#"));
+  await setLens("classical");
+  await click('[data-rtab="overview"]');
+  // Item 12: profile card keeps Delete obvious.
+  log("item 12: profile card shows switcher + Edit Birth Data + Delete",
+    await ev(`!!document.getElementById('profileCardDeleteBtn') && !!document.getElementById('profilePill').querySelector('#profileSwitch') && document.getElementById('profileChangeBtn').textContent.includes('Edit Birth Data')`));
+  // Item 13: tap-to-inspect Mars (golden: Capricorn, exalted; rules Aries h7 + Scorpio h2 for Libra Lagna).
+  await ev(`document.querySelector('#chartHolder .planet-tap[data-abbr="Ma"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+  log("item 13: tapping Mars opens its detail card (Aries degree, own-sign dignity, lordships 7 + 2)",
+    await ev(`(() => { const el = document.getElementById('planetDetail'); return !el.hidden && el.textContent.includes('Mars') && el.textContent.includes('Aries') && el.textContent.includes('Own sign') && el.textContent.includes('Aries (house 7)') && el.textContent.includes('Scorpio (house 2)') && el.textContent.includes('Pada'); })()`));
+  await ev(`document.querySelector('#chartHolder .planet-tap[data-abbr="Ma"]').focus(); document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))`);
+  log("item 13: Esc closes the detail card", await ev(`document.getElementById('planetDetail').hidden`));
+  // Item 14: toolbar convention switcher recalculates in place + receipt updates.
+  await ev(`(() => { const s = document.getElementById('tbAyanamsa'); s.value = 'raman'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await waitFor(`document.getElementById('rcAyanamsa') ? document.getElementById('rcAyanamsa').textContent.includes('Raman') : document.getElementById('colAyanamsa').textContent.includes('Raman')`, 60000, "raman receipt");
+  log("item 14: toolbar ayanamsa switch re-renders with Raman + form select stays in sync",
+    (await ev(`document.getElementById('colAyanamsa').textContent`)).includes("Raman") &&
+    (await ev(`document.getElementById('ayanamsaSelect').value`)) === "raman");
+  await ev(`(() => { const s = document.getElementById('tbNode'); s.value = 'true'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await waitFor(`document.getElementById('nodeTxt').textContent.includes('True')`, 60000, "true node render");
+  log("item 14: toolbar node switch re-renders with True Node + seg control stays in sync",
+    (await ev(`document.querySelector('[data-node="true"]').getAttribute('aria-pressed')`)) === "true");
+  await ev(`(() => { const s = document.getElementById('tbAyanamsa'); s.value = 'lahiri'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await waitFor(`document.getElementById('colAyanamsa').textContent.includes('Lahiri')`, 60000, "lahiri restore 2");
+  await ev(`(() => { const s = document.getElementById('tbNode'); s.value = 'mean'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+  await waitFor(`document.getElementById('nodeTxt').textContent.includes('Mean')`, 60000, "mean node restore");
+  log("item 14: conventions restored to Lahiri + Mean Node", true);
+  // Item 15: gochara overlay matches the Daily page's Gochar for the same moment.
+  await click('[data-view="daily"]');
+  const dailySaturn = await ev(`(() => { const rows = [...document.querySelectorAll('#gocharTable tbody tr')]; const r = rows.find((x) => x.textContent.includes('Saturn')); return r ? r.textContent : ''; })()`);
+  await click('[data-view="calculator"]');
+  await click("#transitOn");
+  await waitFor("document.querySelectorAll('#chartHolder .chart-transit').length >= 5", 20000, "transit overlay");
+  log("item 15: transit overlay renders a distinct marker set + badges line",
+    await ev(`document.querySelectorAll('#chartHolder .chart-transit').length >= 5 && !document.getElementById('transitBadges').hidden && document.getElementById('transitBadges').textContent.includes('Live transits')`));
+  const overlaySaturnSign = await ev(`(() => {
+    const signs = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+    const t = [...document.querySelectorAll('#chartHolder .chart-transit')].find((x) => x.textContent.includes('Sa'));
+    return t ? signs[Number(t.dataset.tsign)] : '';
+  })()`);
+  log("item 15: overlay Saturn sign equals the Daily Gochar Saturn sign (one source)",
+    overlaySaturnSign.length > 0 && dailySaturn.includes(overlaySaturnSign), `overlay=${overlaySaturnSign} daily=${dailySaturn.slice(0, 60)}`);
+  await click("#transitOff");
+  log("item 15: toggle off returns to natal only",
+    (await ev(`document.querySelectorAll('#chartHolder .chart-transit').length`)) === 0);
+  // Item 11.5: overview sensitivity slider preview (no full regeneration).
+  await ev(`(() => { const s = document.getElementById('ovSensSlider'); s.value = '2'; s.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  log("item 11.5: sensitivity slider previews +2 min — Moon crosses to Libra, labelled preview",
+    (await ev(`document.getElementById('ovSensMoon').textContent`)).includes("Libra") &&
+    (await ev(`document.getElementById('ovSensState').textContent`)).includes("Preview only") &&
+    (await ev(`document.getElementById('ovSensWarn').textContent`)).includes("Moon sign changes"));
+  await ev(`(() => { const s = document.getElementById('ovSensSlider'); s.value = '0'; s.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  // Item 11.9: zero-overlap assertions at 390px.
+  await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await new Promise((r) => setTimeout(r, 400));
+  log("item 11.9 (390px): header exactly 56px; tab bar scrolls horizontally without widening the page",
+    await ev(`(() => { const h = document.querySelector('.site-header').getBoundingClientRect(); const tabs = document.querySelector('.result-tabs'); return h.height === 56 && document.documentElement.scrollWidth <= 390 && tabs.scrollWidth >= tabs.clientWidth && getComputedStyle(tabs).overflowX === 'auto'; })()`));
+  log("item 11.9 (390px): dasha date ranges do not wrap (single-line boxes)",
+    await ev(`(() => { const d = document.querySelector('details.md-block .md-dates'); return !!d && d.getClientRects().length === 1; })()`));
+  log("item 11.9 (390px): nothing overlaps the dock — last result content clears it",
+    await ev(`(() => { const dock = document.getElementById('mobileDock').getBoundingClientRect(); return dock.top >= 0 && dock.height === 56 && parseFloat(getComputedStyle(document.body).paddingBottom) >= 56; })()`));
+  await send("Emulation.setDeviceMetricsOverride", { width: 360, height: 740, deviceScaleFactor: 2, mobile: true });
+  await new Promise((r) => setTimeout(r, 400));
+  log("item 11.9 (360px): header exactly 56px + no page overflow",
+    await ev(`document.querySelector('.site-header').getBoundingClientRect().height === 56 && document.documentElement.scrollWidth <= 360`));
+  await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+  // Item 16: print emulation — header/dock/export hidden, white ground.
+  await send("Emulation.setEmulatedMedia", { media: "print" });
+  await new Promise((r) => setTimeout(r, 400));
+  log("item 16: print hides header + dock + export + profile card; body is white",
+    (await ev(`getComputedStyle(document.querySelector('.site-header')).display`)) === "none" &&
+    (await ev(`getComputedStyle(document.getElementById('mobileDock')).display`)) === "none" &&
+    (await ev(`getComputedStyle(document.getElementById('profilePill')).display`)) === "none" &&
+    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(255, 255, 255)");
+  await send("Emulation.setEmulatedMedia", { media: "" });
 
   // ---------- H. Module harness ----------
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });

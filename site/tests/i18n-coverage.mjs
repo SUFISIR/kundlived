@@ -16,9 +16,13 @@
 //  - submitBtn / matchBtn / varshaBtn / astroGoBtn / daily submit:
 //    the translatable text lives on a child <span data-i18n>.
 //  - sensSliderLabel parent label: contains a live value readout.
-//  - seg controls [data-div]/[data-style]/[data-node], #savOn/#savOff:
-//    technical chart-convention controls (D1/D9, North/South/East,
-//    Mean/True Node) — proper-noun labels of the chart itself.
+//  - seg controls [data-div]/[data-style]/[data-node], #savOn/#savOff,
+//    #transitOn/#transitOff: technical chart-convention controls
+//    (D1/D9, North/South/East, Mean/True Node, overlay toggles) —
+//    proper-noun labels of the chart itself.
+//  - #ovSensApply: its label sits beside the bilingual live readouts of the
+//    sensitivity slider; the surrounding state line is translated in JS.
+//  - #exportBtn: the translatable text lives on a child <span data-i18n>.
 import { readFileSync } from "node:fs";
 import { HI } from "../js/i18n.js";
 
@@ -28,7 +32,7 @@ const bad = [];
 const ok = (name, cond, extra = "") => { if (cond) { pass++; } else { fail++; bad.push(`${name} ${extra}`); } };
 
 const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-const ALLOW_IDS = new Set(["folioTitle", "langToggle", "themeToggle", "accToggleAll", "submitBtn", "copySummaryBtn", "shareLinkBtn", "savOn", "savOff", "menuBtn"]);
+const ALLOW_IDS = new Set(["folioTitle", "langToggle", "themeToggle", "accToggleAll", "submitBtn", "copySummaryBtn", "shareLinkBtn", "savOn", "savOff", "transitOn", "transitOff", "ovSensApply", "exportBtn"]);
 const items = [];
 for (const m of html.matchAll(/<(h2|h3|h4)([^>]*)>([\s\S]*?)<\/\1>/g)) items.push({ kind: m[1], attrs: m[2], inner: m[3] });
 for (const m of html.matchAll(/<span class="field-label"([^>]*)>([\s\S]*?)<\/span>/g)) items.push({ kind: "label", attrs: m[1], inner: m[2] });

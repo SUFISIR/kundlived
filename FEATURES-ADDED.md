@@ -533,3 +533,166 @@ intermittent e2e flake, pre-existing: the "zero network requests"
 privacy check can catch the cloud cross-check fetch of a preceding
 profile selection in the resource log (passed 4 of 5 local runs this
 round; the check itself is unchanged).
+
+---
+
+## Mega Round 2 — Phase A unique-data engines + items 9–16 (2026-12-06)
+
+New result tab **Deep Sky** (later folded into the Dasha Timeline tab by
+the Folio redesign, item 11) with eight engines in `js/phasea.js`, all
+verified by `tests/verify-phaseA.mjs` (326 checks) against fixtures from
+`tests/gen_reference_phaseA.py` (pyswisseph with an independent driver +
+PyJHora for Masa Pravesha) and NASA Five Millennium Canon literals:
+
+1. **Gochar trigger dates** — degree-exact crossings of every natal
+   point by every transiting graha (bisect on the site ephemeris;
+   retrograde triple-passes shown; sample crossings vs fixture < 0.02 d).
+2. **Lifetime eclipse hits** — birth→90, orb 3° declared on-page; the
+   enumeration was verified row-for-row against NASA canon dates/types
+   for 2024–2031 (37 eclipses) with Saros from the Swiss computation.
+   FINDINGS during verification (test literals corrected, engine right):
+   solar 2026-02-17 is Saros 121 (not 140); 2031-11-14 is Hybrid Saros
+   143; a missed eclipse (2029-07-11 Partial, Saros 156) was added;
+   lunar types 2030-06-15 Partial, 2030-12-09 Penumbral, 2031-06-05
+   Penumbral follow the Swiss/Espenak computation.
+3. **Ayanamsa explorer** — all 43 Swiss sidereal modes; values vs
+   pyswisseph < 0.001°; J2000 anchors Lahiri 23.857 / KP 23.760 /
+   Raman 22.411 / Fagan-Bradley 24.740; sign/nakshatra/dasha flips listed.
+4. **Fixed stars** — Behenian 15 (Alkaid variant declared; Polaris is the
+   other common variant), orb declared as our convention (mag < 1.5 →
+   2°, else 1°; no classical orb exists). Spica/Regulus J2000 anchors ✓.
+5. **Multi-dasha life map** — 7 lanes (Vimshottari, Yogini, Chara,
+   Kalachakra, Narayana, Ashtottari, Sudarshana), birth→90; agreement
+   bands (≥2 systems changing within a declared 183 days) labelled
+   "KundliVed's own device — not a classical method".
+6. **Stations / combustion / yuddha calendar + declinations** — per-year
+   stations, combustion windows with the BPHS orb table printed
+   (retrograde variants), yuddha pairs (winner = farther north in
+   ecliptic latitude); true equatorial declinations with out-of-bounds
+   flags vs the true obliquity. Fixture agreement: stations < 0.05 d,
+   combustion edges < 0.1 d, declinations < 0.02°.
+7. **Masa Pravesha** — monthly Tajika charts via PyJHora's convention
+   (Sun at natal longitude + (month−1)·30°); Muntha = Lagna sign +
+   completed years + month. FINDING (disclosed on-page): PyJHora's
+   rasi_chart resolves the TRUE node; the site declares MEAN node —
+   month 7's Rahu/Ketu signs legitimately differ; moments agree < 0.02 d
+   and the node gap is < 2°.
+8. **Sidereal ephemeris CSV download** (chosen year/ayanamsa, generated
+   in-browser) + **lifetime Sade Sati timeline** (bisected Saturn
+   ingresses; phases incl. Kantaka/Ashtama dhaiya).
+
+**Item 9 — Auditable classical yogas.** `site/yogas.json` (13 rules) +
+generic evaluator `js/yogas-eval.js`; the yoga display migrated to
+expandable cards showing the rule text from the JSON, the chart facts
+that satisfied it, and the classical source. Cancellations are
+first-class (Kemadruma shows its bhanga evaluation; Gajakesari carries
+the owner's `excludeCombustOrDebilitated` flag — on the golden chart the
+flag does NOT fire: Jupiter is neither combust nor debilitated and the
+Moon is not debilitated, so Gajakesari stands exactly as the legacy scan
+found it). Migrated: 5 Mahapurusha, Gajakesari, Kemadruma, Amala, Vesi,
+Vosi, Ubhayachara, Chandra-Mangala + new Budhaditya (absent on the
+golden chart — Sun and Mercury in different signs). NOT migrated:
+**Dhana combinations** — pairwise lordship logic (conjunctions,
+exchanges, kendra/trikona placements of four house lords) that the
+declarative schema cannot honestly express; it stays in the legacy
+list, clearly separated on the page. Golden-chart invariant verified
+(`tests/verify-yogas.mjs`, 32 checks): every migrated rule reproduces
+the legacy scan's outcome; Ruchaka stands (Mars in Aries, 7th house).
+NOTE: the owner's verbatim 8-rule JSON was not present in the workspace
+(grep-verified); the starter ruleset was reconstructed faithfully from
+his written spec (same rules, same flag name, BPHS attributions) —
+flagged for his review.
+
+**Item 10 — KP 249 sub-lord table.** `js/kp249.js` implements
+`buildKP249Table()` with exact integer arc-second arithmetic
+(nakshatra 48000″, sub width = Vimshottari years × 400″, split at 30°
+sign boundaries): 243 unsplit subs + 6 genuine splits = **exactly 249
+rows**, contiguous, 360°. (In Mrigashira, Chitra and Dhanishta a sub
+edge lands exactly on the boundary, so those three add no split.)
+Hard test (`tests/verify-kp249.mjs`, 74 checks): 249 rows + contiguity
++ full agreement with the existing KP module's sub-lords for the golden
+chart's 12 Placidus cusps + 9 grahas, plus a 0.01° full-circle sweep.
+Display added in the KP section: cusp and graha tables (longitude, Sign
+Lord, Star Lord, Sub Lord, 249 row #), labelled as the reference table
+applied to this chart. The owner's original function text was likewise
+not in the workspace; the construction follows his written spec
+(deterministic, Vimshottari proportions, sign-boundary splits) and the
+hard tests pass as specified.
+
+**Item 11 — "Astronomical Folio" shell.** Single-row sticky header,
+exactly 56px: logo left; the 5 modules as a centre pill bar on desktop;
+हिंदी toggle + one **Export ▾** dropdown on the right (Copy Data · Share
+Link · Print / Save PDF · Theme · the grouped All-tools index). Mobile:
+the 5 modules move to a **fixed bottom dock**; the hamburger **drawer
+is removed**. The birth-profile bar is now a **profile card** in the
+result flow (Name • Date • Time • Place • profile switcher • Edit Birth
+Data • Delete) and also hosts the **Tradition Lens** — one dropdown
+replacing the 4-pill system switcher (same filtering behaviour).
+Result sub-tabs are now four, in one horizontally scrolling bar:
+**Overview & Chart** (old Core) · **Dasha Timeline** (dasha pack +
+Varshaphal + the Phase A engines) · **Yogas & Strengths** (old Vargas +
+old Dosha + classical packs) · **Method & Audit** (sensitivity +
+compare; transparency strip and Chart Receipt stay pinned in
+Overview). KP remains reachable via the Tradition Lens. Overview gains
+the **±30 min sensitivity slider** beside the chart (live preview of
+Lagna/Moon/Sandhi, clearly labelled preview until Apply writes the
+time into the form and regenerates). Dasha date ranges are
+`white-space: nowrap` with a smaller step-down at ≤30rem. Method &
+Guides accordion verified unchanged against the spec. Footer verified
+(Licences & Source link, AGPL-3.0 / Swiss Ephemeris GPL-3.0 notices,
+no raw GitHub URL text) and its top margin reduced. Zero-overlap e2e
+assertions added at 360px and 390px (header = 56px single row, dock
+clearance via body padding, tab bar scrolls without widening the page,
+dasha dates single-line) — all pass.
+
+**Item 12 — Local Profile Vault: already live (fix round), re-verified.**
+Profiles suite (31) + the fix-1 e2e block (save/rename/delete, zero
+network requests, active-profile fallback, revisit restore) all pass
+unchanged; the new profile card keeps Delete explicit
+(`#profileCardDeleteBtn`, same store path).
+
+**Item 13 — Tap-to-inspect planets.** Planet glyphs in the D1/D9 main
+chart carry focusable tap targets; tapping/Enter opens a compact card
+(exact degree, nakshatra + pada, dignity from the same `dignityOf`
+table as the insight cards, house lordships for the chart's Lagna) and
+highlights the house cell; Esc closes. E2E: Mars on the golden chart →
+Aries degree, own-sign dignity, rules Aries (house 7) + Scorpio
+(house 2) for Libra Lagna. (The spec's parenthetical guessed
+"Aries degree" — the data confirms it: golden Mars IS in Aries.)
+
+**Item 14 — Live convention switcher in the chart toolbar.** Ayanamsa
+(Lahiri · Raman · KP · True Chitra) and node mode (Mean · True) as
+compact selects in the chart toolbar; changing either recalculates and
+re-renders chart + tables + Chart Receipt in place, with the form
+controls kept in sync (one state, two controls). E2E asserts the
+receipt/colophon follows the switch both ways.
+
+**Item 15 — Gochara overlay toggle.** "Show Live Transits" overlays
+today's sidereal positions (from the Daily page's own `gocharToday` —
+one source of truth; shifted into the chart's selected ayanamsa exactly
+as the natal chart was) as a distinct green marker set on the natal D1,
+with Sade Sati / Dhaiya badges computed from today's Saturn against the
+natal Moon sign. Print states which mode was printed (print-only line).
+E2E asserts the overlay's Saturn sign equals the Daily Gochar table's
+Saturn sign for the same moment.
+
+**Item 16 — Print/PDF stylesheet: verified + polished.** Print already
+hid the header/nav/buttons and forced the light palette; added
+explicit print hiding for the mobile dock, export menu, profile card,
+planet-detail card and the sensitivity slider box, plus the
+transit-mode print line. E2E print-emulation asserts header/dock/
+profile card `display:none` and a white body under print media.
+
+**Final regression: Node battery 2,242 checks, 0 failed** (58 + 70 +
+57 + 56 + 84 + 17 + 560 + 17 + 183 + 165 + 38 + 55 + 9 + **103
+benchmark** + 4 BTR + 17 tz + 16 review2 + 26 plain + 21 sangam + 31
+profiles + 223 i18n-coverage + **326 phaseA + 74 kp249 + 32 yogas**)
+**and e2e 198/198** (was 180; net +18 after replacing the drawer/pill/
+sub-tab checks with dock/card/4-tab checks and adding the Round-2
+block). Benchmark 103/103 unchanged. Oracle ladder: unchanged code
+path; the DE440 kernel cannot download inside this VM (SSL
+interception), so the ladder's green run is the CI one on this push.
+SW cache: `kundlived-v8-phaseA-folio`. Payload (all files under site/
+excl. tests/, like-for-like vs Round 1): 3,841,447 → 3,950,431 bytes
+(**+108,984, +2.8%** — phasea.js, kp249.js, yogas-eval.js, yogas.json
+plus app/index/CSS growth; no new WASM or data files).

@@ -13,6 +13,8 @@ import { renderChartSvg } from "./charts.js";
 import { computeAdvanced, PLANET_NAMES, KARAKA_NAMES, VARGA_FACTORS, VARGA_NAMES } from "./advanced.js";
 import { gunMilan, deepCompare } from "./matching.js";
 import { computeKP } from "./kp.js";
+import { kp249Lookup } from "./kp249.js";
+import { evaluateYogas, factsFromChart } from "./yogas-eval.js";
 import { significators, rulingPlanets, cuspalInterlinks } from "./kpdeep.js";
 import { gocharToday, dailyPanchanga, sadeSati, dailyRashifal, MOON_TRANSIT_THEMES } from "./daily.js";
 import { dayTimings, taraBala, chandraBala, bhadraWindows, panchakaPeriod, panchakaRahitha, monthlyRiseSet, sankrantiCalendar, sunriseHours, sunsetHours } from "./dailyplus.js";
@@ -29,6 +31,7 @@ import { compareWithApi, auditNoteText } from "./reconcile.js";
 import { loadProfiles, getActiveId, setActiveId, getActiveProfile, upsertProfile, deleteProfile, renameProfile, newProfileId } from "./profiles.js";
 import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, HI } from "./i18n.js";
 import { buildReading } from "./plainreading.js";
+import { gocharTriggers, lifetimeEclipseHits, ayanamsaExplorer, fixedStars, lifeMap, skyCalendar, declinations, masaPravesha, ephemerisCsv, sadeSatiLifetime } from "./phasea.js";
 import { computeLensFacts, buildLalKitabReading, buildNumerologyReading, buildSangam } from "./threelenses.js";
 import dashaNotes from "./dasha-notes.json" with { type: "json" };
 import remediesData from "./remedies.json" with { type: "json" };
@@ -224,6 +227,7 @@ $("unsureCheck").addEventListener("change", (e) => { $("unsureNote").hidden = !e
 const AYANAMSA_LABELS = { lahiri: "Lahiri (Chitrapaksha)", raman: "Raman", kp: "KP (Krishnamurti)", truechitra: "True Chitra" };
 $("ayanamsaSelect").addEventListener("change", (e) => {
   $("orreryCaption").textContent = `Sidereal Geocentric Frame · ${AYANAMSA_LABELS[e.target.value] || e.target.value} Ayanamsa`;
+  const tb = $("tbAyanamsa"); if (tb) tb.value = e.target.value;
 });
 
 // ---------- geocoding (Live Backend package) ----------
@@ -275,7 +279,7 @@ function fetchGeoSuggestions(q) {
 }
 
 // ---------- chart state ----------
-const state = { div: "D1", style: "north", node: "mean", ayanamsa: "lahiri", showSav: false };
+const state = { div: "D1", style: "north", node: "mean", ayanamsa: "lahiri", showSav: false, showTransits: false };
 let lastInput = null, lastChart = null, lastAdv = null, lastKp = null, lastMeta = null;
 
 // Build a vimshottari timeline for an arbitrary Moon longitude (mirrors
@@ -375,7 +379,57 @@ function occupantsFor(chart, div) {
 
 function renderMainChart() {
   if (!lastChart) return;
-  $("chartHolder").innerHTML = renderChartSvg(state.style, occupantsFor(lastChart, state.div));
+  const data = occupantsFor(lastChart, state.div);
+  // Item 13: tap-to-inspect targets on the D1/D9 main chart.
+  if (state.div === "D1" || state.div === "D9") {
+    const taps = {};
+    const d9 = state.div === "D9";
+    const push = (sign, abbr, label) => { (taps[sign] ??= []).push({ abbr, sign, label }); };
+    push(d9 ? lastChart.lagna.d9Sign : lastChart.lagna.sign, "As", "Lagna");
+    for (const g of lastChart.grahas) push(d9 ? g.d9Sign : g.sign, g.abbr, g.name);
+    data.taps = taps;
+  }
+  // Item 15: live gochara overlay (same gocharToday source as the Daily page).
+  const badgeEl = $("transitBadges");
+  if (state.showTransits && lastEngineRef && lastInput) {
+    const g = gocharToday(lastEngineRef, lastInput.tzOffsetMinutes);
+    // Shift Lahiri transits into the chart's selected ayanamsa, exactly as
+    // the natal chart itself was shifted at compute time.
+    let delta = 0;
+    if (state.ayanamsa !== "lahiri") {
+      const opt = { raman: "SE_SIDM_RAMAN", kp: "SE_SIDM_KRISHNAMURTI", truechitra: "SE_SIDM_TRUE_CITRA" }[state.ayanamsa];
+      const jdNow = lastEngineRef.swe.julday(new Date().getUTCFullYear(), new Date().getUTCMonth() + 1, new Date().getUTCDate(), 12);
+      delta = ayanamsaValue(lastEngineRef, jdNow, "SE_SIDM_LAHIRI") - ayanamsaValue(lastEngineRef, jdNow, opt);
+    }
+    const tr = {};
+    let satSign = null;
+    for (const row of g.rows) {
+      const abs = ((row.abs + delta) % 360 + 360) % 360;
+      const sign = Math.floor(abs / 30);
+      const abbr = { Sun: "Su", Moon: "Mo", Mars: "Ma", Mercury: "Me", Jupiter: "Ju", Venus: "Ve", Saturn: "Sa", Rahu: "Ra", Ketu: "Ke" }[row.name];
+      (tr[sign] ??= []).push(abbr + (row.retrograde ? "(R)" : ""));
+      if (row.name === "Saturn") satSign = sign;
+    }
+    data.transits = tr;
+    if (badgeEl) {
+      const moonSign = lastChart.grahas.find((x) => x.name === "Moon").sign;
+      const rel = ((satSign - moonSign) % 12 + 12) % 12;
+      const phase = rel === 11 ? (lang === "hi" ? "साढ़े साती — पहला चरण (शनि चंद्र राशि से पहले भाव में)" : "Sade Sati — first phase (Saturn in the sign before your Moon sign)")
+        : rel === 0 ? (lang === "hi" ? "साढ़े साती — दूसरा (चरम) चरण (शनि चंद्र राशि पर)" : "Sade Sati — second (peak) phase (Saturn over your Moon sign)")
+        : rel === 1 ? (lang === "hi" ? "साढ़े साती — तीसरा चरण (शनि चंद्र राशि के बाद के भाव में)" : "Sade Sati — third phase (Saturn in the sign after your Moon sign)")
+        : rel === 3 ? (lang === "hi" ? "ढैया — शनि चंद्र राशि से चौथे भाव में (कंटक शनि)" : "Dhaiya — Saturn 4th from your Moon sign (Kantaka Shani)")
+        : rel === 7 ? (lang === "hi" ? "ढैया — शनि चंद्र राशि से आठवें भाव में (अष्टम शनि)" : "Dhaiya — Saturn 8th from your Moon sign (Ashtama Shani)")
+        : null;
+      badgeEl.hidden = false;
+      badgeEl.innerHTML = `<span class="tag tag-transit">${lang === "hi" ? "आज के गोचर" : "Live transits"} · ${esc(g.dateISO)}</span>` +
+        (phase ? ` <span class="tag tag-edge">${esc(phase)}</span>` : ` <span class="note-text">${lang === "hi" ? "आज शनि साढ़े साती / ढैया स्थिति में नहीं है।" : "Saturn is not in a Sade Sati / Dhaiya position today."}</span>`);
+    }
+    const pm = $("printModeLine"); if (pm) pm.textContent = `Printed WITH the live transit overlay on (${g.dateISO}).`;
+  } else {
+    if (badgeEl) badgeEl.hidden = true;
+    const pm = $("printModeLine"); if (pm) pm.textContent = "Printed with the live transit overlay OFF (natal chart only).";
+  }
+  $("chartHolder").innerHTML = renderChartSvg(state.style, data);
   // Accessibility (Gemini-review fix 8): the main chart's SVG is
   // programmatically associated with its own text summary and with the
   // graha table's caption, so assistive tech can move between the
@@ -385,7 +439,63 @@ function renderMainChart() {
   if (sum) sum.id = "chartSummaryMain";
   if (svg) svg.setAttribute("aria-describedby", "chartSummaryMain grahaCaption");
   wireHighlight();
+  wirePlanetTaps();
 }
+
+// Item 13: tap-to-inspect — opens the compact detail card for a graha,
+// reusing the same computed facts as the per-planet insight cards
+// (position, nakshatra/pada, dignityOf) plus house lordships for this
+// chart's Lagna. One source of truth; this is only an interaction layer.
+const OWN_SIGNS_TAP = { Sun: [4], Moon: [3], Mars: [0, 7], Mercury: [2, 5], Jupiter: [8, 11], Venus: [1, 6], Saturn: [9, 10] };
+function closePlanetCard() {
+  const el = $("planetDetail");
+  if (el) { el.hidden = true; el.innerHTML = ""; }
+  document.querySelectorAll("#chartHolder .house-zone").forEach((z) => z.classList.remove("hl"));
+}
+function openPlanetCard(abbr) {
+  const el = $("planetDetail");
+  if (!el || !lastChart) return;
+  const chart = lastChart;
+  const d9 = state.div === "D9";
+  const dig = dignityOf(chart);
+  let name, sign, degree, nak, pada, house;
+  if (abbr === "As") {
+    name = lang === "hi" ? "लग्न" : "Lagna (Ascendant)";
+    sign = d9 ? chart.lagna.d9Sign : chart.lagna.sign;
+    degree = chart.lagna.degree; nak = chart.lagna.nakshatra.index; pada = chart.lagna.nakshatra.pada; house = 1;
+  } else {
+    const g = chart.grahas.find((x) => x.abbr === abbr);
+    if (!g) return;
+    name = planetName(g.name);
+    sign = d9 ? g.d9Sign : g.sign;
+    degree = g.degree; nak = g.nakshatra.index; pada = g.nakshatra.pada;
+    house = ((sign - (d9 ? chart.lagna.d9Sign : chart.lagna.sign) + 12) % 12) + 1;
+  }
+  const gName = abbr === "As" ? null : chart.grahas.find((x) => x.abbr === abbr).name;
+  let lordHtml = "";
+  if (gName && OWN_SIGNS_TAP[gName]) {
+    const parts = OWN_SIGNS_TAP[gName].map((s) => `${signName(s)} (${lang === "hi" ? "भाव" : "house"} ${((s - chart.lagna.sign + 12) % 12) + 1})`);
+    lordHtml = `<p class="pc-lord">${lang === "hi" ? "इस लग्न के लिए स्वामी" : "Rules for this Lagna"}: ${parts.join(lang === "hi" ? " और " : " and ")}</p>`;
+  } else if (gName) {
+    lordHtml = `<p class="pc-lord">${lang === "hi" ? "राहु–केतु शास्त्रीय योजना में किसी राशि के स्वामी नहीं हैं।" : "Rahu and Ketu rule no sign in the classical scheme."}</p>`;
+  }
+  el.innerHTML = `<div class="pd-head"><strong>${esc(name)}</strong><button type="button" class="btn-ghost pd-close" aria-label="Close">✕</button></div>` +
+    `<p class="pc-pos">${signName(sign)} ${fmtDMS(degree)}${d9 ? " · D9" : ""} · ${lang === "hi" ? "भाव" : "House"} ${house}</p>` +
+    `<p class="pc-nak">${nakName(nak)} · Pada ${pada}</p>` +
+    (gName ? `<p class="pc-dig"><strong>${esc(dig[gName].label)}</strong> — ${esc(dig[gName].detail)}</p>` : `<p class="pc-dig">${lang === "hi" ? "लग्न एक बिंदु है — गरिमा लागू नहीं।" : "The rising point — not a graha, so no dignity applies."}</p>`) +
+    lordHtml;
+  el.hidden = false;
+  document.querySelectorAll("#chartHolder .house-zone").forEach((z) => z.classList.toggle("hl", Number(z.dataset.house) === house));
+  el.querySelector(".pd-close").addEventListener("click", closePlanetCard);
+}
+function wirePlanetTaps() {
+  document.querySelectorAll("#chartHolder .planet-tap").forEach((t) => {
+    const open = () => openPlanetCard(t.dataset.abbr);
+    t.addEventListener("click", open);
+    t.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+  });
+}
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePlanetCard(); });
 function wireHighlight() {
   const set = (house) => {
     document.querySelectorAll("#chartHolder .house-zone").forEach((el) => el.classList.toggle("hl", Number(el.dataset.house) === house));
@@ -561,6 +671,51 @@ function renderDasha(chart) {
 
 let lastEngineRef = null;
 
+// Item 9: auditable yoga rules (yogas.json) — loaded once, evaluated by the
+// generic evaluator; the legacy scan remains for checks the schema cannot
+// honestly express (Dhana lord combinations), shown clearly separated.
+let yogaRulesPromise = null;
+function loadYogaRules() {
+  if (!yogaRulesPromise) {
+    yogaRulesPromise = fetch("yogas.json").then((r) => (r.ok ? r.json() : null)).then((d) => (d && d.rules) || null).catch(() => null);
+  }
+  return yogaRulesPromise;
+}
+loadYogaRules();
+
+function renderYogas(chart, adv) {
+  const host = $("yogaBlock");
+  const legacyOnly = (items) => items.map((y) => `<p><strong>${esc(y.name)}</strong> — ${esc(y.detail)}</p>`).join("");
+  const checkedNote = `<p class="note-text">${lang === "hi" ? "जाँचे गए" : "Checked"}: ${adv.yogas.checked.map(esc).join(", ")}. ${lang === "hi" ? "केवल नामित शास्त्रीय जाँचें चलती हैं — किसी योग का न मिलना इन्हीं जाँचों का परिणाम है।" : "Only the named classical checks listed here are run — absence of a yoga in this list means it was not found by these checks, not that no text anywhere names one."}</p>`;
+  loadYogaRules().then((rules) => {
+    if (!rules) { host.innerHTML = legacyOnly(adv.yogas.found) + checkedNote; return; }
+    const verdicts = evaluateYogas(rules, factsFromChart(chart, adv, dignityOf(chart)));
+    const shown = verdicts.filter((v) => v.state !== "absent");
+    const covered = (name) => rules.some((r) => name === r.name) || name.startsWith("Kemadruma");
+    const rest = adv.yogas.found.filter((y) => !covered(y.name));
+    const L = {
+      rule: lang === "hi" ? "नियम (yogas.json से)" : "Rule (from yogas.json)",
+      facts: lang === "hi" ? "कुंडली के तथ्य" : "Chart facts",
+      cancel: lang === "hi" ? "भंग (cancellation)" : "Cancellation (bhanga)",
+      source: lang === "hi" ? "स्रोत" : "Source",
+      stands: lang === "hi" ? "बनता है" : "Stands",
+      cancelled: lang === "hi" ? "बना पर भंग" : "Formed but cancelled",
+      none: lang === "hi" ? "जाँची गई सूची से कोई योग नहीं मिला।" : "No yogas from the checked list were found.",
+      legacyHead: lang === "hi" ? "विस्तारित जाँचों से भी मिले (ये सूत्र नियम-फ़ाइल में नहीं हैं)" : "Also found by the extended checks (formulations not in the auditable rule file)",
+    };
+    let html = shown.length ? shown.map((v) => {
+      const r = v.rule;
+      return `<details class="yoga-card"><summary><strong>${esc(r.name)}</strong> <span class="${v.state === "cancelled" ? "pill-cancel" : "dasha-pill"}">${v.state === "cancelled" ? L.cancelled : L.stands}</span></summary>` +
+        `<p><em>${L.rule}:</em> ${esc(r.conditionText)}</p>` +
+        `<p><em>${L.facts}:</em></p><ul>${v.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` +
+        (v.state === "cancelled" ? `<p><em>${L.cancel}:</em> ${esc(r.cancellationText || (r.flags ? "Excluded by the rule's excludeCombustOrDebilitated flag." : ""))}</p><ul>${v.cancelFacts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>` : "") +
+        `<p class="note-text">${L.source}: ${esc(r.source)}</p></details>`;
+    }).join("") : `<p>${L.none}</p>`;
+    if (rest.length) html += `<p class="note-text"><strong>${L.legacyHead}:</strong></p>` + legacyOnly(rest);
+    host.innerHTML = html + checkedNote;
+  });
+}
+
 function renderAdvanced(chart, adv) {
   // Varga mini-charts (North style)
   const factors = [[1, "D1 Rashi"], [2, "D2 Hora"], [3, "D3 Drekkana"], [4, "D4 Chaturthamsa"], [7, "D7 Saptamsa"], [9, "D9 Navamsa"], [10, "D10 Dasamsa"], [12, "D12 Dwadasamsa"], [30, "D30 Trimsamsa"]];
@@ -649,11 +804,8 @@ function renderAdvanced(chart, adv) {
     adv.arudhas.map((s, i) => `A${i + 1} ${signName(s)}`).join(" · ") + `</p>` +
     `<p class="note-text">Ishta Phala: ` + adv.ishta.map((v, p) => `${planetName(PLANET_NAMES[p])} ${v}`).join(" · ") + `</p>`;
 
-  // Yogas
-  $("yogaBlock").innerHTML = adv.yogas.found.length
-    ? adv.yogas.found.map((y) => `<p><strong>${esc(y.name)}</strong> — ${esc(y.detail)}</p>`).join("") +
-      `<p class="note-text">Checked: ${adv.yogas.checked.map(esc).join(", ")}. Only the named classical checks listed here are run — absence of a yoga in this list means it was not found by these checks, not that no text anywhere names one.</p>`
-    : `<p>No yogas from the checked list were found.</p><p class="note-text">Checked: ${adv.yogas.checked.map(esc).join(", ")}.</p>`;
+  // Yogas — auditable rule cards (item 9) + legacy remainder
+  renderYogas(chart, adv);
 
   // Extra dashas + times
   const asht = adv.ashtottari.applicable
@@ -740,6 +892,51 @@ function renderSensitivity(engine, input) {
     `</tbody></table><p class="note-text">Each row starts a stretch of minutes with that combination. If the combination changes inside your uncertainty window, treat the affected readings with care.</p>`;
 }
 
+// Item 11.5: the same sensitivity machinery as a live slider beside the
+// chart. Dragging only PREVIEWs (Lagna / Moon degree / Sandhi warnings
+// update in place, page not regenerated); Apply writes the shifted time
+// into the form and regenerates. The preview state is labelled as such.
+function sensShiftedInput(offsetMin) {
+  const base = Date.UTC(lastInput.year, lastInput.month - 1, lastInput.day, lastInput.hour, lastInput.minute, lastInput.second || 0) + offsetMin * 60000;
+  const d = new Date(base);
+  return { ...lastInput, year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate(), hour: d.getUTCHours(), minute: d.getUTCMinutes(), second: d.getUTCSeconds() };
+}
+function renderSensPreview() {
+  const slider = $("ovSensSlider");
+  if (!slider || !lastChart || !lastEngineRef) return;
+  const off = parseInt(slider.value, 10) || 0;
+  $("ovSensOffset").textContent = `${off > 0 ? "+" : ""}${off} min`;
+  let c = off === 0 ? lastChart : lastEngineRef.computeChart(sensShiftedInput(off));
+  if (off !== 0 && state.ayanamsa !== "lahiri") {
+    const opt = { raman: "SE_SIDM_RAMAN", kp: "SE_SIDM_KRISHNAMURTI", truechitra: "SE_SIDM_TRUE_CITRA" }[state.ayanamsa];
+    const label = { raman: "Raman", kp: "KP (Krishnamurti)", truechitra: "True Chitra" }[state.ayanamsa];
+    c = shiftChart(lastEngineRef, c, c.ayanamsa - ayanamsaValue(lastEngineRef, c.jdUt, opt), label);
+  }
+  const moon = c.grahas.find((g) => g.name === "Moon");
+  $("ovSensLagna").textContent = `${signName(c.lagna.sign)} ${fmtDMS(c.lagna.degree)}`;
+  $("ovSensMoon").textContent = `${signName(moon.sign)} ${fmtDMS(moon.degree)}`;
+  const warns = [];
+  if (c.lagna.boundaryDist < 1) warns.push(lang === "hi" ? "लग्न संधि पर है" : "Lagna is in Sandhi (within 1° of a sign edge)");
+  if (moon.boundaryDist < 1) warns.push(lang === "hi" ? "चंद्र संधि पर है" : "Moon is in Sandhi (within 1° of a sign edge)");
+  if (c.lagna.sign !== lastChart.lagna.sign) warns.push(lang === "hi" ? "लग्न राशि बदल जाती है" : "Lagna sign changes at this offset");
+  if (moon.sign !== lastChart.grahas.find((g) => g.name === "Moon").sign) warns.push(lang === "hi" ? "चंद्र राशि बदल जाती है — दशा बदल जाएगी" : "Moon sign changes at this offset — the dasha sequence changes");
+  $("ovSensWarn").innerHTML = warns.length ? warns.map((w) => `<span class="tag tag-edge">${esc(w)}</span>`).join(" ") : (lang === "hi" ? "इस ऑफ़सेट पर कोई संधि चेतावनी नहीं।" : "No Sandhi warning at this offset.");
+  $("ovSensState").textContent = off === 0
+    ? (lang === "hi" ? "दर्ज किया गया समय दिख रहा है।" : "Showing the entered birth time.")
+    : (lang === "hi" ? "पूर्वावलोकन — लागू नहीं हुआ। मुख्य कुंडली अभी भी दर्ज समय की है।" : "Preview only — not applied. The main chart still shows the entered birth time.");
+  $("ovSensApply").disabled = off === 0;
+}
+$("ovSensSlider")?.addEventListener("input", renderSensPreview);
+$("ovSensApply")?.addEventListener("click", () => {
+  const off = parseInt($("ovSensSlider").value, 10) || 0;
+  if (!off || !lastInput) return;
+  const s = sensShiftedInput(off);
+  $("dobInput").value = `${s.year}-${String(s.month).padStart(2, "0")}-${String(s.day).padStart(2, "0")}`;
+  $("tobInput").value = `${String(s.hour).padStart(2, "0")}:${String(s.minute).padStart(2, "0")}`;
+  $("ovSensSlider").value = "0";
+  computeFromForm();
+});
+
 function renderKP(kp) {
   $("kpNote").innerHTML =
     `KP is a separate system with its own ayanamsa — shown openly: <strong>KP ayanamsa ${kp.ayanamsa.toFixed(4)}°</strong> (Krishnamurti), Placidus cusps. Star and sub lords use the standard Vimshottari-proportional subdivision, verified against PyJHora's KP tables (21/21 points). The kpastro package was not available for cross-checking and is not used.`;
@@ -747,6 +944,14 @@ function renderKP(kp) {
     kp.planets.map((p) => `<tr><td>${planetName(p.name)}</td><td>${signName(p.sign)} ${fmtDMS(p.degree)}</td><td>${nakName(NAKSHATRAS.indexOf(p.nakshatra))}</td><td>${p.starLord}</td><td>${p.subLord}</td></tr>`).join("") + `</tbody>`;
   $("kpCuspTable").innerHTML = `<thead><tr><th>Cusp</th><th>Longitude</th><th>Nakshatra</th><th>Star lord</th><th>Sub lord</th></tr></thead><tbody>` +
     kp.cusps.map((c) => `<tr><td>${c.house}</td><td>${signName(c.sign)} ${fmtDMS(c.degree)}</td><td>${nakName(NAKSHATRAS.indexOf(c.nakshatra))}</td><td>${c.starLord}</td><td>${c.subLord}</td></tr>`).join("") + `</tbody>`;
+  // Item 10: the 249 sub-lord reference table applied to this chart.
+  const row249 = (label, p) => {
+    const r = kp249Lookup(p.abs);
+    return `<tr><td>${label}</td><td>${signName(p.sign)} ${fmtDMS(p.degree)}</td><td>${planetName(r.signLord)}</td><td>${planetName(r.starLord)}</td><td>${planetName(r.subLord)}</td><td class="num">#${r.index}</td></tr>`;
+  };
+  const head249 = `<thead><tr><th></th><th>Longitude</th><th>Sign Lord</th><th>Star Lord</th><th>Sub Lord</th><th>249 row</th></tr></thead><tbody>`;
+  $("kp249CuspTable").innerHTML = head249 + kp.cusps.map((c) => row249(String(c.house), c)).join("") + "</tbody>";
+  $("kp249GrahaTable").innerHTML = head249 + kp.planets.map((p) => row249(planetName(p.name), p)).join("") + "</tbody>";
   renderKPDeep(kp);
 }
 
@@ -1068,6 +1273,140 @@ function renderDeep(chart) {
   $("avasthaTable").innerHTML = `<thead><tr><th>Graha</th><th>Baladi</th><th>Jagradadi</th></tr></thead><tbody>` + av.map((r) => `<tr><td>${planetName(r.planet)}</td><td>${esc(r.baladi)}</td><td>${esc(r.jagradadi)}</td></tr>`).join("") + "</tbody>";
 }
 
+// ---------- Phase A (Mega Round 2): unique-data engines ----------
+function fmtJdLocal(jd, withTime = true) {
+  const r = lastEngineRef.swe.revjul(jd + lastInput.tzOffsetMinutes / 1440, 1);
+  const base = `${Math.floor(r.day)} ${MONTHS[r.month - 1]} ${r.year}`;
+  if (!withTime) return base;
+  const hh = Math.floor(r.hour), mm = Math.floor((r.hour - hh) * 60 + 1e-9);
+  return `${base}, ${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+}
+const posStr = (abs) => `${signName(Math.floor(abs / 30))} ${fmtDMS(abs % 30)}`;
+
+function renderTriggers() {
+  if (!lastChart || !lastEngineRef) return;
+  const years = Number($("trigSpan").value || 5);
+  const nowJd = Date.now() / 86400000 + 2440587.5;
+  const rows = gocharTriggers(lastEngineRef, lastChart, nowJd - 365.25, nowJd + years * 365.25);
+  const byTransit = new Map();
+  for (const r of rows) { if (!byTransit.has(r.transit)) byTransit.set(r.transit, []); byTransit.get(r.transit).push(r); }
+  $("triggerBlocks").innerHTML = [...byTransit.entries()].map(([t, rs]) => `
+    <details class="trig-group"${t === "Saturn" || t === "Jupiter" ? " open" : ""}>
+      <summary>${planetName(t)} — ${rs.length} ${lang === "hi" ? "पारगमन" : "crossings"}</summary>
+      <div class="table-scroll"><table class="kv-table"><thead><tr>
+        <th>${lang === "hi" ? "तिथि व समय (स्थानीय)" : "Date &amp; time (local)"}</th><th>${lang === "hi" ? "जन्म बिंदु" : "Natal point"}</th><th>${lang === "hi" ? "जन्म डिग्री" : "Natal degree"}</th><th>${lang === "hi" ? "गति" : "Motion"}</th>
+      </tr></thead><tbody>
+      ${rs.map((r) => `<tr><td>${fmtJdLocal(r.jd)}</td><td>${planetName(r.point)}</td><td>${posStr(r.pointAbs)}</td><td>${r.retrograde ? (lang === "hi" ? "वक्री (R)" : "Retrograde (R)") : (lang === "hi" ? "मार्गी" : "Direct")}</td></tr>`).join("")}
+      </tbody></table></div>
+    </details>`).join("");
+}
+
+function renderPhaseA(chart) {
+  if (!lastEngineRef || !lastInput) return;
+  const engine = lastEngineRef;
+  renderTriggers();
+  // Eclipse hits (lifetime)
+  const hits = lifetimeEclipseHits(engine, chart);
+  $("eclipseHitsTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "तिथि" : "Date"}</th><th>${lang === "hi" ? "प्रकार" : "Kind"}</th><th>${lang === "hi" ? "रूप" : "Type"}</th><th>Saros</th><th>${lang === "hi" ? "जन्म बिंदु" : "Natal point"}</th><th>${lang === "hi" ? "भाव" : "House"}</th><th>${lang === "hi" ? "कोण" : "Orb"}</th></tr></thead><tbody>`
+    + (hits.length ? hits.map((h) => `<tr><td>${fmtJdLocal(h.jd, false)}</td><td>${h.kind === "Solar" ? (lang === "hi" ? "सूर्य" : "Solar") : (lang === "hi" ? "चंद्र" : "Lunar")}</td><td>${esc(h.type)}</td><td>${h.saros ?? "—"}${h.member ? ` #${h.member}` : ""}</td><td>${planetName(h.natalPoint)}</td><td>${h.house}</td><td>${h.orb.toFixed(2)}°</td></tr>`).join("")
+      : `<tr><td colspan="7">${lang === "hi" ? "घोषित 3° कोण के भीतर कोई ग्रहण हिट नहीं।" : "No eclipse hits within the declared 3° orb."}</td></tr>`) + "</tbody>";
+  // Ayanamsa explorer
+  const expl = ayanamsaExplorer(engine, chart);
+  const cell = (row, name) => { const p = row.points.find((x) => x.name === name); return `${signName(p.sign)} ${fmtDMS(p.abs % 30)}`; };
+  $("ayanamsaTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "अयनांश" : "Ayanamsa"}</th><th>${lang === "hi" ? "मान" : "Value"}</th><th>${lang === "hi" ? "लग्न" : "Lagna"}</th><th>${lang === "hi" ? "चंद्र" : "Moon"}</th><th>${lang === "hi" ? "सूर्य" : "Sun"}</th><th>${lang === "hi" ? "क्या बदलता है" : "What flips"}</th></tr></thead><tbody>`
+    + expl.map((r) => `<tr><td>${esc(r.name)}</td><td>${fmtDMS(r.value)}</td><td>${cell(r, "Lagna")}</td><td>${cell(r, "Moon")}</td><td>${cell(r, "Sun")}</td><td>${[r.signFlips.length ? `${lang === "hi" ? "राशि" : "sign"}: ${r.signFlips.map(planetName).join(", ")}` : "", r.nakFlips.length ? `${lang === "hi" ? "नक्षत्र" : "nakshatra"}: ${r.nakFlips.map(planetName).join(", ")}` : "", r.subFlips.length ? `${lang === "hi" ? "KP उप-स्वामी" : "KP sub"}: ${r.subFlips.map(planetName).join(", ")}` : ""].filter(Boolean).join("; ") || "—"}</td></tr>`).join("") + "</tbody>";
+  $("ayanamsaFlips").innerHTML = expl.filter((r) => r.dashaLordFlip || Math.abs(r.dashaShiftDays) >= 1).map((r) => `<p class="note-text"><strong>${esc(r.name)}:</strong> ${r.dashaLordFlip
+    ? (lang === "hi" ? `विम्शोत्तरी ${planetName(r.dashaLord)} से शुरू होती है (${planetName(chart.vimshottari.startLord)} के स्थान पर)।` : `Vimshottari starts with ${planetName(r.dashaLord)} instead of ${planetName(chart.vimshottari.startLord)}.`)
+    : (lang === "hi" ? `विम्शोत्तरी की शुरुआत ${Math.abs(Math.round(r.dashaShiftDays))} दिन ${r.dashaShiftDays > 0 ? "आगे" : "पीछे"} खिसकती है।` : `Vimshottari start shifts by ${Math.abs(Math.round(r.dashaShiftDays))} days ${r.dashaShiftDays > 0 ? "later" : "earlier"}.`)}</p>`).join("");
+  // Fixed stars
+  const fstars = fixedStars(engine, chart);
+  $("starsBlock").innerHTML = (fstars.hits.length
+    ? `<div class="table-scroll"><table class="kv-table"><thead><tr><th>${lang === "hi" ? "तारा" : "Star"}</th><th>${lang === "hi" ? "परिमाण" : "Mag"}</th><th>${lang === "hi" ? "जन्म बिंदु" : "Natal point"}</th><th>${lang === "hi" ? "प्रयुक्त कोण" : "Orb used"}</th><th>${lang === "hi" ? "सटीक दूरी" : "Exact separation"}</th></tr></thead><tbody>`
+      + fstars.hits.map((h) => `<tr><td>${esc(h.star)}</td><td>${h.mag.toFixed(2)}</td><td>${planetName(h.point)}</td><td>${h.orb}°</td><td>${h.sep.toFixed(2)}°</td></tr>`).join("") + "</tbody></table></div>"
+    : `<p class="muted">${lang === "hi" ? "घोषित कोणों के भीतर कोई युति नहीं।" : "No conjunction within the declared orbs."}</p>`)
+    + `<details class="trig-group"><summary>${lang === "hi" ? "सभी 15 तारों की स्थितियाँ" : "All 15 star positions"}</summary><div class="table-scroll"><table class="kv-table"><thead><tr><th>${lang === "hi" ? "तारा" : "Star"}</th><th>${lang === "hi" ? "स्थिति (राशिचक्र)" : "Position (sidereal)"}</th><th>${lang === "hi" ? "परिमाण" : "Mag"}</th></tr></thead><tbody>`
+    + fstars.stars.map((s) => `<tr><td>${esc(s.label)}</td><td>${posStr(s.abs)}</td><td>${s.mag.toFixed(2)}</td></tr>`).join("") + "</tbody></table></div></details>";
+  // Life map
+  const map = lifeMap(engine, chart, lastAdv);
+  const span = map.endJd - map.birthJd;
+  $("lifeMapBlock").innerHTML = map.lanes.map((lane) => `
+    <div class="life-lane"><span class="life-lane-label">${esc(lane.label)}</span>
+      <div class="life-track">${lane.periods.map((p) => {
+        const left = ((p.startJd - map.birthJd) / span) * 100, width = Math.max(0.4, ((p.endJd - p.startJd) / span) * 100);
+        return `<span class="life-seg" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%" title="${esc(p.label)}: ${fmtJdLocal(p.startJd, false)} → ${fmtJdLocal(p.endJd, false)}">${width > 5 ? esc(p.label) : ""}</span>`;
+      }).join("")}</div>
+    </div>`).join("");
+  $("lifeBandsTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "बैंड" : "Band"}</th><th>${lang === "hi" ? "एक साथ बदलने वाली पद्धतियाँ" : "Systems changing together"}</th></tr></thead><tbody>`
+    + (map.bands.length ? map.bands.map((b) => `<tr><td>${fmtJdLocal(b.fromJd, false)}${b.toJd > b.fromJd ? ` → ${fmtJdLocal(b.toJd, false)}` : ""}</td><td>${b.members.map((m) => `${esc(m.system)} → ${esc(m.label)} (${fmtJdLocal(m.jd, false)})`).join("; ")}</td></tr>`).join("")
+      : `<tr><td colspan="2">${lang === "hi" ? "घोषित 183-दिन खिड़की में कोई बैंड नहीं।" : "No bands within the declared 183-day window."}</td></tr>`) + "</tbody>";
+  // Declinations
+  const decl = declinations(engine, chart);
+  const obl = decl.find((d) => d.name === "__obliquity");
+  const fmtDec = (d) => `${d >= 0 ? "+" : "−"}${fmtDMS(Math.abs(d))} ${d >= 0 ? "N" : "S"}`;
+  $("declTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "ग्रह" : "Graha"}</th><th>${lang === "hi" ? "क्रांति" : "Declination"}</th><th>${lang === "hi" ? "सीमा-बाहर?" : "Out of bounds?"}</th></tr></thead><tbody>`
+    + decl.filter((d) => d.name !== "__obliquity").map((d) => `<tr><td>${planetName(d.name)}</td><td>${fmtDec(d.declination)}</td><td>${d.outOfBounds ? (lang === "hi" ? "हाँ" : "Yes") : "—"}</td></tr>`).join("")
+    + `</tbody><caption class="note-text">${lang === "hi" ? "इस तिथि की तिर्यकता" : "Obliquity of the date"}: ${fmtDMS(obl.declination)}</caption>`;
+  // Lifetime Sade Sati
+  const ss = sadeSatiLifetime(engine, chart);
+  const ssName = (k) => lang === "hi" ? k.replace("Sade Sati · phase 1", "साढ़े साती · चरण 1").replace("Sade Sati · phase 2 (peak)", "साढ़े साती · चरण 2 (चरम)").replace("Sade Sati · phase 3", "साढ़े साती · चरण 3").replace("Kantaka Shani (4th from Moon)", "कंटक शनि (चंद्र से चतुर्थ)").replace("Ashtama Shani (8th from Moon)", "अष्टम शनि (चंद्र से अष्टम)") : k;
+  $("sadeLifeTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "खिड़की" : "Window"}</th><th>${lang === "hi" ? "से" : "From"}</th><th>${lang === "hi" ? "तक" : "To"}</th></tr></thead><tbody>`
+    + ss.map((w) => `<tr><td>${esc(ssName(w.kind))}</td><td>${fmtJdLocal(w.fromJd, false)}</td><td>${fmtJdLocal(w.toJd, false)}</td></tr>`).join("") + "</tbody>";
+  // Controls' defaults
+  const nowY = new Date().getFullYear();
+  if (!$("calYear").value) $("calYear").value = nowY;
+  renderSkyCalendar();
+  const ageYears = Math.max(0, Math.floor(((Date.now() / 86400000 + 2440587.5) - chart.jdUt) / 365.25));
+  if (!$("masaYear").value) $("masaYear").value = ageYears;
+  renderMasa();
+  if (!$("ephYear").value) $("ephYear").value = nowY;
+}
+
+function renderSkyCalendar() {
+  if (!lastEngineRef) return;
+  const year = Math.min(2100, Math.max(1900, Number($("calYear").value || new Date().getFullYear())));
+  const cal = skyCalendar(lastEngineRef, year);
+  $("stationsTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "तिथि व समय (UT)" : "Date &amp; time (UT)"}</th><th>${lang === "hi" ? "ग्रह" : "Graha"}</th><th>${lang === "hi" ? "मुड़ता है" : "Turns"}</th></tr></thead><tbody>`
+    + (cal.stations.length ? cal.stations.map((s) => `<tr><td>${fmtJdLocal(s.jd - lastInput.tzOffsetMinutes / 1440)}</td><td>${planetName(s.planet)}</td><td>${s.toRetrograde ? (lang === "hi" ? "वक्री" : "Retrograde") : (lang === "hi" ? "मार्गी" : "Direct")}</td></tr>`).join("") : `<tr><td colspan="3">—</td></tr>`) + "</tbody>";
+  $("combustionTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "ग्रह" : "Graha"}</th><th>${lang === "hi" ? "से" : "From"}</th><th>${lang === "hi" ? "तक" : "To"}</th></tr></thead><tbody>`
+    + (cal.combustion.length ? cal.combustion.map((w) => `<tr><td>${planetName(w.planet)}</td><td>${fmtJdLocal(w.fromJd, false)}</td><td>${fmtJdLocal(w.toJd, false)}</td></tr>`).join("") : `<tr><td colspan="3">—</td></tr>`) + "</tbody>";
+  $("yuddhaTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "युग्म" : "Pair"}</th><th>${lang === "hi" ? "से" : "From"}</th><th>${lang === "hi" ? "तक" : "To"}</th><th>${lang === "hi" ? "न्यूनतम दूरी" : "Closest"}</th><th>${lang === "hi" ? "विजेता (उत्तर नियम)" : "Winner (northern rule)"}</th></tr></thead><tbody>`
+    + (cal.yuddha.length ? cal.yuddha.map((w) => `<tr><td>${planetName(w.a)} × ${planetName(w.b)}</td><td>${fmtJdLocal(w.fromJd, false)}</td><td>${fmtJdLocal(w.toJd, false)}</td><td>${w.min.toFixed(2)}° (${fmtJdLocal(w.minJd, false)})</td><td>${planetName(w.winner)}</td></tr>`).join("") : `<tr><td colspan="5">${lang === "hi" ? "इस वर्ष कोई युद्ध खिड़की नहीं।" : "No yuddha window this year."}</td></tr>`) + "</tbody>";
+}
+
+let lastMasa = null;
+function renderMasa() {
+  if (!lastChart || !lastEngineRef || !lastInput) return;
+  const C = Math.min(100, Math.max(0, Number($("masaYear").value || 0)));
+  lastMasa = masaPravesha(lastEngineRef, lastInput, lastChart, C);
+  $("masaTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "महीना" : "Month"}</th><th>${lang === "hi" ? "शुरू (स्थानीय)" : "Starts (local)"}</th><th>${lang === "hi" ? "मास लग्न" : "Monthly Lagna"}</th><th>${lang === "hi" ? "मुंथा" : "Muntha"}</th><th>${lang === "hi" ? "मासेश (मुंथा-स्वामी)" : "Masesha (Muntha lord)"}</th></tr></thead><tbody>`
+    + lastMasa.map((m) => `<tr><td>${m.month}</td><td>${fmtJdLocal(m.jd)}</td><td>${posStr(m.chart.lagna.abs)}</td><td>${signName(m.munthaSign)}</td><td>${planetName(m.munthaLord)}</td></tr>`).join("") + "</tbody>";
+  const sel = $("masaMonth");
+  const prev = sel.value;
+  sel.innerHTML = lastMasa.map((m) => `<option value="${m.month}">${lang === "hi" ? "महीना" : "Month"} ${m.month} — ${fmtJdLocal(m.jd, false)}</option>`).join("");
+  sel.value = prev && lastMasa.some((m) => String(m.month) === prev) ? prev : "1";
+  renderMasaChart();
+}
+function renderMasaChart() {
+  if (!lastMasa) return;
+  const m = lastMasa.find((x) => String(x.month) === ($("masaMonth").value || "1")) || lastMasa[0];
+  $("masaChartHolder").innerHTML = renderChartSvg(state.style, occupantsFor(m.chart, "D1"));
+  $("masaGrahaTable").innerHTML = `<thead><tr><th>${lang === "hi" ? "ग्रह" : "Graha"}</th><th>${lang === "hi" ? "स्थिति" : "Position"}</th></tr></thead><tbody>`
+    + m.chart.grahas.map((g) => `<tr><td>${planetName(g.name)}${g.retrograde ? " (R)" : ""}</td><td>${posStr(g.abs)}</td></tr>`).join("") + "</tbody>";
+}
+$("trigSpan")?.addEventListener("change", () => renderTriggers());
+$("calBtn")?.addEventListener("click", () => renderSkyCalendar());
+$("masaBtn")?.addEventListener("click", () => renderMasa());
+$("masaMonth")?.addEventListener("change", () => renderMasaChart());
+$("ephBtn")?.addEventListener("click", () => {
+  if (!lastEngineRef) return;
+  const year = Math.min(2100, Math.max(1900, Number($("ephYear").value || new Date().getFullYear())));
+  const csv = ephemerisCsv(lastEngineRef, year, $("ephAyanamsa").value);
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = `kundlived-ephemeris-${year}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+});
+
 // Stage F: Varshaphal panel for a chosen completed-years value.
 function renderVarshaphal() {
   if (!lastChart || !lastEngineRef) return;
@@ -1354,6 +1693,20 @@ function restoreActiveProfile() {
       loadProfileIntoForm(id);
     }
   });
+  // Item 12: Delete stays obvious in the profile card itself — it deletes
+  // the profile currently chosen in the card's switcher, through the same
+  // store path as the form's Delete button.
+  $("profileCardDeleteBtn")?.addEventListener("click", () => {
+    const id = $("profileSwitch")?.value || getActiveId(profileStore);
+    if (!id) return;
+    const p = loadProfiles(profileStore).find((x) => x.id === id);
+    deleteProfile(profileStore, id);
+    if (formProfileId === id) formProfileId = null;
+    paintProfileSelects();
+    profileSay(`Profile deleted from this device: ${p ? p.name : id}`, `प्रोफ़ाइल इस डिवाइस से हटाई गई: ${p ? p.name : id}`);
+    const rest = loadProfiles(profileStore);
+    if (!getActiveId(profileStore) && rest.length) loadProfileIntoForm(rest[rest.length - 1].id);
+  });
   const fillPartner = (prefix, p) => {
     $(`${prefix}-date`).value = p.date;
     $(`${prefix}-time`).value = p.time;
@@ -1443,7 +1796,7 @@ function fillRail(chart) {
 
 function renderAll(chart) {
   if (currentView !== "calculator") setView("calculator", { scroll: false });
-  setResultTab("core");
+  setResultTab("overview");
   $("result").hidden = false;
   $("result").classList.add("on"); // v3 CSS shows the section via .on
   const meta = lastMeta;
@@ -1486,8 +1839,11 @@ function renderAll(chart) {
   renderRemedies(lastAdv);
   renderBaby(chart);
   renderSensitivity(lastEngineRef, lastInput);
+  renderSensPreview();
+  syncConventionControls();
   renderKP(lastKp);
   buildCompareForm(chart);
+  renderPhaseA(chart);
   if (pendingResultScroll) $("result").scrollIntoView({ behavior: "smooth", block: "start" });
   pendingResultScroll = true;
 }
@@ -1541,6 +1897,27 @@ async function cloudCrossCheck(input) {
 // SAV bindus overlay toggle
 $("savOn").addEventListener("click", () => { state.showSav = true; $("savOn").setAttribute("aria-pressed", "true"); $("savOff").setAttribute("aria-pressed", "false"); renderMainChart(); });
 $("savOff").addEventListener("click", () => { state.showSav = false; $("savOff").setAttribute("aria-pressed", "true"); $("savOn").setAttribute("aria-pressed", "false"); renderMainChart(); });
+// Item 15: live transit overlay toggle.
+$("transitOn")?.addEventListener("click", () => { state.showTransits = true; $("transitOn").setAttribute("aria-pressed", "true"); $("transitOff").setAttribute("aria-pressed", "false"); renderMainChart(); });
+$("transitOff")?.addEventListener("click", () => { state.showTransits = false; $("transitOff").setAttribute("aria-pressed", "true"); $("transitOn").setAttribute("aria-pressed", "false"); renderMainChart(); });
+// Item 14: convention switcher in the chart toolbar — one state, two
+// controls. Changing either the toolbar select or the form control
+// recalculates and re-renders everything (chart, tables, receipt) in place.
+function syncConventionControls() {
+  const tb = $("tbAyanamsa"); if (tb) tb.value = $("ayanamsaSelect").value;
+  const tn = $("tbNode"); if (tn) tn.value = state.node;
+  document.querySelectorAll("[data-node]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.node === state.node)));
+}
+$("tbAyanamsa")?.addEventListener("change", () => {
+  $("ayanamsaSelect").value = $("tbAyanamsa").value;
+  $("ayanamsaSelect").dispatchEvent(new Event("change"));
+  if (lastInput) computeFromForm();
+});
+$("tbNode")?.addEventListener("change", () => {
+  state.node = $("tbNode").value;
+  syncConventionControls();
+  if (lastInput) computeFromForm();
+});
 
 // Segmented controls
 document.querySelectorAll("[data-div]").forEach((b) => b.addEventListener("click", () => {
@@ -1556,6 +1933,7 @@ document.querySelectorAll("[data-style]").forEach((b) => b.addEventListener("cli
 document.querySelectorAll("[data-node]").forEach((b) => b.addEventListener("click", () => {
   state.node = b.dataset.node;
   document.querySelectorAll("[data-node]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  syncConventionControls();
   if (lastInput) computeFromForm();
 }));
 $("kundliForm").addEventListener("submit", (e) => { e.preventDefault(); computeFromForm(); });
@@ -2058,7 +2436,7 @@ $("langToggle").addEventListener("click", () => { lang = lang === "hi" ? "en" : 
 function renderSampleFallback() {
   // v3 reference dataset (29 May 1996, 16:59 IST, Hisar), labelled as sample.
   if (currentView !== "calculator") setView("calculator", { scroll: false });
-  setResultTab("core");
+  setResultTab("overview");
   $("result").hidden = false;
   $("result").classList.add("on");
   $("sourceBadge").textContent = "Sample data";
@@ -2131,7 +2509,7 @@ document.querySelectorAll("[data-view]").forEach((a) => {
 // links carry data-goto="view:elementId" (or view:sec-* for Method
 // accordion sections); plain links (guides, GitHub) behave normally.
 {
-  const btn = $("toolsBtn"), menu = $("toolsMenu");
+  const btn = $("exportBtn"), menu = $("exportMenu");
   if (btn && menu) {
     const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
     btn.addEventListener("click", (e) => {
@@ -2171,27 +2549,36 @@ window.addEventListener("hashchange", () => {
 // Groups of sections inside #result shown one at a time; everything
 // stays in the DOM (.result-tab-hidden only). Print CSS force-shows
 // every group so the PDF/print folio still contains the full report.
+// Item 11 (Astronomical Folio): four result tabs. Mapping of the old six
+// groups — overview = old core; dasha = dasha pack + varshaphal + the
+// Phase A time/transit engines (old "sky"); yogas = old vargas (advanced:
+// vargas, strengths, yogas) + old dosha group + the classical system packs
+// (midpoints, life weather, deep, jaimini); audit = sensitivity + compare
+// (the transparency strip and Chart Receipt stay pinned in overview).
+// "kp" and "more" remain as lens-only groups (Tradition Lens, below).
 const RTAB_GROUPS = {
-  core: () => [document.querySelector("#result .panchang-strip"), $("plainSection"), document.querySelector("#result .workspace-grid"), $("planetCardsSection")],
-  vargas: () => [$("advancedSection")],
-  dosha: () => [$("doshaSection"), $("sadesatiSection"), $("remediesSection"), $("babySection")],
+  overview: () => [document.querySelector("#result .panchang-strip"), $("plainSection"), document.querySelector("#result .workspace-grid"), $("planetCardsSection")],
+  dasha: () => [$("dashaPackSection"), $("varshaphalSection"), $("phaseASection")],
+  yogas: () => [$("advancedSection"), $("doshaSection"), $("sadesatiSection"), $("remediesSection"), $("babySection"), $("midpointsSection"), $("lifeWeatherSection"), $("deepSection"), $("jaiminiSection")],
+  audit: () => [$("sensitivitySection"), $("compareSection")],
   kp: () => [$("sensitivitySection"), $("kpSection"), $("compareSection")],
-  more: () => [...document.querySelectorAll("#result .sys-sec")],
+  more: () => [$("bnnSection"), $("lalkitabSection")],
 };
-let currentRTab = "core";
+let currentRTab = "overview";
 // System switcher (wireframe): within the "more" group, sections carry
 // a data-system tag; the switcher filters them so systems never mix.
 let sysFilter = null; // null | "classical" | "bnn" | "lalkitab"
 function setResultTab(name) {
   if (!RTAB_GROUPS[name]) return;
   currentRTab = name;
-  for (const [key, get] of Object.entries(RTAB_GROUPS)) {
+  // An element may sit in two groups (sensitivity/compare are in both
+  // "audit" and the lens-only "kp" group) — decide visibility once.
+  const visible = new Set(RTAB_GROUPS[name]());
+  for (const get of Object.values(RTAB_GROUPS)) {
     for (const el of get()) {
       if (!el) continue;
-      let hide = key !== name;
-      if (!hide && key === "more" && sysFilter) {
-        hide = el.dataset.system !== sysFilter;
-      }
+      let hide = !visible.has(el);
+      if (!hide && name === "more" && sysFilter) hide = el.dataset.system !== sysFilter;
       el.classList.toggle("result-tab-hidden", hide);
     }
   }
@@ -2201,25 +2588,22 @@ function setResultTab(name) {
     b.setAttribute("aria-selected", String(on));
   });
 }
+// Item 11.3: ONE "Tradition Lens" dropdown (the old 4-pill switcher is
+// gone; the select that mobile already used is now the only control).
 function applySystem(sys) {
-  document.querySelectorAll("[data-system-pill]").forEach((b) => {
-    const on = b.dataset.systemPill === sys;
-    b.classList.toggle("active", on);
-    b.setAttribute("aria-selected", String(on));
-  });
+  const sel = $("systemSelect");
+  if (sel && sel.value !== sys) sel.value = sys;
   $("lkBanner").hidden = sys !== "lalkitab";
   if (sys === "kp") { sysFilter = null; setResultTab("kp"); }
   else if (sys === "bnn") { sysFilter = "bnn"; setResultTab("more"); }
   else if (sys === "lalkitab") { sysFilter = "lalkitab"; setResultTab("more"); }
-  else { sysFilter = "classical"; setResultTab(currentRTab === "more" ? "more" : "core"); }
+  else { sysFilter = null; setResultTab(["overview", "dasha", "yogas", "audit"].includes(currentRTab) ? currentRTab : "overview"); }
 }
-document.querySelectorAll("[data-system-pill]").forEach((b) => {
-  b.addEventListener("click", () => applySystem(b.dataset.systemPill));
-});
+$("systemSelect")?.addEventListener("change", () => applySystem($("systemSelect").value));
 document.querySelectorAll("[data-rtab]").forEach((b) => {
   b.addEventListener("click", () => setResultTab(b.dataset.rtab));
 });
-setResultTab("core");
+setResultTab("overview");
 // Fresh loads without a deep link start at the top: the browser's
 // scroll restoration otherwise reopens the page mid-scroll and slides
 // the first heading under the sticky header. Deep links (#sec-*,
@@ -2364,36 +2748,13 @@ window.addEventListener("hashchange", handleSecHash);
 accFilter();
 handleSecHash();
 
-// ---------- mobile polish (Addition 4) ----------
-// ≤62rem: the sticky header holds only logo + language toggle +
-// hamburger; the nav becomes a slide-down drawer; the profile pill
-// moves into the page flow (first child of <main>) so it scrolls
-// away. Desktop keeps the header exactly as it was.
+// ---------- mobile polish ----------
+// Item 11: the hamburger drawer is REMOVED — on small screens the five
+// modules live in the fixed bottom dock (#mobileDock), and the profile
+// card (#profilePill) is permanently in the result flow, never in the
+// header. What remains here is the summary-rail placement rule.
 {
-  const menuBtn = $("menuBtn"), viewNav = $("viewNav");
-  const closeDrawer = () => { viewNav?.classList.remove("drawer-open"); menuBtn?.setAttribute("aria-expanded", "false"); };
-  menuBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const open = viewNav.classList.toggle("drawer-open");
-    menuBtn.setAttribute("aria-expanded", String(open));
-  });
-  document.querySelectorAll("[data-view]").forEach((a) => a.addEventListener("click", closeDrawer));
-  document.addEventListener("click", (e) => {
-    if (viewNav?.classList.contains("drawer-open") && !e.target.closest(".site-header")) closeDrawer();
-  });
-  const paintMenuLabel = () => menuBtn?.setAttribute("aria-label", lang === "hi" ? "मेनू" : "Menu");
-  $("langToggle")?.addEventListener("click", paintMenuLabel);
-  paintMenuLabel();
-
   const mqMobile = typeof matchMedia !== "undefined" ? matchMedia("(max-width: 62rem)") : null;
-  const placePill = () => {
-    const pill = $("profilePill");
-    if (!pill || !mqMobile) return;
-    if (mqMobile.matches) { const main = document.querySelector("main"); if (main && pill.parentElement !== main) main.prepend(pill); }
-    else { const header = document.querySelector(".site-header"); if (header && pill.parentElement !== header) header.append(pill); }
-  };
-  mqMobile?.addEventListener?.("change", placePill);
-  placePill();
 
   // Phase L: on phones/tablets the summary rail sits below the chart
   // block, so the plain-language reading keeps the first viewport
@@ -2412,9 +2773,4 @@ handleSecHash();
   };
   mqMobile?.addEventListener?.("change", placeRail);
   placeRail();
-
-  const sysSel = $("systemSelect");
-  sysSel?.addEventListener("change", () => applySystem(sysSel.value));
-  document.querySelectorAll("[data-system-pill]").forEach((b) =>
-    b.addEventListener("click", () => { if (sysSel) sysSel.value = b.dataset.systemPill; }));
 }

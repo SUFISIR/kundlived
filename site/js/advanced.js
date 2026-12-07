@@ -1190,6 +1190,7 @@ export function computeAdvanced(engine, chart) {
     arudhas,
     ishta: ishtaPhala(positions),
     combust: combustPlanets(chart),
+    benefics,
     yogas: yogaScan(positions, benefics),
     ashtottari: ashtottari(engine, chart, positions),
     narayana: narayana(engine, chart, positions),

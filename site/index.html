@@ -90,16 +90,27 @@
         <a href="#daily" class="view-tab" role="tab" aria-selected="false" data-view="daily" data-i18n="navDaily">Daily &amp; Muhurta</a>
         <a href="#matching" class="view-tab" role="tab" aria-selected="false" data-view="matching" data-i18n="navMatching">Compatibility</a>
         <a href="#astro" class="view-tab" role="tab" aria-selected="false" data-view="astro" data-i18n="navAstro">Astrocartography</a>
-        <a href="#method" class="view-tab" role="tab" aria-selected="false" data-view="method" data-i18n="navMethod">More / Guides</a>
-        <button type="button" class="btn-ghost theme-toggle" id="themeToggle" aria-label="Colour theme: Auto, Light or Dark">Theme: Auto</button>
+        <a href="#method" class="view-tab" role="tab" aria-selected="false" data-view="method" data-i18n="navMethod">Method &amp; Guides</a>
       </nav>
-      <div class="tools-wrap">
-        <button type="button" class="btn-ghost tools-btn" id="toolsBtn" aria-haspopup="true" aria-expanded="false" aria-controls="toolsMenu">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          <span data-i18n="toolsBtn">All tools</span>
-        </button>
-        <div class="tools-menu" id="toolsMenu" hidden>
-          <div class="tools-group">
+      <div class="header-right">
+        <button type="button" class="btn-ghost lang-toggle" id="langToggle" aria-label="Switch language">हिंदी</button>
+        <div class="export-wrap">
+          <button type="button" class="btn-ghost export-btn" id="exportBtn" aria-haspopup="true" aria-expanded="false" aria-controls="exportMenu"><span data-i18n="exportBtn">Export</span> ▾</button>
+          <div class="export-menu" id="exportMenu" hidden>
+            <button class="btn-outline" type="button" id="copySummaryBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copyBtnLabel">Copy Data</span>
+            </button>
+            <button class="btn-outline" type="button" id="shareLinkBtn">
+              <span id="shareBtnLabel">Share Link</span>
+            </button>
+            <button class="btn-outline btn-gold-outline" type="button" id="printBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span data-i18n="bPrint">Print / Save PDF</span>
+            </button>
+            <button type="button" class="btn-ghost theme-toggle" id="themeToggle" aria-label="Colour theme: Auto, Light or Dark">Theme: Auto</button>
+            <hr class="menu-sep">
+<div class="tools-group">
             <h3 data-i18n="grpKundli">Kundli</h3>
             <a href="#top" data-goto="calculator:top" data-i18n="menuCalc">Kundli Calculator</a>
             <a href="#matching" data-goto="matching:matching" data-i18n="menuMatching">Matching (Gun Milan)</a>
@@ -131,15 +142,8 @@
             <a href="#method" data-goto="method:numerologyGuide" data-i18n="menuNumerology">Numerology</a>
             <a href="#method" data-goto="method:sec-licences" data-i18n="menuLicences">Licences &amp; source</a>
           </div>
+          </div>
         </div>
-      </div>
-      <button type="button" class="btn-ghost lang-toggle" id="langToggle" aria-label="Switch language">हिंदी</button>
-      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="viewNav">☰</button>
-      <div class="profile-pill" id="profilePill" hidden>
-        <span class="profile-dot" aria-hidden="true"></span>
-        <span id="profilePillText">—</span>
-        <select id="profileSwitch" class="profile-switch" aria-label="Switch saved profile"></select>
-        <button type="button" class="btn-ghost profile-change" id="profileChangeBtn" data-i18n="bChange">Change</button>
       </div>
     </header>
 
@@ -294,25 +298,32 @@
           <span id="auditNote" class="note-text"></span>
         </div>
 
+        <!-- PROFILE CARD (item 11.2): the birth-profile bar lives here,
+             in the page flow under the header — never in the sticky
+             header. Library switch + Edit Birth Data + Delete stay
+             obvious; the Tradition Lens (11.3) lives in this card too. -->
+        <div class="profile-card" id="profilePill" hidden>
+          <span class="profile-dot" aria-hidden="true"></span>
+          <span id="profilePillText">—</span>
+          <select id="profileSwitch" class="profile-switch" aria-label="Switch saved profile"></select>
+          <button type="button" class="btn-ghost profile-change" id="profileChangeBtn" data-i18n="bChange">Edit Birth Data</button>
+          <button type="button" class="btn-ghost profile-delete" id="profileCardDeleteBtn" data-i18n="profDelete">Delete</button>
+          <label class="lens-wrap"><span data-i18n="sysLabel">Tradition Lens:</span>
+            <select id="systemSelect" aria-label="Tradition Lens">
+              <option value="classical" data-i18n="sysClassical">Classical (BPHS)</option>
+              <option value="kp" data-i18n="sysKp">KP &amp; Cuspal Interlinks</option>
+              <option value="bnn" data-i18n="sysBnn">Bhrigu Nandi Nadi</option>
+              <option value="lalkitab" data-i18n="sysLalKitab">Lal Kitab</option>
+            </select>
+          </label>
+        </div>
+
         <!-- FOLIO HEADER -->
         <div class="folio-head">
           <div>
             <p class="folio-kicker">Janma Patrika · Sidereal Natal Folio</p>
             <h2 id="folioTitle">Birth Chart</h2>
             <p class="folio-meta" id="folioMeta">—</p>
-          </div>
-          <div class="folio-actions no-print">
-            <button class="btn-outline" type="button" id="copySummaryBtn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span id="copyBtnLabel">Copy Data</span>
-            </button>
-            <button class="btn-outline" type="button" id="shareLinkBtn">
-              <span id="shareBtnLabel">Share Link</span>
-            </button>
-            <button class="btn-outline btn-gold-outline" type="button" id="printBtn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-              <span data-i18n="bPrint">Print / Save PDF</span>
-            </button>
           </div>
         </div>
 
@@ -337,30 +348,14 @@
           </dl>
         </aside>
 
-        <!-- SYSTEM SWITCHER (wireframe Zone A) -->
-        <label class="system-select-wrap no-print"><span data-i18n="sysLabel">System:</span>
-          <select id="systemSelect" aria-label="Astrology system">
-            <option value="classical" data-i18n="sysClassical">Classical (BPHS)</option>
-            <option value="kp" data-i18n="sysKp">KP &amp; Cuspal Interlinks</option>
-            <option value="bnn" data-i18n="sysBnn">Bhrigu Nandi Nadi</option>
-            <option value="lalkitab" data-i18n="sysLalKitab">Lal Kitab</option>
-          </select>
-        </label>
-        <div class="system-switcher no-print" role="tablist" aria-label="Astrology system">
-          <button type="button" role="tab" data-system-pill="classical" data-i18n="sysClassical" aria-selected="true" class="active">Classical (BPHS)</button>
-          <button type="button" role="tab" data-system-pill="kp" data-i18n="sysKp" aria-selected="false">KP &amp; Cuspal Interlinks</button>
-          <button type="button" role="tab" data-system-pill="bnn" data-i18n="sysBnn" aria-selected="false">Bhrigu Nandi Nadi</button>
-          <button type="button" role="tab" data-system-pill="lalkitab" data-i18n="sysLalKitab" aria-selected="false">Lal Kitab</button>
-        </div>
         <div class="system-banner" id="lkBanner" hidden>Lal Kitab is a 20th-century system (1939–1952, Pt. Roop Chand Joshi) — not classical BPHS. Its section below follows the 1952 (Urdu) edition rules and is kept fully separate from the classical results.</div>
 
         <!-- RESULT SUB-TABS (tabbed UI upgrade) -->
         <div class="result-tabs no-print" role="tablist" aria-label="Result sections">
-          <button type="button" role="tab" data-rtab="core" aria-selected="true" class="active" data-i18n="rtabCore">Core Chart</button>
-          <button type="button" role="tab" data-rtab="vargas" aria-selected="false" data-i18n="rtabVargas">Vargas &amp; Strengths</button>
-          <button type="button" role="tab" data-rtab="dosha" aria-selected="false" data-i18n="rtabDosha">Dosha &amp; Guidance</button>
-          <button type="button" role="tab" data-rtab="kp" aria-selected="false" data-i18n="rtabKp">KP &amp; Tools</button>
-          <button type="button" role="tab" data-rtab="more" aria-selected="false" data-i18n="rtabMore">More Systems</button>
+          <button type="button" role="tab" data-rtab="overview" aria-selected="true" class="active" data-i18n="rtabOverview">Overview &amp; Chart</button>
+          <button type="button" role="tab" data-rtab="dasha" aria-selected="false" data-i18n="rtabDasha">Dasha Timeline</button>
+          <button type="button" role="tab" data-rtab="yogas" aria-selected="false" data-i18n="rtabYogas">Yogas &amp; Strengths</button>
+          <button type="button" role="tab" data-rtab="audit" aria-selected="false" data-i18n="rtabAudit">Method &amp; Audit</button>
         </div>
 
         <!-- PANCHANG & KEY ATTRIBUTES STRIP -->
@@ -432,7 +427,44 @@
               </div>
             </div>
 
+            <div class="toolbar toolbar-bottom">
+              <span class="setting-label">Ayanamsa:</span>
+              <select id="tbAyanamsa" class="toolbar-select" aria-label="Ayanamsa (chart toolbar)">
+                <option value="lahiri">Lahiri</option>
+                <option value="raman">Raman</option>
+                <option value="kp">KP</option>
+                <option value="truechitra">True Chitra</option>
+              </select>
+              <span class="setting-label">Nodes:</span>
+              <select id="tbNode" class="toolbar-select" aria-label="Node mode (chart toolbar)">
+                <option value="mean">Mean</option>
+                <option value="true">True</option>
+              </select>
+              <span class="setting-label">Live Transits:</span>
+              <div class="seg seg-sm" role="group" aria-label="Live transit overlay on the natal chart">
+                <button type="button" id="transitOff" aria-pressed="true">Off</button>
+                <button type="button" id="transitOn" aria-pressed="false">Show</button>
+              </div>
+            </div>
+
             <div class="chart-frame" id="chartHolder"></div>
+            <p class="transit-badges" id="transitBadges" hidden></p>
+            <div class="planet-detail" id="planetDetail" hidden></div>
+            <p class="print-only" id="printModeLine"></p>
+
+            <!-- Birth-time sensitivity slider (item 11.5): live preview
+                 beside the chart; the full table is in Method & Audit. -->
+            <div class="sens-slider-box no-print">
+              <div class="sens-head"><span class="setting-label">Birth-Time Sensitivity (±30 min)</span><strong id="ovSensOffset">0 min</strong></div>
+              <input type="range" id="ovSensSlider" min="-30" max="30" step="1" value="0" aria-label="Birth time offset in minutes, minus 30 to plus 30">
+              <div class="sens-reads">
+                <span>Lagna: <strong id="ovSensLagna">—</strong></span>
+                <span>Moon: <strong id="ovSensMoon">—</strong></span>
+              </div>
+              <p class="sens-warn" id="ovSensWarn"></p>
+              <p class="note-text" id="ovSensState">Showing the entered birth time.</p>
+              <button type="button" class="btn-outline" id="ovSensApply" disabled>Apply this time</button>
+            </div>
 
             <div class="chart-legend">
               <span><i class="swatch-asc"></i> Ascendant (Lagna)</span>
@@ -684,6 +716,17 @@
               <p>Ruling Planets: sign, star (nakshatra) and sub lords of the Ascendant and Moon at the moment this page generated the chart, plus the weekday lord — the classical KP ruling-planet set for a judgement moment. Significators: A = planets in the star of the bhava's occupants; B = the occupants themselves (cusp-arc occupancy on Placidus cusps); C = planets in the star of the bhava lord; D = the bhava lord. Sub-sub lord: the Vimshottari-proportional subdivision applied a third time (nakshatra → sub → sub-sub), each level starting from the previous level's lord. Interlinks group the cusps by shared sub-sub lord — the Khullar cuspal-interlink map, shown as data.</p>
             </details>
           </div>
+          <div class="panel">
+            <h3 data-i18n="hKp249">KP 249 Sub-Lord Table — applied to this chart</h3>
+            <p class="note-text" data-i18n="kp249Note">The classical KP reference table has exactly 249 sub divisions of the zodiac: each nakshatra is split into 9 subs in Vimshottari proportion, and a sub is split again where a sign boundary cuts through it. The two tables below read this chart's Placidus cusps and grahas (KP ayanamsa) against that 249 table — Sign Lord, Star Lord and Sub Lord for each point. It complements the significators and interlinks above; the sub lords shown are the same values the KP tables at the top of this section report (cross-checked in our test suite).</p>
+            <h4 data-i18n="hKp249Cusps">House cusps (Placidus, KP ayanamsa)</h4>
+            <div class="table-scroll"><table class="kv-table" id="kp249CuspTable"></table></div>
+            <h4 data-i18n="hKp249Grahas">Grahas (KP ayanamsa)</h4>
+            <div class="table-scroll"><table class="kv-table" id="kp249GrahaTable"></table></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Construction (deterministic, integer arc-seconds — no rounding drift): nakshatra span 48000″; each sub's width = its lord's Vimshottari years × 400″ (Ketu 2800″, Venus 8000″, Sun 2400″, Moon 4000″, Mars 2800″, Rahu 7200″, Jupiter 6400″, Saturn 7600″, Mercury 6800″), subs running in Vimshottari order from the nakshatra's own lord. Splitting at 30° sign boundaries adds 6 rows to the 243 unsplit subs: in Mrigashira, Chitra and Dhanishta a sub edge lands exactly on the boundary, so those three add none. 243 + 6 = 249 rows, contiguous, spanning exactly 360° — asserted in tests/verify-kp249.mjs, together with full agreement against this module's own star/sub computation for all 12 cusps and 9 grahas of the golden chart and a 0.01° sweep of the whole circle. Provenance: the classical KP 249 sub table (Krishnamurti Paddhati); the same table family as PyJHora's prasna_kp_249_dict, against which the KP module above was verified.</p>
+            </details>
+          </div>
         </div>
 
         <div class="section-block" id="compareSection">
@@ -692,6 +735,128 @@
             <p class="note-text">Got different degrees from another kundli software? Enter the sign-degrees it shows for the same birth details, and KundliVed will show the difference against this chart and the likely reason (ayanamsa variant, mean/true node, or lagna method).</p>
             <form id="compareForm" class="mini-form"></form>
             <div id="compareResult"></div>
+          </div>
+        </div>
+
+        <!-- PHASE A (Mega Round 2) — unique-data engines -->
+        <div class="section-block" id="phaseASection">
+          <h2 data-i18n="skyTitle">Deep Sky — Data Only KundliVed Computes</h2>
+
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="hTriggers">Gochar Trigger Dates — exact crossings of your natal points</h3></div>
+            <p class="note-text" data-i18n="trigNote">The exact date and time each transiting graha reaches the exact degree of each of your natal points — including all three passes when a graha retrogrades over the same point. Other sites give sign changes, accurate to a day or two; these are degree-exact, root-found on the same ephemeris as your chart.</p>
+            <label class="field"><span class="field-label" data-i18n="fTrigSpan">Span (starts one year back)</span>
+              <select id="trigSpan">
+                <option value="3" data-i18n="trigSpan3">Next 3 years</option>
+                <option value="5" selected data-i18n="trigSpan5">Next 5 years</option>
+                <option value="10" data-i18n="trigSpan10">Next 10 years</option>
+              </select></label>
+            <div id="triggerBlocks"></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Method: for each transiting graha, the sidereal longitude (Lahiri, same flags as the birth chart; Rahu–Ketu follow your chart's node setting) is scanned at a body-dependent step and every sign change of (longitude − natal longitude) is bisected to the exact crossing moment. A retrograde graha can cross the same point three times; all passes are listed, marked R where the graha was retrograde at the crossing. Verified against an independent pyswisseph scan-and-bisect implementation in our test battery (sample crossings agree to under half an hour over 2026–2031, including a Jupiter triple-pass over the test chart's Moon). Pure astronomy — what a crossing means is read in the Gochar tradition (Phaladeepika), counted from the Moon sign.</p>
+            </details>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="hEclipseHits">Eclipse Hits on Your Chart — your whole lifetime</h3></div>
+            <p class="note-text" data-i18n="eclNote">Every solar and lunar eclipse from your birth to age 90 that falls within 3° of one of your natal points (the orb is our declared convention, printed here — the exact orb of each hit is shown). Dates, types and Saros numbers are verified row-for-row against NASA's Five Millennium Canons in our test battery.</p>
+            <div class="table-scroll"><table class="kv-table" id="eclipseHitsTable"></table></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Method: Swiss Ephemeris eclipse search (swe_sol_eclipse_when_glob / swe_lun_eclipse_when) from the birth moment to age 90. The eclipse point is the sidereal longitude of the Sun (solar) or Moon (lunar) at greatest eclipse; a hit is an angular separation of 3° or less from the Lagna or a natal graha. Saros series and member numbers are the Espenak/NASA canon numbering as computed by Swiss Ephemeris (attr of swe_sol_eclipse_where / swe_lun_eclipse_how). Eclipse dates and types for 2024–2031 are locked against the NASA Five Millennium Canons (Espenak &amp; Meeus) in tests/verify-phaseA.mjs. Whether an eclipse "affects" a point is a traditional reading; the astronomy here is exact.</p>
+            </details>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="hAyanamsaX">Ayanamsa Explorer — your same chart under every ayanamsa</h3></div>
+            <p class="note-text" data-i18n="ayaNote">Every sidereal mode Swiss Ephemeris supports, side by side: the ayanamsa value at your birth moment, where your Lagna, Moon and Sun land, and what flips — sign changes, nakshatra changes, KP sub-lord changes, and how far the Vimshottari start moves. Sites let you pick one ayanamsa; nobody shows you the comparison.</p>
+            <div class="table-scroll"><table class="kv-table" id="ayanamsaTable"></table></div>
+            <div id="ayanamsaFlips"></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Method: swe_get_ayanamsa_ut for each of the 43 Swiss sidereal modes at the birth Julian day; positions are the chart's tropical longitudes minus each mode's ayanamsa. Values are verified against pyswisseph for all 43 modes and against published J2000 anchors (Lahiri 23.86°, KP 23.76°, Raman 22.41°, Fagan–Bradley 24.74°) in our test battery. The dasha shift is the change in the Moon's Vimshottari balance, in days; when the starting lord itself changes, that is shown instead. Your chart itself always uses Lahiri unless you change it — this panel changes nothing.</p>
+            </details>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="hStars">Fixed Stars on Your Kundli — the Behenian Fifteen (sidereal)</h3></div>
+            <p class="note-text" data-i18n="starsNote">The fifteen Behenian stars of Agrippa's list, calculated sidereally on your Lahiri chart — Western tools do this tropically only. List variant declared: this table uses the Agrippa list in the form that includes Alkaid; a common variant replaces Alkaid with Polaris, which is in any case also shown here. Orb convention declared: 1°, or 2° for stars brighter than magnitude 1.5 — no classical orb exists, so the orb used is printed, never hidden.</p>
+            <div id="starsBlock"></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Method: swe_fixstar2 on the Swiss sefstars.txt catalogue (ICRS positions with proper motion), sidereal (Lahiri) at the birth moment. Verified against published J2000 tropical positions (Spica 23°50′ Libra, Regulus 29°50′ Leo) and against pyswisseph sidereal values in our test battery. Source of the list: the fifteen Behenian stars from Agrippa, Three Books of Occult Philosophy (1531), Book II — a Western medieval tradition, labelled as such; it is not a BPHS technique.</p>
+            </details>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="hLifeMap">Multi-Dasha Life Map — seven systems on one timeline</h3></div>
+            <p class="note-text" data-i18n="lifeNote">Vimshottari, Yogini, Chara, Kalachakra, Narayana, Ashtottari and Sudarshana as lanes on one timeline from birth to age 90. The agreement bands below — where two or more systems change period within about six months of each other — are KundliVed's own device for reading the map; they are not a classical method, and we print that.</p>
+            <div id="lifeMapBlock"></div>
+            <h4 data-i18n="hLifeBands">Agreement bands (KundliVed's own device — not classical)</h4>
+            <div class="table-scroll"><table class="kv-table" id="lifeBandsTable"></table></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Method: each lane is produced by the same module that produces that dasha's own section elsewhere on this page (each verified separately against PyJHora 5.0.6). This panel only joins them on one axis and clips them to age 90. Agreement window declared: period boundaries from two or more systems falling within 183 days of each other are grouped as one band. The grouping is a presentation device of this site — no classical text defines it.</p>
+            </details>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="hSkyCal">Sky Calendar — stations, combustion &amp; planetary war</h3></div>
+            <label class="field"><span class="field-label" data-i18n="fCalYear">Calendar year</span><input type="number" id="calYear" min="1900" max="2100" step="1"></label>
+            <div class="kv-actions"><button class="btn-primary" type="button" id="calBtn"><span data-i18n="bCal">Show Sky Calendar</span></button></div>
+            <h4 data-i18n="hStations">Stations (a graha stands still, then turns)</h4>
+            <div class="table-scroll"><table class="kv-table" id="stationsTable"></table></div>
+            <h4 data-i18n="hCombustion">Combustion (Asta) windows</h4>
+            <div class="table-scroll"><table class="kv-table" id="combustionTable"></table></div>
+            <h4 data-i18n="hYuddha">Graha Yuddha (planetary war, within 1°)</h4>
+            <div class="table-scroll"><table class="kv-table" id="yuddhaTable"></table></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Stations: sign changes of the graha's sidereal speed, bisected to the moment. Combustion orbs used (BPHS tradition, printed because texts differ): Moon 12°, Mars 17°, Mercury 14° (12° when retrograde), Jupiter 11°, Venus 10° (8° when retrograde), Saturn 15° — entry and exit are bisected on the Sun–graha elongation. Yuddha: windows where two of Mars, Mercury, Jupiter, Venus, Saturn are within 1° of longitude; the winner is the graha farther north in ecliptic latitude at closest approach (the classical uttara rule). Verified against an independent pyswisseph implementation in our test battery (stations, the 2026 Jupiter and 2027 Venus combustion windows, and all 2026 yuddha windows).</p>
+            </details>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="hDecl">Declinations &amp; Out-of-Bounds (your natal grahas)</h3></div>
+            <p class="note-text" data-i18n="declNote">True geocentric declinations — how far north or south of the celestial equator each graha stood at your birth. A graha beyond the Sun's own limit (the obliquity, about 23.4°) is called out-of-bounds; that reading is a modern Western technique (Boehrer, 1994), labelled honestly — the numbers themselves are pure astronomy.</p>
+            <div class="table-scroll"><table class="kv-table" id="declTable"></table></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Method: equatorial coordinates from Swiss Ephemeris (SEFLG_EQUATORIAL, geometric positions mirroring the chart's flags), geocentric, at the birth moment; the out-of-bounds limit is the true obliquity of the date. Verified against pyswisseph equatorial coordinates to under 1 arc-minute in our test battery. Note: the declinations used inside Shadbala elsewhere on this page follow PyJHora's own table method, as that section declares — this panel is the astronomical table.</p>
+            </details>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="hMasa">Masa Pravesha — Tajika monthly charts</h3></div>
+            <label class="field"><span class="field-label" data-i18n="fMasaYear">Completed years (the varsha year to split into months)</span><input type="number" id="masaYear" min="0" max="100" step="1"></label>
+            <div class="kv-actions"><button class="btn-primary" type="button" id="masaBtn"><span data-i18n="bMasa">Show Monthly Charts</span></button></div>
+            <div class="table-scroll"><table class="kv-table" id="masaTable"></table></div>
+            <label class="field"><span class="field-label" data-i18n="fMasaMonth">Month chart to view</span><select id="masaMonth"></select></label>
+            <div id="masaChartHolder"></div>
+            <div class="table-scroll"><table class="kv-table" id="masaGrahaTable"></table></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Method: the monthly chart of month k is cast for the moment the Sun's sidereal longitude reaches your natal Sun longitude + (k−1)·30° — the same construction as PyJHora's drik.next_solar_date / charts.rasi_chart (verified against PyJHora moments and chart signs in our test battery; the nodes follow this site's declared mean-node convention, where PyJHora's chart function resolves the true node — the gap is under 2° and is the documented convention difference). Muntha advances one sign per year from the birth Lagna and one more per month within the year; the month lord (Masesha) shown is the lord of the monthly Muntha sign — the convention is printed here because Tajika sources name the month lord by it. Tradition: Tajika Neelakanthi.</p>
+            </details>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="hEphemeris">Sidereal Ephemeris — free download (CSV)</h3></div>
+            <p class="note-text" data-i18n="ephNote">A full year of daily sidereal positions, generated in your browser — the tables astrologers are usually sold. Sampled daily at 00:00 UTC (05:30 IST); the instant is printed in the file because the Moon moves about 6.5° in twelve hours.</p>
+            <label class="field"><span class="field-label" data-i18n="fEphYear">Year</span><input type="number" id="ephYear" min="1900" max="2100" step="1"></label>
+            <label class="field"><span class="field-label" data-i18n="fEphAya">Ayanamsa</span>
+              <select id="ephAyanamsa">
+                <option value="SE_SIDM_LAHIRI" data-i18n="ayaLahiri">Lahiri</option>
+                <option value="SE_SIDM_RAMAN" data-i18n="ayaRaman">Raman</option>
+                <option value="SE_SIDM_KRISHNAMURTI" data-i18n="ayaKp">KP (Krishnamurti)</option>
+                <option value="SE_SIDM_TRUE_CITRA" data-i18n="ayaTrueChitra">True Chitra</option>
+              </select></label>
+            <div class="kv-actions"><button class="btn-primary" type="button" id="ephBtn"><span data-i18n="bEph">Download CSV</span></button></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Method: Swiss Ephemeris sidereal longitudes for the nine grahas (mean node) at 00:00 UTC each day, written as decimal degrees with a retrograde flag. A sample day (15 Jan 2027) is verified against pyswisseph in our test battery. The file is generated entirely on your device; nothing is uploaded.</p>
+            </details>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3 data-i18n="hSadeLife">Sade Sati — your whole lifetime timeline</h3></div>
+            <p class="note-text" data-i18n="sadeLifeNote">Every Sade Sati, Kantaka (4th) and Ashtama (8th) Shani window from your birth to age 90, from Saturn's real sign ingresses — retrograde re-entries are dated, not smoothed away.</p>
+            <div class="table-scroll"><table class="kv-table" id="sadeLifeTable"></table></div>
+            <details class="math-source"><summary>Show Math &amp; Source</summary>
+              <p>Method: Saturn's sidereal sign is tracked from the birth moment to age 90; every window boundary is a bisected Saturn sign ingress (verified against a pyswisseph ingress fixture in our test battery). Phases are counted from your natal Moon sign: Saturn in the 12th, 1st or 2nd from it is Sade Sati (phases 1–3); 4th is Kantaka; 8th is Ashtama. Same real-transit basis as the Sade Sati block in the Dosha section, extended to a lifetime.</p>
+            </details>
           </div>
         </div>
 
@@ -1369,5 +1534,14 @@
 
   <script type="module" src="js/app.js"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "29b8e523f29647ccbcb18b961b1e46dc"}'></script><!-- End Cloudflare Web Analytics -->
+  <!-- Mobile bottom dock (item 11): the 5 primary modules, fixed at the
+       bottom on small screens; replaces the old hamburger drawer. -->
+  <nav class="mobile-dock" id="mobileDock" aria-label="Primary">
+    <a href="#top" class="view-tab" data-view="calculator" data-i18n="navCalculator">Kundli</a>
+    <a href="#daily" class="view-tab" data-view="daily" data-i18n="navDaily">Daily &amp; Muhurta</a>
+    <a href="#matching" class="view-tab" data-view="matching" data-i18n="navMatching">Compatibility</a>
+    <a href="#astro" class="view-tab" data-view="astro" data-i18n="navAstro">Astrocartography</a>
+    <a href="#method" class="view-tab" data-view="method" data-i18n="navMethod">Method &amp; Guides</a>
+  </nav>
 </body>
 </html>

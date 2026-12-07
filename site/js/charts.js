@@ -14,14 +14,30 @@ import { SIGNS, SIGN_SHORT } from "./kundli.js";
 const mod12 = (n) => ((n % 12) + 12) % 12;
 const houseOf = (lagnaSign, sign) => mod12(sign - lagnaSign) + 1;
 
-function planetText(x, y, items, fontSize = 11.5) {
+function planetText(x, y, items, fontSize = 11.5, cls = "chart-planet") {
   if (!items.length) return "";
   const lines = [];
   for (let i = 0; i < items.length; i += 2) lines.push(items.slice(i, i + 2).join(" "));
   const startY = y - ((lines.length - 1) * 6.5);
-  return `<text x="${x}" y="${startY}" text-anchor="middle" font-size="${fontSize}" class="chart-planet">` +
+  return `<text x="${x}" y="${startY}" text-anchor="middle" font-size="${fontSize}" class="${cls}">` +
     lines.map((line, idx) => `<tspan x="${x}" dy="${idx === 0 ? 0 : 13.5}">${line}</tspan>`).join("") +
     `</text>`;
+}
+
+/* Item 13/15 layers: transit labels (distinct class, smaller) and
+ * tap-to-inspect targets. Taps are transparent circles over each glyph,
+ * focusable, carrying data-abbr/data-sign for app.js to open the detail
+ * card. They exist only when data.taps is supplied (main chart). */
+function transitText(x, y, items, sign) {
+  if (!items || !items.length) return "";
+  return planetText(x, y, items, 9, "chart-transit").replace('class="chart-transit"', `class="chart-transit" data-tsign="${sign}"`);
+}
+function tapTargets(cx, cy, taps) {
+  if (!taps || !taps.length) return "";
+  return taps.map((t, i) => {
+    const x = cx + (i - (taps.length - 1) / 2) * 25;
+    return `<circle class="planet-tap" cx="${x}" cy="${cy}" r="11" tabindex="0" role="button" data-abbr="${t.abbr}" data-sign="${t.sign}" aria-label="Inspect ${t.label}"/>`;
+  }).join("");
 }
 
 /* ---------------- North Indian (diamond, house-fixed) ---------------- */
@@ -55,7 +71,9 @@ export function renderNorth(data) {
     const [cx, cy] = NORTH_CENTERS[h];
     svg += `<text x="${cx}" y="${cy - 14}" text-anchor="middle" font-size="11" class="svg-mist">${sign + 1}</text>`;
     svg += planetText(cx, cy + 4, data.occupants[sign] || []);
-    if (data.bindus) svg += `<text x="${cx}" y="${cy + 26}" text-anchor="middle" font-size="9.5" font-weight="700" class="svg-bindu">${data.bindus[sign]}</text>`;
+    svg += transitText(cx, cy + 21, data.transits && data.transits[sign], sign);
+    if (data.bindus) svg += `<text x="${cx}" y="${cy + (data.transits ? 35 : 26)}" text-anchor="middle" font-size="9.5" font-weight="700" class="svg-bindu">${data.bindus[sign]}</text>`;
+    svg += tapTargets(cx, cy + 4, data.taps && data.taps[sign]);
   }
   svg += `<text x="180" y="184" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1" class="chart-asc">${data.label}</text>`;
   return svg;
@@ -82,6 +100,8 @@ export function renderSouth(data) {
     svg += `<text x="${x + 7}" y="${y + 14}" font-size="10" class="svg-mist">${SIGN_SHORT[s]}</text>`;
     svg += `<text x="${x + cell - 7}" y="${y + 14}" text-anchor="end" font-size="9.5" class="svg-mist">H${house}</text>`;
     svg += planetText(x + cell / 2, y + 46, data.occupants[s] || [], 11);
+    svg += transitText(x + cell / 2, y + 66, data.transits && data.transits[s], s);
+    svg += tapTargets(x + cell / 2, y + 46, data.taps && data.taps[s]);
     if (data.bindus) svg += `<text x="${x + cell - 7}" y="${y + cell - 7}" text-anchor="end" font-size="10.5" font-weight="700" class="svg-bindu">${data.bindus[s]}</text>`;
   }
   svg += `<text x="180" y="176" text-anchor="middle" font-size="14" font-family="var(--display)" class="svg-title">${data.label} · South Indian</text>`;
@@ -128,7 +148,9 @@ export function renderEast(data) {
     const isAsc = c.s === data.lagnaSign;
     svg += `<text x="${c.cx}" y="${c.cy - 12}" text-anchor="middle" font-size="9.5" class="${isAsc ? "chart-asc" : "svg-mist"}">${SIGN_SHORT[c.s]}</text>`;
     svg += planetText(c.cx, c.cy + 4, data.occupants[c.s] || [], 10.5);
-    if (data.bindus) svg += `<text x="${c.cx}" y="${c.cy + 20}" text-anchor="middle" font-size="9" font-weight="700" class="svg-bindu">${data.bindus[c.s]}</text>`;
+    svg += transitText(c.cx, c.cy + 19, data.transits && data.transits[c.s], c.s);
+    svg += tapTargets(c.cx, c.cy + 4, data.taps && data.taps[c.s]);
+    if (data.bindus) svg += `<text x="${c.cx}" y="${c.cy + (data.transits ? 31 : 20)}" text-anchor="middle" font-size="9" font-weight="700" class="svg-bindu">${data.bindus[c.s]}</text>`;
   }
   svg += `<text x="180" y="176" text-anchor="middle" font-size="13" font-family="var(--display)" class="svg-title">${data.label} · East</text>`;
   svg += `<text x="180" y="193" text-anchor="middle" font-size="10" class="svg-mist">${SIGNS[data.lagnaSign]}</text>`;

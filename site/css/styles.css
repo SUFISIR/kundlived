@@ -1096,6 +1096,21 @@ td.num { font-variant-numeric: tabular-nums; }
 .profile-pill[hidden] { display: none; }
 .profile-dot { width: .55rem; height: .55rem; border-radius: 50%; background: #ffb81c; flex: none; }
 .profile-change { padding: .1rem .4rem; font-size: .8rem; }
+/* Phase A (Mega Round 2): trigger groups + life-map lanes */
+details.trig-group { margin-top: .6rem; }
+details.trig-group summary { cursor: pointer; font-weight: 600; font-size: .92rem; padding: .3rem 0; }
+.life-lane { display: flex; align-items: center; gap: .6rem; margin: .35rem 0; }
+.life-lane-label { flex: 0 0 7.5rem; font-size: .85rem; font-weight: 600; }
+.life-track { position: relative; flex: 1; height: 1.35rem; background: var(--surface-muted, rgba(127, 127, 127, .12)); border-radius: .3rem; overflow: hidden; }
+.life-seg { position: absolute; top: 0; bottom: 0; overflow: hidden; white-space: nowrap; font-size: .68rem; line-height: 1.35rem; padding-left: .25rem; border-left: 1px solid rgba(127, 127, 127, .45); background: rgba(179, 38, 30, .16); color: inherit; }
+.life-seg:nth-child(even) { background: rgba(200, 146, 27, .18); }
+@media (max-width: 40rem) { .life-lane-label { flex-basis: 5.2rem; font-size: .78rem; } }
+@media print { .life-track { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+.yoga-card { border: 1px solid var(--hatch-widget-border, #d8cdb4); border-radius: 10px; padding: .45rem .8rem; margin: .5rem 0; }
+.yoga-card summary { cursor: pointer; }
+.yoga-card ul { margin: .3rem 0 .5rem 1.1rem; }
+.pill-cancel { background: #8a3324; color: #fff; border-radius: 999px; padding: .05rem .55rem; font-size: .78rem; }
 details.math-source { margin-top: 1rem; border-top: 1px dashed #3a3358; padding-top: .6rem; }
 details.math-source summary { cursor: pointer; font-weight: 600; font-size: .88rem; }
 details.math-source p { font-size: .88rem; line-height: 1.55; }
@@ -1656,4 +1671,100 @@ nav a.view-tab.active:hover { color: #1a1405; }
     border-radius: var(--pod-radius);
     padding: var(--s2) var(--s3);
   }
+}
+
+/* ==================================================================
+   Astronomical Folio shell (Mega Round 2, item 11) + items 13–16.
+   Geometry only: 56px single-row sticky header, profile card in the
+   flow, one Tradition Lens select, one scrolling result tab bar,
+   mobile bottom dock replacing the drawer. Nothing recoloured.
+   ================================================================== */
+.site-header {
+  height: 56px; min-height: 56px; max-height: 56px;
+  flex-wrap: nowrap; padding: 0; gap: var(--s3);
+}
+.site-header .logo b { font-size: 1.3rem; }
+.site-header .logo span { font-size: 0.95rem; }
+#viewNav { display: flex; align-items: center; gap: var(--s1); flex-wrap: nowrap; margin: 0 auto; }
+.header-right { display: flex; align-items: center; gap: var(--s2); margin-left: auto; }
+.export-wrap { position: relative; }
+.export-menu {
+  position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 80;
+  width: min(94vw, 600px); max-height: 74vh; overflow: auto;
+  background: var(--menu-bg); border: 1px solid var(--menu-border);
+  border-radius: var(--p-radius-l); box-shadow: var(--menu-shadow);
+  padding: 1rem 1.1rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 0.9rem 1.2rem;
+}
+.export-menu[hidden] { display: none; }
+.export-menu > .btn-outline, .export-menu > .theme-toggle { justify-self: start; }
+.export-menu .menu-sep { grid-column: 1 / -1; border: none; border-top: 1px solid var(--line); margin: 0.2rem 0; }
+
+/* Profile card (11.2) — in the result flow, scrolls away, never sticky */
+.profile-card {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.8rem;
+  border: 1px solid var(--line); border-radius: var(--p-radius-l);
+  padding: 0.6rem 0.9rem; margin: 0 0 1rem; font-size: 0.9rem;
+}
+.profile-card[hidden] { display: none; }
+.profile-card .lens-wrap { display: inline-flex; align-items: center; gap: 0.4rem; margin-left: auto; }
+
+/* Result tab bar (11.4): one row, horizontal scroll, never widens page */
+.result-tabs { overflow-x: auto; white-space: nowrap; flex-wrap: nowrap; scrollbar-width: thin; }
+.result-tabs [role="tab"] { flex: 0 0 auto; }
+
+/* Summary cards (11.5): tight 2x2 on mobile, 4x1 on desktop */
+.panchang-strip { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 48rem) { .panchang-strip { grid-template-columns: repeat(4, 1fr); } }
+
+/* Dasha accordions (11.6): date ranges never wrap */
+details.md-block > summary .md-dates { white-space: nowrap; }
+@media (max-width: 30rem) {
+  details.md-block > summary .md-dates { font-size: 0.72rem; margin-left: var(--s1); }
+}
+
+/* Footer (11.8): less dead space above it */
+.site-footer { margin-top: var(--s5); }
+
+/* Mobile bottom dock (11.1) */
+.mobile-dock { display: none; }
+@media (max-width: 62rem) {
+  #viewNav { display: none; }
+  .mobile-dock {
+    display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+    height: 56px; align-items: stretch; justify-content: space-around;
+    background: var(--menu-bg); border-top: 1px solid var(--menu-border);
+  }
+  .mobile-dock a {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; text-align: center; padding: 0 0.2rem;
+    color: var(--color-text); text-decoration: none;
+  }
+  .mobile-dock a.active { color: var(--color-accent); font-weight: 700; }
+  body { padding-bottom: 56px; }
+}
+
+/* Items 13/15: chart interaction layers */
+.planet-tap { fill: transparent; stroke: none; cursor: pointer; pointer-events: all; }
+.planet-tap:focus { outline: none; stroke: var(--color-accent); stroke-width: 1.6; fill: rgba(200, 146, 27, 0.15); }
+.planet-tap:hover { fill: rgba(200, 146, 27, 0.15); }
+.chart-transit { fill: #2f8f6b; font-weight: 700; }
+.planet-detail { border: 1px solid var(--line); border-radius: var(--p-radius-l); padding: 0.6rem 0.9rem; margin-top: 0.6rem; }
+.planet-detail[hidden] { display: none; }
+.planet-detail .pd-head { display: flex; justify-content: space-between; align-items: center; }
+.transit-badges { margin: 0.5rem 0 0; }
+.tag-transit { background: #2f8f6b; color: #fff; border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.78rem; }
+.toolbar-select { max-width: 9.5rem; }
+.sens-slider-box { border-top: 1px dashed var(--line); margin-top: 0.8rem; padding-top: 0.6rem; }
+.sens-slider-box input[type="range"] { width: 100%; }
+.sens-head { display: flex; justify-content: space-between; align-items: baseline; }
+.sens-reads { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: 0.9rem; }
+.sens-warn { min-height: 1.2em; margin: 0.3rem 0; }
+
+/* Item 16: print — no header/dock/nav/buttons leak; white ground */
+.print-only { display: none; }
+@media print {
+  .mobile-dock, .export-menu, .export-wrap, .profile-card, .planet-detail, .sens-slider-box { display: none !important; }
+  .print-only { display: block; font-size: 8.5pt; color: #444; }
+  body { background: #ffffff !important; }
 }
