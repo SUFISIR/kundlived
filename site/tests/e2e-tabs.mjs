@@ -1210,7 +1210,11 @@ try {
   await appReady();
   await click("#loadSampleBtn");
   await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "api-down chart");
-  await waitFor("document.getElementById('auditNote').textContent.includes('unavailable')", 30000, "api-down audit note");
+  // Poll for the settled state rather than snapshotting once: the
+  // audit note flips when the (rejected) cross-check resolves, and
+  // on a slow runner a one-shot read can land mid-render (this
+  // exact race failed once in CI while passing locally).
+  await waitFor("document.getElementById('auditNote').textContent.includes('unavailable') && document.getElementById('statLagna').textContent.includes('Libra')", 30000, "api-down audit note + chart");
   log("phase E: API blocked → chart renders; audit note shows the unavailable state (oracle-only role)",
     (await ev(`document.getElementById('statLagna').textContent`)).includes("Libra"));
   await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: injApi.identifier });

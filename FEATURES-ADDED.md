@@ -1456,3 +1456,10 @@ the worker, against the dieted bundle); oracle ladder **PASS**
 25.4″ DE431-vs-DE440 note reproduced). Files under `site/`:
 **10,499**.
 Initial payload **3,847,948 bytes** (−5.3% vs Phase D).
+
+**Phase E addendum (same round):** the owner's Google Search
+Console verification meta tag was added to the homepage `<head>`
+(homepage only, per Google's instructions), and the e2e API-down
+check was made to poll for the settled chart+audit state after a
+one-shot read raced a slow CI runner (assertion unchanged). The
+meta tag adds 97 bytes: final initial payload **3,848,045 bytes**.
