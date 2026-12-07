@@ -296,3 +296,150 @@ footer { padding-top: var(--p-space-5); }
 @media print {
   .hero-ctas, .hero-mandala { display: none; }
 }
+
+/* ==================================================================
+   Phase 4 — Results workspace presentation.
+   Presentation only: no DOM, ID, class or render-target changes, no
+   new strings. Three layout facts shape this section:
+   (1) styles.css carries TWO ≥1240px blocks for #result — the
+       Phase L grid (content column + 292px rail column) and a later
+       redesign-round block that retired it (display:block, rail
+       static) at equal specificity by source order. This section,
+       loading last, restores the Phase L geometry with the rail
+       sticky under the 58px header (master brief Part 4.4A), its
+       offset and travel bound to the --header-h token, plus a
+       max-height guard so a short viewport scrolls the rail
+       internally instead of clipping it. One Phase L defect is
+       corrected in passing: the rail's span started at row 3,
+       exactly where the full-width folio head lands when the
+       profile card is visible, which pushed the folio head (and,
+       by the auto-flow cursor, everything after it) below the
+       rail's whole span. The span now starts at row 4 — below the
+       folio head whether or not the profile card is shown.
+   (2) The tab bar can only travel where #result is in block flow
+       (< 1240px); inside the ≥1240px grid it is confined to its own
+       row, so there the sticky rail carries the at-a-glance role.
+       Its sticky top is the header height itself: Chrome positions
+       the stuck border box at the `top` value (the bar's own top
+       margin only sets its at-rest gap), so the pills land flush
+       at 58px under the header (z 40 > bar z 30).
+   (3) The brief's 7-tab bar is NOT built: the baseline proved 4
+       tabs exist (overview/dasha/yogas/audit) and splitting them
+       would change the setResultTab rendering contract. The 4 real
+       tabs are restyled in place.
+   ================================================================== */
+
+/* ---------- 4.1 Summary rail: sticky beside the results ---------- */
+@media (min-width: 1240px) {
+  #result.on {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 292px;
+    column-gap: 1.25rem;
+    align-items: start;
+  }
+  #result.on > #summaryRail {
+    grid-row: 4 / span 60;
+    position: sticky;
+    top: calc(var(--header-h) + var(--p-space-3));
+    max-height: calc(100dvh - var(--header-h) - var(--p-space-5));
+    overflow-y: auto;
+    scrollbar-width: thin;
+    margin: 0;
+  }
+  #result.on .rail-rows { grid-template-columns: 1fr; }
+}
+#summaryRail .rail-rows dd { font-variant-numeric: tabular-nums; }
+
+/* Mobile: the rail rows are a swipe strip (styles.css ≤700px turns
+   .rail-rows into a flex scroller and app.js moves the rail below
+   the chart there) — add snap so a swipe settles on a whole fact. */
+@media (max-width: 700px) {
+  #summaryRail .rail-rows { scroll-snap-type: x proximity; }
+  #summaryRail .rail-rows > div { scroll-snap-align: start; }
+}
+
+/* ---------- 4.2 Result tab bar: compact, sticky, accessible ------ */
+/* The bar keeps its exact at-rest height (pills + a 1px hairline):
+   the 390px e2e geometry check gives the plain-language reading
+   ~1.2 viewports of headroom below the result opening, and an
+   earlier draft of this section spent ~21px of it on band padding
+   and taller pills — measured as a new failure against pristine
+   HEAD, so the height came back out. The sticky band needs no
+   padding of its own; the pills carry theirs. */
+.result-tabs {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+.result-tabs [role="tab"]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* Deep-link landings inside the results clear the header + tab bar. */
+#result .section-block { scroll-margin-top: calc(var(--header-h) + var(--p-space-6) + 2.75rem); }
+
+/* ---------- 4.3 Workspace: section separation inside the panels -- */
+.data-panel .dasha-block {
+  border-top: 1px solid var(--pod-border);
+  padding-top: var(--p-space-4);
+}
+
+/* ---------- 4.4 Section headers --------------------------------- */
+#result .section-block > h2 {
+  border-bottom: 1px solid var(--pod-border);
+  padding-bottom: var(--p-space-2);
+  margin-bottom: var(--p-space-4);
+}
+
+/* ---------- 4.5 Accordions: one disclosure affordance ------------ */
+#result details > summary::after {
+  content: "▾";
+  display: inline-block;
+  margin-left: var(--p-space-2);
+  color: var(--pod-kicker);
+  transition: transform var(--dur) var(--ease);
+}
+#result details[open] > summary::after { transform: rotate(180deg); }
+#result details.md-block > summary::after { float: right; margin-left: 0; }
+#result details.math-source {
+  border-top-color: var(--color-border);
+}
+@media (prefers-reduced-motion: reduce) {
+  #result details > summary::after { transition: none; }
+}
+
+/* ---------- 4.6 Current-period highlight, one treatment ---------- */
+#result tr.current > td {
+  background: color-mix(in srgb, var(--marigold) 10%, transparent);
+}
+#result details.md-block.md-current > summary {
+  background: color-mix(in srgb, var(--marigold) 8%, transparent);
+}
+
+/* ---------- 4.7 Tables: container-scoped sticky heads ------------ */
+#result .table-scroll { -webkit-overflow-scrolling: touch; }
+#result .table-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* ---------- Print: neutralise every Phase 4 screen behaviour ----- */
+@media print {
+  .result-tabs {
+    position: static;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  #result.on > #summaryRail {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  #result .table-scroll thead th { position: static; }
+  #result details > summary::after { content: none; }
+}
