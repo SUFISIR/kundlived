@@ -21,6 +21,16 @@ jobs:
         with:
           node-version: 24
 
+      # Cloudflare Pages rejects any single file over 25 MB and fails the
+      # whole deployment silently (check-run only). A stray 32 MB
+      # site/de440s.bsp (Skyfield kernel downloaded into the wrong CWD)
+      # blocked every deploy from 4415767 onward. Guard the limit here.
+      - name: Guard the Cloudflare Pages 25 MB single-file limit
+        run: |
+          BIG=$(find site -type f -size +25M)
+          if [ -n "$BIG" ]; then echo "Files over the Pages 25 MB limit:"; echo "$BIG"; exit 1; fi
+          echo "No oversized files in site/."
+
       # verify.mjs cross-checks 3 sanity charts against the Swiss
       # Ephemeris via a Python oracle at a fixed local path
       # (tests/pyjhora_ref.py, needs only pyswisseph). Provision a
