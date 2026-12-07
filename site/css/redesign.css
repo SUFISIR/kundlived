@@ -443,3 +443,150 @@ footer { padding-top: var(--p-space-5); }
   #result .table-scroll thead th { position: static; }
   #result details > summary::after { content: none; }
 }
+
+/* ==================================================================
+   Phase 5 — The remaining app views: Daily & Muhurta, Compatibility,
+   Astrocartography, Method & Guides, the Saved Profiles modal and
+   the Export menu. Presentation only, same discipline as Phases
+   2–4: no DOM, ID, class or render-target changes, no new strings,
+   tokens only, all four themes through the same variables.
+   View-specific notes:
+   (1) Stacked blocks in #daily sat at a measured 0px gap (only the
+       section intro carried a margin), while #result pods breathe
+       at --pod-gap. §5.1 gives the three panel views the same
+       rhythm; margins collapse against the intro's existing
+       margin-bottom, so the first gap is unchanged.
+   (2) The Daily "now" cards (#dailyHoraNow / #dailyChogNow /
+       #dailyRahuCard and the .nowbar live remaining-time bars
+       inside them) are DELIBERATELY untouched by this section —
+       no rule below selects them or their ancestors' inner
+       geometry, so the bars keep their exact size, fill and
+       visibility (proven by the isolated now-card check run
+       before and after this phase).
+   (3) The ACG map is an inline-styled SVG rendered by app.js;
+       §5.5 frames its container only — engine, data and the SVG's
+       own inline geometry are untouched.
+   (4) Method's accordion bodies keep the theme's flattened inner
+       panels (.acc-body-inner > .panel stays borderless): every
+       rule here is scoped to the toolbar, pills, cards and items,
+       never to .acc-body-inner.
+   ================================================================== */
+
+/* ---------- 5.1 View rhythm: one pod gap between stacked blocks -- */
+#daily > * + *, #matching > * + *, #astro > * + * { margin-top: var(--pod-gap); }
+
+/* ---------- 5.2 Panel heads: the Phase 4 hairline, in the views --- */
+#daily .panel-head, #matching .panel-head, #astro .panel-head {
+  border-bottom: 1px solid var(--pod-border);
+  padding-bottom: var(--p-space-2);
+}
+
+/* ---------- 5.3 Daily: rashifal + festival surfaces on pod tokens  */
+.rashifal-grid .rf-card {
+  background: var(--pod-bg); border-color: var(--pod-border);
+  border-radius: var(--p-radius-m); box-shadow: var(--shadow-card);
+}
+.fest-cell { border-radius: var(--p-radius-s); }
+.fest-entry { border-top-color: var(--pod-border); }
+
+/* ---------- 5.4 Disclosures in the views: the Phase 4 chevron ---- */
+#daily details.explain > summary::after,
+#daily details.math-source > summary::after,
+#matching details.explain > summary::after,
+#matching details.math-source > summary::after {
+  content: "▾";
+  display: inline-block;
+  margin-left: var(--p-space-2);
+  color: var(--pod-kicker);
+  transition: transform var(--dur) var(--ease);
+}
+#daily details.explain[open] > summary::after,
+#daily details.math-source[open] > summary::after,
+#matching details.explain[open] > summary::after,
+#matching details.math-source[open] > summary::after { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  #daily details.explain > summary::after,
+  #daily details.math-source > summary::after,
+  #matching details.explain > summary::after,
+  #matching details.math-source > summary::after { transition: none; }
+}
+
+/* ---------- 5.5 Compatibility: score prominence + flag callouts -- */
+#matchScore {
+  font-size: clamp(2.6rem, 6vw, 3.5rem);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+#matchFlags > p {
+  background: var(--color-surface-2);
+  border: 1px solid var(--pod-border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--p-radius-s);
+  padding: var(--p-space-2) var(--p-space-3);
+  margin: 0 0 var(--p-space-2);
+}
+
+/* ---------- 5.6 Astrocartography: map frame, filter chips, info -- */
+#acgMap {
+  border: 1px solid var(--pod-border);
+  border-radius: var(--p-radius-m);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+#acgMap svg { display: block; }
+#acgFilters label.field {
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  background: var(--color-surface-2);
+  cursor: pointer;
+}
+#acgInfo {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--p-radius-m);
+  padding: var(--p-space-2) var(--p-space-3);
+}
+
+/* ---------- 5.7 Method & Guides: toolbar pills + promise cards --- */
+.acc-pills button {
+  background: var(--tab-bg); color: var(--tab-ink); border-color: var(--tab-border);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.acc-pills button[aria-pressed="true"] {
+  background: var(--tab-active-bg); color: var(--tab-active-ink);
+  border-color: var(--tab-active-bg);
+}
+.acc-trigger:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.promise-grid li {
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.promise-grid li:hover { border-color: var(--gold); }
+
+/* ---------- 5.8 Profiles modal + drawer Export menu -------------- */
+.modal-head {
+  border-bottom: 1px solid var(--pod-border);
+  padding-bottom: var(--p-space-3);
+  margin-bottom: var(--p-space-3);
+}
+#profilesModal .kv-actions { gap: var(--p-space-2); }
+.site-drawer .export-menu { gap: var(--p-space-2); }
+
+/* ---------- Print: neutralise every Phase 5 screen behaviour ----- */
+@media print {
+  #matchFlags > p {
+    background: none; border: none; border-left: none;
+    padding: 0; margin: 0 0 var(--p-space-2);
+  }
+  #acgMap { box-shadow: none; border: none; }
+  #acgInfo { background: none; border: none; padding: 0; }
+  .promise-grid li, .rashifal-grid .rf-card { box-shadow: none; }
+  #daily details.explain > summary::after,
+  #daily details.math-source > summary::after,
+  #matching details.explain > summary::after,
+  #matching details.math-source > summary::after { content: none; }
+}
