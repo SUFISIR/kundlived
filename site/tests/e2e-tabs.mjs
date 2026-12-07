@@ -644,6 +644,37 @@ try {
   await click("#themeToggle"); // Dark -> Auto
   await click("#themeToggle"); // Auto -> Light (leave the profile tidy)
 
+  // ---------- G3. Urgent theme fixes: autocomplete + checkbox + navy sweep ----------
+  await click('[data-view="calculator"]');
+  await ev(`(() => { const i = document.getElementById('placeInput'); i.value = 'His'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await waitFor(`document.getElementById('cityList').classList.contains('open')`, 5000, "place dropdown open");
+  log("390px light: place dropdown uses the theme surface + text colours",
+    await ev(`(() => { const l = document.getElementById('cityList'); const li = l.querySelector('li'); return getComputedStyle(l).backgroundColor === 'rgb(255, 255, 255)' && getComputedStyle(li).color === 'rgb(42, 27, 22)'; })()`));
+  log("390px light: birth-time checkbox is a normal 20px accent checkbox (no black square)",
+    await ev(`(() => { const c = document.getElementById('unsureCheck'); const r = c.getBoundingClientRect(); const cs = getComputedStyle(c); return r.width >= 16 && r.width <= 22 && r.height >= 16 && r.height <= 22 && cs.backgroundColor === 'rgba(0, 0, 0, 0)' && cs.accentColor === 'rgb(179, 38, 30)'; })()`));
+  const navySweep = async () => await ev(`(() => {
+    const bad = [];
+    const m = (bg) => { const p = bg.match(/rgba?\\((\\d+), (\\d+), (\\d+)(?:, ([\\d.]+))?\\)/); if (!p) return false; const a = p[4] === undefined ? 1 : +p[4]; return a >= 0.5 && +p[1] <= 40 && +p[2] <= 35 && +p[3] >= 25 && +p[3] > +p[1] + 10; };
+    for (const el of document.querySelectorAll('body *')) { if (el.getClientRects().length && m(getComputedStyle(el).backgroundColor)) bad.push(el.tagName + '.' + String(el.className).slice(0, 30) + ' ' + getComputedStyle(el).backgroundColor); }
+    return bad;
+  })()`);
+  log("light theme: no old-navy background survives on the Kundli view", (await navySweep()).length === 0);
+  await click('[data-view="daily"]');
+  log("light theme: no old-navy background on the Daily view", (await navySweep()).length === 0);
+  await click('[data-view="matching"]');
+  log("light theme: no old-navy background on the Matching view", (await navySweep()).length === 0);
+  await click('[data-view="method"]');
+  log("light theme: no old-navy background on the Method view", (await navySweep()).length === 0);
+  await click('[data-view="calculator"]');
+  await click("#themeToggle"); // Light -> Dark
+  await waitFor(`getComputedStyle(document.body).backgroundColor === 'rgb(30, 21, 17)'`, 5000, "G3 dark bg");
+  await ev(`(() => { const i = document.getElementById('placeInput'); i.value = 'His'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await waitFor(`document.getElementById('cityList').classList.contains('open')`, 5000, "place dropdown open (dark)");
+  log("390px dark: place dropdown uses the dark theme surface + text colours",
+    await ev(`(() => { const l = document.getElementById('cityList'); const li = l.querySelector('li'); return getComputedStyle(l).backgroundColor === 'rgb(42, 29, 23)' && getComputedStyle(li).color === 'rgb(245, 235, 221)'; })()`));
+  await click("#themeToggle"); // Dark -> Auto
+  await click("#themeToggle"); // Auto -> Light
+
   // ---------- H. Module harness ----------
   await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
   await nav(base + "/tests/browser-check.html");

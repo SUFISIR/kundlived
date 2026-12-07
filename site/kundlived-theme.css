@@ -377,6 +377,26 @@ section[id], .acc-item { scroll-margin-top: 96px; }
 :root[data-theme="dark"] h1 em,
 :root[data-theme="dark"] .coord-pill { color: var(--gold); }
 
+/* Urgent fix (owner screenshot): the place autocomplete (.ac-list)
+   kept styles.css's hardcoded #171233 navy — re-skin fully from the
+   theme tokens so it is readable in BOTH themes. */
+.ac-list { background: var(--surface); border-color: var(--border); box-shadow: var(--lift); color: var(--text); }
+.ac-list li { color: var(--text); }
+.ac-list li:hover, .ac-list li[aria-selected="true"] { background: var(--surface-2); color: var(--text); }
+.ac-list li span.meta { color: var(--text-muted); }
+
+/* Urgent fix: checkboxes/radios must never inherit the generic text-
+   input styling (background/border/radius/min-height) — that chain
+   rendered the birth-time checkbox as a big black square on iOS.
+   Native appearance + accent colour, 20px, everywhere. */
+input[type="checkbox"], input[type="radio"],
+.check-row input[type="checkbox"] {
+  appearance: auto; -webkit-appearance: auto;
+  background: transparent; border: 0; border-radius: 0;
+  width: 20px; height: 20px; min-height: 20px; padding: 0; flex: none;
+  accent-color: var(--accent); cursor: pointer;
+}
+
 /* Addition 7: plain-language reading blocks */
 .plain-section { margin-top: var(--s4, 1rem); }
 .plain-block { border-top: 1px solid var(--border); padding: 0.85rem 0 0.35rem; }

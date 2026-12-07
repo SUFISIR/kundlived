@@ -55,7 +55,10 @@ jobs:
           mkdir -p "$DEST"
           curl -fsSL "https://storage.googleapis.com/chrome-for-testing-public/$VER/linux64/chrome-headless-shell-linux64.zip" -o /tmp/chs.zip
           unzip -q /tmp/chs.zip -d /tmp/chs
-          cp /tmp/chs/chrome-headless-shell-linux64/chrome-headless-shell "$DEST/chrome-headless-shell"
+          # Copy the WHOLE build directory, not just the binary: the
+          # shell needs its sibling files (icudtl.dat etc.) beside it,
+          # or it dies with "Invalid file descriptor to ICU data".
+          cp -r /tmp/chs/chrome-headless-shell-linux64/* "$DEST/"
           chmod +x "$DEST/chrome-headless-shell"
           "$DEST/chrome-headless-shell" --version
           # Shared libraries the headless shell needs on a bare runner.
