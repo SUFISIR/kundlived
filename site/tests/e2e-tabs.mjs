@@ -287,6 +287,9 @@ try {
     (await ev(`document.getElementById('siteDrawer').hidden`)) === true &&
     (await vis("#method")) === true &&
     (await ev(`document.getElementById('sec-benchmark').classList.contains('open')`)) === true);
+  // Restore the accordion default the later Method tests expect:
+  // sec-benchmark closed again (sec-calculation was never closed).
+  await ev(`(() => { const s = document.getElementById('sec-benchmark'); s.classList.remove('open'); s.querySelector('.acc-trigger')?.setAttribute('aria-expanded', 'false'); })()`);
   await click("#drawerBtn");
   await click('#siteDrawer [data-view="calculator"]');
   // Phase L3: My Sky Today pod is populated for the active chart.
@@ -994,6 +997,12 @@ try {
   log("fix 3: head carries canonical + JSON-LD (WebApplication + FAQPage + Organization/WebSite)",
     await ev(`(() => { if (!document.querySelector('link[rel="canonical"]')) return false; const types = []; for (const s of document.querySelectorAll('script[type="application/ld+json"]')) { const j = JSON.parse(s.textContent); for (const n of (j['@graph'] || [j])) types.push(n['@type']); } return ['WebApplication', 'FAQPage', 'Organization', 'WebSite'].every((t) => types.includes(t)); })()`));
   // Profiles: generation auto-remembers the active profile on-device.
+  // Audit round: the cloud cross-check is OPT-IN (default OFF, proven
+  // in section D). The checks below — fix 6's drift-alarm wording and
+  // phase E's api-down state — exercise the ON path, so opt in here;
+  // the choice persists for the rest of the run, as it would for a
+  // visitor who switched it on.
+  await ev(`document.getElementById('cloudCheckToggle').click()`);
   await click("#loadSampleBtn");
   await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "sample for profiles");
   log("fix 1: generating a chart remembers it as the active on-device profile",
