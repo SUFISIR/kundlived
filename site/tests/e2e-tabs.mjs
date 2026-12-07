@@ -605,6 +605,51 @@ try {
     (await ev(`document.querySelector('[data-i18n="hDashaSandhi"]').textContent`)).includes("दशा-संधि"));
   await click("#langToggle");
 
+  // ---------- D2. Phase D: Marathi + Tamil via the Export-menu language list ----------
+  const openLangMenu = async () => {
+    if (await ev(`document.getElementById('exportMenu').hidden`)) await click("#exportBtn");
+  };
+  await openLangMenu();
+  await click('[data-lang="mr"]');
+  log("Marathi: html lang + nav/sub-tab labels + note in the menu",
+    (await ev(`document.documentElement.lang`)) === "mr" &&
+    (await ev(`document.querySelector('[data-view="daily"]').textContent`)).includes("दैनिक") &&
+    (await ev(`document.querySelector('[data-rtab="yogas"]').textContent`)).includes("योग व बल") &&
+    (await ev(`!document.getElementById('langNote').hidden && document.getElementById('langNote').textContent.length > 10`)));
+  log("Marathi: computed panchanga terms come from the term dictionary (Dwadashi)",
+    (await ev(`document.getElementById('statTithi').textContent`)).includes("द्वादशी"));
+  await openLangMenu();
+  await click('[data-lang="ta"]');
+  log("Tamil: html lang + nav label + dictionary tithi (Thuvathasi)",
+    (await ev(`document.documentElement.lang`)) === "ta" &&
+    (await ev(`document.querySelector('[data-view="daily"]').textContent`)).includes("தினசரி") &&
+    (await ev(`document.getElementById('statTithi').textContent`)).includes("துவாதசி"));
+  log("Tamil: Noto Tamil fonts are in the applied body/heading stacks, header still 56px, no overflow",
+    (await ev(`getComputedStyle(document.body).fontFamily`)).includes("Noto Sans Tamil") &&
+    (await ev(`document.querySelector('.site-header, header').getBoundingClientRect().height`)) === 56 &&
+    (await ev(`document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1`)));
+  // Persistence: the choice is restored on the next visit (on-device only).
+  await nav(base + "/");
+  await appReady();
+  // Same restore wait the fix-1 checks use (result on + graha rows),
+  // then the language assertions read the finished render.
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "chart restored after reload");
+  // NB: the restored chart is the ACTIVE PROFILE, which is not
+  // necessarily the chart on screen before the reload (earlier sections
+  // generate several) — so this asserts the language state, not a
+  // specific tithi: html lang + stored choice + the restored chart's
+  // panchanga line rendered in Tamil script with no user action.
+  log("Tamil: language persists across a reload (kv-lang, on-device)",
+    (await ev(`document.documentElement.lang`)) === "ta" &&
+    (await ev(`localStorage.getItem('kv-lang')`)) === "ta" &&
+    /[\u0B80-\u0BFF]/.test(await ev(`document.getElementById('statTithi').textContent`)),
+    `statTithi after reload: ${await ev(`document.getElementById('statTithi').textContent`)}`);
+  await openLangMenu();
+  await click('[data-lang="en"]');
+  log("Language menu: back to English restores the canonical strings",
+    (await ev(`document.documentElement.lang`)) === "en" &&
+    (await ev(`document.querySelector('[data-view="daily"]').textContent`)).includes("Daily"));
+
   // ---------- E. Print media reveals everything ----------
   await send("Emulation.setEmulatedMedia", { media: "print" });
   log("print: hidden sub-tab sections revealed",

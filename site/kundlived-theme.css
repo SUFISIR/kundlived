@@ -32,8 +32,8 @@
   --chart-asc: #8A5F0E;
   --radius: 10px;
   --radius-lg: 14px;
-  --font-body: "Source Sans 3", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-head: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif;
   color-scheme: light;
 }
 

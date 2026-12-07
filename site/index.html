@@ -69,7 +69,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@500;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Serif+Tamil:wght@500;600&display=swap" rel="stylesheet">
   <script>try { var kvTheme = localStorage.getItem("kv-theme"); if (kvTheme === "light" && !localStorage.getItem("kv-theme-v2")) { kvTheme = "paper"; try { localStorage.setItem("kv-theme", "paper"); } catch (e) {} } if (kvTheme === "dark" || kvTheme === "light" || kvTheme === "paper") document.documentElement.dataset.theme = kvTheme; try { localStorage.setItem("kv-theme-v2", "1"); } catch (e) {} } catch (e) { /* private mode: follow the device */ }</script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
@@ -109,6 +109,17 @@
               <span data-i18n="bPrint">Print / Save PDF</span>
             </button>
             <button type="button" class="btn-ghost theme-toggle" id="themeToggle" aria-label="Colour theme: Auto, Paper, Light or Dark">Theme: Auto</button>
+            <hr class="menu-sep">
+            <div class="menu-lang">
+              <span class="menu-lang-label" data-i18n="langMenuLbl">Language</span>
+              <div class="lang-choices">
+                <button type="button" class="btn-ghost lang-choice" id="langChoiceEn" data-lang="en" aria-pressed="true">English</button>
+                <button type="button" class="btn-ghost lang-choice" id="langChoiceHi" data-lang="hi" aria-pressed="false">हिंदी</button>
+                <button type="button" class="btn-ghost lang-choice" id="langChoiceMr" data-lang="mr" aria-pressed="false">मराठी</button>
+                <button type="button" class="btn-ghost lang-choice" id="langChoiceTa" data-lang="ta" aria-pressed="false">தமிழ்</button>
+              </div>
+              <p class="menu-note" id="langNote" hidden></p>
+            </div>
             <hr class="menu-sep">
 <div class="tools-group">
             <h3 data-i18n="grpKundli">Kundli</h3>
@@ -1476,6 +1487,7 @@
           </button></h3>
           <div class="acc-body"><div class="acc-body-inner">
         <div class="panel" id="privacyDetail"></div>
+        <p class="note-text" data-i18n="methodLangNote">The Marathi and Tamil interfaces follow standard panchanga usage (Maharashtra panchanga convention; Tamil Panchangam convention). The computed vocabulary comes from a curated term dictionary, not machine translation. Where a term has several established forms, the most common panchanga form is used. If you spot an error, please tell us through the “Report a wrong number” channel.</p>
           </div></div>
         </div>
 

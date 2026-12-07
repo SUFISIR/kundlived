@@ -1268,3 +1268,87 @@ e2e **238/238**; benchmark **103/103**; oracle ladder **PASS**
 (worst body Mercury 0.00102°; 1900 Moon note reproduced). Total
 files under `site/`: **9,841** (Pages limit 20,000). No app code
 changed, so the SW cache stays `kundlived-v13-phaseB`.
+
+## Mega Phase D — Languages: Marathi + Tamil, dictionary-first (2026-12-07)
+
+The i18n system grows from English + Hindi to a four-language registry
+(`LANGS` / `STRINGS` in `js/i18n.js`): **en · hi · mr · ta**. The core
+principle from the roadmap research holds: the computed vocabulary is
+never machine-translated sentence-by-sentence — it comes from curated
+per-language term dictionaries, and UI chrome is translated as strings
+through the same architecture Hindi used.
+
+- **Term dictionaries (per language, in `js/i18n.js`)** — 12 rashis,
+  10 graha names (name-keyed), 27 nakshatras, 30 tithis, 27 yogas,
+  11 karanas, 7 varas, 12 Gregorian months, both pakshas, 12
+  traditional months (Marathi चैत्र…फाल्गुन; Tamil சித்திரை…பங்குனி)
+  and the 15 festival names keyed by festival id. Sources: standard
+  Marathi panchanga usage (Kalnirnay / Maharashtra panchanga
+  convention; Marathi shares the Sanskrit technical vocabulary in
+  Devanagari) and standard Tamil Panchangam usage (Tamil month, weekday
+  and rashi names; established Tamil nakshatra spellings —
+  அஸ்வினி, கார்த்திகை, மிருகசீரிஷம், திருவாதிரை, பூரட்டாதி…). Where a
+  term has several established forms, the most common panchanga form
+  is used; the Method view carries a language note saying exactly
+  this and inviting corrections via the Report-a-wrong-number channel.
+- **UI dictionaries** — MR and TA each carry the full key set of the
+  Hindi dictionary (472 keys incl. the Phase D additions `langNote`,
+  `langMenuLbl`, `methodLangNote`), verified at full parity by the new
+  suite. Marathi reuses a Hindi string only where the Marathi is
+  genuinely identical (99 of 472 — Sanskrit technical terms); Tamil
+  shares none (different script).
+- **Dynamic render paths** — all ~290 former `lang === "hi" ? … : …`
+  sites in `app.js` now go through a four-way picker `tx(en, hi, mr,
+  ta)` (Daily path, verdicts, alerts, summaries, toolbar, scanner,
+  matching, ACG, Shuddhi cards, Prasna note, profile messages, theme
+  label). Computed names localize through the term tables at render:
+  panchanga tithi/yoga/karana/vara/paksha in the summary rail, stat
+  cards, Copy Data block and the Daily table + personal strip;
+  festival names in the calendar; Moon-transit themes in Daily
+  (`MOON_TRANSIT_THEMES_MR/TA` in `daily.js`); the drift-alarm audit
+  note in all four states (`reconcile.js` AUDIT_STRINGS mr/ta, locked
+  substrings preserved); Sade Sati phase names and the scanner's
+  activity labels per language.
+- **Language menu** — the header button keeps its English ↔ हिंदी
+  quick-toggle (e2e-locked behaviour); the Export ▾ menu gains a
+  Language item with all four languages (endonym buttons), an
+  active-state marker, and — for every non-English language — the
+  honest note in that language: interface in your language, long
+  explanations still in English. The choice persists on-device only
+  (`kv-lang` in localStorage; restored on the next visit). Long-form
+  prose (plain-reading blocks, dasha notes, Math panel bodies) remains
+  English in mr/ta exactly as documented for Hindi — not silently
+  expanded.
+- **Fonts** — Noto Sans Tamil + Noto Serif Tamil join the existing
+  Google Fonts pipeline and the `--font-body` / `--font-head` stacks
+  (Devanagari Noto already covers Marathi). E2E asserts the Tamil
+  stacks are the applied ones, the header stays 56px and there is no
+  horizontal overflow in Tamil mode.
+- **Coverage guard** — new suite `tests/verify-phaseD.mjs` (49 checks,
+  wired into verify.yml): key parity for mr/ta against the Hindi
+  reference set, every `data-i18n` key in index.html present in mr/ta,
+  right-script guards (Tamil values carry Tamil script, Marathi
+  Devanagari), term-table sizes + anchors, festival-id cross-check
+  against `festivals.js`, audit-note and theme coverage, and a source
+  guard against the retired HI-only name arrays (this guard caught a
+  real leftover — `paintNamesControls` still referenced
+  `NAKSHATRAS_HI` after the import cleanup — fixed to use `nakName()`).
+  The four endonym buttons are allowlisted in `i18n-coverage` with the
+  reason recorded (a language's name in its own script is identical in
+  every UI language by design). E2E adds 6 Phase D checks (Marathi
+  switch + dictionary tithi, Tamil switch + dictionary tithi, Tamil
+  font stacks + 56px header, persistence across reload, back to
+  English).
+- **File budget** — zero new deployed files: all language data lives
+  inside the existing `js/i18n.js` / `js/app.js` / `js/daily.js`;
+  site total stays 9,842 files (limit 20,000). The Phase C generated
+  static pages remain English-only (translating ~9,800 generated pages
+  × 2 languages would break the file budget; noted honestly here).
+  SW cache `kundlived-v14-phaseD`.
+
+### Totals after Phase D
+
+Node battery **2,875 checks, 0 failed** (2,826 + verify-phaseD 49);
+e2e **244/244** (238 + 6 Phase D); benchmark **103/103**; oracle
+ladder **PASS** (worst body Mercury 0.00102°; 1900 Moon 25.4″ note
+reproduced). Files under `site/`: **9,842**.

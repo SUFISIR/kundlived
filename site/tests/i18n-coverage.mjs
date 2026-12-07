@@ -9,6 +9,9 @@
 //  - folioTitle: text is set by JS (chart holder's name).
 //  - sankrantiHead: heading contains the dynamic #sankrantiYear span.
 //  - langToggle: the toggle's label IS the other language's name.
+//  - langChoice{En,Hi,Mr,Ta} (Phase D): language endonym buttons — each
+//    language's name in its own script is identical in every UI
+//    language by design (that is how language menus work).
 //  - themeToggle: label is set by JS ("Theme: Auto/Light/Dark").
 //  - accToggleAll: label is set by JS ("Expand all"/"Collapse all",
 //    language-aware via accPaintToggle in app.js).
@@ -32,7 +35,7 @@ const bad = [];
 const ok = (name, cond, extra = "") => { if (cond) { pass++; } else { fail++; bad.push(`${name} ${extra}`); } };
 
 const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
-const ALLOW_IDS = new Set(["folioTitle", "langToggle", "themeToggle", "accToggleAll", "submitBtn", "copySummaryBtn", "shareLinkBtn", "savOn", "savOff", "transitOn", "transitOff", "aspectOn", "aspectOff", "ovSensApply", "exportBtn"]);
+const ALLOW_IDS = new Set(["folioTitle", "langToggle", "themeToggle", "accToggleAll", "submitBtn", "copySummaryBtn", "shareLinkBtn", "savOn", "savOff", "transitOn", "transitOff", "aspectOn", "aspectOff", "ovSensApply", "exportBtn", "langChoiceEn", "langChoiceHi", "langChoiceMr", "langChoiceTa"]);
 const items = [];
 for (const m of html.matchAll(/<(h2|h3|h4)([^>]*)>([\s\S]*?)<\/\1>/g)) items.push({ kind: m[1], attrs: m[2], inner: m[3] });
 for (const m of html.matchAll(/<span class="field-label"([^>]*)>([\s\S]*?)<\/span>/g)) items.push({ kind: "label", attrs: m[1], inner: m[2] });
