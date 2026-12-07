@@ -59,16 +59,31 @@ const extless = (u) => {
   if (u.endsWith(".html")) return u.slice(0, -".html".length);
   return u;
 };
+/* Pages serves a directory page at its TRAILING-SLASH URL with a
+ * 200 (the slash-less form 308-redirects to it — verified live), so
+ * the canonical form of every generated page is "/<path>/". Links to
+ * generated pages are normalised to that form; file-backed pages
+ * (the hand-written guides) and data files keep their own form. */
+const slashify = (u) => {
+  if (typeof u !== "string" || !u.startsWith("/") || u === "/" || u.endsWith("/")) return u;
+  if (u.startsWith("/guides/") || u.startsWith("/api/")) return u; // file-backed
+  if (/\.[a-z0-9]+$/i.test(u)) return u; // data file (.json, .ics, .txt…)
+  return u + "/";
+};
 const extlessBody = (html) => String(html ?? "")
   .replace(/href="([^"]+?)\.html([#"])/g, 'href="$1$2')
-  .replace(/href="([^"]+?)\/index([#"])/g, 'href="$1/$2');
+  .replace(/href="([^"]+?)\/index([#"])/g, 'href="$1/$2')
+  .replace(/href="(\/[^"#?]*)"/g, (m, u) => `href="${slashify(u)}"`);
 function page(rel, opts) {
   const fileRel = rel === "index.html" ? rel
     : rel.endsWith("/index.html") ? rel
     : rel.replace(/\.html$/, "/index.html");
   const o = { ...opts };
-  o.path = extless(opts.path || ("/" + rel));
-  if (o.crumbs) o.crumbs = o.crumbs.map(([label, href]) => [label, extless(href)]);
+  // The canonical path is derived from the file layout, not from the
+  // authored path: <dir>/index.html is served at /<dir>/ (200).
+  o.path = "/" + fileRel.replace(/index\.html$/, "");
+  if (o.crumbs) o.crumbs = o.crumbs.map(([label, href]) => [label, slashify(extless(href))]);
+  if (o.alternates) o.alternates = o.alternates.map((a) => ({ ...a, href: slashify(a.href) }));
   if (o.body) o.body = extlessBody(o.body);
   write(fileRel, pageShell(o));
   generatedUrls.push(o.path);
@@ -1120,10 +1135,10 @@ write("api/v1/index.json", JSON.stringify({
     urls.map((u) => {
       // hreflang alternates for the core route pairs (en <-> hi).
       const p = u.replace(SITE, "");
-      const pair = CORE_ROUTES.find((r) => p === `/${r.slug}` || p === `/hi/${r.slug}`);
+      const pair = CORE_ROUTES.find((r) => p === `/${r.slug}/` || p === `/hi/${r.slug}/`);
       let alts = "";
       if (pair) {
-        const en = SITE + "/" + pair.slug, hi = SITE + "/hi/" + pair.slug;
+        const en = SITE + "/" + pair.slug + "/", hi = SITE + "/hi/" + pair.slug + "/";
         alts = `\n    <xhtml:link rel="alternate" hreflang="en" href="${en}"/>`
           + `\n    <xhtml:link rel="alternate" hreflang="hi" href="${hi}"/>`
           + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>`;

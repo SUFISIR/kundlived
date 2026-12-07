@@ -78,9 +78,9 @@ const hreflangsOf = (h) => [...h.matchAll(/<link rel="alternate" hreflang="([^"]
 /* ---- 1. Priority-route gate --------------------------------------- */
 const PRIORITY = [
   { path: "/", pair: "/hi/", types: ["WebApplication"] },
-  { path: "/method", pair: "/hi/method", types: ["WebApplication", "FAQPage"] },
-  { path: "/panchang", pair: "/hi/panchang", types: ["WebApplication"] },
-  { path: "/compatibility", pair: "/hi/compatibility", types: ["WebApplication"] },
+  { path: "/method/", pair: "/hi/method/", types: ["WebApplication", "FAQPage"] },
+  { path: "/panchang/", pair: "/hi/panchang/", types: ["WebApplication"] },
+  { path: "/compatibility/", pair: "/hi/compatibility/", types: ["WebApplication"] },
 ];
 const priorityPages = new Map();
 for (const r of PRIORITY) {
@@ -99,7 +99,7 @@ for (const r of PRIORITY) {
     try { types = ldTypes(body); } catch (e) { check(`gate ${p}: JSON-LD parses`, false, e.message); }
     for (const t of r.types) check(`gate ${p}: JSON-LD has ${t}`, types.includes(t), types.join(","));
     const alts = hreflangsOf(body);
-    const en = r.path === "/" ? "/" : r.path, hi = r.pair;
+    const en = r.path, hi = r.pair;
     check(`gate ${p}: hreflang en/hi/x-default reciprocal set`,
       alts.some(([l, h]) => l === "en" && h === ORIGIN + en)
       && alts.some(([l, h]) => l === "hi" && h === ORIGIN + hi)
@@ -166,12 +166,12 @@ check("crawl: zero broken internal links in the deployed tree", broken.length ==
     return !(exists(b + "/index.html") || exists(b + ".html") || exists(b));
   });
   check("sitemap: every loc resolves to a real file", missing.length === 0, missing.slice(0, 3).join(", "));
-  for (const p of ["/panchang", "/compatibility", "/astrocartography", "/method", "/hast-rekha", "/hi/",
-    "/hi/panchang", "/hi/compatibility", "/hi/astrocartography", "/hi/method", "/hi/hast-rekha",
-    "/ayanamsa-comparison", "/sandhi-calculator", "/vargottama-checker", "/sade-sati-2026-2027",
-    "/panchang-2026-2027", "/rahu-kaal-today", "/yogas/", "/yogas/gajakesari-yoga",
-    "/yogas/pancha-mahapurusha", "/yogas/kemadruma-bhanga", "/yogas/budhaditya-yoga",
-    "/kundli-matching", "/free-kundli"]) {
+  for (const p of ["/panchang/", "/compatibility/", "/astrocartography/", "/method/", "/hast-rekha/", "/hi/",
+    "/hi/panchang/", "/hi/compatibility/", "/hi/astrocartography/", "/hi/method/", "/hi/hast-rekha/",
+    "/ayanamsa-comparison/", "/sandhi-calculator/", "/vargottama-checker/", "/sade-sati-2026-2027/",
+    "/panchang-2026-2027/", "/rahu-kaal-today/", "/yogas/", "/yogas/gajakesari-yoga/",
+    "/yogas/pancha-mahapurusha/", "/yogas/kemadruma-bhanga/", "/yogas/budhaditya-yoga/",
+    "/kundli-matching/", "/free-kundli/"]) {
     check(`sitemap lists ${p}`, locs.includes(ORIGIN + p));
   }
   check("sitemap index lists the seo family",

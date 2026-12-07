@@ -46,9 +46,9 @@ const CSS = `
  *  with their own `related` list of [label, href, description]. */
 export const RELATED_DEFAULT = [
   ["Free Kundli Calculator", "/", "Your full birth chart — vargas, dashas, Shadbala — computed in your browser, nothing stored."],
-  ["Daily Panchanga & Muhurta", "/panchang", "Today's tithi, nakshatra, Rahu Kaal and muhurta windows for your city."],
-  ["Ayanamsa Comparison — Lahiri vs KP vs Raman vs True Chitra", "/ayanamsa-comparison", "See the four ayanamsas side by side, in degrees, and what the difference does to a chart."],
-  ["Method & the 103-Chart Benchmark", "/method", "How every number is calculated, and the published benchmark that verifies it."],
+  ["Daily Panchanga & Muhurta", "/panchang/", "Today's tithi, nakshatra, Rahu Kaal and muhurta windows for your city."],
+  ["Ayanamsa Comparison — Lahiri vs KP vs Raman vs True Chitra", "/ayanamsa-comparison/", "See the four ayanamsas side by side, in degrees, and what the difference does to a chart."],
+  ["Method & the 103-Chart Benchmark", "/method/", "How every number is calculated, and the published benchmark that verifies it."],
 ];
 
 /**

@@ -1601,3 +1601,17 @@ scheme). Sitemap: **194 URLs** (170 + 25 new − 1 test page).
 Files under `site/`: **10,525** (limit 20,000). Payload note: the
 homepage no longer preloads ~2.5 MB of ephemeris on first paint;
 the app payload itself is otherwise unchanged in size.
+
+**Post-push live-verification correction (same round):** fetching
+the deployed routes showed Cloudflare Pages serves a directory
+page at its *trailing-slash* URL with a 200 (`/method/`), while the
+slash-less form 308-redirects to it (`/method` → `/method/`). The
+first commit of this round declared slash-less canonicals — the
+same class of redirect-canonical defect as audit finding 1, caught
+by live verification rather than by the local suites (the local
+test server resolves both forms). All generated canonicals, OG
+URLs, sitemap locs, hreflang hrefs, crumbs and internal links to
+generated pages now use the trailing-slash form that Pages serves
+with a 200; file-backed pages (the guides) keep their extensionless
+form, which Pages also serves with a 200. verify-seo's gate now
+asserts the canonical in the served (slashed) form.
