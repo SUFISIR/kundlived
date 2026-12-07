@@ -21,6 +21,17 @@ jobs:
         with:
           node-version: 24
 
+      # verify.mjs cross-checks 3 sanity charts against the Swiss
+      # Ephemeris via a Python oracle at a fixed local path
+      # (tests/pyjhora_ref.py, needs only pyswisseph). Provision a
+      # venv at that exact path so the check runs in CI unchanged.
+      - name: Provision the Swiss Ephemeris oracle for verify.mjs
+        run: |
+          sudo mkdir -p /home/hatch/workspace/research_notes/kundli-github-upgrade-20261206
+          sudo chown -R "$USER" /home/hatch
+          python3 -m venv /home/hatch/workspace/research_notes/kundli-github-upgrade-20261206/venv
+          /home/hatch/workspace/research_notes/kundli-github-upgrade-20261206/venv/bin/pip install --quiet pyswisseph==2.10.3.2
+
       - name: Node verification suites
         working-directory: site
         run: |
