@@ -13,6 +13,16 @@
  * resolve to one of the two real offsets; that ambiguity is inherent
  * to the civil time itself, not to this function.
  */
+/**
+ * The single source for the timezone-database wording printed on the
+ * Chart Receipt (Copy Data and the print footer take it from the same
+ * receipt lines). Offsets come from the IANA tz database as shipped
+ * in the visitor's own browser (Intl/ICU), so the version in force is
+ * the browser's; the auto-updater watches upstream tzdb releases,
+ * and this label is the one place the receipt's wording lives.
+ */
+export const TZDB_SOURCE_LABEL = "IANA tzdb via your browser's Intl/ICU";
+
 const dtfCache = new Map();
 function formatter(iana) {
   let f = dtfCache.get(iana);

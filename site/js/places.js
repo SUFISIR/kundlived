@@ -120,6 +120,26 @@ export function findPlace(label) {
   return (
     PLACES.find((p) => `${p.name}, ${p.state}`.toLowerCase() === t) ||
     PLACES.find((p) => p.name.toLowerCase() === t) ||
+    EXTRA_PLACES.get(t) ||
     null
   );
+}
+
+// Session registry for places picked from the GeoNames gazetteer
+// (js/gazetteer.js). A picked place is registered here so findPlace —
+// and therefore every form's change handler — resolves it exactly
+// like a built-in entry for the rest of the session. Nothing is
+// persisted and nothing leaves the device. The curated PLACES above
+// are always consulted first and always win.
+const EXTRA_PLACES = new Map();
+export function registerPlace(p) {
+  if (!p || !p.name || !p.state) return;
+  const entry = {
+    name: p.name, state: p.state, lat: p.lat, lon: p.lon,
+    tz: typeof p.tz === "number" ? p.tz : 330,
+    iana: p.iana || null, source: p.source || "geonames",
+  };
+  EXTRA_PLACES.set(`${entry.name}, ${entry.state}`.toLowerCase(), entry);
+  const byName = entry.name.toLowerCase();
+  if (!EXTRA_PLACES.has(byName)) EXTRA_PLACES.set(byName, entry);
 }

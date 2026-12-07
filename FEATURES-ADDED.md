@@ -1352,3 +1352,107 @@ Node battery **2,875 checks, 0 failed** (2,826 + verify-phaseD 49);
 e2e **244/244** (238 + 6 Phase D); benchmark **103/103**; oracle
 ladder **PASS** (worst body Mercury 0.00102°; 1900 Moon 25.4″ note
 reproduced). Files under `site/`: **9,842**.
+
+## Mega Phase E — Strength: GeoNames gazetteer, WASM diet, robustness (2026-12-07)
+
+- **GeoNames gazetteer** (`tools/gen-gazetteer/build_gazetteer.py` →
+  `site/data/places/`, runtime `js/gazetteer.js`) — the 95-place
+  curated list is now backed by a GeoNames-derived dataset
+  (CC BY 4.0; attribution printed in the Method licences panel and
+  carried in every shard header + `index.json`): **66,977 places,
+  179,763 index rows, 654 prefix shards + index, 9,722,678 bytes
+  total** (largest shard `sa.json` 382 KB), loaded on demand per
+  two-letter name prefix and runtime-cached by the service worker —
+  nothing is added to the shell precache, so boot weight is
+  unchanged and a shard once fetched works offline. Scope, chosen
+  deliberately and recorded here: India = populated places with
+  population ≥ 1,000 (7,218) plus every administrative seat
+  (PPLC/PPLA/PPLA2–5/PPLG) regardless of population → 7,250 rows;
+  world = GeoNames cities500 with population ≥ 5,000 (63,075 rows).
+  The remaining ~550k Indian GeoNames rows carry no population and
+  are mostly duplicate-spelled hamlet names (~30 MB of shards) —
+  they stay reachable through the existing Open-Meteo live search,
+  which remains the fallback. Alternate names are indexed as extra
+  rows (ASCII, length ≥ 4, ranked different-shard-first then by
+  edit distance, cap 5) plus a hand-verified renames table, so
+  Banaras→Varanasi, Bombay→Mumbai, Calcutta→Kolkata, Madras→Chennai,
+  Poona→Pune, Baroda→Vadodara, Solapur→Sholapur, Panaji→Panjim,
+  Peking→Beijing, Saigon→Ho Chi Minh City and ~30 more resolve.
+  Search UX is the existing autocomplete: curated hits render
+  instantly first, gazetteer hits append debounced (250 ms,
+  token-guarded) labelled "· GeoNames"; picking one registers it in
+  `places.js` (`registerPlace`) so the ordinary change flow — IANA
+  zone from GeoNames, historical offset via `tz.js` — applies
+  unchanged. **Curated entries always win**: `findPlace` checks the
+  curated 95 before the registry (a suite plants an impostor Hisar
+  and proves it cannot shadow the real one), and gazetteer hits
+  duplicating a curated label are skipped. Curated-vs-GeoNames
+  coordinate comparison (`tools/gen-gazetteer/curated-diff.txt`):
+  **Solapur disagrees by 1.004° of longitude (curated 74.9064 vs
+  GeoNames 75.9104 — the curated value looks like a digit
+  transposition, but per the owner's rule the curated entry stands
+  and the disagreement is reported, not silently fixed)**; Howrah
+  0.055°, Dubai 0.128°, Singapore 0.062°, Dhaka 0.100° are
+  city-centre definition differences. Kurukshetra is not in the
+  dataset (GeoNames pop 0, not an admin seat) and stays covered by
+  the curated list. Historical path re-verified end to end: the
+  gazetteer's Hisar zone (Asia/Kolkata) through `tz.js` yields the
+  wartime **+6:30** offset for a 1943 birth.
+  Two wiring defects found and fixed on the way: the place input
+  handler returned early when no curated place matched, so
+  gazetteer (and, latently, the Open-Meteo) lookups never fired for
+  gazetteer-only towns — the lookups now run before the curated
+  branch; and the e2e caught that GeoNames' own spelling
+  "Fatehābād" (diacritics) is what the dropdown shows.
+- **WASM diet** (`tools/swisseph-diet/repack_data.py`; pristine
+  package kept in `tools/swisseph-package-orig/`) — the shipped
+  `swisseph.data` bundled `seas_18.se1`, the asteroid ephemeris
+  (223,002 bytes). No code path computes an asteroid body (no
+  asteroid number is ever passed to `swe_calc`), so the file was
+  repacked out and the `loadPackage` metadata rewritten to match.
+  The cut is kept only because the FULL battery + 103/103 benchmark
+  + oracle ladder pass unchanged against the dieted bundle
+  (`verify-phaseE` also guards the package metadata: no seas file,
+  contiguous offsets, `remote_package_size` == shipped length).
+  Initial payload, measured like-for-like against git HEAD
+  (HTML+CSS+JS+WASM/data+SW/manifest+yogas+icons):
+  **4,063,129 → 3,847,948 bytes (−215,181, −5.3%)** — the diet's
+  −223,058, partly offset by +7,877 of new code (gazetteer module,
+  wiring, attribution). No other cut was provably safe: the
+  remaining `.se1` files (planets, Moon, fixed stars) are all read,
+  and the JS/CSS is suite-covered as-is. The honest number is a
+  small one; it is reported, not padded.
+- **Robustness** — (a) the Chart Receipt's tzdb wording now comes
+  from a single exported constant, `TZDB_SOURCE_LABEL` in
+  `js/tz.js` (no version number is printed because browsers do not
+  expose one; the label says exactly that — IANA tzdb via the
+  visitor's Intl/ICU — and a suite guards against the literal
+  creeping back into app.js); (b) e2e now sweeps the edge births —
+  polar Tromsø at midsummer, year 1000, year 2300, antimeridian
+  longitude 179.9 — each renders a chart with no NaN and no page
+  errors (the engine's Moshier fallback covers the years the
+  `.se1` files do not); (c) e2e re-verifies the Render API's
+  oracle-only role with every onrender.com request rejected: the
+  golden chart renders and the audit note shows the honest
+  "unavailable — may be asleep" state.
+- **Coverage guard** — new suite `tests/verify-phaseE.mjs`
+  (31 checks, wired into verify.yml): shard/index integrity and
+  CC BY 4.0 headers, search behaviour through the real
+  `gazetteer.js` (renames, small-town + zone resolution, dedupe,
+  nonsense → empty), the 1943-Hisar +6:30 path, curated-95
+  integrity + registry precedence, the tzdb single-source guard,
+  the diet package guards, and the SW guards (gazetteer.js in the
+  shell, shards NOT precached). E2E adds 8 Phase E checks
+  (gazetteer suggest/pick/generate, API-down, 4 edge births).
+  SW cache `kundlived-v15-phaseE`. Site total **10,499 files**
+  (limit 20,000) — the +655 are the gazetteer shards + index.
+
+### Totals after Phase E
+
+Node battery **2,906 checks, 0 failed** (2,875 + verify-phaseE 31);
+e2e **252/252** (244 + 8 Phase E); benchmark **103/103** (through
+the worker, against the dieted bundle); oracle ladder **PASS**
+(worst body Mercury 0.00102° — identical to Phase D; 1900 Moon
+25.4″ DE431-vs-DE440 note reproduced). Files under `site/`:
+**10,499**.
+Initial payload **3,847,948 bytes** (−5.3% vs Phase D).

@@ -9,7 +9,11 @@
 // cache on first fetch, so after the first load the whole site —
 // engine included — works fully offline.
 // Birth data is never sent anywhere by the app itself.
-const CACHE = "kundlived-v14-phaseD";
+// Phase E: the GeoNames place shards under data/places/ are NOT in
+// the precache — they are large and prefix-sharded; the network-first
+// handler below runtime-caches each shard on first use, so a place
+// searched once stays searchable offline.
+const CACHE = "kundlived-v15-phaseE";
 const SHELL = [
   "./",
   "./index.html",
@@ -31,6 +35,7 @@ const SHELL = [
   "./js/ephemeris-jobs.js",
   "./js/ephemeris.worker.js",
   "./js/features.js",
+  "./js/gazetteer.js",
   "./js/i18n.js",
   "./js/kp.js",
   "./js/kp249.js",

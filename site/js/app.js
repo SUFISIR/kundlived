@@ -9,7 +9,8 @@
  */
 import { SIGNS, SIGN_SHORT, NAKSHATRAS, VIM_ORDER, VIM_YEARS, YOGA_NAMES, TITHI_NAMES, VARA_NAMES, norm360, nakshatraOf, navamsaSign, karanaOf, revjulCalc } from "./kundli.js";
 import { ephem } from "./ephemeris-client.js";
-import { PLACES, findPlace } from "./places.js";
+import { PLACES, findPlace, registerPlace } from "./places.js";
+import { searchGazetteer } from "./gazetteer.js";
 import { renderChartSvg } from "./charts.js";
 import { PLANET_NAMES, KARAKA_NAMES, VARGA_FACTORS, VARGA_NAMES } from "./advanced.js";
 import { gunMilan, deepCompare } from "./matching.js";
@@ -27,7 +28,7 @@ import { COAST } from "./visuals.js";
 import { loShu, LO_SHU_LAYOUT } from "./numerology.js";
 import { computeMidpoints, computeBNN, computeSynastry, computeComposite } from "./systems.js";
 import { doshaChecks, bhangaChecks, padaSyllable, PADA_SYLLABLES, combustInfo, yuddhaPairs, vargottamaGrahas, dignityOf, KARAKATVA } from "./features.js";
-import { tzOffsetMinutesFor } from "./tz.js";
+import { tzOffsetMinutesFor, TZDB_SOURCE_LABEL } from "./tz.js";
 import { argala } from "./dashas.js";
 import { aspectedHouses, aspectOrdinals } from "./aspects.js";
 import { findActiveChain, findActivePeriod, localMidnightJd } from "./dasha-tree.js";
@@ -221,6 +222,12 @@ $("lonInput").addEventListener("change", updatePill);
 // the Live Backend geocoding extension is staged in docs/live-backend-task.md)
 const cityList = $("cityList");
 $("placeInput").addEventListener("input", (e) => {
+  // The gazetteer/web lookups go FIRST: the curated branch below
+  // returns early when nothing curated matches, and a town that is
+  // only in the gazetteer must still be searched. Both lookups are
+  // debounced, so their hits append after the curated render.
+  fetchGazSuggestions(e.target.value);
+  fetchGeoSuggestions(e.target.value);
   const q = e.target.value.trim().toLowerCase();
   const matches = (q ? PLACES.filter((p) => `${p.name}, ${p.state}`.toLowerCase().includes(q)) : PLACES.slice(0, 6)).slice(0, 8);
   if (!matches.length) { cityList.classList.remove("open"); return; }
@@ -232,7 +239,6 @@ $("placeInput").addEventListener("input", (e) => {
     $("placeInput").dispatchEvent(new Event("change"));
     cityList.classList.remove("open");
   }));
-  fetchGeoSuggestions(e.target.value);
 });
 document.addEventListener("click", (e) => { if (!e.target.closest(".autocomplete-wrap")) cityList.classList.remove("open"); });
 
@@ -245,6 +251,45 @@ $("ayanamsaSelect").addEventListener("change", (e) => {
   $("orreryCaption").textContent = `Sidereal Geocentric Frame · ${AYANAMSA_LABELS[e.target.value] || e.target.value} Ayanamsa`;
   const tb = $("tbAyanamsa"); if (tb) tb.value = e.target.value;
 });
+
+// ---------- GeoNames gazetteer (Phase E) ----------
+// The built-in curated list renders instantly above; GeoNames hits
+// (66,977 towns/cities, shard-loaded on demand from data/places/)
+// are appended under it, debounced, and dropped if the query has
+// moved on. Picking a hit registers it in places.js so the ordinary
+// change flow (lat/lon, IANA zone, historical offset) applies —
+// the same path a curated pick takes. Curated entries always win:
+// a gazetteer hit whose label matches a curated place is skipped.
+let gazTimer = null;
+let gazToken = 0;
+function fetchGazSuggestions(q) {
+  clearTimeout(gazTimer);
+  const token = ++gazToken;
+  gazTimer = setTimeout(async () => {
+    if (q.trim().length < 2) return;
+    let hits = [];
+    try { hits = await searchGazetteer(q, 8); } catch { return; }
+    if (token !== gazToken || $("placeInput").value.trim() !== q.trim()) return;
+    for (const h of hits) {
+      const label = `${h.name}, ${h.state}`;
+      if (PLACES.some((p) => `${p.name}, ${p.state}`.toLowerCase() === label.toLowerCase())) continue;
+      if ([...cityList.querySelectorAll("li")].some((li) => li.dataset.v === label)) continue;
+      const li = document.createElement("li");
+      li.setAttribute("role", "option");
+      li.dataset.v = label;
+      li.textContent = label + "  · GeoNames";
+      li.addEventListener("click", () => {
+        registerPlace(h);
+        $("placeInput").value = label;
+        selectedIanaTz = null;
+        $("placeInput").dispatchEvent(new Event("change"));
+        cityList.classList.remove("open");
+      });
+      cityList.appendChild(li);
+    }
+    if (hits.length) cityList.classList.add("open");
+  }, 250);
+}
 
 // ---------- geocoding (Live Backend package) ----------
 // Built-in PLACES give instant suggestions; Open-Meteo Geocoding results
@@ -2055,7 +2100,9 @@ function restoreActiveProfile() {
 // Chart Receipt (Phase 0.1): the exact engine, ephemeris basis and
 // conventions behind THIS chart, verified against the shipped files —
 // Swiss Ephemeris 2.10.03 (runtime swe.version()), whose compressed
-// data bundle ships sepl_18/semo_18/seas_18, the DE431-based files.
+// data bundle ships sepl_18/semo_18, the DE431-based files (the
+// asteroid file seas_18 was removed in the Phase E diet — no code
+// path computes an asteroid; the full battery re-verified the cut).
 // Printed on the folio, repeated in the print footer and in Copy Data,
 // so the chart can be reproduced in any other software.
 const EPH_BASIS = "JPL DE431 — Swiss compressed files (sepl_18 / semo_18, 1800–2399; Swiss Moshier fallback outside that range)";
@@ -2077,7 +2124,7 @@ function receiptLines(chart, meta) {
     houses: "Whole Sign (Rashi = Bhava)",
     deltaT: `Swiss Ephemeris built-in model (Stephenson / Morrison / Hohenkerk)${dtSecs !== null ? ` · ΔT at this birth: ${dtSecs.toFixed(1)} s` : ""}`,
     tz: iana
-      ? `${iana} · applied offset ${fmtTz(meta.tz)} · IANA tzdb via your browser's Intl/ICU`
+      ? `${iana} · applied offset ${fmtTz(meta.tz)} · ${TZDB_SOURCE_LABEL}`
       : `Manual offset ${fmtTz(meta.tz)} (no IANA zone selected)`,
     place: `${meta.placeStr} · ${meta.lat.toFixed(4)}°, ${meta.lon.toFixed(4)}°`,
     jd: chart.jdUt.toFixed(5),
@@ -3032,7 +3079,8 @@ $("benchmarkDetail").innerHTML = `
   <p id="benchmarkIntro">Loading the benchmark…</p>
   <div id="benchmarkBlock"><p class="muted">Loading the benchmark table…</p></div>`;
 $("licencesDetail").innerHTML = `
-  <p>KundliVed's own code is open source under AGPL-3.0. The calculation engine is the Swiss Ephemeris, available under GPL-3.0; the site's source (including this engine build) is published with it, as the licence requires. Full notes: <em>docs/LICENCE-NOTES.md</em> in the repository.</p>`;
+  <p>KundliVed's own code is open source under AGPL-3.0. The calculation engine is the Swiss Ephemeris, available under GPL-3.0; the site's source (including this engine build) is published with it, as the licence requires. Full notes: <em>docs/LICENCE-NOTES.md</em> in the repository.</p>
+  <p>Place-search data: <strong>GeoNames</strong> (geonames.org), available under <strong>CC BY 4.0</strong>. The built-in gazetteer (Indian towns and world cities, searched on this device from <em>data/places/</em>) is derived from the GeoNames database dump; the scope and generation method are recorded in <em>tools/gen-gazetteer/</em> in the repository. The hand-checked places in the form's own list are KundliVed's and take precedence wherever the two disagree.</p>`;
 
 fetch("data/benchmark-results.json").then((r) => r.json()).then((b) => {
   const n = b.cases.length;

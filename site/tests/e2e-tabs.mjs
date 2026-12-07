@@ -1178,6 +1178,67 @@ try {
   log("batch 2: matrix container scrolls horizontally",
     (await ev(`getComputedStyle(document.querySelector('.matrix-scroll')).overflowX`)) === "auto");
 
+  // ---------- K. Phase E: gazetteer, API-down, edge births ----------
+  await nav(base + "/");
+  await appReady();
+  // A town that is NOT one of the curated 95: Fatehabad (Haryana)
+  // must arrive from the GeoNames shards, debounced, under the
+  // curated list.
+  await ev(`(() => { const i = document.getElementById('placeInput'); i.value = 'Fatehabad'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await waitFor(`[...document.querySelectorAll('#cityList li')].some((li) => li.textContent.includes('GeoNames'))`, 20000, "gazetteer suggestions");
+  log("phase E: GeoNames gazetteer suggests Fatehabad, Haryana in the place dropdown",
+    await ev(`[...document.querySelectorAll('#cityList li')].some((li) => li.textContent.includes('Haryana') && li.textContent.includes('GeoNames'))`));
+  await ev(`[...document.querySelectorAll('#cityList li')].find((li) => li.textContent.includes('GeoNames')).click()`);
+  log("phase E: picking the gazetteer hit fills place + coordinates",
+    await ev(`document.getElementById('placeInput').value.startsWith('Fateh') && document.getElementById('latInput').value !== '' && document.getElementById('lonInput').value !== ''`));
+  await ev(`(() => {
+    const set = (id, v) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
+    set('dobInput', '1990-01-15'); set('tobInput', '08:30');
+    document.getElementById('kundliForm').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+  })()`);
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "gazetteer chart");
+  log("phase E: a chart generates end-to-end for a gazetteer-picked town",
+    await ev(`!document.getElementById('statLagna').textContent.includes('NaN') && document.getElementById('statLagna').textContent.trim() !== ''`));
+
+  // The Render API is oracle-only: with every onrender.com request
+  // rejected, the golden chart still renders and the audit note
+  // shows the honest "unavailable" state, not an error.
+  const injApi = await send("Page.addScriptToEvaluateOnNewDocument", { source: `
+    const of = window.fetch.bind(window);
+    window.fetch = (u, ...r) => String(u).includes('onrender.com') ? Promise.reject(new TypeError('blocked by e2e')) : of(u, ...r);` });
+  await nav(base + "/");
+  await appReady();
+  await click("#loadSampleBtn");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "api-down chart");
+  await waitFor("document.getElementById('auditNote').textContent.includes('unavailable')", 30000, "api-down audit note");
+  log("phase E: API blocked → chart renders; audit note shows the unavailable state (oracle-only role)",
+    (await ev(`document.getElementById('statLagna').textContent`)).includes("Libra"));
+  await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: injApi.identifier });
+
+  // Edge births: polar latitude, year 1000, year 2300, antimeridian.
+  // Each must render a chart (engine fallback where the ephemeris
+  // files end) — never a blank or NaN view.
+  await nav(base + "/");
+  await appReady();
+  const edgeCases = [
+    ["polar (Tromsø, midsummer)", "Tromsø (manual)", "69.6492", "18.9553", "60", "1990-06-21", "12:00"],
+    ["year 1000", "Hisar (manual)", "29.1492", "75.7217", "330", "1000-05-15", "06:00"],
+    ["year 2300", "Hisar (manual)", "29.1492", "75.7217", "330", "2300-05-15", "06:00"],
+    ["antimeridian (lon 179.9)", "Fiji (manual)", "-17.7134", "179.9", "720", "1990-01-15", "08:30"],
+  ];
+  for (const [label, place, lat, lon, tz, dob, tob] of edgeCases) {
+    const jdBefore = await ev(`document.getElementById('rcJd') ? document.getElementById('rcJd').textContent : ''`);
+    await ev(`(() => {
+      const set = (id, v) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
+      set('placeInput', ${JSON.stringify(place)}); set('latInput', ${JSON.stringify(lat)}); set('lonInput', ${JSON.stringify(lon)});
+      set('tzSelect', ${JSON.stringify(tz)}); set('dobInput', ${JSON.stringify(dob)}); set('tobInput', ${JSON.stringify(tob)});
+      document.getElementById('kundliForm').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    })()`);
+    await waitFor(`document.getElementById('result').classList.contains('on') && document.getElementById('rcJd').textContent !== '' && document.getElementById('rcJd').textContent !== ${JSON.stringify(jdBefore)}`, 60000, `edge chart ${label}`);
+    log(`phase E: edge birth renders — ${label}`,
+      await ev(`!document.getElementById('statLagna').textContent.includes('NaN') && document.getElementById('statLagna').textContent.trim() !== '' && !document.getElementById('statMoon').textContent.includes('NaN')`));
+  }
+
   log("zero page errors across the whole run", exceptions.length === 0, exceptions.slice(0, 2).join(" | "));
 } catch (e) {
   log("E2E harness exception", false, e.message);

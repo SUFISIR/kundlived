@@ -169,3 +169,10 @@ benchmark **103/103** (through the worker), oracle ladder **PASS**,
 independent audit harness **59/59** (layout at 360/375/390px, Sandhi
 slider stress, console/network capture, offline reload, print from
 every theme). SW cache: `kundlived-v12-final-qa`.
+
+## Mega Phase E (Strength: gazetteer, WASM diet, robustness, 2026-12-07)
+
+| Suite | Checks | What it proves |
+|---|---|---|
+| verify-phaseE | 31 | GeoNames gazetteer integrity (index counts == shard sums, CC BY 4.0 header in every shard, in-range coordinates/indices); search through the real `js/gazetteer.js` (Solapur→Sholapur, Banaras→Varanasi, Bombay→Mumbai, Panaji→Panjim, Fatehabad→Haryana + Asia/Kolkata, Toronto→America/Toronto, dedupe, nonsense → []); gazetteer Hisar zone → wartime +6:30 for 1943 via tz.js; curated 95 intact and un-shadowable by the session registry; `TZDB_SOURCE_LABEL` single-source guard; WASM diet package guards (no seas_18, contiguous, size matches); SW guards (gazetteer.js precached, shards not) |
+| e2e-tabs | 252 | Full browser run incl. Phase E: GeoNames suggestion appears for a non-curated town, picking it fills coordinates and generates a chart; Render API blocked → chart renders + audit note shows the unavailable state; edge births render (polar Tromsø, year 1000, year 2300, antimeridian 179.9); zero page errors |
