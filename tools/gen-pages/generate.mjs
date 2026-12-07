@@ -21,11 +21,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   getEngine, GEN_CITIES, CITY40, DELHI, computeDay, computeDayFull, computeFestivals, computeRashifal,
-  nakshatraInfo, tithiInfo, SIGNS, NAKSHATRAS, TITHI_NAMES, slugify,
+  nakshatraInfo, tithiInfo, SIGNS, NAKSHATRAS, TITHI_NAMES, YOGA_NAMES, slugify,
   ayanamsaValues, tithiWindow, saturnRuns, eclipsesOfYears, dayTimings, fmtDeg,
   MUHURTA_CITIES, MUHURTA_PRESETS, computeMuhurta,
 } from "./lib.mjs";
-import { NAKSHATRAS_HI, TITHI_BY_LANG } from "../../site/js/i18n.js";
+import { NAKSHATRAS_HI, TITHI_BY_LANG, YOGA_BY_LANG, KARANA_BY_LANG, VARA_BY_LANG, MONTHS_BY_LANG } from "../../site/js/i18n.js";
 import { pageShell, esc, fmtDateLong, isoOf, addDays, SITE, MONTHS_LONG } from "./template.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -35,6 +35,15 @@ const argDate = process.argv.includes("--date")
 const GEN_DATE = argDate || process.env.GEN_DATE
   || new Date().toISOString().slice(0, 10);
 const [GY, GM, GD] = GEN_DATE.split("-").map(Number);
+/* Sexagesimal arc format (inspection round): the tradition writes
+   nakshatra spans as 13°20′, not 13.33°. Same values, degrees+minutes
+   rendering — pada boundaries are exact multiples of 3°20′. */
+const fmtArc = (deg) => {
+  const totalMin = Math.round(deg * 60);
+  return `${Math.floor(totalMin / 60)}°${String(totalMin % 60).padStart(2, "0")}′`;
+};
+const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const fmtDateShort = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d} ${MONTHS_SHORT[m - 1]} ${y}`; };
 const FEST_YEARS = [2026, 2027];
 const API_PAST_DAYS = 2, API_FUTURE_DAYS = 364;
 
@@ -166,8 +175,8 @@ for (const city of GEN_CITIES) {
     ["Abhijit Muhurta", today.abhijitMuhurta || "—"],
   ].map(([k, v]) => `<div class="fact"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`).join("");
   page(`panchanga/${city.slug}.html`, {
-    title: `Today Panchang & Rahu Kaal — ${city.name} (${fmtDateLong(GEN_DATE)}) | KundliVed`,
-    description: `Today's panchang for ${city.name} (${city.state}): ${today.tithi} tithi, ${today.nakshatra.name} nakshatra, sunrise ${today.sunrise}, Rahu Kaal ${today.rahuKaal} — plus the full ${MONTHS_LONG[cm - 1]} ${cy} month table, computed by KundliVed's engine.`,
+    title: `Panchang — ${city.name} (${fmtDateShort(GEN_DATE)}) | KundliVed`,
+    description: (() => { let d = `Today's panchang for ${city.name} (${city.state}): ${today.tithi} tithi, ${today.nakshatra.name} nakshatra, sunrise ${today.sunrise}, Rahu Kaal ${today.rahuKaal} — plus the full month table, computed by KundliVed.`; if (d.length > 152) d = `Today's panchang for ${city.name} (${city.state}): ${today.tithi} tithi, ${today.nakshatra.name} nakshatra, sunrise ${today.sunrise}, Rahu Kaal ${today.rahuKaal} — by KundliVed.`; return d; })(),
     path: `/panchanga/${city.slug}.html`,
     crumbs: [["Home", "/"], ["Panchanga", "/panchanga/"], [city.name, `/panchanga/${city.slug}.html`]],
     waText: `Panchanga ${city.name} — ${fmtDateLong(GEN_DATE)}: Tithi ${today.tithi}, Nakshatra ${today.nakshatra.name}, Rahu Kaal ${today.rahuKaal}. Full month:`,
@@ -188,8 +197,8 @@ for (const city of GEN_CITIES) {
   });
 }
 page("panchanga/index.html", {
-  title: "Panchanga by City — Tithi, Nakshatra, Rahu Kaal for 26 Indian Cities | KundliVed",
-  description: "Daily panchanga pages for 26 Indian cities — today's tithi, nakshatra, yoga, karana, sunrise, sunset and Rahu Kaal, plus a full month table for each city, computed by KundliVed's own engine.",
+  title: "Panchanga by City — 26 Indian Cities | KundliVed",
+  description: "Daily panchanga for 26 Indian cities — today's tithi, nakshatra, yoga, karana, sunrise, sunset and Rahu Kaal, plus a full month table for each city.",
   path: "/panchanga/",
   crumbs: [["Home", "/"], ["Panchanga", "/panchanga/"]],
   body: `
@@ -258,8 +267,8 @@ for (const year of FEST_YEARS) {
       { q: `Why can another calendar show a different date for ${e.name}?`, a: e.note || "Calendars differ when they use a different deciding moment (sunrise, pradosh, midnight or moonrise) or a different sunrise convention. KundliVed prints the rule it used on this page, so the difference can be checked rather than guessed." },
     ];
     page(`calendar/${year}/${slug}.html`, {
-      title: `${e.name} ${year} — Date, Rule & Katha | KundliVed`,
-      description: `${e.name} in ${year} falls on ${fmtDateLong(e.dateISO)} (Delhi, India). The deciding rule, the tithi timings, the day's muhurta windows, and the traditional katha — computed and printed by KundliVed.`,
+      title: (() => { const full = `${e.name} ${year} — Date, Rule & Katha | KundliVed`; if (full.length <= 59) return full; const bare = `${e.name} ${year} | KundliVed`; return bare.length <= 59 ? bare : `${e.name} ${year}`; })(),
+      description: (() => { let d = `${e.name} ${year} falls on ${fmtDateLong(e.dateISO)} (Delhi). Deciding rule, tithi timings, muhurta windows and the traditional katha — by KundliVed.`; if (d.length > 152) d = `${e.name} ${year} falls on ${fmtDateShort(e.dateISO)} (Delhi). Deciding rule, tithi timings and the traditional katha — by KundliVed.`; return d; })(),
       path: `/calendar/${year}/${slug}.html`,
       crumbs: [["Home", "/"], ["Calendar", "/calendar/"], [`${year}`, `/calendar/${year}.html`], [e.name, `/calendar/${year}/${slug}.html`]],
       waText: `${e.name} ${year}: ${fmtDateLong(e.dateISO)}. Rule & katha:`,
@@ -303,8 +312,8 @@ for (const year of FEST_YEARS) {
     const list = entries.filter(test);
     if (!list.length) continue;
     page(`calendar/${year}/${gslug}.html`, {
-      title: `${gname} Dates ${year} — Full List with Tithi | KundliVed`,
-      description: `All ${list.length} ${gname} dates in ${year} for India, each with its deciding rule and tithi — computed by KundliVed's engine from the tithi at the classical deciding moment.`,
+      title: `${gname} Dates ${year} — Full List | KundliVed`,
+      description: `All ${list.length} ${gname} dates in ${year} for India, each with its deciding rule and tithi — computed from the tithi at the classical deciding moment.`,
       path: `/calendar/${year}/${gslug}.html`,
       crumbs: [["Home", "/"], ["Calendar", "/calendar/"], [`${year}`, `/calendar/${year}.html`], [gname, `/calendar/${year}/${gslug}.html`]],
       waText: `${gname} dates ${year} (${list.length} observances):`,
@@ -322,8 +331,8 @@ for (const year of FEST_YEARS) {
 
   // Year hub: every entry, one table.
   page(`calendar/${year}.html`, {
-    title: `Hindu Festival & Vrat Calendar ${year} — Dates, Rules, Katha | KundliVed`,
-    description: `The complete ${year} festival and vrat calendar for India: ${entries.length} observances with computed dates, the deciding rule for each, and katha for the major festivals.`,
+    title: `${year} Hindu Festival Calendar — Dates & Rules | KundliVed`,
+    description: `The ${year} festival and vrat calendar for India: ${entries.length} observances with computed dates, deciding rules, and katha for the major festivals.`,
     path: `/calendar/${year}.html`,
     crumbs: [["Home", "/"], ["Calendar", "/calendar/"], [`${year}`, `/calendar/${year}.html`]],
     waText: `KundliVed festival & vrat calendar ${year} — ${entries.length} observances with rules:`,
@@ -361,7 +370,7 @@ for (const year of FEST_YEARS) {
 }
 page("calendar/index.html", {
   title: "Festival & Vrat Calendars — 2026 & 2027 | KundliVed",
-  description: "KundliVed's computed Hindu festival and vrat calendars for 2026 and 2027 — every date decided by a printed rule, with katha, JSON downloads and .ics calendar files.",
+  description: "KundliVed's computed Hindu festival and vrat calendars for 2026 and 2027 — every date from a printed rule, with katha, JSON downloads and .ics files.",
   path: "/calendar/",
   crumbs: [["Home", "/"], ["Calendar", "/calendar/"]],
   body: `
@@ -410,8 +419,8 @@ for (const kind of ["weekly", "monthly"]) {
     const firstSentence = row.text.split(". ")[0] + ".";
     const period = fmtPeriod(res.startISO, res.endISO, kind);
     page(`rashifal/${kind}/${slug}.html`, {
-      title: `${row.sign} ${kind === "weekly" ? "Weekly" : "Monthly"} Rashifal — ${period} | KundliVed`,
-      description: `${row.sign} ${kind} rashifal for ${period}: ${esc(firstSentence)} Built from the actual transits — Saturn, Jupiter, Rahu and Ketu houses and every ingress date are printed with it.`,
+      title: `${row.sign} ${kind === "weekly" ? "Weekly" : "Monthly"} Rashifal — ${period}`,
+      description: `${row.sign} ${kind} rashifal for ${period}, built from the actual transits — Saturn, Jupiter, Rahu and Ketu houses and ingress dates printed.`,
       path: `/rashifal/${kind}/${slug}.html`,
       crumbs: [["Home", "/"], ["Rashifal", "/rashifal/"], [kind === "weekly" ? "Weekly" : "Monthly", `/rashifal/${kind}/`], [row.sign, `/rashifal/${kind}/${slug}.html`]],
       waText: `${row.sign} ${kind === "weekly" ? "Weekly" : "Monthly"} Rashifal (${period}): ${firstSentence}`,
@@ -432,7 +441,7 @@ for (const kind of ["weekly", "monthly"]) {
     });
   }
   page(`rashifal/${kind}/index.html`, {
-    title: `${kind === "weekly" ? "Weekly" : "Monthly"} Rashifal for All 12 Moon Signs — ${fmtPeriod(res.startISO, res.endISO, kind)} | KundliVed`,
+    title: `${kind === "weekly" ? "Weekly" : "Monthly"} Rashifal for All 12 Moon Signs | KundliVed`,
     description: `${kind === "weekly" ? "Weekly" : "Monthly"} rashifal for all 12 Moon signs, ${fmtPeriod(res.startISO, res.endISO, kind)}, each built from that sign's actual transit facts — printed alongside the reading.`,
     path: `/rashifal/${kind}/`,
     crumbs: [["Home", "/"], ["Rashifal", "/rashifal/"], [kind === "weekly" ? "Weekly" : "Monthly", `/rashifal/${kind}/`]],
@@ -443,7 +452,7 @@ for (const kind of ["weekly", "monthly"]) {
   });
 }
 page("rashifal/index.html", {
-  title: "Rashifal — Weekly & Monthly for All 12 Moon Signs | KundliVed",
+  title: "Rashifal — Weekly & Monthly, All 12 Moon Signs | KundliVed",
   description: "KundliVed's weekly and monthly rashifal for all 12 Moon signs — every reading printed with the transit facts it was built from.",
   path: "/rashifal/",
   crumbs: [["Home", "/"], ["Rashifal", "/rashifal/"]],
@@ -530,15 +539,16 @@ for (let n = 0; n < 27; n++) {
   const slug = slugify(info.name);
   const [deity, symbol, gana, note] = NAK_META[n];
   const prev = nakshatraInfo((n + 26) % 27), next = nakshatraInfo((n + 1) % 27);
-  const desc = `${info.name} nakshatra: ruled by ${info.lord}, deity ${deity.split(",")[0]}, symbol ${symbol}. Sidereal span ${info.startDeg.toFixed(2)}°–${info.endDeg.toFixed(2)}°, four padas with navamsa signs and name syllables — computed by KundliVed.`;
+  let desc = `${info.name} nakshatra: ruled by ${info.lord}, deity ${deity.split(",")[0]}, symbol ${symbol}. Four padas, navamsa signs and name syllables — computed by KundliVed.`;
+  if (desc.length > 152) desc = `${info.name} nakshatra: ruled by ${info.lord}, deity ${deity.split(",")[0]}. Four padas, navamsa signs and name syllables — computed by KundliVed.`;
   const faq = [
-    { q: `What is the ${info.name} nakshatra?`, a: `${info.name} is nakshatra ${n + 1} of the 27 — the Moon's station spanning ${info.startDeg.toFixed(2)}° to ${info.endDeg.toFixed(2)}° of the sidereal zodiac, across ${info.signsSpanned.join(" and ")}. Its Vimshottari lord is ${info.lord}, so a person born with the Moon here begins the dasha sequence with ${info.lord}'s period.` },
+    { q: `What is the ${info.name} nakshatra?`, a: `${info.name} is nakshatra ${n + 1} of the 27 — the Moon's station spanning ${fmtArc(info.startDeg)} to ${fmtArc(info.endDeg)} of the sidereal zodiac, across ${info.signsSpanned.join(" and ")}. Its Vimshottari lord is ${info.lord}, so a person born with the Moon here begins the dasha sequence with ${info.lord}'s period.` },
     { q: `Who is the deity of ${info.name}, and what is its symbol?`, a: `The classical nakshatra lists name ${deity} as the deity of ${info.name}, and its symbol is ${symbol}. Its gana (temperament class) is ${gana}. These attributions come from the tradition's own tables and are given for study and guidance only.` },
-    { q: `What are the four padas of ${info.name} and their name syllables?`, a: `Each pada covers 3°20′: pada 1 (${info.padas[0].startDeg.toFixed(2)}°–${info.padas[0].endDeg.toFixed(2)}°, syllable ${info.padas[0].syllable}, navamsa ${info.padas[0].navamsaSign}), pada 2 (${info.padas[1].syllable}, navamsa ${info.padas[1].navamsaSign}), pada 3 (${info.padas[2].syllable}, navamsa ${info.padas[2].navamsaSign}) and pada 4 (${info.padas[3].syllable}, navamsa ${info.padas[3].navamsaSign}). The syllable is the classical starting sound suggested for a name when the Moon is in that pada.` },
+    { q: `What are the four padas of ${info.name} and their name syllables?`, a: `Each pada covers 3°20′: pada 1 (${fmtArc(info.padas[0].startDeg)}–${fmtArc(info.padas[0].endDeg)}, syllable ${info.padas[0].syllable}, navamsa ${info.padas[0].navamsaSign}), pada 2 (${info.padas[1].syllable}, navamsa ${info.padas[1].navamsaSign}), pada 3 (${info.padas[2].syllable}, navamsa ${info.padas[2].navamsaSign}) and pada 4 (${info.padas[3].syllable}, navamsa ${info.padas[3].navamsaSign}). The syllable is the classical starting sound suggested for a name when the Moon is in that pada.` },
     { q: `When is the Moon in ${info.name} next?`, a: `At sunrise in Delhi the Moon is next in ${info.name} on ${(nakNext.get(info.name) || []).map(fmtDateLong).join("; ") || "—"}. The Moon crosses each nakshatra in a little over a day, so it returns roughly every 27⅓ days; KundliVed computes these dates from the ephemeris, never from a printed table.` },
   ];
   page(`nakshatra/${slug}.html`, {
-    title: `${info.name} Nakshatra — Lord, Deity, Padas & Syllables | KundliVed`,
+    title: `${info.name} Nakshatra — Lord & Deity | KundliVed`,
     description: desc,
     path: `/nakshatra/${slug}.html`,
     crumbs: [["Home", "/"], ["Nakshatras", "/nakshatra/"], [info.name, `/nakshatra/${slug}.html`]],
@@ -555,7 +565,7 @@ for (let n = 0; n < 27; n++) {
     <h1>${esc(info.name)} Nakshatra</h1>
     <p>${esc(info.name)} is the ${n + 1}${ordSuffix(n + 1)} of the twenty-seven nakshatras — the
     lunar stations the Moon crosses on its monthly round of the sidereal zodiac. It spans
-    ${info.startDeg.toFixed(2)}° to ${info.endDeg.toFixed(2)}°, lying across ${info.signsSpanned.join(" and ")},
+    ${fmtArc(info.startDeg)} to ${fmtArc(info.endDeg)}, lying across ${info.signsSpanned.join(" and ")},
     and its Vimshottari lord is ${esc(info.lord)}: a chart whose Moon stands here opens its dasha
     sequence with ${esc(info.lord)}'s period, the balance of that period set by how far the Moon has
     travelled through the star. In the classical lists its deity is ${esc(deity)} and its symbol is
@@ -566,12 +576,12 @@ for (let n = 0; n < 27; n++) {
       <tr><th>Deity</th><td>${esc(deity)}</td></tr>
       <tr><th>Symbol</th><td>${esc(symbol)}</td></tr>
       <tr><th>Gana (temperament class)</th><td>${esc(gana)}</td></tr>
-      <tr><th>Sidereal span</th><td>${info.startDeg.toFixed(2)}° – ${info.endDeg.toFixed(2)}° (${info.signsSpanned.join(" – ")})</td></tr>
+      <tr><th>Sidereal span</th><td>${fmtArc(info.startDeg)} – ${fmtArc(info.endDeg)} (${info.signsSpanned.join(" – ")})</td></tr>
       <tr><th>Name syllables (padas 1–4)</th><td>${info.padas.map((p) => esc(p.syllable)).join(" · ")}</td></tr>
       <tr><th>Moon here next (Delhi, at sunrise)</th><td>${(nakNext.get(info.name) || []).map(fmtDateLong).join("; ") || "—"}</td></tr>
     </tbody></table>
     <h2>Traditional associations</h2>
-    <p>The associations printed for ${esc(info.name)} — ${esc(note)} — are the tradition's own
+    <p>The associations printed for ${esc(info.name)} are the tradition's own
     characterisations, carried in the nakshatra lists and the muhurta literature that follows them.
     KundliVed prints them <em>for study and guidance only</em>: they describe the symbolism a
     classical astrologer would read from this station, not a promise about any person born under it.
@@ -580,7 +590,7 @@ for (let n = 0; n < 27; n++) {
     reading stops at one layer.</p>
     <h2>The four padas</h2>
     <table class="data"><thead><tr><th>Pada</th><th>Span (sidereal)</th><th>Navamsa sign</th><th>Name syllable</th></tr></thead><tbody>
-    ${info.padas.map((p) => `<tr><td>${p.pada}</td><td>${p.startDeg.toFixed(2)}° – ${p.endDeg.toFixed(2)}°</td><td>${esc(p.navamsaSign)}</td><td>${esc(p.syllable)}</td></tr>`).join("")}
+    ${info.padas.map((p) => `<tr><td>${p.pada}</td><td>${fmtArc(p.startDeg)} – ${fmtArc(p.endDeg)}</td><td>${esc(p.navamsaSign)}</td><td>${esc(p.syllable)}</td></tr>`).join("")}
     </tbody></table>
     <p>Each pada is one quarter of the star — 3°20′ of arc. The pada decides the Moon's navamsa
     (D9) sign, which is why two births in the same nakshatra can carry different navamsa charts,
@@ -589,8 +599,8 @@ for (let n = 0; n < 27; n++) {
     <h2>How KundliVed calculates it</h2>
     <p>The twenty-seven nakshatras are equal divisions of the sidereal circle: 360° ÷ 27 = 13°20′
     each, counted from 0° Aries sidereal. ${esc(info.name)} therefore begins where the Moon's sidereal
-    longitude (Lahiri ayanamsa, Swiss Ephemeris) passes ${info.startDeg.toFixed(2)}° and ends at
-    ${info.endDeg.toFixed(2)}°. KundliVed computes the Moon's longitude from the ephemeris for the
+    longitude (Lahiri ayanamsa, Swiss Ephemeris) passes ${fmtArc(info.startDeg)} and ends at
+    ${fmtArc(info.endDeg)}. KundliVed computes the Moon's longitude from the ephemeris for the
     exact moment asked — a birth moment for a janma nakshatra, sunrise for a panchanga day — and
     reads the station and pada straight off that longitude; the "Moon here next" dates above are
     found by scanning Delhi sunrises forward from today. The same code runs the
@@ -608,8 +618,8 @@ for (let n = 0; n < 27; n++) {
   });
 }
 page("nakshatra/index.html", {
-  title: "The 27 Nakshatras — Lords, Deities, Padas & Syllables | KundliVed",
-  description: "All 27 nakshatras with ruling planet, deity, symbol, gana, sidereal span, the four padas and classical name syllables — plus a free tool to find your own nakshatra by birth date.",
+  title: "The 27 Nakshatras — Lords, Deities & Padas | KundliVed",
+  description: "All 27 nakshatras: ruling planet, deity, symbol, gana, span, padas and name syllables — plus a free tool to find your nakshatra by birth date.",
   path: "/nakshatra/",
   crumbs: [["Home", "/"], ["Nakshatras", "/nakshatra/"]],
   waText: "The 27 nakshatras — lords, deities, padas & name syllables:",
@@ -650,13 +660,21 @@ for (let s = 0; s < 12; s++) {
   const contained = [];
   for (let n = 0; n < 27; n++) {
     const inf = nakshatraInfo(n);
-    if (inf.startDeg < (s + 1) * 30 && inf.endDeg > s * 30) {
-      contained.push({ name: inf.name, slug: slugify(inf.name), part: inf.signsSpanned.length > 1
-        ? (Math.floor(inf.startDeg / 30) === s ? `padas 1–${inf.padas.filter((p) => Math.floor(p.startDeg / 30) === s).length}` : `padas ${5 - inf.padas.filter((p) => Math.floor(p.startDeg / 30) === s).length}–4`)
-        : "all four padas" });
-    }
+    /* A nakshatra belongs to a sign only if at least one pada STARTS in
+       it (inspection find): the old overlap test also admitted a star
+       whose end merely touches the sign boundary at 0°00′ — Jyeshtha
+       ends exactly at Sagittarius 0° and was listed there with "all
+       four padas", though every pada lies in Scorpio. Single-pada
+       portions now read "pada N only", never "padas N–N". */
+    const inSign = inf.padas.filter((p) => Math.floor(p.startDeg / 30) === s).length;
+    if (inSign === 0) continue;
+    let part;
+    if (inSign === 4) part = "all four padas";
+    else if (Math.floor(inf.startDeg / 30) === s) part = inSign === 1 ? "pada 1 only" : `padas 1–${inSign}`;
+    else part = inSign === 1 ? "pada 4 only" : `padas ${5 - inSign}–4`;
+    contained.push({ name: inf.name, slug: slugify(inf.name), part });
   }
-  const desc = `${sign} rashi (sign ${s + 1}): lord ${lord}, ${element.toLowerCase()} sign, ${modality.toLowerCase()} quality, holding ${contained.map((c) => c.name).join(", ")}. How KundliVed calculates with it — whole-sign houses, Lahiri ayanamsa.`;
+  const desc = `${sign} rashi: lord ${lord}, ${element.toLowerCase()} sign, ${modality.toLowerCase()} quality. Holds ${contained.map((c) => c.name).join(", ")} — computed by KundliVed (whole-sign houses).`;
   const faq = [
     { q: `What is the ${sign} rashi?`, a: `${sign} is sign ${s + 1} of the twelve rashis — the sidereal sector from ${s * 30}° to ${(s + 1) * 30}°. It is a ${modality.toLowerCase()} ${element.toLowerCase()} sign ruled by ${lord}, and it holds ${contained.map((c) => c.name).join(", ")}.` },
     { q: `Which nakshatras fall in ${sign}?`, a: `${contained.map((c) => `${c.name} (${c.part})`).join("; ")}. A nakshatra is 13°20′ wide and a rashi is 30°, so most rashis hold two full nakshatras and parts of two more — the pada detail is on each nakshatra's own page.` },
@@ -664,7 +682,7 @@ for (let s = 0; s < 12; s++) {
     { q: `How does KundliVed use the ${sign} sign?`, a: `KundliVed uses whole-sign houses: the sign holding the Lagna is the first house and each following sign the next house, so ${sign} is read by its position from the Lagna. All longitudes are sidereal (Lahiri ayanamsa) from the Swiss Ephemeris, verified against a published 103-chart benchmark.` },
   ];
   page(`rashi/${slug}.html`, {
-    title: `${sign} Rashi — Lord, Element, Nakshatras & Meaning | KundliVed`,
+    title: `${sign} Rashi — Lord, Element & Nakshatras | KundliVed`,
     description: desc,
     path: `/rashi/${slug}.html`,
     crumbs: [["Home", "/"], ["Rashis", "/rashi/"], [sign, `/rashi/${slug}.html`]],
@@ -738,8 +756,8 @@ for (let t = 1; t <= 30; t++) {
   const info = tithiInfo(t);
   const slug = `${t}-${slugify(info.name)}`;
   page(`tithi/${slug}.html`, {
-    title: `${info.name} Tithi (No. ${t}) — Paksha, Elongation, Karanas & Next Dates | KundliVed`,
-    description: `Tithi ${t}, ${info.name}: ${info.paksha}, Moon–Sun elongation ${info.elongStart}°–${info.elongEnd}°, karanas ${info.karanas.join(" and ")}. Next dates this tithi prevails at sunrise in Delhi, computed by KundliVed.`,
+    title: `${info.name} Tithi — Karanas & Next Dates | KundliVed`,
+    description: `Tithi ${t}, ${info.name}: ${info.paksha}, elongation ${info.elongStart}°–${info.elongEnd}°, karanas ${info.karanas.join(" and ")}. Next dates it prevails at Delhi sunrise — by KundliVed.`,
     path: `/tithi/${slug}.html`,
     crumbs: [["Home", "/"], ["Tithis", "/tithi/"], [`${info.name} (${t})`, `/tithi/${slug}.html`]],
     waText: `${info.name} tithi — next dates at sunrise in Delhi:`,
@@ -759,8 +777,8 @@ for (let t = 1; t <= 30; t++) {
   });
 }
 page("tithi/index.html", {
-  title: "The 30 Tithis — Paksha, Elongation, Karanas & Next Dates | KundliVed",
-  description: "Reference pages for all 30 tithis of the lunar month: paksha, Moon–Sun elongation span, the karanas inside each tithi, and the next dates each tithi prevails at sunrise.",
+  title: "The 30 Tithis — Paksha, Karanas & Next Dates | KundliVed",
+  description: "All 30 tithis of the lunar month: paksha, Moon–Sun elongation span, the karanas inside each, and the next dates each prevails at sunrise in Delhi.",
   path: "/tithi/",
   crumbs: [["Home", "/"], ["Tithis", "/tithi/"]],
   body: `
@@ -782,7 +800,7 @@ page("tithi/index.html", {
     }).sort((a, b) => a.title.localeCompare(b.title));
   page("guides/index.html", {
     title: "Learn — Guides to Reading Your Kundli | KundliVed",
-    description: "KundliVed's Learn library: honest, sourced guides to reading a birth chart — Sade Sati, Shadbala, nakshatras, dashas, ayanamsa, and how we verify every number we publish.",
+    description: "KundliVed's Learn library: guides to reading a birth chart — Sade Sati, Shadbala, nakshatras, dashas, ayanamsa, and how every number is verified.",
     path: "/guides/",
     crumbs: [["Home", "/"], ["Learn", "/guides/"]],
     body: `
@@ -813,8 +831,8 @@ const pairAlts = (enPath, hiPath) => ([
 const CORE_ROUTES = [
   {
     slug: "panchang", hiTitle: "दैनिक पंचांग और मुहूर्त",
-    title: "Daily Panchang & Muhurta — Tithi, Rahu Kaal, Hora, Choghadiya | KundliVed",
-    description: "KundliVed's Daily Panchang & Muhurta: tithi, nakshatra, yoga, karana, sunrise, Rahu Kaal, Yamaganda, Hora and Choghadiya for any place and date — computed in your browser by the Swiss Ephemeris, conventions printed.",
+    title: "Daily Panchang & Muhurta — Tithi & Rahu Kaal | KundliVed",
+    description: "Panchang & Muhurta for any place and date: tithi, nakshatra, yoga, karana, sunrise, Rahu Kaal, Yamaganda, Hora, Choghadiya — computed in your browser.",
     h1: "Daily Panchang & Muhurta",
     cta: ["/#daily", "Open the live Daily Panchang"],
     body: `<p>The Daily view computes the full panchanga for any place and date: the five limbs
@@ -832,8 +850,8 @@ const CORE_ROUTES = [
   },
   {
     slug: "compatibility", hiTitle: "कुंडली मिलान — अष्ट कूट और सिनेस्ट्री",
-    title: "Kundli Matching — Ashta Koota Gun Milan & Synastry | KundliVed",
-    description: "KundliVed's compatibility matching: the classical Ashta Koota 36-point Gun Milan with every koota explained, Mangal Dosha with its cancellations, plus Navamsa (D9) synastry and dasha-sandhi overlap — both charts computed in your browser.",
+    title: "Kundli Matching — Ashta Koota Gun Milan | KundliVed",
+    description: "Compatibility matching: Ashta Koota 36-point Gun Milan with every koota explained, Mangal Dosha with cancellations, D9 synastry and dasha-sandhi overlap.",
     h1: "Kundli Matching — Ashta Koota & Synastry",
     cta: ["/#matching", "Open the Matching tool"],
     body: `<p>Matching compares two birth charts three ways. First, the classical
@@ -853,7 +871,7 @@ const CORE_ROUTES = [
   {
     slug: "astrocartography", hiTitle: "एस्ट्रोकॉर्टोग्राफ़ी — ग्रह रेखा मानचित्र",
     title: "Astrocartography — Planetary Lines Map | KundliVed",
-    description: "KundliVed's astrocartography: the MC, IC, Ascendant and Descendant lines of all nine grahas drawn on a world map from your chart's real equatorial coordinates — tap any place to see which lines pass within 300 km, with the tradition's reading labelled as such.",
+    description: "Astrocartography: MC, IC, Ascendant and Descendant lines of all nine grahas on a world map, from your chart's coordinates — tap any place to see its lines.",
     h1: "Astrocartography — Planetary Lines Map",
     cta: ["/#astro", "Open the Astrocartography map"],
     body: `<p>Astrocartography projects your birth chart onto the Earth: for each graha, the
@@ -870,8 +888,8 @@ const CORE_ROUTES = [
   },
   {
     slug: "method", hiTitle: "विधि और 103-कुंडली बेंचमार्क",
-    title: "Method — Open Astronomical Standards & the 103-Chart Benchmark | KundliVed",
-    description: "How KundliVed calculates: Swiss Ephemeris 2.10.03 (JPL DE431), Lahiri ayanamsa printed to the arc-second, mean-node default, PyJHora conventions — verified by a published 103-chart benchmark, a Skyfield/JPL DE440 oracle ladder, and a public corrections log.",
+    title: "Method — Standards & the 103-Chart Benchmark | KundliVed",
+    description: "How KundliVed calculates: Swiss Ephemeris 2.10.03, Lahiri ayanamsa, mean-node default, PyJHora conventions, a 103-chart benchmark and a corrections log.",
     h1: "Method — Open Astronomical Standards",
     cta: ["/#method", "Read the full Method & Audit view"],
     body: `<p>Every KundliVed chart states its own settings: the ayanamsa and its value to the
@@ -897,8 +915,8 @@ const CORE_ROUTES = [
   },
   {
     slug: "hast-rekha", hiTitle: "हस्त रेखा — सामुद्रिक स्व-पठन मार्गदर्शिका",
-    title: "Hast Rekha — Samudrika Palmistry Self-Reading Guide | KundliVed",
-    description: "A labelled self-reading guide to Hast Rekha (Samudrika palmistry): the major lines and mounts as the tradition describes them. Palmistry cannot be computed from birth data — KundliVed presents it as a traditional guide only, and the life line is never read as a lifespan.",
+    title: "Hast Rekha — Samudrika Palmistry Guide | KundliVed",
+    description: "A self-reading guide to Hast Rekha (Samudrika palmistry): lines and mounts as the tradition describes them. The life line is never read as a lifespan.",
     h1: "Hast Rekha — Samudrika Palmistry Guide",
     cta: ["/#method", "Open the palmistry guide in the app"],
     body: `<p><strong>What this is — and is not.</strong> Hast Rekha, the palm-reading branch of
@@ -999,8 +1017,8 @@ seoPage("hi/index.html", {
     { q: "Can I see my chart in another ayanamsa?", a: "Yes — open the calculator, choose Raman, KP or True Chitra in the form (or follow one of the preset links on this page), and the chart, its receipt and every derived table are recomputed with that value printed." },
   ];
   seoPage("ayanamsa-comparison/index.html", {
-    title: "Lahiri vs KP vs Raman vs True Chitra Ayanamsa Calculator | KundliVed",
-    description: `The four ayanamsas compared in degrees for ${fmtDateLong(GEN_DATE)}: Lahiri ${lahiri.toFixed(4)}°, KP, Raman and True Chitra side by side, with the Moon's sidereal position under each — and one-click links to open your chart in any of them.`,
+    title: "Lahiri vs KP vs Raman Ayanamsa Calculator | KundliVed",
+    description: `The four ayanamsas compared for ${fmtDateShort(GEN_DATE)}: Lahiri ${lahiri.toFixed(4)}°, KP, Raman and True Chitra side by side, with the Moon's sidereal position under each.`,
     path: "/ayanamsa-comparison",
     crumbs: [["Home", "/"], ["Ayanamsa Comparison", "/ayanamsa-comparison"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Ayanamsa Comparison", url: SITE + "/ayanamsa-comparison" }, faqLd(faq)],
@@ -1033,7 +1051,7 @@ seoPage("hi/index.html", {
   ];
   seoPage("sandhi-calculator/index.html", {
     title: "Sandhi Lagna & Moon Boundary (±30 Min) Checker | KundliVed",
-    description: "Is your Lagna or Moon within 1° of a sign edge? KundliVed's Sandhi checker recomputes your chart ±30 minutes around the birth time and shows exactly which points flip sign, nakshatra or sub-lord — with the flip minute printed.",
+    description: "Is your Lagna or Moon within 1° of a sign edge? KundliVed recomputes your chart ±30 minutes around the birth time and shows exactly which points flip.",
     path: "/sandhi-calculator",
     crumbs: [["Home", "/"], ["Sandhi Checker", "/sandhi-calculator"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Sandhi Boundary Checker", url: SITE + "/sandhi-calculator" }, faqLd(faq)],
@@ -1064,7 +1082,7 @@ seoPage("hi/index.html", {
   ];
   seoPage("vargottama-checker/index.html", {
     title: "Vargottama & Pushkara Navamsa Checker | KundliVed",
-    description: "Vargottama — the same sign in D1 and D9 — and Pushkara navamsa, explained and checked in your own chart: KundliVed's Shodashvarga matrix shows all 16 vargas side by side with Vargottama and Pushkara placements flagged.",
+    description: "Vargottama — the same sign in D1 and D9 — and Pushkara navamsa, explained and checked in your own chart across all 16 vargas, with placements flagged.",
     path: "/vargottama-checker",
     crumbs: [["Home", "/"], ["Vargottama Checker", "/vargottama-checker"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Vargottama & Pushkara Checker", url: SITE + "/vargottama-checker" }, faqLd(faq)],
@@ -1116,8 +1134,8 @@ seoPage("hi/index.html", {
     { q: "Does KundliVed predict what will happen in my Sade Sati?", a: "No. The site computes the transit windows exactly and shows the tradition's framing; it makes no event predictions. Your own chart's Sade Sati status — with your lifetime timeline of past and future phases — is in the calculator's Deep Sky section." },
   ];
   seoPage("sade-sati-2026-2027/index.html", {
-    title: "Sade Sati & Dhaiya 2026–2027 Calculator — Which Moon Signs, Which Dates | KundliVed",
-    description: "Sade Sati and Dhaiya in 2026–2027, computed from Saturn's real transits: Saturn in Pisces, its June 2027 move into Aries and the October 2027 return — with every Moon sign's phase windows and dates in one table.",
+    title: "Sade Sati & Dhaiya 2026–2027 | KundliVed",
+    description: "Sade Sati and Dhaiya in 2026–2027, computed from Saturn's transits — Pisces, the June 2027 move into Aries, the October return — with Moon-sign dates.",
     path: "/sade-sati-2026-2027",
     crumbs: [["Home", "/"], ["Sade Sati 2026–2027", "/sade-sati-2026-2027"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Sade Sati 2026–2027", url: SITE + "/sade-sati-2026-2027" }, faqLd(faq)],
@@ -1145,7 +1163,7 @@ seoPage("hi/index.html", {
   const purnima = (y) => festByYear[y].filter((e) => e.kind === "vrat" && e.name.endsWith("Purnima"));
   seoPage("panchang-2026-2027/index.html", {
     title: "2026–2027 Ekadashi, Purnima & Eclipse Dates | KundliVed",
-    description: "The 2026–2027 panchang hub: every Ekadashi and Purnima date for 2026 and 2027, all nine solar and lunar eclipses of the two years, and links into the full computed festival calendars and city panchanga pages.",
+    description: "The 2026–2027 panchang hub: every Ekadashi and Purnima date, all nine eclipses, and links into the festival calendars and city panchanga pages.",
     path: "/panchang-2026-2027",
     crumbs: [["Home", "/"], ["Panchang 2026–2027", "/panchang-2026-2027"]],
     body: `
@@ -1220,7 +1238,7 @@ seoPage("hi/index.html", {
     }));
     seoPage(`yogas/${slug}/index.html`, {
       title: `${title} | KundliVed`,
-      description: `${h1}: the Brihat Parashara Hora Shastra rule exactly as KundliVed's auditable evaluator checks it — ${rules.map((r) => r.conditionText).join(" ")} With a one-click check against your own chart.`,
+      description: `${h1}: the BPHS rule exactly as KundliVed's auditable evaluator checks it — with a one-click check against your own chart.`,
       path: `/yogas/${slug}`,
       crumbs: [["Home", "/"], ["Yogas", "/yogas/"], [h1, `/yogas/${slug}`]],
       jsonld: [
@@ -1247,25 +1265,25 @@ seoPage("hi/index.html", {
     `<p>Gajakesari — "elephant and lion" — is the best-known of the Moon-based yogas: Jupiter
     angular to the Moon. Its fame makes it the most over-claimed yoga in popular astrology,
     which is exactly why KundliVed prints the rule, the flag and the chart facts together.</p>`);
-  yogaPage("kemadruma-bhanga", "Kemadruma Yoga & Its Bhanga — BPHS Rule and Cancellations", "Kemadruma Yoga & Bhanga", [byId.kemadruma],
+  yogaPage("kemadruma-bhanga", "Kemadruma Yoga & Bhanga — BPHS Rule", "Kemadruma Yoga & Bhanga", [byId.kemadruma],
     `<p>Kemadruma forms when the Moon stands alone — no graha in the sign it occupies or
     either neighbour. Classical texts attach heavy readings to it, and just as classically,
     they attach a list of cancellations (bhanga) that dissolve it. On KundliVed the
     cancellation is evaluated first-class: a cancelled Kemadruma is shown as
     "formed but cancelled", with the cancelling fact named.</p>`);
-  yogaPage("budhaditya-yoga", "Budhaditya Yoga — BPHS Rule (Sun–Mercury Conjunction)", "Budhaditya Yoga", [byId.budhaditya],
+  yogaPage("budhaditya-yoga", "Budhaditya Yoga — BPHS Rule", "Budhaditya Yoga", [byId.budhaditya],
     `<p>Budhaditya is the simplest of the named yogas — the Sun and Mercury in one sign — and
     one of the commonest, since Mercury never strays far from the Sun. KundliVed reports it
     factually, with the same rule-and-facts card as every other yoga, and lets the chart's
     other data carry the interpretation.</p>`);
   const pm = yogasData.rules.filter((r) => r.family === "Pancha Mahapurusha");
-  yogaPage("pancha-mahapurusha", "Pancha Mahapurusha Yogas — Ruchaka, Bhadra, Hamsa, Malavya, Shasha", "Pancha Mahapurusha Yogas", pm,
+  yogaPage("pancha-mahapurusha", "Pancha Mahapurusha Yogas — BPHS Rules", "Pancha Mahapurusha Yogas", pm,
     `<p>The five "great person" yogas: Mars, Mercury, Jupiter, Venus or Saturn in a kendra
     from the Lagna, in its own or exaltation sign. Each has its own name and its own card in
     the chart — the five rules are printed in full below.</p>`);
   seoPage("yogas/index.html", {
     title: "Classical Yogas — Auditable BPHS Rules | KundliVed",
-    description: "KundliVed's yoga library: every yoga the evaluator checks, with the BPHS rule printed as data — Pancha Mahapurusha, Gajakesari, Kemadruma with its bhanga, Budhaditya, Amala, Vesi, Vosi, Ubhayachara and Chandra-Mangala.",
+    description: "The yoga library: every yoga the evaluator checks, with the BPHS rule printed as data — Pancha Mahapurusha, Gajakesari, Kemadruma, Budhaditya and more.",
     path: "/yogas/",
     crumbs: [["Home", "/"], ["Yogas", "/yogas/"]],
     body: `
@@ -1296,8 +1314,8 @@ seoPage("hi/index.html", {
     { q: "Are the two birth charts stored?", a: "No. Both charts are computed in your browser; nothing is uploaded or kept." },
   ];
   seoPage("kundli-matching/index.html", {
-    title: "Kundli Matching — Free Gun Milan (36 Points) & Synastry | KundliVed",
-    description: "Free kundli matching with the full working shown: Ashta Koota Gun Milan scored koota by koota to 36 points, Mangal Dosha with cancellations, Navamsa (D9) synastry and dasha-sandhi overlap — computed in your browser — nothing stored on any server.",
+    title: "Kundli Matching — Free Gun Milan (36 Points) | KundliVed",
+    description: "Free kundli matching with the working shown: Ashta Koota Gun Milan to 36 points, Mangal Dosha with cancellations, D9 synastry — computed in your browser.",
     path: "/kundli-matching",
     crumbs: [["Home", "/"], ["Kundli Matching", "/kundli-matching"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Kundli Matching", url: SITE + "/kundli-matching" }, faqLd(faqM)],
@@ -1322,8 +1340,8 @@ seoPage("hi/index.html", {
     { q: "Why do KundliVed's numbers sometimes differ from other sites?", a: "Conventions: the ayanamsa variant, mean vs true node, and the sunrise rule differ between sites by up to ~1.5°. KundliVed prints its choices on the chart and verifies them against a published 103-chart benchmark — see the Method page." },
   ];
   seoPage("free-kundli/index.html", {
-    title: "Free Kundli — Full Vedic Birth Chart, Nothing Stored | KundliVed",
-    description: "A free kundli with the complete computation: all 16 vargas, 7 dasha systems, Shadbala, KP sub-lords, auditable yogas and a printed Chart Receipt — calculated in your browser by the Swiss Ephemeris, verified against a 103-chart benchmark.",
+    title: "Free Kundli — Full Vedic Birth Chart | KundliVed",
+    description: "A free kundli: all 16 vargas, 7 dasha systems, Shadbala, KP sub-lords and a Chart Receipt — verified against a 103-chart benchmark.",
     path: "/free-kundli",
     crumbs: [["Home", "/"], ["Free Kundli", "/free-kundli"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Free Kundli", url: SITE + "/free-kundli" }, faqLd(faqF)],
@@ -1385,8 +1403,8 @@ seoPage("hi/index.html", {
       <script type="application/json" data-muhurta-city="${esc(city.name)}">${data}</script>`;
     }).join("\n");
     page(`muhurta/${ev.slug}/index.html`, {
-      title: `${ev.en} Muhurta — Next 90 Days of Filter Windows | KundliVed`,
-      description: `${ev.en} muhurta filter windows for the next 90 days in Delhi, Mumbai, Chennai, Kolkata and Bengaluru — computed by KundliVed's declared scanner rule-set, printed in full. Filter windows only, never a best-day verdict.`,
+      title: `${ev.en} Muhurta Windows | KundliVed`,
+      description: `${ev.en} muhurta filter windows for the next 90 days in five metros — computed by KundliVed's declared scanner rule-set. Never a best-day verdict.`,
       path: `/muhurta/${ev.slug}`,
       crumbs: [["Home", "/"], ["Muhurta", "/muhurta/"], [ev.en, `/muhurta/${ev.slug}`]],
       jsonld: [{ ...WA_TOOL, name: `KundliVed — ${ev.en} Muhurta Windows`, url: SITE + `/muhurta/${ev.slug}` }, faqLd(faq)],
@@ -1410,7 +1428,7 @@ seoPage("hi/index.html", {
   }
   page("muhurta/index.html", {
     title: "Muhurta Finder — Filter Windows by Event | KundliVed",
-    description: "Per-event muhurta filter windows — marriage, business start, travel, study — computed by KundliVed's declared scanner rule-sets for the next 90 days in five cities. Filter windows only, never a best-day verdict.",
+    description: "Muhurta filter windows by event — marriage, business start, travel, study — from KundliVed's scanner rule-sets, next 90 days, five cities. Never a verdict.",
     path: "/muhurta",
     crumbs: [["Home", "/"], ["Muhurta", "/muhurta/"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Muhurta Finder", url: SITE + "/muhurta" }],
@@ -2002,7 +2020,7 @@ seoPage("hi/index.html", {
 `);
   seoPage("widget/index.html", {
     title: "Free Panchang Widget for Your Website | KundliVed",
-    description: "Embed today's Panchang — tithi, nakshatra, yoga, karana, Rahu Kaal, sunrise and sunset — on any website, free. Pick a city, size and theme; copy one line of code.",
+    description: "Embed today's Panchang — tithi, nakshatra, yoga, karana, Rahu Kaal, sunrise, sunset — on any website, free. Pick a city, size and theme; one line of code.",
     path: "/widget",
     crumbs: [["Home", "/"], ["Panchang Widget", "/widget/"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Panchang Widget", url: SITE + "/widget/" }, faqLd([
@@ -2053,7 +2071,7 @@ seoPage("hi/index.html", {
   /* ---------- F1: /developers/ ---------- */
   seoPage("developers/index.html", {
     title: "Developers — Free Panchang API & Widget | KundliVed",
-    description: "KundliVed's free Panchang API and embeddable widget: static JSON for 40 Indian cities, regenerated daily, CORS-open, attribution the only condition. AGPL-3.0 code.",
+    description: "KundliVed's free Panchang API and widget: static JSON for 40 Indian cities, regenerated daily, CORS-open, attribution only. AGPL-3.0 code.",
     path: "/developers",
     crumbs: [["Home", "/"], ["Developers", "/developers/"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Developers", url: SITE + "/developers/" }],
@@ -2237,7 +2255,7 @@ seoPage("hi/index.html", {
   });
   seoPage("kundli-without-ads/index.html", {
     title: "Kundli Without Ads — No Popups, No Sponsored Results",
-    description: "KundliVed carries no ads at all: no ad networks, no popups, no sponsored placements, no gemstone shop. A full kundli calculator that shows its settings and its working.",
+    description: "KundliVed carries no ads at all: no ad networks, no popups, no sponsored placements, no gemstone shop — a full kundli calculator that shows its working.",
     path: "/kundli-without-ads",
     crumbs: [["Home", "/"], ["Kundli Without Ads", "/kundli-without-ads/"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Kundli Without Ads", url: SITE + "/kundli-without-ads/" }, faqLd([
@@ -2276,7 +2294,7 @@ seoPage("hi/index.html", {
   });
   seoPage("private-kundli/index.html", {
     title: "Private Kundli — Your Birth Details Never Leave You",
-    description: "KundliVed is a private kundli calculator by construction: the ephemeris runs in your browser, profiles stay in your browser, and you can verify all of it in the Network tab.",
+    description: "A private kundli calculator by construction: the ephemeris runs in your browser, profiles stay in your browser — verify it in the Network tab.",
     path: "/private-kundli",
     crumbs: [["Home", "/"], ["Private Kundli", "/private-kundli/"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Private Kundli", url: SITE + "/private-kundli/" }, faqLd([
@@ -2311,7 +2329,7 @@ seoPage("hi/index.html", {
   });
   seoPage("kundli-alternative/index.html", {
     title: "A Kundli Alternative That Shows Its Working | KundliVed",
-    description: "KundliVed as an alternative way to get a kundli: computed on your device, settings printed on every chart, a public 103-chart benchmark, open-source code, no ads, no sign-up.",
+    description: "KundliVed as an alternative way to get a kundli: computed on your device, settings printed on every chart, a 103-chart benchmark, no ads, no sign-up.",
     path: "/kundli-alternative",
     crumbs: [["Home", "/"], ["A Kundli Alternative", "/kundli-alternative/"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — A Kundli Alternative", url: SITE + "/kundli-alternative/" }, faqLd([
@@ -2430,7 +2448,17 @@ seoPage("hi/index.html", {
   const pakshaOf = (no) => (no === 15 ? "Purnima" : no === 30 ? "Amavasya" : no < 15 ? "Shukla Paksha" : "Krishna Paksha");
   const postText = (rec, dateISO) => {
     const en = `KundliVed Daily Panchang — ${fmtDateLong(dateISO)} (Delhi)\nTithi: ${pakshaOf(rec.tithiNo)} ${rec.tithi} · Nakshatra: ${rec.nakshatra.name} (pada ${rec.nakshatra.pada}) · Yoga: ${rec.yoga} · Karana: ${rec.karana}\nSunrise ${rec.sunrise} · Sunset ${rec.sunset} · Rahu Kaal ${rec.rahuKaal}\nFull panchang: ${SITE}/panchanga/delhi/`;
-    const hi = `कुंडलीवेद दैनिक पंचांग — ${fmtDateLong(dateISO)} (दिल्ली)\nतिथि: ${TITHI_HI_FULL(rec)} · नक्षत्र: ${NAK_HI_MAP[rec.nakshatra.name] || rec.nakshatra.name} · योग: ${rec.yoga} · करण: ${rec.karana}\nसूर्योदय ${rec.sunrise} · सूर्यास्त ${rec.sunset} · राहु काल ${rec.rahuKaal}\nपूरा पंचांग: ${SITE}/panchanga/delhi/`;
+    /* Hindi post fully in Hindi (inspection find): the date line used to
+       print the English fmtDateLong ("Monday, 7 December 2026") and the
+       yoga/karana printed in Latin script while tithi/nakshatra were
+       Devanagari. Names now come from the app's own i18n tables — the
+       same ones the calculator prints — with the English name as the
+       fallback, exactly as the app falls back. */
+    const [hy, hm, hd] = dateISO.split("-").map(Number);
+    const hiDate = `${VARA_BY_LANG.hi[new Date(Date.UTC(hy, hm - 1, hd)).getUTCDay()]}, ${hd} ${MONTHS_BY_LANG.hi[hm - 1]} ${hy}`;
+    const hiYoga = YOGA_BY_LANG.hi[YOGA_NAMES.indexOf(rec.yoga)] || rec.yoga;
+    const hiKarana = KARANA_BY_LANG.hi[rec.karana] || rec.karana;
+    const hi = `कुंडलीवेद दैनिक पंचांग — ${hiDate} (दिल्ली)\nतिथि: ${TITHI_HI_FULL(rec)} · नक्षत्र: ${NAK_HI_MAP[rec.nakshatra.name] || rec.nakshatra.name} · योग: ${hiYoga} · करण: ${hiKarana}\nसूर्योदय ${rec.sunrise} · सूर्यास्त ${rec.sunset} · राहु काल ${rec.rahuKaal}\nपूरा पंचांग: ${SITE}/panchanga/delhi/`;
     return { en, hi };
   };
   const TITHI_HI_FULL = (rec) => `${rec.tithiNo <= 15 ? "शुक्ल पक्ष" : "कृष्ण पक्ष"} ${TITHI_BY_LANG.hi[rec.tithiNo - 1]}`;
@@ -2480,8 +2508,8 @@ seoPage("hi/index.html", {
     <a href="/feed.xml">RSS feed</a>, the <a href="/calendar/">calendar feeds</a> or the
     <a href="/follow/">follow page</a>.</p>`;
   seoPage("daily/index.html", {
-    title: `Daily Panchang Post — ${fmtDateLong(GEN_DATE)} | KundliVed`,
-    description: `Today's panchang post for Delhi: ${pakshaOf(delhiToday.tithiNo)} ${delhiToday.tithi} tithi, ${delhiToday.nakshatra.name} nakshatra, ${delhiToday.yoga} yoga, Rahu Kaal ${delhiToday.rahuKaal} — in English and Hindi, with a shareable image.`,
+    title: `Daily Panchang Post — ${fmtDateShort(GEN_DATE)} | KundliVed`,
+    description: `Delhi panchang post: ${pakshaOf(delhiToday.tithiNo)} ${delhiToday.tithi} tithi, ${delhiToday.nakshatra.name} nakshatra, ${delhiToday.yoga} yoga, Rahu Kaal ${delhiToday.rahuKaal} — in English and Hindi.`,
     path: "/daily",
     crumbs: [["Home", "/"], ["Daily Panchang Post", "/daily/"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Daily Panchang Post", url: SITE + "/daily/" }],
@@ -2495,8 +2523,8 @@ seoPage("hi/index.html", {
     const rec = computeDayFull(engine, DELHI, yy, mm2, dd2);
     if (back > 0) {
       page(`daily/${iso}/index.html`, {
-        title: `Daily Panchang — ${fmtDateLong(iso)} (Delhi) | KundliVed`,
-        description: `Delhi panchang for ${fmtDateLong(iso)}: ${pakshaOf(rec.tithiNo)} ${rec.tithi} tithi, ${rec.nakshatra.name} nakshatra, Rahu Kaal ${rec.rahuKaal} — computed by KundliVed.`,
+        title: `Daily Panchang — ${fmtDateShort(iso)} (Delhi) | KundliVed`,
+        description: `Delhi panchang for ${fmtDateShort(iso)}: ${pakshaOf(rec.tithiNo)} ${rec.tithi} tithi, ${rec.nakshatra.name} nakshatra, Rahu Kaal ${rec.rahuKaal} — computed by KundliVed.`,
         path: `/daily/${iso}/`,
         crumbs: [["Home", "/"], ["Daily Panchang Post", "/daily/"], [iso, `/daily/${iso}/`]],
         body: dailyBody(rec, iso, false),
@@ -2587,7 +2615,7 @@ ${feedItems.map(({ iso, rec, link }) => `<item>
   /* ---------- F5: /follow/ ---------- */
   seoPage("follow/index.html", {
     title: "Follow KundliVed — RSS, Calendars, Widget & API",
-    description: "Every way to follow KundliVed: the daily Panchang RSS feed, subscribable calendar feeds (Panchang, Sankranti, Grahan), the embeddable widget and the free API.",
+    description: "Every way to follow KundliVed: the daily Panchang RSS feed, subscribable calendar feeds, the embeddable widget and the free API.",
     path: "/follow",
     crumbs: [["Home", "/"], ["Follow KundliVed", "/follow/"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Follow", url: SITE + "/follow/" }],

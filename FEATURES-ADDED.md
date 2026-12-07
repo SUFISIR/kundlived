@@ -2049,3 +2049,67 @@ Node battery: all 37 suites green (incl. verify-combined 1,266 and
 verify-phaseF 42); benchmark **103/103** with the golden-control chart
 bit-identical to the pre-round snapshot; oracle ladder **PASS**; e2e
 **292/292**, zero page errors. Files under `site/`: **11,101**.
+
+## Inspection round — Gemini review verified + fixed (2026-12-07)
+
+Owner order: Gemini inspection of the live site, then a ChatGPT
+inspection, then verify-and-fix. Gemini's raw review is saved at
+`gemini-inspection-20261207.md`; the ChatGPT step is BLOCKED (OpenRouter
+account out of credit for paid models — HTTP 402; no OpenAI model on the
+free tier), recorded in `chatgpt-inspection-20261207.md`. Nothing was
+invented for the blocked step.
+
+Verified Gemini findings FIXED (all in the generator / static shells —
+no engine or computation module touched):
+
+- **Meta descriptions >155 chars / titles >60** on 7 of the 11 sampled
+  pages. Fixed at the templates and swept site-wide: all 529 HTML pages
+  now measure title ≤60 and description ≤155 (entity-decoded). Includes
+  length-guarded descriptions where the content varies daily (city
+  panchanga, festival pages).
+- **Nakshatra spans in decimal degrees** (0.00°–13.33°) on the 27
+  nakshatra pages — now sexagesimal (0°00′–13°20′) in the intro, quick
+  facts, pada table, calculation section and FAQs. Same values,
+  traditional rendering (`fmtArc` in the generator).
+- **"Krittika (padas 1–1)"** on rashi pages — single-pada portions now
+  read "pada 1 only" / "pada 4 only".
+- **Boundary bug found during verification** (not in Gemini's list):
+  Jyeshtha ends exactly at Sagittarius 0°00′ and was listed on the
+  Sagittarius page with "all four padas" though every pada lies in
+  Scorpio. The contained test now requires a pada to START in the sign.
+- **Nakshatra "Traditional associations"** paragraph re-embedded the
+  intro's gloss verbatim on all 27 pages — the re-embedding is removed
+  (the gloss stays in the intro).
+- **Daily Hindi post** printed its date in English and yoga/karana in
+  Latin script; it now renders fully in Hindi from the app's own i18n
+  tables (सोमवार, 7 दिसंबर 2026 · योग: अतिगण्ड · करण: विष्टि (भद्रा)).
+- **Homepage privacy sentence appeared twice** (#formStatus in the form
+  card + .privacy-line below it): #formStatus now ships empty (it is a
+  live status region filled on demand); exactly one printed copy.
+- **Engine readiness**: the engine is lazy by design (loads on first
+  interaction); idle `<link rel="prefetch">` hints for the WASM + data
+  files were added to the homepage so the first interaction finds them
+  cached. No engine code changed. SW kundlived-v22-inspection.
+
+Skipped with reasons (recorded in the round report): Panchang/Panchanga
+standardisation (both correct; "Panchanga" is the site's primary term),
+listing the 26 API cities inline on /developers/ (the index JSON it
+names lists them), a calendar JSON-vs-ICS explainer (subscription
+instructions already on the page), unsure-time "12:00 PM" copy (the
+panel already states the fallback), "Hissa 1/2" / "Teeno ka Sangam"
+headings (feature proper names with English subtitles).
+
+Wrong / artifacts in Gemini's review: the homepage "ends abruptly: The
+k" (artifact of the brief's 7,000-char fetch cap), the Press-page
+"over-promise" (the app does compute 16 vargas + 7 dasha systems), the
+Aries "rashifal" 404-trap (the only rashifal href is the hub, HTTP 200),
+the widget "40-city flat list" (a native <select>), the Aries "meta
+repeats the title" claim, and its imprecise character counts (the
+over-length issue itself was real).
+
+### Totals after the Inspection round
+Node battery: all 37 suites green; benchmark **103/103**; golden chart
+sha256 and benchmark-results sha256 **identical** to the pre-round
+baseline; e2e locally 106+ checks green up to the known local-only
+"amanta festival note" worker-latency flake (CI is the arbiter, as in
+prior rounds). Files under `site/`: **11,101**.

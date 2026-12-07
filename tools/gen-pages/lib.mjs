@@ -6,7 +6,7 @@
  * One source of truth: a generated page can never disagree with the
  * calculator, and verify-phaseC.mjs proves it by sampling.
  */
-import { createKundliEngine, SIGNS, NAKSHATRAS, TITHI_NAMES, VIM_ORDER, karanaOf, navamsaSign, norm360 } from "../../site/js/kundli.js";
+import { createKundliEngine, SIGNS, NAKSHATRAS, TITHI_NAMES, YOGA_NAMES, VIM_ORDER, karanaOf, navamsaSign, norm360 } from "../../site/js/kundli.js";
 import { dailyPanchanga, transitRowsAt, jdForLocalCivil } from "../../site/js/daily.js";
 import { abhijitMuhurta, dayTimings } from "../../site/js/dailyplus.js";
 import { nextEclipses } from "../../site/js/skypack.js";
@@ -17,7 +17,7 @@ import { PADA_SYLLABLES } from "../../site/js/features.js";
 import { PLACES } from "../../site/js/places.js";
 import { slugify, isoOf } from "./template.mjs";
 
-export { SIGNS, NAKSHATRAS, TITHI_NAMES, VIM_ORDER, PADA_SYLLABLES, slugify, isoOf };
+export { SIGNS, NAKSHATRAS, TITHI_NAMES, YOGA_NAMES, VIM_ORDER, PADA_SYLLABLES, slugify, isoOf };
 
 let _engine = null;
 export async function getEngine() {

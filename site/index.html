@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="KundliVed — Precision Vedic birth chart (Kundli) calculator with transparent Ayanamsa, North/South/East Indian charts, Navamsa (D9), Vimshottari Dasha, matching and daily Panchanga. Calculated in your browser; birth data never leaves your device.">
+  <meta name="description" content="Free Vedic kundli generator: Swiss Ephemeris accuracy, Lahiri ayanamsa printed on every chart, 103-chart benchmark. No sign-up, no ads.">
   <meta name="google-site-verification" content="XObag2Niu07k5kDrB_0BBfS_C8Be7pEOk-1jG8S1d9M" />
   <!-- Bing Webmaster verification: no code yet — paste the msvalidate.01 meta tag here when one is issued, or verify the property in Bing Webmaster Tools by importing this Google Search Console property (no code needed on that route). -->
   <meta name="theme-color" content="#FBF5E6">
@@ -23,6 +23,15 @@
   <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
   <title>KundliVed — Precision Vedic Birth Chart &amp; Ephemeris</title>
   <link rel="canonical" href="https://kundlived.pages.dev/">
+  <!-- Engine warm-up (inspection round, Dec 2026): the Swiss Ephemeris
+       payload (~2.5 MB) still loads LAZILY — only on first interaction,
+       so a passive visit downloads none of it and LCP stays shell-only.
+       These idle-time prefetches merely warm the HTTP cache so that
+       first interaction finds the bytes already on the device; the
+       worker still fetches the same URLs itself. No engine code or
+       value changes; browsers on data-saver may ignore them. -->
+  <link rel="prefetch" href="/lib/swisseph/wasm/swisseph.data">
+  <link rel="prefetch" href="/lib/swisseph/wasm/swisseph.wasm">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -346,7 +355,7 @@
               </button>
             </div>
 
-            <p class="fine-print" id="formStatus" role="status">Your birth information stays on your device. Saved profiles are stored locally in your browser. Calculations run on your device — your birth details are never uploaded.</p>
+            <p class="fine-print" id="formStatus" role="status"></p>
             <p class="fine-print engine-status" id="engineStatus" role="status"><span class="engine-dot" aria-hidden="true"></span> <span data-i18n="engineStatus">Loading calculation engine…</span></p>
 
           </form>

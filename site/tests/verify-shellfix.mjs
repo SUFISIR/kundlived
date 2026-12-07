@@ -16,8 +16,12 @@
  *  2. The replacement data modules deep-equal their .json sources.
  *  3. index.html's shell fallback is present and app.js stands it
  *     down via window.__kvShellLive.
- *  4. The form-area line carries the approved privacy sentence and
- *     no page in the tree claims "zero tracking" / "Zero tracking".
+ *  4. The approved privacy sentence appears exactly once on the
+ *     homepage — in the .privacy-line under the form (owner order,
+ *     inspection round: the sentence used to sit in BOTH #formStatus
+ *     and .privacy-line). #formStatus is a live status region and
+ *     ships empty; app.js fills it on demand. No page in the tree
+ *     claims "zero tracking" / "Zero tracking".
  *  5. sw.js precaches the two data modules.
  */
 import fs from "node:fs";
@@ -63,8 +67,11 @@ check("app.js sets __kvShellLive when its wiring runs",
   read("js/app.js").includes("window.__kvShellLive = true"));
 
 /* 4 */
-check("form-area line is the approved privacy sentence",
-  indexHtml.includes('id="formStatus" role="status">Your birth information stays on your device. Saved profiles are stored locally in your browser.'));
+check("approved privacy sentence appears exactly once on the homepage, in .privacy-line",
+  (indexHtml.split("Your birth information stays on your device").length - 1) === 1 &&
+  indexHtml.includes('class="privacy-line" data-i18n="privacy">Your birth information stays on your device. Saved profiles are stored locally in your browser.'));
+check("#formStatus ships empty (live status region filled by JS on demand)",
+  indexHtml.includes('id="formStatus" role="status"></p>'));
 let zeroTracking = [];
 (function walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

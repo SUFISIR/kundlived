@@ -1395,8 +1395,9 @@ try {
   await nav(base + "/");
   await send("Fetch.disable").catch(() => {});
   ws.removeEventListener("message", failHandler);
-  log("shellfix: form-area line under Generate is the approved privacy sentence (no 'zero tracking' claim)",
-    (await ev(`document.getElementById('formStatus').textContent.trim().startsWith('Your birth information stays on your device')`)) === true &&
+  log("shellfix: the approved privacy sentence shows exactly once on the homepage — in .privacy-line, not duplicated in #formStatus (no 'zero tracking' claim)",
+    (await ev(`document.querySelector('.privacy-line').textContent.trim().startsWith('Your birth information stays on your device')`)) === true &&
+    (await ev(`!document.getElementById('formStatus').textContent.includes('Your birth information stays')`)) === true &&
     (await ev(`!document.body.innerText.includes('zero tracking') && !document.body.innerText.includes('Zero tracking')`)) === true);
   await click("#drawerBtn");
   log("shellfix: with the app module blocked, the fallback still opens the drawer",
