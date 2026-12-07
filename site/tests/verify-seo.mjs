@@ -158,6 +158,10 @@ check("crawl: zero broken internal links in the deployed tree", broken.length ==
   const all = fs.readFileSync(path.join(SITE_DIR, "sitemap.xml"), "utf8");
   const locs = [...all.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
   check("sitemap: no .html locs", locs.every((u) => !u.includes(".html")), locs.filter((u) => u.includes(".html")).slice(0, 3).join(", "));
+  check("sitemap: no duplicate locs (one canonical form per page)",
+    new Set(locs).size === locs.length, `${locs.length} locs, ${new Set(locs).size} unique`);
+  check("sitemap: no slash-less directory locs (the redirect form)",
+    !locs.some((u) => /pages\.dev\/(method|panchang|compatibility|astrocartography|hast-rekha|ayanamsa-comparison|sandhi-calculator|vargottama-checker|kundli-matching|free-kundli)$/.test(u)));
   const missing = locs.filter((u) => {
     const p = decodeURIComponent(u.replace(ORIGIN, ""));
     if (p === "/" || p === "") return !exists("index.html");

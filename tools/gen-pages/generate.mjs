@@ -1122,15 +1122,19 @@ write("api/v1/index.json", JSON.stringify({
   const genPrefixes = ["/panchanga/", "/calendar/", "/rashifal/", "/nakshatra/", "/tithi/", "/guides/index.html"];
   const kept = oldUrls.filter((u) => {
     const p = u.replace(SITE, "");
-    return !genPrefixes.some((pre) => p.startsWith(pre)) && !generatedUrls.includes(p);
+    return !genPrefixes.some((pre) => p.startsWith(pre));
   }).map((u) => {
-    // Extensionless canonicals everywhere (audit finding 1): the old
-    // .html locs are rewritten; the test harness page leaves the
-    // sitemap (and the deployed tree) entirely.
+    // Extensionless canonicals everywhere (audit finding 1): old locs
+    // are normalised to the served form (.html dropped; directory
+    // pages trailing-slashed; guides/data files keep their form);
+    // the test harness page leaves the sitemap entirely. Normalising
+    // BEFORE the dedupe below matters: an un-normalised kept entry
+    // ("/method") would otherwise duplicate its generated twin
+    // ("/method/") in a second form.
     const p = u.replace(SITE, "");
     if (p.includes("/tests/")) return null;
-    return SITE + extless(p);
-  }).filter(Boolean);
+    return SITE + slashify(extless(p));
+  }).filter((u) => u && !generatedUrls.includes(u.replace(SITE, "")));
   const urlset = (urls) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${
     urls.map((u) => {
       // hreflang alternates for the core route pairs (en <-> hi).

@@ -1593,7 +1593,7 @@ robots.txt: `Allow: /`, no Disallow anywhere, sitemap index named.
 
 ### Totals after the SEO Foundation round
 
-Node battery **3,060 checks, 0 failed** (2,906 + verify-seo 152 +
+Node battery **3,062 checks, 0 failed** (2,906 + verify-seo 154 +
 verify-phaseC 57 → 59); benchmark **103/103**; oracle ladder
 **PASS** (1900 Moon 25.4″ note reproduced); e2e **258/258**
 (252 + 6 new SEO checks, 3 assertions updated to the extensionless
@@ -1615,3 +1615,10 @@ generated pages now use the trailing-slash form that Pages serves
 with a 200; file-backed pages (the guides) keep their extensionless
 form, which Pages also serves with a 200. verify-seo's gate now
 asserts the canonical in the served (slashed) form.
+A second live-verification catch in the same round: on regeneration
+the sitemap briefly carried 216 locs — the previous run's
+slash-less route URLs survived in the "kept" set beside their
+slashed generated twins. The kept-set is now normalised to the
+served form *before* dedupe, the sitemap is back to exactly 194
+unique URLs, and verify-seo asserts loc uniqueness + the absence
+of slash-less directory locs.
