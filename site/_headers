@@ -1,0 +1,31 @@
+# KundliVed — Cloudflare Pages response headers (Combined round).
+# Long, immutable caching for the static asset trees: the service
+# worker (network-first for HTML/CSS/JS, cache-first for the engine)
+# is the update mechanism, and sw.js itself is no-cache below, so a
+# new deployment's cache-name bump reaches every client on its next
+# visit. HTML and the service worker must never be cached by the
+# browser's HTTP cache, or a stale shell could outlive its worker.
+
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/lib/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/icons/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*.wasm
+  Cache-Control: public, max-age=31536000, immutable
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/sw.js
+  Cache-Control: no-cache

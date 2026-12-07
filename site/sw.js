@@ -13,7 +13,7 @@
 // the precache — they are large and prefix-sharded; the network-first
 // handler below runtime-caches each shard on first use, so a place
 // searched once stays searchable offline.
-const CACHE = "kundlived-v17-phaseB2";
+const CACHE = "kundlived-v18-combined";
 const SHELL = [
   "./",
   "./index.html",
@@ -74,6 +74,12 @@ const SHELL = [
   "./guides/ayanamsa-why-lahiri.html",
   "./guides/nakshatra-basics.html",
   "./guides/vimshottari-dasha-basics.html",
+  "./guides/what-is-rahu-kaal.html",
+  "./guides/what-is-choghadiya.html",
+  "./guides/tara-bala-chandra-bala.html",
+  "./guides/mean-node-vs-true-node.html",
+  "./guides/what-is-gun-milan.html",
+  "./guides/what-is-panchang.html",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];

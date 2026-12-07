@@ -39,6 +39,10 @@ jobs:
         working-directory: site
         run: node tests/verify-phaseC.mjs
 
+      - name: Verify combined-round pages (structure, uniqueness, engine cross-check)
+        working-directory: site
+        run: node tests/verify-combined.mjs
+
       - name: Commit regenerated output
         id: commit
         run: |

@@ -101,11 +101,13 @@ ${altTags ? altTags + "\n" : ""}  <link rel="icon" href="/icons/icon-192.png" ty
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${SITE}/images/og-card.png">
+  <meta property="og:image" content="${SITE}/icons/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
-  <meta name="twitter:image" content="${SITE}/images/og-card.png">
+  <meta name="twitter:image" content="${SITE}/icons/og-1200x630.png">
   <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": ld })}</script>
   <style>${CSS}</style>
 </head>
@@ -126,6 +128,9 @@ ${altTags ? altTags + "\n" : ""}  <link rel="icon" href="/icons/icon-192.png" ty
       personal data; the calculator itself never stores birth data.</p>
       <p><a href="/">KundliVed</a> · <a href="/guides/accuracy">How we verify our numbers</a> ·
       <a href="/api/v1/index.json">Static JSON API</a> · AGPL-3.0</p>
+      <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> ·
+      <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
+      <a href="/guides/">Guides</a></p>
     </footer>
   </div>
 </body>

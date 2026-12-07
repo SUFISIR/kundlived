@@ -1740,3 +1740,138 @@ provenance), Sayanadi avastha sub-states (a legible printed table),
 "best date" muhurta verdicts (impossible by design — the texts
 conflict; only declared rule-set filters ship), the three muhurta
 pages above, and the Tamil Vakya panchangam.
+
+
+## Combined Round — SEO landing families, page speed, trust pages, guides, technical SEO (2026-12-07)
+
+Merges the owner's five Dec 7 specs, deduplicated against what
+already existed. New suite: `verify-combined` (1,266 checks), wired
+into both the verify workflow and the generate-pages workflow (it
+runs after generation, before the daily commit).
+
+### Part A — SEO landing families — DONE
+- Hubs: `/rahu-kaal-today/` upgraded in place (now carries a
+  4-question FAQPage; title/description brought inside the
+  60/155-char gates), NEW `/choghadiya-today/`, `/panchang-today/`,
+  `/tara-bala/` (explainer + deep link into the app's Tara/Chandra
+  Bala), `/free-kundli-no-signup/` (own text, cross-linked with
+  `/free-kundli/`, no duplicated copy).
+- City pages ×40 ×3 families (120 pages), every time pre-rendered
+  by the Node generator from the site's own engine
+  (`computeDayFull`), refreshed by the daily workflow. Each page:
+  title <60, description <155, one H1, trailing-slash canonical,
+  4-question FAQ + FAQPage JSON-LD, Show Math & Source, Related
+  section, live-tool deep link. `verify-combined` proves no two
+  city pages in a family share identical body text (SHA-256 over
+  the stripped body) and that three sample cities' printed values
+  equal the live engine's output.
+- CITY40 arithmetic, stated plainly: the owner's list named 14
+  additions to the existing 26, but 12 of them (Lucknow, Indore,
+  Surat, Nagpur, Bhopal, Patna, Vadodara, Ludhiana, Agra, Nashik,
+  Faridabad, Meerut) were already in the 26 — only Chandigarh and
+  Ghaziabad were new. The remaining 12 slots to reach 40 are the
+  next-largest gazetteer cities: Prayagraj, Jodhpur, Madurai,
+  Ranchi, Raipur, Guwahati, Kochi, Thiruvananthapuram, Amritsar,
+  Dehradun, Gorakhpur, Gwalior.
+- Sitemaps: the daily families are partitioned into a NEW
+  `sitemap-daily.xml`; the full sitemap stays loc-unique
+  (suite-asserted).
+
+### Part B — Page speed — DONE (measured, same method before/after)
+Local Lighthouse mobile (chrome-for-testing, local static server
+mirroring Pages routing; uncompressed local serving, so treat the
+pair as a like-for-like lab comparison — field CWV comes from
+Search Console):
+- BEFORE: Performance 81 · LCP 2.47s · CLS 0 · TBT 535ms ·
+  FCP 2.47s · Speed Index 2.57s · total weight 1,375 KiB.
+- AFTER: Performance 89 · LCP 2.3s · CLS 0 · TBT 300ms ·
+  FCP 2.3s · Speed Index 2.4s · total weight 1,350 KiB.
+- Lazy engine completed: the load/idle auto-boot is removed; the
+  WASM + worker boot ONLY on first interaction
+  (pointerdown/keydown/focusin) or on an explicit `ephem.call()`,
+  with the i18n'd "Loading calculation engine…" line as the
+  indicator. One product fix fell out of the e2e work: arriving on
+  a tool view via a deep link (/#daily, /#matching, /#method,
+  /#astro — the links the new static pages publish) now boots on
+  load, since that arrival is itself the first tool use; plain
+  arrivals at / stay lazy. Zero calculation changes.
+- Fonts: the first Google Fonts stylesheet (Instrument Serif /
+  Manrope / Tiro Devanagari Hindi) was removed after proving it
+  fully shadowed by the theme's font stacks; the kept stylesheet
+  carries only the used families/weights with display=swap and
+  preconnects.
+- Images/CLS: the app shell contains no `<img>` elements; inline
+  SVGs carry width/height or viewBox+height:auto; the press page's
+  two images carry explicit dimensions. Baseline CLS was already 0.
+- Critical-CSS inlining: NOT done — the three-stylesheet cascade
+  (including the theme alias layer) makes inlining a risk to the
+  theme system; the safe subset above was done instead.
+- `site/_headers`: immutable 1-year cache for /css/*, /js/*,
+  /lib/*, /icons/*, /*.wasm; no-cache for /, /index.html, /sw.js.
+  Trade-off, recorded: /js files are not hash-versioned, so the SW
+  (network-first, cache name bumped every round) is the update
+  path — implemented per the owner's explicit spec.
+- `.github/workflows/lighthouse.yml`: manual-dispatch Lighthouse
+  mobile audit of the live homepage, reports uploaded as artifacts.
+
+### Part C — Trust pages — DONE
+`/about/` (with the owner's `[YOUR NAME]` placeholder),
+`/privacy/` (honest analytics wording per the owner's Dec 7
+decision: "no cookies, no tracking, no ads, nothing stored" + the
+plain line that Cloudflare's cookieless aggregate counts are
+collected; never "no analytics"/"zero tracking"), `/contact/`
+(`[CONTACT EMAIL]` placeholder + the GitHub Issues report
+channel), `/press/` (paste-ready blurb, OG image + homepage
+screenshot with dimensions). Footer links + sitemap entries for
+all four. Homepage gains Organization + WebSite JSON-LD with
+sameAs → the GitHub repo. OG image: `/icons/og-1200x630.png`
+(1200×630, parchment/kumkum, tagline "Your sky, the exact moment
+you arrived") wired as og:image/twitter:image site-wide; the old
+og-card references are gone.
+
+### Part D — Guides — DONE
+Six NEW guides (700–1000 words, Article + FAQPage JSON-LD, Hindi
+summary, tool CTA, related guides): what-is-rahu-kaal,
+what-is-choghadiya (Gauri vs Shubha Hora), tara-bala-chandra-bala,
+mean-node-vs-true-node, what-is-gun-milan (the 36 points, koota
+table), what-is-panchang (the five limbs). Four existing guides
+extended to the same standard (FAQ + FAQPage JSON-LD + prose):
+ayanamsa-why-lahiri (Lahiri/KP/Raman side by side),
+reading-north-indian-chart (South + East Indian layouts added),
+vimshottari-dasha-basics, what-is-sade-sati. The guides index
+lists all (generator-derived). "Guides" navigation: the 56px
+single-row header has no room for a sixth tab at 390px, so Guides
+lives in the Export ▾ menu + the app footer (decision recorded).
+"Explain this" links (4-language tx() labels) now sit in the
+Daily panchanga block (Panchang + Rahu Kaal guides), the
+Hora/Choghadiya block, the Tara Bala block, the Matching result,
+and the Ayanamsa explorer (ayanamsa + mean/true node guides).
+
+### Part E — Technical SEO — DONE
+Custom themed `404.html` linking the main tools. Homepage
+WebApplication applicationCategory changed to
+"LifestyleApplication" per the owner's spec (was
+UtilitiesApplication — change recorded here). Homepage FAQPage
+expanded to 6 real questions (storage, accuracy, ayanamsa, birth
+time, cost, why sites differ). A clearly-commented Bing
+verification placeholder sits next to the GSC tag (the owner has
+no Bing code; nothing invented). GSC tag intact; robots.txt +
+sitemap generation asserted in-suite.
+
+### Test changes (spec-driven, none weakened silently)
+- e2e nav(): the synthetic first-touch is now dispatched twice —
+  the readyState wait can be satisfied by the outgoing document
+  just before a navigation commits (SW-served documents commit
+  fast), which lost the tap and starved the lazy boot. No
+  assertion changed.
+- e2e "fix 3" JSON-LD check: was "exactly 2 ld+json scripts"; the
+  owner's Part C spec adds the Organization/WebSite graph, so the
+  check now parses all scripts and requires WebApplication,
+  FAQPage, Organization AND WebSite types — stricter, not weaker.
+
+### Totals after the Combined Round
+Node battery **4,412 checks, 0 failed** (3,146 pre-existing +
+1,266 verify-combined); benchmark **103/103**; oracle ladder
+**PASS**; e2e **262/262**, zero page errors. SW
+`kundlived-v18-combined` (six new guides added to the precache).
+Files under `site/`: **10,672** (limit 20,000).

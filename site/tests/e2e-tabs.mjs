@@ -114,6 +114,23 @@ const waitFor = async (expr, timeout = 45000, label = "") => {
 const nav = async (url) => {
   await send("Page.navigate", { url });
   await waitFor("document.readyState !== 'loading'", 20000, "readyState");
+  // Combined round (lazy engine): the ephemeris now boots on the
+  // visitor's FIRST interaction instead of on load/idle, so the
+  // harness performs that first touch — a pointerdown on the window,
+  // exactly what a tap anywhere on the page produces — before any
+  // wait that depends on the engine. No assertion changed.
+  await ev("window.dispatchEvent(new PointerEvent('pointerdown'))").catch(() => {});
+  // The readyState wait above can be satisfied by the OUTGOING
+  // document in the instant before a same-origin navigation commits
+  // (the new document is served from the service-worker cache), in
+  // which case the first synthetic tap lands on a document that is
+  // about to be discarded and the new page never sees an interaction.
+  // A real user's tap cannot be lost that way, so the harness taps
+  // once more after a beat: on the new document it is the first
+  // touch; on a same-document navigation it is a no-op (the boot
+  // listeners are once-only and initDaily is guarded).
+  await new Promise((r) => setTimeout(r, 400));
+  await ev("window.dispatchEvent(new PointerEvent('pointerdown'))").catch(() => {});
 };
 const vis = (sel) => ev(`(() => { const el = document.querySelector(${JSON.stringify(sel)}); if (!el) return "missing"; const cs = getComputedStyle(el); return cs.display !== "none" && cs.visibility !== "hidden" && el.getClientRects().length > 0; })()`);
 const click = (sel) => ev(`document.querySelector(${JSON.stringify(sel)}).click()`);
@@ -134,16 +151,18 @@ try {
   log("default view: Matching/Daily/Method hidden but in DOM",
     (await vis("#matching")) === false && (await vis("#daily")) === false && (await vis("#method")) === false &&
     (await ev(`!!(document.getElementById('matching') && document.getElementById('daily') && document.getElementById('method'))`)));
-  // Review round 2: Daily auto-runs for today on first load (item 2 —
-  // this already worked via renderDaily() at init; these checks prove
-  // it), the Sankranti heading carries a real year (item 3), and the
+  // Review round 2: Daily auto-runs for today once the engine boots
+  // (item 2 — renderDaily() at init; since the Combined round the
+  // boot trigger is the first interaction, which nav() simulates;
+  // these checks prove the render itself is unchanged), the
+  // Sankranti heading carries a real year (item 3), and the
   // Astrocartography view shows its empty state before any chart
   // exists (item 6).
   await waitFor("document.querySelectorAll('#rashifalGrid > div').length === 12 && !document.getElementById('sankrantiHead').hidden", 30000, "daily auto-run complete");
-  log("Daily auto-ran on load: panchanga + hora-now filled",
+  log("Daily auto-ran after first touch: panchanga + hora-now filled",
     (await ev(`document.getElementById('dailyPanchangaBlock').textContent.trim().length`)) > 40 &&
     (await ev(`document.getElementById('dailyHoraNow').textContent.trim().length`)) > 3);
-  log("Daily auto-ran on load: 12 rashifal cards", (await ev(`document.querySelectorAll('#rashifalGrid > div').length`)) === 12);
+  log("Daily auto-ran after first touch: 12 rashifal cards", (await ev(`document.querySelectorAll('#rashifalGrid > div').length`)) === 12);
   // Phase B: festival calendar renders for the Daily place/year;
   // the rashifal period switch renders 12 weekly cards; the baby-name
   // finder filters by pada syllable.
@@ -927,8 +946,8 @@ try {
     (await ev(`fetch('/sitemap.xml').then((r) => r.text())`)).includes("guides/why-numbers-differ<"));
   log("fix 3: static guide page is crawlable HTML with the Drik Panchang offset explained",
     (await ev(`fetch('/guides/why-numbers-differ.html').then((r) => r.text())`)).includes("+0.17"));
-  log("fix 3: head carries canonical + JSON-LD (WebApplication + FAQPage)",
-    await ev(`!!document.querySelector('link[rel="canonical"]') && document.querySelectorAll('script[type="application/ld+json"]').length === 2`));
+  log("fix 3: head carries canonical + JSON-LD (WebApplication + FAQPage + Organization/WebSite)",
+    await ev(`(() => { if (!document.querySelector('link[rel="canonical"]')) return false; const types = []; for (const s of document.querySelectorAll('script[type="application/ld+json"]')) { const j = JSON.parse(s.textContent); for (const n of (j['@graph'] || [j])) types.push(n['@type']); } return ['WebApplication', 'FAQPage', 'Organization', 'WebSite'].every((t) => types.includes(t)); })()`));
   // Profiles: generation auto-remembers the active profile on-device.
   await click("#loadSampleBtn");
   await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "sample for profiles");

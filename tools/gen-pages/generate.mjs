@@ -20,7 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  getEngine, GEN_CITIES, DELHI, computeDay, computeFestivals, computeRashifal,
+  getEngine, GEN_CITIES, CITY40, DELHI, computeDay, computeDayFull, computeFestivals, computeRashifal,
   nakshatraInfo, tithiInfo, SIGNS, TITHI_NAMES, slugify,
   ayanamsaValues, tithiWindow, saturnRuns, eclipsesOfYears, dayTimings, fmtDeg,
   MUHURTA_CITIES, MUHURTA_PRESETS, computeMuhurta,
@@ -930,28 +930,35 @@ seoPage("hi/index.html", {
 /* ---- Rahu Kaal today ---- */
 {
   const fmtT = (h) => `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.round((h - Math.floor(h)) * 60) % 60).padStart(2, "0")}`;
-  const rows = GEN_CITIES.map((city) => {
-    const rec = dayMap.get(`${city.slug}|${GEN_DATE}`);
-    const place = { lat: city.lat, lon: city.lon, tzOffsetMinutes: 330 };
-    const dt = dayTimings(engine, place, GY, GM, GD);
-    const yam = dt.trikalam ? `${fmtT(dt.trikalam.yamaganda.start)} – ${fmtT(dt.trikalam.yamaganda.end)}` : "—";
-    const dayChog = dt.choghadiya.filter((c) => !c.night).map((c) => `${c.name} ${fmtT(c.start)}`).join(" · ");
-    return `<tr><td><a href="/panchanga/${city.slug}">${esc(city.name)}</a></td><td>${esc(rec.rahuKaal)}</td><td>${yam}</td><td>${esc(dayChog)}</td></tr>`;
+  const rows = CITY40.map((city) => {
+    const full = computeDayFull(engine, city, GY, GM, GD);
+    const dayChog = full.choghadiyaDay.map((c) => `${c.name} ${c.start}`).join(" · ");
+    const monthHref = GEN_CITIES.some((c) => c.slug === city.slug) ? `/panchanga/${city.slug}/` : `/panchang-today/${city.slug}/`;
+    return `<tr><td><a href="/rahu-kaal-today/${city.slug}/">${esc(city.name)}</a></td><td>${esc(full.rahuKaal)}</td><td>${esc(full.yamaganda || "—")}</td><td>${esc(dayChog)}</td><td><a href="${monthHref}">Full panchanga</a></td></tr>`;
   }).join("");
+  const hubFaqRahu = [
+    { q: "Are Rahu Kaal times the same across India?", a: "No. Rahu Kaal is one eighth of the local daylight, so every city has its own segment. This hub lists 40 cities separately instead of printing one 'India' time." },
+    { q: "How often is this page updated?", a: "Every morning. The generator recomputes all 40 cities from the same engine the KundliVed app runs, and the new date's values are published in the HTML itself — no JavaScript is needed to read them." },
+    { q: "Which sunrise convention is used?", a: "The PyJHora convention: centre of the Sun's disc, no refraction, printed on every page. Apparent-sunrise panchangas differ by a few minutes." },
+    { q: "Where can I see the full arithmetic for my city?", a: "Open your city's own Rahu Kaal page from the table: it shows the daylight division, the weekday segment number, Yamaganda and Gulika, and a Show Math & Source section." },
+  ];
   seoPage("rahu-kaal-today/index.html", {
-    title: `Today's Rahu Kaal, Yamaganda & Choghadiya by City — ${fmtDateLong(GEN_DATE)} | KundliVed`,
-    description: `Rahu Kaal and Yamaganda for today, ${fmtDateLong(GEN_DATE)}, in 26 Indian cities, with each city's daytime Choghadiya sequence — computed this morning by KundliVed's engine and refreshed daily.`,
+    title: `Rahu Kaal Today — All 40 Cities (${GD} ${MONTHS_LONG[GM - 1].slice(0, 3)} ${GY})`,
+    description: `Today's Rahu Kaal and Yamaganda for 40 Indian cities, with each city's full segment arithmetic and daytime Choghadiya sequence — refreshed daily.`,
     path: "/rahu-kaal-today",
     crumbs: [["Home", "/"], ["Rahu Kaal Today", "/rahu-kaal-today"]],
-    jsonld: [{ ...WA_TOOL, name: "KundliVed — Rahu Kaal Today", url: SITE + "/rahu-kaal-today" }],
+    jsonld: [{ ...WA_TOOL, name: "KundliVed — Rahu Kaal Today", url: SITE + "/rahu-kaal-today/" }, faqLd(hubFaqRahu)],
     body: `
     <p class="kicker">Daily · Refreshed by the pipeline</p>
     <h1>Today's Rahu Kaal, Yamaganda &amp; Choghadiya — ${fmtDateLong(GEN_DATE)}</h1>
     <p>Rahu Kaal and Yamaganda are weekday segments of the daylight hours, so they differ by
     city and by date — there is no single "India time" for them. This page is regenerated
-    daily from the same computation as each city's full panchanga page.</p>
-    <table class="data"><thead><tr><th>City</th><th>Rahu Kaal</th><th>Yamaganda</th><th>Day Choghadiya (start times)</th></tr></thead>
+    daily from the same computation as each city's full panchanga page. Open a city for its
+    own Rahu Kaal page — the segment arithmetic for that city, shown in full.</p>
+    <table class="data"><thead><tr><th>City</th><th>Rahu Kaal</th><th>Yamaganda</th><th>Day Choghadiya (start times)</th><th></th></tr></thead>
     <tbody>${rows}</tbody></table>
+    <h2>Questions people ask</h2>
+    ${hubFaqRahu.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}
     <p><a class="cta" href="/panchang">Full panchanga for your city</a></p>`,
   });
 }
@@ -1179,6 +1186,468 @@ seoPage("hi/index.html", {
 }
 
 /* ------------------------------------------------------------------ */
+/* 6d. Combined round: daily landing families (Rahu Kaal / Choghadiya */
+/* / Panchang Today × 40 cities), Tara Bala + no-signup landings,     */
+/* and the trust pages (About / Privacy / Contact / Press).           */
+/*                                                                    */
+/* Every time on these pages is PRE-RENDERED into the HTML by this    */
+/* generator from the site's own engine (computeDayFull) and the      */
+/* daily workflow refreshes them. Body text is assembled from         */
+/* rotating sentence variants seeded per city, with the city's own    */
+/* computed values woven in — verify-combined proves no two city      */
+/* pages in a family share identical body text. No astrological       */
+/* claims are invented: timings are arithmetic, and traditional       */
+/* labels are attributed to the tradition.                            */
+/* ------------------------------------------------------------------ */
+{
+  const dateShort = `${GD} ${MONTHS_LONG[GM - 1].slice(0, 3)} ${GY}`;
+  const dateLong = fmtDateLong(GEN_DATE);
+  const varaName = computeDay(engine, DELHI, GY, GM, GD).vara;
+  const pick = (seed, arr) => arr[Math.abs(seed) % arr.length];
+  const citySeed = (city) => [...city.slug].reduce((a, c) => a + c.charCodeAt(0), 0) + GD;
+  const monthHref = (city) => GEN_CITIES.some((c) => c.slug === city.slug)
+    ? `/panchanga/${city.slug}/` : `/panchang-today/${city.slug}/`;
+  const fmtHM = (h) => {
+    const hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+    return mm === 60 ? `${hh + 1}h 00m` : `${hh}h ${String(mm).padStart(2, "0")}m`;
+  };
+  const full40 = CITY40.map((city) => ({ city, full: computeDayFull(engine, city, GY, GM, GD) }));
+
+  /* ---- Rahu Kaal city pages ---- */
+  for (const { city, full } of full40) {
+    const segDur = full.dayLengthH ? Math.round((full.dayLengthH / 8) * 60) : null;
+    const rkStartH = Number(full.rahuKaal.slice(0, 2)) + Number(full.rahuKaal.slice(3, 5)) / 60;
+    const srH = Number(full.sunrise.slice(0, 2)) + Number(full.sunrise.slice(3, 5)) / 60;
+    const segIndex = full.dayLengthH ? Math.round((rkStartH - srH) / (full.dayLengthH / 8)) + 1 : "—";
+    const intro = pick(citySeed(city), [
+      `Rahu Kaal is the one segment of every weekday that the muhurta tradition sets aside: no new undertaking is begun in it, while work already in progress simply continues. It is not a property of the clock — it is a fraction of the daylight, so it moves with the sunrise. In ${city.name} on ${dateLong}, sunrise is at ${full.sunrise} and sunset at ${full.sunset}, and the Rahu Kaal segment falls at ${full.rahuKaal}.`,
+      `Every day of the week carries one Rahu Kaal — a stretch of daylight the classical muhurta texts reserve, during which new beginnings are traditionally postponed. Because it is measured from sunrise rather than from midnight, its clock time changes from city to city and from day to day. For ${city.name} on ${dateLong} it runs from ${full.rahuKaal.split(" – ")[0]} to ${full.rahuKaal.split(" – ")[1]}, between a sunrise at ${full.sunrise} and a sunset at ${full.sunset}.`,
+      `If you plan your day by the panchanga in ${city.name}, the timing to note on ${dateLong} is Rahu Kaal: ${full.rahuKaal}. The tradition treats this as the day's one reserved segment — fresh starts wait, ongoing work does not stop. Its position is fixed by the weekday and by the local sunrise, which in ${city.name} today is ${full.sunrise} (sunset ${full.sunset}).`,
+    ]);
+    const method = pick(citySeed(city) + 3, [
+      `The arithmetic is simple and is printed in full. The daylight — sunrise to sunset — is divided into eight equal parts. On a ${varaName}, Rahu takes the ${segIndex === 1 ? "1st" : segIndex === 2 ? "2nd" : segIndex === 3 ? "3rd" : segIndex + "th"} of those eight parts, following the weekday order the tradition assigns (Monday the 2nd, Saturday the 3rd, Friday the 4th, Wednesday the 5th, Thursday the 6th, Tuesday the 7th, Sunday the 8th, counting from sunrise). With ${fmtHM(full.dayLengthH)} of daylight in ${city.name} today, each part lasts about ${segDur} minutes, which is what places Rahu Kaal at ${full.rahuKaal}. KundliVed takes sunrise at the centre of the Sun's disc with no refraction — the PyJHora convention — so a printed panchanga using apparent sunrise can differ by a few minutes.`,
+      `How the window is found: take the hours between sunrise (${full.sunrise}) and sunset (${full.sunset}) in ${city.name} — today ${fmtHM(full.dayLengthH)} — and cut them into eight equal segments of roughly ${segDur} minutes. Each weekday owns one segment by a fixed classical order; ${varaName}'s segment is number ${segIndex}. That segment is Rahu Kaal, ${full.rahuKaal}. Nothing else enters the calculation — no birth data, no personal chart — which is why the same weekday gives a different clock time in every city whose sunrise differs. KundliVed's sunrise follows the PyJHora convention (centre of the disc, no refraction); apparent-sunrise panchangas differ by a few minutes.`,
+    ]);
+    const local = pick(citySeed(city) + 7, [
+      `${city.name} (${city.lat.toFixed(2)}° N, ${city.lon.toFixed(2)}° E, ${city.state}) keeps the same weekday rhythm as the rest of India, but its own sunrise. The Moon's panchanga limbs here today are ${full.tithi} tithi and ${full.nakshatra.name} nakshatra (pada ${full.nakshatra.pada}), with ${full.yoga} yoga and ${full.karana} karana at sunrise. The day's other two reserved windows are Yamaganda, ${full.yamaganda}, and Gulika Kaal, ${full.gulika} — the same eighth-part arithmetic applied at their own weekday offsets.`,
+      `The same eighth-part division also yields ${city.name}'s Yamaganda (${full.yamaganda}) and Gulika Kaal (${full.gulika}) for ${dateLong}. At sunrise here the panchanga reads ${full.tithi} tithi, ${full.nakshatra.name} nakshatra pada ${full.nakshatra.pada}, ${full.yoga} yoga and ${full.karana} karana, with the Moon in ${full.moonSign}. Those limbs are shared across India at a given moment; the clock times are not — they belong to ${city.name}'s horizon at ${city.lat.toFixed(2)}° N, ${city.lon.toFixed(2)}° E.`,
+    ]);
+    const faq = [
+      { q: `What is Rahu Kaal in ${city.name} today?`, a: `Today, ${dateLong}, Rahu Kaal in ${city.name} is ${full.rahuKaal} (IST). It is the ${segIndex === 1 ? "1st" : segIndex === 2 ? "2nd" : segIndex === 3 ? "3rd" : segIndex + "th"} of the eight equal segments of the daylight between sunrise ${full.sunrise} and sunset ${full.sunset}.` },
+      { q: `Why is Rahu Kaal different in ${city.name} and ${city.slug === "delhi" ? "Mumbai" : "Delhi"}?`, a: `Because it is a fraction of the local daylight, not a fixed clock interval. ${city.name}'s sunrise today is ${full.sunrise}; a city whose sunrise falls a few minutes earlier or later shifts every one of its eight segments by the same amount, so the Rahu segment lands at a different clock time.` },
+      { q: `How is Rahu Kaal calculated?`, a: `Divide the time from sunrise to sunset into eight equal parts and take the part assigned to the weekday — Monday the 2nd, Saturday the 3rd, Friday the 4th, Wednesday the 5th, Thursday the 6th, Tuesday the 7th, Sunday the 8th. KundliVed prints this working on the page (Show Math & Source) and uses the PyJHora sunrise convention.` },
+      { q: `What should not be done during Rahu Kaal?`, a: `The muhurta tradition reserves the segment: new ventures, signings and journeys are traditionally not begun inside it. That is the tradition's guidance, stated for study; work already under way is not interrupted, and KundliVed makes no claim about outcomes either way.` },
+    ];
+    seoPage(`rahu-kaal-today/${city.slug}/index.html`, {
+      title: `Rahu Kaal Today in ${city.name} — ${dateShort}`,
+      description: `Rahu Kaal in ${city.name} today is ${full.rahuKaal} — sunrise ${full.sunrise}, sunset ${full.sunset}. Yamaganda, Gulika and the full segment arithmetic, daily.`,
+      path: `/rahu-kaal-today/${city.slug}`,
+      crumbs: [["Home", "/"], ["Rahu Kaal Today", "/rahu-kaal-today/"], [city.name, `/rahu-kaal-today/${city.slug}/`]],
+      jsonld: [{ ...WA_TOOL, name: `KundliVed — Rahu Kaal in ${city.name}`, url: SITE + `/rahu-kaal-today/${city.slug}/` }, faqLd(faq)],
+      related: [
+        [`Choghadiya today in ${city.name}`, `/choghadiya-today/${city.slug}/`, "All sixteen day and night segments with their start and end times."],
+        [`Panchang today in ${city.name}`, `/panchang-today/${city.slug}/`, "Tithi, nakshatra, yoga, karana and the full Hora table for today."],
+        ["What is Rahu Kaal? — the guide", "/guides/what-is-rahu-kaal", "The weekday order, the eighth-part rule and where the convention comes from."],
+        ["Daily Panchanga & Muhurta", "/panchang/", "The live Daily view — any city, any date, with Tara Bala against your own chart."],
+      ],
+      body: `
+    <p class="kicker">Rahu Kaal · ${esc(city.state)} · Refreshed daily</p>
+    <h1>Rahu Kaal Today in ${esc(city.name)} — ${dateLong}</h1>
+    <div class="facts">
+      <div class="fact"><div class="k">Rahu Kaal</div><div class="v">${esc(full.rahuKaal)}</div></div>
+      <div class="fact"><div class="k">Sunrise</div><div class="v">${esc(full.sunrise)}</div></div>
+      <div class="fact"><div class="k">Sunset</div><div class="v">${esc(full.sunset)}</div></div>
+      <div class="fact"><div class="k">Weekday</div><div class="v">${esc(full.vara)}</div></div>
+      <div class="fact"><div class="k">Yamaganda</div><div class="v">${esc(full.yamaganda || "—")}</div></div>
+      <div class="fact"><div class="k">Gulika Kaal</div><div class="v">${esc(full.gulika || "—")}</div></div>
+    </div>
+    <p>${intro}</p>
+    <p>${method}</p>
+    <p>${local}</p>
+    <details><summary>Show Math &amp; Source</summary>
+    <p>Daylight ${full.sunrise} → ${full.sunset} = ${fmtHM(full.dayLengthH)}; one segment = daylight ÷ 8 ≈ ${segDur} minutes; ${esc(full.vara)} takes segment ${segIndex}; Rahu Kaal = sunrise + ${segIndex - 1} segment${segIndex - 1 === 1 ? "" : "s"} → ${esc(full.rahuKaal)}. Sunrise: Swiss Ephemeris rise computation, centre of disc, no refraction (PyJHora convention). The weekday segment order is the classical trikalam table used by PyJHora (jhora/const.py), the same table the KundliVed app runs.</p>
+    </details>
+    <p><a class="cta" href="/#daily">Open the live Daily Panchanga for ${esc(city.name)}</a></p>
+    <h2>Questions people ask</h2>
+    ${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}
+    <p class="muted">All 40 cities: <a href="/rahu-kaal-today/">Rahu Kaal today by city</a> ·
+    This city all month: <a href="${monthHref(city)}">${esc(city.name)} panchanga</a>.</p>`,
+    });
+  }
+
+  /* ---- Choghadiya city pages ---- */
+  for (const { city, full } of full40) {
+    const daySegMin = full.dayLengthH ? Math.round((full.dayLengthH / 8) * 60) : null;
+    const goodDay = full.choghadiyaDay.filter((c) => c.good);
+    const first = full.choghadiyaDay[0];
+    const intro = pick(citySeed(city) + 1, [
+      `Choghadiya divides the day and the night into eight segments each, named in a fixed rotation that starts from the weekday. The tradition reads some names as favoured for beginning work — Amrit, Shubha, Labha and Chara — and others as better avoided for new starts: Rog, Kaal and Udveg. In ${city.name} on ${dateLong}, the day's first segment is ${first.name}, running from sunrise at ${full.sunrise} to ${first.end}, and each daytime segment lasts about ${daySegMin} minutes.`,
+      `A choghadiya is one eighth of the daylight — and, separately, one eighth of the night. The sequence of names is set by the weekday, so ${varaName}'s table is not Monday's. Today in ${city.name} the daylight (${full.sunrise} to ${full.sunset}) is cut into segments of about ${daySegMin} minutes, beginning with ${first.name} at sunrise; the night is cut again from sunset, into its own eight. The full table for ${city.name} is below, computed this morning.`,
+      `For ${dateLong} in ${city.name}, the choghadiya table begins at sunrise, ${full.sunrise}, with the ${first.name} segment. The names rotate in a weekday order preserved in the classical muhurta tables: Amrit, Shubha and Labha are traditionally favoured, Rog, Kaal and Udveg traditionally avoided for new beginnings, Chara is read as good for travel and movement. Whether a segment is "good" is the tradition's label; the times themselves are pure arithmetic from ${city.name}'s sunrise and sunset.`,
+    ]);
+    const nightNote = pick(citySeed(city) + 5, [
+      `The night table matters because the night is not a copy of the day: its first segment follows its own weekday rotation, and its segments are longer or shorter than the day's whenever the night is not exactly twelve hours. In ${city.name} tonight the segments run from sunset at ${full.sunset} to tomorrow's sunrise, beginning with ${full.choghadiyaNight[0].name}. Amrit in the night table is the segment the tradition singles out most strongly after dark.`,
+      `After sunset (${full.sunset}) the count restarts: eight night segments, each one eighth of the night, in the night rotation for ${varaName}. The first tonight is ${full.choghadiyaNight[0].name} (${full.choghadiyaNight[0].start} – ${full.choghadiyaNight[0].end}). KundliVed computes both tables from the same sunrise/sunset pair the app uses, so this page and the live Daily view cannot disagree.`,
+    ]);
+    const faq = [
+      { q: `What is the choghadiya in ${city.name} now?`, a: `This page is regenerated every morning with the full day and night tables for ${dateLong}. Find the row whose start–end window contains the current time: that is the running choghadiya in ${city.name}. The live Daily view in the app highlights the running segment automatically.` },
+      { q: `Which choghadiya are traditionally favoured today in ${city.name}?`, a: `Of today's eight daytime segments, ${goodDay.length} carry the traditionally favoured names (${[...new Set(goodDay.map((c) => c.name))].join(", ")}). Amrit is traditionally read as the strongest of them; Rog, Kaal and Udveg are the ones the tradition avoids for new beginnings.` },
+      { q: `How is choghadiya calculated?`, a: `The daylight (sunrise to sunset) is divided into eight equal parts and the night (sunset to next sunrise) into eight more. The names follow two fixed weekday rotations — one for the day, one for the night — preserved in the muhurta tables KundliVed mirrors from PyJHora. Segment length therefore changes daily with the sunrise.` },
+      { q: `What is the difference between Gauri and Shubha choghadiya?`, a: `They are two naming layers for the same daylight division: the Gauri table is the one most printed panchangas carry, while Shubha Hora names the day's twelve horas by their lords. KundliVed's guide to Choghadiya explains both tables and where each is used.` },
+    ];
+    const segRows = (segs) => segs.map((c) => `<tr><td>${esc(c.name)}</td><td>${c.start}</td><td>${c.end}</td><td>${c.good ? "Traditionally favoured" : "Traditionally avoided for new starts"}</td></tr>`).join("");
+    seoPage(`choghadiya-today/${city.slug}/index.html`, {
+      title: `Choghadiya Today in ${city.name} — ${dateShort}`,
+      description: `Choghadiya table for ${city.name} today: all 8 day and 8 night segments with times, from sunrise ${full.sunrise} to sunset ${full.sunset}, computed daily.`,
+      path: `/choghadiya-today/${city.slug}`,
+      crumbs: [["Home", "/"], ["Choghadiya Today", "/choghadiya-today/"], [city.name, `/choghadiya-today/${city.slug}/`]],
+      jsonld: [{ ...WA_TOOL, name: `KundliVed — Choghadiya in ${city.name}`, url: SITE + `/choghadiya-today/${city.slug}/` }, faqLd(faq)],
+      related: [
+        [`Rahu Kaal today in ${city.name}`, `/rahu-kaal-today/${city.slug}/`, "The day's reserved segment, with its arithmetic shown."],
+        [`Panchang today in ${city.name}`, `/panchang-today/${city.slug}/`, "The five limbs and the Hora table for today."],
+        ["What is Choghadiya? — the guide", "/guides/what-is-choghadiya", "Gauri vs Shubha Hora, the two rotations, and how the tables are built."],
+        ["Daily Panchanga & Muhurta", "/panchang/", "The live Daily view with the running segment highlighted."],
+      ],
+      body: `
+    <p class="kicker">Choghadiya · ${esc(city.state)} · Refreshed daily</p>
+    <h1>Choghadiya Today in ${esc(city.name)} — ${dateLong}</h1>
+    <p>${intro}</p>
+    <h2>Day choghadiya — ${esc(city.name)}, ${dateLong}</h2>
+    <table class="data"><thead><tr><th>Segment</th><th>Start</th><th>End</th><th>Traditional reading</th></tr></thead>
+    <tbody>${segRows(full.choghadiyaDay)}</tbody></table>
+    <p>${nightNote}</p>
+    <h2>Night choghadiya — ${esc(city.name)}</h2>
+    <table class="data"><thead><tr><th>Segment</th><th>Start</th><th>End</th><th>Traditional reading</th></tr></thead>
+    <tbody>${segRows(full.choghadiyaNight)}</tbody></table>
+    <details><summary>Show Math &amp; Source</summary>
+    <p>Day segments: (sunset ${full.sunset} − sunrise ${full.sunrise}) ÷ 8 ≈ ${daySegMin} minutes each, named by the ${esc(full.vara)} day rotation; night segments: (next sunrise − sunset) ÷ 8 in the night rotation. Tables mirror PyJHora's gauri choghadiya tables (jhora/const.py) — the same tables the KundliVed app runs. Sunrise: centre of disc, no refraction (PyJHora convention).</p>
+    </details>
+    <p><a class="cta" href="/#daily">See the running choghadiya live</a></p>
+    <h2>Questions people ask</h2>
+    ${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}
+    <p class="muted">All 40 cities: <a href="/choghadiya-today/">Choghadiya today by city</a> ·
+    Rahu Kaal here: <a href="/rahu-kaal-today/${city.slug}/">${esc(city.name)} Rahu Kaal</a>.</p>`,
+    });
+  }
+
+  /* ---- Panchang Today city pages ---- */
+  for (const { city, full } of full40) {
+    const intro = pick(citySeed(city) + 2, [
+      `The panchanga is the day's five-limbed almanac: tithi, vara, nakshatra, yoga and karana, all read at sunrise. In ${city.name} on ${dateLong}, sunrise is at ${full.sunrise}, and the limbs at that moment are ${full.tithi} tithi, ${full.nakshatra.name} nakshatra, ${full.yoga} yoga and ${full.karana} karana, on a ${full.vara}. The Moon stands in ${full.moonSign}. Every figure on this page is computed for ${city.name}'s own horizon (${city.lat.toFixed(2)}° N, ${city.lon.toFixed(2)}° E) — not copied from a national table.`,
+      `A panchanga answers five questions about a day: the Moon's elongation step (tithi), the weekday (vara), the Moon's star (nakshatra), the Sun–Moon sum step (yoga) and the half-tithi (karana). For ${city.name} on ${dateLong} the answers, taken at the local sunrise of ${full.sunrise}, are: ${full.tithi}, ${full.vara}, ${full.nakshatra.name} (pada ${full.nakshatra.pada}), ${full.yoga} and ${full.karana}. Sunset here is ${full.sunset}, and the day's Rahu Kaal is ${full.rahuKaal}.`,
+      `On ${dateLong}, ${city.name}'s panchanga opens with sunrise at ${full.sunrise}. The tithi prevailing at that moment is ${full.tithi} (number ${full.tithiNo} of the lunar month), the Moon is in ${full.nakshatra.name} nakshatra, pada ${full.nakshatra.pada}, in the sign ${full.moonSign}; the yoga is ${full.yoga} and the karana ${full.karana}. Below, the day's twelve horas are tabled as well — the planetary hours that begin, as everything in the panchanga does, at sunrise.`,
+    ]);
+    const horaRows = full.horaDay.map((h, i) => `<tr><td>${i + 1}</td><td>${esc(h.lord)}</td><td>${h.start}</td><td>${h.end}</td></tr>`).join("");
+    const faq = [
+      { q: `What is the panchang for ${city.name} today?`, a: `Today, ${dateLong}: ${full.tithi} tithi, ${full.nakshatra.name} nakshatra (pada ${full.nakshatra.pada}), ${full.yoga} yoga, ${full.karana} karana, ${full.vara}; sunrise ${full.sunrise}, sunset ${full.sunset}, Rahu Kaal ${full.rahuKaal} in ${city.name}.` },
+      { q: `Why does ${city.name}'s panchang differ from another city's?`, a: `The limbs are read at sunrise, and sunrise is local: ${city.name}'s falls at ${full.sunrise} today. A tithi or nakshatra that changes near dawn can therefore prevail at sunrise in one city and already have changed in another — the pages are computed per city for exactly this reason.` },
+      { q: `What are the five limbs (panchanga) of today?`, a: `Tithi ${full.tithi} (the Moon's 12° elongation step from the Sun), vara ${full.vara} (the weekday), nakshatra ${full.nakshatra.name} (the Moon's star), yoga ${full.yoga} (the 13°20′ step of the Sun and Moon's longitudes added) and karana ${full.karana} (the half-tithi). KundliVed's Panchang guide explains each limb in full.` },
+      { q: `Which sunrise does KundliVed use?`, a: `The PyJHora convention — the centre of the Sun's disc crossing the horizon, with no refraction — printed openly on every page. Printed panchangas that use apparent sunrise (upper limb with refraction) show times a few minutes earlier; the app's Daily view offers both conventions.` },
+    ];
+    seoPage(`panchang-today/${city.slug}/index.html`, {
+      title: `Panchang Today in ${city.name} — ${dateShort}`,
+      description: `${city.name} panchang today: ${full.tithi} tithi, ${full.nakshatra.name} nakshatra, ${full.yoga} yoga, sunrise ${full.sunrise}, Rahu Kaal ${full.rahuKaal}, Hora table.`,
+      path: `/panchang-today/${city.slug}`,
+      crumbs: [["Home", "/"], ["Panchang Today", "/panchang-today/"], [city.name, `/panchang-today/${city.slug}/`]],
+      jsonld: [{ ...WA_TOOL, name: `KundliVed — Panchang in ${city.name}`, url: SITE + `/panchang-today/${city.slug}/` }, faqLd(faq)],
+      related: [
+        [`Rahu Kaal today in ${city.name}`, `/rahu-kaal-today/${city.slug}/`, "The reserved segment with its arithmetic shown."],
+        [`Choghadiya today in ${city.name}`, `/choghadiya-today/${city.slug}/`, "All sixteen day and night segments."],
+        ["What is Panchang? — the guide", "/guides/what-is-panchang", "Tithi, nakshatra, yoga, karana and vara, one limb at a time."],
+        [`${city.name} panchanga — the whole month`, monthHref(city), "Every day of this month for this city, in one table."],
+      ],
+      body: `
+    <p class="kicker">Panchang Today · ${esc(city.state)} · Refreshed daily</p>
+    <h1>Panchang Today in ${esc(city.name)} — ${dateLong}</h1>
+    <div class="facts">
+      <div class="fact"><div class="k">Tithi</div><div class="v">${esc(full.tithi)} (${full.tithiNo})</div></div>
+      <div class="fact"><div class="k">Nakshatra</div><div class="v">${esc(full.nakshatra.name)} · Pada ${full.nakshatra.pada}</div></div>
+      <div class="fact"><div class="k">Yoga</div><div class="v">${esc(full.yoga)}</div></div>
+      <div class="fact"><div class="k">Karana</div><div class="v">${esc(full.karana)}</div></div>
+      <div class="fact"><div class="k">Moon sign</div><div class="v">${esc(full.moonSign)}</div></div>
+      <div class="fact"><div class="k">Sunrise · Sunset</div><div class="v">${esc(full.sunrise)} · ${esc(full.sunset)}</div></div>
+      <div class="fact"><div class="k">Rahu Kaal</div><div class="v">${esc(full.rahuKaal)}</div></div>
+      <div class="fact"><div class="k">Abhijit Muhurta</div><div class="v">${esc(full.abhijitMuhurta || "—")}</div></div>
+    </div>
+    <p>${intro}</p>
+    <h2>Hora today in ${esc(city.name)} — the planetary hours</h2>
+    <p>The hora divides the daylight into twelve parts, each ruled in turn by a graha in the
+    Chaldean order, beginning with the weekday lord. Today's sequence for ${esc(city.name)}:</p>
+    <table class="data"><thead><tr><th>#</th><th>Hora lord</th><th>Start</th><th>End</th></tr></thead>
+    <tbody>${horaRows}</tbody></table>
+    <details><summary>Show Math &amp; Source</summary>
+    <p>Limbs are computed at sunrise (${full.sunrise}) from Swiss Ephemeris positions (Lahiri ayanamsa): tithi = ⌊(Moon − Sun) ÷ 12°⌋, yoga = ⌊(Moon + Sun) ÷ 13°20′⌋, karana = the half-tithi at that elongation, nakshatra = ⌊Moon ÷ 13°20′⌋. Hora: daylight ÷ 12 in the weekday-lord-first Chaldean order, mirroring PyJHora's tables — the same code as the app's Daily view.</p>
+    </details>
+    <p><a class="cta" href="/#daily">Open the live Daily Panchanga</a></p>
+    <h2>Questions people ask</h2>
+    ${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}
+    <p class="muted">All 40 cities: <a href="/panchang-today/">Panchang today by city</a> ·
+    The whole month: <a href="${monthHref(city)}">${esc(city.name)} panchanga</a>.</p>`,
+    });
+  }
+
+  /* ---- Hubs: /choghadiya-today/, /panchang-today/ ---- */
+  const hubFaq = (topic) => ([
+    { q: `Are these ${topic} times the same for all of India?`, a: `No. They are fractions of the local daylight, so every city has its own table. That is why this hub lists 40 cities separately instead of printing one "India" time.` },
+    { q: `How often are these pages updated?`, a: `Every morning. The generator recomputes all 40 cities from the same engine the KundliVed app runs, and the pages are republished with the new date's values in the HTML itself — no JavaScript is needed to read them.` },
+    { q: `Which sunrise convention is used?`, a: `The PyJHora convention: centre of the Sun's disc, no refraction, printed on every page. Apparent-sunrise panchangas differ by a few minutes.` },
+    { q: `Can I get ${topic} for another city or date?`, a: `Yes — the live Daily view in the app computes for any place on Earth and any date, with both sunrise conventions. The static pages cover the 40 most-searched Indian cities for today.` },
+  ]);
+  seoPage("choghadiya-today/index.html", {
+    title: `Choghadiya Today — All 40 Cities (${dateShort})`,
+    description: `Today's choghadiya for 40 Indian cities: each city's first segment, sunrise and favoured count, with a full day and night table per city.`,
+    path: "/choghadiya-today",
+    crumbs: [["Home", "/"], ["Choghadiya Today", "/choghadiya-today/"]],
+    jsonld: [{ ...WA_TOOL, name: "KundliVed — Choghadiya Today", url: SITE + "/choghadiya-today/" }, faqLd(hubFaq("choghadiya"))],
+    body: `
+    <p class="kicker">Daily · Refreshed by the pipeline</p>
+    <h1>Choghadiya Today — ${dateLong}</h1>
+    <p>Choghadiya cuts the daylight into eight named segments and the night into eight more.
+    The names rotate by weekday; the lengths follow each city's sunrise. Pick your city for
+    its complete table — all sixteen segments with start and end times.</p>
+    <table class="data"><thead><tr><th>City</th><th>Sunrise</th><th>First segment today</th><th>Favoured day segments</th></tr></thead>
+    <tbody>${full40.map(({ city, full }) => `<tr><td><a href="/choghadiya-today/${city.slug}/">${esc(city.name)}</a></td><td>${esc(full.sunrise)}</td><td>${esc(full.choghadiyaDay[0].name)} ${full.choghadiyaDay[0].start} – ${full.choghadiyaDay[0].end}</td><td>${full.choghadiyaDay.filter((c) => c.good).length} of 8</td></tr>`).join("")}</tbody></table>
+    <h2>Questions people ask</h2>
+    ${hubFaq("choghadiya").map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}
+    <p><a class="cta" href="/#daily">The live Daily view — running segment highlighted</a></p>`,
+  });
+  seoPage("panchang-today/index.html", {
+    title: `Panchang Today — All 40 Cities (${dateShort})`,
+    description: `Today's panchang for 40 Indian cities: tithi, nakshatra, sunrise and Rahu Kaal per city, each with a full page including the Hora table.`,
+    path: "/panchang-today",
+    crumbs: [["Home", "/"], ["Panchang Today", "/panchang-today/"]],
+    jsonld: [{ ...WA_TOOL, name: "KundliVed — Panchang Today", url: SITE + "/panchang-today/" }, faqLd(hubFaq("panchang"))],
+    body: `
+    <p class="kicker">Daily · Refreshed by the pipeline</p>
+    <h1>Panchang Today — ${dateLong}</h1>
+    <p>The five limbs at sunrise, for 40 Indian cities. The limbs are read at each city's own
+    sunrise, so neighbouring cities can carry different tithis on the same morning. Open a
+    city for its full page — limbs, Hora table, Rahu Kaal and the arithmetic.</p>
+    <table class="data"><thead><tr><th>City</th><th>Tithi</th><th>Nakshatra</th><th>Sunrise</th><th>Rahu Kaal</th></tr></thead>
+    <tbody>${full40.map(({ city, full }) => `<tr><td><a href="/panchang-today/${city.slug}/">${esc(city.name)}</a></td><td>${esc(full.tithi)}</td><td>${esc(full.nakshatra.name)}</td><td>${esc(full.sunrise)}</td><td>${esc(full.rahuKaal)}</td></tr>`).join("")}</tbody></table>
+    <h2>Questions people ask</h2>
+    ${hubFaq("panchang").map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}
+    <p><a class="cta" href="/#daily">Any other place or date — the live Daily view</a></p>`,
+  });
+
+  /* ---- Tara Bala explainer ---- */
+  {
+    const faq = [
+      { q: "What is Tara Bala?", a: "A day-strength check from the muhurta tradition: count the nakshatras from your birth (Janma) nakshatra to the Moon's nakshatra today, divide by nine, and the remainder names the day's tara — Janma, Sampat, Vipat, Kshema, Pratyak, Sadhaka, Vadha, Mitra or Ati-Mitra. The tradition reads Sampat, Kshema, Sadhaka, Mitra and Ati-Mitra as supportive and Vipat, Pratyak and Vadha as unfavourable; Janma is read as neutral-to-cautious." },
+      { q: "What is Chandra Bala?", a: "The Moon's house counted from your birth Moon sign to today's Moon sign. The tradition counts the Moon strong in the 1st, 3rd, 6th, 7th, 10th and 11th, with named exceptions for particular Moon signs — KundliVed applies the exception table it mirrors from PyJHora and prints which rule decided your result." },
+      { q: "Why does Tara Bala need my birth chart?", a: "Both checks are personal: they count from YOUR birth nakshatra and birth Moon sign to today's Moon. A public page has no birth data — deliberately — so the check itself runs in the app, in your browser, once your chart exists. Nothing is uploaded." },
+      { q: "Does a bad Tara Bala mean the day will go badly?", a: "KundliVed reports the classical classification and its source; it does not predict outcomes. Tara and Chandra Bala are two filters among several in the muhurta scanner, and the scanner itself only ever prints filter windows, never a verdict on a day." },
+    ];
+    seoPage("tara-bala/index.html", {
+      title: "Tara Bala & Chandra Bala — Today's Check Explained",
+      description: "Tara Bala & Chandra Bala explained: the nine-tara count from your birth nakshatra, the Moon's house from your Moon sign, and where to run it free.",
+      path: "/tara-bala",
+      crumbs: [["Home", "/"], ["Tara Bala", "/tara-bala/"]],
+      jsonld: [{ ...WA_TOOL, name: "KundliVed — Tara Bala & Chandra Bala", url: SITE + "/tara-bala/" }, faqLd(faq)],
+      body: `
+    <p class="kicker">Daily Strength Checks · Muhurta</p>
+    <h1>Tara Bala &amp; Chandra Bala — the Personal Day Checks</h1>
+    <p>Most of the panchanga is the same for a whole city. Tara Bala and Chandra Bala are the
+    two classical checks that are <em>not</em>: both count from your own birth sky to today's
+    Moon, which is why no honest public page can print your result — it needs your birth
+    nakshatra and Moon sign, and KundliVed never asks a server to hold them.</p>
+    <h2>Tara Bala — the nine-tara count</h2>
+    <p>Count forward from your Janma (birth) nakshatra to the nakshatra the Moon occupies
+    today, divide the count by nine, and read the remainder against the nine taras:
+    <strong>Janma</strong> (birth), <strong>Sampat</strong> (prosperity), <strong>Vipat</strong>
+    (danger), <strong>Kshema</strong> (well-being), <strong>Pratyak</strong> (obstacle),
+    <strong>Sadhaka</strong> (achievement), <strong>Vadha</strong> (harm), <strong>Mitra</strong>
+    (friend) and <strong>Ati-Mitra</strong> (great friend). The tradition — the count is set out
+    in Muhurta Chintamani's tradition and tabulated in PyJHora — reads Sampat, Kshema, Sadhaka,
+    Mitra and Ati-Mitra as supportive taras, and Vipat, Pratyak and Vadha as unfavourable.
+    KundliVed shows the count itself, not just the label.</p>
+    <h2>Chandra Bala — the Moon's house today</h2>
+    <p>Count the signs from your birth Moon sign to the sign the Moon is in today. The
+    tradition counts the Moon strong in the 1st, 3rd, 6th, 7th, 10th and 11th houses of that
+    count, weak in the others — with a short list of exceptions for particular birth Moon
+    signs, which the app applies from the same table PyJHora uses and names in the result.
+    Together, the two balas are the personal layer of the Daily view: the panchanga tells you
+    about the day; the balas tell you about the day <em>counted from your chart</em>.</p>
+    <p><a class="cta" href="/#daily">Run your Tara &amp; Chandra Bala — in the live Daily view</a></p>
+    <p class="muted">New to the count? The guide walks through both balas with worked
+    examples: <a href="/guides/tara-bala-chandra-bala">Tara Bala and Chandra Bala explained simply</a>.</p>
+    <h2>Questions people ask</h2>
+    ${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`,
+    });
+  }
+
+  /* ---- Free kundli, no sign-up ---- */
+  {
+    const faq = [
+      { q: "Do I need to create an account or give an email?", a: "No. There is no account system, no email field and no sign-up anywhere on KundliVed. The calculator opens and computes; that is the whole transaction." },
+      { q: "If there is no account, where does my chart live?", a: "In your browser, on your device. Charts are computed locally by the Swiss Ephemeris (WebAssembly); profiles you choose to save are kept in your browser's local storage, never on a server." },
+      { q: "Is the no-sign-up kundli a reduced version?", a: "No — it is the full calculator: all sixteen vargas, seven dasha systems, Shadbala, Ashtakavarga, KP sub-lords, matching, daily panchanga and the Deep Sky engines, with the Chart Receipt printed on the result." },
+      { q: "How can I check that nothing is uploaded?", a: "Open your browser's developer tools, go to the Network tab, and generate a chart: the only requests are the site's own static files (the engine and its data). No request carries your birth details anywhere. The Privacy page walks through this check step by step." },
+    ];
+    seoPage("free-kundli-no-signup/index.html", {
+      title: "Free Kundli, No Sign-Up — Full Chart in Your Browser",
+      description: "A full Vedic birth chart with no account, no email, no sign-up — computed in your browser by the Swiss Ephemeris; nothing stored, every setting printed.",
+      path: "/free-kundli-no-signup",
+      crumbs: [["Home", "/"], ["Free Kundli, No Sign-Up", "/free-kundli-no-signup/"]],
+      jsonld: [{ ...WA_TOOL, name: "KundliVed — Free Kundli, No Sign-Up", url: SITE + "/free-kundli-no-signup/" }, faqLd(faq)],
+      related: [
+        ["Free Kundli — the full chart & its receipt", "/free-kundli/", "What the calculator computes, layer by layer."],
+        ["Privacy — what KundliVed stores (nothing)", "/privacy/", "The plain-language privacy page, including how to verify it yourself."],
+        ["Method & the 103-Chart Benchmark", "/method/", "How every number is calculated and verified."],
+        ["Kundli Matching — Gun Milan & synastry", "/kundli-matching/", "The same no-sign-up standard applied to two charts."],
+      ],
+      body: `
+    <p class="kicker">Birth Chart · No Account</p>
+    <h1>Free Kundli — No Sign-Up, No Email, No Catch</h1>
+    <p>Most "free kundli" pages are a funnel: the chart is the bait and the sign-up form is
+    the product. KundliVed has no funnel because it has nothing to funnel you into — there is
+    no account to create, no email to surrender, no premium tier waiting behind the result.
+    You enter a birth date, time and place; the Swiss Ephemeris computes the chart inside
+    your browser; the result prints its own receipt — ayanamsa value, node convention, house
+    system, engine version — so you can check the numbers instead of trusting them.</p>
+    <p>What you get is the complete calculator, not a teaser: the birth chart in three
+    styles, D2–D60 vargas with the Shodashvarga matrix, Vimshottari and six other dasha
+    systems, Shadbala and Ashtakavarga, KP sub-lords and the 249 table, auditable yogas with
+    their BPHS rules printed, kundli matching, the daily panchanga and muhurta scanner, and
+    the Deep Sky engines. The code is open source under AGPL-3.0, and a published 103-chart
+    benchmark fences the engine's accuracy — the <a href="/method/">Method page</a> shows the
+    working.</p>
+    <p>If you arrived from the <a href="/free-kundli/">Free Kundli page</a>, this is the same
+    calculator — this page exists for everyone who searches with the words "no sign up" in
+    the query, because for this site those words are simply a description.</p>
+    <p><a class="cta" href="/">Make your kundli — no sign-up</a></p>
+    <h2>Questions people ask</h2>
+    ${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`,
+    });
+  }
+
+  /* ---- Trust pages ---- */
+  const GH = "https://github.com/SUFISIR/kundlived";
+  const REPORT_URL = "https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report";
+  seoPage("about/index.html", {
+    title: "About KundliVed — Transparent Vedic Astrology",
+    description: "Who builds KundliVed and why: a free, open-source Vedic calculator where every setting is printed, nothing is stored, and every number can be audited.",
+    path: "/about",
+    crumbs: [["Home", "/"], ["About", "/about/"]],
+    jsonld: [{ "@type": "AboutPage", name: "About KundliVed", url: SITE + "/about/", description: "Who builds KundliVed and the principles it runs on." }],
+    body: `
+    <p class="kicker">About</p>
+    <h1>About KundliVed</h1>
+    <p>KundliVed is built and maintained by <strong>[YOUR NAME]</strong> — a one-person,
+    open-source project. It exists because the free kundli sites asked for trust they had
+    not earned: charts with no ayanamsa stated, degrees that changed between visits, birth
+    details collected for purposes never explained. KundliVed takes the opposite position —
+    show the working, state the conventions, keep nothing.</p>
+    <h2>The principles</h2>
+    <ul class="tight">
+      <li><strong>Every setting printed.</strong> Each chart carries its ayanamsa and value, node convention, house system and engine — plus a Chart Receipt with the Julian Day and the timezone actually applied.</li>
+      <li><strong>Nothing stored.</strong> Calculation happens in your browser (Swiss Ephemeris, WebAssembly). Birth data is never sent to or kept on a server; saved profiles live only in your browser, on your device.</li>
+      <li><strong>Open source.</strong> The site is published under the AGPL-3.0 licence at <a href="${GH}">github.com/SUFISIR/kundlived</a>; the calculation engine is the Swiss Ephemeris (GPL-3.0).</li>
+      <li><strong>Verified in public.</strong> A 103-chart golden benchmark, an independent Skyfield/JPL DE440 oracle ladder, and a public corrections log — see the <a href="/method/">Method page</a> and the <a href="/guides/accuracy">accuracy guide</a>.</li>
+      <li><strong>No invented authority.</strong> Traditional readings are labelled as the tradition's; the site makes no predictions about death, health or legal outcomes, and sells nothing — no gemstones, no remedies, no premium tier.</li>
+    </ul>
+    <p>Questions and error reports are welcome — see the <a href="/contact/">Contact page</a>.
+    The fastest way to check any claim on this page is to read the code or run the benchmark:
+    both are public.</p>`,
+  });
+  seoPage("privacy/index.html", {
+    title: "Privacy — KundliVed Stores Nothing",
+    description: "KundliVed's privacy position, plainly: calculations on your device, no cookies, no tracking, no ads, no accounts — and how to verify it yourself.",
+    path: "/privacy",
+    crumbs: [["Home", "/"], ["Privacy", "/privacy/"]],
+    jsonld: [{ "@type": "WebPage", name: "Privacy — KundliVed", url: SITE + "/privacy/", description: "KundliVed's privacy position in plain language." }],
+    body: `
+    <p class="kicker">Privacy</p>
+    <h1>Privacy — what KundliVed does with your data</h1>
+    <p><strong>The short version:</strong> your birth details are calculated on your own
+    device and are never sent to, or stored on, a server. There are no accounts, no cookies
+    set by KundliVed, no advertising and no cross-site tracking.</p>
+    <h2>How calculation works</h2>
+    <p>The Swiss Ephemeris runs as WebAssembly inside your browser. When you enter a birth
+    date, time and place, the arithmetic happens on your phone or computer; the numbers never
+    travel. If you save a profile, it is stored in your browser's local storage — on your
+    device, under your control, removable by clearing site data.</p>
+    <h2>Sharing links</h2>
+    <p>If you use the app's Share Link button, the link it creates carries the chart details
+    in the part of the URL after the # sign. Fragments after # are not sent to web servers —
+    but anyone you give the link to can open the chart, so treat it like the chart itself.
+    Creating the link is always your choice; nothing is shared automatically.</p>
+    <h2>Counting visits</h2>
+    <p>One honest qualification: KundliVed uses Cloudflare Web Analytics to count visits.
+    It is cookieless and aggregate — it reports that a page was viewed a number of times,
+    without cookies, without fingerprinting, and without recording anything about you or
+    your chart. No advertising network or data broker receives anything from this site.</p>
+    <h2>How to verify this yourself</h2>
+    <p>Open your browser's developer tools (in Chrome: menu → More tools → Developer tools),
+    select the <strong>Network</strong> tab, then generate a chart. You will see requests for
+    the site's own static files — the engine, its data files, the styles — and nothing
+    carrying your birth details anywhere. The claim on this page is checkable in two minutes,
+    and we would rather you checked it than believed it.</p>
+    <p>Questions: the <a href="/contact/">Contact page</a>. Wrong number in a chart? The
+    <a href="${REPORT_URL}">report channel</a> is public.</p>`,
+  });
+  seoPage("contact/index.html", {
+    title: "Contact KundliVed",
+    description: "How to reach KundliVed: email, and the public GitHub Issues channel for reporting a wrong number — the fastest route for calculation questions.",
+    path: "/contact",
+    crumbs: [["Home", "/"], ["Contact", "/contact/"]],
+    jsonld: [{ "@type": "ContactPage", name: "Contact KundliVed", url: SITE + "/contact/" }],
+    body: `
+    <p class="kicker">Contact</p>
+    <h1>Contact KundliVed</h1>
+    <p>Email: <strong>[CONTACT EMAIL]</strong></p>
+    <h2>Report a wrong number</h2>
+    <p>For anything about a calculation — a degree that looks off, a date that disagrees with
+    your panchanga — the fastest and most useful route is the public
+    <a href="${REPORT_URL}">“Report a wrong number” channel</a> on GitHub. Reports there are
+    answered in the open, and confirmed errors are entered in the public
+    <a href="/guides/corrections">corrections log</a> with their before/after values.</p>
+    <h2>Code and contributions</h2>
+    <p>The project lives at <a href="${GH}">github.com/SUFISIR/kundlived</a> (AGPL-3.0).
+    Issues and pull requests are welcome; the benchmark and verification suites in the
+    repository run on every change.</p>
+    <p class="muted">KundliVed is a one-person project; replies may take a few days. Please
+    do not send birth details you are not comfortable sharing — a wrong-number report needs
+    only the values you choose to include.</p>`,
+  });
+  seoPage("press/index.html", {
+    title: "Press & Media — KundliVed",
+    description: "KundliVed press page: a short description, brand image, homepage screenshot, and a paste-ready paragraph for Product Hunt, Reddit and Hacker News.",
+    path: "/press",
+    crumbs: [["Home", "/"], ["Press", "/press/"]],
+    jsonld: [{ "@type": "WebPage", name: "Press — KundliVed", url: SITE + "/press/", description: "KundliVed press resources." }],
+    body: `
+    <p class="kicker">Press</p>
+    <h1>KundliVed — press &amp; media</h1>
+    <p>KundliVed is a free, open-source Vedic astrology calculator that runs entirely in the
+    browser. Every chart prints its own settings — ayanamsa value, node convention, house
+    system, engine — and a Chart Receipt, and the engine's accuracy is fenced by a published
+    103-chart benchmark and an independent Skyfield/JPL DE440 cross-check. Birth data is never
+    stored or sent to a server. There are no accounts, no ads and no premium tier.</p>
+    <h2>Paste-ready blurb</h2>
+    <div class="card"><p>KundliVed (kundlived.pages.dev) is a free Vedic birth-chart
+    calculator with an unusual promise: every number shows its working. Charts are computed
+    in your browser with the Swiss Ephemeris — nothing is uploaded, there is no sign-up, and
+    each result prints a “Chart Receipt” (ayanamsa, conventions, engine versions) so anyone
+    can audit it. It covers the full classical toolkit — 16 varga charts, seven dasha
+    systems, Shadbala, KP sub-lords, kundli matching, daily panchanga and a muhurta scanner —
+    is open source under AGPL-3.0, and verifies its engine against a published 103-chart
+    benchmark.</p></div>
+    <h2>Images</h2>
+    <p><img src="/icons/og-1200x630.png" width="1200" height="630" alt="KundliVed — Your sky, the exact moment you arrived" style="max-width:100%;height:auto"></p>
+    <p><img src="/images/press-homepage.png" width="1280" height="900" alt="The KundliVed homepage — the birth-chart calculator" style="max-width:100%;height:auto"></p>
+    <h2>Facts</h2>
+    <ul class="tight">
+      <li>Site: <a href="/">kundlived.pages.dev</a> · Code: <a href="${GH}">github.com/SUFISIR/kundlived</a> (AGPL-3.0)</li>
+      <li>Engine: Swiss Ephemeris 2.10.03 (JPL DE431 basis), run as WebAssembly in the browser</li>
+      <li>Verification: 103-chart golden benchmark + Skyfield/JPL DE440 oracle ladder, both public</li>
+      <li>Privacy: no accounts, no stored birth data, no ads; cookieless aggregate visit counts only</li>
+      <li>Contact: <a href="/contact/">contact page</a></li>
+    </ul>`,
+  });
+}
+
+/* ------------------------------------------------------------------ */
 /* 7. API index (the README, as JSON)                                  */
 /* ------------------------------------------------------------------ */
 write("api/v1/index.json", JSON.stringify({
@@ -1207,7 +1676,9 @@ write("api/v1/index.json", JSON.stringify({
 {
   const existing = fs.readFileSync(path.join(SITE_DIR, "sitemap.xml"), "utf8");
   const oldUrls = [...existing.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  const genPrefixes = ["/panchanga/", "/calendar/", "/rashifal/", "/nakshatra/", "/tithi/", "/guides/index.html"];
+  const genPrefixes = ["/panchanga/", "/calendar/", "/rashifal/", "/nakshatra/", "/tithi/", "/guides/index.html",
+    "/rahu-kaal-today/", "/choghadiya-today/", "/panchang-today/", "/tara-bala/", "/free-kundli-no-signup/",
+    "/about/", "/privacy/", "/contact/", "/press/"];
   const kept = oldUrls.filter((u) => {
     const p = u.replace(SITE, "");
     return !genPrefixes.some((pre) => p.startsWith(pre));
@@ -1242,17 +1713,30 @@ write("api/v1/index.json", JSON.stringify({
       return `  <url><loc>${u}</loc>${alts}</url>`;
     }).join("\n")}\n</urlset>\n`;
   const fam = (pre) => generatedUrls.filter((p) => p.startsWith(pre)).map((p) => SITE + p);
+  /* Combined round: the daily landing families get their own sitemap
+   * file; they are generated via seoPage (so they sit in seoUrls) but
+   * are partitioned out of sitemap-seo.xml here. */
+  const DAILY_PREFIXES = ["/rahu-kaal-today/", "/choghadiya-today/", "/panchang-today/", "/tara-bala/", "/free-kundli-no-signup/"];
+  const dailyUrls = generatedUrls.filter((p) => DAILY_PREFIXES.some((pre) => p.startsWith(pre))).map((p) => SITE + p);
+  /* Hand-written guide files are not produced by page(), so derive
+   * their URLs from the directory — new guides join the sitemap (and
+   * the learn family) automatically instead of relying on the kept
+   * set alone. */
+  const guideUrls = fs.readdirSync(path.join(SITE_DIR, "guides"))
+    .filter((f) => f.endsWith(".html") && f !== "index.html")
+    .map((f) => `${SITE}/guides/${f.replace(/\.html$/, "")}`);
   const fams = {
     "sitemap-panchanga.xml": fam("/panchanga/"),
     "sitemap-calendar.xml": fam("/calendar/"),
     "sitemap-rashifal.xml": fam("/rashifal/"),
-    "sitemap-learn.xml": [...fam("/nakshatra/"), ...fam("/tithi/"), ...fam("/guides/")],
-    "sitemap-seo.xml": seoUrls.map((p) => SITE + p),
+    "sitemap-learn.xml": [...fam("/nakshatra/"), ...fam("/tithi/"), ...fam("/guides/"), ...guideUrls.filter((u) => !fam("/guides/").includes(u))],
+    "sitemap-seo.xml": seoUrls.map((p) => SITE + p).filter((u) => !dailyUrls.includes(u)),
     "sitemap-muhurta.xml": fam("/muhurta/"),
+    "sitemap-daily.xml": dailyUrls,
     "sitemap-app.xml": kept,
   };
   for (const [file, urls] of Object.entries(fams)) write(file, urlset(urls));
-  const all = [...kept, ...generatedUrls.map((p) => SITE + p)];
+  const all = [...new Set([...kept, ...generatedUrls.map((p) => SITE + p), ...guideUrls])];
   write("sitemap.xml", urlset(all));
   write("sitemap-index.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
     Object.keys(fams).map((f) => `  <sitemap><loc>${SITE}/${f}</loc></sitemap>`).join("\n")}\n</sitemapindex>\n`);

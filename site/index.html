@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="KundliVed — Precision Vedic birth chart (Kundli) calculator with transparent Ayanamsa, North/South/East Indian charts, Navamsa (D9), Vimshottari Dasha, matching and daily Panchanga. Calculated in your browser; birth data never leaves your device.">
   <meta name="google-site-verification" content="XObag2Niu07k5kDrB_0BBfS_C8Be7pEOk-1jG8S1d9M" />
+  <!-- Bing Webmaster verification: no code yet — paste the msvalidate.01 meta tag here when one is issued, or verify the property in Bing Webmaster Tools by importing this Google Search Console property (no code needed on that route). -->
   <meta name="theme-color" content="#FBF5E6">
   <meta name="theme-color" content="#0B0A14" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
@@ -12,14 +13,14 @@
   <meta property="og:title" content="KundliVed — Precision Vedic Birth Chart">
   <meta property="og:description" content="Free kundli with every setting printed on the chart — Lahiri Ayanamsa, mean/true node, Swiss Ephemeris. Calculated in your browser; nothing stored.">
   <meta property="og:url" content="https://kundlived.pages.dev/">
-  <meta property="og:image" content="https://kundlived.pages.dev/images/og-card.png">
+  <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="KundliVed — Precision Vedic Birth Chart, calculated in your browser">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="KundliVed — Precision Vedic Birth Chart">
   <meta name="twitter:description" content="Free kundli with every setting printed on the chart. Nothing stored.">
-  <meta name="twitter:image" content="https://kundlived.pages.dev/images/og-card.png">
+  <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
   <title>KundliVed — Precision Vedic Birth Chart &amp; Ephemeris</title>
   <link rel="canonical" href="https://kundlived.pages.dev/">
   <script type="application/ld+json">
@@ -28,11 +29,32 @@
     "@type": "WebApplication",
     "name": "KundliVed",
     "url": "https://kundlived.pages.dev/",
-    "applicationCategory": "UtilitiesApplication",
+    "applicationCategory": "LifestyleApplication",
     "operatingSystem": "Any (browser)",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "description": "Precision Vedic birth chart (kundli) calculator with transparent settings: Lahiri ayanamsa printed on every chart, Swiss Ephemeris computed in your browser, birth data never stored or sent to a server.",
     "inLanguage": ["en", "hi"]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "KundliVed",
+        "url": "https://kundlived.pages.dev/",
+        "logo": "https://kundlived.pages.dev/icons/icon-512.png",
+        "sameAs": ["https://github.com/SUFISIR/kundlived"]
+      },
+      {
+        "@type": "WebSite",
+        "name": "KundliVed",
+        "url": "https://kundlived.pages.dev/",
+        "publisher": { "@type": "Organization", "name": "KundliVed" },
+        "sameAs": ["https://github.com/SUFISIR/kundlived"]
+      }
+    ]
   }
   </script>
   <script type="application/ld+json">
@@ -43,12 +65,12 @@
       {
         "@type": "Question",
         "name": "Is my birth data stored or sent to a server?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. KundliVed calculates your chart in your own browser with the Swiss Ephemeris. Birth details are never stored in any database or tied to an account; saved profiles live only in your browser, on your device." }
+        "acceptedAnswer": { "@type": "Answer", "text": "No. KundliVed calculates your chart in your own browser with the Swiss Ephemeris. Birth details are never stored in any database or tied to an account; saved profiles live only in your browser's local storage, on your device." }
       },
       {
         "@type": "Question",
-        "name": "Why do other sites show different degrees for the same birth?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Usually a different convention, not an error: the ayanamsa variant (Lahiri, Raman, KP, True Chitra differ by up to about a degree), mean vs true Rahu–Ketu (up to about 1.5°), or the sunrise convention used for daily timings. KundliVed prints its ayanamsa, node mode and conventions on every chart so the comparison is always visible." }
+        "name": "How accurate are the calculations?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The engine is the Swiss Ephemeris (JPL DE431 basis), mirrored against PyJHora's conventions. A published 103-chart golden benchmark — including polar, eclipse, DST-gap and historical births — agrees with the reference implementation within 0.02 degrees on every case, and an independent Skyfield + JPL DE440 ladder cross-checks it in CI. Confirmed errors are entered in a public corrections log." }
       },
       {
         "@type": "Question",
@@ -57,8 +79,18 @@
       },
       {
         "@type": "Question",
+        "name": "What if my birth time is not exact?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Use the ±30-minute sensitivity slider beside the chart: it recomputes the Lagna, Moon and every Sandhi (sign-boundary) point across the window and shows the exact minute at which any of them would flip. Points within 1 degree of a sign edge are flagged, and for the Moon both frames are shown rather than one being silently chosen." }
+      },
+      {
+        "@type": "Question",
         "name": "Is KundliVed free?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes — completely free, no sign-up and no paywall. The code is open source under AGPL-3.0 and the calculation engine is the Swiss Ephemeris (GPL-3.0)." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes — completely free, no sign-up, no ads and no paywall. The code is open source under AGPL-3.0 and the calculation engine is the Swiss Ephemeris (GPL-3.0)." }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do other sites show different degrees for the same birth?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Usually a different convention, not an error: the ayanamsa variant (Lahiri, Raman, KP, True Chitra differ by up to about a degree), mean vs true Rahu–Ketu (up to about 1.5°), or the sunrise convention used for daily timings. KundliVed prints its ayanamsa, node mode and conventions on every chart so the comparison is always visible." }
       }
     ]
   }
@@ -74,7 +106,14 @@
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <!-- Combined round (font subsetting): the Instrument Serif / Manrope /
+       Tiro Devanagari Hindi stylesheet was removed. kundlived-theme.css
+       (loaded after styles.css) aliases --display/--body to the
+       Cormorant Garamond / Source Sans 3 stacks below and --deva to
+       Noto Serif Devanagari first, so those three families were never
+       the rendered fonts — dead weight on the critical path. The kept
+       URL carries exactly the families + weights the theme uses, with
+       display=swap and Google's automatic unicode-range subsets. -->
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@500;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Serif+Tamil:wght@500;600&display=swap" rel="stylesheet">
   <script>try { var kvTheme = localStorage.getItem("kv-theme"); if (kvTheme === "light" && !localStorage.getItem("kv-theme-v2")) { kvTheme = "paper"; try { localStorage.setItem("kv-theme", "paper"); } catch (e) {} } if (kvTheme === "dark" || kvTheme === "light" || kvTheme === "paper") document.documentElement.dataset.theme = kvTheme; try { localStorage.setItem("kv-theme-v2", "1"); } catch (e) {} } catch (e) { /* private mode: follow the device */ }</script>
   <link rel="stylesheet" href="css/tokens.css">
@@ -119,6 +158,10 @@
               <span data-i18n="bPrintReport">Print / Save PDF — full report</span>
             </button>
             <button type="button" class="btn-ghost theme-toggle" id="themeToggle" aria-label="Colour theme: Auto, Paper, Light or Dark">Theme: Auto</button>
+            <a class="btn-outline" href="/guides/" style="text-decoration:none">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span data-i18n="navGuides">Guides</span>
+            </a>
             <hr class="menu-sep">
             <div class="menu-lang">
               <span class="menu-lang-label" data-i18n="langMenuLbl">Language</span>
@@ -270,7 +313,7 @@
             </div>
 
             <p class="fine-print" id="formStatus" role="status">Calculated on this device. Zero cookies, zero tracking, zero database writes.</p>
-            <p class="fine-print engine-status" id="engineStatus" role="status"><span class="engine-dot" aria-hidden="true"></span> <span data-i18n="engineStatus">Preparing the ephemeris…</span></p>
+            <p class="fine-print engine-status" id="engineStatus" role="status"><span class="engine-dot" aria-hidden="true"></span> <span data-i18n="engineStatus">Loading calculation engine…</span></p>
 
             <div class="profiles-box" id="profilesBox">
               <div class="form-row">
@@ -1659,7 +1702,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>For study and guidance only. KundliVed is open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, GPL-3.0) — <a href="#sec-licences" id="footerSourceLink">Licences &amp; Source</a> · <a href="guides/accuracy">Accuracy</a> · <a href="guides/corrections">Corrections log</a> · <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report a wrong number</a></span>
+      <span>For study and guidance only. KundliVed is open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, GPL-3.0) — <a href="#sec-licences" id="footerSourceLink">Licences &amp; Source</a> · <a href="guides/accuracy">Accuracy</a> · <a href="guides/corrections">Corrections log</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="/press/">Press</a> · <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report a wrong number</a></span>
       <span>KundliVed · Free, transparent Vedic astrology — every number on this site can be audited.</span>
     </div>
   </footer>

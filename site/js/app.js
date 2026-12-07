@@ -69,6 +69,7 @@ const nakName = (i) => ((NAKSHATRAS_BY_LANG[lang] || NAKSHATRAS)[i] ?? NAKSHATRA
 // Phase D: four-way UI string picker. en stays the canonical authoring
 // language; hi/mr/ta come from the curated dictionaries in i18n.js.
 const tx = (en, hi, mr, ta) => (lang === "hi" ? hi : lang === "mr" ? mr : lang === "ta" ? ta : en);
+const explainLink = (href, en, hi, mr, ta) => `<p class="note-text"><a href="${href}">${tx("Explain this", "इसे समझें", "हे समजून घ्या", "இதைப் புரிந்துகொள்ளுங்கள்")}: ${tx(en, hi, mr, ta)}</a></p>`;
 // Dictionary-first panchanga terms (tithi/yoga/karana/vara/paksha names
 // come from the per-language term tables, never from sentence MT).
 const tithiName = (idx0) => ((TITHI_BY_LANG[lang] || TITHI_NAMES)[idx0] ?? TITHI_NAMES[idx0]);
@@ -1658,6 +1659,8 @@ function renderPhaseA(chart) {
   $("ayanamsaFlips").innerHTML = expl.filter((r) => r.dashaLordFlip || Math.abs(r.dashaShiftDays) >= 1).map((r) => `<p class="note-text"><strong>${esc(r.name)}:</strong> ${r.dashaLordFlip
     ? (tx(`Vimshottari starts with ${planetName(r.dashaLord)} instead of ${planetName(chart.vimshottari.startLord)}.`, `विम्शोत्तरी ${planetName(r.dashaLord)} से शुरू होती है (${planetName(chart.vimshottari.startLord)} के स्थान पर)।`, `विंशोत्तरी ${planetName(r.dashaLord)} पासून सुरू होते (${planetName(chart.vimshottari.starLord)} ऐवजी)`, `விம்சோத்தரி ${planetName(r.dashaLord)} இலிருந்து தொடங்குகிறது (${planetName(chart.vimshottari.starLord)} க்குப் பதிலாக)`))
     : (tx(`Vimshottari start shifts by ${Math.abs(Math.round(r.dashaShiftDays))} days ${r.dashaShiftDays > 0 ? "later" : "earlier"}.`, `विम्शोत्तरी की शुरुआत ${Math.abs(Math.round(r.dashaShiftDays))} दिन ${r.dashaShiftDays > 0 ? "आगे" : "पीछे"} खिसकती है।`, `विंशोत्तरीची सुरुवात ${Math.abs(Math.round(r.dashaShiftDays))} दिवसांनी ${r.dashaShiftDays > 0 ? "मागे" : "पुढे"} सरकते`, `விம்சோத்தரி தொடக்கம் ${Math.abs(Math.round(r.dashaShiftDays))} நாட்கள் ${r.dashaShiftDays > 0 ? "பின்னால்" : "முன்னால்"} நகர்கிறது`))}</p>`).join("");
+  $("ayanamsaFlips").innerHTML += explainLink("/guides/ayanamsa-why-lahiri", "Ayanamsa — why Lahiri? Lahiri, KP and Raman compared", "अयनांश — लाहिड़ी क्यों? लाहिड़ी, KP और रमन की तुलना", "अयनांश — लाहिरी का? लाहिरी, KP आणि रमण यांची तुलना", "அயனாம்சம் — ஏன் லாஹிரி? லாஹிரி, KP மற்றும் ரமணன் ஒப்பீடு")
+    + explainLink("/guides/mean-node-vs-true-node", "Mean node vs true node for Rahu and Ketu", "राहु-केतु के लिए माध्य नोड बनाम सत्य नोड", "राहू-केतूसाठी मध्य नोड विरुद्ध सत्य नोड", "ராகு-கேதுவுக்கான சராசரி முனை மற்றும் உண்மை முனை");
   // Fixed stars
   const fstars = PA.fixedStars;
   $("starsBlock").innerHTML = (fstars.hits.length
@@ -2594,6 +2597,7 @@ $("matchBtn").addEventListener("click", async () => {
         ? `<p><strong>${label} Dosha:</strong> present by the raw koota (0 points), <strong>but classically cancelled</strong> — ${f.reasons.map(esc).join("; ")}. The printed score is unchanged; the cancellation is the classical reading on top of it.</p>`
         : `<p><strong>${label} Dosha:</strong> present by the raw koota (0 points), and none of the classical cancellations checked here applies.</p>`;
     $("matchFlags").innerHTML = flagLine("Nadi", gm.flags.nadi) + flagLine("Bhakoota", gm.flags.bhakoot);
+    $("matchFlags").innerHTML += explainLink("/guides/what-is-gun-milan", "What is Gun Milan (Ashtakoota)? The 36 points explained", "गुण मिलान (अष्टकूट) क्या है? 36 अंक समझें", "गुण मिलन (अष्टकूट) म्हणजे काय? 36 गुण समजून घ्या", "குண மிலன் (அஷ்டகூடம்) என்றால் என்ன? 36 புள்ளிகள் விளக்கம்");
     const notes = deepCompare(gChart, bChart, "Partner A", "Partner B");
     const gm2 = doshaChecks(gChart).manglik, bm2 = doshaChecks(bChart).manglik;
     const mStatus = (m) => !m.present ? "not present" : m.effective ? "present, no cancellation found" : "present but cancelled (" + m.cancellations[0] + ")";
@@ -2755,7 +2759,9 @@ async function renderDaily() {
       <tr><td>${tx("Abhijit Muhurta", "अभिजित मुहूर्त", "अभिजित मुहूर्त", "அபிஜித் முகூர்த்தம்")}</td><td>${bundle.abhijit && !bundle.abhijit.polar ? `${fmtHours(bundle.abhijit.start)} – ${fmtHours(bundle.abhijit.end)}` : "—"}</td></tr>
       </tbody></table>
       <p class="note-text">${tx("Panchanga values are taken at sunrise, the classical convention. (The birth chart above shows the Panchanga at the exact birth moment.) Abhijit Muhurta is the 8th of the day's 15 muhurtas — one muhurta = day-length ÷ 15 — so it is centred exactly on local midday.", "पंचांग के मान सूर्योदय पर लिए जाते हैं — यही शास्त्रीय परिपाटी है। (ऊपर की जन्म कुंडली में पंचांग ठीक जन्म क्षण का है।) अभिजित मुहूर्त दिन के 15 मुहूर्तों में से 8वाँ है — एक मुहूर्त = दिन की लंबाई ÷ 15 — इसलिए यह ठीक स्थानीय मध्याह्न पर केंद्रित होता है।", "पंचांगाची मूल्ये सूर्योदयावर घेतली जातात, हीच शास्त्रीय परिपाटी आहे. (वरील जन्म कुंडलीत पंचांग अचूक जन्म क्षणाचे आहे.) अभिजित मुहूर्त दिवसाच्या 15 मुहूर्तांपैकी 8वा आहे — एक मुहूर्त = दिवसाची लांबी ÷ 15 — म्हणून तो अचूक स्थानिक मध्यान्हावर केंद्रित असतो.", "பஞ்சாங்க மதிப்புகள் சூரிய உதயத்தில் எடுக்கப்படுகின்றன, அதுவே சாஸ்திர மரபு. (மேலே உள்ள பிறப்பு ஜாதகத்தில் பஞ்சாங்கம் சரியான பிறந்த தருணத்தினுடையது.) அபிஜித் முகூர்த்தம் நாளின் 15 முகூர்த்தங்களில் 8வது — ஒரு முகூர்த்தம் = நாள் நீளம் ÷ 15 — எனவே அது சரியாக உள்ளூர் நண்பகலில் மையப்படுத்தப்படுகிறது.")}</p>
-      <p class="note-text">${tx("Conventions in use", "उपयोग हुई परिपाटियाँ", "वापरलेल्या परंपरा", "பயன்படுத்தப்படும் மரபுகள்")} — ${tx("sunrise", "सूर्योदय", "सूर्योदय", "சூரிய உதயம்")}: ${dailySunMode() === "limb" ? tx("printed panchanga (upper limb, with refraction)", "छपा पंचांग (ऊपरी किनारा, अपवर्तन सहित)", "छापील पंचांग (वरची किनार, अपवर्तनासह)", "அச்சிட்ட பஞ்சாங்கம் (மேல் விளிம்பு, ஒளிவிலகலுடன்)") : tx("PyJHora disc-centre (no refraction)", "PyJHora चक्र-केंद्र (बिना अपवर्तन)", "PyJHora चक्र-केंद्र (अपवर्तनाशिवाय)", "PyJHora வட்ட மையம் (ஒளிவிலகல் இல்லை)")} · ${tx("festival month naming", "त्योहार मास नामकरण", "सण महिना नामकरण", "பண்டிகை மாதப் பெயரிடல்")}: ${dailyMonthSystem() === "purnimanta" ? tx("Purnimanta", "पूर्णिमांत", "पूर्णिमांत", "பூர்ணிமாந்தம்") : tx("Amanta", "अमांत", "अमांत", "அமாந்தம்")}.</p>`;
+      <p class="note-text">${tx("Conventions in use", "उपयोग हुई परिपाटियाँ", "वापरलेल्या परंपरा", "பயன்படுத்தப்படும் மரபுகள்")} — ${tx("sunrise", "सूर्योदय", "सूर्योदय", "சூரிய உதயம்")}: ${dailySunMode() === "limb" ? tx("printed panchanga (upper limb, with refraction)", "छपा पंचांग (ऊपरी किनारा, अपवर्तन सहित)", "छापील पंचांग (वरची किनार, अपवर्तनासह)", "அச்சிட்ட பஞ்சாங்கம் (மேல் விளிம்பு, ஒளிவிலகலுடன்)") : tx("PyJHora disc-centre (no refraction)", "PyJHora चक्र-केंद्र (बिना अपवर्तन)", "PyJHora चक्र-केंद्र (अपवर्तनाशिवाय)", "PyJHora வட்ட மையம் (ஒளிவிலகல் இல்லை)")} · ${tx("festival month naming", "त्योहार मास नामकरण", "सण महिना नामकरण", "பண்டிகை மாதப் பெயரிடல்")}: ${dailyMonthSystem() === "purnimanta" ? tx("Purnimanta", "पूर्णिमांत", "पूर्णिमांत", "பூர்ணிமாந்தம்") : tx("Amanta", "अमांत", "अमांत", "அமாந்தம்")}.</p>
+      ${explainLink("/guides/what-is-panchang", "What is Panchang? Tithi, Nakshatra, Yoga, Karana, Vara", "पंचांग क्या है? तिथि, नक्षत्र, योग, करण, वार", "पंचांग म्हणजे काय? तिथी, नक्षत्र, योग, करण, वार", "பஞ்சாங்கம் என்றால் என்ன? திதி, நட்சத்திரம், யோகம், கரணம், வாரம்")}
+      ${explainLink("/guides/what-is-rahu-kaal", "What is Rahu Kaal and how is it calculated?", "राहु काल क्या है और इसकी गणना कैसे होती है?", "राहू काळ म्हणजे काय आणि तो कसा मोजतात?", "ராகு காலம் என்றால் என்ன, அது எப்படி கணக்கிடப்படுகிறது?")}`;
     const gc = bundle.gc;
     $("gocharTable").innerHTML = `<thead><tr><th>${tx("Graha", "ग्रह", "ग्रह", "கிரகம்")}</th><th>${tx("Sign", "राशि", "राशी", "ராசி")}</th><th>${tx("Degree", "अंश", "अंश", "பாகை")}</th><th>${tx("Nakshatra", "नक्षत्र", "नक्षत्र", "நட்சத்திரம்")}</th><th>${tx("Motion", "गति", "गती", "இயக்கம்")}</th></tr></thead><tbody>` +
       gc.rows.map((r) => `<tr><td>${planetName(r.name)}</td><td>${signName(r.sign)}</td><td class="num">${fmtDMS(r.degree)}</td><td>${nakName(r.nakshatra.index)} ${r.nakshatra.pada}</td><td>${r.retrograde ? (tx("Retrograde", "वक्री", "वक्री", "வக்ரம்")) : (tx("Direct", "मार्गी", "मार्गी", "நேர்கதி"))}</td></tr>`).join("") + `</tbody>`;
@@ -2981,6 +2987,7 @@ function renderDailyPlus(bundle, place, y, mo, d, dp) {
     t.choghadiya.forEach((s, i) => { ch += `<tr${chogNow === s ? ' class="row-now"' : ""}><td>${i + 1}${s.night ? (tx(" (night)", " (रात्रि)", " (रात्र)", " (இரவு)")) : ""}</td><td>${esc(s.name)}</td><td class="num">${fmtHours(s.start)}</td><td class="num">${fmtHours(s.end)}</td><td>${s.good ? (tx("favourable", "शुभ", "शुभ", "சாதகம்")) : (tx("avoid", "वर्जित", "वर्जित", "தவிர்க்கவும்"))}</td></tr>`; });
     $("choghadiyaTable").innerHTML = ch + "</tbody>";
     $("trikalamBlock").innerHTML = `<p class="note-text">${tx(`Trikalam today — Rahu Kaal <strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong> · Yamaganda <strong>${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)}</strong> · Gulika Kaal <strong>${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</strong>. Each lasts 1/8 of the day length.`, `आज के त्रिकाल — राहु काल <strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong> · यमगण्ड <strong>${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)}</strong> · गुलिक काल <strong>${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</strong>। प्रत्येक दिन की लंबाई का 1/8 होता है।`, `आजचे त्रिकाल — राहू काळ <strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong> · यमगंड <strong>${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)}</strong> · गुलिका काळ <strong>${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</strong>. प्रत्येक दिवसाच्या लांबीच्या 1/8 काळ टिकतो.`, `இன்றைய திரிகாலம் — ராகு காலம் <strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong> · யமகண்டம் <strong>${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)}</strong> · குளிகை காலம் <strong>${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</strong>. ஒவ்வொன்றும் நாள் நீளத்தின் 1/8 காலம் நீடிக்கும்.`)}</p>`;
+    $("trikalamBlock").innerHTML += explainLink("/guides/what-is-choghadiya", "What is Choghadiya? Gauri vs Shubha Hora explained", "चौघड़िया क्या है? गौरी और शुभ होरा का अंतर", "चौघडिया म्हणजे काय? गौरी आणि शुभ होरा यांतील फरक", "சோகடியா என்றால் என்ன? கௌரி மற்றும் சுப ஹோரை வேறுபாடு");
   }
 
   // Tara / Chandra Bala from the profile (or manual) birth star + sign.
@@ -2989,6 +2996,7 @@ function renderDailyPlus(bundle, place, y, mo, d, dp) {
   const tb = taraBala(birthNak, dp.nakshatra.index);
   $("taraBlock").innerHTML = `<div class="panel-head"><h3>${tx("Tara Bala", "तारा बल", "तारा बल", "தாரா பலம்")}</h3></div>
     <p>${tx(`From your birth star <strong>${nakName(birthNak)}</strong> to today's <strong>${nakName(dp.nakshatra.index)}</strong>: count ${tb.count} → <strong>${esc(tb.name)}</strong> (${esc(tb.quality)}) — ${tb.good ? "favourable" : "not favourable"} today.`, `आपके जन्म नक्षत्र <strong>${nakName(birthNak)}</strong> से आज के <strong>${nakName(dp.nakshatra.index)}</strong> तक: गिनती ${tb.count} → <strong>${esc(tb.name)}</strong> (${esc(tb.quality)}) — आज ${tb.good ? "शुभ" : "शुभ नहीं"}।`, `तुमच्या जन्म नक्षत्र <strong>${nakName(birthNak)}</strong> पासून आजच्या <strong>${nakName(dp.nakshatra.index)}</strong> पर्यंत: मोजणी ${tb.count} → <strong>${esc(tb.name)}</strong> (${esc(tb.quality)}) — आज ${tb.good ? "शुभ" : "शुभ नाही"}.`, `உங்கள் பிறப்பு நட்சத்திரம் <strong>${nakName(birthNak)}</strong> இலிருந்து இன்றைய <strong>${nakName(dp.nakshatra.index)}</strong> வரை: எண்ணிக்கை ${tb.count} → <strong>${esc(tb.name)}</strong> (${esc(tb.quality)}) — இன்று ${tb.good ? "சாதகம்" : "சாதகமல்ல"}.`)}</p>`;
+  $("taraBlock").innerHTML += explainLink("/guides/tara-bala-chandra-bala", "Tara Bala and Chandra Bala explained simply", "तारा बल और चंद्र बल सरल भाषा में", "तारा बल आणि चंद्र बल सोप्या भाषेत", "தாரா பலம் மற்றும் சந்திர பலம் எளிய விளக்கம்");
   const cb = chandraBala(birthSign, dp.moonSign);
   $("chandraBlock").innerHTML = `<div class="panel-head"><h3>${tx("Chandra Bala", "चंद्र बल", "चंद्र बल", "சந்திர பலம்")}</h3></div>
     <p>${tx(`Transit Moon is in the <strong>${cb.house}${["st", "nd", "rd"][cb.house - 1] || "th"}</strong> house from your birth Moon sign (${signName(birthSign)}) — ${cb.favourable ? "favourable (houses 1, 3, 6, 7, 10, 11)" : "not in the favourable set (1, 3, 6, 7, 10, 11)"} today.`, `गोचर चंद्र आपकी जन्म चंद्र राशि (${signName(birthSign)}) से <strong>${cb.house}वें</strong> भाव में है — आज ${cb.favourable ? "शुभ (भाव 1, 3, 6, 7, 10, 11)" : "शुभ समूह (1, 3, 6, 7, 10, 11) में नहीं"}।`, `गोचर चंद्र तुमच्या जन्म चंद्र राशी (${signName(birthSign)}) पासून <strong>${cb.house}व्या</strong> भावात आहे — आज ${cb.favourable ? "शुभ (भाव 1, 3, 6, 7, 10, 11)" : "शुभ संचात नाही (1, 3, 6, 7, 10, 11)"}.`, `கோசார சந்திரன் உங்கள் பிறப்பு சந்திர ராசியிலிருந்து (${signName(birthSign)}) <strong>${cb.house}</strong> ஆம் பாவத்தில் உள்ளார் — இன்று ${cb.favourable ? "சாதகம் (பாவங்கள் 1, 3, 6, 7, 10, 11)" : "சாதக தொகுப்பில் இல்லை (1, 3, 6, 7, 10, 11)"}.`)}</p>`;
@@ -3498,13 +3506,17 @@ setView(viewFromHash(location.hash) || "calculator", { scroll: false, updateHash
 
 // ---------- init: query params (share links, 6.9) ----------
 updatePill();
-// Lazy ephemeris (SEO foundation / CWV): the initial Daily render —
-// the first thing that needs the engine — is deferred until after
-// first paint (load + idle) or the visitor's first interaction,
-// whichever comes first. Any explicit action (Generate, a share
-// link, a profile restore) calls ephem.call(), which starts the
-// engine immediately, so nothing the visitor asks for ever waits on
-// the idle timer.
+// Lazy ephemeris (SEO foundation / CWV; completed in the Combined
+// round): the Swiss Ephemeris WASM + data (~2.5 MB) and the worker
+// now load ONLY when the visitor first interacts — a tap, a key
+// press, focus entering the form — or when an explicit action calls
+// ephem.call() (Generate, a share link, a profile restore), which
+// starts the engine immediately. A passive page load downloads no
+// engine at all, so LCP is the HTML/CSS shell only. The
+// #engineStatus line ("Loading calculation engine…") is visible
+// from first paint until the engine reports ready. Behaviour after
+// boot is identical to the eager boot this replaced — the e2e suite
+// proves the same daily render, worker mode and golden chart.
 let initDailyDone = false;
 function initDaily() {
   if (initDailyDone) return;
@@ -3512,15 +3524,16 @@ function initDaily() {
   startEphem();
   renderDaily();
 }
-if (document.readyState === "complete") scheduleInitDaily();
-else window.addEventListener("load", scheduleInitDaily);
-function scheduleInitDaily() {
-  if ("requestIdleCallback" in window) requestIdleCallback(initDaily, { timeout: 2500 });
-  else setTimeout(initDaily, 600);
-}
 for (const ev of ["pointerdown", "keydown", "focusin"]) {
   window.addEventListener(ev, initDaily, { once: true, capture: true });
 }
+// Deep-link exception: arriving ON a tool view (/#daily, /#matching,
+// /#method, /#astro — the links the static city and guide pages
+// publish) is itself the first tool use, so the engine boots on load
+// for those arrivals instead of leaving the linked view empty until
+// a stray tap. Plain arrivals at / stay lazy.
+const bootView = viewFromHash(location.hash);
+if (bootView && bootView !== "calculator") initDaily();
 // Engine loading state (Gemini-review fix 7): the form is typable from
 // the first paint; this line reports the ephemeris download honestly
 // instead of leaving a silent wait, and clears when the engine is in.

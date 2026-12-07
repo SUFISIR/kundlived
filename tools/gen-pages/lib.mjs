@@ -44,6 +44,53 @@ export const GEN_CITIES = TOP_CITY_NAMES.map((name) => {
 });
 export const DELHI = GEN_CITIES[0];
 
+/** Combined round: the daily landing families (Rahu Kaal / Choghadiya /
+ *  Panchang Today) cover the top 40 Indian cities. The owner's list
+ *  named 14 additions to the 26 above, but 12 of them (Lucknow,
+ *  Indore, Surat, Nagpur, Bhopal, Patna, Vadodara, Ludhiana, Agra,
+ *  Nashik, Faridabad, Meerut) were already in the 26 — only
+ *  Chandigarh and Ghaziabad are genuinely new there. The remaining
+ *  12 places to reach 40 are the next-largest gazetteer cities:
+ *  Prayagraj, Jodhpur, Madurai, Ranchi, Raipur, Guwahati, Kochi,
+ *  Thiruvananthapuram, Amritsar, Dehradun, Gorakhpur, Gwalior.
+ *  All Asia/Kolkata, coordinates from the curated gazetteer. */
+const CITY40_EXTRA = [
+  "Chandigarh", "Ghaziabad", "Prayagraj", "Jodhpur", "Madurai",
+  "Ranchi", "Raipur", "Guwahati", "Kochi", "Thiruvananthapuram",
+  "Amritsar", "Dehradun", "Gorakhpur", "Gwalior",
+];
+export const CITY40 = [...TOP_CITY_NAMES, ...CITY40_EXTRA].map((name) => {
+  const p = PLACES.find((x) => x.name === name);
+  if (!p) throw new Error(`gazetteer is missing ${name}`);
+  return {
+    name: p.name, state: p.state, lat: p.lat, lon: p.lon,
+    tzOffsetMinutes: 330, iana: "Asia/Kolkata", slug: slugify(p.name),
+  };
+});
+
+/** A city-day's full timing record for the daily landing pages:
+ *  computeDay's panchanga limbs plus the dayTimings sequences
+ *  (Choghadiya day/night, Hora day, Rahu/Yamaganda/Gulika windows)
+ *  with every time formatted HH:MM. Same engine, same values the
+ *  app's Daily view shows. */
+export function computeDayFull(engine, city, y, m, d) {
+  const rec = computeDay(engine, city, y, m, d);
+  const place = { lat: city.lat, lon: city.lon, tzOffsetMinutes: city.tzOffsetMinutes };
+  const dt = dayTimings(engine, place, y, m, d);
+  const fmt = (h) => (h === null || h === undefined || Number.isNaN(h) ? null
+    : `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.floor((h - Math.floor(h)) * 60)).padStart(2, "0")}`);
+  const seg = (s) => ({ name: s.name, good: s.good, start: fmt(s.start), end: fmt(s.end) });
+  return {
+    ...rec,
+    dayLengthH: dt.polar ? null : dt.dayLen,
+    choghadiyaDay: dt.choghadiya.filter((c) => !c.night).map(seg),
+    choghadiyaNight: dt.choghadiya.filter((c) => c.night).map(seg),
+    horaDay: dt.hora.filter((x) => !x.night).map((x) => ({ lord: x.lordName, good: x.good, start: fmt(x.start), end: fmt(x.end) })),
+    yamaganda: dt.trikalam ? `${fmt(dt.trikalam.yamaganda.start)} – ${fmt(dt.trikalam.yamaganda.end)}` : null,
+    gulika: dt.trikalam ? `${fmt(dt.trikalam.gulika.start)} – ${fmt(dt.trikalam.gulika.end)}` : null,
+  };
+}
+
 /** One day's full public record for a city — the exact object the
  *  static JSON API publishes and the panchanga pages render. */
 export function computeDay(engine, city, y, m, d) {

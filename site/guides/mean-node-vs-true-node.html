@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mean Node vs True Node for Rahu and Ketu — KundliVed Guide</title>
+  <meta name="description" content="Rahu and Ketu are the Moon's orbital nodes, and software offers two positions for them: the smooth mean node and the oscillating true node. What each is, why they differ by up to 1.5 degrees, and which one KundliVed uses.">
+  <link rel="canonical" href="https://kundlived.pages.dev/guides/mean-node-vs-true-node">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KundliVed">
+  <meta property="og:title" content="Mean Node vs True Node for Rahu and Ketu — KundliVed Guide">
+  <meta property="og:description" content="Rahu and Ketu are the Moon's orbital nodes, and software offers two positions for them: the smooth mean node and the oscillating true node. What each is, why they differ by up to 1.5 degrees, and which one KundliVed uses.">
+  <meta property="og:url" content="https://kundlived.pages.dev/guides/mean-node-vs-true-node">
+  <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mean Node vs True Node for Rahu and Ketu — KundliVed Guide">
+  <meta name="twitter:description" content="Rahu and Ketu are the Moon's orbital nodes, and software offers two positions for them: the smooth mean node and the oscillating true node. What each is, why they differ by up to 1.5 degrees, and which one KundliVed uses.">
+  <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mean Node vs True Node for Rahu and Ketu","description":"Rahu and Ketu are the Moon's orbital nodes, and software offers two positions for them: the smooth mean node and the oscillating true node. What each is, why they differ by up to 1.5 degrees, and which one KundliVed uses.","url":"https://kundlived.pages.dev/guides/mean-node-vs-true-node","author":{"@type":"Organization","name":"KundliVed"},"publisher":{"@type":"Organization","name":"KundliVed"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between the mean node and the true node?","acceptedAnswer":{"@type":"Answer","text":"The mean node is the Moon's ascending node averaged over time — it glides backwards at a nearly constant rate and never wobbles. The true node is the node's actual position at the instant, computed from the Moon's real, perturbed orbit; it oscillates around the mean position by up to about 1.5 degrees and can even move forwards for short stretches."}},{"@type":"Question","name":"Which node does KundliVed use?","acceptedAnswer":{"@type":"Answer","text":"The mean node by default — the convention of the classical texts and of PyJHora, the reference implementation KundliVed mirrors. The true node can be selected in the chart toolbar, and the Chart Receipt prints which one a chart used."}},{"@type":"Question","name":"Can the node choice change my chart?","acceptedAnswer":{"@type":"Answer","text":"Only near boundaries. Rahu and Ketu sit exactly opposite each other in both conventions, so the axis is the same; but a node within about 1.5 degrees of a sign or nakshatra edge can fall on different sides of it under the two conventions, which changes its sign, nakshatra and dasha-relevant details."}},{"@type":"Question","name":"Why do two sites show my Rahu 1 degree apart?","acceptedAnswer":{"@type":"Answer","text":"Most often this: one site used the mean node and the other the true node. It is a convention difference, not an error — which is why KundliVed prints the node mode on every chart."}}]}</script>
+  <link rel="icon" href="../icons/icon-192.png" type="image/png">
+  <style>
+    :root { --bg:#FBF5E6; --surface:#FFFDF6; --ink:#2A1B16; --muted:#6B5848; --accent:#B3261E; --gold:#C8921B; --border:#E3D5B8; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Source Sans 3", system-ui, sans-serif; line-height:1.65; }
+    .wrap { max-width:44rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+    .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+    .logo b { color:var(--accent); }
+    nav a { color:var(--accent); font-weight:600; text-decoration:none; }
+    h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.1rem; line-height:1.2; margin:.2rem 0 .6rem; }
+    h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.45rem; margin:1.8rem 0 .4rem; }
+    .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+    .muted { color:var(--muted); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:.7rem; padding:1rem 1.2rem; margin:1.4rem 0; }
+    .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+    footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+    footer a, .card a { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="/">Kundli<b>Ved</b></a>
+      <nav><a href="/#top">Open the calculator →</a></nav>
+    </header>
+
+    <p class="kicker">KundliVed Guide</p>
+    <h1>Mean node vs true node for Rahu and Ketu</h1>
+    <p>Rahu and Ketu are not bodies. They are the two points where the Moon's orbit crosses the ecliptic — the <strong>nodes</strong>: Rahu the ascending (north) node, where the Moon crosses northward, and Ketu the descending (south) node, always exactly opposite. Eclipses can only happen near the nodes, which is the astronomical root of their place in the tradition. Because a node is a geometrical point rather than a planet, there are two legitimate ways to compute its position — and the choice between them is one of the commonest reasons two kundli sites disagree about your chart.</p>
+    <h2>The mean node: the smoothed path</h2>
+    <p>The Moon's orbit is tugged by the Sun, so the real node does not move smoothly. The <strong>mean node</strong> removes that wobble by averaging: it is the position the node would have if it glided backwards along the ecliptic at a constant rate — about 3.2 arc-minutes a day, completing the full retrograde circuit in roughly 18.6 years. It never pauses and never moves forward. This is the node of the classical texts: the siddhantic tradition worked with mean motions for everything, and its Rahu is a mean Rahu. It is also the default in PyJHora, the reference implementation KundliVed mirrors, and therefore KundliVed's default.</p>
+    <h2>The true node: the instant position</h2>
+    <p>The <strong>true node</strong> (also called the osculating node) is where the node actually is at the instant of birth, computed from the Moon's real orbit with all its perturbations. It oscillates around the mean node — by up to about <strong>1.5 degrees</strong> either way, on a cycle of roughly half a year — and for short stretches it can slow, stop, and even creep forward before resuming its retrograde path. Modern software can compute it exactly, and some schools prefer it on the principle that the chart should show the sky as it was, wobble included. Neither position is a mistake: they are two well-defined answers to "where is the node?", one averaged and one instantaneous.</p>
+    <h2>What the choice changes in a chart</h2>
+    <p>For most charts, very little: Rahu and Ketu keep the same signs and nakshatras under both conventions, and the nodal axis — the line the tradition reads most — is identical, since Ketu is always 180° from Rahu in both. The choice bites only at edges. A node within about a degree and a half of a sign boundary can sit in one sign by the mean position and the neighbouring sign by the true position; the same holds at nakshatra boundaries, which matters because the node's nakshatra feeds some dasha and KP calculations. This is why KundliVed prints the node mode on every chart's receipt and lets you switch it in the chart toolbar: if your Rahu is nowhere near an edge, the toggle changes nothing and you can stop worrying about it; if it is near one, both positions are shown honestly rather than one being chosen for you in silence. When another site shows your Rahu a degree or so from ours, check its node setting before suspecting an error — nine times out of ten, that is the whole story.</p>
+    <h2>Questions people ask</h2>
+    <h3>Mean node or true node — which is correct?</h3>
+    <p>Both are well-defined; they answer slightly different questions. The classical tradition and PyJHora use the mean node, so KundliVed defaults to it — and prints the choice on the chart.</p>
+    <h3>How far apart can they be?</h3>
+    <p>Up to about 1.5 degrees, oscillating on a roughly six-month cycle around the mean position.</p>
+    <h3>Can the choice change my Rahu's sign?</h3>
+    <p>Only if your node lies within that ~1.5° of a sign (or nakshatra) boundary. The toolbar toggle shows both positions so you can see whether yours is such a case.</p>
+    <h3>Why do two sites show my Rahu 1° apart?</h3>
+    <p>Almost always a mean-vs-true difference — a convention, not an error. Compare the printed settings, not just the degrees.</p>
+    <h2 lang="hi">हिंदी में सारांश</h2>
+    <p lang="hi">राहु और केतु चंद्र-कक्षा के ग्रहण-बिंदु (नोड) हैं। माध्य नोड (mean node) उनकी औसत, चिकनी गति है — शास्त्रीय परम्परा और PyJHora इसी का उपयोग करते हैं। सत्य नोड (true node) उस क्षण की वास्तविक स्थिति है, जो माध्य स्थिति के आसपास लगभग 1.5 अंश तक दोलन करती है। दोनों में अंतर केवल सीमा के पास मायने रखता है; इस साइट पर हर कुंडली पर नोड पद्धति छपी रहती है।</p>
+    <div class="card">
+      <h2 style="margin-top:0">See both nodes in your own chart</h2>
+      <p>The chart toolbar switches Mean/True Node in one tap, and the receipt reprints with the choice — free, in your browser.</p>
+      <a class="cta" href="/#top">Generate your kundli</a>
+    </div>
+
+    <footer>
+      <p>More guides: <a href="ayanamsa-why-lahiri">Ayanamsa — why Lahiri?</a> · <a href="why-numbers-differ">Why do other sites show different numbers?</a> · <a href="nakshatra-basics">Nakshatra basics</a> · <a href="accuracy">Accuracy</a> · <a href="corrections">Corrections log</a></p>
+      <p>KundliVed — free, transparent Vedic astrology. For study and guidance only.</p>
+    </footer>
+    <section class="related-guides">
+      <h2>Related Tools &amp; Guides</h2>
+      <ul>
+        <li><a href="/">Free Kundli Calculator</a> — mean node by default, true node one tap away, the choice printed on the receipt.</li>
+        <li><a href="/guides/why-numbers-differ">Why do other sites show different numbers?</a> — ayanamsa, nodes and sunrise: the three convention gaps.</li>
+        <li><a href="/ayanamsa-comparison/">Ayanamsa Comparison</a> — the other big convention choice, in degrees.</li>
+        <li><a href="/method/">Method &amp; the 103-Chart Benchmark</a> — how every number is calculated and verified.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>
