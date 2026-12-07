@@ -215,3 +215,84 @@ footer { padding-top: var(--p-space-5); }
   }
   .site-header, .modal-backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+/* ==================================================================
+   Phase 3 — Homepage hero + calculator form presentation.
+   Every pre-existing hero element and hook is untouched: the
+   mandala is a static inline SVG (aria-hidden, no animation, no
+   asset, absolutely positioned so it can never shift layout), the
+   supporting line and the CTA row are new static elements whose
+   strings live in the i18n dictionaries (heroSub / heroCtaGenerate
+   / heroCtaHow; the H1 keeps its pageTitle key). The primary CTA is
+   a plain fragment anchor to #nameInput — fragment navigation
+   scrolls the intake card into view and focuses the first field;
+   the secondary CTA reuses the [data-view] hook the view tabs use,
+   so app.js's init-time binding switches to Method & Guides. On
+   small screens the supporting line and CTAs collapse away with
+   the rest of the marketing copy (the form itself is the call to
+   action there — the same treatment .eyebrow/.lead already get),
+   keeping Date/Time/Place/Generate above the fold. Tokens only;
+   all four themes flow through the same variables.
+   ================================================================== */
+.hero-mandala {
+  position: absolute;
+  top: -2.5rem;
+  right: -2.5rem;
+  width: min(24rem, 72vw);
+  height: auto;
+  z-index: -1;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.hero-mandala .hm-ring { fill: none; stroke: var(--gold); stroke-width: 1; }
+.hero-mandala .hm-ticks {
+  fill: none; stroke: var(--color-muted); stroke-width: 9;
+  stroke-dasharray: 2.2 43.875; opacity: 0.55;
+}
+.hero-mandala .hm-ring-accent { stroke: var(--accent); }
+.hero-mandala .hm-core { fill: var(--accent); }
+
+.hero-sub {
+  font-size: var(--fs-lead);
+  color: var(--text);
+  max-width: 52ch;
+  margin: 0 0 var(--s3);
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin: 0 0 var(--s6);
+}
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.hero-cta:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* The intake card is the page's visual centre: a gold hairline caps
+   it, and fragment landings (the hero CTA) stop clear of the sticky
+   header instead of sliding underneath it. */
+.hero .intake-card { border-top: 2px solid var(--gold); }
+#kundliForm { scroll-margin-top: calc(var(--header-h) + var(--s3)); }
+#nameInput { scroll-margin-top: calc(var(--header-h) + var(--s7)); }
+
+@media (max-width: 62rem) {
+  .hero-sub, .hero-ctas { display: none; }
+  .hero-mandala {
+    width: min(15rem, 60vw);
+    top: -1.5rem;
+    right: -1.5rem;
+    opacity: 0.35;
+  }
+}
+
+@media print {
+  .hero-ctas, .hero-mandala { display: none; }
+}

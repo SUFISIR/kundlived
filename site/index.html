@@ -260,15 +260,28 @@
         <div class="watermark" aria-hidden="true" lang="hi">कुंडली</div>
 
         <div class="hero-copy">
+          <svg class="hero-mandala" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+            <circle class="hm-ring" cx="100" cy="100" r="96"/>
+            <circle class="hm-ticks" cx="100" cy="100" r="88"/>
+            <circle class="hm-ring" cx="100" cy="100" r="79"/>
+            <circle class="hm-ring" cx="100" cy="100" r="52"/>
+            <circle class="hm-ring hm-ring-accent" cx="100" cy="100" r="34"/>
+            <circle class="hm-core" cx="100" cy="100" r="4"/>
+          </svg>
           <div class="eyebrow">
             <span class="dot"></span>
             <span>Swiss Ephemeris · Open Verification</span>
           </div>
-          <h1 data-i18n="pageTitle">Your sky, the exact moment you <em>arrived.</em></h1>
+          <h1 data-i18n="pageTitle">Your sky. Your story. Calculated with <em>precision.</em></h1>
+          <p class="hero-sub" data-i18n="heroSub">Explore your Vedic birth chart through transparent calculations, detailed planetary data and the wisdom of classical Jyotish.</p>
           <p class="lead" data-i18n="privacyNote">
             Your Vedic birth chart — precise calculation, right here in your browser.<br>
             No sign-up · nothing stored on any server · every setting printed on your chart — details in Method.
           </p>
+          <div class="hero-ctas">
+            <a class="btn-primary hero-cta" href="#nameInput" data-i18n="heroCtaGenerate">Generate Your Kundli</a>
+            <a class="btn-ghost hero-cta" href="#method" data-view="method" data-i18n="heroCtaHow">Explore How It Works</a>
+          </div>
 
           <form id="kundliForm" class="intake-card" autocomplete="off" novalidate>
             <div class="form-row">
