@@ -429,12 +429,14 @@ function renderPlanetCards(chart) {
   const dig = dignityOf(chart);
   const combust = combustInfo(chart);
   const card = (name, sign, degree, nak, pada, house, extra, karaka) => `
-    <article class="planet-card">
-      <h4>${esc(name)}</h4>
+    <article class="planet-card rc-item">
+      <h4><button type="button" class="rc-trigger" aria-expanded="false">${esc(name)}</button></h4>
+      <div class="rc-body"><div class="rc-body-inner">
       <p class="pc-pos">${signName(sign)} ${fmtDMS(degree)} · House ${house}</p>
       <p class="pc-nak">${nakName(nak)} · Pada ${pada}</p>
       ${extra}
       <p class="pc-karaka">${esc(karaka)}</p>
+      </div></div>
     </article>`;
   const L = chart.lagna;
   let html = card("Lagna", L.sign, L.degree, L.nakshatra.index, L.nakshatra.pada, 1,
@@ -470,16 +472,20 @@ function dashaSignification(chart, lordName) {
 // rendered in the active language.
 function renderPlainReading(chart) {
   if (!lastAdv || !$("plainBlocks")) return;
-  const blockHtml = (b) => `
-    <article class="plain-block">
-      <h4>${esc(b.title)}</h4>
+  const blockHtml = (b, open = false) => `
+    <article class="plain-block rc-item${open ? " open" : ""}">
+      <h4><button type="button" class="rc-trigger" aria-expanded="${open}">${esc(b.title)}</button></h4>
+      <div class="rc-body"><div class="rc-body-inner">
       ${b.paras.map((p) => `<p>${esc(p)}</p>`).join("")}
       <p class="plain-why"><strong>${lang === "hi" ? "यह क्यों कहता है?" : "Why does it say this?"}</strong> ${esc(b.why)}</p>
+      </div></div>
     </article>`;
-  $("plainBlocks").innerHTML = buildReading(chart, lastAdv, lang).map(blockHtml).join("");
+  // Collapsible cards (owner order): only the first Plain Words block
+  // (Rashi) starts open; every other reading card starts collapsed.
+  $("plainBlocks").innerHTML = buildReading(chart, lastAdv, lang).map((b, i) => blockHtml(b, i === 0)).join("");
   const facts = computeLensFacts(chart, lastAdv);
-  $("lkBlocks").innerHTML = buildLalKitabReading(chart, lang, facts).map(blockHtml).join("");
-  $("numBlocks").innerHTML = buildNumerologyReading(chart, lang, facts).map(blockHtml).join("");
+  $("lkBlocks").innerHTML = buildLalKitabReading(chart, lang, facts).map((b) => blockHtml(b)).join("");
+  $("numBlocks").innerHTML = buildNumerologyReading(chart, lang, facts).map((b) => blockHtml(b)).join("");
   $("loShuGrid").innerHTML = `<table class="loshu-table" aria-label="Lo Shu grid"><tbody>`
     + LO_SHU_LAYOUT.map((row) => `<tr>${row.map((n) => {
         const c = facts.num.grid[n] || 0;
@@ -487,15 +493,29 @@ function renderPlainReading(chart) {
       }).join("")}</tr>`).join("") + `</tbody></table>`;
   const sg = buildSangam(chart, lastAdv, lang, facts);
   $("sangamBlocks").innerHTML = sg.cards.map((c) => `
-    <article class="plain-block sangam-card sangam-${c.kind}">
-      <h4>${esc(c.title)}</h4>
+    <article class="plain-block sangam-card sangam-${c.kind} rc-item">
+      <h4><button type="button" class="rc-trigger" aria-expanded="false">${esc(c.title)}</button></h4>
+      <div class="rc-body"><div class="rc-body-inner">
       ${c.paras.map((p) => `<p>${esc(p)}</p>`).join("")}
       <div class="plain-why"><strong>${lang === "hi" ? "तथ्य (Show Math):" : "Facts (Show Math):"}</strong><ul>${c.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>
+      </div></div>
     </article>`).join("")
     + (sg.fewNote ? `<p class="note-text">${lang === "hi"
         ? "इस कुंडली में पद्धतियाँ ज़्यादातर अलग-अलग बातें कहती हैं — ऊपर जितने संगम सच में बने, केवल वही दिखाए गए हैं।"
         : "In this kundli the systems mostly say different things — only the convergences that actually computed are shown above."}</p>` : "");
 }
+
+// Collapsible reading cards (.rc-item): one delegated listener, so
+// it survives the innerHTML re-renders of the reading + planet cards.
+// Toggles are independent — opening one card never closes another.
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest?.(".rc-trigger");
+  if (!btn) return;
+  const item = btn.closest(".rc-item");
+  if (!item) return;
+  const open = item.classList.toggle("open");
+  btn.setAttribute("aria-expanded", String(open));
+});
 
 function renderDasha(chart) {
   const curMd = chart.vimshottari.mahadashas.find((m) => m.isCurrent);

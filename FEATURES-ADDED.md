@@ -305,3 +305,22 @@ Highlights:
 - CI is green end-to-end (GitHub Actions run 47726795529): the
   oracle venv provisioning + whole-directory chrome-headless-shell
   copy (icudtl.dat) fixed the two environment failures.
+
+## Collapsible reading cards (owner order)
+- The Three Lenses reading blocks (Plain Words ×8, Lal Kitab,
+  Numerology), the Sangam cards and the 10 per-planet insight cards
+  now render as collapsible .rc-item cards: title row + chevron
+  (CSS ::after, so heading text stays exact), body in a grid-rows
+  0fr→1fr animation — the same technique/visual language as the
+  Method accordion. Toggles are independent (one delegated listener);
+  only the first Plain Words block (Rashi) starts open.
+- Print forces every .rc-body fully open (chevrons hidden), so the
+  PDF/report stays complete. SW cache bumped to
+  kundlived-v5-collapsible-cards.
+- e2e +10 checks (defaults, expand/collapse, independence, Hindi
+  titles, print force-open, Sangam card set unchanged): 151/151.
+  Full Node battery green, 0 failures in every suite.
+- Caught in passing: `.map(blockHtml)` passed the array index as
+  blockHtml's new `open` argument, opening every Lal Kitab /
+  Numerology block — fixed with explicit arrow wrappers; the new
+  default-collapsed e2e check is what caught it.

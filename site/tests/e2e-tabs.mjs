@@ -210,6 +210,40 @@ try {
   // Review round 2, item 14: current dasha carries a signification note.
   log("dasha timeline: current MD block has a computed signification note",
     (await ev(`document.querySelector('details.md-current .md-note')?.textContent || ''`)).includes("rules house"));
+  // Collapsible reading cards (owner order): Three Lenses blocks,
+  // Sangam cards and planet cards collapse to their title rows.
+  log("reading cards: first Plain Words block open by default, the other 7 collapsed",
+    await ev(`(() => { const items = [...document.querySelectorAll('#plainBlocks .rc-item')]; return items.length === 8 && items[0].classList.contains('open') && items[0].querySelector('.rc-trigger').getAttribute('aria-expanded') === 'true' && items.slice(1).every((i) => !i.classList.contains('open') && i.querySelector('.rc-trigger').getAttribute('aria-expanded') === 'false'); })()`));
+  log("reading cards: open block shows its body + Why box; collapsed bodies are ~0 height",
+    await ev(`(() => { const items = [...document.querySelectorAll('#plainBlocks .rc-item')]; const h = (i) => i.querySelector('.rc-body').getBoundingClientRect().height; return h(items[0]) > 30 && items.slice(1).every((i) => h(i) < 2) && items[0].querySelector('.plain-why').getBoundingClientRect().height > 10; })()`));
+  log("reading cards: Lal Kitab + Numerology blocks all collapsed by default",
+    await ev(`[...document.querySelectorAll('#lkBlocks .rc-item, #numBlocks .rc-item')].length >= 10 && [...document.querySelectorAll('#lkBlocks .rc-item, #numBlocks .rc-item')].every((i) => !i.classList.contains('open') && i.querySelector('.rc-body').getBoundingClientRect().height < 2)`));
+  log("reading cards: Sangam card set unchanged (same titles incl. Mercury), all collapsed",
+    await ev(`(() => { const t = [...document.querySelectorAll('#sangamBlocks .sangam-card .rc-trigger')].map((b) => b.textContent); return t.length >= 4 && t.some((x) => x.includes('Mercury — where the lenses agree')) && t.some((x) => x.includes('Missing number 8')) && [...document.querySelectorAll('#sangamBlocks .rc-item')].every((i) => !i.classList.contains('open') && i.querySelector('.rc-body').getBoundingClientRect().height < 2); })()`));
+  log("reading cards: planet cards all collapsed to their title rows",
+    await ev(`[...document.querySelectorAll('#planetCards .rc-item')].length === 10 && [...document.querySelectorAll('#planetCards .rc-item')].every((i) => !i.classList.contains('open') && i.querySelector('.rc-body').getBoundingClientRect().height < 2)`));
+  await ev(`document.querySelectorAll('#plainBlocks .rc-item')[1].querySelector('.rc-trigger').click()`);
+  await new Promise((r) => setTimeout(r, 500));
+  log("reading cards: tap expands a block (paragraph + Why box visible)",
+    await ev(`(() => { const i = document.querySelectorAll('#plainBlocks .rc-item')[1]; return i.classList.contains('open') && i.querySelector('.rc-trigger').getAttribute('aria-expanded') === 'true' && i.querySelector('.rc-body').getBoundingClientRect().height > 30 && i.querySelector('.plain-why').getBoundingClientRect().height > 10; })()`));
+  await ev(`document.querySelectorAll('#plainBlocks .rc-item')[1].querySelector('.rc-trigger').click()`);
+  await new Promise((r) => setTimeout(r, 500));
+  log("reading cards: second tap collapses it again",
+    await ev(`(() => { const i = document.querySelectorAll('#plainBlocks .rc-item')[1]; return !i.classList.contains('open') && i.querySelector('.rc-trigger').getAttribute('aria-expanded') === 'false' && i.querySelector('.rc-body').getBoundingClientRect().height < 2; })()`));
+  await ev(`document.querySelector('#sangamBlocks .rc-item .rc-trigger').click()`);
+  await ev(`document.querySelector('#planetCards .rc-item .rc-trigger').click()`);
+  await new Promise((r) => setTimeout(r, 500));
+  log("reading cards: toggles are independent (Sangam card + planet card + first block open together)",
+    await ev(`document.querySelector('#sangamBlocks .rc-item').classList.contains('open') && document.querySelector('#planetCards .rc-item').classList.contains('open') && document.querySelector('#plainBlocks .rc-item').classList.contains('open') && document.querySelector('#sangamBlocks .rc-item .plain-why').getBoundingClientRect().height > 10`));
+  await click("#langToggle");
+  log("reading cards: Hindi toggle renders card titles in Devanagari",
+    await ev(`document.querySelector('#plainBlocks .rc-item .rc-trigger').textContent.includes('राशि') && document.querySelector('#sangamBlocks .rc-item .rc-trigger').textContent.includes('जहाँ सब एक हैं')`));
+  await click("#langToggle");
+  await send("Emulation.setEmulatedMedia", { media: "print" });
+  await new Promise((r) => setTimeout(r, 500));
+  log("reading cards: print forces every card body fully open",
+    await ev(`(() => { const hs = [...document.querySelectorAll('#plainBlocks .rc-body, #lkBlocks .rc-body, #numBlocks .rc-body, #sangamBlocks .rc-body, #planetCards .rc-body')].map((b) => b.getBoundingClientRect().height); return hs.length >= 30 && hs.every((h) => h > 10); })()`));
+  await send("Emulation.setEmulatedMedia", { media: "" });
   // Review round 2, item 4: the hero ayanamsa badge follows the picker.
   await ev(`(() => { const s = document.getElementById('ayanamsaSelect'); s.value = 'kp'; s.dispatchEvent(new Event('change', { bubbles: true })); document.getElementById('kundliForm').requestSubmit(); })()`);
   await waitFor(`document.getElementById('colAyanamsa').textContent.includes('KP')`, 60000, "KP ayanamsa render");

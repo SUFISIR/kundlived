@@ -358,6 +358,10 @@ section[id], .acc-item { scroll-margin-top: 96px; }
   .acc-body { grid-template-rows: 1fr !important; transition: none !important; }
   .acc-item.filtered-out { display: block !important; }
   .acc-toolbar, .acc-empty, .acc-chevron { display: none !important; }
+  /* Collapsible reading cards: the printed report stays complete —
+     every card body prints fully expanded, chevrons hidden. */
+  .rc-body { grid-template-rows: 1fr !important; transition: none !important; }
+  .rc-trigger::after { display: none !important; }
 }
 
 
@@ -422,6 +426,19 @@ input[type="checkbox"], input[type="radio"],
 .plain-block h4 { margin: 0 0 0.4rem; color: var(--accent); }
 .plain-block p { margin: 0 0 0.5rem; }
 .plain-why { background: var(--gold-soft); border-left: 4px solid var(--gold); border-radius: 0 var(--radius) var(--radius) 0; padding: 0.55rem 0.8rem; font-size: 0.92rem; }
+
+/* Collapsible reading cards (owner order): the Three Lenses blocks,
+   Sangam cards and per-planet cards collapse to their title row so
+   the result view no longer scrolls forever. Same CSS grid-rows
+   technique and chevron language as the Method accordion (.acc-*):
+   the chevron is a ::after so heading textContent stays exact. */
+.rc-trigger { display: flex; align-items: center; gap: 0.5rem; width: 100%; text-align: left; background: transparent; border: 0; border-radius: 0; color: inherit; font: inherit; cursor: pointer; padding: 0.15rem 0; min-height: 40px; }
+.rc-trigger:hover { background: var(--surface-2); }
+.rc-trigger::after { content: "▾"; margin-left: auto; flex: none; color: var(--accent); transition: transform 0.3s ease; }
+.rc-item.open .rc-trigger::after { transform: rotate(180deg); }
+.rc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
+.rc-item.open .rc-body { grid-template-rows: 1fr; }
+.rc-body-inner { overflow: hidden; min-height: 0; }
 
 /* 1. Alias legacy KundliVed tokens to Parchment & Kumkum */
 :root {
