@@ -31,7 +31,7 @@ export const PLACES = [
   { name: "Nagpur", state: "Maharashtra", lat: 21.1458, lon: 79.0882, tz: 330, iana: "Asia/Kolkata" },
   { name: "Nashik", state: "Maharashtra", lat: 19.9975, lon: 73.7898, tz: 330, iana: "Asia/Kolkata" },
   { name: "Aurangabad", state: "Maharashtra", lat: 19.8762, lon: 75.3433, tz: 330, iana: "Asia/Kolkata" },
-  { name: "Solapur", state: "Maharashtra", lat: 17.6599, lon: 74.9064, tz: 330, iana: "Asia/Kolkata" },
+  { name: "Solapur", state: "Maharashtra", lat: 17.6599, lon: 75.9064, tz: 330, iana: "Asia/Kolkata" },
   { name: "Kolkata", state: "West Bengal", lat: 22.5726, lon: 88.3639, tz: 330, iana: "Asia/Kolkata" },
   { name: "Howrah", state: "West Bengal", lat: 22.5958, lon: 88.2636, tz: 330, iana: "Asia/Kolkata" },
   { name: "Chennai", state: "Tamil Nadu", lat: 13.0827, lon: 80.2707, tz: 330, iana: "Asia/Kolkata" },

@@ -33,6 +33,18 @@ const server = createServer(async (req, res) => {
   try {
     let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
     if (p === "/") p = "/index.html";
+    // SEO foundation: the module harness page lives OUTSIDE the
+    // deployed tree (repo-root browser-check.html) so it is never
+    // published; it is served here under its old URL so its relative
+    // module imports (../js/...) resolve exactly as before.
+    if (p === "/tests/browser-check.html") {
+      const body = await readFile(new URL("../../browser-check.html", import.meta.url));
+      res.writeHead(200, { "Content-Type": "text/html" });
+      return res.end(body);
+    }
+    // Extensionless routes (the production URL scheme): /x serves
+    // x/index.html, mirroring Cloudflare Pages.
+    if (!extname(p)) p = p.replace(/\/?$/, "/index.html");
     const file = normalize(join(SITE, p));
     if (!file.startsWith(normalize(SITE))) { res.writeHead(403); return res.end(); }
     const body = await readFile(file);
@@ -229,8 +241,8 @@ try {
   log("export menu: 3 export actions + 5 tool groups, accuracy + corrections links present",
     (await ev(`document.querySelectorAll('#exportMenu .tools-group').length`)) === 5 &&
     (await ev(`['copySummaryBtn', 'shareLinkBtn', 'printBtn'].every((id) => !!document.getElementById(id))`)) &&
-    (await ev(`document.querySelector('#exportMenu a[href="guides/accuracy.html"]') !== null`)) &&
-    (await ev(`document.querySelector('#exportMenu a[href="guides/corrections.html"]') !== null`)));
+    (await ev(`document.querySelector('#exportMenu a[href="guides/accuracy"]') !== null`)) &&
+    (await ev(`document.querySelector('#exportMenu a[href="guides/corrections"]') !== null`)));
   await click("#exportBtn");
   // Phase L3: My Sky Today pod is populated for the active chart.
   log("My Sky Today: dasha + panchanga + Sade Sati summary for the sample chart",
@@ -881,7 +893,7 @@ try {
     await ev(`document.getElementById('engineStatus').hidden === true`));
   log("fix 3: robots.txt + sitemap.xml served with the 3 guide pages listed",
     (await ev(`fetch('/robots.txt').then((r) => r.text())`)).includes("Sitemap:") &&
-    (await ev(`fetch('/sitemap.xml').then((r) => r.text())`)).includes("guides/why-numbers-differ.html"));
+    (await ev(`fetch('/sitemap.xml').then((r) => r.text())`)).includes("guides/why-numbers-differ<"));
   log("fix 3: static guide page is crawlable HTML with the Drik Panchang offset explained",
     (await ev(`fetch('/guides/why-numbers-differ.html').then((r) => r.text())`)).includes("+0.17"));
   log("fix 3: head carries canonical + JSON-LD (WebApplication + FAQPage)",
@@ -951,7 +963,7 @@ try {
   log("fix 10: Palmistry + Numerology sit under the 'Traditional Arts' heading, after it in the DOM",
     await ev(`(() => { const h = document.getElementById('traditionalArtsHead'); return !!h && h.textContent.includes('separate from the calculated chart') && (h.compareDocumentPosition(document.getElementById('sec-palmistry')) & 4) !== 0 && (h.compareDocumentPosition(document.getElementById('sec-numerology')) & 4) !== 0; })()`));
   log("fix 3: Guides view links the 3 static guide pages",
-    await ev(`['guides/how-to-read-your-chart.html', 'guides/what-is-sade-sati.html', 'guides/why-numbers-differ.html'].every((u) => !!document.querySelector('.guide-links a[href="' + u + '"]'))`));
+    await ev(`['guides/how-to-read-your-chart', 'guides/what-is-sade-sati', 'guides/why-numbers-differ'].every((u) => !!document.querySelector('.guide-links a[href="' + u + '"]'))`));
   // Leave the shared browser profile pristine for the next run.
   await ev(`localStorage.removeItem('kv-profiles'); localStorage.removeItem('kv-active-profile');`);
   await nav(base + "/");
@@ -1242,6 +1254,22 @@ try {
     log(`phase E: edge birth renders — ${label}`,
       await ev(`!document.getElementById('statLagna').textContent.includes('NaN') && document.getElementById('statLagna').textContent.trim() !== '' && !document.getElementById('statMoon').textContent.includes('NaN')`));
   }
+
+  // ---------- SEO foundation: clean routes + lazy ephemeris ----------
+  for (const [route, frag] of [["/panchang", "Daily Panchang"], ["/method", "103-Chart Benchmark"], ["/hi/method", "बेंचमार्क"], ["/ayanamsa-comparison", "True Chitra"]]) {
+    await nav(base + route);
+    await waitFor(`document.querySelector('h1') && document.querySelector('h1').textContent.length > 3`, 15000, `route ${route}`);
+    log(`seo: ${route} is a real static page with an h1`,
+      (await ev(`document.querySelectorAll('h1').length`)) === 1 &&
+      (await ev(`document.body.textContent.includes(${JSON.stringify(frag)})`)));
+  }
+  await nav(base + "/?ayanamsa=kp");
+  await waitFor("document.getElementById('ayanamsaSelect') && document.getElementById('ayanamsaSelect').value === 'kp'", 15000, "ayanamsa preset");
+  log("seo: ?ayanamsa=kp presets the calculator form", true);
+  await nav(base + "/");
+  await appReady();
+  log("seo: lazy ephemeris still boots after first paint (daily renders, worker mode)",
+    (await ev(`window.kundliEphem && window.kundliEphem.mode`)) === "worker");
 
   log("zero page errors across the whole run", exceptions.length === 0, exceptions.slice(0, 2).join(" | "));
 } catch (e) {

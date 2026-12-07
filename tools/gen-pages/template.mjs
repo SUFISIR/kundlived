@@ -41,13 +41,35 @@ const CSS = `
   footer a, .card a { color:var(--accent); }
 `;
 
+/** Default "Related Tools & Guides" links (SEO foundation round):
+ *  descriptive anchor text, never "click here". Pages may override
+ *  with their own `related` list of [label, href, description]. */
+export const RELATED_DEFAULT = [
+  ["Free Kundli Calculator", "/", "Your full birth chart — vargas, dashas, Shadbala — computed in your browser, nothing stored."],
+  ["Daily Panchanga & Muhurta", "/panchang", "Today's tithi, nakshatra, Rahu Kaal and muhurta windows for your city."],
+  ["Ayanamsa Comparison — Lahiri vs KP vs Raman vs True Chitra", "/ayanamsa-comparison", "See the four ayanamsas side by side, in degrees, and what the difference does to a chart."],
+  ["Method & the 103-Chart Benchmark", "/method", "How every number is calculated, and the published benchmark that verifies it."],
+];
+
 /**
  * pageShell({ title, description, path, crumbs: [[label, href]...],
- *             jsonld: [obj...], body, waText })
- * path is the canonical path beginning with "/".
+ *             jsonld: [obj...], body, waText, lang, alternates, related })
+ * path is the canonical (extensionless) path beginning with "/".
+ * alternates: [{ hreflang, href }] — emitted as hreflang link tags.
+ * related: [[label, href, description]...] — the Related section;
+ * pass [] to suppress, omit for RELATED_DEFAULT.
  */
-export function pageShell({ title, description, path, crumbs = [], jsonld = [], body, waText }) {
+export function pageShell({ title, description, path, crumbs = [], jsonld = [], body, waText, lang = "en", alternates = [], related }) {
   const canonical = SITE + path;
+  const altTags = alternates.map((a) =>
+    `  <link rel="alternate" hreflang="${esc(a.hreflang)}" href="${SITE}${esc(a.href)}">`).join("\n");
+  const rel = related === undefined ? RELATED_DEFAULT : related;
+  const relatedHtml = rel.length ? `
+    <section class="related">
+      <h2>Related Tools &amp; Guides</h2>
+      <ul class="tight">${rel.map(([label, href, desc]) =>
+        `<li><a href="${esc(href)}">${esc(label)}</a>${desc ? ` — ${esc(desc)}` : ""}</li>`).join("")}</ul>
+    </section>` : "";
   const crumbsHtml = crumbs.length
     ? `<nav class="crumbs">${crumbs.map(([label, href], i) =>
         `${i ? " › " : ""}<a href="${esc(href)}">${esc(label)}</a>`).join("")}</nav>`
@@ -66,14 +88,14 @@ export function pageShell({ title, description, path, crumbs = [], jsonld = [], 
     ? `<p><a class="wa" href="https://wa.me/?text=${encodeURIComponent(waText + " " + canonical)}" rel="noopener">Share on WhatsApp</a></p>`
     : "";
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="${esc(lang)}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${canonical}">
-  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+${altTags ? altTags + "\n" : ""}  <link rel="icon" href="/icons/icon-192.png" type="image/png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KundliVed">
   <meta property="og:title" content="${esc(title)}">
@@ -81,6 +103,9 @@ export function pageShell({ title, description, path, crumbs = [], jsonld = [], 
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${SITE}/images/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${SITE}/images/og-card.png">
   <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": ld })}</script>
   <style>${CSS}</style>
 </head>
@@ -93,12 +118,13 @@ export function pageShell({ title, description, path, crumbs = [], jsonld = [], 
     ${crumbsHtml}
     ${body}
     ${wa}
+    ${relatedHtml}
     <footer>
       <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
       sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
       convention), printed openly on every page. These public pages contain no
       personal data; the calculator itself never stores birth data.</p>
-      <p><a href="/">KundliVed</a> · <a href="/guides/accuracy.html">How we verify our numbers</a> ·
+      <p><a href="/">KundliVed</a> · <a href="/guides/accuracy">How we verify our numbers</a> ·
       <a href="/api/v1/index.json">Static JSON API</a> · AGPL-3.0</p>
     </footer>
   </div>

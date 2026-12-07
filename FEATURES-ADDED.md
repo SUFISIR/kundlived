@@ -1463,3 +1463,141 @@ Console verification meta tag was added to the homepage `<head>`
 check was made to poll for the settled chart+audit state after a
 one-shot read raced a slow CI runner (assertion unchanged). The
 meta tag adds 97 bytes: final initial payload **3,848,045 bytes**.
+
+## SEO Foundation Round (2026-12-07) — clean routes, hreflang, hubs, audit fixes
+
+Owner's three SEO specs + the SEO audit's top fixes, merged into one
+round, plus Addition 2's acceptance gates. SW cache
+`kundlived-v16-seo-foundation`.
+
+- **Extensionless canonicals everywhere (audit finding 1).** The
+  generator now writes every generated page as `<path>/index.html`
+  and declares only extensionless URLs — canonical, OG, sitemap locs,
+  crumbs and internal links — across the app, the 10 hand-written
+  guides and all generator families. The app shell's guide links and
+  the guides' own canonicals/internal links were rewritten to match.
+  (One stale number also fixed on the way: the Method benchmark
+  badge/summary still said "34" — it now reads **103/103 Pass** in
+  the app and all four language dictionaries.)
+- **Clean routes.** Pre-rendered static routes `/panchang`,
+  `/compatibility`, `/astrocartography`, `/method`, `/hast-rekha`
+  (plus the app at `/`), each with unique title/description, semantic
+  `<h1>`, canonical + OG + Twitter tags, WebApplication JSON-LD
+  (FAQPage on `/method` with the transparency/Sandhi/accuracy Q&As —
+  the benchmark printed as 103 charts; Article on `/hast-rekha`).
+  Each carries substantive content in the initial HTML and deep-links
+  into the app section (`/#daily`, `/#matching`, `/#astro`,
+  `/#method`); all old hash links keep working — the SPA is untouched.
+- **/hi/ routes + hreflang.** Hindi equivalents of all six core
+  routes (Hindi headings/chrome from the i18n dictionaries; the
+  standing honesty note about long-form prose applies, and the note
+  itself says Marathi/Tamil interfaces live inside the app). en/hi/
+  x-default hreflang on every core route, reciprocally, and in the
+  sitemap entries. mr/ta stay in-app only (file budget), as decided.
+- **Micro-tool hubs** (pre-rendered, FAQPage/WebApplication schema,
+  Related section on every one): `/ayanamsa-comparison` (the four
+  ayanamsas computed for the generation date — Lahiri 24.2322° on
+  2026-12-07 — with the Moon's sidereal position under each and
+  `/?ayanamsa=<key>` preset links; the app now honours a standalone
+  ayanamsa parameter), `/sandhi-calculator` (the ±30-minute checker),
+  `/vargottama-checker` (D1=D9 + Pushkara → Shodashvarga matrix),
+  `/sade-sati-2026-2027` (Saturn's sign runs by daily sampling —
+  Pisces → Aries 2027-06-03 → Pisces 2027-10-20 — with every Moon
+  sign's Sade Sati/Dhaiya windows), `/panchang-2026-2027` (year hub:
+  Ekadashi/Purnima lists + all 9 eclipses of 2026–27 from the app's
+  own eclipse search), `/rahu-kaal-today` (Rahu Kaal, Yamaganda and
+  day Choghadiya for all 26 cities, regenerated daily).
+- **Yoga pages.** `/yogas/gajakesari-yoga`, `/yogas/kemadruma-bhanga`,
+  `/yogas/budhaditya-yoga`, `/yogas/pancha-mahapurusha` + `/yogas/`
+  hub — rule text, cancellation/bhanga and sources taken from the
+  auditable `yogas.json` data itself (nothing invented), Article +
+  FAQ schema, "Check in Your Chart" into the calculator.
+- **Landing pages.** `/kundli-matching` and `/free-kundli` —
+  substantive explainers (36-point koota table, the full computation
+  list, the transparency points) with FAQ schema and app deep-links.
+- **City Panchanga pattern.** All 26 city pages retitled to
+  "Today Panchang & Rahu Kaal — <City>" (title + H1), canonical/OG
+  already extensionless via the generator change.
+- **Rashifal natural dates.** Titles/descriptions/H1s now read
+  "7–13 December 2026" / "December 2026" instead of ISO ranges.
+- **Festival pages deepened.** Each named-festival page now carries
+  the day's computed Delhi timings (sunrise/sunset, Rahu Kaal,
+  Abhijit), the deciding tithi's start–end window (bisected from the
+  Moon–Sun elongation with the raw Swiss functions — e.g. Amavasya
+  for Diwali 2026 runs 8 Nov 11:28 → 9 Nov 12:32 IST), an FAQ block
+  with FAQPage schema, an Event description, and cross-year links
+  that are only emitted when the other year's page actually exists
+  (a generator bug the new crawl caught: slugs can differ by year).
+- **Related Tools & Guides.** Every generated page (all families)
+  and every hand-written guide now ends with the section — 4
+  descriptive links, no "click here".
+- **CWV / lazy ephemeris.** The two `<link rel="preload">` tags for
+  swisseph.wasm/.data are gone; the ephemeris worker now starts
+  lazily — after first paint (load + requestIdleCallback) or on
+  first interaction, and immediately on any explicit ephem.call().
+  Text, headings and the form render from the initial HTML exactly
+  as before; behaviour after boot is unchanged (the e2e proves the
+  daily render and worker mode still arrive, and the golden chart
+  still computes through the worker).
+- **IndexNow.** Key `43efb4672af23d23490bd220b710ee38` deployed at
+  `/43efb4672af23d23490bd220b710ee38.txt` containing exactly the key
+  (the generator writes it from `tools/gen-pages/indexnow-key.txt`).
+  The generation workflow — now **daily** (00:30 UTC), since the
+  Rahu Kaal page and API window are date-anchored — submits the
+  changed URLs after each regeneration commit via
+  `tools/gen-pages/indexnow.mjs`. IndexNow covers Bing, DuckDuckGo,
+  Yandex, Naver and Seznam — **Google does not participate**. The
+  owner's manual one-line curl is in `INDEXNOW.md` at the repo root.
+- **Housekeeping.** `site/tests/browser-check.html` moved out of the
+  deployed tree to repo-root `browser-check.html`; the e2e harness
+  serves it under its old URL from the new location, so the module
+  checks run unchanged while the page is never published. robots.txt
+  now lists the sitemap index first. The duplicate flat
+  `sitemap.xml` is KEPT deliberately: the owner was instructed to
+  submit it to Search Console, and it is generated from the same
+  single URL list as the index + family sitemaps, so the two cannot
+  drift (audit called the duplication harmless-but-redundant; the
+  owner's spec asks for a complete sitemap.xml — both are satisfied
+  by generating both from one source).
+- **Solapur correction (Addition, owner-confirmed).** Curated
+  longitude 74.9064 → **75.9064** in `places.js` (a digit slip the
+  Phase E GeoNames comparison flagged at 1.004°). Latitude 17.6599
+  kept: GeoNames' city record is 17.6715 — a 0.0116° city-centre
+  definition difference, reported rather than changed. Public
+  Corrections log entry 5 (guides/corrections) records before/after
+  + reason; `tools/gen-gazetteer/curated-diff.txt` now marks the
+  disagreement RESOLVED (4 open remain). No golden test used the
+  wrong longitude — verify-phaseE passes unchanged.
+- **Verification.** New suite `verify-seo` (152 checks, wired into
+  CI): the priority-route audit gate (below), a full-tree crawl
+  (extensionless canonicals, parseable JSON-LD, zero broken internal
+  links), sitemap resolution, and the IndexNow key checks.
+  verify-phaseC/phaseB assertions were updated to the new URL scheme
+  (same values asserted; paths/canonicals in the new form), and
+  three e2e assertions likewise (guide links in the new form).
+
+### Priority-route audit gate (Addition 2, criterion 1)
+
+| Route | 200 | Unique title | Meta desc | Ext-less canonical | 1× H1 | Hreflang reciprocal | JSON-LD | No noindex |
+|---|---|---|---|---|---|---|---|---|
+| `/` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | WebApplication + FAQPage | ✓ |
+| `/method` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | WebApplication + FAQPage | ✓ |
+| `/panchang` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | WebApplication | ✓ |
+| `/compatibility` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | WebApplication | ✓ |
+| `/hi/` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | WebApplication | ✓ |
+| `/hi/method` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | WebApplication + FAQPage | ✓ |
+| `/hi/panchang` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | WebApplication | ✓ |
+| `/hi/compatibility` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | WebApplication | ✓ |
+
+robots.txt: `Allow: /`, no Disallow anywhere, sitemap index named.
+
+### Totals after the SEO Foundation round
+
+Node battery **3,060 checks, 0 failed** (2,906 + verify-seo 152 +
+verify-phaseC 57 → 59); benchmark **103/103**; oracle ladder
+**PASS** (1900 Moon 25.4″ note reproduced); e2e **258/258**
+(252 + 6 new SEO checks, 3 assertions updated to the extensionless
+scheme). Sitemap: **194 URLs** (170 + 25 new − 1 test page).
+Files under `site/`: **10,525** (limit 20,000). Payload note: the
+homepage no longer preloads ~2.5 MB of ephemeris on first paint;
+the app payload itself is otherwise unchanged in size.

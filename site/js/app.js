@@ -8,7 +8,7 @@
  * sample dataset is shown and clearly labelled as sample data.
  */
 import { SIGNS, SIGN_SHORT, NAKSHATRAS, VIM_ORDER, VIM_YEARS, YOGA_NAMES, TITHI_NAMES, VARA_NAMES, norm360, nakshatraOf, navamsaSign, karanaOf, revjulCalc } from "./kundli.js";
-import { ephem } from "./ephemeris-client.js";
+import { ephem, startEphem } from "./ephemeris-client.js";
 import { PLACES, findPlace, registerPlace } from "./places.js";
 import { searchGazetteer } from "./gazetteer.js";
 import { renderChartSvg } from "./charts.js";
@@ -3374,7 +3374,29 @@ setView(viewFromHash(location.hash) || "calculator", { scroll: false, updateHash
 
 // ---------- init: query params (share links, 6.9) ----------
 updatePill();
-renderDaily();
+// Lazy ephemeris (SEO foundation / CWV): the initial Daily render —
+// the first thing that needs the engine — is deferred until after
+// first paint (load + idle) or the visitor's first interaction,
+// whichever comes first. Any explicit action (Generate, a share
+// link, a profile restore) calls ephem.call(), which starts the
+// engine immediately, so nothing the visitor asks for ever waits on
+// the idle timer.
+let initDailyDone = false;
+function initDaily() {
+  if (initDailyDone) return;
+  initDailyDone = true;
+  startEphem();
+  renderDaily();
+}
+if (document.readyState === "complete") scheduleInitDaily();
+else window.addEventListener("load", scheduleInitDaily);
+function scheduleInitDaily() {
+  if ("requestIdleCallback" in window) requestIdleCallback(initDaily, { timeout: 2500 });
+  else setTimeout(initDaily, 600);
+}
+for (const ev of ["pointerdown", "keydown", "focusin"]) {
+  window.addEventListener(ev, initDaily, { once: true, capture: true });
+}
 // Engine loading state (Gemini-review fix 7): the form is typable from
 // the first paint; this line reports the ephemeris download honestly
 // instead of leaving a silent wait, and clears when the engine is in.
@@ -3419,6 +3441,16 @@ if (q.get("date") && q.get("time") && q.get("lat") && q.get("lon")) {
   // No share link: restore the visitor's active on-device profile, if
   // they have one, so their chart is waiting for them (fix 1).
   restoreActiveProfile();
+  // Standalone ?ayanamsa= preset (SEO foundation): the ayanamsa
+  // comparison page links here with the chosen system; preset the
+  // form control so the visitor's first generation uses it. The
+  // change event keeps the orrery caption and badge in sync.
+  const presetA = q.get("ayanamsa");
+  if (presetA && [...$("ayanamsaSelect").options].some((o) => o.value === presetA)
+      && $("ayanamsaSelect").value !== presetA) {
+    $("ayanamsaSelect").value = presetA;
+    $("ayanamsaSelect").dispatchEvent(new Event("change"));
+  }
 }
 
 // ---------- method accordion (Addition 3) ----------

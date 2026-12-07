@@ -1,173 +1,233 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kundlived.pages.dev/</loc></url>
-  <url><loc>https://kundlived.pages.dev/guides/how-to-read-your-chart.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/guides/what-is-sade-sati.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/guides/why-numbers-differ.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/guides/accuracy.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/guides/corrections.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/guides/what-is-shadbala.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/guides/reading-north-indian-chart.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/guides/ayanamsa-why-lahiri.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/guides/nakshatra-basics.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/guides/vimshottari-dasha-basics.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/delhi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/mumbai.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/chennai.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/kolkata.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/bengaluru.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/hyderabad.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/ahmedabad.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/pune.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/surat.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/jaipur.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/lucknow.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/kanpur.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/nagpur.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/indore.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/patna.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/vadodara.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/bhopal.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/coimbatore.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/ludhiana.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/agra.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/nashik.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/faridabad.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/meerut.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/rajkot.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/varanasi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/hisar.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/panchanga/index.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/maha-shivaratri.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/holika-dahan.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/holi-dhulandi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/ram-navami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/hanuman-jayanti.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/guru-purnima.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/nag-panchami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/raksha-bandhan.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/krishna-janmashtami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/ganesh-chaturthi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/sharad-navratri-begins.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/dussehra-vijayadashami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/karva-chauth.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/dhanteras.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/diwali-lakshmi-puja.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/ekadashi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/purnima.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/amavasya.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/pradosh.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/sankashti.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026/sankranti.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2026.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/maha-shivaratri.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/holika-dahan.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/holi-dhulandi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/chaitra-navratri-begins-ugadi-gudi-padwa.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/ram-navami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/hanuman-jayanti.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/guru-purnima.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/nag-panchami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/raksha-bandhan.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/krishna-janmashtami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/ganesh-chaturthi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/dussehra-vijayadashami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/karva-chauth.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/dhanteras.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/diwali-lakshmi-puja.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/ekadashi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/purnima.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/amavasya.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/pradosh.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/sankashti.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027/sankranti.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/2027.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/calendar/index.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/weekly/aries.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/weekly/taurus.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/weekly/gemini.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/weekly/cancer.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/weekly/leo.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/weekly/virgo.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/weekly/libra.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/weekly/scorpio.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/weekly/sagittarius.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/weekly/capricorn.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/weekly/aquarius.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/weekly/pisces.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/weekly/index.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/monthly/aries.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/monthly/taurus.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/monthly/gemini.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/monthly/cancer.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/monthly/leo.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/monthly/virgo.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/monthly/libra.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/monthly/scorpio.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/monthly/sagittarius.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/monthly/capricorn.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/monthly/aquarius.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/monthly/pisces.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/monthly/index.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/rashifal/index.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/ashwini.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/bharani.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/krittika.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/rohini.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/mrigashira.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/ardra.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/punarvasu.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/pushya.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/ashlesha.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/magha.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/purva-phalguni.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/uttara-phalguni.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/hasta.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/chitra.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/swati.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/vishakha.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/anuradha.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/jyeshtha.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/moola.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/purva-ashadha.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/uttara-ashadha.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/shravana.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/dhanishta.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/shatabhisha.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/purva-bhadrapada.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/uttara-bhadrapada.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/revati.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/nakshatra/index.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/1-pratipada.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/2-dwitiya.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/3-tritiya.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/4-chaturthi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/5-panchami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/6-shashthi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/7-saptami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/8-ashtami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/9-navami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/10-dashami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/11-ekadashi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/12-dwadashi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/13-trayodashi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/14-chaturdashi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/15-purnima.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/16-pratipada.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/17-dwitiya.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/18-tritiya.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/19-chaturthi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/20-panchami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/21-shashthi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/22-saptami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/23-ashtami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/24-navami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/25-dashami.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/26-ekadashi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/27-dwadashi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/28-trayodashi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/29-chaturdashi.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/30-amavasya.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/tithi/index.html</loc></url>
-  <url><loc>https://kundlived.pages.dev/guides/index.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://kundlived.pages.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/"/></url>
+  <url><loc>https://kundlived.pages.dev/guides/how-to-read-your-chart</loc></url>
+  <url><loc>https://kundlived.pages.dev/guides/what-is-sade-sati</loc></url>
+  <url><loc>https://kundlived.pages.dev/guides/why-numbers-differ</loc></url>
+  <url><loc>https://kundlived.pages.dev/guides/accuracy</loc></url>
+  <url><loc>https://kundlived.pages.dev/guides/corrections</loc></url>
+  <url><loc>https://kundlived.pages.dev/guides/what-is-shadbala</loc></url>
+  <url><loc>https://kundlived.pages.dev/guides/reading-north-indian-chart</loc></url>
+  <url><loc>https://kundlived.pages.dev/guides/ayanamsa-why-lahiri</loc></url>
+  <url><loc>https://kundlived.pages.dev/guides/nakshatra-basics</loc></url>
+  <url><loc>https://kundlived.pages.dev/guides/vimshottari-dasha-basics</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/delhi</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/mumbai</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/chennai</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/kolkata</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/bengaluru</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/hyderabad</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/ahmedabad</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/pune</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/surat</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/jaipur</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/lucknow</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/kanpur</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/nagpur</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/indore</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/patna</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/vadodara</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/bhopal</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/coimbatore</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/ludhiana</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/agra</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/nashik</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/faridabad</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/meerut</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/rajkot</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/varanasi</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/hisar</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchanga/</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/maha-shivaratri</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/holika-dahan</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/holi-dhulandi</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/ram-navami</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/hanuman-jayanti</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/guru-purnima</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/nag-panchami</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/raksha-bandhan</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/krishna-janmashtami</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/ganesh-chaturthi</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/sharad-navratri-begins</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/dussehra-vijayadashami</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/karva-chauth</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/dhanteras</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/diwali-lakshmi-puja</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/ekadashi</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/purnima</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/amavasya</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/pradosh</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/sankashti</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026/sankranti</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2026</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/maha-shivaratri</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/holika-dahan</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/holi-dhulandi</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/chaitra-navratri-begins-ugadi-gudi-padwa</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/ram-navami</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/hanuman-jayanti</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/guru-purnima</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/nag-panchami</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/raksha-bandhan</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/krishna-janmashtami</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/ganesh-chaturthi</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/dussehra-vijayadashami</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/karva-chauth</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/dhanteras</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/diwali-lakshmi-puja</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/ekadashi</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/purnima</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/amavasya</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/pradosh</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/sankashti</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027/sankranti</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/2027</loc></url>
+  <url><loc>https://kundlived.pages.dev/calendar/</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/weekly/aries</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/weekly/taurus</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/weekly/gemini</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/weekly/cancer</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/weekly/leo</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/weekly/virgo</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/weekly/libra</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/weekly/scorpio</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/weekly/sagittarius</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/weekly/capricorn</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/weekly/aquarius</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/weekly/pisces</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/weekly/</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/monthly/aries</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/monthly/taurus</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/monthly/gemini</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/monthly/cancer</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/monthly/leo</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/monthly/virgo</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/monthly/libra</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/monthly/scorpio</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/monthly/sagittarius</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/monthly/capricorn</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/monthly/aquarius</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/monthly/pisces</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/monthly/</loc></url>
+  <url><loc>https://kundlived.pages.dev/rashifal/</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/ashwini</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/bharani</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/krittika</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/rohini</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/mrigashira</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/ardra</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/punarvasu</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/pushya</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/ashlesha</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/magha</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/purva-phalguni</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/uttara-phalguni</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/hasta</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/chitra</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/swati</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/vishakha</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/anuradha</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/jyeshtha</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/moola</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/purva-ashadha</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/uttara-ashadha</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/shravana</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/dhanishta</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/shatabhisha</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/purva-bhadrapada</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/uttara-bhadrapada</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/revati</loc></url>
+  <url><loc>https://kundlived.pages.dev/nakshatra/</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/1-pratipada</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/2-dwitiya</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/3-tritiya</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/4-chaturthi</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/5-panchami</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/6-shashthi</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/7-saptami</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/8-ashtami</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/9-navami</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/10-dashami</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/11-ekadashi</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/12-dwadashi</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/13-trayodashi</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/14-chaturdashi</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/15-purnima</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/16-pratipada</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/17-dwitiya</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/18-tritiya</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/19-chaturthi</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/20-panchami</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/21-shashthi</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/22-saptami</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/23-ashtami</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/24-navami</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/25-dashami</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/26-ekadashi</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/27-dwadashi</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/28-trayodashi</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/29-chaturdashi</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/30-amavasya</loc></url>
+  <url><loc>https://kundlived.pages.dev/tithi/</loc></url>
+  <url><loc>https://kundlived.pages.dev/guides/</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchang</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/panchang"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/panchang"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/panchang"/></url>
+  <url><loc>https://kundlived.pages.dev/hi/panchang</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/panchang"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/panchang"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/panchang"/></url>
+  <url><loc>https://kundlived.pages.dev/compatibility</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/compatibility"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/compatibility"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/compatibility"/></url>
+  <url><loc>https://kundlived.pages.dev/hi/compatibility</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/compatibility"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/compatibility"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/compatibility"/></url>
+  <url><loc>https://kundlived.pages.dev/astrocartography</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/astrocartography"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/astrocartography"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/astrocartography"/></url>
+  <url><loc>https://kundlived.pages.dev/hi/astrocartography</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/astrocartography"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/astrocartography"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/astrocartography"/></url>
+  <url><loc>https://kundlived.pages.dev/method</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/method"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/method"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/method"/></url>
+  <url><loc>https://kundlived.pages.dev/hi/method</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/method"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/method"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/method"/></url>
+  <url><loc>https://kundlived.pages.dev/hast-rekha</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/hast-rekha"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/hast-rekha"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/hast-rekha"/></url>
+  <url><loc>https://kundlived.pages.dev/hi/hast-rekha</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/hast-rekha"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/hast-rekha"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/hast-rekha"/></url>
+  <url><loc>https://kundlived.pages.dev/hi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/"/></url>
+  <url><loc>https://kundlived.pages.dev/ayanamsa-comparison</loc></url>
+  <url><loc>https://kundlived.pages.dev/sandhi-calculator</loc></url>
+  <url><loc>https://kundlived.pages.dev/vargottama-checker</loc></url>
+  <url><loc>https://kundlived.pages.dev/sade-sati-2026-2027</loc></url>
+  <url><loc>https://kundlived.pages.dev/panchang-2026-2027</loc></url>
+  <url><loc>https://kundlived.pages.dev/rahu-kaal-today</loc></url>
+  <url><loc>https://kundlived.pages.dev/yogas/gajakesari-yoga</loc></url>
+  <url><loc>https://kundlived.pages.dev/yogas/kemadruma-bhanga</loc></url>
+  <url><loc>https://kundlived.pages.dev/yogas/budhaditya-yoga</loc></url>
+  <url><loc>https://kundlived.pages.dev/yogas/pancha-mahapurusha</loc></url>
+  <url><loc>https://kundlived.pages.dev/yogas/</loc></url>
+  <url><loc>https://kundlived.pages.dev/kundli-matching</loc></url>
+  <url><loc>https://kundlived.pages.dev/free-kundli</loc></url>
 </urlset>

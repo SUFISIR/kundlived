@@ -14,7 +14,9 @@ name: generate-pages
 
 on:
   schedule:
-    - cron: "30 0 * * 1" # Mondays 00:30 UTC
+    # Daily (SEO foundation round): the Rahu Kaal Today page and the
+    # rolling API window are date-anchored, so regeneration is daily.
+    - cron: "30 0 * * *" # daily 00:30 UTC
   workflow_dispatch:
 
 permissions:
@@ -38,13 +40,23 @@ jobs:
         run: node tests/verify-phaseC.mjs
 
       - name: Commit regenerated output
+        id: commit
         run: |
           git config user.name "kundlived-bot"
           git config user.email "actions@github.com"
           git add -A site
           if git diff --cached --quiet; then
             echo "No changes to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "Phase C weekly regeneration ($(date -u +%F))"
+            git commit -m "Daily regeneration ($(date -u +%F))"
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+
+      # IndexNow (Bing/DuckDuckGo/Yandex family — Google does not
+      # participate): ping the URLs this regeneration changed.
+      - name: Submit changed URLs to IndexNow
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        run: node tools/gen-pages/indexnow.mjs --from-git HEAD~1..HEAD

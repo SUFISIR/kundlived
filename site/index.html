@@ -63,8 +63,13 @@
     ]
   }
   </script>
-  <link rel="preload" href="lib/swisseph/wasm/swisseph.wasm" as="fetch" type="application/wasm" crossorigin>
-  <link rel="preload" href="lib/swisseph/wasm/swisseph.data" as="fetch" crossorigin>
+  <!-- SEO foundation: the Swiss Ephemeris WASM/data are NOT preloaded.
+       The ephemeris worker starts lazily after first paint (or on
+       first interaction), so the page's text, headings and form render
+       immediately and LCP is not taxed by ~2.5 MB of engine payload. -->
+  <link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/">
+  <link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/">
+  <link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,15 +141,15 @@
           </div>
           <div class="tools-group">
             <h3 data-i18n="grpLibrary">Library / Guides</h3>
-            <a href="guides/how-to-read-your-chart.html" data-i18n="menuGuideRead">How to read your chart</a>
-            <a href="guides/what-is-sade-sati.html" data-i18n="menuGuideSade">What is Sade Sati?</a>
-            <a href="guides/why-numbers-differ.html" data-i18n="menuGuideDiffer">Why numbers differ</a>
+            <a href="guides/how-to-read-your-chart" data-i18n="menuGuideRead">How to read your chart</a>
+            <a href="guides/what-is-sade-sati" data-i18n="menuGuideSade">What is Sade Sati?</a>
+            <a href="guides/why-numbers-differ" data-i18n="menuGuideDiffer">Why numbers differ</a>
             <a href="#method" data-goto="method:palmGuide" data-i18n="menuPalm">Palmistry self-reading guide</a>
           </div>
           <div class="tools-group">
             <h3 data-i18n="grpMethod">Method</h3>
-            <a href="guides/accuracy.html" data-i18n="menuAccuracy">Accuracy — how we verify</a>
-            <a href="guides/corrections.html" data-i18n="menuCorrections">Corrections log</a>
+            <a href="guides/accuracy" data-i18n="menuAccuracy">Accuracy — how we verify</a>
+            <a href="guides/corrections" data-i18n="menuCorrections">Corrections log</a>
             <a href="#method" data-goto="method:sec-benchmark" data-i18n="menuBenchmark">Benchmark results</a>
             <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener" data-i18n="menuReport">Report a wrong number</a>
           </div>
@@ -1452,9 +1457,9 @@
 
         <div class="acc-item" id="sec-benchmark" data-category="accuracy" data-keywords="benchmark 103 golden charts edge cases tromso polar eclipse dst kathmandu leap 1850 pyjhora corpus results table pass defect seconds skyfield de440 ladder">
           <h3 class="acc-head"><button type="button" class="acc-trigger" aria-expanded="false">
-            <span class="acc-badge" data-i18n="accPillAcc">Accuracy &amp; Benchmarks</span> <span class="acc-badge pass">34/34 Pass</span>
+            <span class="acc-badge" data-i18n="accPillAcc">Accuracy &amp; Benchmarks</span> <span class="acc-badge pass">103/103 Pass</span>
             <span class="acc-title" data-i18n="accBenchT">Pre-launch benchmark</span>
-            <span class="acc-sum" data-i18n="accBenchS">34 edge-case charts locked against PyJHora — midnight, polar, eclipse, DST and LMT births.</span>
+            <span class="acc-sum" data-i18n="accBenchS">103 edge-case charts locked against PyJHora — midnight, polar, eclipse, DST and LMT births.</span>
             <span class="acc-chevron" aria-hidden="true">▾</span>
           </button></h3>
           <div class="acc-body"><div class="acc-body-inner">
@@ -1509,16 +1514,16 @@
           <h2 data-i18n="guidesTitle">Guides — learn the language of your chart</h2>
           <p class="note-text">Short, honest introductions. The glossary and the reading lesson use only the terms this site itself shows you; the palmistry and numerology guides are traditional knowledge sections, clearly separated from the calculated chart.</p>
           <ul class="guide-links">
-            <li><a href="guides/how-to-read-your-chart.html" data-i18n="guideLink1">Guide: How to read your chart in 5 steps</a></li>
-            <li><a href="guides/what-is-sade-sati.html" data-i18n="guideLink2">Guide: What is Sade Sati?</a></li>
-            <li><a href="guides/why-numbers-differ.html" data-i18n="guideLink3">Guide: Why do other sites show different numbers?</a></li>
-            <li><a href="guides/accuracy.html" data-i18n="guideLink4">Accuracy: how every number is verified</a></li>
-            <li><a href="guides/corrections.html" data-i18n="guideLink5">Corrections log: every fix, in public</a></li>
-            <li><a href="guides/what-is-shadbala.html" data-i18n="guideLink6">Guide: What is Shadbala?</a></li>
-            <li><a href="guides/reading-north-indian-chart.html" data-i18n="guideLink7">Guide: Reading a North Indian chart</a></li>
-            <li><a href="guides/ayanamsa-why-lahiri.html" data-i18n="guideLink8">Guide: Ayanamsa — why Lahiri?</a></li>
-            <li><a href="guides/nakshatra-basics.html" data-i18n="guideLink9">Guide: Nakshatra basics</a></li>
-            <li><a href="guides/vimshottari-dasha-basics.html" data-i18n="guideLink10">Guide: Vimshottari dasha basics</a></li>
+            <li><a href="guides/how-to-read-your-chart" data-i18n="guideLink1">Guide: How to read your chart in 5 steps</a></li>
+            <li><a href="guides/what-is-sade-sati" data-i18n="guideLink2">Guide: What is Sade Sati?</a></li>
+            <li><a href="guides/why-numbers-differ" data-i18n="guideLink3">Guide: Why do other sites show different numbers?</a></li>
+            <li><a href="guides/accuracy" data-i18n="guideLink4">Accuracy: how every number is verified</a></li>
+            <li><a href="guides/corrections" data-i18n="guideLink5">Corrections log: every fix, in public</a></li>
+            <li><a href="guides/what-is-shadbala" data-i18n="guideLink6">Guide: What is Shadbala?</a></li>
+            <li><a href="guides/reading-north-indian-chart" data-i18n="guideLink7">Guide: Reading a North Indian chart</a></li>
+            <li><a href="guides/ayanamsa-why-lahiri" data-i18n="guideLink8">Guide: Ayanamsa — why Lahiri?</a></li>
+            <li><a href="guides/nakshatra-basics" data-i18n="guideLink9">Guide: Nakshatra basics</a></li>
+            <li><a href="guides/vimshottari-dasha-basics" data-i18n="guideLink10">Guide: Vimshottari dasha basics</a></li>
           </ul>
 
           <div class="panel" id="namesPanel">
@@ -1640,7 +1645,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>For study and guidance only. KundliVed is open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, GPL-3.0) — <a href="#sec-licences" id="footerSourceLink">Licences &amp; Source</a> · <a href="guides/accuracy.html">Accuracy</a> · <a href="guides/corrections.html">Corrections log</a> · <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report a wrong number</a></span>
+      <span>For study and guidance only. KundliVed is open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, GPL-3.0) — <a href="#sec-licences" id="footerSourceLink">Licences &amp; Source</a> · <a href="guides/accuracy">Accuracy</a> · <a href="guides/corrections">Corrections log</a> · <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report a wrong number</a></span>
       <span>KundliVed · Free, transparent Vedic astrology — every number on this site can be audited.</span>
     </div>
   </footer>

@@ -5,7 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Corrections Log — Every Fix, In Public — KundliVed</title>
   <meta name="description" content="KundliVed's public corrections log: every confirmed calculation error, with before/after values, the cause, and the automated test that now guards against it. Report a wrong number and it lands here.">
-  <link rel="canonical" href="https://kundlived.pages.dev/guides/corrections.html">
+  <link rel="canonical" href="https://kundlived.pages.dev/guides/corrections">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KundliVed">
+  <meta property="og:title" content="Corrections Log — Every Fix, In Public — KundliVed">
+  <meta property="og:description" content="KundliVed's public corrections log: every confirmed calculation error, with before/after values, the cause, and the automated test that now guards against it. Report a wrong number and it lands here.">
+  <meta property="og:url" content="https://kundlived.pages.dev/guides/corrections">
+  <meta property="og:image" content="https://kundlived.pages.dev/images/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Corrections Log — Every Fix, In Public — KundliVed">
+  <meta name="twitter:description" content="KundliVed's public corrections log: every confirmed calculation error, with before/after values, the cause, and the automated test that now guards against it. Report a wrong number and it lands here.">
+  <meta name="twitter:image" content="https://kundlived.pages.dev/images/og-card.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Corrections Log — Every Fix, In Public","description":"KundliVed's public corrections log: every confirmed calculation error, with before/after values, the cause, and the automated test that now guards against it. Report a wrong number and it lands here.","url":"https://kundlived.pages.dev/guides/corrections","author":{"@type":"Organization","name":"KundliVed"},"publisher":{"@type":"Organization","name":"KundliVed"}}</script>
   <link rel="icon" href="../icons/icon-192.png" type="image/png">
   <style>
     :root { --bg:#FBF5E6; --surface:#FFFDF6; --ink:#2A1B16; --muted:#6B5848; --accent:#B3261E; --gold:#C8921B; --border:#E3D5B8; }
@@ -35,8 +46,8 @@
 <body>
   <div class="wrap">
     <header class="site">
-      <a class="logo" href="../index.html">Kundli<b>Ved</b></a>
-      <nav><a href="../index.html#top">Open the calculator →</a></nav>
+      <a class="logo" href="/">Kundli<b>Ved</b></a>
+      <nav><a href="/#top">Open the calculator →</a></nav>
     </header>
 
     <p class="kicker">Corrections Log</p>
@@ -83,19 +94,38 @@
       </dl>
     </div>
 
+    <div class="fix">
+      <h2>5 · Solapur's longitude was a degree out (a typing slip in our place list)</h2>
+      <dl>
+        <dt>Found</dt><dd>7 Dec 2026 — the Phase E gazetteer comparison flagged a 1.004° disagreement with GeoNames; the site owner confirmed the correction</dd>
+        <dt>Before</dt><dd>Solapur, Maharashtra was listed at longitude <strong>74.9064° E</strong> — one degree too far west (a digit slip, 74 for 75). Charts for Solapur were computed for a point ~111 km west of the city: sunrise/sunset and Rahu Kaal off by ~4 minutes, and the Lagna shifted accordingly.</dd>
+        <dt>After</dt><dd>Longitude corrected to <strong>75.9064° E</strong> (GeoNames lists the city centre at 75.9104° E; the remaining 0.004° is a city-centre definition difference). Latitude 17.6599° N is unchanged — it sits within the normal centre-definition spread of the GeoNames record (17.6715° N).</dd>
+        <dt>Guard</dt><dd>The curated-vs-GeoNames comparison (<code>tools/gen-gazetteer/curated-diff.txt</code>) now records Solapur as resolved, and the Phase E suite's curated-95 integrity checks pin the place list the gazetteer is compared against.</dd>
+      </dl>
+    </div>
+
     <div class="card">
       <h2 style="margin-top:0">What counts as a correction</h2>
-      <p>Calculation errors and wrong printed values — things a user could act on. Purely visual fixes (like the place-dropdown contrast repair of 6 Dec 2026) are in the repository's commit history but are not listed here; this log stays about numbers. Method and programme: <a href="accuracy.html">How every number is verified</a>.</p>
+      <p>Calculation errors and wrong printed values — things a user could act on. Purely visual fixes (like the place-dropdown contrast repair of 6 Dec 2026) are in the repository's commit history but are not listed here; this log stays about numbers. Method and programme: <a href="accuracy">How every number is verified</a>.</p>
       <a class="cta" href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report a wrong number →</a>
     </div>
 
     <h2 lang="hi">हिंदी में सारांश</h2>
-    <p lang="hi">इस सूची में KundliVed की हर पुष्ट गणना-त्रुटि प्रकाशित होती है — पहले क्या था, अब क्या है, कारण क्या था, और कौन-सी स्वचालित जाँच अब उसकी रखवाली करती है। अब तक चार सुधार दर्ज हैं: जन्म-सेकंड का छूटना (लग्न में ~0.25° तक की त्रुटि), True Chitra पर गलत चेतावनी, मैन्युअल समय-क्षेत्र की अनदेखी, और धीमी cross-check प्रतिक्रिया का पुराने चार्ट पर लिख जाना। कोई संख्या गलत लगे तो ऊपर के लिंक से रिपोर्ट करें।</p>
+    <p lang="hi">इस सूची में KundliVed की हर पुष्ट गणना-त्रुटि प्रकाशित होती है — पहले क्या था, अब क्या है, कारण क्या था, और कौन-सी स्वचालित जाँच अब उसकी रखवाली करती है। अब तक पाँच सुधार दर्ज हैं: जन्म-सेकंड का छूटना (लग्न में ~0.25° तक की त्रुटि), True Chitra पर गलत चेतावनी, मैन्युअल समय-क्षेत्र की अनदेखी, धीमी cross-check प्रतिक्रिया का पुराने चार्ट पर लिख जाना, और सोलापुर का देशांतर एक डिग्री ग़लत होना (74.9064° के स्थान पर 75.9064°)। कोई संख्या गलत लगे तो ऊपर के लिंक से रिपोर्ट करें।</p>
 
     <footer>
-      <p>More guides: <a href="how-to-read-your-chart.html">How to read your chart in 5 steps</a> · <a href="what-is-sade-sati.html">What is Sade Sati?</a> · <a href="why-numbers-differ.html">Why do other sites show different numbers?</a> · <a href="accuracy.html">Accuracy — how we verify</a></p>
+      <p>More guides: <a href="how-to-read-your-chart">How to read your chart in 5 steps</a> · <a href="what-is-sade-sati">What is Sade Sati?</a> · <a href="why-numbers-differ">Why do other sites show different numbers?</a> · <a href="accuracy">Accuracy — how we verify</a></p>
       <p>KundliVed is open source under AGPL-3.0 — every fix above is also a commit in the public repository.</p>
     </footer>
+    <section class="related-guides">
+      <h2>Related Tools &amp; Guides</h2>
+      <ul>
+        <li><a href="/">Free Kundli Calculator</a> — your full birth chart, computed in your browser; nothing stored.</li>
+        <li><a href="/panchang">Daily Panchanga &amp; Muhurta</a> — today's tithi, Rahu Kaal and muhurta windows for your city.</li>
+        <li><a href="/method">Method &amp; the 103-Chart Benchmark</a> — how every number is calculated and verified.</li>
+        <li><a href="/guides/accuracy">Accuracy — how we verify</a> — the benchmark, the oracle ladder and the known limitations.</li>
+      </ul>
+    </section>
   </div>
 </body>
 </html>

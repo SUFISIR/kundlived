@@ -27,6 +27,7 @@ function check(name, ok, detail = "") {
   if (ok) pass++;
   else { fail++; failures.push(`${name}${detail ? " — " + detail : ""}`); }
 }
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const read = (rel) => fs.readFileSync(path.join(SITE_DIR, rel), "utf8");
 const exists = (rel) => fs.existsSync(path.join(SITE_DIR, rel));
 
@@ -62,7 +63,7 @@ for (const slug of ["delhi", "chennai", "hisar"]) {
   const city = GEN_CITIES.find((c) => c.slug === "delhi");
   const [y, m, d] = GEN.split("-").map(Number);
   const live = computeDay(engine, city, y, m, d);
-  const html = read("panchanga/delhi.html");
+  const html = read("panchanga/delhi/index.html");
   check("delhi page shows live tithi", html.includes(esc(live.tithi)));
   check("delhi page shows live rahu kaal", html.includes(esc(live.rahuKaal)));
   check("delhi page shows live sunrise", html.includes(esc(live.sunrise)));
@@ -81,10 +82,10 @@ for (const year of [2026, 2027]) {
   const ics = read(`calendar/festivals-${year}.ics`);
   check(`festivals-${year}.ics has one VEVENT per entry`,
     (ics.match(/BEGIN:VEVENT/g) || []).length === live.entries.length);
-  const hub = read(`calendar/${year}.html`);
+  const hub = read(`calendar/${year}/index.html`);
   check(`${year} hub lists every entry date`, live.entries.every((e) => hub.includes(e.dateISO)));
   const named = live.entries.find((e) => e.kind === "festival");
-  const pageFile = `calendar/${year}/${slugify(named.name)}.html`;
+  const pageFile = `calendar/${year}/${slugify(named.name)}/index.html`;
   check(`named festival page exists (${named.name})`, exists(pageFile));
   if (exists(pageFile)) {
     check("named festival page shows the live date + rule",
@@ -98,9 +99,9 @@ for (const year of [2026, 2027]) {
   for (const kind of ["weekly", "monthly"]) {
     const live = computeRashifal(engine, kind, { y, m, d });
     for (const row of [live.rows[0], live.rows[5]]) {
-      const html = read(`rashifal/${kind}/${slugify(row.sign)}.html`);
+      const html = read(`rashifal/${kind}/${slugify(row.sign)}/index.html`);
       check(`${kind} ${row.sign} page carries the live period + text`,
-        html.includes(live.startISO) && html.includes(esc(row.text.slice(0, 60))),
+        html.includes(naturalPeriod(live.startISO, live.endISO, kind)) && html.includes(esc(row.text.slice(0, 60))),
         row.sign);
       check(`${kind} ${row.sign} page prints its transit facts`,
         row.facts.slow.every((f) => html.includes(esc(f.planet)) && html.includes(esc(f.signName))));
@@ -111,11 +112,11 @@ for (const year of [2026, 2027]) {
 /* ---- 5. Nakshatra / tithi reference pages ------------------------- */
 {
   const info = nakshatraInfo(7); // Pushya
-  const html = read(`nakshatra/${slugify(info.name)}.html`);
+  const html = read(`nakshatra/${slugify(info.name)}/index.html`);
   check("pushya page shows engine lord + syllables",
     html.includes(esc(info.lord)) && info.padas.every((p) => html.includes(esc(p.syllable))));
   const t = tithiInfo(11); // Ekadashi
-  const thtml = read(`tithi/11-${slugify(t.name)}.html`);
+  const thtml = read(`tithi/11-${slugify(t.name)}/index.html`);
   check("ekadashi tithi page shows paksha + karanas",
     thtml.includes(esc(t.paksha)) && t.karanas.every((k) => thtml.includes(esc(k))));
 }
@@ -125,10 +126,21 @@ function urlToFile(u) {
   const p = decodeURIComponent(u.replace("https://kundlived.pages.dev", ""));
   if (p === "/" || p === "") return "index.html";
   if (p.endsWith("/")) return p.slice(1) + "index.html";
-  return p.slice(1);
+  const base = p.slice(1);
+  if (exists(base + "/index.html")) return base + "/index.html";
+  if (exists(base + ".html")) return base + ".html";
+  return base;
+}
+function naturalPeriod(startISO, endISO, kind) {
+  const [sy, sm, sd] = startISO.split("-").map(Number);
+  const [ey, em, ed] = endISO.split("-").map(Number);
+  if (kind === "monthly") return `${MONTHS[sm - 1]} ${sy}`;
+  if (sy === ey && sm === em) return `${sd}–${ed} ${MONTHS[sm - 1]} ${sy}`;
+  if (sy === ey) return `${sd} ${MONTHS[sm - 1]} – ${ed} ${MONTHS[em - 1]} ${sy}`;
+  return `${sd} ${MONTHS[sm - 1]} ${sy} – ${ed} ${MONTHS[em - 1]} ${ey}`;
 }
 for (const sm of ["sitemap.xml", "sitemap-panchanga.xml", "sitemap-calendar.xml",
-  "sitemap-rashifal.xml", "sitemap-learn.xml", "sitemap-app.xml"]) {
+  "sitemap-rashifal.xml", "sitemap-learn.xml", "sitemap-app.xml", "sitemap-seo.xml"]) {
   const xml = read(sm);
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
   check(`${sm} is non-empty`, locs.length > 0, `${locs.length}`);

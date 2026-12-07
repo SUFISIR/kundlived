@@ -127,10 +127,10 @@ check("no longevity-glorifying entries", !BABY_NAMES.some((e) => /immortal|death
 const sitemap = readFileSync(join(HERE, "..", "sitemap.xml"), "utf8");
 for (const slug of ["what-is-shadbala", "reading-north-indian-chart", "ayanamsa-why-lahiri", "nakshatra-basics", "vimshottari-dasha-basics"]) {
   check(`guide ${slug} exists`, existsSync(join(HERE, "..", "guides", slug + ".html")));
-  check(`guide ${slug} in sitemap`, sitemap.includes(`guides/${slug}.html`));
+  check(`guide ${slug} in sitemap`, sitemap.includes(`guides/${slug}<`));
   const html = readFileSync(join(HERE, "..", "guides", slug + ".html"), "utf8");
   check(`guide ${slug} has Hindi summary`, html.includes('lang="hi"'));
-  check(`guide ${slug} canonical set`, html.includes(`https://kundlived.pages.dev/guides/${slug}.html`));
+  check(`guide ${slug} canonical set`, html.includes(`https://kundlived.pages.dev/guides/${slug}`));
 }
 
 console.log(`verify-phaseB: ${pass} passed, ${fail} failed`);

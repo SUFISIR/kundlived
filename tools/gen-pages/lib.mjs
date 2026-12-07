@@ -7,8 +7,9 @@
  * calculator, and verify-phaseC.mjs proves it by sampling.
  */
 import { createKundliEngine, SIGNS, NAKSHATRAS, TITHI_NAMES, VIM_ORDER, karanaOf, navamsaSign, norm360 } from "../../site/js/kundli.js";
-import { dailyPanchanga } from "../../site/js/daily.js";
-import { abhijitMuhurta } from "../../site/js/dailyplus.js";
+import { dailyPanchanga, transitRowsAt, jdForLocalCivil } from "../../site/js/daily.js";
+import { abhijitMuhurta, dayTimings } from "../../site/js/dailyplus.js";
+import { nextEclipses } from "../../site/js/skypack.js";
 import { festivalCalendar } from "../../site/js/festivals.js";
 import { periodRashifal } from "../../site/js/rashifal-period.js";
 import { PADA_SYLLABLES } from "../../site/js/features.js";
@@ -114,6 +115,120 @@ export function tithiInfo(t) { // t = 1..30
     elongStart, elongEnd: elongStart + 12,
     karanas: [karanaOf(elongStart + 0.1), karanaOf(elongStart + 6.1)],
   };
+}
+
+export { dayTimings };
+
+const fmtH = (h) => (h === null || h === undefined || Number.isNaN(h) ? null
+  : `${String(Math.floor(h)).padStart(2, "0")}:${String(Math.round((h - Math.floor(h)) * 60) % 60).padStart(2, "0")}`);
+
+/** The four headline ayanamsas at an instant, read through the same
+ *  Swiss sidereal modes the app's explorer uses. Returns
+ *  [{key, label, value}] in degrees. */
+export function ayanamsaValues(engine, jdUt) {
+  const swe = engine.swe;
+  const wanted = [
+    ["lahiri", "Lahiri (Chitrapaksha)", "SE_SIDM_LAHIRI"],
+    ["kp", "KP (Krishnamurti)", "SE_SIDM_KRISHNAMURTI"],
+    ["raman", "Raman", "SE_SIDM_RAMAN"],
+    ["truechitra", "True Chitra", "SE_SIDM_TRUE_CITRA"],
+  ];
+  const out = [];
+  for (const [key, label, modeName] of wanted) {
+    swe.set_sid_mode(swe[modeName], 0, 0);
+    out.push({ key, label, value: swe.get_ayanamsa_ut(jdUt) });
+  }
+  swe.set_sid_mode(swe.SE_SIDM_LAHIRI, 0, 0);
+  return out;
+}
+
+/** Tropical longitude of a body at a JD (elongation work is
+ *  ayanamsa-independent, so tropical is the right frame). */
+function tropLon(engine, jd, body) {
+  const r = engine.swe.calc_ut(jd, body, engine.swe.SEFLG_SWIEPH);
+  return r ? r[0] : null; // this wrapper returns the xx array directly
+}
+
+/** Start/end (local civil hours, may exceed 24 / be negative) of the
+ *  tithi that prevails at local midnight starting the given date —
+ *  found by bisecting the Moon–Sun elongation with the raw Swiss
+ *  functions, the same data the engine's panchanga is built from. */
+export function tithiWindow(engine, y, m, d, tzOffsetMinutes) {
+  const swe = engine.swe;
+  const jd0 = jdForLocalCivil(engine, y, m, d, 0, tzOffsetMinutes);
+  const elong = (jd) => norm360(tropLon(engine, jd, swe.SE_MOON) - tropLon(engine, jd, swe.SE_SUN));
+  const e0 = elong(jd0);
+  // Continuous elongation near jd0 (the Moon gains 10.7–15.3°/day and
+  // never reverses, so within ±3 days the unwrap is unambiguous).
+  const elongCont = (jd) => {
+    let delta = norm360(elong(jd) - e0);
+    if (delta > 180) delta -= 360;
+    return e0 + delta;
+  };
+  const idx = Math.floor(e0 / 12);
+  const lo = idx * 12, hi = lo + 12;
+  const bisect = (target, a, b) => { // elongCont(a) <= target <= elongCont(b)
+    for (let i = 0; i < 60; i++) {
+      const mid = (a + b) / 2;
+      if (elongCont(mid) < target) a = mid; else b = mid;
+    }
+    return (a + b) / 2;
+  };
+  const startJd = bisect(lo, jd0 - 2.5, jd0);
+  const endJd = bisect(hi, jd0, jd0 + 2.5);
+  const toLocal = (jd) => {
+    const hours = (jd - jd0) * 24;
+    const dayOff = Math.floor(hours / 24);
+    return { time: fmtH(hours - dayOff * 24), dayOffset: dayOff };
+  };
+  const s = toLocal(startJd), e = toLocal(endJd);
+  // Neighbouring edges too, so the caller can select the window of
+  // the tithi that prevails at SUNRISE (the panchanga tithi), which
+  // can be one ahead of / behind the midnight tithi.
+  const prev = toLocal(bisect(lo - 12, jd0 - 3.5, jd0));
+  const next = toLocal(bisect(hi + 12, jd0, jd0 + 3.5));
+  return {
+    tithiNo: idx + 1, start: s.time, startDayOffset: s.dayOffset, end: e.time, endDayOffset: e.dayOffset,
+    prevStart: prev.time, prevStartDayOffset: prev.dayOffset, nextEnd: next.time, nextEndDayOffset: next.dayOffset,
+  };
+}
+
+/** Saturn's sidereal sign runs over a date range, by daily sampling
+ *  at noon UT through the app's own transit computation. Returns
+ *  [{sign, signName, fromISO, toISO}] with day precision. */
+export function saturnRuns(engine, fromISO, toISO) {
+  const runs = [];
+  let cur = null;
+  let iso = fromISO;
+  while (iso <= toISO) {
+    const [y, m, d] = iso.split("-").map(Number);
+    const jd = jdForLocalCivil(engine, y, m, d, 12, 0);
+    const sat = transitRowsAt(engine, jd).find((r) => r.name === "Saturn");
+    if (!cur || cur.sign !== sat.sign) {
+      if (cur) { cur.toISO = iso; runs.push(cur); }
+      cur = { sign: sat.sign, signName: sat.signName, fromISO: iso, toISO: iso };
+    } else cur.toISO = iso;
+    const t = new Date(Date.UTC(y, m - 1, d) + 86400000);
+    iso = `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(t.getUTCDate()).padStart(2, "0")}`;
+  }
+  if (cur) runs.push(cur);
+  return runs;
+}
+
+/** All eclipses (solar + lunar) whose maximum falls inside a year,
+ *  via the app's own skypack search (Swiss eclipse functions). */
+export function eclipsesOfYears(engine, years) {
+  const out = [];
+  for (const year of years) {
+    const jdStart = engine.swe.julday(year, 1, 1, 0);
+    const jdEnd = engine.swe.julday(year + 1, 1, 1, 0);
+    let { solar, lunar } = nextEclipses(engine, jdStart, 8);
+    const conv = (jd) => new Date((jd - 2440587.5) * 86400000).toISOString().slice(0, 10);
+    for (const e of [...solar.map((x) => ({ ...x, kind: "Solar" })), ...lunar.map((x) => ({ ...x, kind: "Lunar" }))]) {
+      if (e.jd >= jdStart && e.jd < jdEnd) out.push({ ...e, dateISO: conv(e.jd) });
+    }
+  }
+  return out.sort((a, b) => a.jd - b.jd);
 }
 
 export const fmtDeg = (deg) => {

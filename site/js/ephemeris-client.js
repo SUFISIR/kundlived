@@ -89,20 +89,35 @@ function wireWorkerMessages() {
   });
 }
 
-const ready = (async () => {
-  const ok = await startWorker();
-  if (ok && worker) {
-    mode = "worker";
-    wireWorkerMessages();
-  } else {
-    mode = "local";
-    if (worker) { try { worker.terminate(); } catch { /* already gone */ } worker = null; }
-    console.info("[kundlived] Web Worker unavailable — computing in-page (identical results).");
-    // Warm the local engine so the first job is not the slow one.
-    localRunner().catch(() => { /* surfaced on the first real call */ });
-  }
-  return mode;
-})();
+/* Lazy start (SEO foundation / CWV): the worker — and with it the
+ * ~2.5 MB Swiss Ephemeris download — does NOT start at module import.
+ * It starts on the first ephem.call(), or when app.js calls
+ * startEphem() after first paint / on first interaction. `ready`
+ * keeps its promise shape: it resolves once the (deferred) boot has
+ * completed, whenever that happens. Behaviour after boot is
+ * byte-for-byte what it was when the boot was eager. */
+let resolveReady;
+const ready = new Promise((res) => { resolveReady = res; });
+let bootPromise = null;
+export function startEphem() {
+  if (bootPromise) return bootPromise;
+  bootPromise = (async () => {
+    const ok = await startWorker();
+    if (ok && worker) {
+      mode = "worker";
+      wireWorkerMessages();
+    } else {
+      mode = "local";
+      if (worker) { try { worker.terminate(); } catch { /* already gone */ } worker = null; }
+      console.info("[kundlived] Web Worker unavailable — computing in-page (identical results).");
+      // Warm the local engine so the first job is not the slow one.
+      localRunner().catch(() => { /* surfaced on the first real call */ });
+    }
+    resolveReady(mode);
+    return mode;
+  })();
+  return bootPromise;
+}
 
 function callViaWorker(type, payload) {
   return new Promise((resolve, reject) => {
@@ -125,7 +140,9 @@ function callViaWorker(type, payload) {
 export const ephem = {
   get mode() { return mode; },
   ready,
+  start: startEphem,
   async call(type, payload) {
+    startEphem();
     await ready;
     if (mode === "worker") {
       try {

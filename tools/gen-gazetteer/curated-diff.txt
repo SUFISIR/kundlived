@@ -2,10 +2,10 @@ Curated places.js vs GeoNames — disagreements only.
 The curated entry always wins at runtime; this file is the record.
 
 NOT IN DATASET: Kurukshetra, Haryana (curated only)
-DIFF: Solapur, Maharashtra: curated 17.6599,74.9064 Asia/Kolkata | GeoNames Sholapur, Maharashtra 17.6715,75.9104 Asia/Kolkata (max delta 1.004 deg)
+RESOLVED 2026-12-07: Solapur, Maharashtra — curated longitude was 74.9064 (a digit slip, 1.004 deg west of GeoNames Sholapur 17.6715,75.9104); owner confirmed the correction and places.js now carries 75.9064. The remaining delta vs GeoNames (lat 0.0116 deg, lon 0.004 deg) is a city-centre definition difference, below the disagreement threshold. See the public Corrections log, entry 5.
 DIFF: Howrah, West Bengal: curated 22.5958,88.2636 Asia/Kolkata | GeoNames Howrah, West Bengal 22.5769,88.3186 Asia/Kolkata (max delta 0.055 deg)
 DIFF: Dubai, UAE: curated 25.2048,55.2708 Asia/Dubai | GeoNames Dubai, United Arab Emirates 25.0772,55.3093 Asia/Dubai (max delta 0.128 deg)
 DIFF: Singapore, Singapore: curated 1.3521,103.8198 Asia/Singapore | GeoNames Singapore, Singapore 1.2897,103.8501 Asia/Singapore (max delta 0.062 deg)
 DIFF: Dhaka, Bangladesh: curated 23.8103,90.4125 Asia/Dhaka | GeoNames Dhaka, Bangladesh 23.7104,90.4074 Asia/Dhaka (max delta 0.100 deg)
 
-95 curated places compared, 5 disagreements.
+95 curated places compared, 4 open disagreements (1 resolved 2026-12-07: Solapur).
