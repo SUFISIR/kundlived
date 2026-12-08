@@ -574,14 +574,67 @@ try {
   // Batch 3: Abhijit row, live remaining-time bars, muhurta scanner.
   log("batch 3: Daily Panchanga shows the Abhijit Muhurta row",
     (await ev(`document.getElementById('dailyPanchangaBlock').textContent`)).includes("Abhijit"));
+  // E-1 harness fix: freeze the page clock for the now-cards check
+  // ONLY. paintNowCards() keys "now" off Date.now() while the pin
+  // below keys the Daily date off its own Date.now() read — in a long
+  // full-sequence run the two reads can straddle IST midnight (pin
+  // lands on one Hisar date, the cards paint on the next), which made
+  // this one check fail in the post-midnight-IST window on pristine
+  // trees too; in isolation it always passed. Freezing Date at
+  // 2026-12-08T04:30:00Z (= 10:00 IST, mid-morning at Hisar, hours
+  // from sunrise/sunset/midnight, so the live segment is unambiguous)
+  // makes both reads agree by construction. The real Date is restored
+  // immediately after the check and the Daily form is re-pinned +
+  // resubmitted on the real clock, so every later section runs in
+  // exactly the state an unfrozen run leaves. No assertion changed.
+  await ev(`(() => {
+    if (window.__kvRealDate) return;
+    const Real = window.Date;
+    const FIXED = Real.UTC(2026, 11, 8, 4, 30, 0);
+    const Frozen = function (...args) {
+      if (!new.target) return new Real(FIXED).toString();
+      return args.length ? new Real(...args) : new Real(FIXED);
+    };
+    Frozen.now = () => FIXED;
+    Frozen.parse = Real.parse;
+    Frozen.UTC = Real.UTC;
+    Frozen.prototype = Real.prototype;
+    window.__kvRealDate = Real;
+    window.Date = Frozen;
+  })()`);
   // Pin the Daily date to the place-local today (Hisar) so the "now"
   // cards are in their live state regardless of the test machine's TZ.
+  // E-1: snapshot the pre-pin form date + panchanga block first — the
+  // hora-rows wait below is ALSO satisfied by the previous bundle's
+  // table, so when the pin actually changes the date, the check must
+  // additionally wait until the panchanga block repaints (proof the
+  // pinned bundle has landed; the now-cards paint in the same
+  // synchronous render). Otherwise the assertions can read the stale
+  // bundle's cards, whose "today" is the boot date, not the pin's.
+  await ev(`window.__kvPrePinDate = document.getElementById('d-date').value; window.__kvPrePinBlock = document.getElementById('dailyPanchangaBlock').innerHTML;`);
   await ev(`(() => { const n = new Date(Date.now() + 330 * 60000); document.getElementById('d-date').value = n.toISOString().slice(0, 10); document.getElementById('dailyForm').requestSubmit(); })()`);
   await waitFor(`document.querySelectorAll('#horaTable tbody tr').length === 24`, 30000, "hora table (place-local today)");
+  if (await ev(`document.getElementById('d-date').value !== window.__kvPrePinDate`)) {
+    await waitFor(`document.getElementById('dailyPanchangaBlock').innerHTML !== window.__kvPrePinBlock`, 30000, "pinned daily bundle painted");
+  }
+  await ev(`delete window.__kvPrePinDate; delete window.__kvPrePinBlock;`);
   log("batch 3: Hora + Choghadiya now-cards carry live remaining-time bars",
     (await ev(`document.querySelectorAll('#dailyHoraNow .nowbar, #dailyChogNow .nowbar').length`)) === 2 &&
     (await ev(`document.getElementById('dailyChogNow').textContent`)).includes("left · ends") &&
     (await ev(`document.querySelector('#dailyHoraNow .nowbar').getAttribute('role')`)) === "progressbar");
+  // E-1 unfreeze: hand the real clock back, then re-pin + resubmit
+  // with the same expression as the frozen pin above (and the same
+  // repaint wait) so the Daily section — incl. the scanner's start
+  // date, read from #d-date — is settled in its real-clock live
+  // state for everything that follows.
+  await ev(`(() => { if (window.__kvRealDate) { window.Date = window.__kvRealDate; delete window.__kvRealDate; } })()`);
+  await ev(`window.__kvPrePinDate = document.getElementById('d-date').value; window.__kvPrePinBlock = document.getElementById('dailyPanchangaBlock').innerHTML;`);
+  await ev(`(() => { const n = new Date(Date.now() + 330 * 60000); document.getElementById('d-date').value = n.toISOString().slice(0, 10); document.getElementById('dailyForm').requestSubmit(); })()`);
+  await waitFor(`document.querySelectorAll('#horaTable tbody tr').length === 24`, 30000, "hora table (real clock restored)");
+  if (await ev(`document.getElementById('d-date').value !== window.__kvPrePinDate`)) {
+    await waitFor(`document.getElementById('dailyPanchangaBlock').innerHTML !== window.__kvPrePinBlock`, 30000, "real-clock daily bundle painted");
+  }
+  await ev(`delete window.__kvPrePinDate; delete window.__kvPrePinBlock;`);
   await ev(`document.getElementById('scanForm').requestSubmit()`);
   await waitFor("document.getElementById('scanBlock').textContent.includes('of 30 days')", 60000, "muhurta scan results");
   log("batch 3: muhurta scanner lists filter windows for the golden Moon (travel preset)",
