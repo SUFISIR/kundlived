@@ -6,10 +6,10 @@
 <title>Today's Panchang — KundliVed Widget</title>
 <meta name="robots" content="noindex, follow">
 <style>
-  :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
-  [data-theme="dark"] { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; }
-  * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui, sans-serif; }
-  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 16px; margin:8px; }
+  :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; --shadow:0 1px 2px rgb(42 27 22 / 0.05), 0 12px 32px -20px rgb(42 27 22 / 0.28); }
+  [data-theme="dark"] { --bg:#0B0A14; --surface:#131122; --ink:#F4F3F8; --muted:#A8A4C4; --accent:#E0594F; --gold:#F5B942; --border:#2A2750; --shadow:0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -20px rgb(0 0 0 / 0.6); }
+  * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); padding:14px 16px; margin:8px; }
   h1 { font-size:1.05rem; margin:0 0 2px; } .sub { color:var(--muted); font-size:.85rem; margin:0 0 10px; }
   table { width:100%; border-collapse:collapse; font-size:.92rem; }
   td { padding:.28rem 0; border-bottom:1px solid var(--border); } td.k { color:var(--muted); width:42%; }

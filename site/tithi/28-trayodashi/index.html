@@ -21,33 +21,44 @@
   <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Trayodashi Tithi — Karanas & Next Dates | KundliVed","description":"Tithi 28, Trayodashi: Krishna Paksha (waning), elongation 324°–336°, karanas Gara and Vanija. Next dates it prevails at Delhi sunrise — by KundliVed.","url":"https://kundlived.pages.dev/tithi/28-trayodashi/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"Tithis","item":"https://kundlived.pages.dev/tithi/"},{"@type":"ListItem","position":3,"name":"Trayodashi (28)","item":"https://kundlived.pages.dev/tithi/28-trayodashi/"}]}]}</script>
   <style>
-  :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+  :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --gold-soft:#FDF6E4; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --radius:10px; --radius-lg:16px; --shadow-card:0 1px 2px rgb(42 27 22 / 0.05), 0 12px 32px -20px rgb(42 27 22 / 0.28); color-scheme:light; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0B0A14; --surface:#131122; --surface-2:#1B1830; --ink:#F4F3F8; --muted:#A8A4C4; --accent:#E0594F; --accent-hover:#EC766D; --on-accent:#1B1830; --gold:#F5B942; --gold-soft:#2A2118; --border:#2A2750; --focus:#F5B942; --kicker:#E3B04B; --shadow-card:0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -20px rgb(0 0 0 / 0.6); color-scheme:dark; } }
+  @media print { :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --gold-soft:#FDF6E4; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --shadow-card:none; } }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; line-height:1.65; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
   .wrap { max-width:46rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
   header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
-  .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+  .logo { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
   .logo b { color:var(--accent); }
+  .logo:hover { color:var(--ink); }
   nav.crumbs { font-size:.92rem; color:var(--muted); margin-bottom:1rem; }
   nav.crumbs a { color:var(--accent); font-weight:600; text-decoration:none; }
-  h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.05rem; line-height:1.2; margin:.2rem 0 .6rem; }
-  h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.4rem; margin:1.8rem 0 .4rem; }
-  .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+  h1 { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:2.05rem; font-weight:600; line-height:1.2; margin:.2rem 0 .6rem; }
+  h2 { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:1.4rem; font-weight:600; margin:1.8rem 0 .4rem; }
+  h3 { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:1.25rem; font-weight:600; }
+  .kicker { color:var(--kicker); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.78rem; }
   .muted { color:var(--muted); }
-  .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1rem 1.2rem; margin:1.4rem 0; }
-  .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
-  .wa { display:inline-block; border:1px solid var(--accent); color:var(--accent); padding:.55rem 1.1rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
-  table.data { width:100%; border-collapse:collapse; margin:.8rem 0; font-size:.95rem; }
+  a { text-underline-offset:3px; }
+  a:hover { color:var(--accent-hover); }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-card); padding:1rem 1.25rem; margin:1.4rem 0; }
+  .cta { display:inline-block; background:var(--accent); color:var(--on-accent); padding:10px 18px; border:1px solid var(--accent); border-radius:var(--radius); font-weight:700; text-decoration:none; margin-top:.6rem; transition:background-color .15s ease, border-color .15s ease; }
+  .cta:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--on-accent); }
+  .wa { display:inline-block; border:1px solid var(--accent); color:var(--accent); padding:10px 18px; border-radius:var(--radius); font-weight:700; text-decoration:none; margin-top:.6rem; transition:background-color .15s ease; }
+  .wa:hover { background:var(--surface-2); }
+  table.data { width:100%; border-collapse:collapse; margin:.8rem 0; font-size:.95rem; font-variant-numeric:tabular-nums; }
   table.data th, table.data td { text-align:left; padding:.38rem .5rem; border-bottom:1px solid var(--border); }
-  table.data th { color:var(--muted); font-weight:600; }
+  table.data th { background:var(--surface-2); color:var(--ink); font-weight:600; }
   .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:.7rem; margin:1rem 0; }
-  .fact { background:var(--surface); border:1px solid var(--border); border-radius:.6rem; padding:.6rem .8rem; }
+  .fact { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:.6rem .8rem; }
   .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
   .fact .v { font-weight:700; font-size:1.05rem; }
+  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
+  input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
   ul.tight { margin:.4rem 0; padding-left:1.2rem; }
   footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
   footer a, .card a { color:var(--accent); }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>

@@ -1981,10 +1981,10 @@ seoPage("hi/index.html", {
 <title>Today's Panchang — KundliVed Widget</title>
 <meta name="robots" content="noindex, follow">
 <style>
-  :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
-  [data-theme="dark"] { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; }
-  * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui, sans-serif; }
-  .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:14px 16px; margin:8px; }
+  :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; --shadow:0 1px 2px rgb(42 27 22 / 0.05), 0 12px 32px -20px rgb(42 27 22 / 0.28); }
+  [data-theme="dark"] { --bg:#0B0A14; --surface:#131122; --ink:#F4F3F8; --muted:#A8A4C4; --accent:#E0594F; --gold:#F5B942; --border:#2A2750; --shadow:0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -20px rgb(0 0 0 / 0.6); }
+  * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); padding:14px 16px; margin:8px; }
   h1 { font-size:1.05rem; margin:0 0 2px; } .sub { color:var(--muted); font-size:.85rem; margin:0 0 10px; }
   table { width:100%; border-collapse:collapse; font-size:.92rem; }
   td { padding:.28rem 0; border-bottom:1px solid var(--border); } td.k { color:var(--muted); width:42%; }
@@ -2415,18 +2415,24 @@ seoPage("hi/index.html", {
       { "@type": "ListItem", position: 2, name: pair, item: url } ] },
   ] })}</script>
   <style>
-    :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
-    @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter, system-ui, sans-serif; line-height:1.65; }
+    :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --shadow:0 1px 2px rgb(42 27 22 / 0.05), 0 12px 32px -20px rgb(42 27 22 / 0.28); color-scheme:light; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#0B0A14; --surface:#131122; --surface-2:#1B1830; --ink:#F4F3F8; --muted:#A8A4C4; --accent:#E0594F; --accent-hover:#EC766D; --on-accent:#1B1830; --gold:#F5B942; --border:#2A2750; --focus:#F5B942; --kicker:#E3B04B; --shadow:0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -20px rgb(0 0 0 / 0.6); color-scheme:dark; } }
+    @media print { :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --shadow:none; } }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
     .wrap { max-width:40rem; margin:0 auto; padding:2rem 1.1rem 3rem; text-align:center; }
-    .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+    .logo { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
     .logo b { color:var(--accent); }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:2rem 1.4rem; margin-top:1.6rem; }
-    h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.2rem; margin:.2rem 0 .6rem; }
-    .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
-    .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.75rem 1.4rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:1rem; }
-    .wa { display:inline-block; border:1px solid var(--accent); color:var(--accent); padding:.55rem 1.1rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
-    a { color:var(--accent); } .muted { color:var(--muted); }
+    .logo:hover { color:var(--ink); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; box-shadow:var(--shadow); padding:2rem 1.4rem; margin-top:1.6rem; }
+    h1 { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:2.2rem; font-weight:600; margin:.2rem 0 .6rem; }
+    .kicker { color:var(--kicker); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.78rem; }
+    .cta { display:inline-block; background:var(--accent); color:var(--on-accent); padding:10px 18px; border:1px solid var(--accent); border-radius:10px; font-weight:700; text-decoration:none; margin-top:1rem; transition:background-color .15s ease, border-color .15s ease; }
+    .cta:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--on-accent); }
+    .wa { display:inline-block; border:1px solid var(--accent); color:var(--accent); padding:10px 18px; border-radius:10px; font-weight:700; text-decoration:none; margin-top:.6rem; transition:background-color .15s ease; }
+    .wa:hover { background:var(--surface-2); }
+    a { color:var(--accent); text-underline-offset:3px; } a:hover { color:var(--accent-hover); } .muted { color:var(--muted); }
+    :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+    @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
   </style>
 </head>
 <body>
