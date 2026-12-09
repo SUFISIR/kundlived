@@ -26,7 +26,7 @@ import {
   MUHURTA_CITIES, MUHURTA_PRESETS, computeMuhurta,
 } from "./lib.mjs";
 import { NAKSHATRAS_HI, TITHI_BY_LANG, YOGA_BY_LANG, KARANA_BY_LANG, VARA_BY_LANG, MONTHS_BY_LANG } from "../../site/js/i18n.js";
-import { pageShell, esc, fmtDateLong, isoOf, addDays, SITE, MONTHS_LONG } from "./template.mjs";
+import { pageShell, GA_SNIPPET, esc, fmtDateLong, isoOf, addDays, SITE, MONTHS_LONG } from "./template.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const SITE_DIR = path.join(ROOT, "site");
@@ -1816,7 +1816,7 @@ seoPage("hi/index.html", {
   });
   seoPage("privacy/index.html", {
     title: "Privacy — KundliVed Stores Nothing",
-    description: "KundliVed's privacy position, plainly: calculations on your device, no cookies, no tracking, no ads, no accounts — and how to verify it yourself.",
+    description: "Charts calculated on your device, birth details never stored, no ads, no accounts. Visits: Cloudflare (cookieless) + Google Analytics (cookies).",
     path: "/privacy",
     crumbs: [["Home", "/"], ["Privacy", "/privacy/"]],
     jsonld: [{ "@type": "WebPage", name: "Privacy — KundliVed", url: SITE + "/privacy/", description: "KundliVed's privacy position in plain language." }],
@@ -1825,8 +1825,10 @@ seoPage("hi/index.html", {
     <h1>Privacy — what KundliVed does with your data</h1>
     <p><strong>The short version:</strong> your birth details are calculated on your own
     device and are never stored on a server — and they are sent nowhere either, unless you
-    switch on the optional cloud cross-check described below. There are no accounts, no cookies
-    set by KundliVed, no advertising and no cross-site tracking.</p>
+    switch on the optional cloud cross-check described below. There are no accounts and no
+    advertising. Visits are counted by two analytics tools — Cloudflare's cookieless counts
+    and Google Analytics, which uses cookies; exactly what that means is set out under
+    Counting visits below.</p>
     <h2>How calculation works</h2>
     <p>The Swiss Ephemeris runs as WebAssembly inside your browser. When you enter a birth
     date, time and place, the arithmetic happens on your phone or computer; the numbers never
@@ -1846,10 +1848,15 @@ seoPage("hi/index.html", {
     but anyone you give the link to can open the chart, so treat it like the chart itself.
     Creating the link is always your choice; nothing is shared automatically.</p>
     <h2>Counting visits</h2>
-    <p>One honest qualification: KundliVed uses Cloudflare Web Analytics to count visits.
-    It is cookieless and aggregate — it reports that a page was viewed a number of times,
-    without cookies, without fingerprinting, and without recording anything about you or
-    your chart. No advertising network or data broker receives anything from this site.</p>
+    <p>One honest qualification: KundliVed counts visits with two analytics tools.
+    Cloudflare Web Analytics is cookieless and aggregate — it reports that a page was
+    viewed a number of times, without cookies, without fingerprinting, and without
+    recording anything about you or your chart. Google Analytics also collects aggregate
+    usage statistics — which pages are viewed, roughly where from, what class of device —
+    and, unlike Cloudflare's tool, it uses cookies to tell visits apart. Neither tool
+    receives your birth details or anything you calculate: charts are computed on your
+    device and are never part of analytics. No advertising network or data broker
+    receives anything from this site, and nothing collected is used for advertising.</p>
     <h2>How to verify this yourself</h2>
     <p>Open your browser's developer tools (in Chrome: menu → More tools → Developer tools),
     select the <strong>Network</strong> tab, then generate a chart. You will see requests for
@@ -1917,7 +1924,7 @@ seoPage("hi/index.html", {
       <li>Site: <a href="/">kundlived.pages.dev</a> · Code: <a href="${GH}">the KundliVed repository on GitHub</a> (AGPL-3.0)</li>
       <li>Engine: Swiss Ephemeris 2.10.03 (JPL DE431 basis), run as WebAssembly in the browser</li>
       <li>Verification: 103-chart golden benchmark + Skyfield/JPL DE440 oracle ladder, both public</li>
-      <li>Privacy: no accounts, no stored birth data, no ads; cookieless aggregate visit counts only</li>
+      <li>Privacy: no accounts, no stored birth data, no ads; visits counted with cookieless Cloudflare counts and Google Analytics (uses cookies), aggregate statistics only</li>
       <li>Contact: <a href="/contact/">contact page</a></li>
     </ul>`,
   });
@@ -2037,7 +2044,7 @@ seoPage("hi/index.html", {
     crumbs: [["Home", "/"], ["Panchang Widget", "/widget/"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Panchang Widget", url: SITE + "/widget/" }, faqLd([
       { q: "Is the KundliVed widget really free?", a: "Yes. The widget and the Panchang API are free for any website, with attribution (the 'Powered by KundliVed' line the embed always shows). No key, no account, no quota — the data is a static file regenerated daily." },
-      { q: "Does the widget track my visitors?", a: "No. The embed is a static page plus a static JSON file: no cookies, no tracking scripts, no data collected from your visitors. KundliVed itself counts its own page visits with cookieless aggregate analytics only." },
+      { q: "Does the widget track my visitors?", a: "No. The embed is a static page plus a static JSON file: no cookies, no tracking scripts, no data collected from your visitors. (KundliVed's own pages count visits with Cloudflare's cookieless counts and Google Analytics, which uses cookies — the embed itself stays clean.)" },
       { q: "Which cities and fields does it show?", a: "40 Indian cities. Compact shows tithi, nakshatra, yoga, karana, sunrise, sunset and Rahu Kaal; full adds Yamaganda, Gulika and the Moon sign. Values are computed daily by KundliVed's own engine (Swiss Ephemeris, Lahiri ayanamsa)." },
     ])],
     body: `
@@ -2225,7 +2232,7 @@ seoPage("hi/index.html", {
       <tr><td>Sign-up?</td><td>None. No accounts, no email address, no password — there is nothing to sign up to.</td></tr>
       <tr><td>Are the calculation settings shown?</td><td>Yes — every chart prints its ayanamsa and value, node convention, house system and engine (the Chart Receipt), and the Method page shows the working.</td></tr>
       <tr><td>Source code?</td><td>Public, AGPL-3.0. The benchmark that verifies the numbers (103 charts) is public too.</td></tr>
-      <tr><td>What data does the site itself collect?</td><td>Cookieless aggregate visit counts (Cloudflare Web Analytics) — how many visits, roughly from where, never who. No cookies, no tracking, no ads.</td></tr>
+      <tr><td>What data does the site itself collect?</td><td>Aggregate visit counts — Cloudflare Web Analytics (cookieless) and Google Analytics (uses cookies): how many visits, roughly from where, never who, and never anything about your chart. No ads.</td></tr>
     </tbody></table>`;
   seoPage("free-kundli-no-signup/index.html", {
     title: "Free Kundli, No Sign-Up — Nothing Stored | KundliVed",
@@ -2275,7 +2282,7 @@ seoPage("hi/index.html", {
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Kundli Without Ads", url: SITE + "/kundli-without-ads/" }, faqLd([
       { q: "Are there really no ads anywhere on KundliVed?", a: "None. No ad-network scripts, no banners, no popups, no sponsored listings, and nothing for sale — no gemstones, no paid reports, no premium tier. The page you calculate on is the whole product." },
       { q: "How does the site run without ads?", a: "It is a static site of plain files with an open-source engine; hosting a static site is cheap, and the project is a work of craft rather than a business. There is no revenue target to feed, so there is nothing to sell your attention to." },
-      { q: "Is anything tracked instead?", a: "Visits are counted with cookieless aggregate analytics (how many, roughly where from — never who). No cookies, no tracking pixels, no advertising identifiers. Birth details never leave your device at all." },
+      { q: "Is anything tracked instead?", a: "Visits are counted with aggregate analytics — Cloudflare's cookieless counts and Google Analytics, which uses cookies (how many, roughly where from — never who, and never anything about your chart). No tracking pixels, no advertising identifiers. Birth details never leave your device at all." },
     ])],
     related: [
       ["Free kundli, no sign-up", "/free-kundli-no-signup/", "No accounts, no email — and nothing stored."],
@@ -2297,14 +2304,15 @@ seoPage("hi/index.html", {
     house system and engine; the benchmark behind the numbers is public; the code is public
     (AGPL-3.0).</p>
     <p>One honest line, because “ad-free” claims deserve it: the site counts its own visits
-    with cookieless aggregate analytics — totals, not people. No cookies, no tracking, no ads.
+    with aggregate analytics — Cloudflare's cookieless counts and Google Analytics, which
+    uses cookies — totals and usage patterns, not identities. No ads.
     Your birth details are not part of even that: they are calculated on your device and, by
     default, never transmitted — the optional cloud cross-check in Advanced settings is the
     one exception, and it stays off unless you switch it on.</p>
     <h2>Questions people ask</h2>
     <h3>Are there really no ads anywhere on KundliVed?</h3><p>None — no ad scripts, banners, popups or sponsored placements, and nothing for sale: no gemstones, no paid reports, no premium tier.</p>
     <h3>How does the site run without ads?</h3><p>It is a static site with an open-source engine; serving static files is cheap, and the project has no revenue target to feed.</p>
-    <h3>Is anything tracked instead?</h3><p>Only cookieless aggregate visit counts. No cookies, no tracking pixels, no advertising identifiers — and birth details stay on your device.</p>
+    <h3>Is anything tracked instead?</h3><p>Only aggregate visit counts — Cloudflare's cookieless counts and Google Analytics, which uses cookies. No tracking pixels, no advertising identifiers — and birth details stay on your device.</p>
     <p><a class="cta" href="/">Open the ad-free kundli calculator</a></p>`,
   });
   seoPage("private-kundli/index.html", {
@@ -2334,8 +2342,9 @@ seoPage("hi/index.html", {
     endpoint, and the calculator speaks to it only if you switch that check on.</p>
     <p>What stays on your device: the details you type, the charts you generate, and any
     profiles you save (in your browser's local storage, deletable by you at any time). What
-    the site itself sees: cookieless aggregate visit counts — that someone visited, never who,
-    and never what they calculated. No cookies, no tracking, no ads.</p>
+    the site itself sees: aggregate visit counts — Cloudflare's cookieless counts and Google
+    Analytics, which uses cookies — that someone visited, never who,
+    and never what they calculated. No ads.</p>
     ${verifySection}
     <h2>Questions people ask</h2>
     <h3>Private by construction — what does that mean?</h3><p>Computing needs no server endpoint at all. The calculator is a static page plus a WebAssembly ephemeris; the one optional verification endpoint is used only if you switch the cloud cross-check on (it is off by default), and it stores nothing.</p>
@@ -2414,6 +2423,7 @@ seoPage("hi/index.html", {
       { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
       { "@type": "ListItem", position: 2, name: pair, item: url } ] },
   ] })}</script>
+${GA_SNIPPET}
   <style>
     :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --shadow:0 1px 2px rgb(42 27 22 / 0.05), 0 12px 32px -20px rgb(42 27 22 / 0.28); color-scheme:light; }
     @media (prefers-color-scheme: dark) { :root { --bg:#0B0A14; --surface:#131122; --surface-2:#1B1830; --ink:#F4F3F8; --muted:#A8A4C4; --accent:#E0594F; --accent-hover:#EC766D; --on-accent:#1B1830; --gold:#F5B942; --border:#2A2750; --focus:#F5B942; --kicker:#E3B04B; --shadow:0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -20px rgb(0 0 0 / 0.6); color-scheme:dark; } }

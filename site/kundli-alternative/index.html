@@ -20,6 +20,14 @@
   <meta name="twitter:description" content="KundliVed as an alternative way to get a kundli: computed on your device, settings printed on every chart, a 103-chart benchmark, no ads, no sign-up.">
   <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"A Kundli Alternative That Shows Its Working | KundliVed","description":"KundliVed as an alternative way to get a kundli: computed on your device, settings printed on every chart, a 103-chart benchmark, no ads, no sign-up.","url":"https://kundlived.pages.dev/kundli-alternative/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"A Kundli Alternative","item":"https://kundlived.pages.dev/kundli-alternative/"}]},{"@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"name":"KundliVed — A Kundli Alternative","url":"https://kundlived.pages.dev/kundli-alternative/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does KundliVed do differently?","acceptedAnswer":{"@type":"Answer","text":"Four things, all checkable: calculations run on your device instead of a server; every chart prints its full settings (ayanamsa and value, node convention, house system, engine) on a Chart Receipt; the accuracy claim is a public 103-chart benchmark you can re-run; and the code is open source under AGPL-3.0."}},{"@type":"Question","name":"Is KundliVed free, completely?","acceptedAnswer":{"@type":"Answer","text":"Yes — the full calculator, matching, daily panchanga and reports, with no sign-up, no ads and no paid tier. It is a static site; there is nothing to unlock."}},{"@type":"Question","name":"How do I know the calculations are right?","acceptedAnswer":{"@type":"Answer","text":"Read the Method page: conventions are printed, the 103-chart benchmark against the reference implementation is published with its results, and an independent Skyfield/JPL DE440 ladder cross-checks the ephemeris. Where the site knowingly differs from a reference, the difference is documented, not hidden."}}]}]}</script>
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQWE1V59GM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQWE1V59GM');
+  </script>
   <style>
   :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --gold-soft:#FDF6E4; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --radius:10px; --radius-lg:16px; --shadow-card:0 1px 2px rgb(42 27 22 / 0.05), 0 12px 32px -20px rgb(42 27 22 / 0.28); color-scheme:light; }
   @media (prefers-color-scheme: dark) { :root { --bg:#0B0A14; --surface:#131122; --surface-2:#1B1830; --ink:#F4F3F8; --muted:#A8A4C4; --accent:#E0594F; --accent-hover:#EC766D; --on-accent:#1B1830; --gold:#F5B942; --gold-soft:#2A2118; --border:#2A2750; --focus:#F5B942; --kicker:#E3B04B; --shadow-card:0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -20px rgb(0 0 0 / 0.6); color-scheme:dark; } }
@@ -84,7 +92,7 @@
       <tr><td>Sign-up?</td><td>None. No accounts, no email address, no password — there is nothing to sign up to.</td></tr>
       <tr><td>Are the calculation settings shown?</td><td>Yes — every chart prints its ayanamsa and value, node convention, house system and engine (the Chart Receipt), and the Method page shows the working.</td></tr>
       <tr><td>Source code?</td><td>Public, AGPL-3.0. The benchmark that verifies the numbers (103 charts) is public too.</td></tr>
-      <tr><td>What data does the site itself collect?</td><td>Cookieless aggregate visit counts (Cloudflare Web Analytics) — how many visits, roughly from where, never who. No cookies, no tracking, no ads.</td></tr>
+      <tr><td>What data does the site itself collect?</td><td>Aggregate visit counts — Cloudflare Web Analytics (cookieless) and Google Analytics (uses cookies): how many visits, roughly from where, never who, and never anything about your chart. No ads.</td></tr>
     </tbody></table>
     <p>If you try KundliVed, try it the way it asks to be tried: generate a chart, read the
     Chart Receipt, open the Method page, and check one number against any source you trust.

@@ -4,22 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy — KundliVed Stores Nothing</title>
-  <meta name="description" content="KundliVed's privacy position, plainly: calculations on your device, no cookies, no tracking, no ads, no accounts — and how to verify it yourself.">
+  <meta name="description" content="Charts calculated on your device, birth details never stored, no ads, no accounts. Visits: Cloudflare (cookieless) + Google Analytics (cookies).">
   <link rel="canonical" href="https://kundlived.pages.dev/privacy/">
   <link rel="icon" href="/icons/icon-192.png" type="image/png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KundliVed">
   <meta property="og:title" content="Privacy — KundliVed Stores Nothing">
-  <meta property="og:description" content="KundliVed's privacy position, plainly: calculations on your device, no cookies, no tracking, no ads, no accounts — and how to verify it yourself.">
+  <meta property="og:description" content="Charts calculated on your device, birth details never stored, no ads, no accounts. Visits: Cloudflare (cookieless) + Google Analytics (cookies).">
   <meta property="og:url" content="https://kundlived.pages.dev/privacy/">
   <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Privacy — KundliVed Stores Nothing">
-  <meta name="twitter:description" content="KundliVed's privacy position, plainly: calculations on your device, no cookies, no tracking, no ads, no accounts — and how to verify it yourself.">
+  <meta name="twitter:description" content="Charts calculated on your device, birth details never stored, no ads, no accounts. Visits: Cloudflare (cookieless) + Google Analytics (cookies).">
   <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Privacy — KundliVed Stores Nothing","description":"KundliVed's privacy position, plainly: calculations on your device, no cookies, no tracking, no ads, no accounts — and how to verify it yourself.","url":"https://kundlived.pages.dev/privacy/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://kundlived.pages.dev/privacy/"}]},{"@type":"WebPage","name":"Privacy — KundliVed","url":"https://kundlived.pages.dev/privacy/","description":"KundliVed's privacy position in plain language."}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Privacy — KundliVed Stores Nothing","description":"Charts calculated on your device, birth details never stored, no ads, no accounts. Visits: Cloudflare (cookieless) + Google Analytics (cookies).","url":"https://kundlived.pages.dev/privacy/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://kundlived.pages.dev/privacy/"}]},{"@type":"WebPage","name":"Privacy — KundliVed","url":"https://kundlived.pages.dev/privacy/","description":"KundliVed's privacy position in plain language."}]}</script>
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQWE1V59GM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQWE1V59GM');
+  </script>
   <style>
   :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --gold-soft:#FDF6E4; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --radius:10px; --radius-lg:16px; --shadow-card:0 1px 2px rgb(42 27 22 / 0.05), 0 12px 32px -20px rgb(42 27 22 / 0.28); color-scheme:light; }
   @media (prefers-color-scheme: dark) { :root { --bg:#0B0A14; --surface:#131122; --surface-2:#1B1830; --ink:#F4F3F8; --muted:#A8A4C4; --accent:#E0594F; --accent-hover:#EC766D; --on-accent:#1B1830; --gold:#F5B942; --gold-soft:#2A2118; --border:#2A2750; --focus:#F5B942; --kicker:#E3B04B; --shadow-card:0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -20px rgb(0 0 0 / 0.6); color-scheme:dark; } }
@@ -73,8 +81,10 @@
     <h1>Privacy — what KundliVed does with your data</h1>
     <p><strong>The short version:</strong> your birth details are calculated on your own
     device and are never stored on a server — and they are sent nowhere either, unless you
-    switch on the optional cloud cross-check described below. There are no accounts, no cookies
-    set by KundliVed, no advertising and no cross-site tracking.</p>
+    switch on the optional cloud cross-check described below. There are no accounts and no
+    advertising. Visits are counted by two analytics tools — Cloudflare's cookieless counts
+    and Google Analytics, which uses cookies; exactly what that means is set out under
+    Counting visits below.</p>
     <h2>How calculation works</h2>
     <p>The Swiss Ephemeris runs as WebAssembly inside your browser. When you enter a birth
     date, time and place, the arithmetic happens on your phone or computer; the numbers never
@@ -94,10 +104,15 @@
     but anyone you give the link to can open the chart, so treat it like the chart itself.
     Creating the link is always your choice; nothing is shared automatically.</p>
     <h2>Counting visits</h2>
-    <p>One honest qualification: KundliVed uses Cloudflare Web Analytics to count visits.
-    It is cookieless and aggregate — it reports that a page was viewed a number of times,
-    without cookies, without fingerprinting, and without recording anything about you or
-    your chart. No advertising network or data broker receives anything from this site.</p>
+    <p>One honest qualification: KundliVed counts visits with two analytics tools.
+    Cloudflare Web Analytics is cookieless and aggregate — it reports that a page was
+    viewed a number of times, without cookies, without fingerprinting, and without
+    recording anything about you or your chart. Google Analytics also collects aggregate
+    usage statistics — which pages are viewed, roughly where from, what class of device —
+    and, unlike Cloudflare's tool, it uses cookies to tell visits apart. Neither tool
+    receives your birth details or anything you calculate: charts are computed on your
+    device and are never part of analytics. No advertising network or data broker
+    receives anything from this site, and nothing collected is used for advertising.</p>
     <h2>How to verify this yourself</h2>
     <p>Open your browser's developer tools (in Chrome: menu → More tools → Developer tools),
     select the <strong>Network</strong> tab, then generate a chart. You will see requests for

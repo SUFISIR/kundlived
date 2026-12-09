@@ -2113,3 +2113,60 @@ sha256 and benchmark-results sha256 **identical** to the pre-round
 baseline; e2e locally 106+ checks green up to the known local-only
 "amanta festival note" worker-latency flake (CI is the arbiter, as in
 prior rounds). Files under `site/`: **11,101**.
+
+## GA Round — Google Analytics added, privacy wording made truthful (2026-12-09)
+
+Owner-approved in chat ("Add the GA tag to KundliVed and update the
+privacy wording"). GA4: account 419600065, property 568572444, web
+stream "KundliVed Web", measurement ID **G-YQWE1V59GM**. Cloudflare
+Web Analytics (cookieless) stays; GA runs alongside it.
+
+- **Tag placement.** The standard gtag.js snippet sits in `<head>` on
+  528 of the site's 529 HTML pages: the app homepage directly; every
+  generated page through `GA_SNIPPET` in `tools/gen-pages/template.mjs`
+  (pageShell) plus the share pages' own shell in `generate.mjs`,
+  regenerated at the committed anchor (GEN_DATE=2026-12-07, so this
+  round is tag + wording only, no daily roll); the 17 hand-written
+  guides and 404.html by direct insertion. **Deliberately NOT tagged:
+  `/widget/embed/`** — it runs inside other people's websites, and its
+  "no cookies, no tracking" copy stays literally true.
+- **CSP** (`site/_headers`): script-src += `https://www.googletagmanager.com`;
+  connect-src += `https://www.google-analytics.com`,
+  `https://*.google-analytics.com`, `https://analytics.google.com` —
+  nothing else widened. A local harness serving the site under the
+  shipped CSP (homepage, /privacy/, a generated city page,
+  /kundli-without-ads/, a guide) recorded the gtag.js request with
+  **0 CSP violations**.
+- **Service worker:** cache bumped `kundlived-v29-final` →
+  `kundlived-v30-ga` (verify-combined assertion updated to match).
+  The worker already ignores cross-origin requests, so gtag.js is
+  never precached or runtime-cached; a comment in sw.js says so.
+- **Privacy wording.** Every site-level "no cookies / no tracking"
+  claim is rewritten in the generator sources and in the app's
+  Limits & Privacy panel (EN + Hindi): visits are counted with
+  Cloudflare Web Analytics (cookieless, aggregate) **and** Google
+  Analytics (which uses cookies), for aggregate usage statistics —
+  never who, never anything about a chart. "No ads" is unchanged and
+  still true; the birth-data claims are unchanged, including the
+  owner-chosen kundli-without-ads lines ("birth details stay on your
+  device" visible; the FAQ JSON-LD birth-data sentence untouched —
+  only its analytics clause changed). Pages whose visible text
+  changed — exactly six: /privacy/ (meta description, short version,
+  Counting visits), /press/, /private-kundli/, /kundli-without-ads/,
+  /free-kundli-no-signup/ and /kundli-alternative/ (one shared data
+  table in the generator). /widget/ changed only in its FAQ JSON-LD;
+  the embed copy on /widget/ and /developers/ still describes the
+  embed itself and stays true, as does the /follow/ line about the
+  listed feeds.
+- **DATA-DIFF GATE (E-2 precedent).** All 10,299 JSON + ICS files and
+  every sitemap/feed byte-identical to the pre-round tree; the only
+  non-HTML changes are `_headers`, `js/app.js`, `sw.js` and the
+  cache-name assertion in `tests/verify-combined.mjs`. Visible-text
+  diff across all 529 pages = the six wording pages above.
+- **Totals.** Baseline first (commit 8afab7c): node battery 4,484
+  passed / 0 failed (37 suites), benchmark **103/103**, oracle ladder
+  PASS, e2e 295/295. After: identical per-suite counts — 4,484/0,
+  benchmark 103/103, oracle PASS, e2e 295/295 (one local run showed
+  294/295 on a timing-sensitive check; the immediate re-run was
+  295/295, matching the known flake pattern). Golden/benchmark
+  artefacts untouched; no engine file changed.

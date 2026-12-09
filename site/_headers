@@ -13,8 +13,10 @@
 # Security headers for /*: nosniff, a strict referrer policy, no
 # geolocation/microphone/camera, frame protection, and a CSP tuned to
 # what the site actually loads (inline shell script, the WASM engine,
-# Google Fonts, the Cloudflare beacon, the Open-Meteo geocoder and —
-# only when a visitor opts in — the verification API). The widget
+# Google Fonts, the Cloudflare beacon, the Google Analytics tag —
+# googletagmanager.com for the script, google-analytics.com for the
+# measurement beacons — the Open-Meteo geocoder and — only when a
+# visitor opts in — the verification API). The widget
 # embed path overrides the CSP below with frame-ancestors * (modern
 # browsers honour it over X-Frame-Options), so third-party embedding
 # of the widget keeps working.
@@ -24,7 +26,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
   X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://kundlived-api.onrender.com https://geocoding-api.open-meteo.com https://cloudflareinsights.com; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://kundlived-api.onrender.com https://geocoding-api.open-meteo.com https://cloudflareinsights.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
 
 /css/*
   Cache-Control: no-cache

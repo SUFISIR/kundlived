@@ -16,7 +16,11 @@
 // the precache — they are large and prefix-sharded; the network-first
 // handler below runtime-caches each shard on first use, so a place
 // searched once stays searchable offline.
-const CACHE = "kundlived-v29-final";
+// GA round (Dec 2026): cache name bumped for the GA-tagged shell.
+// The Google Analytics script itself is cross-origin: the fetch
+// handler below ignores cross-origin requests entirely, so gtag.js
+// is never precached or runtime-cached by this worker.
+const CACHE = "kundlived-v30-ga";
 const SHELL = [
   "./",
   "./index.html",

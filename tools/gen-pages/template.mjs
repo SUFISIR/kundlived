@@ -15,6 +15,21 @@
  */
 export const SITE = "https://kundlived.pages.dev";
 
+/** GA round (Dec 2026, owner-approved): Google Analytics 4, added
+ *  alongside the cookieless Cloudflare counts. The standard gtag.js
+ *  snippet, in <head> on every generated page; it measures aggregate
+ *  usage only — birth details are calculated on-device and are never
+ *  part of analytics. The privacy copy was rewritten in the same round
+ *  to say exactly this (no more "no cookies" claims). */
+export const GA_SNIPPET = `  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQWE1V59GM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQWE1V59GM');
+  </script>`;
+
 export const esc = (s) => String(s ?? "")
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
   .replace(/"/g, "&quot;");
@@ -128,6 +143,7 @@ ${altTags ? altTags + "\n" : ""}  <link rel="icon" href="/icons/icon-192.png" ty
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${SITE}/icons/og-1200x630.png">
   <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": ld })}</script>
+${GA_SNIPPET}
   <style>${CSS}</style>
 </head>
 <body>

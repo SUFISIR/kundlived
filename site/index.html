@@ -126,6 +126,18 @@
        display=swap and Google's automatic unicode-range subsets. -->
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@500;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Serif+Tamil:wght@500;600&display=swap" rel="stylesheet">
   <script>try { var kvTheme = localStorage.getItem("kv-theme"); if (kvTheme === "light" && !localStorage.getItem("kv-theme-v2")) { kvTheme = "paper"; try { localStorage.setItem("kv-theme", "paper"); } catch (e) {} } if (kvTheme === "dark" || kvTheme === "light" || kvTheme === "paper") document.documentElement.dataset.theme = kvTheme; try { localStorage.setItem("kv-theme-v2", "1"); } catch (e) {} } catch (e) { /* private mode: follow the device */ }</script>
+  <!-- Google Analytics (GA4, Dec 2026): aggregate usage statistics
+       alongside the cookieless Cloudflare counts at the foot of the
+       page. Birth details are computed on-device and are never part
+       of analytics; the Privacy page and the Limits & Privacy panel
+       state exactly what is counted. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQWE1V59GM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQWE1V59GM');
+  </script>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="/kundlived-theme.css">
