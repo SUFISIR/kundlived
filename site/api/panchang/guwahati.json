@@ -2,28 +2,28 @@
  "city": "Guwahati",
  "citySlug": "guwahati",
  "state": "Assam",
- "date": "2026-12-07",
- "weekday": "Monday (Somavara)",
- "sunrise": "06:01",
+ "date": "2026-12-09",
+ "weekday": "Wednesday (Budhavara)",
+ "sunrise": "06:02",
  "sunset": "16:27",
  "tithi": {
-  "name": "Chaturdashi",
-  "number": 29
+  "name": "Amavasya",
+  "number": 30
  },
  "nakshatra": {
-  "name": "Vishakha",
-  "pada": 3,
-  "lord": "Jupiter"
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
  },
- "yoga": "Atiganda",
- "karana": "Vishti",
- "moonSign": "Libra",
- "rahuKaal": "07:19 – 08:37",
- "yamaganda": "09:56 – 11:14",
- "gulika": "12:32 – 13:50",
+ "yoga": "Dhriti",
+ "karana": "Naga",
+ "moonSign": "Scorpio",
+ "rahuKaal": "11:15 – 12:33",
+ "yamaganda": "07:20 – 08:38",
+ "gulika": "09:57 – 11:15",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2333
+  "valueDeg": 24.2334
  },
  "ephemeris": "Swiss Ephemeris 2.10.03 (JPL DE431)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

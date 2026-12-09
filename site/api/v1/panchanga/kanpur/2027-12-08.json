@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-08",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:48",
+ "sunset": "17:12",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Siddhi",
+ "karana": "Taitila",
+ "moonSign": "Pisces",
+ "rahuKaal": "12:00 – 13:18",
+ "abhijitMuhurta": "11:39 – 12:21"
+}

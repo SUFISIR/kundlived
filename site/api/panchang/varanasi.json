@@ -2,28 +2,28 @@
  "city": "Varanasi",
  "citySlug": "varanasi",
  "state": "Uttar Pradesh",
- "date": "2026-12-07",
- "weekday": "Monday (Somavara)",
- "sunrise": "06:34",
+ "date": "2026-12-09",
+ "weekday": "Wednesday (Budhavara)",
+ "sunrise": "06:36",
  "sunset": "17:04",
  "tithi": {
-  "name": "Chaturdashi",
-  "number": 29
+  "name": "Pratipada",
+  "number": 1
  },
  "nakshatra": {
-  "name": "Vishakha",
-  "pada": 3,
-  "lord": "Jupiter"
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
  },
- "yoga": "Atiganda",
- "karana": "Vishti",
- "moonSign": "Libra",
- "rahuKaal": "07:53 – 09:12",
- "yamaganda": "10:30 – 11:49",
- "gulika": "13:08 – 14:26",
+ "yoga": "Dhriti",
+ "karana": "Kimstughna",
+ "moonSign": "Scorpio",
+ "rahuKaal": "11:50 – 13:08",
+ "yamaganda": "07:54 – 09:13",
+ "gulika": "10:31 – 11:50",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2333
+  "valueDeg": 24.2334
  },
  "ephemeris": "Swiss Ephemeris 2.10.03 (JPL DE431)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

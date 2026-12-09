@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-07",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:02",
+ "sunset": "17:56",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Siddhi",
+ "karana": "Balava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "15:13 – 16:34",
+ "abhijitMuhurta": "12:07 – 12:51"
+}

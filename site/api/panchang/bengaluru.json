@@ -2,28 +2,28 @@
  "city": "Bengaluru",
  "citySlug": "bengaluru",
  "state": "Karnataka",
- "date": "2026-12-07",
- "weekday": "Monday (Somavara)",
- "sunrise": "06:32",
+ "date": "2026-12-09",
+ "weekday": "Wednesday (Budhavara)",
+ "sunrise": "06:33",
  "sunset": "17:49",
  "tithi": {
-  "name": "Chaturdashi",
-  "number": 29
+  "name": "Pratipada",
+  "number": 1
  },
  "nakshatra": {
-  "name": "Vishakha",
-  "pada": 3,
-  "lord": "Jupiter"
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
  },
- "yoga": "Atiganda",
- "karana": "Vishti",
- "moonSign": "Libra",
- "rahuKaal": "07:57 – 09:21",
- "yamaganda": "10:46 – 12:10",
- "gulika": "13:35 – 14:59",
+ "yoga": "Dhriti",
+ "karana": "Kimstughna",
+ "moonSign": "Scorpio",
+ "rahuKaal": "12:11 – 13:36",
+ "yamaganda": "07:58 – 09:22",
+ "gulika": "10:47 – 12:11",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2333
+  "valueDeg": 24.2334
  },
  "ephemeris": "Swiss Ephemeris 2.10.03 (JPL DE431)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

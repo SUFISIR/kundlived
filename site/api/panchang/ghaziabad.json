@@ -2,28 +2,28 @@
  "city": "Ghaziabad",
  "citySlug": "ghaziabad",
  "state": "Uttar Pradesh",
- "date": "2026-12-07",
- "weekday": "Monday (Somavara)",
- "sunrise": "07:04",
- "sunset": "17:18",
+ "date": "2026-12-09",
+ "weekday": "Wednesday (Budhavara)",
+ "sunrise": "07:05",
+ "sunset": "17:19",
  "tithi": {
-  "name": "Chaturdashi",
-  "number": 29
+  "name": "Pratipada",
+  "number": 1
  },
  "nakshatra": {
-  "name": "Vishakha",
-  "pada": 3,
-  "lord": "Jupiter"
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
  },
- "yoga": "Atiganda",
- "karana": "Vishti",
- "moonSign": "Libra",
- "rahuKaal": "08:20 – 09:37",
- "yamaganda": "10:54 – 12:11",
- "gulika": "13:28 – 14:45",
+ "yoga": "Dhriti",
+ "karana": "Kimstughna",
+ "moonSign": "Scorpio",
+ "rahuKaal": "12:12 – 13:29",
+ "yamaganda": "08:22 – 09:38",
+ "gulika": "10:55 – 12:12",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2333
+  "valueDeg": 24.2334
  },
  "ephemeris": "Swiss Ephemeris 2.10.03 (JPL DE431)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

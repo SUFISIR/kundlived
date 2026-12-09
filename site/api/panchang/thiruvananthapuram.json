@@ -2,28 +2,28 @@
  "city": "Thiruvananthapuram",
  "citySlug": "thiruvananthapuram",
  "state": "Kerala",
- "date": "2026-12-07",
- "weekday": "Monday (Somavara)",
- "sunrise": "06:27",
- "sunset": "17:59",
+ "date": "2026-12-09",
+ "weekday": "Wednesday (Budhavara)",
+ "sunrise": "06:28",
+ "sunset": "18:00",
  "tithi": {
-  "name": "Chaturdashi",
-  "number": 29
+  "name": "Pratipada",
+  "number": 1
  },
  "nakshatra": {
-  "name": "Vishakha",
-  "pada": 3,
-  "lord": "Jupiter"
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
  },
- "yoga": "Atiganda",
- "karana": "Vishti",
- "moonSign": "Libra",
- "rahuKaal": "07:54 – 09:20",
- "yamaganda": "10:47 – 12:13",
- "gulika": "13:40 – 15:06",
+ "yoga": "Dhriti",
+ "karana": "Kimstughna",
+ "moonSign": "Scorpio",
+ "rahuKaal": "12:14 – 13:40",
+ "yamaganda": "07:55 – 09:21",
+ "gulika": "10:48 – 12:14",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2333
+  "valueDeg": 24.2334
  },
  "ephemeris": "Swiss Ephemeris 2.10.03 (JPL DE431)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

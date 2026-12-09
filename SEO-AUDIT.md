@@ -169,3 +169,154 @@ Demand anchors (Ahrefs teardown of incumbents, from the Dec 6 research report �
 ---
 
 *Evidence base: live fetches of the homepage, robots.txt, all 6 sitemaps, 12 sampled pages across all families (2026-12-07); the Dec 6 mega-expansion research report's demand teardown; IndexNow protocol documentation. Sandbox limits: no Chromium → no fresh Lighthouse/CWV lab scores; TTFB figures from this sandbox are tunnel-inflated and were not used as evidence.*
+
+---
+
+## 11. Round 2 implementation (2026-12-09, owner: "Fix everything and implement round 2")
+
+Implemented on top of the GA round (commit `c68e179`); baseline battery
+on that commit was 37/37 suites, 4,484 checks, benchmark 103/103,
+golden + benchmark hashes frozen. Everything below ships through the
+generator (`tools/gen-pages/generate.mjs`) — no generated file was
+hand-edited.
+
+### 11.1 Daily rashifal — evergreen only (owner-adjusted design)
+
+The original Round 2 sketch had rolling today-pages PLUS dated
+archives. The owner adjusted the design on Dec 9 following Claude's
+external review (scaled-content / "crawled, not indexed" risk on a
+young host): **one evergreen URL per sign, updated in place, no dated
+archive pages at all.** Shipped exactly so:
+
+- `/rashifal/daily/<sign>/` ×12 (EN) + `/hi/rashifal/daily/<sign>/` ×12
+  (Hindi) + EN/HI hubs — the complete daily family for this round.
+- Every page leads with the day's **computed transit facts**: the
+  Moon's sign, nakshatra and pada at 00:00 IST, its ingress time if it
+  changes sign that day, Saturn/Jupiter/Rahu/Ketu signs and houses
+  from the reader's Moon sign, any other graha ingress that day with
+  its IST time, and Delhi's tithi, sunrise/sunset, Rahu Kaal and
+  Abhijit windows. The interpretive text is assembled by the new
+  `dailyRashifal` (site/js/rashifal-period.js) from those same facts —
+  the slow-graha themes are the weekly/monthly classical tables; the
+  Hindi themes are faithful translations of them.
+- FAQ + `FAQPage` schema on every page (EN + HI), sign↔sign strips,
+  daily↔weekly↔monthly cross-links, hreflang EN↔HI pairs.
+- Sitemap: only the evergreen URLs are listed (in
+  `sitemap-rashifal.xml`); they are the **only** URLs on the site
+  carrying a `<lastmod>` — bumped to the generation date because their
+  content genuinely changes daily. No other page gained a lastmod.
+- **Zero dated daily-rashifal archive URLs exist** — none generated,
+  none in any sitemap (verified by the sitemap set-diff, §11.6).
+
+### 11.2 Dosha Checker + Sade Sati Calculator landings
+
+- `/dosha-checker/` + `/dosha-checker/manglik-dosha/` +
+  `/dosha-checker/kaal-sarp-dosha/`: rules taken verbatim from the
+  app's own checks (site/js/features.js) — Mars in houses 1, 2, 4, 7,
+  8, 12 from Lagna/Moon/Venus with the classical cancellations
+  (own/exalted sign, Jupiter's signs, Jupiter's aspect, Cancer/
+  Capricorn Lagna 7th-house exceptions); Kaal Sarp as the seven
+  grahas' side of the Rahu–Ketu axis, 12 types by Rahu's house, with
+  the scheme's later provenance printed honestly; Pitra Dosha defined
+  openly (Sun/Moon with Rahu/Ketu). FAQ + schema on all three; CTAs
+  run the check in the free calculator.
+- `/sade-sati-calculator/`: prints today's computed state — Saturn's
+  current sign with its ingress and exit dates, and the Moon signs in
+  the rising/peak/setting phases and both Dhaiya windows today — then
+  routes date-of-birth → the app's Deep Sky timeline. Cross-linked
+  both ways with `/sade-sati-2026-2027/`.
+
+### 11.3 Grahan (eclipse) pages
+
+`/grahan/` hub + one page per 2026–27 event (9). Facts per event, all
+computed: IST instant of maximum, the eclipsed body's sidereal sign +
+nakshatra + pada at maximum, Saros series, umbral/penumbral magnitude
+(lunar) or the point of greatest eclipse (solar), and the eclipsed
+body's altitude over Delhi at maximum. The India-visibility sentence
+is derived only from that altitude (e.g. the 3 Mar 2026 total lunar
+eclipse: Moon −16.0° at maximum in Delhi — maximum not visible from
+India; the page says exactly that). The panchang hub's eclipse table
+now links each event page.
+
+### 11.4 Internal linking + FAQ deepening
+
+- Weekly/monthly rashifal sign pages: 12-sign cross-link strip,
+  daily + other-period links, 4-question FAQ + `FAQPage` schema,
+  custom Related block (the audit's "~150 words, zero cross-links, no
+  FAQ" finding is closed). Hubs link the daily family.
+- Festival pages: custom Related block (year calendar, panchang hub,
+  grahan hub, calculator). Tithi pages: prev/next tithi + panchang +
+  calendar Related block. Nakshatra/rashi pages already carried rich
+  Related blocks and were left as they were.
+- `/free-kundli/` and `/kundli-matching/`: FAQ 3 → 7 questions each
+  (schema parity kept — same arrays feed body and JSON-LD), custom
+  Related blocks, and in-body "go deeper" links (the matching page
+  previously had effectively one internal link out).
+
+### 11.5 Sitemap hygiene
+
+- **Flat `sitemap.xml` retired**: file deleted, generator no longer
+  writes it, `robots.txt` names only `sitemap-index.xml`. The four
+  suites that read it (`verify-seo`, `verify-phaseB`, `verify-combined`,
+  `verify-phaseC`) plus the e2e check now read the family union /
+  `sitemap-learn.xml`; `verify-seo` additionally asserts the flat file
+  is absent.
+- **Duplicate `/free-kundli-no-signup/` fixed at the root**: the page
+  was being generated twice in the generator (a shadowed §6d block
+  whose output the later §6f block overwrote). The shadowed block is
+  removed; the sitemap builder also Set-dedupes every family as a
+  standing guard. The URL now appears exactly once (sitemap-daily).
+- **Guides de-duplicated**: the 16 guide URLs were listed in both
+  `sitemap-app.xml` and `sitemap-learn.xml`; the kept-set derivation
+  now excludes `/guides/*` (learn owns them via the directory), and
+  the "kept" source itself switched from the retired flat file to the
+  previous `sitemap-app.xml`.
+- **Coverage preserved by construction**: the `/daily/` hub + dated
+  archives (previously listed ONLY in the flat file) joined the daily
+  family; any generated URL no family claims is swept into
+  `sitemap-seo.xml` with a build-log line (this round: the 12
+  `/rashi/<sign>/` pages + the rashi hub, which had only ever been in
+  the flat file). `/` and `/hi/` are guaranteed a family.
+- **`/share/*` decision (deliberate)**: share pages stay OUT of all
+  sitemaps. They are per-chart user artefacts (144 files), already
+  served with `noindex, follow`; listing them would invite indexing
+  of near-duplicate chart snapshots. Recorded here so the absence is
+  a decision, not an oversight.
+
+### 11.6 The /daily/ freeze — root cause found and fixed
+
+The repo snapshot's `/daily/` stopped at 2026-12-06 because the
+scheduled `generate-pages` workflow **failed on Dec 8 and Dec 9**:
+`verify-phaseF` counts exactly 29 dated archive pages, but the
+generator only ever ADDED a day's directory and never pruned, so the
+count grew by one per run and the workflow's verify step failed
+before committing. Fix: the generator now prunes `site/daily/<date>`
+directories outside the current 29-day window on every run — the
+count invariant holds by construction and the daily workflow is
+self-healing from this round on.
+
+### 11.7 Verification
+
+- Sitemap set-diff vs the pre-round union (383 URLs): **lost** only
+  `/daily/2026-11-08/` + `/daily/2026-11-09/` (the two oldest archives
+  rolling out of the 29-day window — by design); **gained** 42 (the 40
+  new pages + the Dec 7/8 archive days that enter the window now that
+  generation is unblocked). Final union: **423 URLs** across 8 family
+  sitemaps.
+- Data-diff gate: visible-text changes on existing pages are only the
+  intended ones (related blocks, FAQ, cross-links) plus the normal
+  regeneration roll-forward; JSON/ICS changes only from the API
+  window roll. Golden hash + benchmark file byte-identical.
+- Battery: 37/37 suites, 4,488 checks passed / 0 failed (baseline
+  4,484; +2 verify-seo, +2 verify-phaseC from the sitemap rework),
+  benchmark 103/103. Site files 11,141 (guard 19,000).
+
+### 11.8 Keyword targets this round serves
+
+Daily rashifal per sign EN ("aries daily rashifal") + Hindi ("आज का
+मेष राशिफल" class); "sade sati calculator"; "manglik dosha check" /
+"kaal sarp dosha calculator"; grahan queries ("chandra grahan 2026",
+"surya grahan 2027 date"); long-tail FAQ intent on free kundli and
+kundli matching. Expectations unchanged from the Round 2 audit:
+long-tails can reach page 1–2 in ~4–12 weeks; head terms are a
+6–18-month climb; no position is promised by a date.

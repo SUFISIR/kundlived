@@ -1,6 +1,6 @@
 {
  "name": "KundliVed Panchang API — today, per city",
- "generatedAt": "2026-12-07",
+ "generatedAt": "2026-12-09",
  "whatThisIs": "One static JSON file per city with TODAY's panchang, regenerated daily at 00:15 IST by the site's own engine. Free to use with attribution; no key, no quota. For dated history/forecast use /api/v1/panchanga/<city>/<date>.json.",
  "endpoint": "/api/panchang/<city-slug>.json",
  "cities": [

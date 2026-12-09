@@ -2,28 +2,28 @@
  "city": "Bhopal",
  "citySlug": "bhopal",
  "state": "Madhya Pradesh",
- "date": "2026-12-07",
- "weekday": "Monday (Somavara)",
- "sunrise": "06:52",
+ "date": "2026-12-09",
+ "weekday": "Wednesday (Budhavara)",
+ "sunrise": "06:54",
  "sunset": "17:30",
  "tithi": {
-  "name": "Chaturdashi",
-  "number": 29
+  "name": "Pratipada",
+  "number": 1
  },
  "nakshatra": {
-  "name": "Vishakha",
-  "pada": 3,
-  "lord": "Jupiter"
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
  },
- "yoga": "Atiganda",
- "karana": "Vishti",
- "moonSign": "Libra",
- "rahuKaal": "08:12 – 09:32",
- "yamaganda": "10:51 – 12:11",
- "gulika": "13:31 – 14:51",
+ "yoga": "Dhriti",
+ "karana": "Kimstughna",
+ "moonSign": "Scorpio",
+ "rahuKaal": "12:12 – 13:32",
+ "yamaganda": "08:13 – 09:33",
+ "gulika": "10:52 – 12:12",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2333
+  "valueDeg": 24.2334
  },
  "ephemeris": "Swiss Ephemeris 2.10.03 (JPL DE431)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

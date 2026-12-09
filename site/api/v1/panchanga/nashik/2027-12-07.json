@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-07",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:00",
+ "sunset": "17:51",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Siddhi",
+ "karana": "Balava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "15:08 – 16:30",
+ "abhijitMuhurta": "12:04 – 12:47"
+}

@@ -2,28 +2,28 @@
  "city": "Pune",
  "citySlug": "pune",
  "state": "Maharashtra",
- "date": "2026-12-07",
- "weekday": "Monday (Somavara)",
- "sunrise": "06:57",
- "sunset": "17:53",
+ "date": "2026-12-09",
+ "weekday": "Wednesday (Budhavara)",
+ "sunrise": "06:59",
+ "sunset": "17:54",
  "tithi": {
-  "name": "Chaturdashi",
-  "number": 29
+  "name": "Pratipada",
+  "number": 1
  },
  "nakshatra": {
-  "name": "Vishakha",
-  "pada": 3,
-  "lord": "Jupiter"
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
  },
- "yoga": "Atiganda",
- "karana": "Vishti",
- "moonSign": "Libra",
- "rahuKaal": "08:19 – 09:41",
- "yamaganda": "11:03 – 12:25",
- "gulika": "13:47 – 15:09",
+ "yoga": "Dhriti",
+ "karana": "Kimstughna",
+ "moonSign": "Scorpio",
+ "rahuKaal": "12:26 – 13:48",
+ "yamaganda": "08:20 – 09:42",
+ "gulika": "11:04 – 12:26",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2333
+  "valueDeg": 24.2334
  },
  "ephemeris": "Swiss Ephemeris 2.10.03 (JPL DE431)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

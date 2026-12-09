@@ -20,13 +20,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  getEngine, GEN_CITIES, CITY40, DELHI, computeDay, computeDayFull, computeFestivals, computeRashifal,
+  getEngine, GEN_CITIES, CITY40, DELHI, computeDay, computeDayFull, computeFestivals, computeRashifal, computeDailyRashifal,
   nakshatraInfo, tithiInfo, SIGNS, NAKSHATRAS, TITHI_NAMES, YOGA_NAMES, slugify,
   ayanamsaValues, tithiWindow, saturnRuns, eclipsesOfYears, dayTimings, fmtDeg,
   MUHURTA_CITIES, MUHURTA_PRESETS, computeMuhurta,
 } from "./lib.mjs";
-import { NAKSHATRAS_HI, TITHI_BY_LANG, YOGA_BY_LANG, KARANA_BY_LANG, VARA_BY_LANG, MONTHS_BY_LANG } from "../../site/js/i18n.js";
+import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, TITHI_BY_LANG, YOGA_BY_LANG, KARANA_BY_LANG, VARA_BY_LANG, MONTHS_BY_LANG } from "../../site/js/i18n.js";
 import { pageShell, GA_SNIPPET, esc, fmtDateLong, isoOf, addDays, SITE, MONTHS_LONG } from "./template.mjs";
+import { transitRowsAt } from "../../site/js/daily.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const SITE_DIR = path.join(ROOT, "site");
@@ -276,6 +277,12 @@ for (const year of FEST_YEARS) {
         { "@type": "Event", name: `${e.name} ${year}`, startDate: e.dateISO, description: `${e.name} in ${year} falls on ${fmtDateLong(e.dateISO)} (Delhi, India). Deciding rule: ${e.rule}`, eventStatus: "https://schema.org/EventScheduled", location: { "@type": "Place", name: "India" } },
         { "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
       ],
+      related: [
+        [`${year} festival & vrat calendar`, `/calendar/${year}/`, `Every festival and vrat of ${year} with its deciding rule.`],
+        ["Daily Panchanga & Muhurta", "/panchang/", "Today's tithi, nakshatra and Rahu Kaal for your city."],
+        ["Eclipse (Grahan) dates 2026–2027", "/grahan/", "Every solar and lunar eclipse of 2026–27 with its computed facts."],
+        ["Free Kundli Calculator", "/", "Your own chart, dashas and transits — calculated on your device."],
+      ],
       body: `
       <p class="kicker">Festival · ${year}</p>
       <h1>${esc(e.name)} — ${fmtDateLong(e.dateISO)}</h1>
@@ -407,9 +414,21 @@ page("calendar/index.html", {
 /* 4. Rashifal: current weekly + monthly, per sign                     */
 /* ------------------------------------------------------------------ */
 const rashifalSets = {};
+/* SEO Round 2: weekly/monthly sign pages gain an FAQ (+ FAQPage
+   schema), a 12-sign cross-link strip and daily/other-period links —
+   the audit found ~150 words, zero cross-links and no FAQ here. */
+const faqLdR = (faq) => ({ "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
+const RASHIFAL_FAQ = (kind) => [
+  { q: `What is ${kind} rashifal based on?`, a: `On the Moon sign (Chandra rashi). KundliVed places Saturn, Jupiter, Rahu and Ketu by sign at the ${kind === "weekly" ? "week's" : "month's"} start (sidereal, Lahiri ayanamsa), counts the house each occupies from your Moon sign, and reads the classical themes of that house. The transit table on every sign page prints those positions, so the reading can be checked.` },
+  { q: "Why do rashifal readings differ between websites?", a: "Because they are read from different points — some from the Sun sign, some from the Moon sign — and computed with different ayanamsas or node conventions. KundliVed reads from the Moon sign, uses the Lahiri ayanamsa and the mean node, and prints all three choices on the page." },
+  { q: "How do I find my Moon sign?", a: "From your birth date, time and place — the Moon changes sign about every 2¼ days, so the birth time matters. The free KundliVed calculator works it out on your device; your Moon sign is the sign shown for the Moon in the chart." },
+  { q: `How often is this ${kind} rashifal updated?`, a: `It is recomputed for every ${kind === "weekly" ? "week (Monday to Sunday)" : "calendar month"} from the Swiss Ephemeris. The daily rashifal — the Moon's sign, nakshatra and the day's ingresses — is recomputed every day.` },
+];
 for (const kind of ["weekly", "monthly"]) {
   const res = computeRashifal(engine, kind, { y: GY, m: GM, d: GD });
   rashifalSets[kind] = res;
+  const other = kind === "weekly" ? "monthly" : "weekly";
+  const rashifalFaq = RASHIFAL_FAQ(kind);
   for (const row of res.rows) {
     const slug = slugify(row.sign);
     const facts = row.facts;
@@ -424,6 +443,13 @@ for (const kind of ["weekly", "monthly"]) {
       path: `/rashifal/${kind}/${slug}.html`,
       crumbs: [["Home", "/"], ["Rashifal", "/rashifal/"], [kind === "weekly" ? "Weekly" : "Monthly", `/rashifal/${kind}/`], [row.sign, `/rashifal/${kind}/${slug}.html`]],
       waText: `${row.sign} ${kind === "weekly" ? "Weekly" : "Monthly"} Rashifal (${period}): ${firstSentence}`,
+      jsonld: [faqLdR(rashifalFaq)],
+      related: [
+        [`${row.sign} daily rashifal`, `/rashifal/daily/${slug}/`, "Today's Moon position and the day's ingresses for this sign, updated daily."],
+        ["Sade Sati & Dhaiya 2026–2027", "/sade-sati-2026-2027/", "Saturn's windows by Moon sign, computed — check whether yours is running."],
+        ["Daily Panchanga & Muhurta", "/panchang/", "Today's tithi, nakshatra and Rahu Kaal for your city."],
+        ["Free Kundli Calculator", "/", "Your own chart — find the Moon sign this rashifal is read from."],
+      ],
       body: `
       <p class="kicker">${kind === "weekly" ? "Weekly" : "Monthly"} Rashifal · Moon-sign (Chandra Rashi)</p>
       <h1>${esc(row.sign)} — ${period}</h1>
@@ -437,6 +463,12 @@ for (const kind of ["weekly", "monthly"]) {
       ${ing.length ? `<h2>Sign changes inside the period</h2><ul class="tight">${ing.map((g) => `<li>${esc(g.planet)} enters ${esc(SIGNS[g.toSign])} — your house ${g.house} — on ${g.dateISO}</li>`).join("")}</ul>` : ""}
       ${facts.moonHouses ? `<p>The Moon moves through your houses ${facts.moonHouses.join(", ")} this week.</p>` : ""}
       ${facts.moonIngressCount ? `<p>The Moon changes sign ${facts.moonIngressCount} times this month.</p>` : ""}
+      <h2>All 12 Moon signs — this ${kind === "weekly" ? "week" : "month"}</h2>
+      <ul class="tight">${res.rows.map((r2) => `<li><a href="/rashifal/${kind}/${slugify(r2.sign)}.html">${esc(r2.sign)} ${kind} rashifal</a></li>`).join("")}</ul>
+      <p>More for ${esc(row.sign)}: <a href="/rashifal/daily/${slug}.html">${esc(row.sign)} daily rashifal — today</a> ·
+      <a href="/rashifal/${other}/${slug}.html">${esc(row.sign)} ${other} rashifal</a></p>
+      <h2>Questions people ask</h2>
+      ${rashifalFaq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}
       <p><a class="cta" href="/">Your own kundli, dashas and transits — free</a></p>`,
     });
   }
@@ -448,12 +480,15 @@ for (const kind of ["weekly", "monthly"]) {
     body: `
     <p class="kicker">Rashifal</p>
     <h1>${kind === "weekly" ? "Weekly" : "Monthly"} rashifal — ${fmtPeriod(res.startISO, res.endISO, kind)}</h1>
-    <div class="card"><ul class="tight">${res.rows.map((r) => `<li><a href="/rashifal/${kind}/${slugify(r.sign)}.html">${esc(r.sign)}</a> — ${esc(r.text.split(". ")[0])}.</li>`).join("")}</ul></div>`,
+    <div class="card"><ul class="tight">${res.rows.map((r) => `<li><a href="/rashifal/${kind}/${slugify(r.sign)}.html">${esc(r.sign)}</a> — ${esc(r.text.split(". ")[0])}.</li>`).join("")}</ul></div>
+    <p>Shorter or longer view? The <a href="/rashifal/daily/index.html">daily rashifal</a> follows
+    today's Moon for all twelve signs; the <a href="/rashifal/${other}/index.html">${other} rashifal</a>
+    reads the same transits over the ${other === "weekly" ? "week" : "month"}.</p>`,
   });
 }
 page("rashifal/index.html", {
   title: "Rashifal — Weekly & Monthly, All 12 Moon Signs | KundliVed",
-  description: "KundliVed's weekly and monthly rashifal for all 12 Moon signs — every reading printed with the transit facts it was built from.",
+  description: "KundliVed's daily, weekly and monthly rashifal for all 12 Moon signs — every reading printed with the transit facts it was built from.",
   path: "/rashifal/",
   crumbs: [["Home", "/"], ["Rashifal", "/rashifal/"]],
   body: `
@@ -463,11 +498,208 @@ page("rashifal/index.html", {
   Saturn's, Jupiter's, Rahu's and Ketu's houses from your Moon sign, and every sign change
   inside the period with its date.</p>
   <ul class="tight">
+    <li><a href="/rashifal/daily/">Daily rashifal</a> — today's Moon, nakshatra and ingresses, for ${fmtDateLong(GEN_DATE)}</li>
     <li><a href="/rashifal/weekly/">Weekly rashifal</a> — ${fmtPeriod(rashifalSets.weekly.startISO, rashifalSets.weekly.endISO, "weekly")}</li>
     <li><a href="/rashifal/monthly/">Monthly rashifal</a> — ${fmtPeriod(rashifalSets.monthly.startISO, rashifalSets.monthly.endISO, "monthly")}</li>
     <li><a href="/#daily">Daily rashifal for all 12 signs, live in the app</a></li>
   </ul>`,
 });
+
+/* ------------------------------------------------------------------ */
+/* 4b. Daily rashifal (SEO Round 2) — EVERGREEN pages only: one URL    */
+/* per sign, recomputed in place every day. No dated archive pages:    */
+/* the Round 2 design (owner decision, Dec 9, following the external   */
+/* review's scaled-content warning) keeps the daily family at 12 EN +  */
+/* 12 HI evergreen pages. Every page leads with the day's computed     */
+/* transit facts — the Moon's sign, nakshatra and pada, its ingress    */
+/* time if it changes sign, the slow grahas' houses, any other         */
+/* ingress today, and Delhi's tithi / Rahu Kaal / Abhijit windows —    */
+/* and dailyRashifal assembles the reading from those same facts.      */
+/* ------------------------------------------------------------------ */
+{
+  const anchor = { y: GY, m: GM, d: GD };
+  const dateLong = fmtDateLong(GEN_DATE);
+  const dateShort = fmtDateShort(GEN_DATE);
+  const wd = new Date(Date.UTC(GY, GM - 1, GD)).getUTCDay();
+  const dateHi = `${VARA_BY_LANG.hi[wd]}, ${GD} ${MONTHS_BY_LANG.hi[GM - 1]} ${GY}`;
+  const delhi = computeDayFull(engine, DELHI, GY, GM, GD);
+  const pakshaEn = delhi.tithiNo === 15 ? "Purnima" : delhi.tithiNo === 30 ? "Amavasya" : delhi.tithiNo < 15 ? "Shukla Paksha" : "Krishna Paksha";
+  const tithiHi = `${delhi.tithiNo <= 15 ? "शुक्ल पक्ष" : "कृष्ण पक्ष"} ${TITHI_BY_LANG.hi[delhi.tithiNo - 1]}`;
+  const DAILY_FAQ = [
+    { q: "What is daily rashifal based on?", a: "On the Moon sign (Chandra rashi). The day's reading follows the Moon — its sign and nakshatra today and any sign change during the day, with its exact time — set against the slow transits of Saturn, Jupiter, Rahu and Ketu counted from your Moon sign. Every position on the page is computed with the Swiss Ephemeris (sidereal, Lahiri ayanamsa) and printed in the facts table." },
+    { q: "Why is the daily reading read from the Moon sign?", a: "The Moon is the fastest graha — it changes sign about every 2¼ days and nakshatra roughly every day — so it is the one whose position meaningfully changes from one day to the next. The classical rashifal tradition reads the day from the Moon sign, and this page is built around the Moon's actual position today." },
+    { q: "When is this page updated?", a: "Every day. This URL always shows the current date's transits — the page is recomputed in place, so a bookmark or a search result never lands on a stale date, and there are no dated archive copies." },
+    { q: "What are today's favourable and avoid windows?", a: `The panchanga's daily windows are printed on this page for Delhi: Rahu Kaal (${delhi.rahuKaal} today) is the segment tradition avoids for new beginnings, and the Abhijit midday muhurta (${delhi.abhijitMuhurta || "not defined today"}) is the one it favours. The same windows for 300+ cities are on the Panchanga hub.` },
+  ];
+  const DAILY_FAQ_HI = [
+    { q: "दैनिक राशिफल किस आधार पर बनता है?", a: "चंद्र राशि के आधार पर। दिन का पठन चन्द्र के अनुसार चलता है — आज उसकी राशि और नक्षत्र, तथा दिन में राशि-परिवर्तन हो तो उसका ठीक समय — और साथ में शनि, गुरु, राहु और केतु के धीमे गोचर, आपकी चंद्र राशि से गिने हुए। पृष्ठ की हर स्थिति स्विस एफ़ेमेरिस (निरयन, लाहिरी अयनांश) से गणना करके तथ्य-तालिका में छापी गई है।" },
+    { q: "दैनिक पठन चंद्र राशि से क्यों पढ़ा जाता है?", a: "चन्द्र सबसे तीव्र गति का ग्रह है — वह लगभग हर 2¼ दिन में राशि और लगभग हर दिन नक्षत्र बदलता है — इसलिए वही एक है जिसकी स्थिति दिन-प्रतिदिन सार्थक रूप से बदलती है। शास्त्रीय राशिफल परम्परा दिन को चंद्र राशि से ही पढ़ती है, और यह पृष्ठ आज की वास्तविक चंद्र-स्थिति पर बना है।" },
+    { q: "यह पृष्ठ कब अद्यतन होता है?", a: "हर दिन। यह URL हमेशा वर्तमान तिथि के गोचर दिखाता है — पृष्ठ उसी स्थान पर पुनः गणना होकर बदलता है, इसलिए बुकमार्क या खोज-परिणाम कभी पुरानी तिथि पर नहीं पहुँचता, और तिथि-वार संग्रह प्रतियाँ नहीं बनतीं।" },
+    { q: "आज के शुभ और वर्जित समय-खंड कौन से हैं?", a: `पंचांग के दैनिक समय-खंड इस पृष्ठ पर दिल्ली के लिए छपे हैं: राहु काल (आज ${delhi.rahuKaal}) वह खंड है जिसे परम्परा नए आरंभ के लिए वर्जित मानती है, और अभिजित मध्याह्न मुहूर्त (${delhi.abhijitMuhurta || "आज परिभाषित नहीं"}) वह है जिसे वह शुभ मानती है। 300+ नगरों के यही खंड पंचांग केंद्र पर हैं।` },
+  ];
+  const stripEn = `
+      <h2>Today's panchanga facts (Delhi, IST)</h2>
+      <div class="facts">
+        <div class="fact"><div class="k">Tithi</div><div class="v">${pakshaEn} ${esc(delhi.tithi)}</div></div>
+        <div class="fact"><div class="k">Nakshatra</div><div class="v">${esc(delhi.nakshatra.name)} · Pada ${delhi.nakshatra.pada}</div></div>
+        <div class="fact"><div class="k">Sunrise · Sunset</div><div class="v">${delhi.sunrise} · ${delhi.sunset}</div></div>
+        <div class="fact"><div class="k">Rahu Kaal</div><div class="v">${delhi.rahuKaal}</div></div>
+        <div class="fact"><div class="k">Abhijit Muhurta</div><div class="v">${delhi.abhijitMuhurta || "—"}</div></div>
+      </div>`;
+  const stripHi = `
+      <h2>आज के पंचांग तथ्य (दिल्ली, IST)</h2>
+      <div class="facts">
+        <div class="fact"><div class="k">तिथि</div><div class="v">${tithiHi}</div></div>
+        <div class="fact"><div class="k">नक्षत्र</div><div class="v">${esc(NAKSHATRAS_HI[NAKSHATRAS.indexOf(delhi.nakshatra.name)] || delhi.nakshatra.name)} · चरण ${delhi.nakshatra.pada}</div></div>
+        <div class="fact"><div class="k">सूर्योदय · सूर्यास्त</div><div class="v">${delhi.sunrise} · ${delhi.sunset}</div></div>
+        <div class="fact"><div class="k">राहु काल</div><div class="v">${delhi.rahuKaal}</div></div>
+        <div class="fact"><div class="k">अभिजित मुहूर्त</div><div class="v">${delhi.abhijitMuhurta || "—"}</div></div>
+      </div>`;
+  const resEn = computeDailyRashifal(engine, anchor, "en");
+  const resHi = computeDailyRashifal(engine, anchor, "hi");
+  const moonEn = resEn.moon, moonHi = resHi.moon;
+
+  for (let s = 0; s < 12; s++) {
+    const row = resEn.rows[s];
+    const slug = slugify(row.sign);
+    const f = row.facts;
+    const factRows = f.slow.map((x) => `<tr><td>${esc(x.planet)}</td><td>${esc(x.signName)}</td><td>${x.house}</td></tr>`).join("");
+    page(`rashifal/daily/${slug}.html`, {
+      title: `${row.sign} Daily Rashifal — ${dateShort}`,
+      description: `${row.sign} daily rashifal, ${dateShort}: Moon in ${f.moon.signName} (${f.moon.nakshatra}), the slow transits' houses from your Moon sign — facts printed.`,
+      path: `/rashifal/daily/${slug}.html`,
+      crumbs: [["Home", "/"], ["Rashifal", "/rashifal/"], ["Daily", "/rashifal/daily/"], [row.sign, `/rashifal/daily/${slug}.html`]],
+      waText: `${row.sign} Daily Rashifal (${dateLong}): ${row.text.split(". ")[0]}.`,
+      jsonld: [faqLdR(DAILY_FAQ)],
+      alternates: [
+        { hreflang: "en", href: `/rashifal/daily/${slug}/` },
+        { hreflang: "hi", href: `/hi/rashifal/daily/${slug}/` },
+        { hreflang: "x-default", href: `/rashifal/daily/${slug}/` },
+      ],
+      related: [
+        [`${row.sign} weekly rashifal`, `/rashifal/weekly/${slug}/`, "The same transits read over the week."],
+        [`${row.sign} monthly rashifal`, `/rashifal/monthly/${slug}/`, "The same transits read over the month."],
+        ["Daily Panchanga & Muhurta", "/panchang/", "Today's tithi, nakshatra and Rahu Kaal for your city."],
+        ["Free Kundli Calculator", "/", "Your own chart — find the Moon sign this rashifal is read from."],
+      ],
+      body: `
+      <p class="kicker">Daily Rashifal · Moon-sign (Chandra Rashi)</p>
+      <h1>${esc(row.sign)} — Daily Rashifal, ${dateLong}</h1>
+      <p>${esc(row.text)}</p>
+      <h2>The transit facts behind today's reading</h2>
+      <p class="muted">Positions at 00:00 IST today, sidereal (Lahiri); ingress times IST.
+      Houses are counted from your Moon sign, ${esc(row.sign)}. The slow grahas frame the season —
+      the Moon makes the day, which is why this page leads with it.</p>
+      <table class="data"><thead><tr><th>Graha</th><th>Position today</th><th>House from ${esc(row.sign)}</th></tr></thead>
+      <tbody>
+      <tr><td>Moon</td><td>${esc(f.moon.signName)} — ${esc(f.moon.nakshatra)}, pada ${f.moon.pada}${f.moon.ingress ? ` → enters ${esc(SIGNS[f.moon.ingress.toSign])} at ${f.moon.ingress.time} IST` : ""}</td><td>${f.moon.house}${f.moon.ingress ? ` → ${f.moon.ingress.house}` : ""}</td></tr>
+      ${factRows}
+      </tbody></table>
+      ${f.ingresses.length ? `<p>Also today: ${f.ingresses.map((g) => `${esc(g.planet)} enters ${esc(SIGNS[g.toSign])} at ${g.time} IST`).join("; ")}.</p>` : ""}
+      ${stripEn}
+      <h2>All 12 Moon signs — today</h2>
+      <ul class="tight">${resEn.rows.map((r2) => `<li><a href="/rashifal/daily/${slugify(r2.sign)}.html">${esc(r2.sign)} daily rashifal</a></li>`).join("")}</ul>
+      <p>More for ${esc(row.sign)}: <a href="/rashifal/weekly/${slug}.html">${esc(row.sign)} weekly rashifal</a> ·
+      <a href="/rashifal/monthly/${slug}.html">${esc(row.sign)} monthly rashifal</a> ·
+      <a href="/hi/rashifal/daily/${slug}.html">यह राशिफल हिन्दी में</a></p>
+      <h2>Questions people ask</h2>
+      ${DAILY_FAQ.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join("")}
+      <p><a class="cta" href="/">Your own kundli, dashas and transits — free</a></p>`,
+    });
+
+    const rowH = resHi.rows[s];
+    const fh = rowH.facts;
+    const factRowsHi = fh.slow.map((x) => `<tr><td>${esc(PLANETS_HI[x.planet])}</td><td>${esc(SIGNS_HI[x.sign])}</td><td>${x.house}</td></tr>`).join("");
+    page(`hi/rashifal/daily/${slug}.html`, {
+      title: `${rowH.signHi} दैनिक राशिफल — ${dateHi}`,
+      description: `${rowH.signHi} दैनिक राशिफल, ${dateHi}: चन्द्र ${fh.moon.signNameHi} राशि में (${fh.moon.nakshatraHi}), शनि, गुरु, राहु, केतु के भाव आपकी चंद्र राशि से — तथ्यों सहित।`,
+      path: `/hi/rashifal/daily/${slug}.html`,
+      lang: "hi",
+      crumbs: [["मुख्य पृष्ठ", "/hi/"], ["राशिफल", "/rashifal/"], ["दैनिक", "/hi/rashifal/daily/"], [rowH.signHi, `/hi/rashifal/daily/${slug}.html`]],
+      waText: `${rowH.signHi} दैनिक राशिफल (${dateHi}): ${rowH.text.split("।")[0]}।`,
+      jsonld: [faqLdR(DAILY_FAQ_HI)],
+      alternates: [
+        { hreflang: "en", href: `/rashifal/daily/${slug}/` },
+        { hreflang: "hi", href: `/hi/rashifal/daily/${slug}/` },
+        { hreflang: "x-default", href: `/rashifal/daily/${slug}/` },
+      ],
+      related: [
+        [`${row.sign} weekly rashifal (English)`, `/rashifal/weekly/${slug}/`, "The same transits read over the week."],
+        [`${row.sign} monthly rashifal (English)`, `/rashifal/monthly/${slug}/`, "The same transits read over the month."],
+        ["Daily Panchanga & Muhurta", "/panchang/", "Today's tithi, nakshatra and Rahu Kaal for your city."],
+        ["Free Kundli Calculator", "/", "Your own chart — find the Moon sign this rashifal is read from."],
+      ],
+      body: `
+      <p class="kicker">दैनिक राशिफल · चंद्र राशि</p>
+      <h1>${esc(rowH.signHi)} — दैनिक राशिफल, ${dateHi}</h1>
+      <p>${esc(rowH.text)}</p>
+      <h2>आज के पठन के पीछे के गोचर तथ्य</h2>
+      <p class="muted">स्थितियाँ आज 00:00 IST पर, निरयन (लाहिरी); प्रवेश-समय IST में।
+      भाव आपकी चंद्र राशि, ${esc(rowH.signHi)}, से गिने गए हैं। धीमे ग्रह ऋतु का ढाँचा बनाते हैं —
+      दिन चन्द्र बनाता है, इसलिए यह पृष्ठ उसी से शुरू होता है।</p>
+      <table class="data"><thead><tr><th>ग्रह</th><th>आज की स्थिति</th><th>${esc(rowH.signHi)} से भाव</th></tr></thead>
+      <tbody>
+      <tr><td>चन्द्र</td><td>${esc(fh.moon.signNameHi)} — ${esc(fh.moon.nakshatraHi)}, चरण ${fh.moon.pada}${fh.moon.ingress ? ` → ${fh.moon.ingress.time} IST पर ${esc(SIGNS_HI[fh.moon.ingress.toSign])} में प्रवेश` : ""}</td><td>${fh.moon.house}${fh.moon.ingress ? ` → ${fh.moon.ingress.house}` : ""}</td></tr>
+      ${factRowsHi}
+      </tbody></table>
+      ${fh.ingresses.length ? `<p>आज ही: ${fh.ingresses.map((g) => `${esc(PLANETS_HI[g.planet])} ${g.time} IST पर ${esc(SIGNS_HI[g.toSign])} में प्रवेश करता है`).join("; ")}।</p>` : ""}
+      ${stripHi}
+      <h2>सभी 12 चंद्र राशियाँ — आज</h2>
+      <ul class="tight">${resHi.rows.map((r2) => `<li><a href="/hi/rashifal/daily/${slugify(r2.sign)}.html">${esc(r2.signHi)} दैनिक राशिफल</a></li>`).join("")}</ul>
+      <p>${esc(rowH.signHi)} के लिए और: <a href="/rashifal/weekly/${slug}.html">साप्ताहिक राशिफल (English)</a> ·
+      <a href="/rashifal/monthly/${slug}.html">मासिक राशिफल (English)</a> ·
+      <a href="/rashifal/daily/${slug}.html">This rashifal in English</a></p>
+      <h2>लोग क्या पूछते हैं</h2>
+      ${DAILY_FAQ_HI.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join("")}
+      <p><a class="cta" href="/">अपनी कुंडली, दशा और गोचर — निःशुल्क</a></p>`,
+    });
+  }
+
+  page("rashifal/daily/index.html", {
+    title: `Daily Rashifal — All 12 Moon Signs, ${dateShort} | KundliVed`,
+    description: `Daily rashifal for ${dateLong}: the Moon in ${moonEn.signName} (${moonEn.nakshatra}), all 12 Moon signs with the day's transit facts printed — updated daily.`,
+    path: "/rashifal/daily/",
+    crumbs: [["Home", "/"], ["Rashifal", "/rashifal/"], ["Daily", "/rashifal/daily/"]],
+    alternates: [
+      { hreflang: "en", href: "/rashifal/daily/" },
+      { hreflang: "hi", href: "/hi/rashifal/daily/" },
+      { hreflang: "x-default", href: "/rashifal/daily/" },
+    ],
+    body: `
+    <p class="kicker">Daily Rashifal · Moon-sign (Chandra Rashi)</p>
+    <h1>Daily rashifal — ${dateLong}</h1>
+    <p>The Moon is in <strong>${esc(moonEn.signName)}</strong> today, in ${esc(moonEn.nakshatra)} nakshatra${moonEn.ingress ? `, and enters <strong>${esc(SIGNS[moonEn.ingress.toSign])}</strong> at ${moonEn.ingress.time} IST` : ""}.
+    Each sign's page below is built from that position and the day's slow transits — the facts are
+    printed on the page, not just the words. This page is recomputed every day; there are no
+    dated archive copies.</p>
+    <div class="card"><ul class="tight">${resEn.rows.map((r) => `<li><a href="/rashifal/daily/${slugify(r.sign)}.html">${esc(r.sign)}</a> — ${esc(r.text.split(". ")[0])}.</li>`).join("")}</ul></div>
+    ${stripEn}
+    <p>Longer views: <a href="/rashifal/weekly/index.html">weekly rashifal</a> ·
+    <a href="/rashifal/monthly/index.html">monthly rashifal</a> · <a href="/hi/rashifal/daily/index.html">दैनिक राशिफल हिन्दी में</a></p>`,
+  });
+  page("hi/rashifal/daily/index.html", {
+    title: `दैनिक राशिफल — सभी 12 चंद्र राशियाँ, ${GD} ${MONTHS_BY_LANG.hi[GM - 1]} ${GY}`,
+    description: `दैनिक राशिफल, ${dateHi}: चन्द्र ${moonHi.signNameHi} राशि में (${moonHi.nakshatraHi}) — सभी 12 चंद्र राशियों के आज के गोचर तथ्य सहित, प्रतिदिन अद्यतन।`,
+    path: "/hi/rashifal/daily/",
+    lang: "hi",
+    crumbs: [["मुख्य पृष्ठ", "/hi/"], ["राशिफल", "/rashifal/"], ["दैनिक", "/hi/rashifal/daily/"]],
+    alternates: [
+      { hreflang: "en", href: "/rashifal/daily/" },
+      { hreflang: "hi", href: "/hi/rashifal/daily/" },
+      { hreflang: "x-default", href: "/rashifal/daily/" },
+    ],
+    body: `
+    <p class="kicker">दैनिक राशिफल · चंद्र राशि</p>
+    <h1>दैनिक राशिफल — ${dateHi}</h1>
+    <p>चन्द्र आज <strong>${esc(moonHi.signNameHi)}</strong> राशि में है, ${esc(moonHi.nakshatraHi)} नक्षत्र में${moonHi.ingress ? `, और ${moonHi.ingress.time} IST पर <strong>${esc(SIGNS_HI[moonHi.ingress.toSign])}</strong> राशि में प्रवेश करेगा` : ""}।
+    नीचे हर राशि का पृष्ठ इसी स्थिति और दिन के धीमे गोचरों से बना है — तथ्य पृष्ठ पर छपे हैं,
+    केवल शब्द नहीं। यह पृष्ठ हर दिन पुनः गणना होता है; तिथि-वार संग्रह प्रतियाँ नहीं बनतीं।</p>
+    <div class="card"><ul class="tight">${resHi.rows.map((r) => `<li><a href="/hi/rashifal/daily/${slugify(r.sign)}.html">${esc(r.signHi)}</a> — ${esc(r.text.split("।")[0])}।</li>`).join("")}</ul></div>
+    ${stripHi}
+    <p>दीर्घ दृश्य: <a href="/rashifal/weekly/index.html">साप्ताहिक राशिफल (English)</a> ·
+    <a href="/rashifal/monthly/index.html">मासिक राशिफल (English)</a> · <a href="/rashifal/daily/index.html">Daily rashifal in English</a></p>`,
+  });
+}
 
 /* ------------------------------------------------------------------ */
 /* 5. Nakshatra + Tithi reference pages (with computed next dates)     */
@@ -761,6 +993,12 @@ for (let t = 1; t <= 30; t++) {
     path: `/tithi/${slug}.html`,
     crumbs: [["Home", "/"], ["Tithis", "/tithi/"], [`${info.name} (${t})`, `/tithi/${slug}.html`]],
     waText: `${info.name} tithi — next dates at sunrise in Delhi:`,
+    related: [
+      [`${tithiInfo(t === 1 ? 30 : t - 1).name} tithi`, `/tithi/${t === 1 ? 30 : t - 1}-${slugify(tithiInfo(t === 1 ? 30 : t - 1).name)}/`, "The tithi before this one."],
+      [`${tithiInfo(t === 30 ? 1 : t + 1).name} tithi`, `/tithi/${t === 30 ? 1 : t + 1}-${slugify(tithiInfo(t === 30 ? 1 : t + 1).name)}/`, "The tithi after this one."],
+      ["Daily Panchanga & Muhurta", "/panchang/", "Today's tithi, nakshatra and Rahu Kaal for your city."],
+      ["Festival & Vrat Calendar", "/calendar/", "Festivals are fixed by tithi — see the deciding rule on every date."],
+    ],
     body: `
     <p class="kicker">Tithi ${t} of 30</p>
     <h1>${esc(info.name)}</h1>
@@ -1150,9 +1388,183 @@ seoPage("hi/index.html", {
     <p class="muted">Windows are computed by daily sampling of Saturn's sidereal sign at noon UT;
     an ingress date is the first sampled day in the new sign. Your personal status — today's
     phase and your lifetime Sade Sati timeline — is computed in the calculator.</p>
+    <p>Not sure whether a window is running for you right now? The
+    <a href="/sade-sati-calculator/">Sade Sati calculator</a> shows today's phase for every
+    Moon sign and takes you from your birth date to your personal timeline.</p>
     <p><a class="cta" href="/">Your Sade Sati status &amp; lifetime timeline — free kundli</a></p>
     <h2>Questions people ask</h2>
     ${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`,
+  });
+}
+
+/* ---- SEO Round 2: Sade Sati calculator landing + Dosha Checker ---- */
+{
+  const runsNow = saturnRuns(engine, "2024-01-01", addDays(GEN_DATE, 400));
+  const runToday = runsNow.find((r) => r.fromISO <= GEN_DATE && GEN_DATE <= r.toISO) || runsNow[runsNow.length - 1];
+  const S = runToday.sign;
+  const signName = (i) => SIGNS[((i % 12) + 12) % 12];
+  const phaseRows = [
+    ["Rising phase (first 2½ years)", signName(S - 1)],
+    ["Peak phase (the middle 2½ years)", signName(S)],
+    ["Setting phase (the last 2½ years)", signName(S + 1)],
+    ["Dhaiya — Saturn 4th from the Moon sign", signName(S - 3)],
+    ["Dhaiya — Saturn 8th from the Moon sign", signName(S - 7)],
+  ].map(([phase, moon]) => `<tr><td>${phase}</td><td>${esc(moon)} Moon sign</td></tr>`).join("");
+  const faqSS = [
+    { q: "What is Sade Sati?", a: "Saturn's transit across the three signs around your Moon sign — the one before it, the Moon sign itself, and the one after. Saturn spends about 2½ years in a sign, so the full passage takes about 7½ years (sade sati = seven and a half). The tradition divides it into rising, peak and setting phases of 2½ years each." },
+    { q: "How do I calculate my Sade Sati from my date of birth?", a: "Your date of birth (with time and place) fixes your Moon sign; Sade Sati runs whenever Saturn transits the sign before, the same as, or after that Moon sign. Enter your birth details in the free calculator — the Deep Sky section computes your current phase and your full lifetime Sade Sati timeline, past and future, on your device." },
+    { q: `Is Sade Sati running today, and for whom?`, a: `Yes, for three Moon signs at a time. Today Saturn is in ${signName(S)} (since ${fmtDateLong(runToday.fromISO)}, until ${fmtDateLong(runToday.toISO)}), so ${signName(S - 1)} Moon is in the rising phase, ${signName(S)} in the peak phase and ${signName(S + 1)} in the setting phase. ${signName(S - 3)} and ${signName(S - 7)} Moon signs are in Dhaiya.` },
+    { q: "How long does Sade Sati last, and how often does it come?", a: "About 7½ years per passage — roughly 2½ years in each of the three signs. Saturn takes about 29½ years to cross the whole zodiac, so a Sade Sati passage typically returns every 29–30 years; most people meet two or three in a lifetime. Short returns happen when Saturn's retrograde loop re-enters a sign it just left." },
+    { q: "What is Dhaiya (Kantaka / Ashtama Shani)?", a: "The shorter Saturn windows: Saturn transiting the 4th sign from your Moon sign is Kantaka Shani, and the 8th is Ashtama Shani. Each lasts about 2½ years (dhaiya = two and a half) and the tradition reads them as demanding in the same register as Sade Sati, though shorter." },
+  ];
+  seoPage("sade-sati-calculator/index.html", {
+    title: "Sade Sati Calculator — Your Phase by Moon Sign | KundliVed",
+    description: `Sade Sati calculator: Saturn is in ${signName(S)} today — see which Moon signs are in each phase now, then get your personal timeline from your birth date.`,
+    path: "/sade-sati-calculator",
+    crumbs: [["Home", "/"], ["Sade Sati Calculator", "/sade-sati-calculator"]],
+    jsonld: [{ ...WA_TOOL, name: "KundliVed — Sade Sati Calculator", url: SITE + "/sade-sati-calculator" }, faqLd(faqSS)],
+    related: [
+      ["Sade Sati & Dhaiya 2026–2027", "/sade-sati-2026-2027/", "Every phase window of 2026–27 by Moon sign, with ingress dates."],
+      ["Daily Rashifal", "/rashifal/daily/", "Today's Moon and transits for your Moon sign."],
+      ["Free Kundli Calculator", "/", "The full chart — Moon sign, dashas and your Sade Sati timeline."],
+      ["Method & the 103-Chart Benchmark", "/method/", "How every number on this site is verified."],
+    ],
+    body: `
+    <p class="kicker">Transit Calculator</p>
+    <h1>Sade Sati Calculator — Saturn's 7½ Years, Counted from Your Moon</h1>
+    <p>Sade Sati is not a property of a calendar year; it is a relation between Saturn's
+    current sign and <em>your</em> Moon sign. Saturn is in <strong>${esc(signName(S))}</strong>
+    today — it entered on ${fmtDateLong(runToday.fromISO)} and stays until
+    ${fmtDateLong(runToday.toISO)}. Counted from that one fact, the Moon signs in a Saturn
+    window right now are:</p>
+    <table class="data"><thead><tr><th>Phase today</th><th>Moon sign</th></tr></thead>
+    <tbody>${phaseRows}</tbody></table>
+    <h2>Your own timeline, from your birth date</h2>
+    <p>Enter your birth date, time and place in the calculator and open <strong>Deep Sky →
+    Sade Sati</strong>: it computes your Moon sign, your current phase (if any), and every
+    Sade Sati and Dhaiya window of your lifetime — the ones behind you and the ones ahead —
+    from Saturn's actual transits, including the short re-entries its retrograde loops
+    cause. It all runs on your device; nothing is stored.</p>
+    <p>For the two years ahead in full, see the <a href="/sade-sati-2026-2027/">Sade Sati
+    2026–2027 windows</a> — every phase change by Moon sign, with dates.</p>
+    <p><a class="cta" href="/">Calculate your Sade Sati — free kundli</a></p>
+    <h2>Questions people ask</h2>
+    ${faqSS.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`,
+  });
+
+  const faqDosha = [
+    { q: "What is a dosha in a kundli?", a: "A dosha is a classical defect-pattern: a defined configuration the tradition treats as a headwind for a specific area of life. KundliVed checks three of the most asked-about — Manglik Dosha (Mars), Kaal Sarp Dosha (the Rahu–Ketu axis) and Pitra Dosha (Sun or Moon joined with Rahu or Ketu) — and prints the rule it applied, so a 'dosha found' claim can always be checked." },
+    { q: "How does KundliVed check doshas?", a: "In the browser, from the chart itself: make your free kundli and the dosha section applies the rules on these pages — Mars's house counted from the Lagna, the Moon and Venus for Manglik; the seven grahas' side of the Rahu–Ketu axis for Kaal Sarp; Sun/Moon conjunction with the nodes for Pitra — and applies the classical cancellations before reporting anything." },
+    { q: "Does having a dosha mean something bad will happen?", a: "No. A dosha is a pattern in a classical interpretive system, not a measurement of your future. KundliVed reports the pattern and its traditional reading, shows the cancellations that soften or remove it, and makes no predictions — treat any site that sells you a remedy for a dosha with suspicion." },
+  ];
+  seoPage("dosha-checker/index.html", {
+    title: "Dosha Checker — Manglik, Kaal Sarp & Pitra | KundliVed",
+    description: "Free dosha checker: Manglik, Kaal Sarp and Pitra Dosha computed from your chart, with the classical rules and cancellations printed — no sign-up.",
+    path: "/dosha-checker",
+    crumbs: [["Home", "/"], ["Dosha Checker", "/dosha-checker"]],
+    jsonld: [{ ...WA_TOOL, name: "KundliVed — Dosha Checker", url: SITE + "/dosha-checker" }, faqLd(faqDosha)],
+    related: [
+      ["Manglik Dosha — the Rule & Cancellations", "/dosha-checker/manglik-dosha/", "Mars in houses 1, 2, 4, 7, 8, 12 — and the classical exceptions that cancel it."],
+      ["Kaal Sarp Dosha — the 12 Types", "/dosha-checker/kaal-sarp-dosha/", "All seven grahas on one side of the Rahu–Ketu axis, typed by Rahu's house."],
+      ["Kundli Matching (Gun Milan)", "/kundli-matching/", "Matching checks both partners' doshas beside the 36-point score."],
+      ["Free Kundli Calculator", "/", "Make the chart the dosha checks run on — free, on your device."],
+    ],
+    body: `
+    <p class="kicker">Chart Checks</p>
+    <h1>Dosha Checker — the Rules Printed, the Cancellations Applied</h1>
+    <p>Most dosha pages announce a verdict. KundliVed prints the rule instead. Make your
+    free kundli and the chart's dosha section checks all three patterns below — from the
+    Lagna, the Moon and Venus where the tradition counts from all three — and applies the
+    classical cancellations <em>before</em> it reports, so a cancelled dosha is never shown
+    as a bare alarm.</p>
+    <ul class="tight">
+      <li><a href="/dosha-checker/manglik-dosha.html">Manglik Dosha</a> — Mars in the 1st, 2nd, 4th, 7th, 8th or 12th house; its cancellations decide most real cases.</li>
+      <li><a href="/dosha-checker/kaal-sarp-dosha.html">Kaal Sarp Dosha</a> — all seven grahas on one side of the Rahu–Ketu axis; twelve types by Rahu's house.</li>
+      <li><strong>Pitra Dosha</strong> — the Sun or the Moon in the same sign as Rahu or Ketu; checked in the same report, defined openly here because the tradition's definitions vary.</li>
+    </ul>
+    <p><a class="cta" href="/">Check your chart's doshas — free kundli</a></p>
+    <h2>Questions people ask</h2>
+    ${faqDosha.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`,
+  });
+
+  const faqManglik = [
+    { q: "What is Manglik Dosha?", a: "The classical pattern in which Mars occupies the 1st, 2nd, 4th, 7th, 8th or 12th house of a chart. Because those houses touch the self, family resources, home, partnership, longevity and loss, the tradition reads Mars there as a headwind for marriage in particular. KundliVed counts the houses from the Lagna, the Moon and Venus — the three reference points the tradition itself uses." },
+    { q: "What cancels Manglik Dosha?", a: "The classical cancellations KundliVed applies: Mars in its own sign (Aries or Scorpio) or exalted (Capricorn); Mars in Jupiter's signs (Sagittarius or Pisces); Jupiter aspecting Mars; and, for a 7th-house Mars, a Cancer or Capricorn Lagna. A chart can carry the pattern and a cancellation at once — the report shows both." },
+    { q: "Is Manglik Dosha checked from the Lagna or the Moon?", a: "From all three classical reference points — the Lagna, the Moon and Venus. Sites differ here, which is one reason verdicts differ; KundliVed checks all three and prints which of them carry the pattern." },
+    { q: "Does Manglik Dosha expire or reduce with age?", a: "A common tradition holds that its force reduces after the age of 28. That is a belief, not a computed quantity, so KundliVed labels it as tradition and does not build it into the check." },
+  ];
+  seoPage("dosha-checker/manglik-dosha/index.html", {
+    title: "Manglik Dosha — Rule, Cancellations & Check | KundliVed",
+    description: "Manglik Dosha explained by its rule: Mars in houses 1, 2, 4, 7, 8, 12 from Lagna, Moon and Venus — and the classical cancellations that remove it.",
+    path: "/dosha-checker/manglik-dosha",
+    crumbs: [["Home", "/"], ["Dosha Checker", "/dosha-checker"], ["Manglik Dosha", "/dosha-checker/manglik-dosha"]],
+    jsonld: [{ "@type": "Article", headline: "Manglik Dosha — the rule and its cancellations", url: SITE + "/dosha-checker/manglik-dosha" }, faqLd(faqManglik)],
+    related: [
+      ["Kaal Sarp Dosha — the 12 Types", "/dosha-checker/kaal-sarp-dosha/", "The Rahu–Ketu axis pattern, typed by Rahu's house."],
+      ["Kundli Matching (Gun Milan)", "/kundli-matching/", "Both partners' Manglik status is checked beside the 36-point score."],
+      ["Dosha Checker", "/dosha-checker/", "All three dosha checks — Manglik, Kaal Sarp and Pitra."],
+      ["Free Kundli Calculator", "/", "Make the chart this check runs on — free, on your device."],
+    ],
+    body: `
+    <p class="kicker">Dosha · Mars</p>
+    <h1>Manglik Dosha — the Rule, and the Cancellations That Decide Most Cases</h1>
+    <p><strong>The rule.</strong> A chart is Manglik when Mars stands in the <strong>1st, 2nd,
+    4th, 7th, 8th or 12th house</strong>. KundliVed counts those houses from three reference
+    points — the <strong>Lagna</strong>, the <strong>Moon</strong> and <strong>Venus</strong> —
+    because the tradition itself reads the pattern from all three, and a verdict that names
+    only one of them is incomplete.</p>
+    <p><strong>The cancellations.</strong> The same tradition that defines the dosha defines
+    its exceptions, and they decide most real cases:</p>
+    <ul class="tight">
+      <li>Mars in its <strong>own sign</strong> — Aries or Scorpio — or <strong>exalted</strong> in Capricorn.</li>
+      <li>Mars in <strong>Jupiter's signs</strong> — Sagittarius or Pisces.</li>
+      <li><strong>Jupiter aspects Mars</strong> in the chart.</li>
+      <li>For a <strong>7th-house Mars</strong>: a Cancer or Capricorn Lagna.</li>
+    </ul>
+    <p>KundliVed's report applies these before it speaks: if a cancellation holds, the
+    report says the dosha is present but cancelled, and names the exception — it never
+    prints a bare "you are Manglik".</p>
+    <p><a class="cta" href="/">Check your Manglik status — free kundli</a></p>
+    <h2>Questions people ask</h2>
+    ${faqManglik.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`,
+  });
+
+  const KS_TYPES = ["Anant", "Kulik", "Vasuki", "Shankhpal", "Padma", "Mahapadma", "Takshak", "Karkotak", "Shankhchud", "Ghatak", "Vishdhar", "Sheshnag"];
+  const faqKaal = [
+    { q: "What is Kaal Sarp Dosha?", a: "The pattern in which all seven grahas — Sun, Moon, Mars, Mercury, Jupiter, Venus and Saturn — stand on one side of the Rahu–Ketu axis, so the axis divides the chart with every planet hemmed between the nodes. KundliVed tests the sidereal longitudes directly: if even one graha stands on the other side, the pattern is not formed." },
+    { q: "What are the 12 types of Kaal Sarp Dosha?", a: `The type is named by the house Rahu occupies, counted from the Lagna: ${KS_TYPES.map((t, i) => `${t} (Rahu in the ${i + 1}${["st", "nd", "rd"][i] || "th"} house)`).join(", ")}.` },
+    { q: "Is Kaal Sarp Dosha in the classical texts?", a: "Honestly: the named twelve-type scheme is a later, popular formulation rather than a Brihat Parashara Hora Shastra definition. KundliVed computes the pattern because readers ask for it, prints the geometry it tested, and labels the scheme's provenance — the same standard it applies to every traditional reading on the site." },
+  ];
+  seoPage("dosha-checker/kaal-sarp-dosha/index.html", {
+    title: "Kaal Sarp Dosha — the 12 Types & the Check | KundliVed",
+    description: "Kaal Sarp Dosha by its geometry: all seven grahas on one side of the Rahu–Ketu axis — the 12 types by Rahu's house, and how the check is computed.",
+    path: "/dosha-checker/kaal-sarp-dosha",
+    crumbs: [["Home", "/"], ["Dosha Checker", "/dosha-checker"], ["Kaal Sarp Dosha", "/dosha-checker/kaal-sarp-dosha"]],
+    jsonld: [{ "@type": "Article", headline: "Kaal Sarp Dosha — the 12 types and the check", url: SITE + "/dosha-checker/kaal-sarp-dosha" }, faqLd(faqKaal)],
+    related: [
+      ["Manglik Dosha — the Rule & Cancellations", "/dosha-checker/manglik-dosha/", "Mars in houses 1, 2, 4, 7, 8, 12 — and the exceptions that cancel it."],
+      ["Dosha Checker", "/dosha-checker/", "All three dosha checks — Manglik, Kaal Sarp and Pitra."],
+      ["Kundli Matching (Gun Milan)", "/kundli-matching/", "Dosha checks for both partners beside the 36-point score."],
+      ["Free Kundli Calculator", "/", "Make the chart this check runs on — free, on your device."],
+    ],
+    body: `
+    <p class="kicker">Dosha · Rahu–Ketu</p>
+    <h1>Kaal Sarp Dosha — the Axis, the 12 Types, and an Honest Provenance</h1>
+    <p><strong>The pattern.</strong> Draw the Rahu–Ketu axis across the chart. If all seven
+    grahas — Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn — stand on <strong>one side</strong>
+    of it, the tradition calls the chart Kaal Sarp. KundliVed tests the sidereal longitudes
+    directly, so the check is geometry, not opinion: one graha on the other side and the
+    pattern is not formed.</p>
+    <p><strong>The 12 types</strong> are named by Rahu's house from the Lagna:</p>
+    <table class="data"><thead><tr><th>Rahu's house</th><th>Type</th></tr></thead>
+    <tbody>${KS_TYPES.map((t, i) => `<tr><td>${i + 1}</td><td>${t}</td></tr>`).join("")}</tbody></table>
+    <p><strong>Provenance, printed.</strong> The twelve-type scheme is a later, popular
+    formulation — it is not a definition from Brihat Parashara Hora Shastra. KundliVed
+    computes the pattern because readers ask for it, and labels where it comes from rather
+    than dressing it as classical authority.</p>
+    <p><a class="cta" href="/">Check your chart for Kaal Sarp — free kundli</a></p>
+    <h2>Questions people ask</h2>
+    ${faqKaal.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`,
   });
 }
 
@@ -1174,7 +1586,7 @@ seoPage("hi/index.html", {
     where the deciding rule is printed beside the date.</p>
     <h2>Eclipses 2026–2027</h2>
     <table class="data"><thead><tr><th>Date</th><th>Eclipse</th><th>Type</th></tr></thead><tbody>
-    ${ecl.map((e) => `<tr><td>${fmtDateLong(e.dateISO)}</td><td>${e.kind} eclipse</td><td>${esc(e.type)}</td></tr>`).join("")}
+    ${ecl.map((e) => `<tr><td><a href="/grahan/${e.dateISO}-${e.kind === "Solar" ? "surya" : "chandra"}-grahan.html">${fmtDateLong(e.dateISO)}</a></td><td>${e.kind} eclipse</td><td>${esc(e.type)}</td></tr>`).join("")}
     </tbody></table>
     <p class="muted">Eclipse instants come from the Swiss eclipse search — the same functions
     whose 2024–2031 output the site verified row-for-row against NASA's Five Millennium Canon.
@@ -1189,6 +1601,145 @@ seoPage("hi/index.html", {
     <a href="/calendar/${y}/purnima">Purnima dates ${y} with rules</a></p>`).join("")}
     <p><a class="cta" href="/panchang">Today's panchang for your city</a></p>`,
   });
+}
+
+/* ---- SEO Round 2: Grahan (eclipse) hub + per-event pages ----
+   Facts only, all computed: the instant of maximum in IST, the eclipsed
+   body's sidereal sign + nakshatra at maximum, the Saros series, the
+   eclipse magnitude (lunar) or the point of greatest eclipse (solar),
+   and the eclipsed body's altitude over Delhi at maximum — the honest
+   basis for the India-visibility sentence. No visibility claim is
+   printed that those numbers do not support. */
+{
+  const swe = engine.swe;
+  const F = swe.SEFLG_SWIEPH;
+  const DELHI_GEO = [77.2088, 28.6139, 0];
+  const istOf = (jd) => {
+    const d = new Date((jd - 2440587.5) * 86400000 + 330 * 60000);
+    return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
+  };
+  const latLon = (lat, lon) => `${Math.abs(lat).toFixed(1)}° ${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(1)}° ${lon >= 0 ? "E" : "W"}`;
+  const grahanSlug = (e) => `${e.dateISO}-${e.kind === "Solar" ? "surya" : "chandra"}-grahan`;
+  const events = eclipsesOfYears(engine, FEST_YEARS).map((e) => {
+    const bodyName = e.kind === "Solar" ? "Sun" : "Moon";
+    const row = transitRowsAt(engine, e.jd).find((r) => r.name === bodyName);
+    let alt = null;
+    try {
+      const pos = swe.calc_ut(e.jd, bodyName === "Sun" ? swe.SE_SUN : swe.SE_MOON, F);
+      const az = swe.azalt(e.jd, 0, DELHI_GEO, 0, 0, [pos[0], pos[1]]);
+      if (az && typeof az.trueAltitude === "number") alt = az.trueAltitude;
+    } catch { /* altitude stays null; the page then prints no visibility sentence */ }
+    let saros = null, magnitude = null, greatest = null;
+    try {
+      if (e.kind === "Solar") {
+        const w = swe.sol_eclipse_where(e.jd, F);
+        if (w) { saros = Math.round(w.attr[9]); greatest = latLon(w.geopos[1], w.geopos[0]); }
+      } else {
+        const h = swe.lun_eclipse_how(e.jd, F, DELHI_GEO);
+        if (h) {
+          saros = Math.round(h.attr[9]);
+          magnitude = e.type === "Penumbral" ? h.attr[1] : h.attr[0];
+        }
+      }
+    } catch { /* Saros/magnitude stay null and are simply not printed */ }
+    return { ...e, maxIST: istOf(e.jd), bodyName, signName: row.signName, nakshatra: row.nakshatra.name, pada: row.nakshatra.pada, alt, saros, magnitude, greatest };
+  });
+  const visSentence = (e) => {
+    if (e.alt === null) return "";
+    const altTxt = `${e.alt > 0 ? "+" : "−"}${Math.abs(e.alt).toFixed(1)}°`;
+    if (e.kind === "Lunar") {
+      return e.alt > 0
+        ? `At maximum the Moon stands ${altTxt} above the horizon in Delhi — the moment of maximum is visible from India, weather permitting.`
+        : `At maximum the Moon stands ${altTxt} — below the horizon in Delhi — so the moment of maximum is not visible from India; stages nearer moonrise or moonset may still be seen.`;
+    }
+    return e.alt > 0
+      ? `At maximum the Sun stands ${altTxt} above the horizon in Delhi. The point of greatest eclipse is at ${e.greatest} — how much of the eclipse a given Indian city sees depends on the Moon's shadow path from there.`
+      : `At maximum the Sun stands ${altTxt} — below the horizon in Delhi — so this eclipse is not visible from India. The point of greatest eclipse is at ${e.greatest}.`;
+  };
+
+  const faqGrahan = [
+    { q: "How are these eclipse dates and times computed?", a: "With the Swiss Ephemeris eclipse search — the same functions whose 2024–2031 output this site verified row-for-row against NASA's Five Millennium Canon. The time printed is the instant of greatest eclipse, converted to IST; the sign and nakshatra are the eclipsed body's sidereal (Lahiri) position at that instant." },
+    { q: "What is a Saros series?", a: "Eclipses repeat in families: a Saros cycle of about 18 years and 11 days after which a very similar eclipse recurs. Each event page prints its Saros number — the series the eclipse belongs to — computed by the same Swiss functions." },
+    { q: "Does an eclipse affect my chart?", a: "Whether an eclipse touches your natal points is a computation, not a mood: the calculator's lifetime eclipse-hit finder checks every eclipse of your lifetime against your chart's points within a declared 3° orb, and prints the hits with their dates." },
+  ];
+  seoPage("grahan/index.html", {
+    title: "Grahan 2026–2027 — Eclipse Dates & Facts | KundliVed",
+    description: "All nine solar and lunar eclipses of 2026–2027 with computed facts: IST time of maximum, the eclipsed body's sign and nakshatra, Saros, India visibility.",
+    path: "/grahan",
+    crumbs: [["Home", "/"], ["Grahan 2026–2027", "/grahan"]],
+    jsonld: [{ "@type": "FAQPage", mainEntity: faqGrahan.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }],
+    related: [
+      ["2026–2027 Panchang Hub", "/panchang-2026-2027/", "Ekadashi, Purnima and eclipse dates for both years in one place."],
+      ["Festival & Vrat Calendar", "/calendar/", "Every festival of 2026 and 2027 with its deciding rule."],
+      ["Daily Panchanga & Muhurta", "/panchang/", "Today's tithi, nakshatra and Rahu Kaal for your city."],
+      ["Free Kundli Calculator", "/", "Lifetime eclipse hits on your own chart — Deep Sky, on your device."],
+    ],
+    body: `
+    <p class="kicker">Grahan · Eclipses</p>
+    <h1>Grahan 2026–2027 — every eclipse, with its facts printed</h1>
+    <p>Nine eclipses fall in 2026–2027. Each has its own page with the computed facts —
+    the IST instant of maximum, the eclipsed body's sidereal sign and nakshatra at that
+    instant, its Saros series, and whether the moment of maximum is visible from India
+    (judged from the eclipsed body's altitude over Delhi, printed on the page).</p>
+    <table class="data"><thead><tr><th>Date</th><th>Eclipse</th><th>Type</th><th>Maximum (IST)</th><th>Eclipsed body in</th></tr></thead><tbody>
+    ${events.map((e) => `<tr><td><a href="/grahan/${grahanSlug(e)}.html">${fmtDateLong(e.dateISO)}</a></td><td>${e.kind === "Solar" ? "Surya Grahan (solar)" : "Chandra Grahan (lunar)"}</td><td>${esc(e.type)}</td><td>${e.maxIST}</td><td>${esc(e.signName)} · ${esc(e.nakshatra)}</td></tr>`).join("")}
+    </tbody></table>
+    <p>Subscribe to all of them: the <a href="/calendar/grahan.ics">Grahan calendar feed</a>
+    carries every eclipse of ${FEST_YEARS.join(" and ")} as a calendar event. Whether an
+    eclipse touches <em>your</em> chart is computed separately — see the calculator's
+    lifetime eclipse-hit finder.</p>
+    <p><a class="cta" href="/">Eclipse hits on your own chart — free kundli</a></p>
+    <h2>Questions people ask</h2>
+    ${faqGrahan.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`,
+  });
+
+  for (const e of events) {
+    const kindName = e.kind === "Solar" ? "Surya Grahan (Solar Eclipse)" : "Chandra Grahan (Lunar Eclipse)";
+    const faq = [
+      { q: `When is the ${e.kind === "Solar" ? "solar" : "lunar"} eclipse of ${fmtDateLong(e.dateISO)}?`, a: `Greatest eclipse is at ${e.maxIST} IST on ${fmtDateLong(e.dateISO)} — a ${e.type.toLowerCase()} ${e.kind.toLowerCase()} eclipse${e.saros ? ` of Saros series ${e.saros}` : ""}. All times on this page are IST.` },
+      { q: "Is this eclipse visible from India?", a: visSentence(e) || "Visibility is judged from the eclipsed body's altitude over Delhi at maximum, which this page prints in its facts." },
+      { q: `Which sign and nakshatra is the ${e.bodyName} in at maximum?`, a: `At the instant of maximum the ${e.bodyName} stands in ${e.signName}, in ${e.nakshatra} nakshatra, pada ${e.pada} — sidereal, Lahiri ayanamsa, computed with the Swiss Ephemeris.` },
+    ];
+    seoPage(`grahan/${grahanSlug(e)}/index.html`, {
+      title: `${e.kind === "Solar" ? "Surya" : "Chandra"} Grahan — ${fmtDateLong(e.dateISO)} | KundliVed`,
+      description: `${kindName} on ${fmtDateLong(e.dateISO)}: maximum ${e.maxIST} IST, ${e.bodyName} in ${e.signName} (${e.nakshatra})${e.saros ? `, Saros ${e.saros}` : ""} — India visibility, computed.`,
+      path: `/grahan/${grahanSlug(e)}`,
+      crumbs: [["Home", "/"], ["Grahan", "/grahan"], [`${fmtDateLong(e.dateISO)}`, `/grahan/${grahanSlug(e)}`]],
+      jsonld: [
+        { "@type": "Event", name: `${kindName} — ${fmtDateLong(e.dateISO)}`, startDate: e.dateISO, description: `${e.type} ${e.kind.toLowerCase()} eclipse; greatest eclipse at ${e.maxIST} IST.`, eventStatus: "https://schema.org/EventScheduled", location: { "@type": "Place", name: "India" } },
+        { "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+      ],
+      related: [
+        ["All Grahan dates 2026–2027", "/grahan/", "Every solar and lunar eclipse of both years with its facts."],
+        ["2026–2027 Panchang Hub", "/panchang-2026-2027/", "Ekadashi, Purnima and eclipse dates for both years."],
+        ["Daily Panchanga & Muhurta", "/panchang/", "Today's tithi, nakshatra and Rahu Kaal for your city."],
+        ["Free Kundli Calculator", "/", "Lifetime eclipse hits on your own chart — Deep Sky, on your device."],
+      ],
+      body: `
+      <p class="kicker">Grahan · ${esc(e.type)} ${e.kind} Eclipse</p>
+      <h1>${kindName} — ${fmtDateLong(e.dateISO)}</h1>
+      <div class="facts">
+        <div class="fact"><div class="k">Date</div><div class="v">${fmtDateLong(e.dateISO)}</div></div>
+        <div class="fact"><div class="k">Type</div><div class="v">${esc(e.type)}</div></div>
+        <div class="fact"><div class="k">Maximum (IST)</div><div class="v">${e.maxIST}</div></div>
+        <div class="fact"><div class="k">${e.bodyName} in (sidereal)</div><div class="v">${esc(e.signName)} · ${esc(e.nakshatra)}, pada ${e.pada}</div></div>
+        ${e.saros ? `<div class="fact"><div class="k">Saros series</div><div class="v">${e.saros}</div></div>` : ""}
+        ${e.magnitude !== null && e.magnitude !== undefined ? `<div class="fact"><div class="k">${e.type === "Penumbral" ? "Penumbral" : "Umbral"} magnitude</div><div class="v">${e.magnitude.toFixed(3)}</div></div>` : ""}
+        ${e.greatest ? `<div class="fact"><div class="k">Greatest eclipse at</div><div class="v">${e.greatest}</div></div>` : ""}
+        ${e.alt !== null ? `<div class="fact"><div class="k">${e.bodyName} altitude over Delhi at maximum</div><div class="v">${e.alt > 0 ? "+" : "−"}${Math.abs(e.alt).toFixed(1)}°</div></div>` : ""}
+      </div>
+      <h2>Visible from India?</h2>
+      <p>${esc(visSentence(e))}</p>
+      <p class="muted">Instants come from the Swiss Ephemeris eclipse search — the same
+      functions whose 2024–2031 output this site verified row-for-row against NASA's Five
+      Millennium Canon. The tradition observes a sutak period around an eclipse; KundliVed
+      reports the astronomy and labels the custom as tradition. Whether this eclipse touches
+      your own chart is computed by the calculator's lifetime eclipse-hit finder.</p>
+      <p><a class="cta" href="/">Eclipse hits on your own chart — free kundli</a></p>
+      <h2>Questions people ask</h2>
+      ${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`,
+    });
+  }
 }
 
 /* ---- Rahu Kaal today ---- */
@@ -1312,6 +1863,11 @@ seoPage("hi/index.html", {
     { q: "How does Gun Milan scoring work?", a: "Ashta Koota compares the two Moon nakshatras across eight kootas — Varna (1), Vashya (2), Tara (3), Yoni (4), Graha Maitri (5), Gana (6), Bhakoota (7) and Nadi (8) — for a maximum of 36 points. KundliVed prints every koota's score with its meaning, and flags the classical Nadi and Bhakoota cancellations with their reasons." },
     { q: "Is a low Gun Milan score a verdict?", a: "No — and the page says so. The score is one classical layer; KundliVed shows it beside Mangal Dosha with cancellations, D9 synastry and dasha timing so the comparison is a set of facts, not a single number's judgement." },
     { q: "Are the two birth charts stored?", a: "No. Both charts are computed in your browser; nothing is uploaded or kept." },
+    { q: "What is a good Gun Milan score out of 36?", a: "Classical texts treat 18 of 36 as the minimum acceptable, 25–32 as good and above 32 as excellent — but those bands are the tradition's shorthand, not a measurement. A low score with a cancelled Nadi or Bhakoota dosha reads very differently from the same score without one, which is why KundliVed prints the koota-by-koota working and the cancellations beside the total." },
+    { q: "What are Nadi Dosha and Bhakoota Dosha?", a: "Nadi (8 points, the largest koota) scores zero when both partners share the same nadi — aadi, madhya or antya; classical cancellations apply when the nakshatras differ, the rashis differ, or the pair falls in the excepted nakshatra groups. Bhakoota (7 points) scores zero for the 6–8, 9–5 and 12–2 Moon-sign pairings, with cancellations when the sign lords are friends or shared. KundliVed flags both doshas and their cancellations explicitly, with reasons." },
+    { q: "Does kundli matching check Manglik (Mangal) Dosha?", a: "Yes — for both charts, from the Lagna, the Moon and Venus, with the classical cancellations applied (Mars in its own or exaltation sign, Jupiter's signs or aspect, and the Cancer/Capricorn Lagna exceptions). The standalone dosha pages explain the rules in full: see the Dosha Checker." },
+    { q: "What details are needed for kundli matching?", a: "Each partner's birth date, birth time and birth place — the Moon's nakshatra, which the score is built from, needs a reasonably accurate birth time. Both charts are computed on your device from those details; nothing is stored." },
+    { q: "Can kundli matching be done by date of birth only?", a: "A Moon sign can be estimated from the date alone, but the nakshatra — and with it the Tara, Yoni, Gana and Nadi scores — can change within a day, and Manglik Dosha is counted from the Lagna, which needs the time. KundliVed therefore asks for both birth times and computes the full comparison rather than a date-only shortcut." },
   ];
   seoPage("kundli-matching/index.html", {
     title: "Kundli Matching — Free Gun Milan (36 Points) | KundliVed",
@@ -1319,6 +1875,12 @@ seoPage("hi/index.html", {
     path: "/kundli-matching",
     crumbs: [["Home", "/"], ["Kundli Matching", "/kundli-matching"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Kundli Matching", url: SITE + "/kundli-matching" }, faqLd(faqM)],
+    related: [
+      ["Dosha Checker — Manglik & Kaal Sarp", "/dosha-checker/", "The dosha rules and cancellations the matching report applies, explained in full."],
+      ["Free Kundli", "/free-kundli/", "Each partner's full chart — vargas, dashas, Shadbala and the Chart Receipt."],
+      ["Sade Sati Calculator", "/sade-sati-calculator/", "Whether Saturn's 7½-year window is running for either Moon sign."],
+      ["Method & the 103-Chart Benchmark", "/method/", "How every number on this site is verified."],
+    ],
     body: `
     <p class="kicker">Compatibility</p>
     <h1>Kundli Matching — Gun Milan with Its Working Shown</h1>
@@ -1330,6 +1892,10 @@ seoPage("hi/index.html", {
     period within 30 days.</p>
     <p>Every number carries its rule with it — the same transparency standard as the birth
     chart itself: ayanamsa printed, conventions stated, no stored data, no sign-up.</p>
+    <p>Go deeper: <a href="/guides/what-is-gun-milan.html">what Gun Milan is and how the 36
+    points are built</a>, or check the dosha layer on its own in the
+    <a href="/dosha-checker/">Dosha Checker</a> — Manglik and Kaal Sarp rules, cancellations
+    printed.</p>
     <p><a class="cta" href="/#matching">Match two kundlis — free</a></p>
     <h2>Questions people ask</h2>
     ${faqM.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`,
@@ -1338,6 +1904,11 @@ seoPage("hi/index.html", {
     { q: "Is the kundli really free?", a: "Yes — the full chart with all sixteen vargas, seven dasha systems, Shadbala, Ashtakavarga, KP sub-lords and the Deep Sky engines. No sign-up, no paywall, no stored data; the code is open source (AGPL-3.0)." },
     { q: "What does the calculator compute?", a: "The birth chart in three styles, D2–D60 varga charts with the Shodashvarga matrix, Bhava Chalit, Vimshottari and six other dasha systems, Shadbala and Ashtakavarga with prastara, Jaimini karakas, KP (sub-lords, ruling planets, significators, the 249 table), auditable yogas, gochara overlays, astrocartography, and a Chart Receipt printing the ayanamsa, conventions and engine versions behind the numbers." },
     { q: "Why do KundliVed's numbers sometimes differ from other sites?", a: "Conventions: the ayanamsa variant, mean vs true node, and the sunrise rule differ between sites by up to ~1.5°. KundliVed prints its choices on the chart and verifies them against a published 103-chart benchmark — see the Method page." },
+    { q: "What details are needed to make a kundli?", a: "Your birth date, birth time and birth place. The date fixes the planets' signs, the time fixes the Lagna and the Moon's nakshatra precisely, and the place fixes the local horizon and timezone. Everything is entered and computed in your browser — nothing is uploaded." },
+    { q: "How accurate is this kundli?", a: "Positions come from the Swiss Ephemeris (JPL DE431 basis) and are verified against a public 103-chart golden benchmark and an independent Skyfield/JPL DE440 oracle ladder, re-run on every release. Every chart prints a Chart Receipt — ayanamsa, node convention, house system, engine version — so any number can be checked against another ephemeris." },
+    { q: "Is my birth data private?", a: "Yes. The chart is calculated on your device and your birth details are never stored on a server. The one exception is yours to switch on: an optional cloud cross-check in Advanced settings (off by default) sends the birth date, time and coordinates to the verification API once, and the API stores nothing." },
+    { q: "What are dashas and vargas in a kundli?", a: "Vargas are divisional charts — the D9 Navamsa and fifteen more — that re-read the birth chart at finer resolution for specific topics. Dashas are planetary periods that time the chart's promises; KundliVed computes Vimshottari and six other dasha systems, with the current period and the full sequence printed." },
+    { q: "Can I make a kundli without knowing my birth time?", a: "You can, but the Lagna and the Moon's nakshatra pada will be approximate, and the dasha balance shifts with them. KundliVed flags a chart made from an uncertain time as such rather than hiding the uncertainty — enter the closest time you have and treat the time-sensitive outputs as ranges." },
   ];
   seoPage("free-kundli/index.html", {
     title: "Free Kundli — Full Vedic Birth Chart | KundliVed",
@@ -1345,6 +1916,12 @@ seoPage("hi/index.html", {
     path: "/free-kundli",
     crumbs: [["Home", "/"], ["Free Kundli", "/free-kundli"]],
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Free Kundli", url: SITE + "/free-kundli" }, faqLd(faqF)],
+    related: [
+      ["Kundli Matching (Gun Milan)", "/kundli-matching/", "Compare two charts — 36-point Ashta Koota with the working shown."],
+      ["Dosha Checker — Manglik & Kaal Sarp", "/dosha-checker/", "The classical dosha rules and their cancellations the chart applies, explained."],
+      ["Sade Sati Calculator", "/sade-sati-calculator/", "Saturn's 7½-year window for your Moon sign, past and future."],
+      ["Find Your Nakshatra by Birth Date", "/nakshatra-finder/", "A free on-device lookup — your Moon's nakshatra and rashi."],
+    ],
     body: `
     <p class="kicker">Birth Chart</p>
     <h1>Free Kundli — the Full Chart, with Its Receipt</h1>
@@ -1356,6 +1933,9 @@ seoPage("hi/index.html", {
     grahas with Drishti lines, the Dasha Tree with Jump-to-Date, the Three Lenses reading in
     plain words, and Deep Sky — gochar trigger dates, lifetime eclipse hits, the 43-mode
     ayanamsa explorer and your Sade Sati timeline.</p>
+    <p>Go deeper: <a href="/compatibility/">the compatibility reading</a>,
+    <a href="/dosha-checker/">the dosha checks your chart runs</a>, or
+    <a href="/guides/accuracy">how the numbers are verified</a>.</p>
     <p><a class="cta" href="/">Make your free kundli</a></p>
     <h2>Questions people ask</h2>
     ${faqF.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`,
@@ -1735,51 +2315,6 @@ seoPage("hi/index.html", {
     <p><a class="cta" href="/#daily">Run your Tara &amp; Chandra Bala — in the live Daily view</a></p>
     <p class="muted">New to the count? The guide walks through both balas with worked
     examples: <a href="/guides/tara-bala-chandra-bala">Tara Bala and Chandra Bala explained simply</a>.</p>
-    <h2>Questions people ask</h2>
-    ${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`,
-    });
-  }
-
-  /* ---- Free kundli, no sign-up ---- */
-  {
-    const faq = [
-      { q: "Do I need to create an account or give an email?", a: "No. There is no account system, no email field and no sign-up anywhere on KundliVed. The calculator opens and computes; that is the whole transaction." },
-      { q: "If there is no account, where does my chart live?", a: "In your browser, on your device. Charts are computed locally by the Swiss Ephemeris (WebAssembly); profiles you choose to save are kept in your browser's local storage, never on a server." },
-      { q: "Is the no-sign-up kundli a reduced version?", a: "No — it is the full calculator: all sixteen vargas, seven dasha systems, Shadbala, Ashtakavarga, KP sub-lords, matching, daily panchanga and the Deep Sky engines, with the Chart Receipt printed on the result." },
-      { q: "How can I check that nothing is uploaded?", a: "Open your browser's developer tools, go to the Network tab, and generate a chart: with the optional cloud cross-check left off (the default), the only requests are the site's own static files (the engine and its data) and no request carries your birth details anywhere. The Privacy page walks through this check step by step." },
-    ];
-    seoPage("free-kundli-no-signup/index.html", {
-      title: "Free Kundli, No Sign-Up — Full Chart in Your Browser",
-      description: "A full Vedic birth chart with no account or sign-up — computed in your browser by the Swiss Ephemeris; nothing stored on any server, every setting printed.",
-      path: "/free-kundli-no-signup",
-      crumbs: [["Home", "/"], ["Free Kundli, No Sign-Up", "/free-kundli-no-signup/"]],
-      jsonld: [{ ...WA_TOOL, name: "KundliVed — Free Kundli, No Sign-Up", url: SITE + "/free-kundli-no-signup/" }, faqLd(faq)],
-      related: [
-        ["Free Kundli — the full chart & its receipt", "/free-kundli/", "What the calculator computes, layer by layer."],
-        ["Privacy — what KundliVed stores (nothing)", "/privacy/", "The plain-language privacy page, including how to verify it yourself."],
-        ["Method & the 103-Chart Benchmark", "/method/", "How every number is calculated and verified."],
-        ["Kundli Matching — Gun Milan & synastry", "/kundli-matching/", "The same no-sign-up standard applied to two charts."],
-      ],
-      body: `
-    <p class="kicker">Birth Chart · No Account</p>
-    <h1>Free Kundli — No Sign-Up, No Email, No Catch</h1>
-    <p>Most "free kundli" pages are a funnel: the chart is the bait and the sign-up form is
-    the product. KundliVed has no funnel because it has nothing to funnel you into — there is
-    no account to create, no email to surrender, no premium tier waiting behind the result.
-    You enter a birth date, time and place; the Swiss Ephemeris computes the chart inside
-    your browser; the result prints its own receipt — ayanamsa value, node convention, house
-    system, engine version — so you can check the numbers instead of trusting them.</p>
-    <p>What you get is the complete calculator, not a teaser: the birth chart in three
-    styles, D2–D60 vargas with the Shodashvarga matrix, Vimshottari and six other dasha
-    systems, Shadbala and Ashtakavarga, KP sub-lords and the 249 table, auditable yogas with
-    their BPHS rules printed, kundli matching, the daily panchanga and muhurta scanner, and
-    the Deep Sky engines. The code is open source under AGPL-3.0, and a published 103-chart
-    benchmark fences the engine's accuracy — the <a href="/method/">Method page</a> shows the
-    working.</p>
-    <p>If you arrived from the <a href="/free-kundli/">Free Kundli page</a>, this is the same
-    calculator — this page exists for everyone who searches with the words "no sign up" in
-    the query, because for this site those words are simply a description.</p>
-    <p><a class="cta" href="/">Make your kundli — no sign-up</a></p>
     <h2>Questions people ask</h2>
     ${faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`,
     });
@@ -2565,6 +3100,20 @@ ${GA_SNIPPET}
     }
     feedItems.push({ iso, rec, link: back === 0 ? "/daily/" : `/daily/${iso}/` });
   }
+  /* SEO Round 2 fix: prune dated archive directories outside the
+     current 29-day window. Until now the generator only ever ADDED a
+     day, so the on-disk count grew by one per run and verify-phaseF's
+     exact-count check (29 dated pages) failed every scheduled CI run —
+     which is what froze /daily/ at the last successful commit. */
+  {
+    const keep = new Set(feedItems.slice(1).map((f) => f.iso));
+    const dailyDir = path.join(SITE_DIR, "daily");
+    for (const entry of fs.readdirSync(dailyDir, { withFileTypes: true })) {
+      if (entry.isDirectory() && /^\d{4}-\d{2}-\d{2}$/.test(entry.name) && !keep.has(entry.name)) {
+        fs.rmSync(path.join(dailyDir, entry.name), { recursive: true, force: true });
+      }
+    }
+  }
   const rssEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   write("feed.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -2704,16 +3253,26 @@ write("api/v1/index.json", JSON.stringify({
 }, null, 1) + "\n");
 
 /* ------------------------------------------------------------------ */
-/* 8. Sitemaps: full urlset (kept) + per-family children + index       */
+/* 8. Sitemaps: per-family children + index (SEO Round 2: the flat     */
+/* sitemap.xml is retired — it duplicated the family union and made    */
+/* robots.txt name two sources of truth. The "kept" set of hand-kept   */
+/* URLs is now derived from the previous sitemap-app.xml, which is     */
+/* also where kept URLs live from this round on.)                      */
 /* ------------------------------------------------------------------ */
 {
-  const existing = fs.readFileSync(path.join(SITE_DIR, "sitemap.xml"), "utf8");
+  const keptSource = ["sitemap-app.xml", "sitemap.xml"]
+    .map((f) => path.join(SITE_DIR, f)).find((p) => fs.existsSync(p));
+  const existing = keptSource ? fs.readFileSync(keptSource, "utf8") : "";
   const oldUrls = [...existing.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const genPrefixes = ["/panchanga/", "/calendar/", "/rashifal/", "/nakshatra/", "/tithi/", "/guides/index.html",
     "/rahu-kaal-today/", "/choghadiya-today/", "/panchang-today/", "/tara-bala/", "/free-kundli-no-signup/",
     "/about/", "/privacy/", "/contact/", "/press/"];
   const kept = oldUrls.filter((u) => {
     const p = u.replace(SITE, "");
+    /* /guides/* leaves the kept set: the learn family owns the guides
+       via directory-derived guideUrls below (they were previously
+       listed in BOTH sitemap-app.xml and sitemap-learn.xml). */
+    if (p.startsWith("/guides/")) return false;
     return !genPrefixes.some((pre) => p.startsWith(pre));
   }).map((u) => {
     // Extensionless canonicals everywhere (audit finding 1): old locs
@@ -2727,7 +3286,7 @@ write("api/v1/index.json", JSON.stringify({
     if (p.includes("/tests/")) return null;
     return SITE + slashify(extless(p));
   }).filter((u) => u && !generatedUrls.includes(u.replace(SITE, "")));
-  const urlset = (urls) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${
+  const urlset = (urls, lastmods = {}) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${
     urls.map((u) => {
       // hreflang alternates for the core route pairs (en <-> hi).
       const p = u.replace(SITE, "");
@@ -2743,14 +3302,18 @@ write("api/v1/index.json", JSON.stringify({
           + `\n    <xhtml:link rel="alternate" hreflang="hi" href="${SITE}/hi/"/>`
           + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`;
       }
-      return `  <url><loc>${u}</loc>${alts}</url>`;
+      const lm = lastmods[u] ? `<lastmod>${lastmods[u]}</lastmod>` : "";
+      return `  <url><loc>${u}</loc>${lm}${alts}</url>`;
     }).join("\n")}\n</urlset>\n`;
   const fam = (pre) => generatedUrls.filter((p) => p.startsWith(pre)).map((p) => SITE + p);
   /* Combined round: the daily landing families get their own sitemap
    * file; they are generated via seoPage (so they sit in seoUrls) but
    * are partitioned out of sitemap-seo.xml here. */
   const DAILY_PREFIXES = ["/rahu-kaal-today/", "/choghadiya-today/", "/panchang-today/", "/tara-bala/", "/free-kundli-no-signup/"];
-  const dailyUrls = generatedUrls.filter((p) => DAILY_PREFIXES.some((pre) => p.startsWith(pre))).map((p) => SITE + p);
+  /* SEO Round 2: the /daily/ panchang-post hub + dated archives join
+     the daily family (they previously appeared ONLY in the retired
+     flat sitemap.xml). */
+  const dailyUrls = generatedUrls.filter((p) => DAILY_PREFIXES.some((pre) => p.startsWith(pre)) || p === "/daily/" || p.startsWith("/daily/")).map((p) => SITE + p);
   /* Hand-written guide files are not produced by page(), so derive
    * their URLs from the directory — new guides join the sitemap (and
    * the learn family) automatically instead of relying on the kept
@@ -2758,22 +3321,50 @@ write("api/v1/index.json", JSON.stringify({
   const guideUrls = fs.readdirSync(path.join(SITE_DIR, "guides"))
     .filter((f) => f.endsWith(".html") && f !== "index.html")
     .map((f) => `${SITE}/guides/${f.replace(/\.html$/, "")}`);
+  /* SEO Round 2: every family list is Set-deduped (the duplicated
+     /free-kundli-no-signup/ entry in sitemap-daily.xml came from the
+     page being generated twice; the duplicate generation is removed
+     and this dedupe is the standing guard). The rashifal family also
+     carries the /hi/ daily pages. Any generated URL no family claims
+     is swept into sitemap-seo.xml and logged — retiring the flat
+     sitemap must not silently drop coverage. */
+  const dedupe = (urls) => [...new Set(urls)];
+  const rashifalUrls = dedupe([...fam("/rashifal/"), ...fam("/hi/rashifal/")]);
   const fams = {
-    "sitemap-panchanga.xml": fam("/panchanga/"),
-    "sitemap-calendar.xml": fam("/calendar/"),
-    "sitemap-rashifal.xml": fam("/rashifal/"),
-    "sitemap-learn.xml": [...fam("/nakshatra/"), ...fam("/tithi/"), ...fam("/guides/"), ...guideUrls.filter((u) => !fam("/guides/").includes(u))],
-    "sitemap-seo.xml": seoUrls.map((p) => SITE + p).filter((u) => !dailyUrls.includes(u)),
-    "sitemap-muhurta.xml": fam("/muhurta/"),
-    "sitemap-daily.xml": dailyUrls,
-    "sitemap-app.xml": kept,
+    "sitemap-panchanga.xml": dedupe(fam("/panchanga/")),
+    "sitemap-calendar.xml": dedupe(fam("/calendar/")),
+    "sitemap-rashifal.xml": rashifalUrls,
+    "sitemap-learn.xml": dedupe([...fam("/nakshatra/"), ...fam("/tithi/"), ...fam("/guides/"), ...guideUrls.filter((u) => !fam("/guides/").includes(u))]),
+    "sitemap-seo.xml": dedupe(seoUrls.map((p) => SITE + p).filter((u) => !dailyUrls.includes(u))),
+    "sitemap-muhurta.xml": dedupe(fam("/muhurta/")),
+    "sitemap-daily.xml": dedupe(dailyUrls),
+    "sitemap-app.xml": dedupe(kept),
   };
-  for (const [file, urls] of Object.entries(fams)) write(file, urlset(urls));
-  const all = [...new Set([...kept, ...generatedUrls.map((p) => SITE + p), ...guideUrls])];
-  write("sitemap.xml", urlset(all));
+  {
+    const covered = new Set(Object.values(fams).flat().map((u) => u.replace(SITE, "")));
+    const orphans = generatedUrls.filter((p) => !covered.has(p));
+    if (orphans.length) {
+      console.log(`Sitemap sweep: ${orphans.length} orphan generated URLs added to sitemap-seo.xml: ${orphans.slice(0, 8).join(", ")}${orphans.length > 8 ? ", …" : ""}`);
+      fams["sitemap-seo.xml"] = dedupe([...fams["sitemap-seo.xml"], ...orphans.map((p) => SITE + p)]);
+    }
+    for (const must of ["/", "/hi/"]) {
+      if (!covered.has(must) && !orphans.includes(must)) {
+        fams["sitemap-app.xml"] = dedupe([...fams["sitemap-app.xml"], SITE + must]);
+      }
+    }
+  }
+  /* lastmod is emitted ONLY for the evergreen daily rashifal pages:
+     their content genuinely changes every day (Round 2 rule — never
+     bump a page whose content did not change). */
+  const dailyLastmods = {};
+  for (const u of [...fam("/rashifal/daily/"), ...fam("/hi/rashifal/daily/")]) dailyLastmods[u] = GEN_DATE;
+  for (const [file, urls] of Object.entries(fams)) {
+    write(file, urlset(urls, file === "sitemap-rashifal.xml" ? dailyLastmods : {}));
+  }
+  const all = [...new Set(Object.values(fams).flat())];
   write("sitemap-index.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
     Object.keys(fams).map((f) => `  <sitemap><loc>${SITE}/${f}</loc></sitemap>`).join("\n")}\n</sitemapindex>\n`);
-  console.log(`Sitemaps: ${all.length} URLs in sitemap.xml + ${Object.keys(fams).length} family sitemaps`);
+  console.log(`Sitemaps: ${all.length} URLs across ${Object.keys(fams).length} family sitemaps (flat sitemap.xml retired)`);
 }
 
 /* IndexNow key file: the key lives in tools/gen-pages/indexnow-key.txt

@@ -1042,9 +1042,9 @@ try {
     await ev(`(() => { const t = document.querySelector('.lead').textContent.replace(/\\s+/g, ' ').trim(); return t.includes('No sign-up · nothing stored on any server · every setting printed on your chart') && t.length < 220; })()`));
   log("fix 7: engine status line clears once the ephemeris is ready (no silent wait)",
     await ev(`document.getElementById('engineStatus').hidden === true`));
-  log("fix 3: robots.txt + sitemap.xml served with the 3 guide pages listed",
+  log("fix 3: robots.txt + sitemap-learn.xml served with the 3 guide pages listed",
     (await ev(`fetch('/robots.txt').then((r) => r.text())`)).includes("Sitemap:") &&
-    (await ev(`fetch('/sitemap.xml').then((r) => r.text())`)).includes("guides/why-numbers-differ<"));
+    (await ev(`fetch('/sitemap-learn.xml').then((r) => r.text())`)).includes("guides/why-numbers-differ<"));
   log("fix 3: static guide page is crawlable HTML with the Drik Panchang offset explained",
     (await ev(`fetch('/guides/why-numbers-differ.html').then((r) => r.text())`)).includes("+0.17"));
   log("fix 3: head carries canonical + JSON-LD (WebApplication + FAQPage + Organization/WebSite)",

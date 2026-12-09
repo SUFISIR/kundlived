@@ -139,8 +139,10 @@ function naturalPeriod(startISO, endISO, kind) {
   if (sy === ey) return `${sd} ${MONTHS[sm - 1]} – ${ed} ${MONTHS[em - 1]} ${sy}`;
   return `${sd} ${MONTHS[sm - 1]} ${sy} – ${ed} ${MONTHS[em - 1]} ${ey}`;
 }
-for (const sm of ["sitemap.xml", "sitemap-panchanga.xml", "sitemap-calendar.xml",
-  "sitemap-rashifal.xml", "sitemap-learn.xml", "sitemap-app.xml", "sitemap-seo.xml"]) {
+/* SEO Round 2: the flat sitemap.xml is retired; crawl the eight
+   family sitemaps named by the index. */
+for (const sm of ["sitemap-panchanga.xml", "sitemap-calendar.xml", "sitemap-muhurta.xml",
+  "sitemap-rashifal.xml", "sitemap-learn.xml", "sitemap-app.xml", "sitemap-seo.xml", "sitemap-daily.xml"]) {
   const xml = read(sm);
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
   check(`${sm} is non-empty`, locs.length > 0, `${locs.length}`);

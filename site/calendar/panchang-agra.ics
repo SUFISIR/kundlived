@@ -13,40 +13,8 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:panchang-agra-2026-12-05@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Dwadashi · Chitra — Agra Panchang
-DESCRIPTION:Tithi Dwadashi\, Nakshatra Chitra pada 4\, Yoga Saubhagya\, Karana Kaulava. Sunrise 06:57\, sunset 17:19. Full day: https://kundlived.pages.dev/panchanga/agra/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-agra-2026-12-05@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
-DTSTART;TZID=Asia/Kolkata:20261205T093200
-DTEND;TZID=Asia/Kolkata:20261205T105000
-SUMMARY:Rahu Kaal — Agra
-DESCRIPTION:Rahu Kaal in Agra: 09:32 – 10:50 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
-UID:panchang-agra-2026-12-06@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261207
-SUMMARY:Trayodashi · Swati — Agra Panchang
-DESCRIPTION:Tithi Trayodashi\, Nakshatra Swati pada 3\, Yoga Shobhana\, Karana Gara. Sunrise 06:57\, sunset 17:19. Full day: https://kundlived.pages.dev/panchanga/agra/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-agra-2026-12-06@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
-DTSTART;TZID=Asia/Kolkata:20261206T160200
-DTEND;TZID=Asia/Kolkata:20261206T171900
-SUMMARY:Rahu Kaal — Agra
-DESCRIPTION:Rahu Kaal in Agra: 16:02 – 17:19 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
 UID:panchang-agra-2026-12-07@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Chaturdashi · Vishakha — Agra Panchang
@@ -54,7 +22,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Vishakha pada 3\, Yoga Atiganda\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-07@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261207T081600
 DTEND;TZID=Asia/Kolkata:20261207T093300
 SUMMARY:Rahu Kaal — Agra
@@ -62,7 +30,7 @@ DESCRIPTION:Rahu Kaal in Agra: 08:16 – 09:33 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-08@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Amavasya · Anuradha — Agra Panchang
@@ -70,7 +38,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Anuradha pada 3\, Yoga Sukarma\, Karana C
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-08@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261208T144400
 DTEND;TZID=Asia/Kolkata:20261208T160200
 SUMMARY:Rahu Kaal — Agra
@@ -78,7 +46,7 @@ DESCRIPTION:Rahu Kaal in Agra: 14:44 – 16:02 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-09@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Pratipada · Jyeshtha — Agra Panchang
@@ -86,7 +54,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Jyeshtha pada 2\, Yoga Dhriti\, Karana K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-09@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261209T121000
 DTEND;TZID=Asia/Kolkata:20261209T132700
 SUMMARY:Rahu Kaal — Agra
@@ -94,7 +62,7 @@ DESCRIPTION:Rahu Kaal in Agra: 12:10 – 13:27 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-10@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Pratipada · Moola — Agra Panchang
@@ -102,7 +70,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Moola pada 2\, Yoga Shula\, Karana Bava.
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-10@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261210T132800
 DTEND;TZID=Asia/Kolkata:20261210T144500
 SUMMARY:Rahu Kaal — Agra
@@ -110,7 +78,7 @@ DESCRIPTION:Rahu Kaal in Agra: 13:28 – 14:45 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-11@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Dwitiya · Purva Ashadha — Agra Panchang
@@ -118,7 +86,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Purva Ashadha pada 2\, Yoga Ganda\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-11@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261211T105300
 DTEND;TZID=Asia/Kolkata:20261211T121100
 SUMMARY:Rahu Kaal — Agra
@@ -126,7 +94,7 @@ DESCRIPTION:Rahu Kaal in Agra: 10:53 – 12:11 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-12@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Tritiya · Uttara Ashadha — Agra Panchang
@@ -134,7 +102,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Uttara Ashadha pada 1\, Yoga Vriddhi\, Kar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-12@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261212T093600
 DTEND;TZID=Asia/Kolkata:20261212T105400
 SUMMARY:Rahu Kaal — Agra
@@ -142,7 +110,7 @@ DESCRIPTION:Rahu Kaal in Agra: 09:36 – 10:54 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-13@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Chaturthi · Shravana — Agra Panchang
@@ -150,7 +118,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Shravana pada 1\, Yoga Dhruva\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-13@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261213T160400
 DTEND;TZID=Asia/Kolkata:20261213T172100
 SUMMARY:Rahu Kaal — Agra
@@ -158,7 +126,7 @@ DESCRIPTION:Rahu Kaal in Agra: 16:04 – 17:21 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-14@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Panchami · Shravana — Agra Panchang
@@ -166,7 +134,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Shravana pada 4\, Yoga Vyaghata\, Karana 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-14@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261214T082000
 DTEND;TZID=Asia/Kolkata:20261214T093700
 SUMMARY:Rahu Kaal — Agra
@@ -174,7 +142,7 @@ DESCRIPTION:Rahu Kaal in Agra: 08:20 – 09:37 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-15@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Shashthi · Dhanishta — Agra Panchang
@@ -182,7 +150,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Dhanishta pada 4\, Yoga Harshana\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-15@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261215T144700
 DTEND;TZID=Asia/Kolkata:20261215T160400
 SUMMARY:Rahu Kaal — Agra
@@ -190,7 +158,7 @@ DESCRIPTION:Rahu Kaal in Agra: 14:47 – 16:04 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-16@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Saptami · Shatabhisha — Agra Panchang
@@ -198,7 +166,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Shatabhisha pada 3\, Yoga Vajra\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-16@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261216T121300
 DTEND;TZID=Asia/Kolkata:20261216T133000
 SUMMARY:Rahu Kaal — Agra
@@ -206,7 +174,7 @@ DESCRIPTION:Rahu Kaal in Agra: 12:13 – 13:30 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-17@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Ashtami · Purva Bhadrapada — Agra Panchang
@@ -214,7 +182,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Purva Bhadrapada pada 3\, Yoga Siddhi\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-17@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261217T133100
 DTEND;TZID=Asia/Kolkata:20261217T144800
 SUMMARY:Rahu Kaal — Agra
@@ -222,7 +190,7 @@ DESCRIPTION:Rahu Kaal in Agra: 13:31 – 14:48 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-18@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Navami · Uttara Bhadrapada — Agra Panchang
@@ -230,7 +198,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Uttara Bhadrapada pada 3\, Yoga Vyatipata\,
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-18@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261218T105700
 DTEND;TZID=Asia/Kolkata:20261218T121400
 SUMMARY:Rahu Kaal — Agra
@@ -238,7 +206,7 @@ DESCRIPTION:Rahu Kaal in Agra: 10:57 – 12:14 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-19@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Dashami · Revati — Agra Panchang
@@ -246,7 +214,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Revati pada 3\, Yoga Variyan\, Karana Tait
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-19@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261219T094000
 DTEND;TZID=Asia/Kolkata:20261219T105700
 SUMMARY:Rahu Kaal — Agra
@@ -254,7 +222,7 @@ DESCRIPTION:Rahu Kaal in Agra: 09:40 – 10:57 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-20@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Ekadashi · Ashwini — Agra Panchang
@@ -262,7 +230,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Ashwini pada 3\, Yoga Parigha\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-20@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261220T160600
 DTEND;TZID=Asia/Kolkata:20261220T172400
 SUMMARY:Rahu Kaal — Agra
@@ -270,7 +238,7 @@ DESCRIPTION:Rahu Kaal in Agra: 16:06 – 17:24 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-21@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Dwadashi · Bharani — Agra Panchang
@@ -278,7 +246,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Bharani pada 3\, Yoga Siddha\, Karana Bal
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-21@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261221T082400
 DTEND;TZID=Asia/Kolkata:20261221T094100
 SUMMARY:Rahu Kaal — Agra
@@ -286,7 +254,7 @@ DESCRIPTION:Rahu Kaal in Agra: 08:24 – 09:41 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-22@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Trayodashi · Krittika — Agra Panchang
@@ -294,7 +262,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Krittika pada 4\, Yoga Sadhya\, Karana 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-22@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261222T145000
 DTEND;TZID=Asia/Kolkata:20261222T160700
 SUMMARY:Rahu Kaal — Agra
@@ -302,7 +270,7 @@ DESCRIPTION:Rahu Kaal in Agra: 14:50 – 16:07 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Chaturdashi · Rohini — Agra Panchang
@@ -310,7 +278,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261223T121600
 DTEND;TZID=Asia/Kolkata:20261223T133400
 SUMMARY:Rahu Kaal — Agra
@@ -318,7 +286,7 @@ DESCRIPTION:Rahu Kaal in Agra: 12:16 – 13:34 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Pratipada · Ardra — Agra Panchang
@@ -326,7 +294,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bala
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261224T133400
 DTEND;TZID=Asia/Kolkata:20261224T145100
 SUMMARY:Rahu Kaal — Agra
@@ -334,7 +302,7 @@ DESCRIPTION:Rahu Kaal in Agra: 13:34 – 14:51 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Dwitiya · Punarvasu — Agra Panchang
@@ -342,7 +310,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 2\, Yoga Brahma\, Karana Ta
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261225T110000
 DTEND;TZID=Asia/Kolkata:20261225T121700
 SUMMARY:Rahu Kaal — Agra
@@ -350,7 +318,7 @@ DESCRIPTION:Rahu Kaal in Agra: 11:00 – 12:17 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Tritiya · Pushya — Agra Panchang
@@ -358,7 +326,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T094400
 DTEND;TZID=Asia/Kolkata:20261226T110100
 SUMMARY:Rahu Kaal — Agra
@@ -366,7 +334,7 @@ DESCRIPTION:Rahu Kaal in Agra: 09:44 – 11:01 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Chaturthi · Ashlesha — Agra Panchang
@@ -374,7 +342,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 3\, Yoga Vishkambha\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T161000
 DTEND;TZID=Asia/Kolkata:20261227T172700
 SUMMARY:Rahu Kaal — Agra
@@ -382,7 +350,7 @@ DESCRIPTION:Rahu Kaal in Agra: 16:10 – 17:27 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Panchami · Magha — Agra Panchang
@@ -390,7 +358,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitil
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T082700
 DTEND;TZID=Asia/Kolkata:20261228T094400
 SUMMARY:Rahu Kaal — Agra
@@ -398,7 +366,7 @@ DESCRIPTION:Rahu Kaal in Agra: 08:27 – 09:44 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Shashthi · Purva Phalguni — Agra Panchang
@@ -406,7 +374,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T145400
 DTEND;TZID=Asia/Kolkata:20261229T161100
 SUMMARY:Rahu Kaal — Agra
@@ -414,7 +382,7 @@ DESCRIPTION:Rahu Kaal in Agra: 14:54 – 16:11 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Saptami · Uttara Phalguni — Agra Panchang
@@ -422,7 +390,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T122000
 DTEND;TZID=Asia/Kolkata:20261230T133700
 SUMMARY:Rahu Kaal — Agra
@@ -430,7 +398,7 @@ DESCRIPTION:Rahu Kaal in Agra: 12:20 – 13:37 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Ashtami · Hasta — Agra Panchang
@@ -438,7 +406,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T133800
 DTEND;TZID=Asia/Kolkata:20261231T145500
 SUMMARY:Rahu Kaal — Agra
@@ -446,7 +414,7 @@ DESCRIPTION:Rahu Kaal in Agra: 13:38 – 14:55 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Navami · Chitra — Agra Panchang
@@ -454,7 +422,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T110300
 DTEND;TZID=Asia/Kolkata:20270101T122100
 SUMMARY:Rahu Kaal — Agra
@@ -462,7 +430,7 @@ DESCRIPTION:Rahu Kaal in Agra: 11:03 – 12:21 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Dashami · Swati — Agra Panchang
@@ -470,7 +438,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Visht
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T094600
 DTEND;TZID=Asia/Kolkata:20270102T110400
 SUMMARY:Rahu Kaal — Agra
@@ -478,7 +446,7 @@ DESCRIPTION:Rahu Kaal in Agra: 09:46 – 11:04 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Ekadashi · Vishakha — Agra Panchang
@@ -486,7 +454,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Ba
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T161400
 DTEND;TZID=Asia/Kolkata:20270103T173200
 SUMMARY:Rahu Kaal — Agra
@@ -494,7 +462,7 @@ DESCRIPTION:Rahu Kaal in Agra: 16:14 – 17:32 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Dwadashi · Anuradha — Agra Panchang
@@ -502,7 +470,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Tai
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T082900
 DTEND;TZID=Asia/Kolkata:20270104T094700
 SUMMARY:Rahu Kaal — Agra
@@ -510,7 +478,7 @@ DESCRIPTION:Rahu Kaal in Agra: 08:29 – 09:47 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trayodashi · Jyeshtha — Agra Panchang
@@ -518,7 +486,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 2\, Yoga Ganda\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T145800
 DTEND;TZID=Asia/Kolkata:20270105T161600
 SUMMARY:Rahu Kaal — Agra
@@ -526,7 +494,7 @@ DESCRIPTION:Rahu Kaal in Agra: 14:58 – 16:16 IST. How it is calculated: https:
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-agra-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Chaturdashi · Moola — Agra Panchang
@@ -534,10 +502,42 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-agra-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T122300
 DTEND;TZID=Asia/Kolkata:20270106T134100
 SUMMARY:Rahu Kaal — Agra
 DESCRIPTION:Rahu Kaal in Agra: 12:23 – 13:41 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-agra-2027-01-07@kundlived.pages.dev
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Amavasya · Purva Ashadha — Agra Panchang
+DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Karana Chatushpada. Sunrise 07:12\, sunset 17:35. Full day: https://kundlived.pages.dev/panchanga/agra/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-agra-2027-01-07@kundlived.pages.dev
+DTSTAMP:20261209T000000Z
+DTSTART;TZID=Asia/Kolkata:20270107T134100
+DTEND;TZID=Asia/Kolkata:20270107T145900
+SUMMARY:Rahu Kaal — Agra
+DESCRIPTION:Rahu Kaal in Agra: 13:41 – 14:59 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-agra-2027-01-08@kundlived.pages.dev
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Pratipada · Purva Ashadha — Agra Panchang
+DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, Karana Kimstughna. Sunrise 07:12\, sunset 17:36. Full day: https://kundlived.pages.dev/panchanga/agra/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-agra-2027-01-08@kundlived.pages.dev
+DTSTAMP:20261209T000000Z
+DTSTART;TZID=Asia/Kolkata:20270108T110600
+DTEND;TZID=Asia/Kolkata:20270108T122400
+SUMMARY:Rahu Kaal — Agra
+DESCRIPTION:Rahu Kaal in Agra: 11:06 – 12:24 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
 END:VEVENT
 END:VCALENDAR

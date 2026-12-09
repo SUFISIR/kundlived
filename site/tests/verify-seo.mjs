@@ -162,7 +162,13 @@ check("crawl: zero broken internal links in the deployed tree", broken.length ==
 
 /* ---- 3. Sitemaps ---------------------------------------------------- */
 {
-  const all = fs.readFileSync(path.join(SITE_DIR, "sitemap.xml"), "utf8");
+  /* SEO Round 2: the flat sitemap.xml is retired; the checks below run
+     over the union of the family sitemaps named by sitemap-index.xml. */
+  const idxXml = fs.readFileSync(path.join(SITE_DIR, "sitemap-index.xml"), "utf8");
+  const childFiles = [...idxXml.matchAll(/<loc>[^<]*\/(sitemap-[a-z]+\.xml)<\/loc>/g)].map((m) => m[1]);
+  check("sitemap: index names the family sitemaps", childFiles.length >= 8, `${childFiles.length}`);
+  check("sitemap: flat sitemap.xml is retired", !fs.existsSync(path.join(SITE_DIR, "sitemap.xml")));
+  const all = childFiles.map((f) => fs.readFileSync(path.join(SITE_DIR, f), "utf8")).join("\n");
   const locs = [...all.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
   check("sitemap: no .html locs", locs.every((u) => !u.includes(".html")), locs.filter((u) => u.includes(".html")).slice(0, 3).join(", "));
   check("sitemap: no duplicate locs (one canonical form per page)",

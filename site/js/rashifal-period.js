@@ -12,6 +12,7 @@
 
 import { SIGNS, norm360 } from "./kundli.js";
 import { transitRowsAt, jdForLocalCivil } from "./daily.js";
+import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI } from "./i18n.js";
 
 const BODIES = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"];
 const SLOW = ["Saturn", "Jupiter", "Rahu", "Ketu"];
@@ -209,4 +210,162 @@ export function periodRashifal(engine, kind, anchor, tzOffsetMinutes) {
 
 function ordinal(n) {
   return ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th"][n - 1];
+}
+
+/* ------------------------------------------------------------------ */
+/* Daily rashifal (SEO Round 2): ONE day, Moon-led.                    */
+/*                                                                     */
+/* The slow-graha themes are the same classical tables as the weekly/  */
+/* monthly readings — they change over weeks, and the page says so.    */
+/* What makes the day itself is the Moon: its sign and nakshatra at    */
+/* the day's start (00:00 local), any sign change during the day with  */
+/* its exact time, and any other graha's ingress that day. Every       */
+/* sentence is assembled from those computed facts, in English or in   */
+/* Hindi (the Hindi tables below are faithful translations of the      */
+/* English ones — same themes, same framing: tendencies, not           */
+/* promises).                                                          */
+/* ------------------------------------------------------------------ */
+const SATURN_HOUSE_HI = [
+  "शनि आपकी चंद्र राशि से पहले भाव में गोचर कर रहा है — साढ़े साती का चरम चरण: शास्त्रीय पठन में यह माँग भरा, धीरे-धीरे बनने वाला समय है; गति से अधिक स्थिर परिश्रम काम आता है",
+  "शनि आपके दूसरे भाव में गोचर कर रहा है — परिवार के संसाधनों और बचत में धैर्य तथा साफ़ हिसाब-किताब चाहिए",
+  "शनि आपके तीसरे भाव में गोचर कर रहा है — परिश्रम और पहल को बल मिलता है; परिणाम अपने ही प्रयास से आते हैं",
+  "शनि आपके चौथे भाव में गोचर कर रहा है — ढैय्या (कंटक शनि): घर और मन की शांति को सजग देखभाल और विश्राम चाहिए",
+  "शनि आपके पाँचवें भाव में गोचर कर रहा है — अध्ययन, संतान और सट्टा-जोखिम धीमी गति से चलते हैं; परम्परा धैर्य की सलाह देती है",
+  "शनि आपके छठे भाव में गोचर कर रहा है — शास्त्रीय दृष्टि से बलवान शनि: कार्य, दिनचर्या, तथा प्रतिद्वंद्वियों और ऋण पर विजय",
+  "शनि आपके सातवें भाव में गोचर कर रहा है — साझेदारियाँ शनि की गति से चलती हैं; प्रतिबद्धताओं की दृढ़ता परखी जाती है",
+  "शनि आपके आठवें भाव में गोचर कर रहा है — ढैय्या (अष्टम शनि): शास्त्रीय पठन में सावधानी का समय; कागज़ात, विश्राम और दिनचर्या व्यवस्थित रखें",
+  "शनि आपके नौवें भाव में गोचर कर रहा है — बड़ों, गुरुओं और दीर्घ योजनाओं में विलंब मिलता है; धैर्य ही विषय है",
+  "शनि आपके दसवें भाव में गोचर कर रहा है — कार्य-भार भारी पर दृश्यमान है; प्रतिष्ठा धीरे-धीरे बनती है",
+  "शनि आपके ग्यारहवें भाव में गोचर कर रहा है — संपर्कों और स्थिर परिश्रम से लाभ शास्त्रीय दृष्टि से अनुकूल है",
+  "शनि आपके बारहवें भाव में गोचर कर रहा है — साढ़े साती का आरंभ (प्रथम चरण): व्यय पर नियंत्रण और शांत, नियमित आदतें सहायक हैं",
+];
+const JUPITER_HOUSE_HI = [
+  "गुरु आपकी चंद्र राशि से पहले भाव में गोचर कर रहा है — आत्मविश्वास, मार्गदर्शन और नई शुरुआत के लिए शास्त्रीय दृष्टि से सहायक",
+  "गुरु आपके दूसरे भाव में गोचर कर रहा है — परिवार, वाणी और बचत शास्त्रीय दृष्टि से अनुकूल हैं",
+  "गुरु आपके तीसरे भाव में गोचर कर रहा है — मिश्रित गुरु: प्रयास आवश्यक है; छोटी यात्राएँ और भाई-बहन प्रमुख रहते हैं",
+  "गुरु आपके चौथे भाव में गोचर कर रहा है — घर और आंतरिक स्थिरता को शास्त्रीय समर्थन मिलता है",
+  "गुरु आपके पाँचवें भाव में गोचर कर रहा है — गुरु के सर्वोत्तम स्थानों में एक: अध्ययन, संतान और सृजनात्मक कार्य अनुकूल",
+  "गुरु आपके छठे भाव में गोचर कर रहा है — कर्मठ गुरु: स्वास्थ्य-दिनचर्या और सेवा पर ध्यान चाहिए",
+  "गुरु आपके सातवें भाव में गोचर कर रहा है — साझेदारी और गठबंधन शास्त्रीय दृष्टि से अनुकूल हैं",
+  "गुरु आपके आठवें भाव में गोचर कर रहा है — शांत गुरु: संयुक्त संसाधन और शोध; अपेक्षाएँ संतुलित रखें",
+  "गुरु आपके नौवें भाव में गोचर कर रहा है — शास्त्रीय दृष्टि से उत्कृष्ट: गुरुजन, धर्म और दीर्घकालीन योजनाएँ अनुकूल",
+  "गुरु आपके दसवें भाव में गोचर कर रहा है — कार्य और प्रतिष्ठा को शास्त्रीय समर्थन मिलता है",
+  "गुरु आपके ग्यारहवें भाव में गोचर कर रहा है — लाभ, मित्रों और संपर्कों के लिए शास्त्रीय दृष्टि से बलवान",
+  "गुरु आपके बारहवें भाव में गोचर कर रहा है — चिंतनशील गुरु: दान, विश्राम और पर्दे के पीछे का कार्य",
+];
+const RAHU_HOUSE_HI = [
+  "राहु आपकी चंद्र राशि से पहले भाव में गोचर कर रहा है — महत्त्वाकांक्षा और आत्म-छवि ऊँची रहती है; बड़े कदम से पहले सलाह लें",
+  "राहु आपके दूसरे भाव में गोचर कर रहा है — धन और वाणी के प्रति आकर्षण बढ़ता है; परम्परा संयमित वाणी की सलाह देती है",
+  "राहु आपके तीसरे भाव में गोचर कर रहा है — शास्त्रीय दृष्टि से निर्भीक: पहल, मीडिया और भाई-बहन प्रमुख रहते हैं",
+  "राहु आपके चौथे भाव में गोचर कर रहा है — घर में बेचैनी; स्थान-परिवर्तन एक विषय है",
+  "राहु आपके पाँचवें भाव में गोचर कर रहा है — सट्टा और रोमांस गर्म रहते हैं; दो बार सोचें",
+  "राहु आपके छठे भाव में गोचर कर रहा है — प्रतिस्पर्धा और विरोध पर विजय के लिए शास्त्रीय दृष्टि से बलवान राहु",
+  "राहु आपके सातवें भाव में गोचर कर रहा है — साझेदारियों में असाधारण तीव्रता; सहयोगी सावधानी से चुनें",
+  "राहु आपके आठवें भाव में गोचर कर रहा है — साझा संसाधनों में अचानक मोड़; दस्तावेज़ व्यवस्थित रखें",
+  "राहु आपके नौवें भाव में गोचर कर रहा है — मान्यताओं पर प्रश्न और लंबी यात्राएँ विषय हैं",
+  "राहु आपके दसवें भाव में गोचर कर रहा है — करियर की महत्त्वाकांक्षा बढ़ी हुई; दृश्यता दोनों ओर काटती है",
+  "राहु आपके ग्यारहवें भाव में गोचर कर रहा है — लाभ और बड़े संपर्क-जाल के लिए शास्त्रीय दृष्टि से बलवान",
+  "राहु आपके बारहवें भाव में गोचर कर रहा है — विदेशी संपर्क, व्यय और एकांत विषय हैं; नींद की रक्षा करें",
+];
+const KETU_HOUSE_HI = [
+  "केतु आपकी चंद्र राशि से पहले भाव में गोचर कर रहा है — स्वयं के प्रति विरक्त, अंतर्मुखी स्वर",
+  "केतु आपके दूसरे भाव में गोचर कर रहा है — संपत्ति के प्रति विरक्ति; वाणी कटु हो जाती है",
+  "केतु आपके तीसरे भाव में गोचर कर रहा है — शांत साहस; भाई-बहन और छोटी यात्राएँ पीछे रहती हैं",
+  "केतु आपके चौथे भाव में गोचर कर रहा है — घर से विरक्ति; अस्थिर आधार एक विषय है",
+  "केतु आपके पाँचवें भाव में गोचर कर रहा है — सृजन और अध्ययन अंतर्मुखी होते हैं; सट्टा अनुकूल नहीं",
+  "केतु आपके छठे भाव में गोचर कर रहा है — शास्त्रीय दृष्टि से साध्य: दिनचर्या, सेवा और पुराने मामले निपटाना",
+  "केतु आपके सातवें भाव में गोचर कर रहा है — साझेदारियों में दूरी या असाधारण मोड़ एक विषय है",
+  "केतु आपके आठवें भाव में गोचर कर रहा है — शोध, गूढ़ विषयों में रुचि और अचानक परिवर्तन प्रमुख हैं",
+  "केतु आपके नौवें भाव में गोचर कर रहा है — आस्था पर प्रश्न उठते हैं और वह फिर बनती है; तीर्थ और अध्ययन प्रमुख",
+  "केतु आपके दसवें भाव में गोचर कर रहा है — करियर से विरक्ति; पर्दे के पीछे का कार्य अनुकूल है",
+  "केतु आपके ग्यारहवें भाव में गोचर कर रहा है — लाभ असमान लगता है; संपर्क-जाल घटता और फिर बनता है",
+  "केतु आपके बारहवें भाव में गोचर कर रहा है — मोक्षोन्मुख केतु: एकांत, विश्राम और आध्यात्मिक अभ्यास अनुकूल",
+];
+const THEME_HI = { Saturn: SATURN_HOUSE_HI, Jupiter: JUPITER_HOUSE_HI, Rahu: RAHU_HOUSE_HI, Ketu: KETU_HOUSE_HI };
+
+const fmtTimeAt = (jd, tz) => {
+  const d = new Date((jd - 2440587.5) * 86400000 + tz * 60000);
+  return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`;
+};
+
+/**
+ * dailyRashifal(engine, anchor {y,m,d}, tzOffsetMinutes, lang)
+ * lang: "en" | "hi". Positions are taken at 00:00 local on the anchor
+ * day; ingresses are scanned over the full 24 hours and printed with
+ * their local times. Returns per-sign facts + text, Moon first.
+ */
+export function dailyRashifal(engine, anchor, tzOffsetMinutes, lang = "en") {
+  const tz = tzOffsetMinutes;
+  const hi = lang === "hi";
+  const jdStart = jdForLocalCivil(engine, anchor.y, anchor.m, anchor.d, 0, tz);
+  const jdEnd = jdStart + 1;
+  const startRows = transitRowsAt(engine, jdStart);
+  const pos = {};
+  for (const r of startRows) pos[r.name] = r;
+  const moonIng = ingresses(engine, "Moon", jdStart, jdEnd);
+  const otherIng = [];
+  for (const b of BODIES) {
+    if (b === "Moon") continue;
+    otherIng.push(...ingresses(engine, b, jdStart, jdEnd));
+  }
+  otherIng.sort((a, b2) => a.jd - b2.jd);
+  const moon0 = pos.Moon;
+  const moonIngress = moonIng.length
+    ? { toSign: moonIng[0].toSign, time: fmtTimeAt(moonIng[0].jd, tz) }
+    : null;
+
+  const rows = [];
+  for (let s = 0; s < 12; s++) {
+    const slow = SLOW.map((p) => ({
+      planet: p, sign: pos[p].sign, signName: SIGNS[pos[p].sign], house: houseFrom(pos[p].sign, s),
+    }));
+    const sunHouse = houseFrom(pos.Sun.sign, s);
+    const moonHouse0 = houseFrom(moon0.sign, s);
+    const mi = moonIngress
+      ? { toSign: moonIngress.toSign, time: moonIngress.time, house: houseFrom(moonIngress.toSign, s) }
+      : null;
+    const ingFacts = otherIng.map((g) => ({
+      planet: g.body, toSign: g.toSign, house: houseFrom(g.toSign, s), time: fmtTimeAt(g.jd, tz),
+    }));
+    const themes = hi ? THEME_HI : THEME;
+    const parts = [];
+    if (hi) {
+      parts.push(mi
+        ? `चन्द्र आज का दिन ${SIGNS_HI[moon0.sign]} राशि से शुरू करता है — आपकी चंद्र राशि से ${moonHouse0}वाँ भाव, ${NAKSHATRAS_HI[moon0.nakshatra.index]} नक्षत्र — और ${mi.time} बजे ${SIGNS_HI[mi.toSign]} राशि में प्रवेश करता है, जो आपका ${mi.house}वाँ भाव है।`
+        : `चन्द्र आज पूरे दिन ${SIGNS_HI[moon0.sign]} राशि में रहता है — आपकी चंद्र राशि से ${moonHouse0}वाँ भाव — ${NAKSHATRAS_HI[moon0.nakshatra.index]} नक्षत्र में (दिन के आरंभ में चरण ${moon0.nakshatra.pada})।`);
+      for (const f of slow) parts.push(themes[f.planet][f.house - 1] + "।");
+      for (const f of ingFacts) parts.push(`${PLANETS_HI[f.planet]} आज ${f.time} बजे ${SIGNS_HI[f.toSign]} राशि में प्रवेश करता है — आपका ${f.house}वाँ भाव।`);
+    } else {
+      parts.push(mi
+        ? `The Moon begins today in ${SIGNS[moon0.sign]} — your ${ordinal(moonHouse0)} house, in ${moon0.nakshatra.name} nakshatra — and enters ${SIGNS[mi.toSign]}, your ${ordinal(mi.house)} house, at ${mi.time} IST.`
+        : `The Moon spends today in ${SIGNS[moon0.sign]} — your ${ordinal(moonHouse0)} house — crossing ${moon0.nakshatra.name} nakshatra (pada ${moon0.nakshatra.pada} at the day's start).`);
+      for (const f of slow) parts.push(themes[f.planet][f.house - 1] + ".");
+      for (const f of ingFacts) parts.push(`${f.planet} enters ${SIGNS[f.toSign]} — your ${ordinal(f.house)} house — today at ${f.time} IST.`);
+    }
+    rows.push({
+      sign: SIGNS[s],
+      signHi: SIGNS_HI[s],
+      facts: {
+        slow,
+        sunHouse,
+        moon: {
+          sign: moon0.sign, signName: SIGNS[moon0.sign], signNameHi: SIGNS_HI[moon0.sign],
+          nakshatra: moon0.nakshatra.name, nakshatraHi: NAKSHATRAS_HI[moon0.nakshatra.index],
+          pada: moon0.nakshatra.pada, house: moonHouse0, ingress: mi,
+        },
+        ingresses: ingFacts,
+      },
+      text: parts.join(" "),
+    });
+  }
+  return {
+    kind: "daily",
+    dateISO: isoOf(engine, jdStart, tz),
+    moon: {
+      sign: moon0.sign, signName: SIGNS[moon0.sign], signNameHi: SIGNS_HI[moon0.sign],
+      nakshatra: moon0.nakshatra.name, nakshatraHi: NAKSHATRAS_HI[moon0.nakshatra.index],
+      pada: moon0.nakshatra.pada, ingress: moonIngress,
+    },
+    rows,
+  };
 }

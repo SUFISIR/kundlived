@@ -2,28 +2,28 @@
  "city": "Chandigarh",
  "citySlug": "chandigarh",
  "state": "Chandigarh",
- "date": "2026-12-07",
- "weekday": "Monday (Somavara)",
- "sunrise": "07:11",
- "sunset": "17:16",
+ "date": "2026-12-09",
+ "weekday": "Wednesday (Budhavara)",
+ "sunrise": "07:12",
+ "sunset": "17:17",
  "tithi": {
-  "name": "Chaturdashi",
-  "number": 29
+  "name": "Pratipada",
+  "number": 1
  },
  "nakshatra": {
-  "name": "Vishakha",
-  "pada": 3,
-  "lord": "Jupiter"
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
  },
- "yoga": "Atiganda",
- "karana": "Vishti",
- "moonSign": "Libra",
- "rahuKaal": "08:27 – 09:42",
- "yamaganda": "10:58 – 12:14",
- "gulika": "13:29 – 14:45",
+ "yoga": "Dhriti",
+ "karana": "Kimstughna",
+ "moonSign": "Scorpio",
+ "rahuKaal": "12:15 – 13:30",
+ "yamaganda": "08:28 – 09:43",
+ "gulika": "10:59 – 12:15",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2333
+  "valueDeg": 24.2334
  },
  "ephemeris": "Swiss Ephemeris 2.10.03 (JPL DE431)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

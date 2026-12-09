@@ -2,28 +2,28 @@
  "city": "Jodhpur",
  "citySlug": "jodhpur",
  "state": "Rajasthan",
- "date": "2026-12-07",
- "weekday": "Monday (Somavara)",
- "sunrise": "07:16",
- "sunset": "17:41",
+ "date": "2026-12-09",
+ "weekday": "Wednesday (Budhavara)",
+ "sunrise": "07:17",
+ "sunset": "17:42",
  "tithi": {
-  "name": "Chaturdashi",
-  "number": 29
+  "name": "Pratipada",
+  "number": 1
  },
  "nakshatra": {
-  "name": "Vishakha",
-  "pada": 3,
-  "lord": "Jupiter"
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
  },
- "yoga": "Atiganda",
- "karana": "Vishti",
- "moonSign": "Libra",
- "rahuKaal": "08:34 – 09:52",
- "yamaganda": "11:11 – 12:29",
- "gulika": "13:47 – 15:05",
+ "yoga": "Dhriti",
+ "karana": "Kimstughna",
+ "moonSign": "Scorpio",
+ "rahuKaal": "12:30 – 13:48",
+ "yamaganda": "08:35 – 09:53",
+ "gulika": "11:12 – 12:30",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2333
+  "valueDeg": 24.2334
  },
  "ephemeris": "Swiss Ephemeris 2.10.03 (JPL DE431)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

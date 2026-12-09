@@ -2170,3 +2170,79 @@ Web Analytics (cookieless) stays; GA runs alongside it.
   294/295 on a timing-sensitive check; the immediate re-run was
   295/295, matching the known flake pattern). Golden/benchmark
   artefacts untouched; no engine file changed.
+
+## SEO Round 2 — daily rashifal, dosha/sade-sati landings, grahan pages, sitemap hygiene (2026-12-09)
+
+Owner's words: "Fix everything and implement round 2" — the full
+Round 2 audit backlog, on top of the GA round (`c68e179`). Baseline
+first, per the standing rule: 37/37 suites, 4,484 checks, benchmark
+103/103, golden/benchmark hashes frozen on `c68e179` before any edit.
+Full narrative in SEO-AUDIT.md §11.
+
+- **Daily rashifal family (owner-adjusted design).** The owner
+  adjusted the plan mid-round on Claude's external review: EVERGREEN
+  URLs ONLY, no dated archives. Shipped: `/rashifal/daily/<sign>/` ×12
+  + `/hi/rashifal/daily/<sign>/` ×12 + EN/HI hubs, recomputed in place
+  daily. New additive `dailyRashifal` in `site/js/rashifal-period.js`
+  (weekly/monthly/yearly paths byte-untouched): Moon sign + nakshatra
+  + pada at 00:00 IST, Moon ingress time, slow-graha houses, other
+  ingresses with IST times; the reading is assembled from those facts
+  (EN + Hindi — the Hindi theme tables are faithful translations of
+  the module's own English tables). Facts table + Delhi tithi /
+  Rahu Kaal / Abhijit strip on every page, FAQ + FAQPage schema,
+  hreflang pairs, sign↔sign and daily↔weekly↔monthly cross-links.
+  Sitemap: the 24 sign pages + 2 hubs are the only URLs site-wide
+  carrying `<lastmod>` (content changes daily by design). Zero dated
+  daily-rashifal archive URLs generated or listed — verified by the
+  sitemap set-diff below.
+- **Dosha Checker + Sade Sati Calculator.** `/dosha-checker/` +
+  Manglik and Kaal Sarp guide pages (rules verbatim from
+  `site/js/features.js`, cancellations printed, Kaal Sarp's later
+  provenance labelled); `/sade-sati-calculator/` printing today's
+  computed Saturn state (Pisces, 30 Mar 2025 → 3 Jun 2027 at ship
+  date) and the phase table for all Moon signs, routing DOB → Deep
+  Sky. Cross-linked both ways with `/sade-sati-2026-2027/`.
+- **Grahan pages.** `/grahan/` hub + 9 per-event pages (2026–27):
+  IST maximum, eclipsed body's sidereal sign/nakshatra/pada at
+  maximum, Saros (133/136/… verified against the known series),
+  magnitude or greatest-eclipse point, and the body's altitude over
+  Delhi at maximum as the sole basis of the visibility sentence.
+  Panchang hub table now links each event.
+- **Internal linking + FAQ deepening.** Weekly/monthly sign pages:
+  12-sign strip, daily/other-period links, 4-Q FAQ + schema, custom
+  Related. Festival pages + tithi pages: custom Related blocks.
+  `/free-kundli/` + `/kundli-matching/` FAQ 3→7, Related blocks,
+  in-body deep links (matching had effectively one internal link).
+- **Sitemap hygiene.** Flat `sitemap.xml` RETIRED (file deleted,
+  generator stops writing it, robots.txt names the index only;
+  verify-seo/phaseB/combined/phaseC + e2e updated to the family
+  union, verify-seo asserts its absence). Root cause of the
+  `/free-kundli-no-signup/` duplicate fixed — the page was generated
+  twice (shadowed §6d block removed); family lists are Set-deduped
+  as a guard; the URL now appears exactly once. Guides de-duplicated
+  across app/learn (kept-set excludes `/guides/*`; kept source is now
+  the previous sitemap-app.xml). `/daily/` hub + archives joined the
+  daily family; unclaimed generated URLs are swept into sitemap-seo
+  with a build-log line (13 this round: the rashi family, previously
+  flat-only). `/share/*` stays out of all sitemaps DELIBERATELY —
+  per-chart artefacts, already `noindex, follow` (documented in
+  SEO-AUDIT.md §11.5).
+- **/daily/ freeze fixed at the root.** The scheduled generate
+  workflow failed Dec 8 + Dec 9 because verify-phaseF counts exactly
+  29 dated archive dirs while the generator never pruned old ones.
+  The generator now prunes out-of-window dated dirs every run; the
+  daily pipeline is self-healing.
+- **DATA-DIFF GATE.** Sitemap union 383 → 423 URLs: lost only the
+  two oldest daily archives rolling out of the 29-day window
+  (by design); gained the 40 new pages + Dec 7/8 archive days.
+  Visible-text changes on existing pages = intended Round 2 changes
+  (Related/FAQ/cross-links) + the normal regeneration roll-forward;
+  JSON/ICS changes only from the API window roll. Golden chart +
+  benchmark files byte-identical (sha256 verified); no calculation
+  engine behaviour changed (`rashifal-period.js` gained one additive
+  export; existing kinds untouched).
+- **Totals.** After: node battery **4,488 passed / 0 failed** (37
+  suites; +4 net — verify-seo 158, verify-phaseC 61), benchmark
+  **103/103**, e2e **295/295** locally. Site files 11,141 (guard
+  19,000). New pages: 40 (26 daily rashifal, 10 grahan, 3 dosha,
+  1 sade-sati calculator).

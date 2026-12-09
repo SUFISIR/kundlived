@@ -19,7 +19,7 @@
  *    carry the GitHub sameAs;
  *  - the app carries the "Explain this" guide links, the service
  *    worker is on the v18 cache with the six new guides precached;
- *  - sitemap.xml lists every new URL exactly once;
+ *  - the family sitemap union lists every new URL exactly once;
  *  - the ten combined-round guides sit in the 700-1000 word band with
  *    Article + FAQPage JSON-LD;
  *  - zero broken internal links across all new pages;
@@ -218,9 +218,14 @@ for (const g of GUIDES) {
 
 /* ---- 7. Sitemap membership + uniqueness ----------------------------- */
 {
-  const xml = read("sitemap.xml");
+  /* SEO Round 2: the flat sitemap.xml is retired; membership and
+     uniqueness are checked over the union of the family sitemaps
+     named by sitemap-index.xml. */
+  const idxXml = read("sitemap-index.xml");
+  const childFiles = [...idxXml.matchAll(/<loc>[^<]*\/(sitemap-[a-z]+\.xml)<\/loc>/g)].map((x) => x[1]);
+  const xml = childFiles.map((f) => read(f)).join("\n");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((x) => x[1]);
-  check("sitemap.xml locs are unique", new Set(locs).size === locs.length,
+  check("sitemap locs are unique across the family union", new Set(locs).size === locs.length,
     `${locs.length} locs, ${new Set(locs).size} unique`);
   for (const p of pages) check(`sitemap lists ${p.url}`, locs.includes(SITE + p.url));
   for (const g of GUIDES) check(`sitemap lists /guides/${g}`, locs.includes(`${SITE}/guides/${g}`));

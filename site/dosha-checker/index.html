@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dosha Checker — Manglik, Kaal Sarp &amp; Pitra | KundliVed</title>
+  <meta name="description" content="Free dosha checker: Manglik, Kaal Sarp and Pitra Dosha computed from your chart, with the classical rules and cancellations printed — no sign-up.">
+  <link rel="canonical" href="https://kundlived.pages.dev/dosha-checker/">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KundliVed">
+  <meta property="og:title" content="Dosha Checker — Manglik, Kaal Sarp &amp; Pitra | KundliVed">
+  <meta property="og:description" content="Free dosha checker: Manglik, Kaal Sarp and Pitra Dosha computed from your chart, with the classical rules and cancellations printed — no sign-up.">
+  <meta property="og:url" content="https://kundlived.pages.dev/dosha-checker/">
+  <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dosha Checker — Manglik, Kaal Sarp &amp; Pitra | KundliVed">
+  <meta name="twitter:description" content="Free dosha checker: Manglik, Kaal Sarp and Pitra Dosha computed from your chart, with the classical rules and cancellations printed — no sign-up.">
+  <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Dosha Checker — Manglik, Kaal Sarp & Pitra | KundliVed","description":"Free dosha checker: Manglik, Kaal Sarp and Pitra Dosha computed from your chart, with the classical rules and cancellations printed — no sign-up.","url":"https://kundlived.pages.dev/dosha-checker/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"Dosha Checker","item":"https://kundlived.pages.dev/dosha-checker/"}]},{"@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"name":"KundliVed — Dosha Checker","url":"https://kundlived.pages.dev/dosha-checker"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a dosha in a kundli?","acceptedAnswer":{"@type":"Answer","text":"A dosha is a classical defect-pattern: a defined configuration the tradition treats as a headwind for a specific area of life. KundliVed checks three of the most asked-about — Manglik Dosha (Mars), Kaal Sarp Dosha (the Rahu–Ketu axis) and Pitra Dosha (Sun or Moon joined with Rahu or Ketu) — and prints the rule it applied, so a 'dosha found' claim can always be checked."}},{"@type":"Question","name":"How does KundliVed check doshas?","acceptedAnswer":{"@type":"Answer","text":"In the browser, from the chart itself: make your free kundli and the dosha section applies the rules on these pages — Mars's house counted from the Lagna, the Moon and Venus for Manglik; the seven grahas' side of the Rahu–Ketu axis for Kaal Sarp; Sun/Moon conjunction with the nodes for Pitra — and applies the classical cancellations before reporting anything."}},{"@type":"Question","name":"Does having a dosha mean something bad will happen?","acceptedAnswer":{"@type":"Answer","text":"No. A dosha is a pattern in a classical interpretive system, not a measurement of your future. KundliVed reports the pattern and its traditional reading, shows the cancellations that soften or remove it, and makes no predictions — treat any site that sells you a remedy for a dosha with suspicion."}}]}]}</script>
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQWE1V59GM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQWE1V59GM');
+  </script>
+  <style>
+  :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --gold-soft:#FDF6E4; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --radius:10px; --radius-lg:16px; --shadow-card:0 1px 2px rgb(42 27 22 / 0.05), 0 12px 32px -20px rgb(42 27 22 / 0.28); color-scheme:light; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0B0A14; --surface:#131122; --surface-2:#1B1830; --ink:#F4F3F8; --muted:#A8A4C4; --accent:#E0594F; --accent-hover:#EC766D; --on-accent:#1B1830; --gold:#F5B942; --gold-soft:#2A2118; --border:#2A2750; --focus:#F5B942; --kicker:#E3B04B; --shadow-card:0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -20px rgb(0 0 0 / 0.6); color-scheme:dark; } }
+  @media print { :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --gold-soft:#FDF6E4; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --shadow-card:none; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:46rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+  header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+  .logo { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+  .logo b { color:var(--accent); }
+  .logo:hover { color:var(--ink); }
+  nav.crumbs { font-size:.92rem; color:var(--muted); margin-bottom:1rem; }
+  nav.crumbs a { color:var(--accent); font-weight:600; text-decoration:none; }
+  h1 { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:2.05rem; font-weight:600; line-height:1.2; margin:.2rem 0 .6rem; }
+  h2 { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:1.4rem; font-weight:600; margin:1.8rem 0 .4rem; }
+  h3 { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:1.25rem; font-weight:600; }
+  .kicker { color:var(--kicker); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.78rem; }
+  .muted { color:var(--muted); }
+  a { text-underline-offset:3px; }
+  a:hover { color:var(--accent-hover); }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-card); padding:1rem 1.25rem; margin:1.4rem 0; }
+  .cta { display:inline-block; background:var(--accent); color:var(--on-accent); padding:10px 18px; border:1px solid var(--accent); border-radius:var(--radius); font-weight:700; text-decoration:none; margin-top:.6rem; transition:background-color .15s ease, border-color .15s ease; }
+  .cta:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--on-accent); }
+  .wa { display:inline-block; border:1px solid var(--accent); color:var(--accent); padding:10px 18px; border-radius:var(--radius); font-weight:700; text-decoration:none; margin-top:.6rem; transition:background-color .15s ease; }
+  .wa:hover { background:var(--surface-2); }
+  table.data { width:100%; border-collapse:collapse; margin:.8rem 0; font-size:.95rem; font-variant-numeric:tabular-nums; }
+  table.data th, table.data td { text-align:left; padding:.38rem .5rem; border-bottom:1px solid var(--border); }
+  table.data th { background:var(--surface-2); color:var(--ink); font-weight:600; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:.7rem; margin:1rem 0; }
+  .fact { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:.6rem .8rem; }
+  .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
+  .fact .v { font-weight:700; font-size:1.05rem; }
+  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
+  input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
+  ul.tight { margin:.4rem 0; padding-left:1.2rem; }
+  footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+  footer a, .card a { color:var(--accent); }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="/">Kundli<b>Ved</b></a>
+      <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
+    </header>
+    <nav class="crumbs"><a href="/">Home</a> › <a href="/dosha-checker/">Dosha Checker</a></nav>
+    
+    <p class="kicker">Chart Checks</p>
+    <h1>Dosha Checker — the Rules Printed, the Cancellations Applied</h1>
+    <p>Most dosha pages announce a verdict. KundliVed prints the rule instead. Make your
+    free kundli and the chart's dosha section checks all three patterns below — from the
+    Lagna, the Moon and Venus where the tradition counts from all three — and applies the
+    classical cancellations <em>before</em> it reports, so a cancelled dosha is never shown
+    as a bare alarm.</p>
+    <ul class="tight">
+      <li><a href="/dosha-checker/manglik-dosha/">Manglik Dosha</a> — Mars in the 1st, 2nd, 4th, 7th, 8th or 12th house; its cancellations decide most real cases.</li>
+      <li><a href="/dosha-checker/kaal-sarp-dosha/">Kaal Sarp Dosha</a> — all seven grahas on one side of the Rahu–Ketu axis; twelve types by Rahu's house.</li>
+      <li><strong>Pitra Dosha</strong> — the Sun or the Moon in the same sign as Rahu or Ketu; checked in the same report, defined openly here because the tradition's definitions vary.</li>
+    </ul>
+    <p><a class="cta" href="/">Check your chart's doshas — free kundli</a></p>
+    <h2>Questions people ask</h2>
+    <h3>What is a dosha in a kundli?</h3><p>A dosha is a classical defect-pattern: a defined configuration the tradition treats as a headwind for a specific area of life. KundliVed checks three of the most asked-about — Manglik Dosha (Mars), Kaal Sarp Dosha (the Rahu–Ketu axis) and Pitra Dosha (Sun or Moon joined with Rahu or Ketu) — and prints the rule it applied, so a 'dosha found' claim can always be checked.</p><h3>How does KundliVed check doshas?</h3><p>In the browser, from the chart itself: make your free kundli and the dosha section applies the rules on these pages — Mars's house counted from the Lagna, the Moon and Venus for Manglik; the seven grahas' side of the Rahu–Ketu axis for Kaal Sarp; Sun/Moon conjunction with the nodes for Pitra — and applies the classical cancellations before reporting anything.</p><h3>Does having a dosha mean something bad will happen?</h3><p>No. A dosha is a pattern in a classical interpretive system, not a measurement of your future. KundliVed reports the pattern and its traditional reading, shows the cancellations that soften or remove it, and makes no predictions — treat any site that sells you a remedy for a dosha with suspicion.</p>
+    
+    
+    <section class="related">
+      <h2>Related Tools &amp; Guides</h2>
+      <ul class="tight"><li><a href="/dosha-checker/manglik-dosha/">Manglik Dosha — the Rule &amp; Cancellations</a> — Mars in houses 1, 2, 4, 7, 8, 12 — and the classical exceptions that cancel it.</li><li><a href="/dosha-checker/kaal-sarp-dosha/">Kaal Sarp Dosha — the 12 Types</a> — All seven grahas on one side of the Rahu–Ketu axis, typed by Rahu's house.</li><li><a href="/kundli-matching/">Kundli Matching (Gun Milan)</a> — Matching checks both partners' doshas beside the 36-point score.</li><li><a href="/">Free Kundli Calculator</a> — Make the chart the dosha checks run on — free, on your device.</li></ul>
+    </section>
+    <footer>
+      <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
+      sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
+      convention), printed openly on every page. These public pages contain no
+      personal data; the calculator itself never stores birth data.</p>
+      <p><a href="/">KundliVed</a> · <a href="/guides/accuracy">How we verify our numbers</a> ·
+      <a href="/api/v1/index.json">Static JSON API</a> · AGPL-3.0</p>
+      <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> ·
+      <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
+      <a href="/guides/">Guides</a></p>
+      <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
+      <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
+      <a href="/follow/">Follow KundliVed</a></p>
+    </footer>
+  </div>
+</body>
+</html>

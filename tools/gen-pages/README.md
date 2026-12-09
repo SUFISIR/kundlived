@@ -12,7 +12,7 @@
 | Reference pages | `site/nakshatra/*.html` (27 + hub), `site/tithi/*.html` (30 + hub) | 59 |
 | Learn hub | `site/guides/index.html` | 1 |
 | Static JSON API | `site/api/v1/panchanga/<city>/<date>.json` — rolling window today−2d … today+364d × 26 cities; `festivals-<year>.json`; `index.json` (conventions) | 9,545 |
-| Sitemaps | `sitemap.xml` (full urlset, kept for compatibility) + per-family sitemaps + `sitemap-index.xml` | 7 |
+| Sitemaps | 8 per-family sitemaps + `sitemap-index.xml` (flat `sitemap.xml` retired in SEO Round 2; robots.txt names the index only) | 7 |
 
 Total site files after generation: **~9,840** of the Cloudflare
 Pages free-tier limit of 20,000 per deployment. The generator counts

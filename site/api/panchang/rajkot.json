@@ -2,28 +2,28 @@
  "city": "Rajkot",
  "citySlug": "rajkot",
  "state": "Gujarat",
- "date": "2026-12-07",
- "weekday": "Monday (Somavara)",
- "sunrise": "07:17",
- "sunset": "17:58",
+ "date": "2026-12-09",
+ "weekday": "Wednesday (Budhavara)",
+ "sunrise": "07:18",
+ "sunset": "17:59",
  "tithi": {
-  "name": "Chaturdashi",
-  "number": 29
+  "name": "Pratipada",
+  "number": 1
  },
  "nakshatra": {
-  "name": "Vishakha",
-  "pada": 3,
-  "lord": "Jupiter"
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
  },
- "yoga": "Atiganda",
- "karana": "Vishti",
- "moonSign": "Libra",
- "rahuKaal": "08:37 – 09:57",
- "yamaganda": "11:17 – 12:38",
- "gulika": "13:58 – 15:18",
+ "yoga": "Dhriti",
+ "karana": "Kimstughna",
+ "moonSign": "Scorpio",
+ "rahuKaal": "12:38 – 13:59",
+ "yamaganda": "08:38 – 09:58",
+ "gulika": "11:18 – 12:38",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2333
+  "valueDeg": 24.2334
  },
  "ephemeris": "Swiss Ephemeris 2.10.03 (JPL DE431)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

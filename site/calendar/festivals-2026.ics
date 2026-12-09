@@ -5,7 +5,7 @@ CALSCALE:GREGORIAN
 X-WR-CALNAME:KundliVed Festivals 2026
 BEGIN:VEVENT
 UID:2026-01-01-pradosh-vrat-shukla@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260101
 DTEND;VALUE=DATE:20260102
 SUMMARY:Pradosh Vrat (Shukla)
@@ -13,7 +13,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-03-pausha-purnima@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260103
 DTEND;VALUE=DATE:20260104
 SUMMARY:Pausha Purnima
@@ -21,7 +21,7 @@ DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-06-sankashti-chaturthi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260106
 DTEND;VALUE=DATE:20260107
 SUMMARY:Sankashti Chaturthi
@@ -29,7 +29,7 @@ DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken a
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-14-pausha-krishna-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260114
 DTEND;VALUE=DATE:20260115
 SUMMARY:Pausha Krishna Ekadashi
@@ -37,7 +37,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-15-capricorn-sankranti@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260115
 DTEND;VALUE=DATE:20260116
 SUMMARY:Capricorn Sankranti
@@ -45,7 +45,7 @@ DESCRIPTION:The Sun enters sidereal Capricorn (Lahiri) on this date at this plac
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-16-pradosh-vrat-krishna@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260116
 DTEND;VALUE=DATE:20260117
 SUMMARY:Pradosh Vrat (Krishna)
@@ -53,7 +53,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-18-magha-amavasya@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260118
 DTEND;VALUE=DATE:20260119
 SUMMARY:Magha Amavasya
@@ -61,7 +61,7 @@ DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Paus
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-29-magha-shukla-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260129
 DTEND;VALUE=DATE:20260130
 SUMMARY:Magha Shukla Ekadashi
@@ -69,7 +69,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-01-30-pradosh-vrat-shukla@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260130
 DTEND;VALUE=DATE:20260131
 SUMMARY:Pradosh Vrat (Shukla)
@@ -77,7 +77,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-01-magha-purnima@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260201
 DTEND;VALUE=DATE:20260202
 SUMMARY:Magha Purnima
@@ -85,7 +85,7 @@ DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-05-sankashti-chaturthi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260205
 DTEND;VALUE=DATE:20260206
 SUMMARY:Sankashti Chaturthi
@@ -93,7 +93,7 @@ DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken a
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-13-aquarius-sankranti@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260213
 DTEND;VALUE=DATE:20260214
 SUMMARY:Aquarius Sankranti
@@ -101,7 +101,7 @@ DESCRIPTION:The Sun enters sidereal Aquarius (Lahiri) on this date at this place
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-13-magha-krishna-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260213
 DTEND;VALUE=DATE:20260214
 SUMMARY:Magha Krishna Ekadashi
@@ -109,7 +109,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-14-pradosh-vrat-krishna@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260214
 DTEND;VALUE=DATE:20260215
 SUMMARY:Pradosh Vrat (Krishna)
@@ -117,7 +117,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-15-maha-shivaratri@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260215
 DTEND;VALUE=DATE:20260216
 SUMMARY:Maha Shivaratri
@@ -125,7 +125,7 @@ DESCRIPTION:Chaturdashi prevailing at nishita (midnight) — Magha (amanta) / Ph
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-17-phalguna-amavasya@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260217
 DTEND;VALUE=DATE:20260218
 SUMMARY:Phalguna Amavasya
@@ -133,7 +133,7 @@ DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Magh
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-02-27-phalguna-shukla-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260227
 DTEND;VALUE=DATE:20260228
 SUMMARY:Phalguna Shukla Ekadashi
@@ -141,7 +141,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-01-pradosh-vrat-shukla@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260301
 DTEND;VALUE=DATE:20260302
 SUMMARY:Pradosh Vrat (Shukla)
@@ -149,7 +149,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-02-holika-dahan@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260302
 DTEND;VALUE=DATE:20260303
 SUMMARY:Holika Dahan
@@ -157,7 +157,7 @@ DESCRIPTION:Phalguna Purnima prevailing at pradosh (sunset)\; the bonfire is lit
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-03-phalguna-purnima@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260303
 DTEND;VALUE=DATE:20260304
 SUMMARY:Phalguna Purnima
@@ -165,7 +165,7 @@ DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-03-holi-dhulandi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260303
 DTEND;VALUE=DATE:20260304
 SUMMARY:Holi (Dhulandi)
@@ -173,7 +173,7 @@ DESCRIPTION:The day after Holika Dahan — Phalguna Purnima's following morning 
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-06-sankashti-chaturthi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260306
 DTEND;VALUE=DATE:20260307
 SUMMARY:Sankashti Chaturthi
@@ -181,7 +181,7 @@ DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken a
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-15-pisces-sankranti@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260315
 DTEND;VALUE=DATE:20260316
 SUMMARY:Pisces Sankranti
@@ -189,7 +189,7 @@ DESCRIPTION:The Sun enters sidereal Pisces (Lahiri) on this date at this place
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-15-phalguna-krishna-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260315
 DTEND;VALUE=DATE:20260316
 SUMMARY:Phalguna Krishna Ekadashi
@@ -197,7 +197,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-16-pradosh-vrat-krishna@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260316
 DTEND;VALUE=DATE:20260317
 SUMMARY:Pradosh Vrat (Krishna)
@@ -205,7 +205,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-19-chaitra-amavasya@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260319
 DTEND;VALUE=DATE:20260320
 SUMMARY:Chaitra Amavasya
@@ -213,7 +213,7 @@ DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Phal
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-26-ram-navami@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260326
 DTEND;VALUE=DATE:20260327
 SUMMARY:Ram Navami
@@ -221,7 +221,7 @@ DESCRIPTION:Shukla Navami prevailing at madhyahna (local midday)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-29-chaitra-shukla-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260329
 DTEND;VALUE=DATE:20260330
 SUMMARY:Chaitra Shukla Ekadashi
@@ -229,7 +229,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-03-30-pradosh-vrat-shukla@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260330
 DTEND;VALUE=DATE:20260331
 SUMMARY:Pradosh Vrat (Shukla)
@@ -237,7 +237,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-02-chaitra-purnima@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260402
 DTEND;VALUE=DATE:20260403
 SUMMARY:Chaitra Purnima
@@ -245,7 +245,7 @@ DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-02-hanuman-jayanti@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260402
 DTEND;VALUE=DATE:20260403
 SUMMARY:Hanuman Jayanti
@@ -253,7 +253,7 @@ DESCRIPTION:Chaitra Purnima at sunrise
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-05-sankashti-chaturthi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260405
 DTEND;VALUE=DATE:20260406
 SUMMARY:Sankashti Chaturthi
@@ -261,7 +261,7 @@ DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken a
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-13-chaitra-krishna-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260413
 DTEND;VALUE=DATE:20260414
 SUMMARY:Chaitra Krishna Ekadashi
@@ -269,7 +269,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-15-aries-sankranti@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260415
 DTEND;VALUE=DATE:20260416
 SUMMARY:Aries Sankranti
@@ -277,7 +277,7 @@ DESCRIPTION:The Sun enters sidereal Aries (Lahiri) on this date at this place
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-15-pradosh-vrat-krishna@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260415
 DTEND;VALUE=DATE:20260416
 SUMMARY:Pradosh Vrat (Krishna)
@@ -285,7 +285,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-17-vaishakha-amavasya@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260417
 DTEND;VALUE=DATE:20260418
 SUMMARY:Vaishakha Amavasya
@@ -293,7 +293,7 @@ DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Chai
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-27-vaishakha-shukla-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260427
 DTEND;VALUE=DATE:20260428
 SUMMARY:Vaishakha Shukla Ekadashi
@@ -301,7 +301,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-04-29-pradosh-vrat-shukla@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260429
 DTEND;VALUE=DATE:20260430
 SUMMARY:Pradosh Vrat (Shukla)
@@ -309,7 +309,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-01-vaishakha-purnima@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260501
 DTEND;VALUE=DATE:20260502
 SUMMARY:Vaishakha Purnima
@@ -317,7 +317,7 @@ DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-05-sankashti-chaturthi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260505
 DTEND;VALUE=DATE:20260506
 SUMMARY:Sankashti Chaturthi
@@ -325,7 +325,7 @@ DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken a
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-13-vaishakha-krishna-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260513
 DTEND;VALUE=DATE:20260514
 SUMMARY:Vaishakha Krishna Ekadashi
@@ -333,7 +333,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-14-pradosh-vrat-krishna@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260514
 DTEND;VALUE=DATE:20260515
 SUMMARY:Pradosh Vrat (Krishna)
@@ -341,7 +341,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-16-taurus-sankranti@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260516
 DTEND;VALUE=DATE:20260517
 SUMMARY:Taurus Sankranti
@@ -349,7 +349,7 @@ DESCRIPTION:The Sun enters sidereal Taurus (Lahiri) on this date at this place
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-16-jyeshtha-amavasya@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260516
 DTEND;VALUE=DATE:20260517
 SUMMARY:Jyeshtha Amavasya
@@ -357,7 +357,7 @@ DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Vais
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-17-adhika-maas-jyeshtha-begins@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260517
 DTEND;VALUE=DATE:20260518
 SUMMARY:Adhika Maas (Jyeshtha) begins
@@ -365,7 +365,7 @@ DESCRIPTION:This lunar month contains no sankranti (no Sun sign-entry)\, so it i
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-26-adhika-jyeshtha-shukla-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260526
 DTEND;VALUE=DATE:20260527
 SUMMARY:Adhika Jyeshtha Shukla Ekadashi
@@ -373,7 +373,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-27-adhika-jyeshtha-shukla-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260527
 DTEND;VALUE=DATE:20260528
 SUMMARY:Adhika Jyeshtha Shukla Ekadashi
@@ -381,7 +381,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-28-pradosh-vrat-shukla@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260528
 DTEND;VALUE=DATE:20260529
 SUMMARY:Pradosh Vrat (Shukla)
@@ -389,7 +389,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-05-31-adhika-jyeshtha-purnima@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260531
 DTEND;VALUE=DATE:20260601
 SUMMARY:Adhika Jyeshtha Purnima
@@ -397,7 +397,7 @@ DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-03-sankashti-chaturthi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260603
 DTEND;VALUE=DATE:20260604
 SUMMARY:Sankashti Chaturthi
@@ -405,7 +405,7 @@ DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken a
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-04-sankashti-chaturthi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260604
 DTEND;VALUE=DATE:20260605
 SUMMARY:Sankashti Chaturthi
@@ -413,7 +413,7 @@ DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken a
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-11-adhika-jyeshtha-krishna-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260611
 DTEND;VALUE=DATE:20260612
 SUMMARY:Adhika Jyeshtha Krishna Ekadashi
@@ -421,7 +421,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-15-jyeshtha-amavasya@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260615
 DTEND;VALUE=DATE:20260616
 SUMMARY:Jyeshtha Amavasya
@@ -429,7 +429,7 @@ DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Adhi
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-16-gemini-sankranti@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260616
 DTEND;VALUE=DATE:20260617
 SUMMARY:Gemini Sankranti
@@ -437,7 +437,7 @@ DESCRIPTION:The Sun enters sidereal Gemini (Lahiri) on this date at this place
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-25-jyeshtha-shukla-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260625
 DTEND;VALUE=DATE:20260626
 SUMMARY:Jyeshtha Shukla Ekadashi
@@ -445,7 +445,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-27-pradosh-vrat-shukla@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260627
 DTEND;VALUE=DATE:20260628
 SUMMARY:Pradosh Vrat (Shukla)
@@ -453,7 +453,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-06-29-jyeshtha-purnima@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260629
 DTEND;VALUE=DATE:20260630
 SUMMARY:Jyeshtha Purnima
@@ -461,7 +461,7 @@ DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-03-sankashti-chaturthi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260703
 DTEND;VALUE=DATE:20260704
 SUMMARY:Sankashti Chaturthi
@@ -469,7 +469,7 @@ DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken a
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-11-jyeshtha-krishna-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260711
 DTEND;VALUE=DATE:20260712
 SUMMARY:Jyeshtha Krishna Ekadashi
@@ -477,7 +477,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-12-pradosh-vrat-krishna@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260712
 DTEND;VALUE=DATE:20260713
 SUMMARY:Pradosh Vrat (Krishna)
@@ -485,7 +485,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-14-ashadha-amavasya@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260714
 DTEND;VALUE=DATE:20260715
 SUMMARY:Ashadha Amavasya
@@ -493,7 +493,7 @@ DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Jyes
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-17-cancer-sankranti@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260717
 DTEND;VALUE=DATE:20260718
 SUMMARY:Cancer Sankranti
@@ -501,7 +501,7 @@ DESCRIPTION:The Sun enters sidereal Cancer (Lahiri) on this date at this place
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-25-ashadha-shukla-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260725
 DTEND;VALUE=DATE:20260726
 SUMMARY:Ashadha Shukla Ekadashi
@@ -509,7 +509,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-26-pradosh-vrat-shukla@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260726
 DTEND;VALUE=DATE:20260727
 SUMMARY:Pradosh Vrat (Shukla)
@@ -517,7 +517,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-29-ashadha-purnima@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260729
 DTEND;VALUE=DATE:20260730
 SUMMARY:Ashadha Purnima
@@ -525,7 +525,7 @@ DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-07-29-guru-purnima@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260729
 DTEND;VALUE=DATE:20260730
 SUMMARY:Guru Purnima
@@ -533,7 +533,7 @@ DESCRIPTION:Ashadha Purnima at sunrise
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-02-sankashti-chaturthi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260802
 DTEND;VALUE=DATE:20260803
 SUMMARY:Sankashti Chaturthi
@@ -541,7 +541,7 @@ DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken a
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-09-ashadha-krishna-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260809
 DTEND;VALUE=DATE:20260810
 SUMMARY:Ashadha Krishna Ekadashi
@@ -549,7 +549,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-10-pradosh-vrat-krishna@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260810
 DTEND;VALUE=DATE:20260811
 SUMMARY:Pradosh Vrat (Krishna)
@@ -557,7 +557,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-12-shravana-amavasya@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260812
 DTEND;VALUE=DATE:20260813
 SUMMARY:Shravana Amavasya
@@ -565,7 +565,7 @@ DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Asha
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-17-nag-panchami@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260817
 DTEND;VALUE=DATE:20260818
 SUMMARY:Nag Panchami
@@ -573,7 +573,7 @@ DESCRIPTION:Shukla Panchami prevailing at madhyahna (local midday)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-18-leo-sankranti@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260818
 DTEND;VALUE=DATE:20260819
 SUMMARY:Leo Sankranti
@@ -581,7 +581,7 @@ DESCRIPTION:The Sun enters sidereal Leo (Lahiri) on this date at this place
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-23-shravana-shukla-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260823
 DTEND;VALUE=DATE:20260824
 SUMMARY:Shravana Shukla Ekadashi
@@ -589,7 +589,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-25-pradosh-vrat-shukla@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260825
 DTEND;VALUE=DATE:20260826
 SUMMARY:Pradosh Vrat (Shukla)
@@ -597,7 +597,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-28-shravana-purnima@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260828
 DTEND;VALUE=DATE:20260829
 SUMMARY:Shravana Purnima
@@ -605,7 +605,7 @@ DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-28-raksha-bandhan@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260828
 DTEND;VALUE=DATE:20260829
 SUMMARY:Raksha Bandhan
@@ -613,7 +613,7 @@ DESCRIPTION:Shravana Purnima at sunrise
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-08-31-sankashti-chaturthi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260831
 DTEND;VALUE=DATE:20260901
 SUMMARY:Sankashti Chaturthi
@@ -621,7 +621,7 @@ DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken a
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-04-krishna-janmashtami@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260904
 DTEND;VALUE=DATE:20260905
 SUMMARY:Krishna Janmashtami
@@ -629,7 +629,7 @@ DESCRIPTION:Ashtami prevailing at nishita (midnight) — Shravana (amanta) / Bha
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-07-shravana-krishna-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260907
 DTEND;VALUE=DATE:20260908
 SUMMARY:Shravana Krishna Ekadashi
@@ -637,7 +637,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-08-pradosh-vrat-krishna@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260908
 DTEND;VALUE=DATE:20260909
 SUMMARY:Pradosh Vrat (Krishna)
@@ -645,7 +645,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-11-bhadrapada-amavasya@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260911
 DTEND;VALUE=DATE:20260912
 SUMMARY:Bhadrapada Amavasya
@@ -653,7 +653,7 @@ DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Shra
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-14-ganesh-chaturthi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260914
 DTEND;VALUE=DATE:20260915
 SUMMARY:Ganesh Chaturthi
@@ -661,7 +661,7 @@ DESCRIPTION:Shukla Chaturthi prevailing at madhyahna (local midday)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-18-virgo-sankranti@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260918
 DTEND;VALUE=DATE:20260919
 SUMMARY:Virgo Sankranti
@@ -669,7 +669,7 @@ DESCRIPTION:The Sun enters sidereal Virgo (Lahiri) on this date at this place
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-22-bhadrapada-shukla-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260922
 DTEND;VALUE=DATE:20260923
 SUMMARY:Bhadrapada Shukla Ekadashi
@@ -677,7 +677,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-24-pradosh-vrat-shukla@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260924
 DTEND;VALUE=DATE:20260925
 SUMMARY:Pradosh Vrat (Shukla)
@@ -685,7 +685,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-26-bhadrapada-purnima@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260926
 DTEND;VALUE=DATE:20260927
 SUMMARY:Bhadrapada Purnima
@@ -693,7 +693,7 @@ DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-09-29-sankashti-chaturthi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20260929
 DTEND;VALUE=DATE:20260930
 SUMMARY:Sankashti Chaturthi
@@ -701,7 +701,7 @@ DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken a
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-06-bhadrapada-krishna-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261006
 DTEND;VALUE=DATE:20261007
 SUMMARY:Bhadrapada Krishna Ekadashi
@@ -709,7 +709,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-08-pradosh-vrat-krishna@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261008
 DTEND;VALUE=DATE:20261009
 SUMMARY:Pradosh Vrat (Krishna)
@@ -717,7 +717,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-10-ashwin-amavasya@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261010
 DTEND;VALUE=DATE:20261011
 SUMMARY:Ashwin Amavasya
@@ -725,7 +725,7 @@ DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Bhad
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-11-sharad-navratri-begins@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261011
 DTEND;VALUE=DATE:20261012
 SUMMARY:Sharad Navratri begins
@@ -733,7 +733,7 @@ DESCRIPTION:Ashwin Shukla Pratipada at sunrise\; the nine nights close with Vija
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-18-libra-sankranti@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261018
 DTEND;VALUE=DATE:20261019
 SUMMARY:Libra Sankranti
@@ -741,7 +741,7 @@ DESCRIPTION:The Sun enters sidereal Libra (Lahiri) on this date at this place
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-20-dussehra-vijayadashami@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261020
 DTEND;VALUE=DATE:20261021
 SUMMARY:Dussehra (Vijayadashami)
@@ -749,7 +749,7 @@ DESCRIPTION:Shukla Dashami prevailing at aparahna (afternoon)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-22-ashwin-shukla-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261022
 DTEND;VALUE=DATE:20261023
 SUMMARY:Ashwin Shukla Ekadashi
@@ -757,7 +757,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-23-pradosh-vrat-shukla@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261023
 DTEND;VALUE=DATE:20261024
 SUMMARY:Pradosh Vrat (Shukla)
@@ -765,7 +765,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-26-ashwin-purnima@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
 SUMMARY:Ashwin Purnima
@@ -773,7 +773,7 @@ DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-29-sankashti-chaturthi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261029
 DTEND;VALUE=DATE:20261030
 SUMMARY:Sankashti Chaturthi
@@ -781,7 +781,7 @@ DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken a
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-10-29-karva-chauth@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261029
 DTEND;VALUE=DATE:20261030
 SUMMARY:Karva Chauth
@@ -789,7 +789,7 @@ DESCRIPTION:Krishna Chaturthi at sunrise — Ashwin (amanta) / Kartik (purnimant
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-05-ashwin-krishna-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261105
 DTEND;VALUE=DATE:20261106
 SUMMARY:Ashwin Krishna Ekadashi
@@ -797,7 +797,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-06-pradosh-vrat-krishna@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261106
 DTEND;VALUE=DATE:20261107
 SUMMARY:Pradosh Vrat (Krishna)
@@ -805,7 +805,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-06-dhanteras@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261106
 DTEND;VALUE=DATE:20261107
 SUMMARY:Dhanteras
@@ -813,7 +813,7 @@ DESCRIPTION:Trayodashi prevailing at pradosh (sunset)\, two days before Diwali i
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-08-diwali-lakshmi-puja@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261108
 DTEND;VALUE=DATE:20261109
 SUMMARY:Diwali (Lakshmi Puja)
@@ -821,7 +821,7 @@ DESCRIPTION:Amavasya prevailing at pradosh (sunset)\, in the Amavasya cycle name
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-09-kartik-amavasya@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
 SUMMARY:Kartik Amavasya
@@ -829,7 +829,7 @@ DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Ashw
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-17-scorpio-sankranti@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
 SUMMARY:Scorpio Sankranti
@@ -837,7 +837,7 @@ DESCRIPTION:The Sun enters sidereal Scorpio (Lahiri) on this date at this place
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-21-kartik-shukla-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
 SUMMARY:Kartik Shukla Ekadashi
@@ -845,7 +845,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-22-pradosh-vrat-shukla@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261122
 DTEND;VALUE=DATE:20261123
 SUMMARY:Pradosh Vrat (Shukla)
@@ -853,7 +853,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-24-kartik-purnima@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 SUMMARY:Kartik Purnima
@@ -861,7 +861,7 @@ DESCRIPTION:Purnima (full moon) tithi prevailing at sunrise
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-11-27-sankashti-chaturthi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
 SUMMARY:Sankashti Chaturthi
@@ -869,7 +869,7 @@ DESCRIPTION:Krishna Chaturthi tithi prevailing at moonrise (the fast is broken a
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-04-kartik-krishna-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:Kartik Krishna Ekadashi
@@ -877,7 +877,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-06-pradosh-vrat-krishna@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261206
 DTEND;VALUE=DATE:20261207
 SUMMARY:Pradosh Vrat (Krishna)
@@ -885,7 +885,7 @@ DESCRIPTION:Trayodashi tithi prevailing at pradosh (sunset)
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-08-margashirsha-amavasya@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Margashirsha Amavasya
@@ -893,7 +893,7 @@ DESCRIPTION:Amavasya tithi prevailing at sunrise — the last day of amanta Kart
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-17-sagittarius-sankranti@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Sagittarius Sankranti
@@ -901,7 +901,7 @@ DESCRIPTION:The Sun enters sidereal Sagittarius (Lahiri) on this date at this pl
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-20-margashirsha-shukla-ekadashi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Margashirsha Shukla Ekadashi
@@ -909,7 +909,7 @@ DESCRIPTION:Ekadashi tithi (Ekadashi) prevailing at arunodaya (pre-dawn) or sunr
 END:VEVENT
 BEGIN:VEVENT
 UID:2026-12-26-sankashti-chaturthi@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Sankashti Chaturthi

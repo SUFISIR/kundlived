@@ -13,40 +13,8 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:panchang-vadodara-2026-12-05@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
-DTSTART;VALUE=DATE:20261205
-DTEND;VALUE=DATE:20261206
-SUMMARY:Dwadashi · Chitra — Vadodara Panchang
-DESCRIPTION:Tithi Dwadashi\, Nakshatra Chitra pada 4\, Yoga Saubhagya\, Karana Kaulava. Sunrise 07:06\, sunset 17:48. Full day: https://kundlived.pages.dev/panchanga/vadodara/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-vadodara-2026-12-05@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
-DTSTART;TZID=Asia/Kolkata:20261205T094700
-DTEND;TZID=Asia/Kolkata:20261205T110700
-SUMMARY:Rahu Kaal — Vadodara
-DESCRIPTION:Rahu Kaal in Vadodara: 09:47 – 11:07 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
-UID:panchang-vadodara-2026-12-06@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
-DTSTART;VALUE=DATE:20261206
-DTEND;VALUE=DATE:20261207
-SUMMARY:Trayodashi · Swati — Vadodara Panchang
-DESCRIPTION:Tithi Trayodashi\, Nakshatra Swati pada 3\, Yoga Shobhana\, Karana Gara. Sunrise 07:07\, sunset 17:49. Full day: https://kundlived.pages.dev/panchanga/vadodara/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-vadodara-2026-12-06@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
-DTSTART;TZID=Asia/Kolkata:20261206T162800
-DTEND;TZID=Asia/Kolkata:20261206T174900
-SUMMARY:Rahu Kaal — Vadodara
-DESCRIPTION:Rahu Kaal in Vadodara: 16:28 – 17:49 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-07@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
 SUMMARY:Chaturdashi · Vishakha — Vadodara Panchang
@@ -54,7 +22,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Vishakha pada 3\, Yoga Atiganda\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-07@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261207T082800
 DTEND;TZID=Asia/Kolkata:20261207T094800
 SUMMARY:Rahu Kaal — Vadodara
@@ -62,7 +30,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 08:28 – 09:48 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-08@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Amavasya · Anuradha — Vadodara Panchang
@@ -70,7 +38,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Anuradha pada 3\, Yoga Sukarma\, Karana C
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-08@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261208T150900
 DTEND;TZID=Asia/Kolkata:20261208T162900
 SUMMARY:Rahu Kaal — Vadodara
@@ -78,7 +46,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 15:09 – 16:29 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-09@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Pratipada · Jyeshtha — Vadodara Panchang
@@ -86,7 +54,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Jyeshtha pada 2\, Yoga Dhriti\, Karana K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-09@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261209T122900
 DTEND;TZID=Asia/Kolkata:20261209T134900
 SUMMARY:Rahu Kaal — Vadodara
@@ -94,7 +62,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 12:29 – 13:49 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-10@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Pratipada · Moola — Vadodara Panchang
@@ -102,7 +70,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Moola pada 2\, Yoga Shula\, Karana Bava.
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-10@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261210T134900
 DTEND;TZID=Asia/Kolkata:20261210T150900
 SUMMARY:Rahu Kaal — Vadodara
@@ -110,7 +78,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 13:49 – 15:09 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-11@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Dwitiya · Purva Ashadha — Vadodara Panchang
@@ -118,7 +86,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Purva Ashadha pada 2\, Yoga Ganda\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-11@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261211T111000
 DTEND;TZID=Asia/Kolkata:20261211T123000
 SUMMARY:Rahu Kaal — Vadodara
@@ -126,7 +94,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 11:10 – 12:30 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-12@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Tritiya · Uttara Ashadha — Vadodara Panchang
@@ -134,7 +102,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Uttara Ashadha pada 1\, Yoga Vriddhi\, Kar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-12@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261212T095000
 DTEND;TZID=Asia/Kolkata:20261212T111000
 SUMMARY:Rahu Kaal — Vadodara
@@ -142,7 +110,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 09:50 – 11:10 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-13@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Chaturthi · Shravana — Vadodara Panchang
@@ -150,7 +118,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Shravana pada 1\, Yoga Dhruva\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-13@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261213T163100
 DTEND;TZID=Asia/Kolkata:20261213T175100
 SUMMARY:Rahu Kaal — Vadodara
@@ -158,7 +126,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 16:31 – 17:51 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-14@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Panchami · Shravana — Vadodara Panchang
@@ -166,7 +134,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Shravana pada 4\, Yoga Vyaghata\, Karana 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-14@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261214T083200
 DTEND;TZID=Asia/Kolkata:20261214T095200
 SUMMARY:Rahu Kaal — Vadodara
@@ -174,7 +142,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 08:32 – 09:52 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-15@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Shashthi · Dhanishta — Vadodara Panchang
@@ -182,7 +150,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Dhanishta pada 4\, Yoga Harshana\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-15@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261215T151200
 DTEND;TZID=Asia/Kolkata:20261215T163100
 SUMMARY:Rahu Kaal — Vadodara
@@ -190,7 +158,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 15:12 – 16:31 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-16@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Saptami · Shatabhisha — Vadodara Panchang
@@ -198,7 +166,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Shatabhisha pada 3\, Yoga Vajra\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-16@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261216T123200
 DTEND;TZID=Asia/Kolkata:20261216T135200
 SUMMARY:Rahu Kaal — Vadodara
@@ -206,7 +174,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 12:32 – 13:52 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-17@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Ashtami · Purva Bhadrapada — Vadodara Panchang
@@ -214,7 +182,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Purva Bhadrapada pada 3\, Yoga Siddhi\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-17@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261217T135300
 DTEND;TZID=Asia/Kolkata:20261217T151200
 SUMMARY:Rahu Kaal — Vadodara
@@ -222,7 +190,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 13:53 – 15:12 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-18@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Navami · Uttara Bhadrapada — Vadodara Panchang
@@ -230,7 +198,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Uttara Bhadrapada pada 3\, Yoga Vyatipata\,
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-18@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261218T111300
 DTEND;TZID=Asia/Kolkata:20261218T123300
 SUMMARY:Rahu Kaal — Vadodara
@@ -238,7 +206,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 11:13 – 12:33 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-19@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Dashami · Revati — Vadodara Panchang
@@ -246,7 +214,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Revati pada 3\, Yoga Variyan\, Karana Tait
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-19@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261219T095400
 DTEND;TZID=Asia/Kolkata:20261219T111400
 SUMMARY:Rahu Kaal — Vadodara
@@ -254,7 +222,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 09:54 – 11:14 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-20@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Ekadashi · Ashwini — Vadodara Panchang
@@ -262,7 +230,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Ashwini pada 3\, Yoga Parigha\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-20@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261220T163400
 DTEND;TZID=Asia/Kolkata:20261220T175300
 SUMMARY:Rahu Kaal — Vadodara
@@ -270,7 +238,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 16:34 – 17:53 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-21@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Dwadashi · Bharani — Vadodara Panchang
@@ -278,7 +246,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Bharani pada 3\, Yoga Siddha\, Karana Bal
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-21@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261221T083500
 DTEND;TZID=Asia/Kolkata:20261221T095500
 SUMMARY:Rahu Kaal — Vadodara
@@ -286,7 +254,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 08:35 – 09:55 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-22@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Trayodashi · Krittika — Vadodara Panchang
@@ -294,7 +262,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Krittika pada 4\, Yoga Sadhya\, Karana 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-22@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261222T151500
 DTEND;TZID=Asia/Kolkata:20261222T163500
 SUMMARY:Rahu Kaal — Vadodara
@@ -302,7 +270,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 15:15 – 16:35 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Chaturdashi · Rohini — Vadodara Panchang
@@ -310,7 +278,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261223T123600
 DTEND;TZID=Asia/Kolkata:20261223T135600
 SUMMARY:Rahu Kaal — Vadodara
@@ -318,7 +286,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 12:36 – 13:56 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Pratipada · Ardra — Vadodara Panchang
@@ -326,7 +294,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bala
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261224T135600
 DTEND;TZID=Asia/Kolkata:20261224T151600
 SUMMARY:Rahu Kaal — Vadodara
@@ -334,7 +302,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 13:56 – 15:16 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Dwitiya · Punarvasu — Vadodara Panchang
@@ -342,7 +310,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 2\, Yoga Brahma\, Karana Ta
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261225T111700
 DTEND;TZID=Asia/Kolkata:20261225T123700
 SUMMARY:Rahu Kaal — Vadodara
@@ -350,7 +318,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 11:17 – 12:37 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Tritiya · Pushya — Vadodara Panchang
@@ -358,7 +326,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T095800
 DTEND;TZID=Asia/Kolkata:20261226T111700
 SUMMARY:Rahu Kaal — Vadodara
@@ -366,7 +334,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 09:58 – 11:17 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Chaturthi · Ashlesha — Vadodara Panchang
@@ -374,7 +342,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 3\, Yoga Vishkambha\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T163700
 DTEND;TZID=Asia/Kolkata:20261227T175700
 SUMMARY:Rahu Kaal — Vadodara
@@ -382,7 +350,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 16:37 – 17:57 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Panchami · Magha — Vadodara Panchang
@@ -390,7 +358,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitil
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T083900
 DTEND;TZID=Asia/Kolkata:20261228T095900
 SUMMARY:Rahu Kaal — Vadodara
@@ -398,7 +366,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 08:39 – 09:59 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Shashthi · Purva Phalguni — Vadodara Panchang
@@ -406,7 +374,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T151800
 DTEND;TZID=Asia/Kolkata:20261229T163800
 SUMMARY:Rahu Kaal — Vadodara
@@ -414,7 +382,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 15:18 – 16:38 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Saptami · Uttara Phalguni — Vadodara Panchang
@@ -422,7 +390,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T123900
 DTEND;TZID=Asia/Kolkata:20261230T135900
 SUMMARY:Rahu Kaal — Vadodara
@@ -430,7 +398,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 12:39 – 13:59 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Ashtami · Hasta — Vadodara Panchang
@@ -438,7 +406,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T140000
 DTEND;TZID=Asia/Kolkata:20261231T152000
 SUMMARY:Rahu Kaal — Vadodara
@@ -446,7 +414,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 14:00 – 15:20 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Navami · Chitra — Vadodara Panchang
@@ -454,7 +422,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T112000
 DTEND;TZID=Asia/Kolkata:20270101T124000
 SUMMARY:Rahu Kaal — Vadodara
@@ -462,7 +430,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 11:20 – 12:40 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Dashami · Swati — Vadodara Panchang
@@ -470,7 +438,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Visht
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T100100
 DTEND;TZID=Asia/Kolkata:20270102T112100
 SUMMARY:Rahu Kaal — Vadodara
@@ -478,7 +446,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 10:01 – 11:21 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Ekadashi · Vishakha — Vadodara Panchang
@@ -486,7 +454,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Ba
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T164100
 DTEND;TZID=Asia/Kolkata:20270103T180100
 SUMMARY:Rahu Kaal — Vadodara
@@ -494,7 +462,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 16:41 – 18:01 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Dwadashi · Anuradha — Vadodara Panchang
@@ -502,7 +470,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Tai
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T084100
 DTEND;TZID=Asia/Kolkata:20270104T100100
 SUMMARY:Rahu Kaal — Vadodara
@@ -510,7 +478,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 08:41 – 10:01 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trayodashi · Jyeshtha — Vadodara Panchang
@@ -518,7 +486,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 2\, Yoga Ganda\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T152200
 DTEND;TZID=Asia/Kolkata:20270105T164300
 SUMMARY:Rahu Kaal — Vadodara
@@ -526,7 +494,7 @@ DESCRIPTION:Rahu Kaal in Vadodara: 15:22 – 16:43 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-vadodara-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Chaturdashi · Moola — Vadodara Panchang
@@ -534,10 +502,42 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-vadodara-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261207T000000Z
+DTSTAMP:20261209T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T124200
 DTEND;TZID=Asia/Kolkata:20270106T140300
 SUMMARY:Rahu Kaal — Vadodara
 DESCRIPTION:Rahu Kaal in Vadodara: 12:42 – 14:03 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-vadodara-2027-01-07@kundlived.pages.dev
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Amavasya · Purva Ashadha — Vadodara Panchang
+DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Karana Chatushpada. Sunrise 07:22\, sunset 18:04. Full day: https://kundlived.pages.dev/panchanga/vadodara/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-vadodara-2027-01-07@kundlived.pages.dev
+DTSTAMP:20261209T000000Z
+DTSTART;TZID=Asia/Kolkata:20270107T140300
+DTEND;TZID=Asia/Kolkata:20270107T152400
+SUMMARY:Rahu Kaal — Vadodara
+DESCRIPTION:Rahu Kaal in Vadodara: 14:03 – 15:24 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-vadodara-2027-01-08@kundlived.pages.dev
+DTSTAMP:20261209T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Pratipada · Purva Ashadha — Vadodara Panchang
+DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, Karana Kimstughna. Sunrise 07:22\, sunset 18:05. Full day: https://kundlived.pages.dev/panchanga/vadodara/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-vadodara-2027-01-08@kundlived.pages.dev
+DTSTAMP:20261209T000000Z
+DTSTART;TZID=Asia/Kolkata:20270108T112300
+DTEND;TZID=Asia/Kolkata:20270108T124300
+SUMMARY:Rahu Kaal — Vadodara
+DESCRIPTION:Rahu Kaal in Vadodara: 11:23 – 12:43 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
 END:VEVENT
 END:VCALENDAR

@@ -124,7 +124,9 @@ check("no duplicate (name, syllable)", BABY_NAMES.every((e) => { const k = e.n +
 check("no longevity-glorifying entries", !BABY_NAMES.some((e) => /immortal|deathless|conquer(s|ed)? death/i.test(e.meaning)));
 
 // ---------- 4. Learn library ----------
-const sitemap = readFileSync(join(HERE, "..", "sitemap.xml"), "utf8");
+/* SEO Round 2: guides live in sitemap-learn.xml (the flat sitemap.xml
+   that also listed them is retired). */
+const sitemap = readFileSync(join(HERE, "..", "sitemap-learn.xml"), "utf8");
 for (const slug of ["what-is-shadbala", "reading-north-indian-chart", "ayanamsa-why-lahiri", "nakshatra-basics", "vimshottari-dasha-basics"]) {
   check(`guide ${slug} exists`, existsSync(join(HERE, "..", "guides", slug + ".html")));
   check(`guide ${slug} in sitemap`, sitemap.includes(`guides/${slug}<`));

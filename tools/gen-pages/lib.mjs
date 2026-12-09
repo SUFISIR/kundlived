@@ -11,7 +11,7 @@ import { dailyPanchanga, transitRowsAt, jdForLocalCivil } from "../../site/js/da
 import { abhijitMuhurta, dayTimings } from "../../site/js/dailyplus.js";
 import { nextEclipses } from "../../site/js/skypack.js";
 import { festivalCalendar } from "../../site/js/festivals.js";
-import { periodRashifal } from "../../site/js/rashifal-period.js";
+import { periodRashifal, dailyRashifal } from "../../site/js/rashifal-period.js";
 import { scanMuhurta, MUHURTA_PRESETS } from "../../site/js/muhurta-scan.js";
 import { PADA_SYLLABLES } from "../../site/js/features.js";
 import { PLACES } from "../../site/js/places.js";
@@ -125,6 +125,10 @@ export function computeFestivals(engine, year) {
 
 export function computeRashifal(engine, kind, anchor) {
   return periodRashifal(engine, kind, anchor, 330);
+}
+
+export function computeDailyRashifal(engine, anchor, lang = "en") {
+  return dailyRashifal(engine, anchor, 330, lang);
 }
 
 // ---- Phase B Pack 2: per-event muhurta finder pages ----
