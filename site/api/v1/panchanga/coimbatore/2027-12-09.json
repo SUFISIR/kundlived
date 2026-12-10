@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-09",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:32",
+ "sunset": "17:55",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Vanija",
+ "moonSign": "Pisces",
+ "rahuKaal": "13:39 – 15:04",
+ "abhijitMuhurta": "11:51 – 12:37"
+}

@@ -2,25 +2,25 @@
  "city": "Prayagraj",
  "citySlug": "prayagraj",
  "state": "Uttar Pradesh",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "06:40",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "06:41",
  "sunset": "17:08",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "11:54 – 13:13",
- "yamaganda": "07:59 – 09:17",
- "gulika": "10:36 – 11:54",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:13 – 14:32",
+ "yamaganda": "06:41 – 07:59",
+ "gulika": "09:18 – 10:36",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

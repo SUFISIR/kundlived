@@ -2,25 +2,25 @@
  "city": "Kochi",
  "citySlug": "kochi",
  "state": "Kerala",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "06:33",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "06:34",
  "sunset": "18:00",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:17 – 13:42",
- "yamaganda": "07:59 – 09:25",
- "gulika": "10:51 – 12:17",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:43 – 15:09",
+ "yamaganda": "06:34 – 08:00",
+ "gulika": "09:26 – 10:51",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

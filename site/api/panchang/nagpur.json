@@ -2,8 +2,8 @@
  "city": "Nagpur",
  "citySlug": "nagpur",
  "state": "Maharashtra",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "06:43",
  "sunset": "17:28",
  "tithi": {
@@ -11,16 +11,16 @@
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:05 – 13:26",
- "yamaganda": "08:03 – 09:24",
- "gulika": "10:45 – 12:05",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:26 – 14:47",
+ "yamaganda": "06:43 – 08:04",
+ "gulika": "09:25 – 10:45",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

@@ -1,7 +1,7 @@
 {
  "name": "KundliVed Static JSON API",
  "version": "v1",
- "generatedAt": "2026-12-09",
+ "generatedAt": "2026-12-10",
  "whatThisIs": "Static files computed by KundliVed's own engine and refreshed weekly. No server, no key, no quota — link and cache freely (AGPL-3.0 code; data CC-BY with attribution to KundliVed).",
  "conventions": {
   "ayanamsa": "Lahiri (sidereal)",

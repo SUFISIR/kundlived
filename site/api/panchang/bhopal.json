@@ -2,25 +2,25 @@
  "city": "Bhopal",
  "citySlug": "bhopal",
  "state": "Madhya Pradesh",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "06:54",
- "sunset": "17:30",
+ "sunset": "17:31",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:12 – 13:32",
- "yamaganda": "08:13 – 09:33",
- "gulika": "10:52 – 12:12",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:32 – 14:52",
+ "yamaganda": "06:54 – 08:14",
+ "gulika": "09:33 – 10:53",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

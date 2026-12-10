@@ -14,7 +14,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:sankranti-2026-01-15-capricorn-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20260115
 DTEND;VALUE=DATE:20260116
 SUMMARY:Capricorn Sankranti
@@ -22,7 +22,7 @@ DESCRIPTION:The Sun enters sidereal Capricorn (Lahiri) on this date at this plac
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2026-02-13-aquarius-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20260213
 DTEND;VALUE=DATE:20260214
 SUMMARY:Aquarius Sankranti
@@ -30,7 +30,7 @@ DESCRIPTION:The Sun enters sidereal Aquarius (Lahiri) on this date at this place
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2026-03-15-pisces-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20260315
 DTEND;VALUE=DATE:20260316
 SUMMARY:Pisces Sankranti
@@ -38,7 +38,7 @@ DESCRIPTION:The Sun enters sidereal Pisces (Lahiri) on this date at this place C
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2026-04-15-aries-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20260415
 DTEND;VALUE=DATE:20260416
 SUMMARY:Aries Sankranti
@@ -46,7 +46,7 @@ DESCRIPTION:The Sun enters sidereal Aries (Lahiri) on this date at this place Ca
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2026-05-16-taurus-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20260516
 DTEND;VALUE=DATE:20260517
 SUMMARY:Taurus Sankranti
@@ -54,7 +54,7 @@ DESCRIPTION:The Sun enters sidereal Taurus (Lahiri) on this date at this place C
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2026-06-16-gemini-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20260616
 DTEND;VALUE=DATE:20260617
 SUMMARY:Gemini Sankranti
@@ -62,7 +62,7 @@ DESCRIPTION:The Sun enters sidereal Gemini (Lahiri) on this date at this place C
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2026-07-17-cancer-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20260717
 DTEND;VALUE=DATE:20260718
 SUMMARY:Cancer Sankranti
@@ -70,7 +70,7 @@ DESCRIPTION:The Sun enters sidereal Cancer (Lahiri) on this date at this place C
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2026-08-18-leo-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20260818
 DTEND;VALUE=DATE:20260819
 SUMMARY:Leo Sankranti
@@ -78,7 +78,7 @@ DESCRIPTION:The Sun enters sidereal Leo (Lahiri) on this date at this place Cale
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2026-09-18-virgo-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20260918
 DTEND;VALUE=DATE:20260919
 SUMMARY:Virgo Sankranti
@@ -86,7 +86,7 @@ DESCRIPTION:The Sun enters sidereal Virgo (Lahiri) on this date at this place Ca
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2026-10-18-libra-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261018
 DTEND;VALUE=DATE:20261019
 SUMMARY:Libra Sankranti
@@ -94,7 +94,7 @@ DESCRIPTION:The Sun enters sidereal Libra (Lahiri) on this date at this place Ca
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2026-11-17-scorpio-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261117
 DTEND;VALUE=DATE:20261118
 SUMMARY:Scorpio Sankranti
@@ -102,7 +102,7 @@ DESCRIPTION:The Sun enters sidereal Scorpio (Lahiri) on this date at this place 
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2026-12-17-sagittarius-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Sagittarius Sankranti
@@ -110,7 +110,7 @@ DESCRIPTION:The Sun enters sidereal Sagittarius (Lahiri) on this date at this pl
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2027-01-15-capricorn-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Capricorn Sankranti
@@ -118,7 +118,7 @@ DESCRIPTION:The Sun enters sidereal Capricorn (Lahiri) on this date at this plac
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2027-02-14-aquarius-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Aquarius Sankranti
@@ -126,7 +126,7 @@ DESCRIPTION:The Sun enters sidereal Aquarius (Lahiri) on this date at this place
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2027-03-16-pisces-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270316
 DTEND;VALUE=DATE:20270317
 SUMMARY:Pisces Sankranti
@@ -134,7 +134,7 @@ DESCRIPTION:The Sun enters sidereal Pisces (Lahiri) on this date at this place C
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2027-04-15-aries-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:Aries Sankranti
@@ -142,7 +142,7 @@ DESCRIPTION:The Sun enters sidereal Aries (Lahiri) on this date at this place Ca
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2027-05-16-taurus-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
 SUMMARY:Taurus Sankranti
@@ -150,7 +150,7 @@ DESCRIPTION:The Sun enters sidereal Taurus (Lahiri) on this date at this place C
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2027-06-16-gemini-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270616
 DTEND;VALUE=DATE:20270617
 SUMMARY:Gemini Sankranti
@@ -158,7 +158,7 @@ DESCRIPTION:The Sun enters sidereal Gemini (Lahiri) on this date at this place C
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2027-07-18-cancer-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270718
 DTEND;VALUE=DATE:20270719
 SUMMARY:Cancer Sankranti
@@ -166,7 +166,7 @@ DESCRIPTION:The Sun enters sidereal Cancer (Lahiri) on this date at this place C
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2027-08-18-leo-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270818
 DTEND;VALUE=DATE:20270819
 SUMMARY:Leo Sankranti
@@ -174,7 +174,7 @@ DESCRIPTION:The Sun enters sidereal Leo (Lahiri) on this date at this place Cale
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2027-09-18-virgo-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270918
 DTEND;VALUE=DATE:20270919
 SUMMARY:Virgo Sankranti
@@ -182,7 +182,7 @@ DESCRIPTION:The Sun enters sidereal Virgo (Lahiri) on this date at this place Ca
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2027-10-18-libra-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20271018
 DTEND;VALUE=DATE:20271019
 SUMMARY:Libra Sankranti
@@ -190,7 +190,7 @@ DESCRIPTION:The Sun enters sidereal Libra (Lahiri) on this date at this place Ca
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2027-11-17-scorpio-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20271117
 DTEND;VALUE=DATE:20271118
 SUMMARY:Scorpio Sankranti
@@ -198,7 +198,7 @@ DESCRIPTION:The Sun enters sidereal Scorpio (Lahiri) on this date at this place 
 END:VEVENT
 BEGIN:VEVENT
 UID:sankranti-2027-12-17-sagittarius-sankranti@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20271217
 DTEND;VALUE=DATE:20271218
 SUMMARY:Sagittarius Sankranti

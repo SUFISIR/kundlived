@@ -2,25 +2,25 @@
  "city": "Thiruvananthapuram",
  "citySlug": "thiruvananthapuram",
  "state": "Kerala",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "06:28",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "06:29",
  "sunset": "18:00",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:14 – 13:40",
- "yamaganda": "07:55 – 09:21",
- "gulika": "10:48 – 12:14",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:41 – 15:07",
+ "yamaganda": "06:29 – 07:55",
+ "gulika": "09:22 – 10:48",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

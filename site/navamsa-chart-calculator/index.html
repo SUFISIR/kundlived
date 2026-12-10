@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navamsa (D9) Chart Calculator | KundliVed</title>
+  <meta name="description" content="Free Navamsa calculator: the D9 sign of your Lagna and every graha, from the classical Parashari navamsa rule, computed on your device.">
+  <link rel="canonical" href="https://kundlived.pages.dev/navamsa-chart-calculator/">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KundliVed">
+  <meta property="og:title" content="Navamsa (D9) Chart Calculator | KundliVed">
+  <meta property="og:description" content="Free Navamsa calculator: the D9 sign of your Lagna and every graha, from the classical Parashari navamsa rule, computed on your device.">
+  <meta property="og:url" content="https://kundlived.pages.dev/navamsa-chart-calculator/">
+  <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Navamsa (D9) Chart Calculator | KundliVed">
+  <meta name="twitter:description" content="Free Navamsa calculator: the D9 sign of your Lagna and every graha, from the classical Parashari navamsa rule, computed on your device.">
+  <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Navamsa (D9) Chart Calculator | KundliVed","description":"Free Navamsa calculator: the D9 sign of your Lagna and every graha, from the classical Parashari navamsa rule, computed on your device.","url":"https://kundlived.pages.dev/navamsa-chart-calculator/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://kundlived.pages.dev/free-kundli/"},{"@type":"ListItem","position":3,"name":"Navamsa (D9) chart calculator","item":"https://kundlived.pages.dev/navamsa-chart-calculator/"}]},{"@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"name":"KundliVed — Navamsa (D9) chart calculator","url":"https://kundlived.pages.dev/navamsa-chart-calculator"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Vargottama?","acceptedAnswer":{"@type":"Answer","text":"A graha (or the Lagna) occupying the same sign in D1 and D9. The full chart's varga matrix marks every Vargottama point."}},{"@type":"Question","name":"Is D9 a separate chart I need different birth details for?","acceptedAnswer":{"@type":"Answer","text":"No — it is derived from the same birth moment by division, which is why its accuracy is bounded by the birth time's accuracy."}}]}]}</script>
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQWE1V59GM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQWE1V59GM');
+  </script>
+  <style>
+  :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --gold-soft:#FDF6E4; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --radius:10px; --radius-lg:16px; --shadow-card:0 1px 2px rgb(42 27 22 / 0.05), 0 12px 32px -20px rgb(42 27 22 / 0.28); color-scheme:light; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0B0A14; --surface:#131122; --surface-2:#1B1830; --ink:#F4F3F8; --muted:#A8A4C4; --accent:#E0594F; --accent-hover:#EC766D; --on-accent:#1B1830; --gold:#F5B942; --gold-soft:#2A2118; --border:#2A2750; --focus:#F5B942; --kicker:#E3B04B; --shadow-card:0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -20px rgb(0 0 0 / 0.6); color-scheme:dark; } }
+  @media print { :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --gold-soft:#FDF6E4; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --shadow-card:none; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:46rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+  header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+  .logo { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+  .logo b { color:var(--accent); }
+  .logo:hover { color:var(--ink); }
+  nav.crumbs { font-size:.92rem; color:var(--muted); margin-bottom:1rem; }
+  nav.crumbs a { color:var(--accent); font-weight:600; text-decoration:none; }
+  h1 { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:2.05rem; font-weight:600; line-height:1.2; margin:.2rem 0 .6rem; }
+  h2 { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:1.4rem; font-weight:600; margin:1.8rem 0 .4rem; }
+  h3 { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:1.25rem; font-weight:600; }
+  .kicker { color:var(--kicker); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.78rem; }
+  .muted { color:var(--muted); }
+  a { text-underline-offset:3px; }
+  a:hover { color:var(--accent-hover); }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-card); padding:1rem 1.25rem; margin:1.4rem 0; }
+  .cta { display:inline-block; background:var(--accent); color:var(--on-accent); padding:10px 18px; border:1px solid var(--accent); border-radius:var(--radius); font-weight:700; text-decoration:none; margin-top:.6rem; transition:background-color .15s ease, border-color .15s ease; }
+  .cta:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--on-accent); }
+  .wa { display:inline-block; border:1px solid var(--accent); color:var(--accent); padding:10px 18px; border-radius:var(--radius); font-weight:700; text-decoration:none; margin-top:.6rem; transition:background-color .15s ease; }
+  .wa:hover { background:var(--surface-2); }
+  table.data { width:100%; border-collapse:collapse; margin:.8rem 0; font-size:.95rem; font-variant-numeric:tabular-nums; }
+  table.data th, table.data td { text-align:left; padding:.38rem .5rem; border-bottom:1px solid var(--border); }
+  table.data th { background:var(--surface-2); color:var(--ink); font-weight:600; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:.7rem; margin:1rem 0; }
+  .fact { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:.6rem .8rem; }
+  .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
+  .fact .v { font-weight:700; font-size:1.05rem; }
+  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
+  input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
+  ul.tight { margin:.4rem 0; padding-left:1.2rem; }
+  footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+  footer a, .card a { color:var(--accent); }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="/">Kundli<b>Ved</b></a>
+      <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
+    </header>
+    <nav class="crumbs"><a href="/">Home</a> › <a href="/free-kundli/">Calculators</a> › <a href="/navamsa-chart-calculator/">Navamsa (D9) chart calculator</a></nav>
+    
+      <p class="kicker">Free Calculator · Runs On Your Device</p>
+      <h1>Navamsa (D9) chart calculator</h1>
+      <p>The Navamsa divides each sign into nine parts of 3°20′ and maps each part to a sign: from the sign itself for movable signs, from the 9th for fixed signs, from the 5th for dual signs. D9 is the varga read for marriage, the inner strength of grahas, and whether a graha is Vargottama (the same sign in D1 and D9). This tool prints the D9 sign of the Lagna and all nine grahas.</p>
+      
+    <div class="card">
+      <label>Date of birth <input type="date" id="cDob"></label>
+      <label>Time of birth <input type="time" id="cTob" value="12:00"></label>
+      <label>Birthplace (40 cities; for any other place use the <a href="/">full kundli</a>, which accepts coordinates worldwide) <select id="cCity"><option value="0">Delhi</option><option value="1">Mumbai</option><option value="2">Chennai</option><option value="3">Kolkata</option><option value="4">Bengaluru</option><option value="5">Hyderabad</option><option value="6">Ahmedabad</option><option value="7">Pune</option><option value="8">Surat</option><option value="9">Jaipur</option><option value="10">Lucknow</option><option value="11">Kanpur</option><option value="12">Nagpur</option><option value="13">Indore</option><option value="14">Patna</option><option value="15">Vadodara</option><option value="16">Bhopal</option><option value="17">Coimbatore</option><option value="18">Ludhiana</option><option value="19">Agra</option><option value="20">Nashik</option><option value="21">Faridabad</option><option value="22">Meerut</option><option value="23">Rajkot</option><option value="24">Varanasi</option><option value="25">Hisar</option><option value="26">Chandigarh</option><option value="27">Ghaziabad</option><option value="28">Prayagraj</option><option value="29">Jodhpur</option><option value="30">Madurai</option><option value="31">Ranchi</option><option value="32">Raipur</option><option value="33">Guwahati</option><option value="34">Kochi</option><option value="35">Thiruvananthapuram</option><option value="36">Amritsar</option><option value="37">Dehradun</option><option value="38">Gorakhpur</option><option value="39">Gwalior</option></select></label>
+      <p><button type="button" class="cta" id="cGo" style="border:0;cursor:pointer">Calculate my Navamsa signs</button></p>
+      <div id="cOut" aria-live="polite"></div>
+      <p class="muted">Runs in your browser with the same engine as the full kundli — Lahiri ayanamsa, mean node, whole-sign houses. Nothing is uploaded.</p>
+    </div>
+      <h2>Example</h2>
+      <p>Enter 1 January 2000, 12:00, Delhi in the form above: the tool computes that
+      chart on your device and fills in the result here — the same values the
+      <a href="/">full kundli</a> prints for that birth, because both run the one
+      engine.</p>
+      <h2>Limitations, stated</h2>
+      <p>Navamsa positions are nine times as sensitive to birth time as D1 signs: a few minutes can move a point near a 3°20′ boundary into the next navamsa. Treat edge cases with the full chart's sensitivity view.</p>
+      <h2>Questions people ask</h2>
+      <h3>What is Vargottama?</h3><p>A graha (or the Lagna) occupying the same sign in D1 and D9. The full chart's varga matrix marks every Vargottama point.</p><h3>Is D9 a separate chart I need different birth details for?</h3><p>No — it is derived from the same birth moment by division, which is why its accuracy is bounded by the birth time's accuracy.</p>
+      
+    <script type="module">
+      const CITIES = [{"n":"Delhi","l":28.6139,"o":77.209},{"n":"Mumbai","l":19.076,"o":72.8777},{"n":"Chennai","l":13.0827,"o":80.2707},{"n":"Kolkata","l":22.5726,"o":88.3639},{"n":"Bengaluru","l":12.9716,"o":77.5946},{"n":"Hyderabad","l":17.385,"o":78.4867},{"n":"Ahmedabad","l":23.0225,"o":72.5714},{"n":"Pune","l":18.5204,"o":73.8567},{"n":"Surat","l":21.1702,"o":72.8311},{"n":"Jaipur","l":26.9124,"o":75.7873},{"n":"Lucknow","l":26.8467,"o":80.9462},{"n":"Kanpur","l":26.4499,"o":80.3319},{"n":"Nagpur","l":21.1458,"o":79.0882},{"n":"Indore","l":22.7196,"o":75.8577},{"n":"Patna","l":25.5941,"o":85.1376},{"n":"Vadodara","l":22.3072,"o":73.1812},{"n":"Bhopal","l":23.2599,"o":77.4126},{"n":"Coimbatore","l":11.0168,"o":76.9558},{"n":"Ludhiana","l":30.901,"o":75.8573},{"n":"Agra","l":27.1767,"o":78.0081},{"n":"Nashik","l":19.9975,"o":73.7898},{"n":"Faridabad","l":28.4089,"o":77.3178},{"n":"Meerut","l":28.9845,"o":77.7064},{"n":"Rajkot","l":22.3039,"o":70.8022},{"n":"Varanasi","l":25.3176,"o":82.9739},{"n":"Hisar","l":29.1492,"o":75.7217},{"n":"Chandigarh","l":30.7333,"o":76.7794},{"n":"Ghaziabad","l":28.6692,"o":77.4538},{"n":"Prayagraj","l":25.4358,"o":81.8463},{"n":"Jodhpur","l":26.2389,"o":73.0243},{"n":"Madurai","l":9.9252,"o":78.1198},{"n":"Ranchi","l":23.3441,"o":85.3096},{"n":"Raipur","l":21.2514,"o":81.6296},{"n":"Guwahati","l":26.1445,"o":91.7362},{"n":"Kochi","l":9.9312,"o":76.2673},{"n":"Thiruvananthapuram","l":8.5241,"o":76.9366},{"n":"Amritsar","l":31.634,"o":74.8723},{"n":"Dehradun","l":30.3165,"o":78.0322},{"n":"Gorakhpur","l":26.7606,"o":83.3732},{"n":"Gwalior","l":26.2183,"o":78.1828}];
+      const MODE = "navamsa";
+      let engineP = null;
+      async function chart(p) {
+        const dv = document.getElementById(p + "Dob").value, tv = document.getElementById(p + "Tob").value || "12:00";
+        if (!dv) return null;
+        if (!engineP) { const k = await import("/js/kundli.js"); engineP = k.createKundliEngine(); }
+        const engine = await engineP;
+        const [y, m, d] = dv.split("-").map(Number), [hh, mm] = tv.split(":").map(Number);
+        const c = CITIES[Number(document.getElementById(p + "City").value || 0)];
+        return { engine, chart: engine.computeChart({ year: y, month: m, day: d, hour: hh, minute: mm, second: 0, lat: c.l, lon: c.o, tzOffsetMinutes: 330 }) };
+      }
+      const fmt = (x) => (Math.round(x * 100) / 100).toFixed(2);
+      document.getElementById("cGo").addEventListener("click", async () => {
+        const out = document.getElementById("cOut");
+        out.textContent = "Calculating on your device…";
+        try {
+          const r = await chart("c");
+          if (!r) { out.textContent = "Please pick a date of birth first."; return; }
+          const ch = r.chart, moon = ch.grahas[1];
+          if (MODE === "lagna") {
+            out.innerHTML = "<p><strong>Lagna (ascendant):</strong> " + ch.lagna.signName + " " + fmt(ch.lagna.degree) + "° — nakshatra " + ch.lagna.nakshatra.name + ", pada " + ch.lagna.nakshatra.pada + ". Its Navamsa (D9) sign is " + ch.lagna.d9SignName + ".</p>";
+          } else if (MODE === "moonsign") {
+            out.innerHTML = "<p><strong>Janma rashi (Moon sign):</strong> " + moon.signName + " — the Moon at " + fmt(moon.degree) + "° in " + moon.nakshatra.name + " nakshatra, pada " + moon.nakshatra.pada + ". Daily, weekly and monthly rashifal are read from this sign.</p>";
+          } else if (MODE === "nakshatra") {
+            out.innerHTML = "<p><strong>Janma nakshatra:</strong> " + moon.nakshatra.name + ", pada " + moon.nakshatra.pada + " — Moon at " + fmt(moon.degree) + "° of " + moon.signName + ". The nakshatra lord is " + moon.nakshatra.lord + ", so your Vimshottari sequence opens with the " + moon.nakshatra.lord + " mahadasha.</p>";
+          } else if (MODE === "dasha") {
+            out.innerHTML = "<p>Balance of " + ch.vimshottari.startLord + " mahadasha at birth: " + fmt(ch.vimshottari.balanceYears) + " years.</p><table class='data'><thead><tr><th>Mahadasha</th><th>From</th><th>To</th></tr></thead><tbody>" +
+              ch.vimshottari.mahadashas.map(function (md) { return "<tr><td>" + md.lord + (md.isCurrent ? " (current)" : "") + "</td><td>" + md.startDate + "</td><td>" + md.endDate + "</td></tr>"; }).join("") + "</tbody></table>";
+          } else if (MODE === "navamsa") {
+            const rows = ["<tr><td>Lagna</td><td>" + ch.lagna.signName + "</td><td>" + ch.lagna.d9SignName + "</td></tr>"].concat(ch.grahas.map(function (g) { return "<tr><td>" + g.name + "</td><td>" + g.signName + "</td><td>" + g.d9SignName + "</td></tr>"; })).join("");
+            out.innerHTML = "<table class='data'><thead><tr><th>Point</th><th>D1 sign</th><th>D9 (Navamsa) sign</th></tr></thead><tbody>" + rows + "</tbody></table>";
+          } else if (MODE === "shadbala" || MODE === "ashtakavarga") {
+            const adv = (await import("/js/advanced.js")).computeAdvanced(r.engine, ch);
+            if (MODE === "shadbala") {
+              const names = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"];
+              out.innerHTML = "<table class='data'><thead><tr><th>Graha</th><th>Shadbala (rupas)</th><th>Classical minimum</th><th>Ratio</th></tr></thead><tbody>" +
+                names.map(function (n, i) { return "<tr><td>" + n + "</td><td>" + fmt(adv.shadbala.rupas[i]) + "</td><td>" + adv.shadbala.minimums[i] + "</td><td>" + fmt(adv.shadbala.ratios[i]) + "</td></tr>"; }).join("") + "</tbody></table>";
+            } else {
+              const names = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Lagna"];
+              const signs = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
+              out.innerHTML = "<table class='data'><thead><tr><th>From</th>" + signs.map(function (s) { return "<th>" + s.slice(0, 3) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+                adv.ashtakavarga.bav.map(function (row, i) { return "<tr><td>" + names[i] + "</td>" + row.map(function (v) { return "<td>" + v + "</td>"; }).join("") + "</tr>"; }).join("") +
+                "<tr><td><strong>SAV</strong></td>" + adv.ashtakavarga.sav.map(function (v) { return "<td><strong>" + v + "</strong></td>"; }).join("") + "</tr></tbody></table><p>Sarvashtakavarga total: " + adv.ashtakavarga.savTotal + " (classical total 337).</p>";
+            }
+          }
+        } catch (e) { out.textContent = "The calculator could not load — check the connection and try again."; }
+      });
+    </script>
+    
+    
+    <section class="related">
+      <h2>Related Tools &amp; Guides</h2>
+      <ul class="tight"><li><a href="/free-kundli/">Free Kundli — the full chart</a> — Every calculator on one page, with vargas, dashas, strengths and the Chart Receipt.</li><li><a href="/why-kundli-differs/">Why does my kundli differ between sites?</a> — The conventions that move these numbers, sized.</li><li><a href="/accuracy-benchmark/">Accuracy Benchmark</a> — The engine behind these tools, verified in public.</li></ul>
+    </section>
+    <footer>
+      <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
+      sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
+      convention), printed openly on every page. These public pages contain no
+      personal data; the calculator itself never stores birth data.</p>
+      <p><a href="/">KundliVed</a> · <a href="/guides/accuracy">How we verify our numbers</a> ·
+      <a href="/api/v1/index.json">Static JSON API</a> · AGPL-3.0</p>
+      <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> ·
+      <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
+      <a href="/guides/">Guides</a></p>
+      <p><a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> ·
+      <a href="/hi/">हिन्दी</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
+      <a href="/calendar/">Festival Calendar</a></p>
+      <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
+      <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
+      <a href="/follow/">Follow KundliVed</a></p>
+    </footer>
+  </div>
+</body>
+</html>

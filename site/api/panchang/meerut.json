@@ -2,8 +2,8 @@
  "city": "Meerut",
  "citySlug": "meerut",
  "state": "Uttar Pradesh",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "07:05",
  "sunset": "17:17",
  "tithi": {
@@ -11,16 +11,16 @@
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:11 – 13:27",
- "yamaganda": "08:21 – 09:38",
- "gulika": "10:54 – 12:11",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:28 – 14:44",
+ "yamaganda": "07:05 – 08:22",
+ "gulika": "09:38 – 10:55",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

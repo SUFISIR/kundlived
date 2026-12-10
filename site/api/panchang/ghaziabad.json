@@ -2,25 +2,25 @@
  "city": "Ghaziabad",
  "citySlug": "ghaziabad",
  "state": "Uttar Pradesh",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "07:05",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "07:06",
  "sunset": "17:19",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:12 – 13:29",
- "yamaganda": "08:22 – 09:38",
- "gulika": "10:55 – 12:12",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:29 – 14:46",
+ "yamaganda": "07:06 – 08:22",
+ "gulika": "09:39 – 10:56",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

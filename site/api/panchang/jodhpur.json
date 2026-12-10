@@ -2,25 +2,25 @@
  "city": "Jodhpur",
  "citySlug": "jodhpur",
  "state": "Rajasthan",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "07:17",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "07:18",
  "sunset": "17:42",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:30 – 13:48",
- "yamaganda": "08:35 – 09:53",
- "gulika": "11:12 – 12:30",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:48 – 15:06",
+ "yamaganda": "07:18 – 08:36",
+ "gulika": "09:54 – 11:12",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

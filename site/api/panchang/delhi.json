@@ -2,25 +2,25 @@
  "city": "Delhi",
  "citySlug": "delhi",
  "state": "Delhi",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "07:06",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "07:07",
  "sunset": "17:20",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:13 – 13:30",
- "yamaganda": "08:23 – 09:39",
- "gulika": "10:56 – 12:13",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:30 – 14:47",
+ "yamaganda": "07:07 – 08:23",
+ "gulika": "09:40 – 10:57",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

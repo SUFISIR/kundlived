@@ -13,24 +13,8 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:panchang-kanpur-2026-12-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
-DTSTART;VALUE=DATE:20261207
-DTEND;VALUE=DATE:20261208
-SUMMARY:Chaturdashi · Vishakha — Kanpur Panchang
-DESCRIPTION:Tithi Chaturdashi\, Nakshatra Vishakha pada 3\, Yoga Atiganda\, Karana Vishti. Sunrise 06:47\, sunset 17:12. Full day: https://kundlived.pages.dev/panchanga/kanpur/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-kanpur-2026-12-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
-DTSTART;TZID=Asia/Kolkata:20261207T080500
-DTEND;TZID=Asia/Kolkata:20261207T092300
-SUMMARY:Rahu Kaal — Kanpur
-DESCRIPTION:Rahu Kaal in Kanpur: 08:05 – 09:23 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Amavasya · Anuradha — Kanpur Panchang
@@ -38,7 +22,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Anuradha pada 3\, Yoga Sukarma\, Karana C
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261208T143600
 DTEND;TZID=Asia/Kolkata:20261208T155400
 SUMMARY:Rahu Kaal — Kanpur
@@ -46,7 +30,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 14:36 – 15:54 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-09@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Pratipada · Jyeshtha — Kanpur Panchang
@@ -54,7 +38,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Jyeshtha pada 2\, Yoga Dhriti\, Karana K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-09@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261209T120000
 DTEND;TZID=Asia/Kolkata:20261209T131800
 SUMMARY:Rahu Kaal — Kanpur
@@ -62,7 +46,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 12:00 – 13:18 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-10@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Pratipada · Moola — Kanpur Panchang
@@ -70,7 +54,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Moola pada 2\, Yoga Shula\, Karana Bava.
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-10@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261210T131900
 DTEND;TZID=Asia/Kolkata:20261210T143700
 SUMMARY:Rahu Kaal — Kanpur
@@ -78,7 +62,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 13:19 – 14:37 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-11@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Dwitiya · Purva Ashadha — Kanpur Panchang
@@ -86,7 +70,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Purva Ashadha pada 2\, Yoga Ganda\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-11@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261211T104300
 DTEND;TZID=Asia/Kolkata:20261211T120100
 SUMMARY:Rahu Kaal — Kanpur
@@ -94,7 +78,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 10:43 – 12:01 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-12@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Tritiya · Uttara Ashadha — Kanpur Panchang
@@ -102,7 +86,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Uttara Ashadha pada 1\, Yoga Vriddhi\, Kar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-12@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261212T092600
 DTEND;TZID=Asia/Kolkata:20261212T104400
 SUMMARY:Rahu Kaal — Kanpur
@@ -110,7 +94,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 09:26 – 10:44 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-13@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Chaturthi · Shravana — Kanpur Panchang
@@ -118,7 +102,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Shravana pada 1\, Yoga Dhruva\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-13@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261213T155500
 DTEND;TZID=Asia/Kolkata:20261213T171300
 SUMMARY:Rahu Kaal — Kanpur
@@ -126,7 +110,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 15:55 – 17:13 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-14@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Panchami · Shravana — Kanpur Panchang
@@ -134,7 +118,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Shravana pada 4\, Yoga Vyaghata\, Karana 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-14@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261214T081000
 DTEND;TZID=Asia/Kolkata:20261214T092700
 SUMMARY:Rahu Kaal — Kanpur
@@ -142,7 +126,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 08:10 – 09:27 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-15@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Shashthi · Dhanishta — Kanpur Panchang
@@ -150,7 +134,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Dhanishta pada 4\, Yoga Harshana\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-15@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261215T143900
 DTEND;TZID=Asia/Kolkata:20261215T155600
 SUMMARY:Rahu Kaal — Kanpur
@@ -158,7 +142,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 14:39 – 15:56 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-16@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Saptami · Shatabhisha — Kanpur Panchang
@@ -166,7 +150,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Shatabhisha pada 3\, Yoga Vajra\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-16@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261216T120400
 DTEND;TZID=Asia/Kolkata:20261216T132100
 SUMMARY:Rahu Kaal — Kanpur
@@ -174,7 +158,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 12:04 – 13:21 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-17@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Ashtami · Purva Bhadrapada — Kanpur Panchang
@@ -182,7 +166,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Purva Bhadrapada pada 3\, Yoga Siddhi\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-17@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261217T132200
 DTEND;TZID=Asia/Kolkata:20261217T143900
 SUMMARY:Rahu Kaal — Kanpur
@@ -190,7 +174,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 13:22 – 14:39 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-18@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Navami · Uttara Bhadrapada — Kanpur Panchang
@@ -198,7 +182,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Uttara Bhadrapada pada 3\, Yoga Vyatipata\,
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-18@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261218T104700
 DTEND;TZID=Asia/Kolkata:20261218T120500
 SUMMARY:Rahu Kaal — Kanpur
@@ -206,7 +190,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 10:47 – 12:05 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-19@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Dashami · Revati — Kanpur Panchang
@@ -214,7 +198,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Revati pada 3\, Yoga Variyan\, Karana Tait
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-19@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261219T093000
 DTEND;TZID=Asia/Kolkata:20261219T104800
 SUMMARY:Rahu Kaal — Kanpur
@@ -222,7 +206,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 09:30 – 10:48 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-20@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Ekadashi · Ashwini — Kanpur Panchang
@@ -230,7 +214,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Ashwini pada 3\, Yoga Parigha\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-20@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261220T155800
 DTEND;TZID=Asia/Kolkata:20261220T171600
 SUMMARY:Rahu Kaal — Kanpur
@@ -238,7 +222,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 15:58 – 17:16 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-21@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Dwadashi · Bharani — Kanpur Panchang
@@ -246,7 +230,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Bharani pada 3\, Yoga Siddha\, Karana Bav
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-21@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261221T081300
 DTEND;TZID=Asia/Kolkata:20261221T093100
 SUMMARY:Rahu Kaal — Kanpur
@@ -254,7 +238,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 08:13 – 09:31 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-22@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Trayodashi · Krittika — Kanpur Panchang
@@ -262,7 +246,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Krittika pada 4\, Yoga Sadhya\, Karana 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-22@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261222T144200
 DTEND;TZID=Asia/Kolkata:20261222T155900
 SUMMARY:Rahu Kaal — Kanpur
@@ -270,7 +254,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 14:42 – 15:59 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Chaturdashi · Rohini — Kanpur Panchang
@@ -278,7 +262,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261223T120700
 DTEND;TZID=Asia/Kolkata:20261223T132500
 SUMMARY:Rahu Kaal — Kanpur
@@ -286,7 +270,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 12:07 – 13:25 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Purnima · Ardra — Kanpur Panchang
@@ -294,7 +278,7 @@ DESCRIPTION:Tithi Purnima\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bava. 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261224T132500
 DTEND;TZID=Asia/Kolkata:20261224T144300
 SUMMARY:Rahu Kaal — Kanpur
@@ -302,7 +286,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 13:25 – 14:43 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Dwitiya · Punarvasu — Kanpur Panchang
@@ -310,7 +294,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 1\, Yoga Brahma\, Karana Ta
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261225T105100
 DTEND;TZID=Asia/Kolkata:20261225T120800
 SUMMARY:Rahu Kaal — Kanpur
@@ -318,7 +302,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 10:51 – 12:08 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Tritiya · Pushya — Kanpur Panchang
@@ -326,7 +310,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T093300
 DTEND;TZID=Asia/Kolkata:20261226T105100
 SUMMARY:Rahu Kaal — Kanpur
@@ -334,7 +318,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 09:33 – 10:51 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Chaturthi · Ashlesha — Kanpur Panchang
@@ -342,7 +326,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 2\, Yoga Vishkambha\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T160200
 DTEND;TZID=Asia/Kolkata:20261227T172000
 SUMMARY:Rahu Kaal — Kanpur
@@ -350,7 +334,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 16:02 – 17:20 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Panchami · Magha — Kanpur Panchang
@@ -358,7 +342,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitil
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T081700
 DTEND;TZID=Asia/Kolkata:20261228T093400
 SUMMARY:Rahu Kaal — Kanpur
@@ -366,7 +350,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 08:17 – 09:34 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Shashthi · Purva Phalguni — Kanpur Panchang
@@ -374,7 +358,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T144600
 DTEND;TZID=Asia/Kolkata:20261229T160300
 SUMMARY:Rahu Kaal — Kanpur
@@ -382,7 +366,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 14:46 – 16:03 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Saptami · Uttara Phalguni — Kanpur Panchang
@@ -390,7 +374,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T121100
 DTEND;TZID=Asia/Kolkata:20261230T132800
 SUMMARY:Rahu Kaal — Kanpur
@@ -398,7 +382,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 12:11 – 13:28 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Ashtami · Hasta — Kanpur Panchang
@@ -406,7 +390,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T132900
 DTEND;TZID=Asia/Kolkata:20261231T144700
 SUMMARY:Rahu Kaal — Kanpur
@@ -414,7 +398,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 13:29 – 14:47 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Navami · Chitra — Kanpur Panchang
@@ -422,7 +406,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T105400
 DTEND;TZID=Asia/Kolkata:20270101T121200
 SUMMARY:Rahu Kaal — Kanpur
@@ -430,7 +414,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 10:54 – 12:12 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Dashami · Swati — Kanpur Panchang
@@ -438,7 +422,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Visht
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T093600
 DTEND;TZID=Asia/Kolkata:20270102T105400
 SUMMARY:Rahu Kaal — Kanpur
@@ -446,7 +430,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 09:36 – 10:54 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Ekadashi · Vishakha — Kanpur Panchang
@@ -454,7 +438,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Ba
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T160600
 DTEND;TZID=Asia/Kolkata:20270103T172400
 SUMMARY:Rahu Kaal — Kanpur
@@ -462,7 +446,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 16:06 – 17:24 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Dwadashi · Anuradha — Kanpur Panchang
@@ -470,7 +454,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Tai
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T081900
 DTEND;TZID=Asia/Kolkata:20270104T093700
 SUMMARY:Rahu Kaal — Kanpur
@@ -478,7 +462,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 08:19 – 09:37 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trayodashi · Jyeshtha — Kanpur Panchang
@@ -486,7 +470,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 2\, Yoga Ganda\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T145000
 DTEND;TZID=Asia/Kolkata:20270105T160800
 SUMMARY:Rahu Kaal — Kanpur
@@ -494,7 +478,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 14:50 – 16:08 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Chaturdashi · Moola — Kanpur Panchang
@@ -502,7 +486,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T121400
 DTEND;TZID=Asia/Kolkata:20270106T133200
 SUMMARY:Rahu Kaal — Kanpur
@@ -510,7 +494,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 12:14 – 13:32 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Amavasya · Purva Ashadha — Kanpur Panchang
@@ -518,7 +502,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270107T133300
 DTEND;TZID=Asia/Kolkata:20270107T145100
 SUMMARY:Rahu Kaal — Kanpur
@@ -526,7 +510,7 @@ DESCRIPTION:Rahu Kaal in Kanpur: 13:33 – 14:51 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kanpur-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Pratipada · Purva Ashadha — Kanpur Panchang
@@ -534,10 +518,26 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kanpur-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270108T105600
 DTEND;TZID=Asia/Kolkata:20270108T121500
 SUMMARY:Rahu Kaal — Kanpur
 DESCRIPTION:Rahu Kaal in Kanpur: 10:56 – 12:15 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-kanpur-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Dwitiya · Uttara Ashadha — Kanpur Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Karana Balava. Sunrise 07:02\, sunset 17:29. Full day: https://kundlived.pages.dev/panchanga/kanpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-kanpur-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261210T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T093800
+DTEND;TZID=Asia/Kolkata:20270109T105700
+SUMMARY:Rahu Kaal — Kanpur
+DESCRIPTION:Rahu Kaal in Kanpur: 09:38 – 10:57 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
 END:VEVENT
 END:VCALENDAR

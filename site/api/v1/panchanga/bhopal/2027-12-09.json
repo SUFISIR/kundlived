@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-09",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:53",
+ "sunset": "17:30",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Variyan",
+ "karana": "Vanija",
+ "moonSign": "Pisces",
+ "rahuKaal": "13:32 – 14:51",
+ "abhijitMuhurta": "11:51 – 12:33"
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disc-Centre vs Upper-Limb Sunrise — Why Panchanga Times Differ by Minutes</title>
+  <meta name="description" content="Two sunrise definitions — the centre of the Sun's disc with no refraction (PyJHora) and the apparent upper limb (most printed panchangas) — move every daily timing by minutes.">
+  <link rel="canonical" href="https://kundlived.pages.dev/guides/sunrise-conventions">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KundliVed">
+  <meta property="og:title" content="Disc-Centre vs Upper-Limb Sunrise — Why Panchanga Times Differ by Minutes">
+  <meta property="og:description" content="Two sunrise definitions — the centre of the Sun's disc with no refraction (PyJHora) and the apparent upper limb (most printed panchangas) — move every daily timing by minutes.">
+  <meta property="og:url" content="https://kundlived.pages.dev/guides/sunrise-conventions">
+  <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Disc-Centre vs Upper-Limb Sunrise — Why Panchanga Times Differ by Minutes">
+  <meta name="twitter:description" content="Two sunrise definitions — the centre of the Sun's disc with no refraction (PyJHora) and the apparent upper limb (most printed panchangas) — move every daily timing by minutes.">
+  <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Sunrise conventions — disc-centre vs upper limb", "description": "Two sunrise definitions — the centre of the Sun's disc with no refraction (PyJHora) and the apparent upper limb (most printed panchangas) — move every daily timing by minutes.", "url": "https://kundlived.pages.dev/guides/sunrise-conventions", "author": {"@type": "Organization", "name": "KundliVed"}, "publisher": {"@type": "Organization", "name": "KundliVed"}}</script>
+  <link rel="icon" href="../icons/icon-192.png" type="image/png">
+  <style>
+    :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; line-height:1.65; }
+    .wrap { max-width:44rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+    .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+    .logo b { color:var(--accent); }
+    nav a { color:var(--accent); font-weight:600; text-decoration:none; }
+    h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.1rem; line-height:1.2; margin:.2rem 0 .6rem; }
+    h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.45rem; margin:1.8rem 0 .4rem; }
+    .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+    .muted { color:var(--muted); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1rem 1.2rem; margin:1.4rem 0; }
+    .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+    footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+    footer a, .card a { color:var(--accent); }
+  </style>
+  <!-- Google Analytics (GA4, Dec 2026): aggregate usage statistics only;
+       birth details are never part of analytics. See /privacy/. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQWE1V59GM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQWE1V59GM');
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="/">Kundli<b>Ved</b></a>
+      <nav><a href="/#top">Open the calculator →</a></nav>
+    </header>
+
+    <p class="kicker">KundliVed Guide · Conventions</p>
+    <h1>Sunrise conventions — disc-centre vs upper limb</h1>
+
+    <p>Every panchanga timing — tithi at dawn, Rahu Kaal, the hora sequence, muhurta windows — is measured from sunrise, so the definition of sunrise quietly moves them all. Two definitions are in honest use, and they differ by a few minutes.</p>
+    <h2>The two conventions</h2>
+    <ul>
+      <li><strong>Centre of the disc, no refraction</strong> — sunrise is the instant the Sun's centre crosses the geometric horizon, ignoring atmospheric bending. This is the <strong>PyJHora convention</strong>, and KundliVed's default: it is the astronomically cleaner definition and it matches the reference implementation the site's benchmark is published against.</li>
+      <li><strong>Upper limb, with refraction</strong> — sunrise is the instant the Sun's upper edge first appears, with the atmosphere's refraction (about 34′) and the solar semi-diameter (about 16′) counted. This is what the eye sees, and what most printed panchangas and almanac tables use. It falls roughly 2–5 minutes <em>earlier</em> than disc-centre sunrise at Indian latitudes.</li>
+    </ul>
+    <h2>What it changes — and what it doesn't</h2>
+    <p>Graha positions do not move at all: the planets are where they are regardless of when you call sunrise. What moves is everything <em>counted from</em> sunrise: the tithi and nakshatra said to “prevail at sunrise” on a day when one changes near dawn, the eight Rahu Kaal segments, hora boundaries, and muhurta windows — all by those same few minutes. A printed panchanga and KundliVed can therefore disagree on a Rahu Kaal by 3 minutes with both being internally correct.</p>
+    <h2>KundliVed's position</h2>
+    <p>The convention is printed on every page and every chart — never hidden — and the app's Daily view offers both conventions so you can match your family's panchanga exactly. When you compare timings between sites, compare the sunrise convention first; it explains most small disagreements, just as the ayanamsa explains most degree disagreements.</p>
+
+    <footer>
+      <p>KundliVed — free, transparent Vedic astrology. For study and guidance only.</p>
+    </footer>
+    <section class="related-guides">
+      <h2>Related Tools &amp; Guides</h2>
+      <ul>
+        <li><a href="/">Free Kundli Calculator</a> — your full birth chart, computed in your browser; nothing stored on any server.</li>
+        <li><a href="/method/">Method & the 103-Chart Benchmark</a> — how every number is calculated and verified.</li>
+        <li><a href="/guides/accuracy">Accuracy — how we verify</a> — the benchmark, the oracle ladder and the known limitations.</li>
+        <li><a href="/guides/what-is-rahu-kaal">Why Rahu Kaal Differs</a> — the minutes, explained.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

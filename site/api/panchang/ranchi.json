@@ -2,25 +2,25 @@
  "city": "Ranchi",
  "citySlug": "ranchi",
  "state": "Jharkhand",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "06:22",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "06:23",
  "sunset": "16:59",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "11:40 – 13:00",
- "yamaganda": "07:42 – 09:01",
- "gulika": "10:21 – 11:40",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:00 – 14:20",
+ "yamaganda": "06:23 – 07:42",
+ "gulika": "09:02 – 10:21",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

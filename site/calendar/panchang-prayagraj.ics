@@ -13,24 +13,8 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:panchang-prayagraj-2026-12-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
-DTSTART;VALUE=DATE:20261207
-DTEND;VALUE=DATE:20261208
-SUMMARY:Chaturdashi · Vishakha — Prayagraj Panchang
-DESCRIPTION:Tithi Chaturdashi\, Nakshatra Vishakha pada 3\, Yoga Atiganda\, Karana Vishti. Sunrise 06:39\, sunset 17:08. Full day: https://kundlived.pages.dev/panchanga/prayagraj/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-prayagraj-2026-12-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
-DTSTART;TZID=Asia/Kolkata:20261207T075800
-DTEND;TZID=Asia/Kolkata:20261207T091600
-SUMMARY:Rahu Kaal — Prayagraj
-DESCRIPTION:Rahu Kaal in Prayagraj: 07:58 – 09:16 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Amavasya · Anuradha — Prayagraj Panchang
@@ -38,7 +22,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Anuradha pada 3\, Yoga Sukarma\, Karana C
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261208T143100
 DTEND;TZID=Asia/Kolkata:20261208T154900
 SUMMARY:Rahu Kaal — Prayagraj
@@ -46,7 +30,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 14:31 – 15:49 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-09@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Pratipada · Jyeshtha — Prayagraj Panchang
@@ -54,7 +38,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Jyeshtha pada 2\, Yoga Dhriti\, Karana K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-09@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261209T115400
 DTEND;TZID=Asia/Kolkata:20261209T131300
 SUMMARY:Rahu Kaal — Prayagraj
@@ -62,7 +46,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 11:54 – 13:13 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-10@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Pratipada · Moola — Prayagraj Panchang
@@ -70,7 +54,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Moola pada 2\, Yoga Shula\, Karana Bava.
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-10@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261210T131300
 DTEND;TZID=Asia/Kolkata:20261210T143200
 SUMMARY:Rahu Kaal — Prayagraj
@@ -78,7 +62,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 13:13 – 14:32 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-11@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Dwitiya · Purva Ashadha — Prayagraj Panchang
@@ -86,7 +70,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Purva Ashadha pada 1\, Yoga Ganda\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-11@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261211T103700
 DTEND;TZID=Asia/Kolkata:20261211T115500
 SUMMARY:Rahu Kaal — Prayagraj
@@ -94,7 +78,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 10:37 – 11:55 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-12@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Tritiya · Uttara Ashadha — Prayagraj Panchang
@@ -102,7 +86,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Uttara Ashadha pada 1\, Yoga Vriddhi\, Kar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-12@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261212T091900
 DTEND;TZID=Asia/Kolkata:20261212T103700
 SUMMARY:Rahu Kaal — Prayagraj
@@ -110,7 +94,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 09:19 – 10:37 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-13@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Chaturthi · Shravana — Prayagraj Panchang
@@ -118,7 +102,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Shravana pada 1\, Yoga Dhruva\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-13@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261213T155100
 DTEND;TZID=Asia/Kolkata:20261213T170900
 SUMMARY:Rahu Kaal — Prayagraj
@@ -126,7 +110,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 15:51 – 17:09 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-14@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Panchami · Shravana — Prayagraj Panchang
@@ -134,7 +118,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Shravana pada 4\, Yoga Vyaghata\, Karana 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-14@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261214T080200
 DTEND;TZID=Asia/Kolkata:20261214T092000
 SUMMARY:Rahu Kaal — Prayagraj
@@ -142,7 +126,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 08:02 – 09:20 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-15@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Shashthi · Dhanishta — Prayagraj Panchang
@@ -150,7 +134,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Dhanishta pada 4\, Yoga Harshana\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-15@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261215T143400
 DTEND;TZID=Asia/Kolkata:20261215T155200
 SUMMARY:Rahu Kaal — Prayagraj
@@ -158,7 +142,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 14:34 – 15:52 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-16@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Saptami · Shatabhisha — Prayagraj Panchang
@@ -166,7 +150,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Shatabhisha pada 3\, Yoga Vajra\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-16@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261216T115800
 DTEND;TZID=Asia/Kolkata:20261216T131600
 SUMMARY:Rahu Kaal — Prayagraj
@@ -174,7 +158,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 11:58 – 13:16 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-17@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Ashtami · Purva Bhadrapada — Prayagraj Panchang
@@ -182,7 +166,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Purva Bhadrapada pada 3\, Yoga Siddhi\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-17@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261217T131600
 DTEND;TZID=Asia/Kolkata:20261217T143400
 SUMMARY:Rahu Kaal — Prayagraj
@@ -190,7 +174,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 13:16 – 14:34 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-18@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Navami · Uttara Bhadrapada — Prayagraj Panchang
@@ -198,7 +182,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Uttara Bhadrapada pada 3\, Yoga Vyatipata\,
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-18@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261218T104000
 DTEND;TZID=Asia/Kolkata:20261218T115900
 SUMMARY:Rahu Kaal — Prayagraj
@@ -206,7 +190,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 10:40 – 11:59 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-19@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Dashami · Revati — Prayagraj Panchang
@@ -214,7 +198,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Revati pada 3\, Yoga Variyan\, Karana Tait
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-19@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261219T092300
 DTEND;TZID=Asia/Kolkata:20261219T104100
 SUMMARY:Rahu Kaal — Prayagraj
@@ -222,7 +206,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 09:23 – 10:41 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-20@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Ekadashi · Ashwini — Prayagraj Panchang
@@ -230,7 +214,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Ashwini pada 3\, Yoga Parigha\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-20@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261220T155400
 DTEND;TZID=Asia/Kolkata:20261220T171200
 SUMMARY:Rahu Kaal — Prayagraj
@@ -238,7 +222,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 15:54 – 17:12 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-21@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Dwadashi · Bharani — Prayagraj Panchang
@@ -246,7 +230,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Bharani pada 3\, Yoga Siddha\, Karana Bav
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-21@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261221T080600
 DTEND;TZID=Asia/Kolkata:20261221T092400
 SUMMARY:Rahu Kaal — Prayagraj
@@ -254,7 +238,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 08:06 – 09:24 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-22@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Trayodashi · Krittika — Prayagraj Panchang
@@ -262,7 +246,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Krittika pada 4\, Yoga Sadhya\, Karana 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-22@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261222T143700
 DTEND;TZID=Asia/Kolkata:20261222T155500
 SUMMARY:Rahu Kaal — Prayagraj
@@ -270,7 +254,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 14:37 – 15:55 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Chaturdashi · Rohini — Prayagraj Panchang
@@ -278,7 +262,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261223T120100
 DTEND;TZID=Asia/Kolkata:20261223T131900
 SUMMARY:Rahu Kaal — Prayagraj
@@ -286,7 +270,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 12:01 – 13:19 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Purnima · Ardra — Prayagraj Panchang
@@ -294,7 +278,7 @@ DESCRIPTION:Tithi Purnima\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bava. 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261224T132000
 DTEND;TZID=Asia/Kolkata:20261224T143800
 SUMMARY:Rahu Kaal — Prayagraj
@@ -302,7 +286,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 13:20 – 14:38 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Dwitiya · Punarvasu — Prayagraj Panchang
@@ -310,7 +294,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 1\, Yoga Brahma\, Karana Ta
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261225T104400
 DTEND;TZID=Asia/Kolkata:20261225T120200
 SUMMARY:Rahu Kaal — Prayagraj
@@ -318,7 +302,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 10:44 – 12:02 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Tritiya · Pushya — Prayagraj Panchang
@@ -326,7 +310,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T092600
 DTEND;TZID=Asia/Kolkata:20261226T104400
 SUMMARY:Rahu Kaal — Prayagraj
@@ -334,7 +318,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 09:26 – 10:44 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Chaturthi · Ashlesha — Prayagraj Panchang
@@ -342,7 +326,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 2\, Yoga Vishkambha\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T155800
 DTEND;TZID=Asia/Kolkata:20261227T171600
 SUMMARY:Rahu Kaal — Prayagraj
@@ -350,7 +334,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 15:58 – 17:16 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Panchami · Magha — Prayagraj Panchang
@@ -358,7 +342,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitil
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T080900
 DTEND;TZID=Asia/Kolkata:20261228T092700
 SUMMARY:Rahu Kaal — Prayagraj
@@ -366,7 +350,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 08:09 – 09:27 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Shashthi · Purva Phalguni — Prayagraj Panchang
@@ -374,7 +358,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T144100
 DTEND;TZID=Asia/Kolkata:20261229T155900
 SUMMARY:Rahu Kaal — Prayagraj
@@ -382,7 +366,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 14:41 – 15:59 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Saptami · Uttara Phalguni — Prayagraj Panchang
@@ -390,7 +374,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T120500
 DTEND;TZID=Asia/Kolkata:20261230T132300
 SUMMARY:Rahu Kaal — Prayagraj
@@ -398,7 +382,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 12:05 – 13:23 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Ashtami · Hasta — Prayagraj Panchang
@@ -406,7 +390,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T132300
 DTEND;TZID=Asia/Kolkata:20261231T144200
 SUMMARY:Rahu Kaal — Prayagraj
@@ -414,7 +398,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 13:23 – 14:42 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Navami · Chitra — Prayagraj Panchang
@@ -422,7 +406,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T104700
 DTEND;TZID=Asia/Kolkata:20270101T120600
 SUMMARY:Rahu Kaal — Prayagraj
@@ -430,7 +414,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 10:47 – 12:06 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Dashami · Swati — Prayagraj Panchang
@@ -438,7 +422,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Visht
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T092900
 DTEND;TZID=Asia/Kolkata:20270102T104800
 SUMMARY:Rahu Kaal — Prayagraj
@@ -446,7 +430,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 09:29 – 10:48 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Ekadashi · Vishakha — Prayagraj Panchang
@@ -454,7 +438,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Ba
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T160200
 DTEND;TZID=Asia/Kolkata:20270103T172000
 SUMMARY:Rahu Kaal — Prayagraj
@@ -462,7 +446,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 16:02 – 17:20 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Dwadashi · Anuradha — Prayagraj Panchang
@@ -470,7 +454,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Tai
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T081100
 DTEND;TZID=Asia/Kolkata:20270104T093000
 SUMMARY:Rahu Kaal — Prayagraj
@@ -478,7 +462,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 08:11 – 09:30 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trayodashi · Jyeshtha — Prayagraj Panchang
@@ -486,7 +470,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 1\, Yoga Ganda\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T144500
 DTEND;TZID=Asia/Kolkata:20270105T160300
 SUMMARY:Rahu Kaal — Prayagraj
@@ -494,7 +478,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 14:45 – 16:03 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Chaturdashi · Moola — Prayagraj Panchang
@@ -502,7 +486,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T120800
 DTEND;TZID=Asia/Kolkata:20270106T132600
 SUMMARY:Rahu Kaal — Prayagraj
@@ -510,7 +494,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 12:08 – 13:26 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Amavasya · Purva Ashadha — Prayagraj Panchang
@@ -518,7 +502,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270107T132700
 DTEND;TZID=Asia/Kolkata:20270107T144600
 SUMMARY:Rahu Kaal — Prayagraj
@@ -526,7 +510,7 @@ DESCRIPTION:Rahu Kaal in Prayagraj: 13:27 – 14:46 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-prayagraj-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Pratipada · Purva Ashadha — Prayagraj Panchang
@@ -534,10 +518,26 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-prayagraj-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270108T105000
 DTEND;TZID=Asia/Kolkata:20270108T120900
 SUMMARY:Rahu Kaal — Prayagraj
 DESCRIPTION:Rahu Kaal in Prayagraj: 10:50 – 12:09 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-prayagraj-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Dwitiya · Uttara Ashadha — Prayagraj Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Karana Balava. Sunrise 06:54\, sunset 17:25. Full day: https://kundlived.pages.dev/panchanga/prayagraj/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-prayagraj-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261210T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T093100
+DTEND;TZID=Asia/Kolkata:20270109T105000
+SUMMARY:Rahu Kaal — Prayagraj
+DESCRIPTION:Rahu Kaal in Prayagraj: 09:31 – 10:50 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
 END:VEVENT
 END:VCALENDAR

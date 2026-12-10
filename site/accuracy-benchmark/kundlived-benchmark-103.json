@@ -1,0 +1,3106 @@
+{
+ "name": "KundliVed Engine Benchmark — 103 charts vs PyJHora 5.0.6",
+ "version": "1.0.0",
+ "published": "2026-12-09",
+ "whatThisMeasures": "Agreement between KundliVed's browser engine (Swiss Ephemeris 2.10.03, JPL DE431 basis) and PyJHora 5.0.6 on identical inputs: Lagna + 9 graha longitudes within toleranceDeg, tithi and Moon nakshatra exact. Agreement with a reference implementation is consistency, not proof of absolute astronomical accuracy; the independent Skyfield/JPL DE440 ladder is described on the Ephemeris Validation methodology page.",
+ "oracle": "PyJHora 5.0.6",
+ "toleranceDeg": 0.02,
+ "settings": {
+  "ayanamsa": "Lahiri (Chitrapaksha)",
+  "node": "Mean node",
+  "houseSystem": "Whole sign",
+  "sunrise": "Centre of the Sun's disc, no refraction (PyJHora convention)"
+ },
+ "cases": [
+  {
+   "name": "golden-control",
+   "category": "control",
+   "birth": {
+    "date": "1996-5-29",
+    "time": "16:59",
+    "lat": 29.1492,
+    "lon": 75.7217,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 195.48316960754482,
+    "grahaAbsDeg": [
+     44.56586576694005,
+     179.99458693206466,
+     25.9937839192097,
+     25.947653660853586,
+     262.89531069884305,
+     62.78371308225795,
+     341.545744021502,
+     170.71408631821524,
+     350.7140863182152
+    ],
+    "tithiNumber": 12,
+    "moonNakshatraIndex": 14
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0009,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "midnight-delhi",
+   "category": "midnight birth",
+   "birth": {
+    "date": "2000-1-1",
+    "time": "0:0",
+    "lat": 28.6139,
+    "lon": 77.209,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 160.06648980196167,
+    "grahaAbsDeg": [
+     255.77820358767656,
+     190.66190156697448,
+     303.55279774851385,
+     246.9153708404584,
+     1.372032700664054,
+     216.83922281228965,
+     16.55641199513778,
+     101.22606357900595,
+     281.22606357900594
+    ],
+    "tithiNumber": 25,
+    "moonNakshatraIndex": 15
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0039,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "midnight-london",
+   "category": "midnight birth",
+   "birth": {
+    "date": "1990-6-15",
+    "time": "0:1",
+    "lat": 51.5074,
+    "lon": -0.1278,
+    "tzOffsetHours": 1
+   },
+   "expected": {
+    "lagnaAbsDeg": 289.5335199725563,
+    "grahaAbsDeg": [
+     59.89118651593805,
+     314.4536344252208,
+     346.9302630833102,
+     41.05261620368213,
+     82.05270177885872,
+     24.42278252018849,
+     270.33318448667325,
+     285.99925347499214,
+     105.99925347499214
+    ],
+    "tithiNumber": 22,
+    "moonNakshatraIndex": 24
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0036,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "eclipse-lunar-2026",
+   "category": "eclipse date",
+   "birth": {
+    "date": "2026-3-3",
+    "time": "12:0",
+    "lat": 28.6139,
+    "lon": 77.209,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 55.844786048120426,
+    "grahaAbsDeg": [
+     318.4649032012729,
+     135.82506402071294,
+     306.3190287614446,
+     326.4210600329731,
+     80.96353163221502,
+     331.8313468628824,
+     337.77844673332237,
+     314.70204372169815,
+     134.70204372169815
+    ],
+    "tithiNumber": 15,
+    "moonNakshatraIndex": 11
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.002,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "eclipse-solar-2026",
+   "category": "eclipse date",
+   "birth": {
+    "date": "2026-8-12",
+    "time": "18:30",
+    "lat": 51.5074,
+    "lon": -0.1278,
+    "tzOffsetHours": 1
+   },
+   "expected": {
+    "lagnaAbsDeg": 256.09085691572534,
+    "grahaAbsDeg": [
+     115.80243274061503,
+     115.73409577993533,
+     66.68586990677395,
+     100.88205900861148,
+     105.32616771778956,
+     161.66004629199756,
+     350.27515936501896,
+     306.0930541003348,
+     126.09305410033483
+    ],
+    "tithiNumber": 30,
+    "moonNakshatraIndex": 9
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0027,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "tromso-midnight-sun",
+   "category": "high latitude / polar day",
+   "birth": {
+    "date": "2026-6-21",
+    "time": "12:0",
+    "lat": 69.6492,
+    "lon": 18.956,
+    "tzOffsetHours": 2
+   },
+   "expected": {
+    "lagnaAbsDeg": null,
+    "grahaAbsDeg": [
+     65.83986072649844,
+     149.90846767170805,
+     30.475078789650524,
+     89.42354437906923,
+     93.91448715481204,
+     105.0129417760112,
+     349.47858886535414,
+     308.8651973274986,
+     128.8651973274986
+    ],
+    "tithiNumber": 8,
+    "moonNakshatraIndex": 12
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0003,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "tromso-polar-night",
+   "category": "high latitude / polar night",
+   "birth": {
+    "date": "2026-1-5",
+    "time": "12:0",
+    "lat": 69.6492,
+    "lon": 18.956,
+    "tzOffsetHours": 1
+   },
+   "expected": {
+    "lagnaAbsDeg": null,
+    "grahaAbsDeg": [
+     260.8945453927308,
+     108.48718083168063,
+     261.89983322578166,
+     251.30185087947058,
+     86.54241811660035,
+     260.6061966421588,
+     332.2239022633148,
+     317.7126509053665,
+     137.7126509053665
+    ],
+    "tithiNumber": 18,
+    "moonNakshatraIndex": 9
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0001,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "oslo-winter",
+   "category": "high latitude",
+   "birth": {
+    "date": "1980-12-25",
+    "time": "8:0",
+    "lat": 59.9139,
+    "lon": 10.7522,
+    "tzOffsetHours": 1
+   },
+   "expected": {
+    "lagnaAbsDeg": 231.45473948863517,
+    "grahaAbsDeg": [
+     250.06965856268988,
+     114.90721225174217,
+     272.00408834735754,
+     246.5714143003203,
+     165.37127024611516,
+     225.1841257192143,
+     165.66533569937158,
+     109.28104375879006,
+     289.2810437587901
+    ],
+    "tithiNumber": 19,
+    "moonNakshatraIndex": 9
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0034,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "edmonton",
+   "category": "high latitude",
+   "birth": {
+    "date": "1975-3-10",
+    "time": "22:15",
+    "lat": 53.5461,
+    "lon": -113.4938,
+    "tzOffsetHours": -7
+   },
+   "expected": {
+    "lagnaAbsDeg": 186.24698063619093,
+    "grahaAbsDeg": [
+     326.49876948520443,
+     307.1944939465399,
+     282.51435939586645,
+     299.76855055147735,
+     334.68406096014684,
+     355.914665217632,
+     78.43716242106774,
+     221.41605142516167,
+     41.41605142516164
+    ],
+    "tithiNumber": 29,
+    "moonNakshatraIndex": 24
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0046,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "london-1985-night",
+   "category": "night birth",
+   "birth": {
+    "date": "1985-7-4",
+    "time": "23:45",
+    "lat": 51.5074,
+    "lon": -0.1278,
+    "tzOffsetHours": 1
+   },
+   "expected": {
+    "lagnaAbsDeg": 322.12748168994665,
+    "grahaAbsDeg": [
+     79.22700920992132,
+     290.542845256347,
+     83.20679635719675,
+     103.85727696444414,
+     291.9178430147865,
+     34.87268727688706,
+     208.162440252826,
+     21.703436761438837,
+     201.70343676143884
+    ],
+    "tithiNumber": 18,
+    "moonNakshatraIndex": 22
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0031,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "delhi-1947-midnight",
+   "category": "pre-1970 / historic",
+   "birth": {
+    "date": "1947-8-15",
+    "time": "0:0",
+    "lat": 28.6139,
+    "lon": 77.209,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 37.73227002311447,
+    "grahaAbsDeg": [
+     117.99464252775239,
+     93.98374731900228,
+     67.46351847520539,
+     103.6863721492184,
+     205.88032408499217,
+     112.57348398981924,
+     110.48051529205343,
+     35.06972472602197,
+     215.06972472602197
+    ],
+    "tithiNumber": 28,
+    "moonNakshatraIndex": 8
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0036,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "delhi-1950",
+   "category": "pre-1970",
+   "birth": {
+    "date": "1950-6-15",
+    "time": "6:0",
+    "lat": 28.6139,
+    "lon": 77.209,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 67.8637908025364,
+    "grahaAbsDeg": [
+     60.19295770900684,
+     53.03175114718068,
+     158.02653054656804,
+     37.345318087814015,
+     314.0585463281246,
+     22.32733386339897,
+     140.2169078752475,
+     340.2096937443574,
+     160.20969374435742
+    ],
+    "tithiNumber": 30,
+    "moonNakshatraIndex": 4
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0004,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "dst-london-spring",
+   "category": "DST transition day",
+   "birth": {
+    "date": "1985-3-31",
+    "time": "1:30",
+    "lat": 51.5074,
+    "lon": -0.1278,
+    "tzOffsetHours": 1
+   },
+   "expected": {
+    "lagnaAbsDeg": 231.68559809296022,
+    "grahaAbsDeg": [
+     346.6052419874636,
+     92.80730653595089,
+     17.764554544700616,
+     352.78017648095414,
+     287.1341846600177,
+     352.8658930280734,
+     214.02022583860062,
+     26.786807262485087,
+     206.7868072624851
+    ],
+    "tithiNumber": 9,
+    "moonNakshatraIndex": 7
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0037,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "dst-ny-fall",
+   "category": "DST transition day",
+   "birth": {
+    "date": "1990-10-28",
+    "time": "1:30",
+    "lat": 40.7128,
+    "lon": -74.006,
+    "tzOffsetHours": -4
+   },
+   "expected": {
+    "lagnaAbsDeg": 120.60504123045382,
+    "grahaAbsDeg": [
+     190.81260593179002,
+     296.65509087329883,
+     50.42404445842382,
+     194.73325724792244,
+     108.15695534717149,
+     189.69765091512662,
+     265.97314541186586,
+     278.83101539187425,
+     98.83101539187425
+    ],
+    "tithiNumber": 9,
+    "moonNakshatraIndex": 23
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0036,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "ny-1990",
+   "category": "control",
+   "birth": {
+    "date": "1990-11-23",
+    "time": "8:15",
+    "lat": 40.7128,
+    "lon": -74.006,
+    "tzOffsetHours": -5
+   },
+   "expected": {
+    "lagnaAbsDeg": 233.18803025107556,
+    "grahaAbsDeg": [
+     217.26040790711224,
+     284.39815860153396,
+     43.23487663866818,
+     234.84311285258391,
+     109.79059593444325,
+     222.7298104715365,
+     267.90340067443566,
+     277.4361108357583,
+     97.43611083575831
+    ],
+    "tithiNumber": 6,
+    "moonNakshatraIndex": 22
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0037,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "sydney",
+   "category": "southern hemisphere",
+   "birth": {
+    "date": "1992-11-20",
+    "time": "14:40",
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "tzOffsetHours": 11
+   },
+   "expected": {
+    "lagnaAbsDeg": 332.5402678500777,
+    "grahaAbsDeg": [
+     214.3171842191179,
+     159.5753849737842,
+     93.34611267229175,
+     218.4776483908503,
+     164.17467501461746,
+     254.18717244343367,
+     289.0877793665523,
+     238.87908015236326,
+     58.87908015236326
+    ],
+    "tithiNumber": 26,
+    "moonNakshatraIndex": 12
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0044,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "auckland-dateline",
+   "category": "date line",
+   "birth": {
+    "date": "2001-2-14",
+    "time": "9:5",
+    "lat": -36.8485,
+    "lon": 174.7633,
+    "tzOffsetHours": 13
+   },
+   "expected": {
+    "lagnaAbsDeg": 327.85262257929895,
+    "grahaAbsDeg": [
+     301.32592604899014,
+     195.75338052074792,
+     215.6100283673987,
+     299.52021480394995,
+     37.959866816012536,
+     344.78775462662117,
+     30.561342302213184,
+     79.495843092007,
+     259.495843092007
+    ],
+    "tithiNumber": 22,
+    "moonNakshatraIndex": 15
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0043,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "quito-equator",
+   "category": "equator",
+   "birth": {
+    "date": "1988-9-23",
+    "time": "12:0",
+    "lat": -0.1807,
+    "lon": -78.4678,
+    "tzOffsetHours": -5
+   },
+   "expected": {
+    "lagnaAbsDeg": 245.7187626982551,
+    "grahaAbsDeg": [
+     157.18218099254102,
+     307.6441524113414,
+     342.83470425166024,
+     181.98431388204918,
+     42.427818173937645,
+     113.98264191144418,
+     242.7088977722385,
+     319.3445201657623,
+     139.34452016576228
+    ],
+    "tithiNumber": 13,
+    "moonNakshatraIndex": 24
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0014,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "reykjavik-1970",
+   "category": "high latitude / pre-1970 boundary",
+   "birth": {
+    "date": "1970-1-1",
+    "time": "0:30",
+    "lat": 64.1466,
+    "lon": -21.9426,
+    "tzOffsetHours": 0
+   },
+   "expected": {
+    "lagnaAbsDeg": 154.15006224622695,
+    "grahaAbsDeg": [
+     256.74399879546394,
+     167.52141775952984,
+     318.81927850921875,
+     275.59671052834057,
+     188.8930766481754,
+     251.05253098405083,
+     8.622613973413367,
+     321.84645388067355,
+     141.84645388067355
+    ],
+    "tithiNumber": 23,
+    "moonNakshatraIndex": 13
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0013,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "kathmandu-45min-tz",
+   "category": "45-minute timezone",
+   "birth": {
+    "date": "1999-4-14",
+    "time": "7:15",
+    "lat": 27.7172,
+    "lon": 85.324,
+    "tzOffsetHours": 5.75
+   },
+   "expected": {
+    "lagnaAbsDeg": 28.171166322508537,
+    "grahaAbsDeg": [
+     359.8310923239533,
+     330.56991568011176,
+     194.00192748683503,
+     332.48278656393353,
+     350.33049494579774,
+     37.93489995217738,
+     11.210902882986922,
+     115.0945147126656,
+     295.0945147126656
+    ],
+    "tithiNumber": 28,
+    "moonNakshatraIndex": 25
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0034,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "tehran-half-tz",
+   "category": "half-hour timezone",
+   "birth": {
+    "date": "1979-2-11",
+    "time": "11:0",
+    "lat": 35.6892,
+    "lon": 51.389,
+    "tzOffsetHours": 3.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 26.927539338673046,
+    "grahaAbsDeg": [
+     298.4158622209151,
+     109.78119321813035,
+     293.4008646531372,
+     300.0111934241679,
+     98.1968347050322,
+     253.03932692416555,
+     138.40707184702072,
+     145.47349748845562,
+     325.4734974884556
+    ],
+    "tithiNumber": 15,
+    "moonNakshatraIndex": 9
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0005,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "mumbai-1900-lmt",
+   "category": "pre-1906 LMT offset",
+   "birth": {
+    "date": "1900-1-1",
+    "time": "6:0",
+    "lat": 19.076,
+    "lon": 72.8777,
+    "tzOffsetHours": 5.883333333333334
+   },
+   "expected": {
+    "lagnaAbsDeg": 235.0538466266261,
+    "grahaAbsDeg": [
+     257.698736680011,
+     250.02083081505515,
+     261.41677562378635,
+     236.54703244239212,
+     218.6783896147193,
+     283.925637112322,
+     245.2594144258964,
+     236.69567628851308,
+     56.695676288513084
+    ],
+    "tithiNumber": 30,
+    "moonNakshatraIndex": 19
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0048,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "retrograde-season",
+   "category": "Mercury retrograde season",
+   "birth": {
+    "date": "2026-3-10",
+    "time": "10:0",
+    "lat": 28.6139,
+    "lon": 77.209,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 31.647816472656526,
+    "grahaAbsDeg": [
+     325.3871873164795,
+     222.1677262892246,
+     311.7680247970175,
+     319.91234458935884,
+     80.86404574735202,
+     340.4365892081791,
+     338.6186442545071,
+     314.3355158216915,
+     134.3355158216915
+    ],
+    "tithiNumber": 22,
+    "moonNakshatraIndex": 17
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0018,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "moon-libra-frame",
+   "category": "Moon sign boundary",
+   "birth": {
+    "date": "1996-5-29",
+    "time": "17:2",
+    "lat": 29.1492,
+    "lon": 75.7217,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 196.1251725274977,
+    "grahaAbsDeg": [
+     44.5678630706658,
+     180.0224855848914,
+     25.995301884277108,
+     25.947916888695094,
+     262.8951553614675,
+     62.78294754834475,
+     341.54590499623845,
+     170.71397591819232,
+     350.7139759181923
+    ],
+    "tithiNumber": 12,
+    "moonNakshatraIndex": 14
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0009,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "leap-day-2000",
+   "category": "leap day",
+   "birth": {
+    "date": "2000-2-29",
+    "time": "12:0",
+    "lat": 28.6139,
+    "lon": 77.209,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 53.61300974535925,
+    "grahaAbsDeg": [
+     316.1259505123627,
+     248.9729757558887,
+     349.2031512280974,
+     318.8766762462311,
+     8.684245290010375,
+     289.82839905357883,
+     18.49613172956202,
+     98.07303889664162,
+     278.0730388966416
+    ],
+    "tithiNumber": 25,
+    "moonNakshatraIndex": 19
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0038,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "unix-rollover-2038",
+   "category": "far future",
+   "birth": {
+    "date": "2038-1-19",
+    "time": "3:14",
+    "lat": 28.6139,
+    "lon": 77.209,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 217.5256787265609,
+    "grahaAbsDeg": [
+     274.515560563367,
+     65.95783055914842,
+     29.806719640003173,
+     259.1866552059113,
+     89.81164438827952,
+     252.3877837327,
+     141.3607750246432,
+     84.73620578505033,
+     264.73620578505034
+    ],
+    "tithiNumber": 13,
+    "moonNakshatraIndex": 5
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0043,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "delhi-2050",
+   "category": "far future",
+   "birth": {
+    "date": "2050-7-7",
+    "time": "7:7",
+    "lat": 28.6139,
+    "lon": 77.209,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 100.58178487929646,
+    "grahaAbsDeg": [
+     80.6210324561374,
+     292.0155104637861,
+     301.70785783075644,
+     98.7066340730879,
+     104.02797681675226,
+     123.70175680474973,
+     282.5474049160514,
+     203.50818986059525,
+     23.50818986059528
+    ],
+    "tithiNumber": 18,
+    "moonNakshatraIndex": 22
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0039,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "delhi-1850",
+   "category": "far past",
+   "birth": {
+    "date": "1850-5-5",
+    "time": "5:5",
+    "lat": 28.6139,
+    "lon": 77.209,
+    "tzOffsetHours": 5.533333333333333
+   },
+   "expected": {
+    "lagnaAbsDeg": 10.088879614948251,
+    "grahaAbsDeg": [
+     22.33474739188698,
+     298.1544799731998,
+     92.64735236069787,
+     40.00687459168203,
+     141.38113208460226,
+     38.329535034924184,
+     353.2587101260499,
+     117.8681997991528,
+     297.8681997991528
+    ],
+    "tithiNumber": 23,
+    "moonNakshatraIndex": 23
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0034,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "honolulu",
+   "category": "pacific",
+   "birth": {
+    "date": "1995-12-25",
+    "time": "23:55",
+    "lat": 21.3099,
+    "lon": -157.8581,
+    "tzOffsetHours": -10
+   },
+   "expected": {
+    "lagnaAbsDeg": 151.83865559772286,
+    "grahaAbsDeg": [
+     250.34886615273945,
+     310.44289868241316,
+     266.03006011879825,
+     267.9835989026369,
+     244.41370961330458,
+     281.9449087486224,
+     325.24229981203223,
+     178.9313079832106,
+     358.93130798321056
+    ],
+    "tithiNumber": 6,
+    "moonNakshatraIndex": 24
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.002,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "anchorage-solstice",
+   "category": "high latitude",
+   "birth": {
+    "date": "2010-6-21",
+    "time": "0:30",
+    "lat": 61.2181,
+    "lon": -149.9003,
+    "tzOffsetHours": -8
+   },
+   "expected": {
+    "lagnaAbsDeg": 263.1841268146869,
+    "grahaAbsDeg": [
+     65.87944941561742,
+     183.8768891921556,
+     133.5513010574127,
+     57.22853546084936,
+     337.7675459373934,
+     104.140090445138,
+     154.22031044322154,
+     258.5537192136554,
+     78.55371921365543
+    ],
+    "tithiNumber": 10,
+    "moonNakshatraIndex": 14
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0046,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "perth",
+   "category": "southern hemisphere",
+   "birth": {
+    "date": "1983-4-25",
+    "time": "16:20",
+    "lat": -31.9505,
+    "lon": 115.8605,
+    "tzOffsetHours": 8
+   },
+   "expected": {
+    "lagnaAbsDeg": 161.8219343090663,
+    "grahaAbsDeg": [
+     10.955973481323477,
+     166.45346775864488,
+     20.918492466238146,
+     30.068488406996888,
+     226.0837998275463,
+     50.26896428780794,
+     187.23016441973786,
+     64.18188253901883,
+     244.18188253901883
+    ],
+    "tithiNumber": 13,
+    "moonNakshatraIndex": 13
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0051,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "capetown-1969",
+   "category": "pre-1970 / southern",
+   "birth": {
+    "date": "1969-7-20",
+    "time": "20:17",
+    "lat": -33.9249,
+    "lon": 18.4241,
+    "tzOffsetHours": 2
+   },
+   "expected": {
+    "lagnaAbsDeg": 303.8957604009216,
+    "grahaAbsDeg": [
+     94.40430257249737,
+     163.38205172939587,
+     219.32741242857608,
+     92.24888774823441,
+     157.3064914102244,
+     51.51932978052303,
+     14.663961726903317,
+     330.5508751626174,
+     150.5508751626174
+    ],
+    "tithiNumber": 6,
+    "moonNakshatraIndex": 13
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0007,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "sunrise-exact-hisar",
+   "category": "exact sunrise birth",
+   "birth": {
+    "date": "1996-5-29",
+    "time": "5:33:22",
+    "lat": 29.1492,
+    "lon": 75.7217,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 44.103738100617846,
+    "grahaAbsDeg": [
+     44.10935135750017,
+     173.66860896584146,
+     25.6467550966223,
+     25.89602861716856,
+     262.9305109200466,
+     62.954402086813246,
+     341.50881280179436,
+     170.73931761123887,
+     350.7393176112389
+    ],
+    "tithiNumber": 11,
+    "moonNakshatraIndex": 14
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0008,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "sunset-exact-hisar",
+   "category": "exact sunset birth",
+   "birth": {
+    "date": "1996-5-29",
+    "time": "19:15:52.1",
+    "lat": 29.1492,
+    "lon": 75.7217,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 224.65137318992586,
+    "grahaAbsDeg": [
+     44.65698646266335,
+     181.26936298467473,
+     26.063033393872175,
+     25.95999397837864,
+     262.8882121401398,
+     62.74862285080246,
+     341.5530826210808,
+     170.70904957521344,
+     350.70904957521344
+    ],
+    "tithiNumber": 12,
+    "moonNakshatraIndex": 14
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0007,
+   "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-chart-1",
+   "category": "PyJHora book chart",
+   "birth": {
+    "date": "2000-4-9",
+    "time": "17:55:0",
+    "lat": 42.5,
+    "lon": -71.2,
+    "tzOffsetHours": -4
+   },
+   "expected": {
+    "lagnaAbsDeg": 160.8177100578899,
+    "grahaAbsDeg": [
+     356.4930850133109,
+     64.75052902000536,
+     19.154467592265483,
+     331.60174401697805,
+     17.36191356054949,
+     340.02608684714716,
+     22.697139932050003,
+     95.91931843678564,
+     275.91931843678566
+    ],
+    "tithiNumber": 6,
+    "moonNakshatraIndex": 5
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0044,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-vajpayee",
+   "category": "PyJHora book chart",
+   "birth": {
+    "date": "1926-12-25",
+    "time": "5:12:0",
+    "lat": 26.233333333333334,
+    "lon": 78.16666666666667,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 224.20784724028323,
+    "grahaAbsDeg": [
+     249.59835551415466,
+     135.47828853580205,
+     13.660851817169464,
+     230.99338063317666,
+     302.09539755698114,
+     257.70143858614597,
+     219.68932491666817,
+     74.51248095398486,
+     254.51248095398486
+    ],
+    "tithiNumber": 21,
+    "moonNakshatraIndex": 11
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0047,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-chart-4",
+   "category": "PyJHora book chart",
+   "birth": {
+    "date": "1968-3-19",
+    "time": "18:30:0",
+    "lat": 17.116666666666667,
+    "lon": 82.31666666666666,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 160.8675940418683,
+    "grahaAbsDeg": [
+     335.5857122919788,
+     220.25764171499162,
+     0.3368773414217817,
+     308.93428270986146,
+     124.10070073409251,
+     311.5017393248591,
+     349.8846776804141,
+     356.4226575977469,
+     176.42265759774682
+    ],
+    "tithiNumber": 21,
+    "moonNakshatraIndex": 17
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0016,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-chart-5",
+   "category": "PyJHora book chart",
+   "birth": {
+    "date": "2000-4-19",
+    "time": "19:21:0",
+    "lat": 42.666666666666664,
+    "lon": -71.13333333333334,
+    "tzOffsetHours": -4
+   },
+   "expected": {
+    "lagnaAbsDeg": 185.20655407118252,
+    "grahaAbsDeg": [
+     6.339710856161694,
+     200.83121215534237,
+     26.366897260394385,
+     347.3493143403176,
+     19.709581887753615,
+     352.4281502206603,
+     23.93112353921462,
+     95.38623352377058,
+     275.38623352377056
+    ],
+    "tithiNumber": 17,
+    "moonNakshatraIndex": 16
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0045,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-pvr-narasimha-rao",
+   "category": "PyJHora book chart",
+   "birth": {
+    "date": "1921-6-21",
+    "time": "12:49:0",
+    "lat": 18.433333333333334,
+    "lon": 79.15,
+    "tzOffsetHours": 5.283333333333333
+   },
+   "expected": {
+    "lagnaAbsDeg": 167.80162491807678,
+    "grahaAbsDeg": [
+     66.60513020902538,
+     256.7987184197165,
+     68.89269321199784,
+     87.5649944718158,
+     139.19529764460856,
+     21.39274129173773,
+     146.04205244457268,
+     181.16825143437697,
+     1.168251434376998
+    ],
+    "tithiNumber": 16,
+    "moonNakshatraIndex": 20
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.002,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-reagan",
+   "category": "PyJHora book chart",
+   "birth": {
+    "date": "1911-2-6",
+    "time": "2:4:0",
+    "lat": 41.63333333333333,
+    "lon": -89.78333333333333,
+    "tzOffsetHours": -6
+   },
+   "expected": {
+    "lagnaAbsDeg": 217.1453095498435,
+    "grahaAbsDeg": [
+     293.82472106808575,
+     19.823106491241482,
+     251.3192208716182,
+     268.82163560902734,
+     201.12117923080865,
+     310.94031555970804,
+     8.206825298074188,
+     21.90112368945468,
+     201.90112368945466
+    ],
+    "tithiNumber": 8,
+    "moonNakshatraIndex": 2
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.003,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-chart-8",
+   "category": "PyJHora book chart",
+   "birth": {
+    "date": "1946-12-2",
+    "time": "6:45:0",
+    "lat": 38.1,
+    "lon": 15.65,
+    "tzOffsetHours": 1
+   },
+   "expected": {
+    "lagnaAbsDeg": 223.24989232174875,
+    "grahaAbsDeg": [
+     226.3459008207716,
+     320.25958309576225,
+     235.5075884353532,
+     208.15707117648668,
+     201.45559217804086,
+     204.7867400866265,
+     105.65191763086486,
+     48.61085270773332,
+     228.61085270773333
+    ],
+    "tithiNumber": 8,
+    "moonNakshatraIndex": 25
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0047,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-shivaji",
+   "category": "PyJHora book chart",
+   "birth": {
+    "date": "1630-2-19",
+    "time": "18:26:0",
+    "lat": 18.533333333333335,
+    "lon": 73.88333333333334,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 130.46820940966845,
+    "grahaAbsDeg": [
+     312.27576292681397,
+     33.18842265383705,
+     74.28727121079578,
+     317.5108144208009,
+     303.4870852337109,
+     358.72775061046656,
+     196.77629362158382,
+     59.900175454762,
+     239.900175454762
+    ],
+    "tithiNumber": 7,
+    "moonNakshatraIndex": 3
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0044,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-akbar",
+   "category": "PyJHora book chart",
+   "birth": {
+    "date": "1542-12-4",
+    "time": "3:39:0",
+    "lat": 25.316666666666666,
+    "lon": 69.78333333333333,
+    "tzOffsetHours": 5
+   },
+   "expected": {
+    "lagnaAbsDeg": 190.85344278657854,
+    "grahaAbsDeg": [
+     233.76487001372521,
+     68.69362295255247,
+     293.0822802501814,
+     250.14915846880072,
+     185.70608477618558,
+     208.1527347890219,
+     207.47767017456167,
+     307.95178398532516,
+     127.95178398532516
+    ],
+    "tithiNumber": 17,
+    "moonNakshatraIndex": 6
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0024,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-chart-11",
+   "category": "PyJHora book chart",
+   "birth": {
+    "date": "1921-6-28",
+    "time": "13:8:0",
+    "lat": 18.433333333333334,
+    "lon": 79.15,
+    "tzOffsetHours": 5
+   },
+   "expected": {
+    "lagnaAbsDeg": 182.80663917591974,
+    "grahaAbsDeg": [
+     73.3033143677155,
+     340.86019153333496,
+     73.57619860442665,
+     87.67325709809506,
+     140.10927196724273,
+     27.697718903415563,
+     146.44206318657604,
+     180.7959820186112,
+     0.7959820186111983
+    ],
+    "tithiNumber": 23,
+    "moonNakshatraIndex": 26
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.002,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-book-chart-12",
+   "category": "PyJHora book chart",
+   "birth": {
+    "date": "1958-8-16",
+    "time": "7:5:0",
+    "lat": 43.6,
+    "lon": -83.88333333333334,
+    "tzOffsetHours": -4
+   },
+   "expected": {
+    "lagnaAbsDeg": 123.48353898514345,
+    "grahaAbsDeg": [
+     119.79701543350376,
+     137.6531315512212,
+     22.085139222817528,
+     132.39788604040342,
+     183.1137239373819,
+     97.21715259364294,
+     235.86000647142626,
+     182.05803170487883,
+     2.058031704878829
+    ],
+    "tithiNumber": 2,
+    "moonNakshatraIndex": 11
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0024,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-01",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "2024-12-7",
+    "time": "14:51:1",
+    "lat": 13.0878,
+    "lon": 80.2785,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 8.048293991505119,
+    "grahaAbsDeg": [
+     231.56518109999007,
+     305.5298955737523,
+     101.96484316877653,
+     228.4672532660835,
+     52.11388888700838,
+     275.95184116375464,
+     318.9067473585721,
+     338.5951360775283,
+     158.5951360775283
+    ],
+    "tithiNumber": 7,
+    "moonNakshatraIndex": 23
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0004,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-03",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1960-11-25",
+    "time": "0:22:0",
+    "lat": 38.9,
+    "lon": -77.03333333333333,
+    "tzOffsetHours": -5
+   },
+   "expected": {
+    "lagnaAbsDeg": 138.65802865006572,
+    "grahaAbsDeg": [
+     219.6492494719162,
+     304.1096644327031,
+     85.20166842650919,
+     199.93100821283886,
+     252.5192988519223,
+     258.59669072937834,
+     262.255334854476,
+     137.9812679557861,
+     317.9812679557861
+    ],
+    "tithiNumber": 8,
+    "moonNakshatraIndex": 23
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0018,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-04",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1969-7-8",
+    "time": "10:47:0",
+    "lat": 16.95,
+    "lon": 82.25,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 154.1494904222478,
+    "grahaAbsDeg": [
+     82.43815478746728,
+     11.985788355232197,
+     218.26684048861057,
+     66.68017699242519,
+     155.62540921856726,
+     37.95041486425797,
+     13.883529522208407,
+     331.2154836908416,
+     151.2154836908416
+    ],
+    "tithiNumber": 25,
+    "moonNakshatraIndex": 1
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0006,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-05",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1927-1-20",
+    "time": "12:30:0",
+    "lat": 16.25,
+    "lon": 81.2,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 19.079626674217153,
+    "grahaAbsDeg": [
+     276.40051791123324,
+     123.05108791179552,
+     21.940626280325755,
+     270.98983094659786,
+     307.5750638833585,
+     290.7237796809446,
+     222.26378354592745,
+     73.11856840453655,
+     253.11856840453655
+    ],
+    "tithiNumber": 18,
+    "moonNakshatraIndex": 10
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0044,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-06",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1902-3-14",
+    "time": "11:48:0",
+    "lat": 16.25,
+    "lon": 81.2,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 61.86599358299753,
+    "grahaAbsDeg": [
+     330.2610300414583,
+     25.044673968338074,
+     333.6806930657057,
+     302.85926292155665,
+     285.2126717689447,
+     295.8965875371616,
+     272.9633815625611,
+     194.18235232889236,
+     14.182352328892364
+    ],
+    "tithiNumber": 5,
+    "moonNakshatraIndex": 2
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.003,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-08",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1971-5-9",
+    "time": "9:22:0",
+    "lat": 16.25,
+    "lon": 81.2,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 78.13050323594592,
+    "grahaAbsDeg": [
+     24.43736293444364,
+     189.49331554147315,
+     279.2414845481939,
+     0.9725023775600887,
+     219.89489210218417,
+     355.2295660772444,
+     31.4050882815543,
+     295.7139440388852,
+     115.71394403888519
+    ],
+    "tithiNumber": 14,
+    "moonNakshatraIndex": 15
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0027,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-13",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1912-8-8",
+    "time": "19:38:0",
+    "lat": 13,
+    "lon": 77.58333333333333,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 309.1118947080952,
+    "grahaAbsDeg": [
+     112.98999319097103,
+     53.635418787218924,
+     141.3710335195561,
+     133.95656494228172,
+     222.96762118988093,
+     122.25566449067024,
+     40.1621183353562,
+     352.7950664967266,
+     172.79506649672658
+    ],
+    "tithiNumber": 26,
+    "moonNakshatraIndex": 5
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.001,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-14",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1955-10-28",
+    "time": "21:18:0",
+    "lat": 47.6,
+    "lon": -122.33333333333333,
+    "tzOffsetHours": -8
+   },
+   "expected": {
+    "lagnaAbsDeg": 85.5697667269925,
+    "grahaAbsDeg": [
+     191.7720035005415,
+     344.59493174096366,
+     166.86479779756334,
+     173.33350197501602,
+     124.54043677512902,
+     206.96243607227146,
+     208.35115146851,
+     236.2286795482978,
+     56.228679548297805
+    ],
+    "tithiNumber": 13,
+    "moonNakshatraIndex": 26
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0043,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-15",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1970-4-4",
+    "time": "17:50:0",
+    "lat": 16.25,
+    "lon": 81.2,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 164.875006034383,
+    "grahaAbsDeg": [
+     350.8773096347521,
+     328.58452013582007,
+     26.678117449361192,
+     3.13115978908343,
+     189.76392434773794,
+     7.918489339392806,
+     15.103823306075729,
+     316.89206599707194,
+     136.89206599707194
+    ],
+    "tithiNumber": 29,
+    "moonNakshatraIndex": 25
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0015,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-16",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1971-9-12",
+    "time": "8:25:0",
+    "lat": 16.216666666666665,
+    "lon": 80.38333333333334,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 180.20140897789108,
+    "grahaAbsDeg": [
+     145.24131540403874,
+     59.66563987641409,
+     288.468189208461,
+     127.30764620094958,
+     216.60156710924116,
+     149.42286119578037,
+     43.0191969109089,
+     289.0390445587444,
+     109.03904455874442
+    ],
+    "tithiNumber": 23,
+    "moonNakshatraIndex": 5
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0036,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-18",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1961-7-25",
+    "time": "17:10:0",
+    "lat": 22.733333333333334,
+    "lon": 75.83333333333333,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 249.7332810364949,
+    "grahaAbsDeg": [
+     98.96639114279377,
+     246.18911299689432,
+     142.62428783392707,
+     80.13400150076207,
+     278.909889571677,
+     56.43986073201865,
+     272.77527833529996,
+     125.14328164439195,
+     305.14328164439195
+    ],
+    "tithiNumber": 13,
+    "moonNakshatraIndex": 19
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0023,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-19",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1972-6-1",
+    "time": "4:16:0",
+    "lat": 16.25,
+    "lon": 81.2,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 26.5474409882615,
+    "grahaAbsDeg": [
+     47.077542743017446,
+     269.45825872791517,
+     78.92774205813225,
+     42.237165708692174,
+     252.8218453906801,
+     70.80497624276396,
+     46.56719302809454,
+     275.1113012710379,
+     95.11130127103792
+    ],
+    "tithiNumber": 19,
+    "moonNakshatraIndex": 21
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.004,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-20",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "2000-4-28",
+    "time": "5:50:0",
+    "lat": 16.25,
+    "lon": 81.2,
+    "tzOffsetHours": -4
+   },
+   "expected": {
+    "lagnaAbsDeg": 151.6674488530919,
+    "grahaAbsDeg": [
+     14.55654985613794,
+     302.38766091332275,
+     32.35325172592484,
+     2.716421250905617,
+     21.704831609569585,
+     2.8208349060107767,
+     24.99614353708991,
+     94.9391502291914,
+     274.9391502291914
+    ],
+    "tithiNumber": 24,
+    "moonNakshatraIndex": 23
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0045,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-21",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1946-10-16",
+    "time": "12:58:0",
+    "lat": 20.5,
+    "lon": 85.83333333333333,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 278.98202751757,
+    "grahaAbsDeg": [
+     179.2273973758092,
+     72.87752742876397,
+     201.7205864668161,
+     199.1550842215026,
+     191.2980688245376,
+     216.8367091050295,
+     104.64661009142252,
+     51.09768926264533,
+     231.09768926264533
+    ],
+    "tithiNumber": 22,
+    "moonNakshatraIndex": 6
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0049,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-22",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1963-8-7",
+    "time": "21:14:0",
+    "lat": 21.45,
+    "lon": 83.96666666666667,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 343.7537972280338,
+    "grahaAbsDeg": [
+     111.0747775967013,
+     319.9744336749662,
+     163.68169530798335,
+     133.38649492677467,
+     356.13175740794867,
+     104.93306153026374,
+     296.82764786170435,
+     85.76121078743702,
+     265.761210787437
+    ],
+    "tithiNumber": 18,
+    "moonNakshatraIndex": 24
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0042,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-23",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1954-11-12",
+    "time": "7:52:0",
+    "lat": 12.5,
+    "lon": 78.83333333333333,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 228.15576316698102,
+    "grahaAbsDeg": [
+     205.94071409073257,
+     47.21112338552911,
+     291.2105681807119,
+     187.19595967762947,
+     96.67063859069141,
+     211.0972953045583,
+     199.70563687593958,
+     254.83536754840418,
+     74.83536754840418
+    ],
+    "tithiNumber": 17,
+    "moonNakshatraIndex": 4
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0043,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-24",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1996-12-7",
+    "time": "10:34:0",
+    "lat": 13.0878,
+    "lon": 80.2785,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 292.44575884404566,
+    "grahaAbsDeg": [
+     231.565288370075,
+     186.95954488137758,
+     145.5397196448154,
+     249.93645138719205,
+     265.828094342742,
+     203.7171420100851,
+     336.8073542421197,
+     160.55378737447583,
+     340.55378737447586
+    ],
+    "tithiNumber": 27,
+    "moonNakshatraIndex": 15
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0001,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-25",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1912-8-8",
+    "time": "19:38:0",
+    "lat": 13.0389,
+    "lon": 80.2619,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 312.21302458690457,
+    "grahaAbsDeg": [
+     112.98999319097103,
+     53.635418787218924,
+     141.3710335195561,
+     133.95656494228172,
+     222.96762118988093,
+     122.25566449067024,
+     40.1621183353562,
+     352.7950664967266,
+     172.79506649672658
+    ],
+    "tithiNumber": 26,
+    "moonNakshatraIndex": 5
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.001,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-28",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1971-1-26",
+    "time": "10:44:0",
+    "lat": 49.81666666666667,
+    "lon": 24.016666666666666,
+    "tzOffsetHours": 3
+   },
+   "expected": {
+    "lagnaAbsDeg": 325.3426123852988,
+    "grahaAbsDeg": [
+     282.2530334374058,
+     273.56745933500633,
+     218.60067556579014,
+     259.13977316591405,
+     218.47043894115833,
+     235.4923093531467,
+     22.315664456060606,
+     301.1635866127854,
+     121.16358661278542
+    ],
+    "tithiNumber": 30,
+    "moonNakshatraIndex": 21
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0031,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-30",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1944-8-20",
+    "time": "7:11:0",
+    "lat": 18.966666666666665,
+    "lon": 72.81666666666666,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 134.58992826749474,
+    "grahaAbsDeg": [
+     123.83014138591248,
+     137.15500892455302,
+     151.20818916523368,
+     148.57427591110218,
+     132.21165836017332,
+     138.6690199519094,
+     74.22520928222932,
+     92.81521339855317,
+     272.81521339855317
+    ],
+    "tithiNumber": 2,
+    "moonNakshatraIndex": 11
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.004,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-31",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1955-10-28",
+    "time": "21:18:0",
+    "lat": 47.6,
+    "lon": -122.33,
+    "tzOffsetHours": -8
+   },
+   "expected": {
+    "lagnaAbsDeg": 85.57239869177172,
+    "grahaAbsDeg": [
+     191.7720035005415,
+     344.59493174096366,
+     166.86479779756334,
+     173.33350197501602,
+     124.54043677512902,
+     206.96243607227146,
+     208.35115146851,
+     236.2286795482978,
+     56.228679548297805
+    ],
+    "tithiNumber": 13,
+    "moonNakshatraIndex": 26
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0043,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-32",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1947-8-15",
+    "time": "0:0:0",
+    "lat": 27,
+    "lon": 78.5,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 38.286154038439705,
+    "grahaAbsDeg": [
+     117.99464252775239,
+     93.98374731900228,
+     67.46351847520539,
+     103.6863721492184,
+     205.88032408499217,
+     112.57348398981924,
+     110.48051529205343,
+     35.06972472602197,
+     215.06972472602197
+    ],
+    "tithiNumber": 28,
+    "moonNakshatraIndex": 8
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0036,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-33",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1991-5-22",
+    "time": "20:29:0",
+    "lat": 26.3,
+    "lon": 73.06666666666666,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 232.98395442553488,
+    "grahaAbsDeg": [
+     37.29239248701172,
+     149.6506999157049,
+     93.99725449412313,
+     13.61645461981676,
+     103.85879516628728,
+     81.19024802155768,
+     283.07629131470947,
+     267.89371988296017,
+     87.89371988296017
+    ],
+    "tithiNumber": 10,
+    "moonNakshatraIndex": 12
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0042,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-34",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "2000-3-8",
+    "time": "4:41:0",
+    "lat": 26.3,
+    "lon": 73.06666666666666,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 280.728278425727,
+    "grahaAbsDeg": [
+     323.83963458685133,
+     345.2280866441344,
+     354.9701071139504,
+     311.4602195475636,
+     10.182675481617743,
+     299.33744784176764,
+     19.159893710431277,
+     97.66525800919352,
+     277.6652580091935
+    ],
+    "tithiNumber": 2,
+    "moonNakshatraIndex": 26
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.004,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-35",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1967-3-8",
+    "time": "17:40:0",
+    "lat": 26.3,
+    "lon": 73.06666666666666,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 130.78595798835113,
+    "grahaAbsDeg": [
+     323.8397763189456,
+     294.1718793738904,
+     189.79878720258966,
+     315.4502702878899,
+     91.29758399838096,
+     352.08144904070156,
+     337.17272670173406,
+     16.40249807076238,
+     196.4024980707624
+    ],
+    "tithiNumber": 28,
+    "moonNakshatraIndex": 23
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0027,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-40",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1995-1-11",
+    "time": "15:50:37",
+    "lat": 13.1,
+    "lon": 80.28333333333333,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 58.51701136656028,
+    "grahaAbsDeg": [
+     266.93815842104823,
+     27.074752270048872,
+     128.39864267382893,
+     283.2654327186972,
+     222.9798050839405,
+     220.09365215438308,
+     315.13575104616746,
+     197.42457915520544,
+     17.424579155205436
+    ],
+    "tithiNumber": 11,
+    "moonNakshatraIndex": 3
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0034,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-41",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1985-6-9",
+    "time": "10:34:0",
+    "lat": 13.0389,
+    "lon": 80.2619,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 120.97341508821663,
+    "grahaAbsDeg": [
+     54.66579449778906,
+     311.74510955293493,
+     66.20381715370907,
+     56.69385754609782,
+     293.28416789318095,
+     8.96195888852938,
+     209.43740003683197,
+     23.06728222993954,
+     203.06728222993954
+    ],
+    "tithiNumber": 22,
+    "moonNakshatraIndex": 24
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0035,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-42",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "2000-4-9",
+    "time": "17:55:0",
+    "lat": 42.5,
+    "lon": -71.2,
+    "tzOffsetHours": -5
+   },
+   "expected": {
+    "lagnaAbsDeg": 172.526708954984,
+    "grahaAbsDeg": [
+     356.53399879429264,
+     65.34430083379006,
+     19.184514701873265,
+     331.6611143678412,
+     17.3715426151996,
+     340.07748730433553,
+     22.70214795348915,
+     95.91711043631994,
+     275.91711043631994
+    ],
+    "tithiNumber": 6,
+    "moonNakshatraIndex": 5
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0044,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "pvr-test-56",
+   "category": "PyJHora pvr_tests chart",
+   "birth": {
+    "date": "1948-2-24",
+    "time": "14:36:0",
+    "lat": 13.083333333333334,
+    "lon": 80.3,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 81.1786465417749,
+    "grahaAbsDeg": [
+     311.55370050717045,
+     126.69813795776928,
+     122.16063411494198,
+     302.67489258487467,
+     242.0172306933098,
+     351.857189436938,
+     114.89258070939921,
+     24.81001993659424,
+     204.81001993659424
+    ],
+    "tithiNumber": 15,
+    "moonNakshatraIndex": 10
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0031,
+   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)"
+  },
+  {
+   "name": "calcutta-1935",
+   "category": "Calcutta Time (tzdb does not model)",
+   "birth": {
+    "date": "1935-6-15",
+    "time": "10:0:0",
+    "lat": 22.5726,
+    "lon": 88.3639,
+    "tzOffsetHours": 5.883333333333334
+   },
+   "expected": {
+    "lagnaAbsDeg": 122.88435987558596,
+    "grahaAbsDeg": [
+     60.18685491808959,
+     218.81240909902377,
+     167.61887821382706,
+     69.87804923537507,
+     201.50036137327163,
+     104.86101772187484,
+     317.2301139924582,
+     270.54524141945,
+     90.54524141945001
+    ],
+    "tithiNumber": 14,
+    "moonNakshatraIndex": 17
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0042,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "bombay-1952",
+   "category": "Bombay Time survival (tzdb does not model)",
+   "birth": {
+    "date": "1952-3-1",
+    "time": "9:30:0",
+    "lat": 19.076,
+    "lon": 72.8777,
+    "tzOffsetHours": 4.85
+   },
+   "expected": {
+    "lagnaAbsDeg": 15.902311667198617,
+    "grahaAbsDeg": [
+     317.3674901001499,
+     19.821497849844828,
+     202.06866223763208,
+     324.4841939420035,
+     353.0208376879383,
+     287.87353407784144,
+     170.65874006737994,
+     307.0804938523758,
+     127.08049385237581
+    ],
+    "tithiNumber": 6,
+    "moonNakshatraIndex": 2
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0025,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "hisar-1943-wartime",
+   "category": "wartime IST +6:30",
+   "birth": {
+    "date": "1943-9-10",
+    "time": "7:45:0",
+    "lat": 29.1492,
+    "lon": 75.7217,
+    "tzOffsetHours": 6.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 150.50888387688522,
+    "grahaAbsDeg": [
+     143.40884204198082,
+     266.57362057107446,
+     45.86447004975161,
+     166.29591876660461,
+     112.36951337185769,
+     137.00005173487367,
+     62.76822689630018,
+     111.09843293143808,
+     291.0984329314381
+    ],
+    "tithiNumber": 11,
+    "moonNakshatraIndex": 20
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0033,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "delhi-1700-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "birth": {
+    "date": "1700-3-15",
+    "time": "8:0:0",
+    "lat": 28.6139,
+    "lon": 77.209,
+    "tzOffsetHours": 5.15
+   },
+   "expected": {
+    "lagnaAbsDeg": 11.793031714816486,
+    "grahaAbsDeg": [
+     334.893467887985,
+     273.3909510110728,
+     213.77747071196427,
+     324.27100984848994,
+     276.2683817112675,
+     3.5889021793830542,
+     317.4759539442972,
+     143.79567999061985,
+     323.7956799906199
+    ],
+    "tithiNumber": 25,
+    "moonNakshatraIndex": 21
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0012,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "madras-1880-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "birth": {
+    "date": "1880-7-4",
+    "time": "6:15:0",
+    "lat": 13.0827,
+    "lon": 80.2707,
+    "tzOffsetHours": 5.35
+   },
+   "expected": {
+    "lagnaAbsDeg": 87.73792250723459,
+    "grahaAbsDeg": [
+     80.18023254953322,
+     41.94351954987912,
+     117.33603569657363,
+     106.04785730814041,
+     355.36450323285123,
+     77.42516449771556,
+     5.592192658929106,
+     253.99781978235754,
+     73.99781978235751
+    ],
+    "tithiNumber": 27,
+    "moonNakshatraIndex": 4
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0048,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "rome-1582-cutover",
+   "category": "Gregorian cutover day",
+   "birth": {
+    "date": "1582-10-15",
+    "time": "12:0:0",
+    "lat": 41.9028,
+    "lon": 12.4964,
+    "tzOffsetHours": 0.8333333333333334
+   },
+   "expected": {
+    "lagnaAbsDeg": 252.50151934879412,
+    "grahaAbsDeg": [
+     183.66284279420336,
+     54.05422909097046,
+     88.34916359359357,
+     178.22856789906348,
+     294.2877860753259,
+     149.66780300497007,
+     316.58917258567243,
+     256.35441171843536,
+     76.35441171843536
+    ],
+    "tithiNumber": 20,
+    "moonNakshatraIndex": 5
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0044,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "athens-1000",
+   "category": "far past (year 1000)",
+   "birth": {
+    "date": "1000-1-1",
+    "time": "12:0:0",
+    "lat": 37.9838,
+    "lon": 23.7275,
+    "tzOffsetHours": 1.5833333333333333
+   },
+   "expected": {
+    "lagnaAbsDeg": 7.444795301357942,
+    "grahaAbsDeg": [
+     271.23122748339074,
+     119.68216581051736,
+     108.50939593815843,
+     263.4963552411919,
+     259.21683415969875,
+     304.2627899986746,
+     37.50754636285305,
+     16.272542867936934,
+     196.27254286793692
+    ],
+    "tithiNumber": 18,
+    "moonNakshatraIndex": 9
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0018,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "delhi-2300",
+   "category": "far future (2300)",
+   "birth": {
+    "date": "2300-6-15",
+    "time": "12:0:0",
+    "lat": 28.6139,
+    "lon": 77.209,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 141.30393307358304,
+    "grahaAbsDeg": [
+     55.93783688352807,
+     14.552070181152954,
+     209.75656768536297,
+     47.921363055772204,
+     122.09689459358327,
+     11.25524539616849,
+     97.86185913025895,
+     45.978092550513935,
+     225.97809255051394
+    ],
+    "tithiNumber": 27,
+    "moonNakshatraIndex": 2
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0047,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "svalbard-2015",
+   "category": "high latitude 78N",
+   "birth": {
+    "date": "2015-1-15",
+    "time": "12:0:0",
+    "lat": 78.2232,
+    "lon": 15.6267,
+    "tzOffsetHours": 1
+   },
+   "expected": {
+    "lagnaAbsDeg": null,
+    "grahaAbsDeg": [
+     270.8986154871883,
+     204.4608328592713,
+     308.31002203974805,
+     289.78311677143665,
+     116.35120380598133,
+     290.75864640576185,
+     218.1661399733904,
+     170.10455244170078,
+     350.1045524417008
+    ],
+    "tithiNumber": 25,
+    "moonNakshatraIndex": 16
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0001,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "mcmurdo-2000",
+   "category": "Antarctic / polar night",
+   "birth": {
+    "date": "2000-6-21",
+    "time": "0:0:0",
+    "lat": -77.8419,
+    "lon": 166.6863,
+    "tzOffsetHours": 12
+   },
+   "expected": {
+    "lagnaAbsDeg": null,
+    "grahaAbsDeg": [
+     65.5979154540023,
+     284.30135450579064,
+     68.81731120411399,
+     85.79263175777815,
+     34.047953854534846,
+     68.08550821262921,
+     31.630417577360323,
+     92.1257896389788,
+     272.1257896389788
+    ],
+    "tithiNumber": 19,
+    "moonNakshatraIndex": 22
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0001,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "fiji-antimeridian",
+   "category": "antimeridian (+180)",
+   "birth": {
+    "date": "1999-12-31",
+    "time": "23:59:0",
+    "lat": -16.85,
+    "lon": 179.9833,
+    "tzOffsetHours": 12
+   },
+   "expected": {
+    "lagnaAbsDeg": 167.660641628768,
+    "grahaAbsDeg": [
+     255.50143274797603,
+     187.35657261948106,
+     303.34219121018407,
+     246.49401551313517,
+     1.3617434536948894,
+     216.5112014876067,
+     16.562240518422012,
+     101.24045238213603,
+     281.240452382136
+    ],
+    "tithiNumber": 25,
+    "moonNakshatraIndex": 15
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0039,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "kiritimati-plus14",
+   "category": "UTC+14 date line",
+   "birth": {
+    "date": "2005-5-5",
+    "time": "5:5:0",
+    "lat": 1.8721,
+    "lon": -157.4278,
+    "tzOffsetHours": 14
+   },
+   "expected": {
+    "lagnaAbsDeg": 359.54065011161606,
+    "grahaAbsDeg": [
+     20.31699449883511,
+     334.0643205295802,
+     308.6168025213633,
+     354.7571619077932,
+     166.4679785082297,
+     29.252340673190005,
+     88.13774244322461,
+     357.84619850178854,
+     177.84619850178854
+    ],
+    "tithiNumber": 27,
+    "moonNakshatraIndex": 26
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.002,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "dst-gap-ny-2026",
+   "category": "DST gap wall time (offset as entered)",
+   "birth": {
+    "date": "2026-3-8",
+    "time": "2:30:0",
+    "lat": 40.7128,
+    "lon": -74.006,
+    "tzOffsetHours": -5
+   },
+   "expected": {
+    "lagnaAbsDeg": 248.19480831533258,
+    "grahaAbsDeg": [
+     323.51286695169034,
+     199.7330483651971,
+     310.291078036863,
+     321.78665528679835,
+     80.87558419840508,
+     338.10580218298946,
+     338.3892373929929,
+     314.4348757945507,
+     134.4348757945507
+    ],
+    "tithiNumber": 20,
+    "moonNakshatraIndex": 15
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0018,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "moon-crossing-second",
+   "category": "Moon sign-crossing second",
+   "birth": {
+    "date": "1996-5-29",
+    "time": "16:59:37",
+    "lat": 29.1492,
+    "lon": 75.7217,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 195.6151659517544,
+    "grahaAbsDeg": [
+     44.56627632397677,
+     180.00032149815397,
+     25.994095945716605,
+     25.947707742238535,
+     262.89527876931555,
+     62.78355573571161,
+     341.54577711119657,
+     170.7140636248762,
+     350.7140636248762
+    ],
+    "tithiNumber": 12,
+    "moonNakshatraIndex": 14
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0009,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "eclipse-total-2027-luxor",
+   "category": "total solar eclipse 2027",
+   "birth": {
+    "date": "2027-8-2",
+    "time": "12:0:0",
+    "lat": 25.6872,
+    "lon": 32.6396,
+    "tzOffsetHours": 2
+   },
+   "expected": {
+    "lagnaAbsDeg": 194.45986682758354,
+    "grahaAbsDeg": [
+     105.67312849502254,
+     105.61611368269125,
+     166.45194803620555,
+     95.6947138147708,
+     127.2546216479485,
+     103.03037436664725,
+     3.588049455785698,
+     287.29745949037874,
+     107.29745949037874
+    ],
+    "tithiNumber": 30,
+    "moonNakshatraIndex": 8
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0039,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "london-1850-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "birth": {
+    "date": "1850-4-10",
+    "time": "9:20:0",
+    "lat": 51.5074,
+    "lon": -0.1278,
+    "tzOffsetHours": -0.016666666666666666
+   },
+   "expected": {
+    "lagnaAbsDeg": 78.15106708132708,
+    "grahaAbsDeg": [
+     358.38743922727,
+     332.2831849977886,
+     79.97175556828101,
+     350.24949407786926,
+     142.66536591400853,
+     8.04190053900402,
+     350.28421465362214,
+     119.17136523255714,
+     299.17136523255715
+    ],
+    "tithiNumber": 28,
+    "moonNakshatraIndex": 25
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0033,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "paris-1900-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "birth": {
+    "date": "1900-5-20",
+    "time": "14:10:0",
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "tzOffsetHours": 0.15
+   },
+   "expected": {
+    "lagnaAbsDeg": 157.7997810759308,
+    "grahaAbsDeg": [
+     36.603388338298544,
+     289.94837825778444,
+     9.94063506384421,
+     25.278718401355913,
+     224.4439730984163,
+     79.96451852436687,
+     251.5478563335434,
+     229.29908183280122,
+     49.29908183280122
+    ],
+    "tithiNumber": 22,
+    "moonNakshatraIndex": 22
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0043,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "wellington-1900-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "birth": {
+    "date": "1900-11-11",
+    "time": "11:11:0",
+    "lat": -41.2865,
+    "lon": 174.7762,
+    "tzOffsetHours": 11.65
+   },
+   "expected": {
+    "lagnaAbsDeg": 296.3281148840538,
+    "grahaAbsDeg": [
+     205.6646018387873,
+     78.82988025508838,
+     121.95231134421424,
+     223.73453758644808,
+     232.03973825298604,
+     165.91358826449763,
+     249.57431030390342,
+     220.05744202237227,
+     40.05744202237224
+    ],
+    "tithiNumber": 20,
+    "moonNakshatraIndex": 6
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0039,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "barrow-2018",
+   "category": "high latitude 71N",
+   "birth": {
+    "date": "2018-12-1",
+    "time": "13:0:0",
+    "lat": 71.2906,
+    "lon": -156.7886,
+    "tzOffsetHours": -9
+   },
+   "expected": {
+    "lagnaAbsDeg": null,
+    "grahaAbsDeg": [
+     225.54264801365787,
+     159.99581744823152,
+     315.9499206000732,
+     215.44654197504914,
+     221.09041542155177,
+     185.46214605465184,
+     253.81047188684337,
+     95.04359908528146,
+     275.04359908528147
+    ],
+    "tithiNumber": 25,
+    "moonNakshatraIndex": 12
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "ushuaia-1995",
+   "category": "southern high latitude",
+   "birth": {
+    "date": "1995-6-21",
+    "time": "10:30:0",
+    "lat": -54.8019,
+    "lon": -68.303,
+    "tzOffsetHours": -3
+   },
+   "expected": {
+    "lagnaAbsDeg": 71.50902510245656,
+    "grahaAbsDeg": [
+     65.92795421862733,
+     354.9936948656447,
+     139.47407404560732,
+     46.71745817228198,
+     224.27036472508055,
+     49.46789946017885,
+     330.7742762831958,
+     188.88589509525954,
+     8.88589509525957
+    ],
+    "tithiNumber": 25,
+    "moonNakshatraIndex": 27
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0026,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "reykjavik-2024",
+   "category": "high latitude",
+   "birth": {
+    "date": "2024-2-29",
+    "time": "23:59:0",
+    "lat": 64.1466,
+    "lon": -21.9426,
+    "tzOffsetHours": 0
+   },
+   "expected": {
+    "lagnaAbsDeg": 182.68095490589675,
+    "grahaAbsDeg": [
+     316.7011397228509,
+     196.28070088603414,
+     288.7331114049373,
+     318.1446017647702,
+     17.12604868586563,
+     292.309524573347,
+     315.7273115221125,
+     353.5065666760161,
+     173.50656667601606
+    ],
+    "tithiNumber": 20,
+    "moonNakshatraIndex": 15
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0012,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "jaipur-1750-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "birth": {
+    "date": "1750-8-15",
+    "time": "5:40:0",
+    "lat": 26.9124,
+    "lon": 75.7873,
+    "tzOffsetHours": 5.05
+   },
+   "expected": {
+    "lagnaAbsDeg": 122.78004255392491,
+    "grahaAbsDeg": [
+     121.58956616047546,
+     266.53372523718593,
+     121.91372387975716,
+     114.92252079081601,
+     14.957833801981113,
+     84.94332645484593,
+     215.27011115920772,
+     247.94786378203491,
+     67.94786378203491
+    ],
+    "tithiNumber": 13,
+    "moonNakshatraIndex": 20
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0051,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "beijing-1200-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "birth": {
+    "date": "1200-4-4",
+    "time": "11:0:0",
+    "lat": 39.9042,
+    "lon": 116.4074,
+    "tzOffsetHours": 7.766666666666667
+   },
+   "expected": {
+    "lagnaAbsDeg": 93.64789844936732,
+    "grahaAbsDeg": [
+     1.7311584019427912,
+     133.01397024615602,
+     293.4616984651796,
+     13.61372173184202,
+     222.37102131429492,
+     15.692543323471236,
+     329.87958575318873,
+     100.28456547816613,
+     280.28456547816614
+    ],
+    "tithiNumber": 11,
+    "moonNakshatraIndex": 10
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0045,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "cairo-1885-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "birth": {
+    "date": "1885-10-2",
+    "time": "15:25:0",
+    "lat": 30.0444,
+    "lon": 31.2357,
+    "tzOffsetHours": 2.0833333333333335
+   },
+   "expected": {
+    "lagnaAbsDeg": 299.58902508137794,
+    "grahaAbsDeg": [
+     167.2429846328068,
+     91.48973824984192,
+     107.17228933273957,
+     156.7013264234007,
+     149.1863885195772,
+     205.80313684694107,
+     75.8397556585388,
+     152.43745840200307,
+     332.4374584020031
+    ],
+    "tithiNumber": 24,
+    "moonNakshatraIndex": 7
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0006,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "sydney-1850-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "birth": {
+    "date": "1850-9-9",
+    "time": "20:45:0",
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "tzOffsetHours": 10.083333333333334
+   },
+   "expected": {
+    "lagnaAbsDeg": 2.8947840710078516,
+    "grahaAbsDeg": [
+     144.59643484896552,
+     187.79347290255973,
+     169.29614219537504,
+     170.93931578614473,
+     157.94000427915515,
+     189.31779575555626,
+     358.06457307840253,
+     111.11365035524994,
+     291.11365035524994
+    ],
+    "tithiNumber": 4,
+    "moonNakshatraIndex": 15
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0035,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "newyork-1850-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "birth": {
+    "date": "1850-12-25",
+    "time": "18:5:0",
+    "lat": 40.7128,
+    "lon": -74.006,
+    "tzOffsetHours": -4.933333333333334
+   },
+   "expected": {
+    "lagnaAbsDeg": 91.48444937468017,
+    "grahaAbsDeg": [
+     252.11318260017336,
+     162.96895215466046,
+     244.7521633001832,
+     267.32452880551676,
+     178.47952773174796,
+     237.53949316959654,
+     352.4474790709173,
+     105.41622085035607,
+     285.41622085035607
+    ],
+    "tithiNumber": 23,
+    "moonNakshatraIndex": 13
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0038,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "moscow-1900-lmt",
+   "category": "LMT era (offset = longitude, rounded to the minute)",
+   "birth": {
+    "date": "1900-2-14",
+    "time": "7:35:0",
+    "lat": 55.7558,
+    "lon": 37.6173,
+    "tzOffsetHours": 2.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 303.02000142332867,
+    "grahaAbsDeg": [
+     302.62389039700565,
+     118.63808760844236,
+     295.9399588982162,
+     306.0943918206656,
+     225.81857221067781,
+     338.29531545628663,
+     249.8622870401019,
+     234.35305705303622,
+     54.353057053036196
+    ],
+    "tithiNumber": 15,
+    "moonNakshatraIndex": 9
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0051,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "sunrise-exact-delhi",
+   "category": "exact sunrise birth",
+   "birth": {
+    "date": "1996-5-29",
+    "time": "5:28:33.2",
+    "lat": 28.6139,
+    "lon": 77.209,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 44.10045876581855,
+    "grahaAbsDeg": [
+     44.10614581871772,
+     173.62454235440896,
+     25.64431781630901,
+     25.89572622234975,
+     262.9307559386944,
+     62.9555702904287,
+     341.5085525099145,
+     170.73949476305523,
+     350.73949476305523
+    ],
+    "tithiNumber": 11,
+    "moonNakshatraIndex": 14
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0002,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  },
+  {
+   "name": "sunset-exact-delhi",
+   "category": "exact sunset birth",
+   "birth": {
+    "date": "1996-5-29",
+    "time": "19:8:46.6",
+    "lat": 28.6139,
+    "lon": 77.209,
+    "tzOffsetHours": 5.5
+   },
+   "expected": {
+    "lagnaAbsDeg": 224.64674641361958,
+    "grahaAbsDeg": [
+     44.652265460689534,
+     181.20321632135963,
+     26.05944569506179,
+     25.959337977262233,
+     262.8885805108833,
+     62.75044917701781,
+     341.55270267474094,
+     170.70931053549634,
+     350.70931053549634
+    ],
+    "tithiNumber": 12,
+    "moonNakshatraIndex": 14
+   },
+   "result": "PASS",
+   "maxDiffDeg": 0.0012,
+   "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+  }
+ ]
+}

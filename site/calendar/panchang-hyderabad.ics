@@ -13,24 +13,8 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:panchang-hyderabad-2026-12-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
-DTSTART;VALUE=DATE:20261207
-DTEND;VALUE=DATE:20261208
-SUMMARY:Chaturdashi · Vishakha — Hyderabad Panchang
-DESCRIPTION:Tithi Chaturdashi\, Nakshatra Vishakha pada 3\, Yoga Atiganda\, Karana Vishti. Sunrise 06:37\, sunset 17:37. Full day: https://kundlived.pages.dev/panchanga/hyderabad/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-hyderabad-2026-12-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
-DTSTART;TZID=Asia/Kolkata:20261207T075900
-DTEND;TZID=Asia/Kolkata:20261207T092200
-SUMMARY:Rahu Kaal — Hyderabad
-DESCRIPTION:Rahu Kaal in Hyderabad: 07:59 – 09:22 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Amavasya · Anuradha — Hyderabad Panchang
@@ -38,7 +22,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Anuradha pada 3\, Yoga Sukarma\, Karana C
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261208T145200
 DTEND;TZID=Asia/Kolkata:20261208T161500
 SUMMARY:Rahu Kaal — Hyderabad
@@ -46,7 +30,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 14:52 – 16:15 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-09@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Pratipada · Jyeshtha — Hyderabad Panchang
@@ -54,7 +38,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Jyeshtha pada 2\, Yoga Dhriti\, Karana K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-09@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261209T120800
 DTEND;TZID=Asia/Kolkata:20261209T133000
 SUMMARY:Rahu Kaal — Hyderabad
@@ -62,7 +46,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 12:08 – 13:30 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-10@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Pratipada · Moola — Hyderabad Panchang
@@ -70,7 +54,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Moola pada 2\, Yoga Shula\, Karana Bava.
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-10@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261210T133100
 DTEND;TZID=Asia/Kolkata:20261210T145300
 SUMMARY:Rahu Kaal — Hyderabad
@@ -78,7 +62,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 13:31 – 14:53 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-11@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Dwitiya · Purva Ashadha — Hyderabad Panchang
@@ -86,7 +70,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Purva Ashadha pada 1\, Yoga Ganda\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-11@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261211T104600
 DTEND;TZID=Asia/Kolkata:20261211T120900
 SUMMARY:Rahu Kaal — Hyderabad
@@ -94,7 +78,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 10:46 – 12:09 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-12@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Tritiya · Uttara Ashadha — Hyderabad Panchang
@@ -102,7 +86,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Uttara Ashadha pada 1\, Yoga Vriddhi\, Kar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-12@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261212T092400
 DTEND;TZID=Asia/Kolkata:20261212T104700
 SUMMARY:Rahu Kaal — Hyderabad
@@ -110,7 +94,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 09:24 – 10:47 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-13@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Chaturthi · Shravana — Hyderabad Panchang
@@ -118,7 +102,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Shravana pada 1\, Yoga Dhruva\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-13@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261213T161700
 DTEND;TZID=Asia/Kolkata:20261213T173900
 SUMMARY:Rahu Kaal — Hyderabad
@@ -126,7 +110,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 16:17 – 17:39 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-14@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Panchami · Shravana — Hyderabad Panchang
@@ -134,7 +118,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Shravana pada 4\, Yoga Vyaghata\, Karana 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-14@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261214T080300
 DTEND;TZID=Asia/Kolkata:20261214T092500
 SUMMARY:Rahu Kaal — Hyderabad
@@ -142,7 +126,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 08:03 – 09:25 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-15@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Shashthi · Dhanishta — Hyderabad Panchang
@@ -150,7 +134,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Dhanishta pada 4\, Yoga Harshana\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-15@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261215T145500
 DTEND;TZID=Asia/Kolkata:20261215T161700
 SUMMARY:Rahu Kaal — Hyderabad
@@ -158,7 +142,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 14:55 – 16:17 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-16@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Saptami · Shatabhisha — Hyderabad Panchang
@@ -166,7 +150,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Shatabhisha pada 3\, Yoga Vajra\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-16@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261216T121100
 DTEND;TZID=Asia/Kolkata:20261216T133300
 SUMMARY:Rahu Kaal — Hyderabad
@@ -174,7 +158,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 12:11 – 13:33 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-17@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Ashtami · Purva Bhadrapada — Hyderabad Panchang
@@ -182,7 +166,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Purva Bhadrapada pada 3\, Yoga Siddhi\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-17@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261217T133400
 DTEND;TZID=Asia/Kolkata:20261217T145600
 SUMMARY:Rahu Kaal — Hyderabad
@@ -190,7 +174,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 13:34 – 14:56 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-18@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Navami · Uttara Bhadrapada — Hyderabad Panchang
@@ -198,7 +182,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Uttara Bhadrapada pada 3\, Yoga Vyatipata\,
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-18@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261218T105000
 DTEND;TZID=Asia/Kolkata:20261218T121200
 SUMMARY:Rahu Kaal — Hyderabad
@@ -206,7 +190,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 10:50 – 12:12 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-19@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Dashami · Revati — Hyderabad Panchang
@@ -214,7 +198,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Revati pada 3\, Yoga Variyan\, Karana Tait
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-19@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261219T092800
 DTEND;TZID=Asia/Kolkata:20261219T105000
 SUMMARY:Rahu Kaal — Hyderabad
@@ -222,7 +206,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 09:28 – 10:50 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-20@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Ekadashi · Ashwini — Hyderabad Panchang
@@ -230,7 +214,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Ashwini pada 3\, Yoga Parigha\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-20@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261220T162000
 DTEND;TZID=Asia/Kolkata:20261220T174200
 SUMMARY:Rahu Kaal — Hyderabad
@@ -238,7 +222,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 16:20 – 17:42 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-21@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Dwadashi · Bharani — Hyderabad Panchang
@@ -246,7 +230,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Bharani pada 3\, Yoga Siddha\, Karana Bav
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-21@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261221T080700
 DTEND;TZID=Asia/Kolkata:20261221T092900
 SUMMARY:Rahu Kaal — Hyderabad
@@ -254,7 +238,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 08:07 – 09:29 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-22@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Trayodashi · Krittika — Hyderabad Panchang
@@ -262,7 +246,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Krittika pada 4\, Yoga Sadhya\, Karana 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-22@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261222T145800
 DTEND;TZID=Asia/Kolkata:20261222T162100
 SUMMARY:Rahu Kaal — Hyderabad
@@ -270,7 +254,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 14:58 – 16:21 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Chaturdashi · Rohini — Hyderabad Panchang
@@ -278,7 +262,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261223T121500
 DTEND;TZID=Asia/Kolkata:20261223T133700
 SUMMARY:Rahu Kaal — Hyderabad
@@ -286,7 +270,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 12:15 – 13:37 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Purnima · Ardra — Hyderabad Panchang
@@ -294,7 +278,7 @@ DESCRIPTION:Tithi Purnima\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bava. 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261224T133700
 DTEND;TZID=Asia/Kolkata:20261224T145900
 SUMMARY:Rahu Kaal — Hyderabad
@@ -302,7 +286,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 13:37 – 14:59 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Dwitiya · Punarvasu — Hyderabad Panchang
@@ -310,7 +294,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 1\, Yoga Brahma\, Karana Ta
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261225T105300
 DTEND;TZID=Asia/Kolkata:20261225T121600
 SUMMARY:Rahu Kaal — Hyderabad
@@ -318,7 +302,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 10:53 – 12:16 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Tritiya · Pushya — Hyderabad Panchang
@@ -326,7 +310,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T093200
 DTEND;TZID=Asia/Kolkata:20261226T105400
 SUMMARY:Rahu Kaal — Hyderabad
@@ -334,7 +318,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 09:32 – 10:54 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Chaturthi · Ashlesha — Hyderabad Panchang
@@ -342,7 +326,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 2\, Yoga Vishkambha\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T162300
 DTEND;TZID=Asia/Kolkata:20261227T174600
 SUMMARY:Rahu Kaal — Hyderabad
@@ -350,7 +334,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 16:23 – 17:46 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Panchami · Magha — Hyderabad Panchang
@@ -358,7 +342,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitil
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T081000
 DTEND;TZID=Asia/Kolkata:20261228T093200
 SUMMARY:Rahu Kaal — Hyderabad
@@ -366,7 +350,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 08:10 – 09:32 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Shashthi · Purva Phalguni — Hyderabad Panchang
@@ -374,7 +358,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T150200
 DTEND;TZID=Asia/Kolkata:20261229T162400
 SUMMARY:Rahu Kaal — Hyderabad
@@ -382,7 +366,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 15:02 – 16:24 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Saptami · Uttara Phalguni — Hyderabad Panchang
@@ -390,7 +374,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T121800
 DTEND;TZID=Asia/Kolkata:20261230T134000
 SUMMARY:Rahu Kaal — Hyderabad
@@ -398,7 +382,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 12:18 – 13:40 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Ashtami · Hasta — Hyderabad Panchang
@@ -406,7 +390,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T134100
 DTEND;TZID=Asia/Kolkata:20261231T150300
 SUMMARY:Rahu Kaal — Hyderabad
@@ -414,7 +398,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 13:41 – 15:03 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Navami · Chitra — Hyderabad Panchang
@@ -422,7 +406,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T105700
 DTEND;TZID=Asia/Kolkata:20270101T121900
 SUMMARY:Rahu Kaal — Hyderabad
@@ -430,7 +414,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 10:57 – 12:19 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Dashami · Swati — Hyderabad Panchang
@@ -438,7 +422,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Visht
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T093500
 DTEND;TZID=Asia/Kolkata:20270102T105700
 SUMMARY:Rahu Kaal — Hyderabad
@@ -446,7 +430,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 09:35 – 10:57 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Ekadashi · Vishakha — Hyderabad Panchang
@@ -454,7 +438,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Ba
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T162700
 DTEND;TZID=Asia/Kolkata:20270103T175000
 SUMMARY:Rahu Kaal — Hyderabad
@@ -462,7 +446,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 16:27 – 17:50 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Dwadashi · Anuradha — Hyderabad Panchang
@@ -470,7 +454,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Tai
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T081300
 DTEND;TZID=Asia/Kolkata:20270104T093500
 SUMMARY:Rahu Kaal — Hyderabad
@@ -478,7 +462,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 08:13 – 09:35 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trayodashi · Jyeshtha — Hyderabad Panchang
@@ -486,7 +470,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 1\, Yoga Ganda\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T150600
 DTEND;TZID=Asia/Kolkata:20270105T162800
 SUMMARY:Rahu Kaal — Hyderabad
@@ -494,7 +478,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 15:06 – 16:28 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Chaturdashi · Moola — Hyderabad Panchang
@@ -502,7 +486,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T122100
 DTEND;TZID=Asia/Kolkata:20270106T134400
 SUMMARY:Rahu Kaal — Hyderabad
@@ -510,7 +494,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 12:21 – 13:44 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Amavasya · Purva Ashadha — Hyderabad Panchang
@@ -518,7 +502,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270107T134400
 DTEND;TZID=Asia/Kolkata:20270107T150700
 SUMMARY:Rahu Kaal — Hyderabad
@@ -526,7 +510,7 @@ DESCRIPTION:Rahu Kaal in Hyderabad: 13:44 – 15:07 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hyderabad-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Pratipada · Purva Ashadha — Hyderabad Panchang
@@ -534,10 +518,26 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hyderabad-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270108T105900
 DTEND;TZID=Asia/Kolkata:20270108T122200
 SUMMARY:Rahu Kaal — Hyderabad
 DESCRIPTION:Rahu Kaal in Hyderabad: 10:59 – 12:22 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-hyderabad-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Dwitiya · Uttara Ashadha — Hyderabad Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Karana Balava. Sunrise 06:52\, sunset 17:53. Full day: https://kundlived.pages.dev/panchanga/hyderabad/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-hyderabad-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261210T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T093700
+DTEND;TZID=Asia/Kolkata:20270109T110000
+SUMMARY:Rahu Kaal — Hyderabad
+DESCRIPTION:Rahu Kaal in Hyderabad: 09:37 – 11:00 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
 END:VEVENT
 END:VCALENDAR

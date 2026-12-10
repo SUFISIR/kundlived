@@ -25,7 +25,7 @@ import {
   ayanamsaValues, tithiWindow, saturnRuns, eclipsesOfYears, dayTimings, fmtDeg,
   MUHURTA_CITIES, MUHURTA_PRESETS, computeMuhurta,
 } from "./lib.mjs";
-import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, TITHI_BY_LANG, YOGA_BY_LANG, KARANA_BY_LANG, VARA_BY_LANG, MONTHS_BY_LANG } from "../../site/js/i18n.js";
+import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, SIGNS_MR, PLANETS_MR, NAKSHATRAS_MR, TITHI_BY_LANG, YOGA_BY_LANG, KARANA_BY_LANG, VARA_BY_LANG, MONTHS_BY_LANG } from "../../site/js/i18n.js";
 import { pageShell, GA_SNIPPET, esc, fmtDateLong, isoOf, addDays, SITE, MONTHS_LONG } from "./template.mjs";
 import { transitRowsAt } from "../../site/js/daily.js";
 
@@ -574,6 +574,7 @@ page("rashifal/index.html", {
       alternates: [
         { hreflang: "en", href: `/rashifal/daily/${slug}/` },
         { hreflang: "hi", href: `/hi/rashifal/daily/${slug}/` },
+        { hreflang: "mr", href: `/mr/rashifal/daily/${slug}/` },
         { hreflang: "x-default", href: `/rashifal/daily/${slug}/` },
       ],
       related: [
@@ -621,6 +622,7 @@ page("rashifal/index.html", {
       alternates: [
         { hreflang: "en", href: `/rashifal/daily/${slug}/` },
         { hreflang: "hi", href: `/hi/rashifal/daily/${slug}/` },
+        { hreflang: "mr", href: `/mr/rashifal/daily/${slug}/` },
         { hreflang: "x-default", href: `/rashifal/daily/${slug}/` },
       ],
       related: [
@@ -663,6 +665,7 @@ page("rashifal/index.html", {
     alternates: [
       { hreflang: "en", href: "/rashifal/daily/" },
       { hreflang: "hi", href: "/hi/rashifal/daily/" },
+      { hreflang: "mr", href: "/mr/rashifal/daily/" },
       { hreflang: "x-default", href: "/rashifal/daily/" },
     ],
     body: `
@@ -686,6 +689,7 @@ page("rashifal/index.html", {
     alternates: [
       { hreflang: "en", href: "/rashifal/daily/" },
       { hreflang: "hi", href: "/hi/rashifal/daily/" },
+      { hreflang: "mr", href: "/mr/rashifal/daily/" },
       { hreflang: "x-default", href: "/rashifal/daily/" },
     ],
     body: `
@@ -1211,7 +1215,7 @@ for (const r of CORE_ROUTES) {
 }
 /* Hindi home route */
 seoPage("hi/index.html", {
-  title: "KundliVed — सटीक वैदिक जन्म कुंडली कैलकुलेटर",
+  title: "मुफ़्त कुंडली (जन्म कुंडली) ऑनलाइन — KundliVed",
   description: "KundliVed — हर सेटिंग चार्ट पर छपी हुई मुफ़्त वैदिक जन्म कुंडली: लाहिड़ी अयनांश, Swiss Ephemeris, आपके ब्राउज़र में गणना; जन्म-डेटा कभी संग्रहीत नहीं होता।",
   path: "/hi/", lang: "hi",
   crumbs: [["मुख्य पृष्ठ", "/hi/"]],
@@ -1219,7 +1223,7 @@ seoPage("hi/index.html", {
   jsonld: [{ ...WA_TOOL, name: "KundliVed — वैदिक जन्म कुंडली", url: SITE + "/hi/", inLanguage: "hi" }],
   body: `
     <p class="kicker">KundliVed</p>
-    <h1 lang="hi">आपकी कुंडली, हर संख्या की जाँच के साथ</h1>
+    <h1 lang="hi">मुफ़्त कुंडली (जन्म कुंडली) ऑनलाइन — हर संख्या की जाँच के साथ</h1>
     <p>KundliVed आपके ब्राउज़र में ही Swiss Ephemeris से कुंडली बनाता है — वर्ग चार्ट, दशाएँ,
     षड्बल, मिलान और दैनिक पंचांग सहित। अयनांश और हर परिपाटी चार्ट पर छपी रहती है; जन्म-डेटा
     कभी किसी सर्वर पर नहीं जाता।</p>
@@ -1229,6 +1233,9 @@ seoPage("hi/index.html", {
       <li><a href="/hi/astrocartography">एस्ट्रोकॉर्टोग्राफ़ी — ग्रह रेखा मानचित्र</a></li>
       <li><a href="/hi/method">विधि और 103-कुंडली बेंचमार्क</a></li>
       <li><a href="/hi/hast-rekha">हस्त रेखा — सामुद्रिक मार्गदर्शिका</a></li>
+      <li><a href="/hi/rashifal/daily/">दैनिक राशिफल — सभी १२ चंद्र राशियाँ, तथ्यों सहित</a></li>
+      <li><a href="/guides/kundli-kaise-dekhe">कुंडली कैसे देखें — अपनी कुंडली पढ़ने की सरल विधि</a></li>
+      <li><a href="/mr/rashifal/daily/">दैनिक राशीभविष्य (मराठी) — मराठी पायलट</a></li>
     </ul>
     <p><a class="cta" href="/">कुंडली कैलकुलेटर खोलें</a></p>
     <p class="muted">English: <a href="/">KundliVed home</a>। मराठी और தமிழ் इंटरफ़ेस ऐप के अंदर उपलब्ध हैं।</p>`,
@@ -2199,6 +2206,9 @@ seoPage("hi/index.html", {
         [`Choghadiya today in ${city.name}`, `/choghadiya-today/${city.slug}/`, "All sixteen day and night segments."],
         ["What is Panchang? — the guide", "/guides/what-is-panchang", "Tithi, nakshatra, yoga, karana and vara, one limb at a time."],
         [`${city.name} panchanga — the whole month`, monthHref(city), "Every day of this month for this city, in one table."],
+        ["Festival & Vrat Calendar 2026–2027", "/calendar/", "Every festival and vrat of both years with its deciding rule printed."],
+        ["Free Kundli Calculator", "/", "Your full birth chart — vargas, dashas, Shadbala — computed in your browser."],
+        ["Kundli Matching (Gun Milan)", "/kundli-matching/", "The 36-point Ashtakoota score for two charts, with dosha checks."],
       ],
       body: `
     <p class="kicker">Panchang Today · ${esc(city.state)} · Refreshed daily</p>
@@ -2328,7 +2338,9 @@ seoPage("hi/index.html", {
     description: "Who builds KundliVed and why: a free, open-source Vedic calculator where every setting is printed, nothing is stored, and every number can be audited.",
     path: "/about",
     crumbs: [["Home", "/"], ["About", "/about/"]],
-    jsonld: [{ "@type": "AboutPage", name: "About KundliVed", url: SITE + "/about/", description: "Who builds KundliVed and the principles it runs on." }],
+    jsonld: [{ "@type": "AboutPage", name: "About KundliVed", url: SITE + "/about/", description: "Who builds KundliVed and the principles it runs on." },
+      { "@type": "Person", name: "Rohtash Beniwal", url: SITE + "/about/", sameAs: ["https://github.com/SUFISIR"] },
+      { "@type": "Organization", name: "KundliVed", url: SITE + "/", sameAs: ["https://github.com/SUFISIR/kundlived"] }],
     body: `
     <p class="kicker">About</p>
     <h1>About KundliVed</h1>
@@ -2345,6 +2357,30 @@ seoPage("hi/index.html", {
       <li><strong>Verified in public.</strong> A 103-chart golden benchmark, an independent Skyfield/JPL DE440 oracle ladder, and a public corrections log — see the <a href="/method/">Method page</a> and the <a href="/guides/accuracy">accuracy guide</a>.</li>
       <li><strong>No invented authority.</strong> Traditional readings are labelled as the tradition's; the site makes no predictions about death, health or legal outcomes, and sells nothing — no gemstones, no remedies, no premium tier.</li>
     </ul>
+    <h2>Editorial policy</h2>
+    <p>Pages on KundliVed fall into three labelled kinds, and the label is never
+    blurred: <strong>computed facts</strong> (positions, dates and timings the engine
+    produces, each reproducible from the printed conventions), <strong>traditional
+    interpretations</strong> (what the classical texts and the living tradition say
+    about those facts — always attributed to the tradition, never presented as
+    measured fact), and <strong>methodology</strong> (how the numbers are produced
+    and verified). No page invents a citation, a credential or a statistic; where a
+    claim cannot be traced to a checkable source, it is not published — the muhurta
+    hub's missing griha-pravesh page is the standing example.</p>
+    <h2>Corrections policy</h2>
+    <p>Confirmed errors are fixed in the open and entered in the public
+    <a href="/guides/corrections">corrections log</a> with their before/after
+    values — never silently edited. The benchmark and verification suites run on
+    every change, so a correction that breaks another number fails the build instead
+    of shipping.</p>
+    <h2>People</h2>
+    <p>Author and maintainer: <strong>Rohtash Beniwal</strong> (builder of the site
+    and its engine port; no astrological credential is claimed — the site's
+    authority is its published verification, not a title). Classical-source review:
+    KundliVed has <strong>no outside classical reviewer at this time</strong> and
+    claims none; when a reviewer is engaged, their name and role will be printed
+    here. Sources and references for every convention are printed on the
+    <a href="/method/">Method page</a> and in the guides that use them.</p>
     <p>Questions and error reports are welcome — see the <a href="/contact/">Contact page</a>.
     The fastest way to check any claim on this page is to read the code or run the benchmark:
     both are public.</p>`,
@@ -2817,7 +2853,7 @@ seoPage("hi/index.html", {
     jsonld: [{ ...WA_TOOL, name: "KundliVed — Kundli Without Ads", url: SITE + "/kundli-without-ads/" }, faqLd([
       { q: "Are there really no ads anywhere on KundliVed?", a: "None. No ad-network scripts, no banners, no popups, no sponsored listings, and nothing for sale — no gemstones, no paid reports, no premium tier. The page you calculate on is the whole product." },
       { q: "How does the site run without ads?", a: "It is a static site of plain files with an open-source engine; hosting a static site is cheap, and the project is a work of craft rather than a business. There is no revenue target to feed, so there is nothing to sell your attention to." },
-      { q: "Is anything tracked instead?", a: "Visits are counted with aggregate analytics — Cloudflare's cookieless counts and Google Analytics, which uses cookies (how many, roughly where from — never who, and never anything about your chart). No tracking pixels, no advertising identifiers. Birth details never leave your device at all." },
+      { q: "Is anything tracked instead?", a: "Visits are counted with aggregate analytics — Cloudflare's cookieless counts and Google Analytics, which uses cookies (how many, roughly where from — never who, and never anything about your chart). No tracking pixels, no advertising identifiers. Birth details stay on your device — the one optional exception is the cloud cross-check in Advanced settings (off by default), which sends the date, time and coordinates to the verification API only if you switch it on." },
     ])],
     related: [
       ["Free kundli, no sign-up", "/free-kundli-no-signup/", "No accounts, no email — and nothing stored."],
@@ -3252,6 +3288,840 @@ write("api/v1/index.json", JSON.stringify({
   cities: GEN_CITIES.map((c) => ({ name: c.name, slug: c.slug, state: c.state, lat: c.lat, lon: c.lon })),
 }, null, 1) + "\n");
 
+
+/* ------------------------------------------------------------------ */
+/* 6g. SEO Round 3 (Dec 9, owner-approved "Do all" — sections B–E;    */
+/* A1 custom domain explicitly excluded). Benchmark flagship, the     */
+/* why-does-my-kundli-differ magnet, single-purpose calculators, the  */
+/* 2027 calendar cluster, houses reference, the Marathi rashifal      */
+/* pilot, the Show-Your-Math privacy page and the ayanamsa dataset.   */
+/* Everything computes from the site's own engine and published       */
+/* fixtures; no calculation code changes.                             */
+/* ------------------------------------------------------------------ */
+{
+  const GH3 = "https://github.com/SUFISIR/kundlived";
+  const REPORT3 = GH3 + "/issues/new?title=Wrong%20number%20report";
+  const jdNoon3 = engine.swe.julday(GY, GM, GD, 6.5);
+  const ayaNow = ayanamsaValues(engine, jdNoon3);
+  const ayaVal = (k) => ayaNow.find((a) => a.key === k).value;
+  const degFmt = (abs) => `${SIGNS[Math.floor(abs / 30)]} ${fmtDeg(abs % 30)}`;
+
+  /* ---------- B2: the benchmark as a flagship, inspectable asset --- */
+  const benchRef = JSON.parse(fs.readFileSync(path.join(SITE_DIR, "tests/reference-benchmark.json"), "utf8"));
+  const benchRes = JSON.parse(fs.readFileSync(path.join(SITE_DIR, "data/benchmark-results.json"), "utf8"));
+  const resByName = new Map(benchRes.cases.map((c) => [c.name, c]));
+  const dataset = {
+    name: "KundliVed Engine Benchmark — 103 charts vs PyJHora 5.0.6",
+    version: "1.0.0",
+    published: "2026-12-09",
+    whatThisMeasures: "Agreement between KundliVed's browser engine (Swiss Ephemeris 2.10.03, JPL DE431 basis) and PyJHora 5.0.6 on identical inputs: Lagna + 9 graha longitudes within toleranceDeg, tithi and Moon nakshatra exact. Agreement with a reference implementation is consistency, not proof of absolute astronomical accuracy; the independent Skyfield/JPL DE440 ladder is described on the Ephemeris Validation methodology page.",
+    oracle: benchRes.oracle,
+    toleranceDeg: benchRes.toleranceDeg,
+    settings: { ayanamsa: "Lahiri (Chitrapaksha)", node: "Mean node", houseSystem: "Whole sign", sunrise: "Centre of the Sun's disc, no refraction (PyJHora convention)" },
+    cases: benchRef.cases.map((c) => ({
+      name: c.name, category: c.category,
+      birth: { date: c.dob.join("-"), time: c.tob.join(":"), lat: c.lat, lon: c.lon, tzOffsetHours: c.tz },
+      expected: { lagnaAbsDeg: c.lagnaAbs, grahaAbsDeg: c.grahas, tithiNumber: c.tithi, moonNakshatraIndex: c.moonNak },
+      result: resByName.get(c.name)?.result || "",
+      maxDiffDeg: resByName.get(c.name)?.maxDiffDeg ?? null,
+      source: c.source,
+    })),
+  };
+  write("accuracy-benchmark/kundlived-benchmark-103.json", JSON.stringify(dataset, null, 1) + "\n");
+  const csvEsc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const csvRows = [["name", "category", "birth_date", "birth_time", "lat", "lon", "tz_offset_hours", "expected_lagna_abs_deg", "expected_grahas_abs_deg", "tithi_number", "moon_nakshatra_index", "max_diff_deg", "result", "source"].join(",")];
+  for (const c of benchRef.cases) {
+    const r = resByName.get(c.name) || {};
+    csvRows.push([c.name, c.category, c.dob.join("-"), c.tob.join(":"), c.lat, c.lon, c.tz, c.lagnaAbs, c.grahas.join(";"), c.tithi, c.moonNak, r.maxDiffDeg ?? "", r.result || "", c.source].map(csvEsc).join(","));
+  }
+  write("accuracy-benchmark/kundlived-benchmark-103.csv", csvRows.join("\n") + "\n");
+  const diffs = benchRes.cases.map((c) => c.maxDiffDeg).filter((x) => typeof x === "number").sort((a, b) => a - b);
+  const maxDiff = diffs[diffs.length - 1], medDiff = diffs[Math.floor(diffs.length / 2)];
+  const benchRows = benchRef.cases.map((c) => {
+    const r = resByName.get(c.name) || {};
+    return `<tr><td>${esc(c.name)}</td><td>${esc(c.category)}</td><td>${c.dob.join("-")} ${c.tob.map((n) => String(n).padStart(2, "0")).join(":")}</td><td>${c.lat}, ${c.lon} (UTC${c.tz >= 0 ? "+" : ""}${c.tz})</td><td>${degFmt(c.lagnaAbs)}</td><td>${esc(NAKSHATRAS[c.moonNak])}</td><td>${r.maxDiffDeg ?? "—"}</td><td>${esc(r.result || "")}</td></tr>`;
+  }).join("");
+  seoPage("accuracy-benchmark/index.html", {
+    title: "Accuracy Benchmark — 103 Charts vs PyJHora, Full Dataset | KundliVed",
+    description: "KundliVed's 103-chart engine benchmark as an inspectable research resource: every test case, expected positions, tolerances and results, with a downloadable CSV/JSON dataset.",
+    path: "/accuracy-benchmark",
+    crumbs: [["Home", "/"], ["Accuracy Benchmark", "/accuracy-benchmark"]],
+    jsonld: [
+      { ...WA_TOOL, name: "KundliVed — Accuracy Benchmark", url: SITE + "/accuracy-benchmark" },
+      { "@type": "Dataset", name: dataset.name, description: dataset.whatThisMeasures, url: SITE + "/accuracy-benchmark/", version: dataset.version, license: "https://www.gnu.org/licenses/agpl-3.0.html", distribution: [
+        { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: SITE + "/accuracy-benchmark/kundlived-benchmark-103.json" },
+        { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: SITE + "/accuracy-benchmark/kundlived-benchmark-103.csv" },
+      ] },
+      faqLd([
+        { q: "What does 103/103 actually prove?", a: "That KundliVed's browser engine agrees with PyJHora 5.0.6 — a widely used reference implementation of the same Swiss Ephemeris core — on 103 deliberately hostile inputs, within 0.02° on the Lagna and every graha. It proves the port and the conventions were implemented faithfully. It does not by itself prove absolute astronomical accuracy; that is what the independent Skyfield/JPL DE440 ladder is for, and both are described honestly on the methodology pages." },
+        { q: "Can I re-run the benchmark myself?", a: "Yes. The dataset on this page (JSON and CSV) carries every input and expected value, and the suites that consume it are in the public repository (site/tests/verify-benchmark.mjs and the reference fixtures). The engine itself is open source under AGPL-3.0." },
+        { q: "Why publish the failures' headroom instead of just the pass mark?", a: "Because a pass mark alone is marketing. The per-case maximum differences are printed in the table and in the dataset — the largest is " + maxDiff + "°, the median " + medDiff + "° — so anyone can see how much headroom the tolerance actually has." },
+      ]),
+    ],
+    related: [
+      ["Ephemeris Validation — the independent ladder", "/methodology/ephemeris-validation/", "Skyfield reading JPL DE440 directly: different code, different data."],
+      ["Ayanamsa Comparison — methodology", "/methodology/ayanamsa-comparison/", "What an ayanamsa is, and how the four common ones differ today."],
+      ["Timezone Accuracy — methodology", "/methodology/timezone-accuracy/", "LMT, wartime offsets and the cases tzdb does not model."],
+      ["Method — how KundliVed calculates", "/method/", "The full method page of the calculator."],
+    ],
+    body: `
+    <p class="kicker">Research Asset · Benchmark v${dataset.version}</p>
+    <h1>The 103-chart benchmark, published in full</h1>
+    <p>Most kundli sites ask you to trust their numbers. KundliVed publishes the test set
+    instead: <strong>103 charts</strong> — midnight and sunrise-exact births, eclipse dates,
+    polar latitudes, LMT-era offsets, Calcutta and Bombay Time, the Gregorian cutover day,
+    births from the year 1000 to 2300, plus 40 inputs from PyJHora's own published test
+    corpus — each with its expected Lagna and graha positions from
+    <strong>PyJHora ${esc(benchRes.oracle.replace("PyJHora ", ""))}</strong>, the tolerance
+    (0.02°), and the measured result.</p>
+    <div class="facts">
+      <div class="fact"><div class="k">Cases</div><div class="v">103 / 103 pass</div></div>
+      <div class="fact"><div class="k">Largest difference</div><div class="v">${maxDiff}°</div></div>
+      <div class="fact"><div class="k">Median difference</div><div class="v">${medDiff}°</div></div>
+      <div class="fact"><div class="k">Tolerance</div><div class="v">0.02°</div></div>
+    </div>
+    <h2>What this does and does not prove</h2>
+    <p><strong>It proves consistency:</strong> the browser port of the Swiss Ephemeris and
+    KundliVed's conventions (Lahiri ayanamsa, mean node, whole-sign houses, disc-centre
+    sunrise) reproduce the reference implementation on hostile inputs.
+    <strong>It does not prove</strong> that the underlying astronomy is “true” in any
+    absolute sense, and it says nothing at all about astrological interpretation — no
+    benchmark can. The independent check on the astronomy itself is the
+    <a href="/methodology/ephemeris-validation/">Skyfield + JPL DE440 ladder</a>, which
+    uses different code and different ephemeris data.</p>
+    <h2>Download the dataset</h2>
+    <p><a href="/accuracy-benchmark/kundlived-benchmark-103.json">kundlived-benchmark-103.json</a> ·
+    <a href="/accuracy-benchmark/kundlived-benchmark-103.csv">kundlived-benchmark-103.csv</a>
+    — every input, expected position and result, free to reuse with attribution
+    (AGPL-3.0). Version ${dataset.version}, published 2026-12-09. Changes will be
+    versioned here; the benchmark suites run in CI on every change to the engine.</p>
+    <h2>All 103 cases</h2>
+    <table class="data"><thead><tr><th>Case</th><th>Category</th><th>Birth (local)</th><th>Place</th><th>Expected Lagna</th><th>Moon nakshatra</th><th>Max diff (°)</th><th>Result</th></tr></thead>
+    <tbody>${benchRows}</tbody></table>
+    <p class="muted">Sources are printed per case in the dataset: the KundliVed edge-case
+    set (inputs chosen by KundliVed, expected values computed by PyJHora 5.0.6) and
+    PyJHora's own published test corpus (P.V.R. Narasimha Rao's book examples). Found a
+    case we should add, or a value you believe is off? The
+    <a href="${REPORT3}">report channel</a> is public, and confirmed corrections land in
+    the <a href="/guides/corrections">corrections log</a>.</p>`,
+  });
+
+  /* ---------- B2 support: methodology subpages -------------------- */
+  const methPages = [
+    {
+      slug: "ayanamsa-comparison", title: "Ayanamsa Comparison — Lahiri, KP, Raman, True Chitra | KundliVed Methodology",
+      h1: "Ayanamsa comparison — the four values, printed",
+      desc: "How the Lahiri, KP, Raman and True Chitra ayanamsas differ, what the difference does to a chart, and why KundliVed defaults to Lahiri.",
+      body: `
+      <p>An ayanamsa is the angle subtracted from tropical longitudes to get sidereal
+      (nirayana) ones. Every sidereal number on a kundli — Lagna, grahas, nakshatras,
+      dashas — moves with it, so two sites using different ayanamsas show different
+      degrees for the same birth without either being “wrong”.</p>
+      <h2>The four values today (${fmtDateLong(GEN_DATE)})</h2>
+      <table class="data"><thead><tr><th>Ayanamsa</th><th>Value</th><th>Difference from Lahiri</th></tr></thead><tbody>
+      ${ayaNow.map((a) => `<tr><td>${esc(a.label)}</td><td>${fmtDeg(a.value)}</td><td>${a.key === "lahiri" ? "— (the default)" : fmtDeg(Math.abs(a.value - ayaVal("lahiri"))) + (a.value > ayaVal("lahiri") ? " ahead" : " behind")}</td></tr>`).join("")}
+      </tbody></table>
+      <p>Raman runs about a degree and a half behind Lahiri — enough to move a graha
+      near a sign edge into the neighbouring sign, and to shift a Vimshottari start by
+      well over a year. KP and True Chitra sit within a few arc-minutes of Lahiri, so
+      they change sub-lords and fine divisions more often than signs.</p>
+      <h2>Why Lahiri is the default</h2>
+      <p>Lahiri (Chitrapaksha) is the ayanamsa adopted by the Government of India's
+      Calendar Reform Committee and used by the national panchanga tradition; it is
+      also PyJHora's default, which keeps KundliVed comparable with the reference
+      implementation its benchmark is published against. The calculator lets you
+      switch ayanamsa and prints the value on the Chart Receipt either way — the
+      default is a stated choice, not a hidden one. Try the live
+      <a href="/ayanamsa-comparison/">ayanamsa comparison tool</a> on your own chart,
+      and read <a href="/guides/ayanamsa-why-lahiri">why Lahiri, in the guide</a>.</p>`,
+    },
+    {
+      slug: "timezone-accuracy", title: "Timezone Accuracy — LMT, Wartime IST & the Cases tzdb Misses | KundliVed Methodology",
+      h1: "Timezone accuracy — the quiet source of wrong kundlis",
+      desc: "How KundliVed resolves historical timezones: local mean time before 1906, wartime UTC+6:30, Calcutta and Bombay Time, and why the offset is printed on every chart.",
+      body: `
+      <p>A kundli is only as good as the UTC offset applied to the birth time, and
+      India's offsets have a history: local mean time (LMT) before standard time,
+      separate Bombay, Calcutta and Madras times, a wartime move to UTC+6:30 in
+      1942–45, and Tea Garden Time in Assam's gardens. Apply today's +5:30 to a 1935
+      Calcutta birth and every graha shifts by the better part of a degree.</p>
+      <h2>What KundliVed does</h2>
+      <ul class="tight">
+        <li>Modern and standard-era births resolve through the IANA tz database (the same zone data your phone uses), applied by zone, not by country.</li>
+        <li>Pre-standardisation births use LMT — the offset of the birthplace's own longitude, rounded the way the era's clocks were set — and the benchmark includes LMT cases for eleven cities.</li>
+        <li>Cases tzdb does not model (Calcutta Time in 1935, Bombay Time surviving into the 1950s, wartime +6:30) are carried as explicit fixtures in the <a href="/accuracy-benchmark/">benchmark</a>, so the behaviour is tested, not assumed.</li>
+        <li>Every chart prints the offset actually applied on its Chart Receipt — if the offset is wrong, you can see it and say so.</li>
+      </ul>
+      <p>The deeper story — wartime time, the three presidency times, Tea Garden Time
+      and Goa — is in the guide to <a href="/guides/historical-indian-time">historical
+      Indian time</a>. If you were born before 1970, or your family's records come
+      from that era, check the offset on your receipt before anything else.</p>`,
+    },
+    {
+      slug: "ephemeris-validation", title: "Ephemeris Validation — the Skyfield + JPL DE440 Ladder | KundliVed Methodology",
+      h1: "Ephemeris validation — an independent second opinion",
+      desc: "KundliVed's second verification layer: Skyfield reading JPL DE440 directly, in CI on every push — different code and different data from the Swiss Ephemeris.",
+      body: `
+      <p>The <a href="/accuracy-benchmark/">103-chart benchmark</a> proves KundliVed
+      agrees with PyJHora — but both stand on the Swiss Ephemeris, so a Swiss-side or
+      data bug could in principle pass both. The ladder exists to close that hole.</p>
+      <h2>How the ladder works</h2>
+      <ul class="tight">
+        <li><strong>Different code:</strong> Skyfield, an independent Python astronomy library, computes the same bodies.</li>
+        <li><strong>Different data:</strong> it reads NASA JPL's DE440 ephemeris directly — not the Swiss Ephemeris' DE431 basis.</li>
+        <li><strong>Compared geometrically</strong> in the mean ecliptic of date, the site's own stated convention, on sampled charts in CI on every push. A real disagreement fails the build on purpose; tolerances are never loosened to make it pass.</li>
+      </ul>
+      <p>Measured agreement is at the thousandths-of-a-degree level for modern births
+      (per-body maxima are printed in the <a href="/guides/accuracy">accuracy
+      guide</a>). For early-20th-century births a real ephemeris-generation
+      difference appears — DE440 and DE431 genuinely diverge slightly there — and the
+      guide states it rather than hiding it. That is the point of the ladder: two
+      independent stacks, and the differences published either way.</p>`,
+    },
+  ];
+  for (const mp of methPages) {
+    seoPage(`methodology/${mp.slug}/index.html`, {
+      title: mp.title, description: mp.desc, path: `/methodology/${mp.slug}`,
+      crumbs: [["Home", "/"], ["Methodology", "/method/"], [mp.h1.split(" — ")[0], `/methodology/${mp.slug}`]],
+      jsonld: [{ "@type": "Article", headline: mp.h1, url: SITE + `/methodology/${mp.slug}` }],
+      related: [
+        ["Accuracy Benchmark — the 103 charts in full", "/accuracy-benchmark/", "Every case, expected value and result, downloadable."],
+        ["Method — how KundliVed calculates", "/method/", "Conventions, engine and the Chart Receipt."],
+        ["Why does my kundli differ between sites?", "/why-kundli-differs/", "The conventions that move your degrees, with a difference-checker tool."],
+      ],
+      body: `<p class="kicker">Methodology</p><h1>${esc(mp.h1)}</h1>${mp.body}`,
+    });
+  }
+
+  /* ---------- B3: why does my kundli differ? ----------------------- */
+  seoPage("why-kundli-differs/index.html", {
+    title: "Why Does My Kundli Differ Between Sites? — Every Cause, With a Checker | KundliVed",
+    description: "The same birth, different degrees on different sites: ayanamsa, mean vs true nodes, house systems, timezones, DST and rounding — each cause sized, plus a tool that sizes your difference.",
+    path: "/why-kundli-differs",
+    crumbs: [["Home", "/"], ["Why Kundli Differs", "/why-kundli-differs"]],
+    jsonld: [{ "@type": "Article", headline: "Why does my kundli differ between sites?", url: SITE + "/why-kundli-differs" }, faqLd([
+      { q: "Two sites show different degrees for my birth. Which one is wrong?", a: "Usually neither. Kundli degrees are computed under stated conventions — ayanamsa, node type, house system, timezone handling — and sites choose different ones, often without printing them. A difference is a “wrong” number only when two sites claim the same conventions and still disagree beyond rounding. That is exactly the case KundliVed's published benchmark tests against PyJHora." },
+      { q: "What is the single most common cause?", a: "The ayanamsa. Lahiri, Raman, KP and True Chitra differ by up to about a degree and a half today; every sidereal longitude shifts by that amount, so a graha near a sign or nakshatra edge lands on the other side of it. Check the ayanamsa each site used before comparing anything else." },
+      { q: "Why is only my Rahu/Ketu different?", a: "The node convention. Mean Rahu and true Rahu can differ by about 1.5°, and only the nodes move — every other graha stays identical. KundliVed defaults to the mean node (the PyJHora convention) and prints the choice on the chart." },
+      { q: "Can a few minutes of birth time really change the chart?", a: "Yes for the Lagna, which moves about a degree every four minutes, and for anything near an edge. The Moon moves about half a degree an hour, so a rounded birth time can also flip a nakshatra pada. KundliVed's Sandhi and birth-time sensitivity tools exist for exactly this case." },
+    ])],
+    related: [
+      ["Ayanamsa Comparison — methodology", "/methodology/ayanamsa-comparison/", "The four values today, and what each does to a chart."],
+      ["Timezone Accuracy — methodology", "/methodology/timezone-accuracy/", "LMT, wartime offsets, and the cases tzdb misses."],
+      ["Accuracy Benchmark — 103 charts in full", "/accuracy-benchmark/", "What “agreeing under the same conventions” looks like, measured."],
+      ["Why numbers differ — the short guide", "/guides/why-numbers-differ", "The four commonest conventions, in brief."],
+    ],
+    body: `
+    <p class="kicker">The Difference Guide · With a Checker Tool</p>
+    <h1>Why does my kundli differ between sites?</h1>
+    <p>You entered the same date, time and place into two kundli sites and got
+    different degrees — sometimes a different Lagna or Moon sign altogether. The
+    instinct is to ask which site is broken. Almost always, the honest answer is:
+    <strong>neither — they are using different conventions, and at least one of them
+    didn't tell you.</strong> A kundli is not a single number; it is a number plus the
+    choices made while computing it. This page sizes every common cause, and the
+    checker below sizes yours.</p>
+    <h2>Size your difference</h2>
+    <div class="card">
+      <label>Point <select id="dBody"><option>Lagna</option><option>Moon</option><option>Sun</option><option>Rahu</option><option>Ketu</option><option>Another graha</option></select></label>
+      <label>KundliVed: sign <select id="dSignA">${SIGNS.map((s) => `<option>${s}</option>`).join("")}</select></label>
+      <label>degree <input type="number" id="dDegA" min="0" max="29" step="0.01" placeholder="14.50"></label>
+      <label>Other site: sign <select id="dSignB">${SIGNS.map((s) => `<option>${s}</option>`).join("")}</select></label>
+      <label>degree <input type="number" id="dDegB" min="0" max="29" step="0.01" placeholder="14.62"></label>
+      <p><button type="button" class="cta" id="dGo" style="border:0;cursor:pointer">Size the difference</button></p>
+      <div id="dOut" aria-live="polite"></div>
+      <p class="muted">A diagnostic aid, not a verdict: it matches the size of your
+      difference against the known sizes of the causes below. The cause itself is
+      confirmed by comparing the two sites' printed settings.</p>
+    </div>
+    <script>
+      (function () {
+        var SIGNS = ${JSON.stringify(SIGNS)};
+        function absOf(signEl, degEl) {
+          var d = parseFloat(document.getElementById(degEl).value);
+          if (isNaN(d)) return null;
+          return SIGNS.indexOf(document.getElementById(signEl).value) * 30 + d;
+        }
+        document.getElementById("dGo").addEventListener("click", function () {
+          var out = document.getElementById("dOut");
+          var a = absOf("dSignA", "dDegA"), b = absOf("dSignB", "dDegB");
+          if (a === null || b === null) { out.textContent = "Enter both degrees first."; return; }
+          var diff = Math.abs(((a - b + 540) % 360) - 180);
+          var arcmin = Math.round(diff * 60);
+          var body = document.getElementById("dBody").value;
+          var cause;
+          if (diff === 0) cause = "The two values are identical — any visible difference is in the sign or nakshatra label, which means a boundary case: check which side of the edge each site places it on.";
+          else if (arcmin <= 3) cause = "Rounding and display precision. Sites print degrees to different precision, and a value like 14°59.6′ rounds differently in different formats. This size of difference changes nothing.";
+          else if (arcmin <= 15) cause = "A close ayanamsa variant (the KP / True Chitra class sits within a few arc-minutes of Lahiri), or a different ephemeris basis. Check each site's stated ayanamsa first.";
+          else if (arcmin <= 100 && (body === "Rahu" || body === "Ketu")) cause = "The node convention: mean vs true Rahu–Ketu differ by up to about 1.5°, and only the nodes move. If only your Rahu/Ketu differ, this is almost certainly it.";
+          else if (arcmin <= 100) cause = "A substantially different ayanamsa (the Raman class runs about 1.4° behind Lahiri today), or — for the Lagna — a birth-time or timezone difference of a few minutes. Compare the ayanamsa each site prints.";
+          else cause = "Too large for a convention difference on the same inputs. Recheck the inputs themselves: birth date, time (AM/PM and rounding), birthplace coordinates, and the historical timezone offset — especially for births before 1970.";
+          out.innerHTML = "<p><strong>Difference: " + diff.toFixed(2) + "° (" + arcmin + "′).</strong> " + cause + "</p>";
+        });
+      })();
+    </script>
+    <h2>The causes, sized</h2>
+    <table class="data"><thead><tr><th>Cause</th><th>Typical size</th><th>What moves</th></tr></thead><tbody>
+      <tr><td>Ayanamsa choice (Lahiri / KP / Raman / True Chitra)</td><td>0.1° – 1.5°</td><td>Every sidereal longitude, equally</td></tr>
+      <tr><td>Mean vs true node</td><td>up to ~1.5°</td><td>Rahu and Ketu only</td></tr>
+      <tr><td>House system (whole-sign vs Placidus / KP)</td><td>house cusps differ; graha signs usually don't</td><td>Bhava cusps and house placements</td></tr>
+      <tr><td>Birthplace precision (city centre vs exact locality)</td><td>arc-minutes on the Lagna</td><td>Mainly the Lagna</td></tr>
+      <tr><td>Historical timezone / LMT handling</td><td>minutes to over a degree on the Lagna</td><td>Everything time-derived; worst before 1970</td></tr>
+      <tr><td>DST handling (births outside India)</td><td>1 hour of time = ~15° of Lagna</td><td>Everything, catastrophically, when wrong</td></tr>
+      <tr><td>Birth-time rounding (“about 5 pm”)</td><td>~1° of Lagna per 4 minutes</td><td>Lagna first, then Moon pada near edges</td></tr>
+      <tr><td>Sunrise convention (disc-centre vs upper limb)</td><td>a few minutes of clock time</td><td>Tithi/vara at dawn, daily timings — not graha degrees</td></tr>
+      <tr><td>Dasha settings (solar vs true tropical year, start rules)</td><td>days to months on boundaries</td><td>Vimshottari period dates, not positions</td></tr>
+    </tbody></table>
+    <h2>How to compare fairly</h2>
+    <p>Set both sites to the same ayanamsa, the same node type and the same birth
+    inputs, then compare. What remains should be rounding — and if it isn't, one of
+    the two has a real defect, and the one that publishes its benchmark is the one
+    you can check. KundliVed prints every setting on the chart itself (the Chart
+    Receipt), offers a “Compare With Another Software” view in the calculator, and
+    publishes its <a href="/accuracy-benchmark/">103-chart benchmark</a> so the
+    comparison never has to rest on anyone's say-so. We never call a competitor
+    “wrong” for a different convention — only different, and we invite corrections
+    the same way: the <a href="${REPORT3}">report channel</a> is public.</p>
+    <h2>Questions people ask</h2>
+    <h3>Two sites show different degrees for my birth. Which one is wrong?</h3><p>Usually neither — they are using different conventions, often unprinted ones. A difference is a defect only when the same conventions still disagree beyond rounding.</p>
+    <h3>What is the single most common cause?</h3><p>The ayanamsa — up to about a degree and a half between the common systems today.</p>
+    <h3>Why is only my Rahu/Ketu different?</h3><p>The node convention: mean vs true nodes differ by up to ~1.5°, and nothing else moves.</p>
+    <h3>Can a few minutes of birth time really change the chart?</h3><p>Yes — the Lagna moves about a degree every four minutes. See the <a href="/sandhi-calculator/">Sandhi calculator</a> and the <a href="/guides/birth-time-uncertainty">birth-time uncertainty guide</a>.</p>`,
+  });
+
+  /* ---------- B4: single-purpose calculators ----------------------- */
+  const cityJson = JSON.stringify(CITY40.map((c) => ({ n: c.name, l: c.lat, o: c.lon })));
+  const cityOptionsCalc = CITY40.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("");
+  const calcForm = (p, label) => `
+    <div class="card">
+      <label>Date of birth <input type="date" id="${p}Dob"></label>
+      <label>Time of birth <input type="time" id="${p}Tob" value="12:00"></label>
+      <label>Birthplace (40 cities; for any other place use the <a href="/">full kundli</a>, which accepts coordinates worldwide) <select id="${p}City">${cityOptionsCalc}</select></label>
+      <p><button type="button" class="cta" id="${p}Go" style="border:0;cursor:pointer">${label}</button></p>
+      <div id="${p}Out" aria-live="polite"></div>
+      <p class="muted">Runs in your browser with the same engine as the full kundli — Lahiri ayanamsa, mean node, whole-sign houses. Nothing is uploaded.</p>
+    </div>`;
+  const calcScript = (mode) => `
+    <script type="module">
+      const CITIES = ${cityJson};
+      const MODE = "${mode}";
+      let engineP = null;
+      async function chart(p) {
+        const dv = document.getElementById(p + "Dob").value, tv = document.getElementById(p + "Tob").value || "12:00";
+        if (!dv) return null;
+        if (!engineP) { const k = await import("/js/kundli.js"); engineP = k.createKundliEngine(); }
+        const engine = await engineP;
+        const [y, m, d] = dv.split("-").map(Number), [hh, mm] = tv.split(":").map(Number);
+        const c = CITIES[Number(document.getElementById(p + "City").value || 0)];
+        return { engine, chart: engine.computeChart({ year: y, month: m, day: d, hour: hh, minute: mm, second: 0, lat: c.l, lon: c.o, tzOffsetMinutes: 330 }) };
+      }
+      const fmt = (x) => (Math.round(x * 100) / 100).toFixed(2);
+      document.getElementById("cGo").addEventListener("click", async () => {
+        const out = document.getElementById("cOut");
+        out.textContent = "Calculating on your device…";
+        try {
+          const r = await chart("c");
+          if (!r) { out.textContent = "Please pick a date of birth first."; return; }
+          const ch = r.chart, moon = ch.grahas[1];
+          if (MODE === "lagna") {
+            out.innerHTML = "<p><strong>Lagna (ascendant):</strong> " + ch.lagna.signName + " " + fmt(ch.lagna.degree) + "° — nakshatra " + ch.lagna.nakshatra.name + ", pada " + ch.lagna.nakshatra.pada + ". Its Navamsa (D9) sign is " + ch.lagna.d9SignName + ".</p>";
+          } else if (MODE === "moonsign") {
+            out.innerHTML = "<p><strong>Janma rashi (Moon sign):</strong> " + moon.signName + " — the Moon at " + fmt(moon.degree) + "° in " + moon.nakshatra.name + " nakshatra, pada " + moon.nakshatra.pada + ". Daily, weekly and monthly rashifal are read from this sign.</p>";
+          } else if (MODE === "nakshatra") {
+            out.innerHTML = "<p><strong>Janma nakshatra:</strong> " + moon.nakshatra.name + ", pada " + moon.nakshatra.pada + " — Moon at " + fmt(moon.degree) + "° of " + moon.signName + ". The nakshatra lord is " + moon.nakshatra.lord + ", so your Vimshottari sequence opens with the " + moon.nakshatra.lord + " mahadasha.</p>";
+          } else if (MODE === "dasha") {
+            out.innerHTML = "<p>Balance of " + ch.vimshottari.startLord + " mahadasha at birth: " + fmt(ch.vimshottari.balanceYears) + " years.</p><table class='data'><thead><tr><th>Mahadasha</th><th>From</th><th>To</th></tr></thead><tbody>" +
+              ch.vimshottari.mahadashas.map(function (md) { return "<tr><td>" + md.lord + (md.isCurrent ? " (current)" : "") + "</td><td>" + md.startDate + "</td><td>" + md.endDate + "</td></tr>"; }).join("") + "</tbody></table>";
+          } else if (MODE === "navamsa") {
+            const rows = ["<tr><td>Lagna</td><td>" + ch.lagna.signName + "</td><td>" + ch.lagna.d9SignName + "</td></tr>"].concat(ch.grahas.map(function (g) { return "<tr><td>" + g.name + "</td><td>" + g.signName + "</td><td>" + g.d9SignName + "</td></tr>"; })).join("");
+            out.innerHTML = "<table class='data'><thead><tr><th>Point</th><th>D1 sign</th><th>D9 (Navamsa) sign</th></tr></thead><tbody>" + rows + "</tbody></table>";
+          } else if (MODE === "shadbala" || MODE === "ashtakavarga") {
+            const adv = (await import("/js/advanced.js")).computeAdvanced(r.engine, ch);
+            if (MODE === "shadbala") {
+              const names = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"];
+              out.innerHTML = "<table class='data'><thead><tr><th>Graha</th><th>Shadbala (rupas)</th><th>Classical minimum</th><th>Ratio</th></tr></thead><tbody>" +
+                names.map(function (n, i) { return "<tr><td>" + n + "</td><td>" + fmt(adv.shadbala.rupas[i]) + "</td><td>" + adv.shadbala.minimums[i] + "</td><td>" + fmt(adv.shadbala.ratios[i]) + "</td></tr>"; }).join("") + "</tbody></table>";
+            } else {
+              const names = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Lagna"];
+              const signs = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
+              out.innerHTML = "<table class='data'><thead><tr><th>From</th>" + signs.map(function (s) { return "<th>" + s.slice(0, 3) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+                adv.ashtakavarga.bav.map(function (row, i) { return "<tr><td>" + names[i] + "</td>" + row.map(function (v) { return "<td>" + v + "</td>"; }).join("") + "</tr>"; }).join("") +
+                "<tr><td><strong>SAV</strong></td>" + adv.ashtakavarga.sav.map(function (v) { return "<td><strong>" + v + "</strong></td>"; }).join("") + "</tr></tbody></table><p>Sarvashtakavarga total: " + adv.ashtakavarga.savTotal + " (classical total 337).</p>";
+            }
+          }
+        } catch (e) { out.textContent = "The calculator could not load — check the connection and try again."; }
+      });
+    </script>`;
+  const CALCS = [
+    { slug: "vimshottari-dasha-calculator", mode: "dasha", title: "Vimshottari Dasha Calculator — Mahadasha Dates | KundliVed", h1: "Vimshottari dasha calculator", btn: "Calculate my dasha periods",
+      desc: "Free Vimshottari dasha calculator: your mahadasha sequence with start and end dates and the balance at birth, computed on your device from your Moon's nakshatra.",
+      what: "Vimshottari is the 120-year dasha system of Parashari astrology: the Moon's nakshatra at birth sets the opening mahadasha and its balance, and the nine graha periods follow in the fixed Vimshottari order (Ketu 7, Venus 20, Sun 6, Moon 10, Mars 7, Rahu 18, Jupiter 16, Saturn 19, Mercury 17 years). KundliVed computes period boundaries by the true-tropical-year method mirrored from PyJHora — the same boundaries the full chart prints.",
+      limits: "Boundaries move with the birth time: an uncertain time, or a Moon within a fraction of a degree of a nakshatra edge, shifts the balance. Antardasha and pratyantardasha detail for every period is in the full kundli.",
+      faq: [["How is the first dasha balance found?", "From the Moon's fraction through its birth nakshatra: that fraction of the nakshatra lord's period has already elapsed at birth, and the remainder is the balance."], ["Why do dasha dates differ between sites?", "Sites differ in the year-length convention (savana, sidereal and true-tropical years all circulate) and in ayanamsa. KundliVed states its method — true tropical year, Lahiri — on the chart. See the difference guide."]] },
+    { slug: "navamsa-chart-calculator", mode: "navamsa", title: "Navamsa (D9) Chart Calculator | KundliVed", h1: "Navamsa (D9) chart calculator", btn: "Calculate my Navamsa signs",
+      desc: "Free Navamsa calculator: the D9 sign of your Lagna and every graha, from the classical Parashari navamsa rule, computed on your device.",
+      what: "The Navamsa divides each sign into nine parts of 3°20′ and maps each part to a sign: from the sign itself for movable signs, from the 9th for fixed signs, from the 5th for dual signs. D9 is the varga read for marriage, the inner strength of grahas, and whether a graha is Vargottama (the same sign in D1 and D9). This tool prints the D9 sign of the Lagna and all nine grahas.",
+      limits: "Navamsa positions are nine times as sensitive to birth time as D1 signs: a few minutes can move a point near a 3°20′ boundary into the next navamsa. Treat edge cases with the full chart's sensitivity view.",
+      faq: [["What is Vargottama?", "A graha (or the Lagna) occupying the same sign in D1 and D9. The full chart's varga matrix marks every Vargottama point."], ["Is D9 a separate chart I need different birth details for?", "No — it is derived from the same birth moment by division, which is why its accuracy is bounded by the birth time's accuracy."]] },
+    { slug: "shadbala-calculator", mode: "shadbala", title: "Shadbala Calculator — Graha Strength in Rupas | KundliVed", h1: "Shadbala calculator", btn: "Calculate Shadbala",
+      desc: "Free Shadbala calculator: the six-fold strength of the seven grahas in rupas, against the classical minimums, computed on your device by the PyJHora-mirrored engine.",
+      what: "Shadbala is the classical six-fold strength measure — Sthana (positional), Dig (directional), Kala (temporal), Cheshta (motional), Naisargika (natural) and Drik (aspectual) bala — summed in virupas and expressed in rupas (60 virupas = 1 rupa). Each graha has a classical minimum (Sun 5, Moon 6, Mars 5, Mercury 7, Jupiter 6.5, Venus 5.5, Saturn 5 rupas); the ratio against the minimum is the quickest honest read of the table.",
+      limits: "Shadbala needs an accurate birth time and place — Kala bala turns on sunrise, sunset and the weekday. It is a strength measure inside the tradition, not a measurement of anything outside it; KundliVed presents it as the tradition defines it.",
+      faq: [["What does a ratio below 1.00 mean?", "That graha falls short of its classical minimum strength in this chart — a statement inside the Shadbala system, printed with its components in the full chart so you can see which of the six balas is short."], ["Why does my Shadbala differ from another site's?", "Implementations differ in edge rules (combustion handling, Cheshta bala for the Sun and Moon, war/peace states). KundliVed mirrors PyJHora's and says so; the components are printed in the full chart."]] },
+    { slug: "ashtakavarga-calculator", mode: "ashtakavarga", title: "Ashtakavarga Calculator — BAV & SAV Bindus | KundliVed", h1: "Ashtakavarga calculator", btn: "Calculate Ashtakavarga",
+      desc: "Free Ashtakavarga calculator: Bhinnashtakavarga bindus for the seven grahas and Lagna, and the Sarvashtakavarga row with its classical total of 337.",
+      what: "Ashtakavarga scores every sign 0–8 bindus from each of eight reference points (the seven grahas and the Lagna), by classical benefic-place tables. The eight Bhinnashtakavarga (BAV) rows sum to the Sarvashtakavarga (SAV), whose twelve signs always total 337 — a built-in checksum this page's table honours, and a quick way to catch a defective implementation anywhere.",
+      limits: "The bindu tables are convention-stable, but the reductions (trikona and ekadhipatya shodhana) used for refined work are a second layer; the full chart carries the prastara detail and Sodhya Pindas as well.",
+      faq: [["Why must the SAV total be 337?", "The benefic-place tables assign fixed bindu counts per reference point (48+49+39+54+56+52+39 across the grahas, with the Lagna's row completing the scheme); summed over twelve signs the total is a constant of the system, 337. A table that doesn't total 337 is wrong somewhere."], ["What are bindus used for?", "Inside the tradition: transit assessment (a graha transiting high-bindu signs is read as better supported) and sign-strength comparisons. The full chart prints the SAV on the chart itself."]] },
+    { slug: "nakshatra-calculator", mode: "nakshatra", title: "Nakshatra Calculator — Janma Nakshatra & Pada | KundliVed", h1: "Nakshatra calculator", btn: "Find my nakshatra",
+      desc: "Free nakshatra calculator: your janma nakshatra, pada and nakshatra lord from your birth date, time and place — computed on your device.",
+      what: "Your janma nakshatra is the 13°20′ star-segment the Moon occupied at your birth; its quarter (pada, 3°20′) and its Vimshottari lord follow from the same position. This calculator takes the full birth details — date, time and place — because the Moon moves a nakshatra in about a day, and a pada in about six hours. (Birth date alone, at noon in Delhi, is what the simpler nakshatra finder uses.)",
+      limits: "If your Moon sits within a few arc-minutes of a nakshatra or pada edge, the recorded birth time decides the answer; the full kundli flags that case instead of hiding it.",
+      faq: [["Nakshatra by date only — is that enough?", "For most births, yes to the nakshatra, often no to the pada: the Moon crosses a pada in roughly six hours. This page uses your time and place; the date-only finder states its noon-Delhi assumption on the page."], ["What does the nakshatra lord do?", "It opens your Vimshottari dasha sequence — the dasha calculator shows the full period table."]] },
+    { slug: "moon-sign-calculator", mode: "moonsign", title: "Moon Sign Calculator — Janma Rashi | KundliVed", h1: "Moon sign (janma rashi) calculator", btn: "Find my Moon sign",
+      desc: "Free Moon sign calculator: your janma rashi — the sidereal sign the Moon occupied at your birth — from your date, time and place of birth.",
+      what: "In Vedic astrology your “sign” for rashifal and matching is the Moon sign (janma rashi / Chandra rashi), not the Sun sign of Western astrology. It is the sidereal (Lahiri) sign containing the Moon at your birth moment. This page computes it from full birth details; rashifal, Sade Sati and Gun Milan are all read from it.",
+      limits: "The Moon changes sign about every 2¼ days, so a birth near a sign change — or a rounded birth time — can put the Moon on either side of the edge. The full kundli shows the boundary distance and both frames in that case.",
+      faq: [["Is my Moon sign the same as my rashi?", "Yes — janma rashi and Moon sign are the same thing: the Moon's sidereal sign at birth."], ["Why is my Vedic Moon sign different from a Western site's?", "Western sites print the tropical Moon sign; the sidereal sign sits about 24° earlier (the Lahiri ayanamsa), which is often the previous sign."]] },
+    { slug: "lagna-calculator", mode: "lagna", title: "Lagna Calculator — Ascendant by Birth Date, Time & Place | KundliVed", h1: "Lagna (ascendant) calculator", btn: "Find my Lagna",
+      desc: "Free Lagna calculator: your sidereal ascendant sign, degree, nakshatra and D9 sign, from your birth date, time and place — on your device.",
+      what: "The Lagna is the sidereal sign rising on the eastern horizon at your birth moment; it anchors the houses of the whole chart. It is the most time-sensitive point in the kundli — about a degree every four minutes — which is why this calculator insists on time and place, and why KundliVed prints the applied timezone offset on every full chart's receipt.",
+      limits: "A birth time rounded to the nearest half hour can move the Lagna by several degrees, and across a sign edge near boundaries. If your result sits within a degree of an edge, read the birth-time uncertainty guide before trusting either frame.",
+      faq: [["What if I don't know my birth time?", "Then no Lagna calculator can honestly answer — the Moon sign (which needs only the date, roughly) is the fallback the tradition itself uses. The guide to kundli without an exact birth time explains the options."], ["Why do two Lagna calculators disagree by a degree?", "Usually the ayanamsa or the timezone handling; for old births, historical offsets. Both are printed on KundliVed's Chart Receipt."]] },
+  ];
+  for (const c of CALCS) {
+    seoPage(`${c.slug}/index.html`, {
+      title: c.title, description: c.desc, path: `/${c.slug}`,
+      crumbs: [["Home", "/"], ["Calculators", "/free-kundli"], [c.h1, `/${c.slug}`]],
+      jsonld: [{ ...WA_TOOL, name: `KundliVed — ${c.h1}`, url: SITE + `/${c.slug}` }, faqLd(c.faq.map(([q, a]) => ({ q, a })))],
+      related: [
+        ["Free Kundli — the full chart", "/free-kundli/", "Every calculator on one page, with vargas, dashas, strengths and the Chart Receipt."],
+        ["Why does my kundli differ between sites?", "/why-kundli-differs/", "The conventions that move these numbers, sized."],
+        ["Accuracy Benchmark", "/accuracy-benchmark/", "The engine behind these tools, verified in public."],
+      ],
+      body: `
+      <p class="kicker">Free Calculator · Runs On Your Device</p>
+      <h1>${esc(c.h1)}</h1>
+      <p>${esc(c.what)}</p>
+      ${calcForm("c", c.btn)}
+      <h2>Example</h2>
+      <p>Enter 1 January 2000, 12:00, Delhi in the form above: the tool computes that
+      chart on your device and fills in the result here — the same values the
+      <a href="/">full kundli</a> prints for that birth, because both run the one
+      engine.</p>
+      <h2>Limitations, stated</h2>
+      <p>${esc(c.limits)}</p>
+      <h2>Questions people ask</h2>
+      ${c.faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}
+      ${calcScript(c.mode)}`,
+    });
+  }
+  /* Gun Milan: the one B4 tool that needs two charts. It calls the
+     site's own gunMilan() (js/matching.js) on the two Moons. */
+  seoPage("gun-milan-calculator/index.html", {
+    title: "Gun Milan Calculator — Ashtakoota Score out of 36 | KundliVed",
+    description: "Free Gun Milan calculator: the Ashtakoota score out of 36 for two births, koota by koota, computed on your device by KundliVed's own matching engine.",
+    path: "/gun-milan-calculator",
+    crumbs: [["Home", "/"], ["Calculators", "/free-kundli"], ["Gun Milan Calculator", "/gun-milan-calculator"]],
+    jsonld: [{ ...WA_TOOL, name: "KundliVed — Gun Milan Calculator", url: SITE + "/gun-milan-calculator" }, faqLd([
+      { q: "What is a good Gun Milan score?", a: "The tradition reads 18 of 36 as the usual acceptability line, with the koota pattern mattering alongside the total — Nadi and Bhakoota carry the largest weights (8 and 7) and their dosha flags are printed separately in the full matching report." },
+      { q: "Does this page store the two birth details?", a: "No. Both charts are computed in your browser and nothing is uploaded; the same is true of the full matching tool." },
+    ])],
+    related: [
+      ["Kundli Matching — the full report", "/kundli-matching/", "Dosha checks, cancellations and the deep comparison beyond the score."],
+      ["Dosha Checker — Manglik & Kaal Sarp", "/dosha-checker/", "The dosha rules the matching report applies, explained."],
+      ["What is Gun Milan? — the guide", "/guides/what-is-gun-milan", "The eight kootas and where the 36 points come from."],
+    ],
+    body: `
+    <p class="kicker">Free Calculator · Runs On Your Device</p>
+    <h1>Gun Milan calculator — Ashtakoota score</h1>
+    <p>Gun Milan scores two Moon positions across the eight Ashtakoota factors —
+    Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoota and Nadi — for a total
+    of 36 points. This page runs KundliVed's own matching function (the same code
+    as the <a href="/kundli-matching/">full matching report</a>, North Indian mode)
+    on the two birth Moons, in your browser.</p>
+    <div class="card">
+      <h3>Partner A</h3>
+      <label>Date of birth <input type="date" id="aDob"></label>
+      <label>Time <input type="time" id="aTob" value="12:00"></label>
+      <label>Birthplace <select id="aCity">${cityOptionsCalc}</select></label>
+      <h3>Partner B</h3>
+      <label>Date of birth <input type="date" id="bDob"></label>
+      <label>Time <input type="time" id="bTob" value="12:00"></label>
+      <label>Birthplace <select id="bCity">${cityOptionsCalc}</select></label>
+      <p><button type="button" class="cta" id="gGo" style="border:0;cursor:pointer">Calculate the score</button></p>
+      <div id="gOut" aria-live="polite"></div>
+      <p class="muted">Birthplaces: the 40-city list (IST). For any other place, run
+      the full matching tool, which accepts coordinates worldwide.</p>
+    </div>
+    <script type="module">
+      const CITIES = ${cityJson};
+      async function moonLon(p) {
+        const dv = document.getElementById(p + "Dob").value, tv = document.getElementById(p + "Tob").value || "12:00";
+        if (!dv) return null;
+        const k = await import("/js/kundli.js");
+        const engine = await k.createKundliEngine();
+        const [y, m, d] = dv.split("-").map(Number), [hh, mm] = tv.split(":").map(Number);
+        const c = CITIES[Number(document.getElementById(p + "City").value || 0)];
+        const ch = engine.computeChart({ year: y, month: m, day: d, hour: hh, minute: mm, second: 0, lat: c.l, lon: c.o, tzOffsetMinutes: 330 });
+        return ch.grahas[1].abs;
+      }
+      document.getElementById("gGo").addEventListener("click", async () => {
+        const out = document.getElementById("gOut");
+        out.textContent = "Calculating on your device…";
+        try {
+          const a = await moonLon("a"), b = await moonLon("b");
+          if (a === null || b === null) { out.textContent = "Enter both dates of birth first."; return; }
+          const gm = (await import("/js/matching.js")).gunMilan(a, b);
+          out.innerHTML = "<table class='data'><thead><tr><th>Koota</th><th>Score</th><th>Note</th></tr></thead><tbody>" +
+            gm.scores.map(function (s) { return "<tr><td>" + s.name + "</td><td>" + s.score + " / " + s.max + "</td><td>" + s.note + "</td></tr>"; }).join("") +
+            "</tbody></table><p><strong>Total: " + gm.total + " / 36.</strong> Dosha flags and cancellations are assessed in the <a href='/kundli-matching/'>full matching report</a>.</p>";
+        } catch (e) { out.textContent = "The calculator could not load — check the connection and try again."; }
+      });
+    </script>
+    <h2>Limitations, stated</h2>
+    <p>The score is one layer of the tradition's matching method. Manglik and other
+    dosha checks, their cancellations, and the dasha comparison sit outside the 36
+    points and are covered in the full report; a score alone is not a verdict on a
+    marriage, and KundliVed does not present it as one.</p>
+    <h2>Questions people ask</h2>
+    <h3>What is a good Gun Milan score?</h3><p>The tradition reads 18 of 36 as the usual acceptability line, with the koota pattern mattering alongside the total.</p>
+    <h3>Does this page store the two birth details?</h3><p>No — both charts are computed in your browser; nothing is uploaded.</p>`,
+  });
+
+  /* ---------- B5: the 2027 calendar cluster ------------------------ */
+  {
+    const ek27 = festByYear[2027].filter((e) => e.name.includes("Ekadashi"));
+    const pu27 = festByYear[2027].filter((e) => e.kind === "vrat" && e.name.endsWith("Purnima"));
+    const am27 = festByYear[2027].filter((e) => e.name.includes("Amavasya"));
+    const ecl27 = eclipsesOfYears(engine, [2027]);
+    const dateList = (arr) => arr.map((e) => fmtDateLong(e.dateISO)).join(" · ");
+    seoPage("panchang-2027/index.html", {
+      title: "Panchang 2027 — Ekadashi, Purnima, Amavasya, Grahan & Muhurat Dates | KundliVed",
+      description: "The 2027 panchang hub: every Ekadashi, Purnima and Amavasya date of 2027, the year's eclipses, and the vivah muhurat windows — all computed, with rules printed.",
+      path: "/panchang-2027",
+      crumbs: [["Home", "/"], ["Panchang 2027", "/panchang-2027"]],
+      jsonld: [{ "@type": "WebPage", name: "KundliVed — Panchang 2027", url: SITE + "/panchang-2027" }],
+      related: [
+        ["Festival & Vrat Calendar 2027", "/calendar/2027/", "The complete year with every date's deciding rule."],
+        ["Vivah Muhurat 2027", "/vivah-muhurat-2027/", "Marriage muhurta windows for Delhi, from the declared scanner rule-set."],
+        ["Grahan 2026–2027", "/grahan/", "Every eclipse of both years with its computed facts."],
+        ["Panchang 2026–2027 hub", "/panchang-2026-2027/", "Both years' most-looked-up dates in one place."],
+      ],
+      body: `
+      <p class="kicker">Year Hub · Panchang 2027</p>
+      <h1>Panchang 2027 — the year's dates, computed</h1>
+      <p>Every date below is computed by KundliVed's own engine for Delhi (the site's
+      canonical festival location), under the conventions printed on the site —
+      Amanta lunar months, disc-centre sunrise. Each observance's deciding rule is
+      printed beside its date in the <a href="/calendar/2027/">full 2027 calendar</a>.</p>
+      <h2>Ekadashi 2027 (${ek27.length})</h2><p>${dateList(ek27)}</p>
+      <p><a href="/calendar/2027/ekadashi">Ekadashi dates 2027 with their rules</a></p>
+      <h2>Purnima 2027 (${pu27.length})</h2><p>${dateList(pu27)}</p>
+      <p><a href="/calendar/2027/purnima">Purnima dates 2027 with their rules</a></p>
+      <h2>Amavasya 2027 (${am27.length})</h2><p>${dateList(am27)}</p>
+      <p><a href="/calendar/2027/amavasya">Amavasya dates 2027 with their rules</a></p>
+      <h2>Eclipses (Grahan) 2027</h2>
+      <table class="data"><thead><tr><th>Date</th><th>Eclipse</th><th>Type</th></tr></thead><tbody>
+      ${ecl27.map((e) => `<tr><td><a href="/grahan/${e.dateISO}-${e.kind === "Solar" ? "surya" : "chandra"}-grahan.html">${fmtDateLong(e.dateISO)}</a></td><td>${e.kind} eclipse</td><td>${esc(e.type)}</td></tr>`).join("")}
+      </tbody></table>
+      <h2>Vivah (marriage) muhurat 2027</h2>
+      <p>The <a href="/vivah-muhurat-2027/">Vivah Muhurat 2027 page</a> lists the
+      days of 2027 that pass the chart-independent filters of KundliVed's declared
+      marriage rule-set for Delhi — filter windows, never “best days”, with the
+      personal filters (Tara Bala, Chandra Bala) applied only in the app with your
+      own chart.</p>
+      <h2>Griha pravesh (house warming) muhurat 2027</h2>
+      <p>Stated plainly: KundliVed's muhurta scanner has <strong>no declared
+      rule-set for griha pravesh</strong>, so this site publishes no griha pravesh
+      windows for 2027 — it does not publish dates it cannot trace to a declared,
+      checkable rule. Families choosing a date traditionally weigh the day's tithi,
+      nakshatra and weekday from the year's tables above with their own priest or
+      panchanga; if a verified rule-set is added to the scanner, the finder page
+      will follow.</p>`,
+    });
+    /* Vivah 2027: a full-year scan for Delhi with the scanner itself. */
+    const scan27 = computeMuhurta(engine, "marriage", DELHI, "2027-01-01", 364);
+    const pass27 = scan27.days.filter((r) => r.pass);
+    const byMonth = new Map();
+    for (const r of pass27) {
+      const mk = r.dateISO.slice(0, 7);
+      if (!byMonth.has(mk)) byMonth.set(mk, []);
+      byMonth.get(mk).push(r);
+    }
+    const monthSections = [...byMonth.entries()].map(([mk, days]) => {
+      const [yy, mm] = mk.split("-").map(Number);
+      return `<h2>${MONTHS_LONG[mm - 1]} ${yy} — ${days.length} day(s)</h2><p>${days.map((r) => fmtDateLong(r.dateISO)).join(" · ")}</p>`;
+    }).join("");
+    seoPage("vivah-muhurat-2027/index.html", {
+      title: "Vivah Muhurat 2027 — Marriage Muhurta Windows (Delhi) | KundliVed",
+      description: "Vivah muhurat 2027 for Delhi: the days passing the chart-independent filters of KundliVed's declared marriage rule-set. Filter windows — never best-day verdicts.",
+      path: "/vivah-muhurat-2027",
+      crumbs: [["Home", "/"], ["Panchang 2027", "/panchang-2027"], ["Vivah Muhurat 2027", "/vivah-muhurat-2027"]],
+      jsonld: [{ ...WA_TOOL, name: "KundliVed — Vivah Muhurat 2027", url: SITE + "/vivah-muhurat-2027" }, faqLd([
+        { q: "Are these the best marriage dates of 2027?", a: "No. They are filter windows: the days that pass the chart-independent parts of KundliVed's declared marriage rule-set for Delhi. No day is ranked, and the personal filters (Tara Bala and Chandra Bala, from the couple's birth Moons) are applied only in the in-app scan." },
+        { q: "Why only Delhi?", a: "Muhurta windows are fractions of the local daylight, so they are city-specific. The in-app scanner runs the same rule-set for any place; this page publishes the canonical Delhi scan for 2027." },
+      ])],
+      related: [
+        ["Panchang 2027 hub", "/panchang-2027/", "Ekadashi, Purnima, Amavasya and eclipse dates for the year."],
+        ["Marriage muhurta — next 90 days, five cities", "/muhurta/marriage/", "The rolling scanner page with full windows and times."],
+        ["Kundli Matching (Gun Milan)", "/kundli-matching/", "The couple's charts compared — score, doshas and cancellations."],
+      ],
+      body: `
+      <p class="kicker">Muhurta · Vivah · 2027 · Delhi</p>
+      <h1>Vivah muhurat 2027 — filter windows for Delhi</h1>
+      <p>These are <strong>filter windows only</strong>. No day here is ranked or
+      called “best”: the scanner filters 2027's days by its declared marriage
+      rule-set, and the personal filters — Tara Bala and Chandra Bala, computed from
+      the couple's birth Moons — are <strong>not applied</strong> on a public page.
+      A day listed here can still fail your personal scan; run the same scan in the
+      app with both charts to apply every filter.</p>
+      <p>${pass27.length} of 364 days pass the chart-independent filters for Delhi
+      in 2027:</p>
+      ${monthSections}
+      <h2>Questions people ask</h2>
+      <h3>Are these the best marriage dates of 2027?</h3><p>No — filter windows from a declared rule-set, with the personal filters reserved for the in-app scan.</p>
+      <h3>Why only Delhi?</h3><p>Windows are fractions of local daylight; the app runs the same scan for any city.</p>
+      <p><a class="cta" href="/?muhurta=marriage#daily">Run this scan with both charts</a></p>`,
+    });
+  }
+
+  /* ---------- C2: ayanamsa by year + data pages -------------------- */
+  {
+    const rows = [];
+    for (let y = 1900; y <= 2100; y++) {
+      const jd = engine.swe.julday(y, 1, 1, 12);
+      const v = ayanamsaValues(engine, jd).find((a) => a.key === "lahiri").value;
+      rows.push({ y, v });
+    }
+    write("data/ayanamsa-by-year.csv", "year,lahiri_ayanamsa_deg,on\n" + rows.map((r) => `${r.y},${r.v.toFixed(6)},${r.y}-01-01T12:00Z`).join("\n") + "\n");
+    const decadeRows = rows.filter((r) => r.y % 10 === 0).map((r) => `<tr><td>${r.y}</td><td>${fmtDeg(r.v)}</td><td>${r.v.toFixed(4)}°</td></tr>`).join("");
+    seoPage("ayanamsa-by-year/index.html", {
+      title: "Lahiri Ayanamsa by Year — 1900 to 2100, With CSV | KundliVed",
+      description: "The Lahiri ayanamsa on 1 January of every year from 1900 to 2100, computed from the Swiss Ephemeris — table by decade and a full downloadable CSV.",
+      path: "/ayanamsa-by-year",
+      crumbs: [["Home", "/"], ["Ayanamsa by Year", "/ayanamsa-by-year"]],
+      jsonld: [{ "@type": "Dataset", name: "Lahiri Ayanamsa by Year (1900–2100)", description: "Lahiri (Chitrapaksha) ayanamsa in degrees at 12:00 UTC on 1 January of each year, 1900–2100, computed with the Swiss Ephemeris.", url: SITE + "/ayanamsa-by-year/", distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: SITE + "/data/ayanamsa-by-year.csv" }] }],
+      related: [
+        ["Ayanamsa Comparison — methodology", "/methodology/ayanamsa-comparison/", "Lahiri vs KP vs Raman vs True Chitra, today."],
+        ["Ayanamsa Comparison tool", "/ayanamsa-comparison/", "The four ayanamsas on your own chart."],
+        ["Accuracy Benchmark", "/accuracy-benchmark/", "The engine's published verification."],
+      ],
+      body: `
+      <p class="kicker">Data Page · Ayanamsa</p>
+      <h1>Lahiri ayanamsa by year — 1900 to 2100</h1>
+      <p>The ayanamsa grows by roughly 50.3 arc-seconds a year — about a degree every
+      71½ years — which is why a chart's ayanamsa must be computed for its own birth
+      moment, not copied from a table for another year. This page publishes the
+      Lahiri value at 12:00 UTC on 1 January of every year from 1900 to 2100,
+      computed with the Swiss Ephemeris: the decade rows below, and the full series
+      as a <a href="/data/ayanamsa-by-year.csv">downloadable CSV</a>.</p>
+      <table class="data"><thead><tr><th>Year (1 Jan)</th><th>Lahiri ayanamsa</th><th>Decimal</th></tr></thead><tbody>${decadeRows}</tbody></table>
+      <p>For a birth inside a year, interpolate: the value moves about 0.014° per
+      month. The calculator never interpolates — it computes the ayanamsa for the
+      exact birth moment and prints it on the Chart Receipt.</p>`,
+    });
+  }
+
+  /* ---------- C4: Show Your Math — the zero-knowledge proof page --- */
+  seoPage("show-your-math/index.html", {
+    title: "Show Your Math — How KundliVed Keeps Birth Data On Your Device | KundliVed",
+    description: "The zero-knowledge architecture of KundliVed: Swiss Ephemeris compiled to WebAssembly, computed in your browser — and a two-minute network-inspector test to prove it yourself.",
+    path: "/show-your-math",
+    crumbs: [["Home", "/"], ["Show Your Math", "/show-your-math"]],
+    jsonld: [{ "@type": "Article", headline: "Show Your Math — KundliVed's on-device architecture", url: SITE + "/show-your-math" }],
+    related: [
+      ["Privacy — the full policy", "/privacy/", "What is collected (aggregate analytics), and what never is."],
+      ["Is my birth data safe on kundli sites? — the guide", "/guides/birth-data-privacy", "What most sites actually do with birth details, and India's DPDP Act."],
+      ["Free Kundli, No Sign-Up", "/free-kundli-no-signup/", "The no-account promise, in full."],
+    ],
+    body: `
+    <p class="kicker">Privacy Architecture · Verifiable</p>
+    <h1>Show your math — birth data that never has to leave</h1>
+    <p>Most kundli sites compute on a server: your birth date, time and place are
+    uploaded, calculated remotely, and — per many sites' own privacy policies —
+    stored. KundliVed inverts the architecture. The Swiss Ephemeris is compiled to
+    <strong>WebAssembly</strong> and runs <strong>in your browser</strong>: the
+    numbers are produced on your device, saved profiles live in your browser's own
+    storage, and the page works fully offline after the first visit. There is no
+    KundliVed server holding birth data, because the design never sends it to one.</p>
+    <h2>The one exception, stated plainly</h2>
+    <p>Advanced settings offer an <strong>optional cloud cross-check</strong> (off
+    by default): a second, server-side computation of the same chart, so a broken
+    engine build on your device would be caught. Only if you switch it on are the
+    birth date, time and coordinates sent to the verification API for that one
+    check — and the API stores nothing. The toggle is the whole point: the claim on
+    this page is checkable, and the exception is visible rather than buried.</p>
+    <h2>Prove it in two minutes</h2>
+    <ul class="tight">
+      <li>Open KundliVed, then your browser's developer tools and its <strong>Network</strong> tab (desktop Chrome/Edge/Firefox: F12 → Network).</li>
+      <li>Generate a kundli with the cross-check left off. Watch the network list: code and ephemeris files load once, and <strong>no request carries your birth date, time or place anywhere</strong>.</li>
+      <li>Switch the cross-check on and regenerate: exactly one request to the verification API appears, carrying the date, time and coordinates — the visible exception.</li>
+      <li>Disconnect from the internet and reload: the calculator still works in full.</li>
+      <li>Read the code: the whole site is open source (AGPL-3.0) in <a href="${GH3}">the KundliVed repository</a>.</li>
+    </ul>
+    <h2>What the site itself measures</h2>
+    <p>Visits are counted with aggregate analytics — Cloudflare's cookieless counts
+    and Google Analytics (which uses cookies): how many visits, roughly from
+    where, never who, and never anything about any chart. No ads, no tracking
+    pixels, no advertising identifiers. The <a href="/privacy/">privacy page</a>
+    carries the full wording.</p>`,
+  });
+
+  /* ---------- C1: the twelve houses — evergreen reference ---------- */
+  {
+    const HOUSES = [
+      [1, "Lagna (Tanu)", "The body, appearance, temperament and the chart's overall direction.", "Mars (as Lagna lord varies by sign)"],
+      [2, "Dhana", "Wealth, family, speech, food and early education.", "Jupiter"],
+      [3, "Sahaja", "Siblings, courage, short journeys, skills and effort.", "Mars"],
+      [4, "Sukha", "Mother, home, property, vehicles and inner peace.", "Moon"],
+      [5, "Putra", "Children, intelligence, learning, speculation and past merit (purva punya).", "Jupiter"],
+      [6, "Shatru", "Enemies, debts, disease, litigation and daily work.", "Saturn / Mars"],
+      [7, "Kalatra", "Spouse, partnership, marriage and dealings with others.", "Venus"],
+      [8, "Ayur", "Longevity, sudden events, inheritance, the occult and joint resources.", "Saturn"],
+      [9, "Bhagya", "Fortune, father, dharma, higher learning and long journeys.", "Jupiter"],
+      [10, "Karma", "Career, public standing, authority and one's work in the world.", "Mercury / Saturn"],
+      [11, "Labha", "Gains, income, elder siblings, networks and fulfilled desires.", "Jupiter"],
+      [12, "Vyaya", "Loss, expenditure, foreign lands, isolation and liberation (moksha).", "Saturn / Ketu"],
+    ];
+    seoPage("houses/index.html", {
+      title: "The 12 Houses (Bhavas) of a Kundli — Reference | KundliVed",
+      description: "The twelve bhavas of the Vedic birth chart: what each house signifies, its traditional karaka, and how KundliVed counts houses (whole-sign, from the Lagna).",
+      path: "/houses",
+      crumbs: [["Home", "/"], ["Houses", "/houses"]],
+      jsonld: [{ "@type": "Article", headline: "The 12 Houses (Bhavas)", url: SITE + "/houses/" }],
+      body: `
+      <p class="kicker">Reference · Bhavas</p>
+      <h1>The 12 houses of a kundli</h1>
+      <p>KundliVed counts houses the Parashari whole-sign way: the Lagna's sign is
+      the 1st house, the next sign the 2nd, and so on — the method printed on every
+      chart's receipt. The significations below are the classical ones (BPHS); each
+      house's page adds its traditional karaka and the reading cautions that belong
+      with it.</p>
+      <ul class="tight">${HOUSES.map(([n, name, sig]) => `<li><a href="/houses/${n}-house/">${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"} house — ${esc(name)}</a>: ${esc(sig)}</li>`).join("")}</ul>`,
+    });
+    for (const [n, name, sig, karaka] of HOUSES) {
+      const ord = n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : `${n}th`;
+      seoPage(`houses/${n}-house/index.html`, {
+        title: `The ${ord} House (${name}) in Vedic Astrology | KundliVed`,
+        description: `The ${ord} house (${name} bhava): its classical significations, its karaka, and how it is counted and read in a KundliVed chart.`,
+        path: `/houses/${n}-house`,
+        crumbs: [["Home", "/"], ["Houses", "/houses"], [`${ord} House`, `/houses/${n}-house`]],
+        jsonld: [{ "@type": "Article", headline: `The ${ord} House (${name})`, url: SITE + `/houses/${n}-house/` }],
+        related: [
+          ["All 12 houses", "/houses/", "The complete bhava reference."],
+          ["Lagna Calculator", "/lagna-calculator/", "Houses are counted from the Lagna — find yours."],
+          ["How to read your chart — the guide", "/guides/how-to-read-your-chart", "The five-step reading the reference supports."],
+        ],
+        body: `
+        <p class="kicker">Reference · Bhava ${n}</p>
+        <h1>The ${ord} house — ${esc(name)}</h1>
+        <p><strong>Significations (classical):</strong> ${esc(sig)}</p>
+        <p><strong>Karaka:</strong> ${esc(karaka)} — the graha the tradition assigns
+        as the house's significator, read alongside the house lord.</p>
+        <p><strong>How KundliVed counts it:</strong> whole-sign houses from the
+        Lagna. The ${ord} house is the sign ${n - 1 === 0 ? "of the Lagna itself" : `${n - 1} sign(s) ahead of the Lagna`};
+        its lord is the ruler of that sign, and both are printed in the chart's
+        house table. (Bhava-chalit cusps are computed separately in the full chart
+        for readers who use them — the two systems are never mixed silently.)</p>
+        <p><strong>Reading caution:</strong> a house is read from its lord, its
+        occupants and its karaka together; a single placement is not a verdict, and
+        KundliVed's readings label traditional interpretations as the tradition's,
+        not as measured fact.</p>`,
+      });
+    }
+  }
+
+  /* ---------- C3: Marathi rashifal pilot ---------------------------- */
+  {
+    const anchor = { y: GY, m: GM, d: GD };
+    const resMr = computeDailyRashifal(engine, anchor, "en");
+    const delhiMr = computeDayFull(engine, DELHI, GY, GM, GD);
+    const wdMr = new Date(Date.UTC(GY, GM - 1, GD)).getUTCDay();
+    const dateMr = `${VARA_BY_LANG.mr[wdMr]}, ${GD} ${MONTHS_BY_LANG.mr[GM - 1]} ${GY}`;
+    const tithiMr = `${delhiMr.tithiNo <= 15 ? "शुक्ल पक्ष" : "कृष्ण पक्ष"} ${TITHI_BY_LANG.mr ? TITHI_BY_LANG.mr[delhiMr.tithiNo - 1] : delhiMr.tithi}`;
+    const FAQ_MR = [
+      { q: "दैनिक राशीभविष्य कशावर आधारित असते?", a: "चंद्र राशीवर. दिवसाचे वाचन चंद्रानुसार चालते — आजची त्याची राशी व नक्षत्र, आणि दिवसात राशीबदल होत असल्यास त्याची अचूक वेळ — तसेच शनि, गुरू, राहू व केतू यांच्या मंद गोचरांसह, तुमच्या चंद्र राशीपासून मोजलेले. प्रत्येक स्थिती स्विस एफेमेरिसने (निरयन, लाहिरी अयनांश) गणना करून तथ्य-तक्त्यात छापलेली आहे." },
+      { q: "हे पान कधी अद्ययावत होते?", a: "दररोज. हा URL नेहमी आजच्या गोचरांसह दिसतो — पान जागीच पुन्हा गणना होते, त्यामुळे दिनांकित संग्रह प्रती बनत नाहीत." },
+      { q: "आजचे शुभ व वर्जित वेळाखंड कोणते?", a: `पंचांगाचे वेळाखंड या पानावर दिल्लीसाठी छापलेले आहेत: राहू काळ (आज ${delhiMr.rahuKaal}) हा नवीन सुरुवातीसाठी परंपरेने वर्जित मानला जाणारा खंड आहे, आणि अभिजित मध्यान्ह मुहूर्त (${delhiMr.abhijitMuhurta || "आज परिभाषित नाही"}) हा शुभ मानला जाणारा खंड आहे.` },
+    ];
+    for (let s = 0; s < 12; s++) {
+      const row = resMr.rows[s];
+      const slug = slugify(row.sign);
+      const f = row.facts;
+      const signMr = SIGNS_MR[s];
+      const moonMr = SIGNS_MR[SIGNS.indexOf(f.moon.signName)];
+      const nakMr = NAKSHATRAS_MR[NAKSHATRAS.indexOf(f.moon.nakshatra)] || f.moon.nakshatra;
+      const slowRows = f.slow.map((x) => `<tr><td>${esc(PLANETS_MR[x.planet] || x.planet)}</td><td>${esc(SIGNS_MR[x.sign])}</td><td>${x.house}</td></tr>`).join("");
+      seoPage(`mr/rashifal/daily/${slug}/index.html`, {
+        title: `${signMr} दैनिक राशीभविष्य — ${dateMr}`,
+        description: `${signMr} दैनिक राशीभविष्य, ${dateMr}: चंद्र ${moonMr} राशीत (${nakMr}), शनि, गुरू, राहू, केतूचे भाव तुमच्या चंद्र राशीपासून — तथ्यांसह.`,
+        path: `/mr/rashifal/daily/${slug}`,
+        lang: "mr",
+        crumbs: [["मुख्य पृष्ठ", "/"], ["राशीभविष्य", "/rashifal/"], ["दैनिक", "/mr/rashifal/daily/"], [signMr, `/mr/rashifal/daily/${slug}`]],
+        jsonld: [faqLd(FAQ_MR)],
+        alternates: [
+          { hreflang: "en", href: `/rashifal/daily/${slug}/` },
+          { hreflang: "hi", href: `/hi/rashifal/daily/${slug}/` },
+          { hreflang: "mr", href: `/mr/rashifal/daily/${slug}/` },
+          { hreflang: "x-default", href: `/rashifal/daily/${slug}/` },
+        ],
+        related: [
+          [`${row.sign} daily rashifal (English)`, `/rashifal/daily/${slug}/`, "The same transits, in English."],
+          [`${row.sign} दैनिक राशिफल (हिन्दी)`, `/hi/rashifal/daily/${slug}/`, "तीच गोचरं, हिन्दीत."],
+          ["Daily Panchanga & Muhurta", "/panchang/", "Today's tithi, nakshatra and Rahu Kaal for your city."],
+        ],
+        body: `
+      <p class="kicker">दैनिक राशीभविष्य · चंद्र राशी</p>
+      <h1>${esc(signMr)} — दैनिक राशीभविष्य, ${dateMr}</h1>
+      <p>आज चंद्र <strong>${esc(moonMr)}</strong> राशीत आहे, ${esc(nakMr)} नक्षत्रात, पाद ${f.moon.pada}${f.moon.ingress ? `, आणि ${f.moon.ingress.time} IST वाजता <strong>${esc(SIGNS_MR[f.moon.ingress.toSign])}</strong> राशीत प्रवेश करतो` : ""}।
+      तुमच्या चंद्र राशीपासून (${esc(signMr)}) चंद्र आज ${f.moon.house} व्या भावात आहे${f.moon.ingress ? `, प्रवेशानंतर ${f.moon.ingress.house} व्या भावात` : ""}।
+      खालील तक्त्यातील प्रत्येक स्थिती आज 00:00 IST वाजता गणना केलेली आहे (निरयन, लाहिरी अयनांश) — हे पान केवळ शब्द नाही, तथ्ये छापते.</p>
+      <h2>आजच्या वाचनामागील गोचर तथ्ये</h2>
+      <table class="data"><thead><tr><th>ग्रह</th><th>आजची स्थिती</th><th>${esc(signMr)} पासून भाव</th></tr></thead>
+      <tbody>
+      <tr><td>चंद्र</td><td>${esc(moonMr)} — ${esc(nakMr)}, पाद ${f.moon.pada}${f.moon.ingress ? ` → ${f.moon.ingress.time} IST वाजता ${esc(SIGNS_MR[f.moon.ingress.toSign])} मध्ये प्रवेश` : ""}</td><td>${f.moon.house}${f.moon.ingress ? ` → ${f.moon.ingress.house}` : ""}</td></tr>
+      ${slowRows}
+      </tbody></table>
+      ${f.ingresses.length ? `<p>आजच: ${f.ingresses.map((g) => `${esc(PLANETS_MR[g.planet] || g.planet)} ${g.time} IST वाजता ${esc(SIGNS_MR[g.toSign])} राशीत प्रवेश करतो`).join("; ")}.</p>` : ""}
+      <h2>आजचे पंचांग तथ्य (दिल्ली, IST)</h2>
+      <div class="facts">
+        <div class="fact"><div class="k">तिथी</div><div class="v">${tithiMr}</div></div>
+        <div class="fact"><div class="k">नक्षत्र</div><div class="v">${esc(NAKSHATRAS_MR[NAKSHATRAS.indexOf(delhiMr.nakshatra.name)] || delhiMr.nakshatra.name)} · पाद ${delhiMr.nakshatra.pada}</div></div>
+        <div class="fact"><div class="k">सूर्योदय · सूर्यास्त</div><div class="v">${delhiMr.sunrise} · ${delhiMr.sunset}</div></div>
+        <div class="fact"><div class="k">राहू काळ</div><div class="v">${delhiMr.rahuKaal}</div></div>
+        <div class="fact"><div class="k">अभिजित मुहूर्त</div><div class="v">${delhiMr.abhijitMuhurta || "—"}</div></div>
+      </div>
+      <h2>सर्व १२ चंद्र राशी — आज</h2>
+      <ul class="tight">${resMr.rows.map((r2, i2) => `<li><a href="/mr/rashifal/daily/${slugify(r2.sign)}.html">${esc(SIGNS_MR[i2])} दैनिक राशीभविष्य</a></li>`).join("")}</ul>
+      <h2>लोक विचारतात</h2>
+      ${FAQ_MR.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join("")}
+      <p><a class="cta" href="/">तुमची कुंडली, दशा आणि गोचर — मोफत</a></p>`,
+      });
+    }
+    seoPage("mr/rashifal/daily/index.html", {
+      title: `दैनिक राशीभविष्य — सर्व १२ चंद्र राशी, ${dateMr}`,
+      description: `दैनिक राशीभविष्य, ${dateMr}: चंद्र ${esc(SIGNS_MR[SIGNS.indexOf(resMr.moon.signName)])} राशीत (${esc(NAKSHATRAS_MR[NAKSHATRAS.indexOf(resMr.moon.nakshatra)] || resMr.moon.nakshatra)}) — सर्व १२ चंद्र राशींसाठी आजची गोचर तथ्ये, दररोज अद्ययावत.`,
+      path: "/mr/rashifal/daily/",
+      lang: "mr",
+      crumbs: [["मुख्य पृष्ठ", "/"], ["राशीभविष्य", "/rashifal/"], ["दैनिक", "/mr/rashifal/daily/"]],
+      alternates: [
+        { hreflang: "en", href: "/rashifal/daily/" },
+        { hreflang: "hi", href: "/hi/rashifal/daily/" },
+        { hreflang: "mr", href: "/mr/rashifal/daily/" },
+        { hreflang: "x-default", href: "/rashifal/daily/" },
+      ],
+      body: `
+    <p class="kicker">दैनिक राशीभविष्य · चंद्र राशी</p>
+    <h1>दैनिक राशीभविष्य — ${dateMr}</h1>
+    <p>चंद्र आज <strong>${esc(SIGNS_MR[SIGNS.indexOf(resMr.moon.signName)])}</strong> राशीत आहे, ${esc(NAKSHATRAS_MR[NAKSHATRAS.indexOf(resMr.moon.nakshatra)] || resMr.moon.nakshatra)} नक्षत्रात${resMr.moon.ingress ? `, आणि ${resMr.moon.ingress.time} IST वाजता <strong>${esc(SIGNS_MR[resMr.moon.ingress.toSign])}</strong> राशीत प्रवेश करतो` : ""}।
+    खाली प्रत्येक राशीचे पान याच स्थितीवर व दिवसाच्या मंद गोचरांवर आधारित आहे — तथ्ये पानावर छापलेली आहेत. हे पान दररोज पुन्हा गणना होते; दिनांकित संग्रह प्रती बनत नाहीत.</p>
+    <div class="card"><ul class="tight">${resMr.rows.map((r, i2) => `<li><a href="/mr/rashifal/daily/${slugify(r.sign)}.html">${esc(SIGNS_MR[i2])}</a></li>`).join("")}</ul></div>
+    <p>इतर भाषा: <a href="/rashifal/daily/index.html">Daily rashifal in English</a> · <a href="/hi/rashifal/daily/index.html">दैनिक राशिफल हिन्दी में</a></p>`,
+    });
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* 8. Sitemaps: per-family children + index (SEO Round 2: the flat     */
 /* sitemap.xml is retired — it duplicated the family union and made    */
@@ -3329,13 +4199,13 @@ write("api/v1/index.json", JSON.stringify({
      is swept into sitemap-seo.xml and logged — retiring the flat
      sitemap must not silently drop coverage. */
   const dedupe = (urls) => [...new Set(urls)];
-  const rashifalUrls = dedupe([...fam("/rashifal/"), ...fam("/hi/rashifal/")]);
+  const rashifalUrls = dedupe([...fam("/rashifal/"), ...fam("/hi/rashifal/"), ...fam("/mr/rashifal/")]);
   const fams = {
     "sitemap-panchanga.xml": dedupe(fam("/panchanga/")),
     "sitemap-calendar.xml": dedupe(fam("/calendar/")),
     "sitemap-rashifal.xml": rashifalUrls,
     "sitemap-learn.xml": dedupe([...fam("/nakshatra/"), ...fam("/tithi/"), ...fam("/guides/"), ...guideUrls.filter((u) => !fam("/guides/").includes(u))]),
-    "sitemap-seo.xml": dedupe(seoUrls.map((p) => SITE + p).filter((u) => !dailyUrls.includes(u))),
+    "sitemap-seo.xml": dedupe(seoUrls.map((p) => SITE + p).filter((u) => !dailyUrls.includes(u) && !u.replace(SITE, "").startsWith("/mr/rashifal/"))),
     "sitemap-muhurta.xml": dedupe(fam("/muhurta/")),
     "sitemap-daily.xml": dedupe(dailyUrls),
     "sitemap-app.xml": dedupe(kept),
@@ -3357,7 +4227,7 @@ write("api/v1/index.json", JSON.stringify({
      their content genuinely changes every day (Round 2 rule — never
      bump a page whose content did not change). */
   const dailyLastmods = {};
-  for (const u of [...fam("/rashifal/daily/"), ...fam("/hi/rashifal/daily/")]) dailyLastmods[u] = GEN_DATE;
+  for (const u of [...fam("/rashifal/daily/"), ...fam("/hi/rashifal/daily/"), ...fam("/mr/rashifal/daily/")]) dailyLastmods[u] = GEN_DATE;
   for (const [file, urls] of Object.entries(fams)) {
     write(file, urlset(urls, file === "sitemap-rashifal.xml" ? dailyLastmods : {}));
   }

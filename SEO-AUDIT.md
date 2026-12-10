@@ -320,3 +320,127 @@ Daily rashifal per sign EN ("aries daily rashifal") + Hindi ("आज का
 kundli matching. Expectations unchanged from the Round 2 audit:
 long-tails can reach page 1–2 in ~4–12 weeks; head terms are a
 6–18-month climb; no position is promised by a date.
+
+## 12. SEO Round 3 — benchmark flagship, calculators, 2027 cluster, Marathi pilot (2026-12-09)
+
+Owner approved the full Round 3 list ("Do all", 2026-12-09) built from
+the three external reviews (Gemini / ChatGPT / Claude, saved verbatim in
+the research notes). A1 (custom domain) was explicitly excluded by the
+owner — declined twice; nothing in this round depends on it.
+
+### 12.1 Shipped (sections B–E of the approval list)
+
+- **B1 Homepage retargeting.** Title + H1 are now "Free Kundli (Janam
+  Kundli) Online" (EN shell, HI shell and the hi/mr/ta UI strings).
+  Decision recorded: the **homepage owns the "kundli" head query** (the
+  form is there); /free-kundli/ supports with the full-feature rundown
+  instead of competing for the same intent.
+- **B2 Benchmark flagship.** `/accuracy-benchmark/` publishes all 103
+  cases (inputs, expected Lagna/grahas, per-case max diff, result) with
+  a downloadable dataset (JSON + CSV, Dataset schema, versioned 1.0.0)
+  and the honesty split: agreement with PyJHora 5.0.6 ≠ absolute
+  accuracy. Methodology subpages: `/methodology/ayanamsa-comparison/`,
+  `/methodology/timezone-accuracy/`, `/methodology/ephemeris-validation/`.
+- **B3 Difference magnet.** `/why-kundli-differs/` — the comprehensive
+  article (ayanamsa, nodes, houses, place precision, historical TZ, DST,
+  rounding, sunrise, dasha settings, each sized) plus a working
+  difference-checker tool. Competitors are "different convention", never
+  "wrong"; corrections invited via the public report channel.
+- **B4 Calculators.** Eight single-purpose landings, each with a working
+  on-device tool running the site's own exported engine functions:
+  Vimshottari dasha, Navamsa/D9, Shadbala (computeAdvanced), Ashtakavarga
+  (computeAdvanced; SAV total printed, 337), Nakshatra, Moon sign, Lagna,
+  and Gun Milan (the site's own `gunMilan()` on two charts).
+- **B5 2027 cluster.** `/panchang-2027/` (25 Ekadashi, Purnima, Amavasya,
+  2027 grahan links), `/vivah-muhurat-2027/` (full-year Delhi scan with
+  the declared marriage rule-set: 284 of 364 days pass the
+  chart-independent filters; personal filters reserved for the app).
+  Griha pravesh: **no dates published** — the scanner has no declared
+  rule-set for it; the hub says so plainly (standing honesty rule).
+- **C1/C2 Content.** 11 new guides (janam kundli, lagna vs rashi, D10,
+  ayanamsa systems, sunrise conventions, amanta vs purnimanta, why
+  festival dates differ, birth-time uncertainty, historical Indian time,
+  birth-data privacy/DPDP, and a full Hindi guide "kundli kaise dekhe")
+  plus the 12-houses reference (`/houses/` + 12 pages) and
+  `/ayanamsa-by-year/` (Lahiri 1900–2100 + CSV, Dataset schema).
+- **C3 Hindi + Marathi pilot.** Hindi: natural Devanagari titles on the
+  HI shell, Hindi guide, Hindi resource links on /hi/. Marathi pilot:
+  `/mr/rashifal/daily/` hub + 12 evergreen sign pages (lang="mr",
+  Marathi facts assembled from the same computed transits, reciprocal
+  en/hi/mr hreflang; the EN/HI daily pages now declare the mr alternate
+  too). Tamil: not started — pilot first, per the list.
+- **C4 Privacy angle.** `/show-your-math/` (WASM architecture + the
+  two-minute network-inspector proof + the opt-in cross-check exception
+  stated plainly) and the birth-data-privacy guide (competitor policies
+  as public documents, DPDP Act summary, five-point check).
+- **D1 Internal links.** Generated-page footer (template) now links
+  /free-kundli/, /kundli-matching/, /hi/, /panchang-today/ and
+  /calendar/ on every generated page; the app-shell footer gained the
+  same five. City siloing: every /panchang-today/<city>/ page now also
+  links the festival calendar, the free kundli and kundli matching.
+- **D2 Trust layer.** /about/ extended: editorial policy (facts /
+  tradition / methodology labelling), corrections policy, and a People
+  section — author Rohtash Beniwal (no credential claimed), and the
+  honest line that there is **no outside classical reviewer at this
+  time**. Person + Organization schema with sameAs (GitHub) added.
+- **D3 Authority assets.** The embeddable widget and free JSON API
+  already exist (/widget/, /developers/); outreach drafts (Show HN,
+  r/privacy, data-journalism pitch, PyJHora community note, widget
+  partner note) are written and saved in the research notes —
+  **ready for the owner; nothing was sent or posted**.
+- **D4 Bing Webmaster Tools.** Prepared (the homepage head carries the
+  verification placeholder comment). Completing the GSC import needs
+  the owner's Microsoft sign-in — owner-step, noted in the round report.
+
+### 12.2 Technical verification (section E)
+
+- **E1 Trailing slash:** full-tree audit of 16,160 internal absolute
+  links across 623 HTML files — **0 violations** (directory pages are
+  linked only in trailing-slash form; .html-form links: none; guides
+  keep their correct file-backed extensionless form).
+- **E2 Rendering/speed:** the engine payload already loads lazily (idle
+  prefetch only; the worker fetches on first interaction — verified in
+  the shell source and by the e2e suite's zero-page-error run). The
+  verify-seo priority-route gate fetches the priority routes over HTTP
+  and confirms real static HTML with correct head elements. PageSpeed
+  Insights lab run + Search Console "View tested page" remain
+  owner-side confirmations (no API surface for them in the read-only
+  connectors).
+- **E3 lastmod discipline:** unchanged from Round 2 — only the
+  evergreen daily rashifal pages (now EN+HI+MR) carry lastmod, bumped
+  only because their content genuinely changes daily.
+- **E4 Claims audit:** the homepage ayanamsa line is now scoped ("Major
+  consumer web kundli sites… in our testing, none of them shows you the
+  comparison side by side" — EN + HI + MR + TA strings), and the
+  kundli-without-ads FAQ no longer says birth details "never leave your
+  device at all" — it states the opt-in cross-check exception. The
+  owner-chosen visible line on that page ("birth details stay on your
+  device") is unchanged.
+- **E5 File budget:** 11,198 files total (Pages limit 20,000; guard
+  19,000), of which 10,256 are JSON — dominated by the rolling
+  /api/v1 panchanga window (bounded by design: a fixed rolling window,
+  not growing) and the places shards. No payload combining done: the
+  static-API contract is per-file, and the binding constraint (file
+  count) has 8,802 files of headroom. The Marathi pilot cost 13 files.
+- **E6:** no llms.txt created (confirmed absent); FAQ/WebApplication
+  schema kept for semantics only.
+- **E7 Preview noindex:** Cloudflare Pages serves preview/branch
+  deployments with X-Robots-Tag: noindex by platform default; the
+  _headers file sets no conflicting robots header. (Post-deploy spot
+  check of a preview URL is listed in the round report.)
+- **E8 Rashifal scaling:** unchanged — evergreen one-URL-per-sign in
+  EN, HI and now MR; no dated archives.
+
+### 12.3 Verification numbers
+
+- Battery: 37/37 suites, **0 failed** (same suite-sum method as the
+  Round 3 baseline: 4,360 counted checks; benchmark **103/103**;
+  e2e **295/295**).
+- Golden chart hash `5d6deceb…a08fe301f4fa0c6b80ac66a` and benchmark
+  results hash `c97996ae…e859e639234d35` — byte-identical before/after.
+- Data-diff gate: sitemap union 423 → **477 URLs** (+54 = 43 generated
+  pages + 11 guides; nothing lost). Visible-text changes on existing
+  pages = the intended Round 3 changes (footer links, city related
+  blocks, About extension, homepage retargeting, claims-audit wording)
+  + the normal daily regeneration roll-forward.
+- Site files 11,141 → 11,198 (guard 19,000).

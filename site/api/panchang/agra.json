@@ -2,25 +2,25 @@
  "city": "Agra",
  "citySlug": "agra",
  "state": "Uttar Pradesh",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "06:59",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "07:00",
  "sunset": "17:20",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:10 – 13:27",
- "yamaganda": "08:17 – 09:35",
- "gulika": "10:52 – 12:10",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:28 – 14:45",
+ "yamaganda": "07:00 – 08:18",
+ "gulika": "09:35 – 10:53",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

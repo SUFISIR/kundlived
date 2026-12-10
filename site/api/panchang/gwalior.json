@@ -2,8 +2,8 @@
  "city": "Gwalior",
  "citySlug": "gwalior",
  "state": "Madhya Pradesh",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "06:57",
  "sunset": "17:21",
  "tithi": {
@@ -11,16 +11,16 @@
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:09 – 13:27",
- "yamaganda": "08:15 – 09:33",
- "gulika": "10:51 – 12:09",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:27 – 14:45",
+ "yamaganda": "06:57 – 08:15",
+ "gulika": "09:33 – 10:51",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

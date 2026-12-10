@@ -13,24 +13,8 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:panchang-raipur-2026-12-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
-DTSTART;VALUE=DATE:20261207
-DTEND;VALUE=DATE:20261208
-SUMMARY:Chaturdashi · Vishakha — Raipur Panchang
-DESCRIPTION:Tithi Chaturdashi\, Nakshatra Vishakha pada 3\, Yoga Atiganda\, Karana Vishti. Sunrise 06:31\, sunset 17:17. Full day: https://kundlived.pages.dev/panchanga/raipur/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-raipur-2026-12-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
-DTSTART;TZID=Asia/Kolkata:20261207T075200
-DTEND;TZID=Asia/Kolkata:20261207T091300
-SUMMARY:Rahu Kaal — Raipur
-DESCRIPTION:Rahu Kaal in Raipur: 07:52 – 09:13 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
 UID:panchang-raipur-2026-12-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Amavasya · Anuradha — Raipur Panchang
@@ -38,7 +22,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Anuradha pada 3\, Yoga Sukarma\, Karana C
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261208T143600
 DTEND;TZID=Asia/Kolkata:20261208T155700
 SUMMARY:Rahu Kaal — Raipur
@@ -46,7 +30,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 14:36 – 15:57 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-09@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Pratipada · Jyeshtha — Raipur Panchang
@@ -54,7 +38,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Jyeshtha pada 2\, Yoga Dhriti\, Karana K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-09@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261209T115500
 DTEND;TZID=Asia/Kolkata:20261209T131600
 SUMMARY:Rahu Kaal — Raipur
@@ -62,7 +46,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 11:55 – 13:16 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-10@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Pratipada · Moola — Raipur Panchang
@@ -70,7 +54,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Moola pada 2\, Yoga Shula\, Karana Bava.
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-10@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261210T131600
 DTEND;TZID=Asia/Kolkata:20261210T143700
 SUMMARY:Rahu Kaal — Raipur
@@ -78,7 +62,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 13:16 – 14:37 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-11@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Dwitiya · Purva Ashadha — Raipur Panchang
@@ -86,7 +70,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Purva Ashadha pada 1\, Yoga Ganda\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-11@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261211T103600
 DTEND;TZID=Asia/Kolkata:20261211T115600
 SUMMARY:Rahu Kaal — Raipur
@@ -94,7 +78,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 10:36 – 11:56 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-12@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Tritiya · Uttara Ashadha — Raipur Panchang
@@ -102,7 +86,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Uttara Ashadha pada 1\, Yoga Vriddhi\, Kar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-12@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261212T091600
 DTEND;TZID=Asia/Kolkata:20261212T103600
 SUMMARY:Rahu Kaal — Raipur
@@ -110,7 +94,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 09:16 – 10:36 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-13@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Chaturthi · Shravana — Raipur Panchang
@@ -118,7 +102,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Shravana pada 1\, Yoga Dhruva\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-13@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261213T155800
 DTEND;TZID=Asia/Kolkata:20261213T171900
 SUMMARY:Rahu Kaal — Raipur
@@ -126,7 +110,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 15:58 – 17:19 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-14@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Panchami · Shravana — Raipur Panchang
@@ -134,7 +118,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Shravana pada 4\, Yoga Vyaghata\, Karana 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-14@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261214T075600
 DTEND;TZID=Asia/Kolkata:20261214T091700
 SUMMARY:Rahu Kaal — Raipur
@@ -142,7 +126,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 07:56 – 09:17 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-15@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Shashthi · Dhanishta — Raipur Panchang
@@ -150,7 +134,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Dhanishta pada 4\, Yoga Harshana\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-15@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261215T143900
 DTEND;TZID=Asia/Kolkata:20261215T155900
 SUMMARY:Rahu Kaal — Raipur
@@ -158,7 +142,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 14:39 – 15:59 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-16@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Saptami · Shatabhisha — Raipur Panchang
@@ -166,7 +150,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Shatabhisha pada 3\, Yoga Vajra\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-16@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261216T115800
 DTEND;TZID=Asia/Kolkata:20261216T131900
 SUMMARY:Rahu Kaal — Raipur
@@ -174,7 +158,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 11:58 – 13:19 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-17@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Ashtami · Purva Bhadrapada — Raipur Panchang
@@ -182,7 +166,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Purva Bhadrapada pada 3\, Yoga Siddhi\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-17@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261217T131900
 DTEND;TZID=Asia/Kolkata:20261217T144000
 SUMMARY:Rahu Kaal — Raipur
@@ -190,7 +174,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 13:19 – 14:40 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-18@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Navami · Uttara Bhadrapada — Raipur Panchang
@@ -198,7 +182,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Uttara Bhadrapada pada 3\, Yoga Vyatipata\,
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-18@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261218T103900
 DTEND;TZID=Asia/Kolkata:20261218T115900
 SUMMARY:Rahu Kaal — Raipur
@@ -206,7 +190,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 10:39 – 11:59 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-19@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Dashami · Revati — Raipur Panchang
@@ -214,7 +198,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Revati pada 3\, Yoga Variyan\, Karana Tait
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-19@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261219T091900
 DTEND;TZID=Asia/Kolkata:20261219T104000
 SUMMARY:Rahu Kaal — Raipur
@@ -222,7 +206,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 09:19 – 10:40 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-20@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Ekadashi · Ashwini — Raipur Panchang
@@ -230,7 +214,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Ashwini pada 3\, Yoga Parigha\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-20@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261220T160100
 DTEND;TZID=Asia/Kolkata:20261220T172200
 SUMMARY:Rahu Kaal — Raipur
@@ -238,7 +222,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 16:01 – 17:22 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-21@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Dwadashi · Bharani — Raipur Panchang
@@ -246,7 +230,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Bharani pada 3\, Yoga Siddha\, Karana Bav
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-21@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261221T080000
 DTEND;TZID=Asia/Kolkata:20261221T092000
 SUMMARY:Rahu Kaal — Raipur
@@ -254,7 +238,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 08:00 – 09:20 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-22@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Trayodashi · Krittika — Raipur Panchang
@@ -262,7 +246,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Krittika pada 4\, Yoga Sadhya\, Karana 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-22@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261222T144200
 DTEND;TZID=Asia/Kolkata:20261222T160200
 SUMMARY:Rahu Kaal — Raipur
@@ -270,7 +254,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 14:42 – 16:02 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Chaturdashi · Rohini — Raipur Panchang
@@ -278,7 +262,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261223T120200
 DTEND;TZID=Asia/Kolkata:20261223T132200
 SUMMARY:Rahu Kaal — Raipur
@@ -286,7 +270,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 12:02 – 13:22 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Purnima · Ardra — Raipur Panchang
@@ -294,7 +278,7 @@ DESCRIPTION:Tithi Purnima\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bava. 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261224T132300
 DTEND;TZID=Asia/Kolkata:20261224T144300
 SUMMARY:Rahu Kaal — Raipur
@@ -302,7 +286,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 13:23 – 14:43 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Dwitiya · Punarvasu — Raipur Panchang
@@ -310,7 +294,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 1\, Yoga Brahma\, Karana Ta
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261225T104300
 DTEND;TZID=Asia/Kolkata:20261225T120300
 SUMMARY:Rahu Kaal — Raipur
@@ -318,7 +302,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 10:43 – 12:03 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Tritiya · Pushya — Raipur Panchang
@@ -326,7 +310,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T092300
 DTEND;TZID=Asia/Kolkata:20261226T104300
 SUMMARY:Rahu Kaal — Raipur
@@ -334,7 +318,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 09:23 – 10:43 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Chaturthi · Ashlesha — Raipur Panchang
@@ -342,7 +326,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 2\, Yoga Vishkambha\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T160500
 DTEND;TZID=Asia/Kolkata:20261227T172500
 SUMMARY:Rahu Kaal — Raipur
@@ -350,7 +334,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 16:05 – 17:25 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Panchami · Magha — Raipur Panchang
@@ -358,7 +342,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitil
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T080300
 DTEND;TZID=Asia/Kolkata:20261228T092400
 SUMMARY:Rahu Kaal — Raipur
@@ -366,7 +350,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 08:03 – 09:24 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Shashthi · Purva Phalguni — Raipur Panchang
@@ -374,7 +358,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T144600
 DTEND;TZID=Asia/Kolkata:20261229T160600
 SUMMARY:Rahu Kaal — Raipur
@@ -382,7 +366,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 14:46 – 16:06 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Saptami · Uttara Phalguni — Raipur Panchang
@@ -390,7 +374,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T120500
 DTEND;TZID=Asia/Kolkata:20261230T132600
 SUMMARY:Rahu Kaal — Raipur
@@ -398,7 +382,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 12:05 – 13:26 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Ashtami · Hasta — Raipur Panchang
@@ -406,7 +390,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T132600
 DTEND;TZID=Asia/Kolkata:20261231T144700
 SUMMARY:Rahu Kaal — Raipur
@@ -414,7 +398,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 13:26 – 14:47 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Navami · Chitra — Raipur Panchang
@@ -422,7 +406,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T104600
 DTEND;TZID=Asia/Kolkata:20270101T120600
 SUMMARY:Rahu Kaal — Raipur
@@ -430,7 +414,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 10:46 – 12:06 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Dashami · Swati — Raipur Panchang
@@ -438,7 +422,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Visht
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T092600
 DTEND;TZID=Asia/Kolkata:20270102T104600
 SUMMARY:Rahu Kaal — Raipur
@@ -446,7 +430,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 09:26 – 10:46 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Ekadashi · Vishakha — Raipur Panchang
@@ -454,7 +438,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Ba
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T160900
 DTEND;TZID=Asia/Kolkata:20270103T173000
 SUMMARY:Rahu Kaal — Raipur
@@ -462,7 +446,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 16:09 – 17:30 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Dwadashi · Anuradha — Raipur Panchang
@@ -470,7 +454,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Tai
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T080600
 DTEND;TZID=Asia/Kolkata:20270104T092600
 SUMMARY:Rahu Kaal — Raipur
@@ -478,7 +462,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 08:06 – 09:26 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trayodashi · Jyeshtha — Raipur Panchang
@@ -486,7 +470,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 1\, Yoga Ganda\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T145000
 DTEND;TZID=Asia/Kolkata:20270105T161000
 SUMMARY:Rahu Kaal — Raipur
@@ -494,7 +478,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 14:50 – 16:10 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Chaturdashi · Moola — Raipur Panchang
@@ -502,7 +486,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T120900
 DTEND;TZID=Asia/Kolkata:20270106T132900
 SUMMARY:Rahu Kaal — Raipur
@@ -510,7 +494,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 12:09 – 13:29 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Amavasya · Purva Ashadha — Raipur Panchang
@@ -518,7 +502,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270107T133000
 DTEND;TZID=Asia/Kolkata:20270107T145100
 SUMMARY:Rahu Kaal — Raipur
@@ -526,7 +510,7 @@ DESCRIPTION:Rahu Kaal in Raipur: 13:30 – 14:51 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-raipur-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Pratipada · Purva Ashadha — Raipur Panchang
@@ -534,10 +518,26 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-raipur-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270108T104900
 DTEND;TZID=Asia/Kolkata:20270108T121000
 SUMMARY:Rahu Kaal — Raipur
 DESCRIPTION:Rahu Kaal in Raipur: 10:49 – 12:10 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-raipur-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Dwitiya · Uttara Ashadha — Raipur Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Karana Balava. Sunrise 06:46\, sunset 17:34. Full day: https://kundlived.pages.dev/panchanga/raipur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-raipur-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261210T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T092800
+DTEND;TZID=Asia/Kolkata:20270109T104900
+SUMMARY:Rahu Kaal — Raipur
+DESCRIPTION:Rahu Kaal in Raipur: 09:28 – 10:49 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
 END:VEVENT
 END:VCALENDAR

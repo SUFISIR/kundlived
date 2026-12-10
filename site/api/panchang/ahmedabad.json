@@ -2,25 +2,25 @@
  "city": "Ahmedabad",
  "citySlug": "ahmedabad",
  "state": "Gujarat",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "07:13",
- "sunset": "17:50",
+ "sunset": "17:51",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:31 – 13:51",
- "yamaganda": "08:32 – 09:52",
- "gulika": "11:12 – 12:31",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:52 – 15:11",
+ "yamaganda": "07:13 – 08:33",
+ "gulika": "09:52 – 11:12",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

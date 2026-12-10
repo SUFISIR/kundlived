@@ -13,24 +13,8 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:panchang-hisar-2026-12-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
-DTSTART;VALUE=DATE:20261207
-DTEND;VALUE=DATE:20261208
-SUMMARY:Chaturdashi · Vishakha — Hisar Panchang
-DESCRIPTION:Tithi Chaturdashi\, Nakshatra Vishakha pada 3\, Yoga Atiganda\, Karana Vishti. Sunrise 07:12\, sunset 17:24. Full day: https://kundlived.pages.dev/panchanga/hisar/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-hisar-2026-12-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
-DTSTART;TZID=Asia/Kolkata:20261207T082800
-DTEND;TZID=Asia/Kolkata:20261207T094500
-SUMMARY:Rahu Kaal — Hisar
-DESCRIPTION:Rahu Kaal in Hisar: 08:28 – 09:45 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
 UID:panchang-hisar-2026-12-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Amavasya · Anuradha — Hisar Panchang
@@ -38,7 +22,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Anuradha pada 3\, Yoga Sukarma\, Karana C
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261208T145100
 DTEND;TZID=Asia/Kolkata:20261208T160800
 SUMMARY:Rahu Kaal — Hisar
@@ -46,7 +30,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 14:51 – 16:08 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-09@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Pratipada · Jyeshtha — Hisar Panchang
@@ -54,7 +38,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Jyeshtha pada 2\, Yoga Dhriti\, Karana K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-09@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261209T121900
 DTEND;TZID=Asia/Kolkata:20261209T133500
 SUMMARY:Rahu Kaal — Hisar
@@ -62,7 +46,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 12:19 – 13:35 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-10@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Pratipada · Moola — Hisar Panchang
@@ -70,7 +54,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Moola pada 2\, Yoga Shula\, Karana Bava.
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-10@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261210T133600
 DTEND;TZID=Asia/Kolkata:20261210T145200
 SUMMARY:Rahu Kaal — Hisar
@@ -78,7 +62,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 13:36 – 14:52 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-11@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Dwitiya · Purva Ashadha — Hisar Panchang
@@ -86,7 +70,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Purva Ashadha pada 2\, Yoga Ganda\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-11@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261211T110300
 DTEND;TZID=Asia/Kolkata:20261211T122000
 SUMMARY:Rahu Kaal — Hisar
@@ -94,7 +78,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 11:03 – 12:20 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-12@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Tritiya · Uttara Ashadha — Hisar Panchang
@@ -102,7 +86,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Uttara Ashadha pada 1\, Yoga Vriddhi\, Kar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-12@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261212T094800
 DTEND;TZID=Asia/Kolkata:20261212T110400
 SUMMARY:Rahu Kaal — Hisar
@@ -110,7 +94,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 09:48 – 11:04 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-13@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Chaturthi · Shravana — Hisar Panchang
@@ -118,7 +102,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Shravana pada 1\, Yoga Dhruva\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-13@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261213T160900
 DTEND;TZID=Asia/Kolkata:20261213T172600
 SUMMARY:Rahu Kaal — Hisar
@@ -126,7 +110,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 16:09 – 17:26 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-14@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Panchami · Shravana — Hisar Panchang
@@ -134,7 +118,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Shravana pada 4\, Yoga Vyaghata\, Karana 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-14@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261214T083300
 DTEND;TZID=Asia/Kolkata:20261214T094900
 SUMMARY:Rahu Kaal — Hisar
@@ -142,7 +126,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 08:33 – 09:49 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-15@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Shashthi · Dhanishta — Hisar Panchang
@@ -150,7 +134,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Dhanishta pada 4\, Yoga Harshana\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-15@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261215T145400
 DTEND;TZID=Asia/Kolkata:20261215T161000
 SUMMARY:Rahu Kaal — Hisar
@@ -158,7 +142,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 14:54 – 16:10 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-16@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Saptami · Shatabhisha — Hisar Panchang
@@ -166,7 +150,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Shatabhisha pada 3\, Yoga Vajra\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-16@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261216T122200
 DTEND;TZID=Asia/Kolkata:20261216T133800
 SUMMARY:Rahu Kaal — Hisar
@@ -174,7 +158,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 12:22 – 13:38 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-17@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Ashtami · Purva Bhadrapada — Hisar Panchang
@@ -182,7 +166,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Purva Bhadrapada pada 3\, Yoga Siddhi\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-17@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261217T133900
 DTEND;TZID=Asia/Kolkata:20261217T145500
 SUMMARY:Rahu Kaal — Hisar
@@ -190,7 +174,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 13:39 – 14:55 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-18@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Navami · Uttara Bhadrapada — Hisar Panchang
@@ -198,7 +182,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Uttara Bhadrapada pada 3\, Yoga Vyatipata\,
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-18@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261218T110700
 DTEND;TZID=Asia/Kolkata:20261218T122300
 SUMMARY:Rahu Kaal — Hisar
@@ -206,7 +190,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 11:07 – 12:23 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-19@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Dashami · Revati — Hisar Panchang
@@ -214,7 +198,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Revati pada 3\, Yoga Variyan\, Karana Tait
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-19@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261219T095100
 DTEND;TZID=Asia/Kolkata:20261219T110800
 SUMMARY:Rahu Kaal — Hisar
@@ -222,7 +206,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 09:51 – 11:08 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-20@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Ekadashi · Ashwini — Hisar Panchang
@@ -230,7 +214,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Ashwini pada 3\, Yoga Parigha\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-20@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261220T161200
 DTEND;TZID=Asia/Kolkata:20261220T172800
 SUMMARY:Rahu Kaal — Hisar
@@ -238,7 +222,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 16:12 – 17:28 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-21@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Dwadashi · Bharani — Hisar Panchang
@@ -246,7 +230,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Bharani pada 3\, Yoga Siddha\, Karana Bal
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-21@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261221T083600
 DTEND;TZID=Asia/Kolkata:20261221T095300
 SUMMARY:Rahu Kaal — Hisar
@@ -254,7 +238,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 08:36 – 09:53 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-22@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Trayodashi · Krittika — Hisar Panchang
@@ -262,7 +246,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Krittika pada 4\, Yoga Sadhya\, Karana 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-22@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261222T145700
 DTEND;TZID=Asia/Kolkata:20261222T161300
 SUMMARY:Rahu Kaal — Hisar
@@ -270,7 +254,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 14:57 – 16:13 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Chaturdashi · Rohini — Hisar Panchang
@@ -278,7 +262,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261223T122600
 DTEND;TZID=Asia/Kolkata:20261223T134200
 SUMMARY:Rahu Kaal — Hisar
@@ -286,7 +270,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 12:26 – 13:42 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Pratipada · Ardra — Hisar Panchang
@@ -294,7 +278,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bala
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261224T134200
 DTEND;TZID=Asia/Kolkata:20261224T145800
 SUMMARY:Rahu Kaal — Hisar
@@ -302,7 +286,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 13:42 – 14:58 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Dwitiya · Punarvasu — Hisar Panchang
@@ -310,7 +294,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 2\, Yoga Brahma\, Karana Ta
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261225T111100
 DTEND;TZID=Asia/Kolkata:20261225T122700
 SUMMARY:Rahu Kaal — Hisar
@@ -318,7 +302,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 11:11 – 12:27 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Tritiya · Pushya — Hisar Panchang
@@ -326,7 +310,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T095500
 DTEND;TZID=Asia/Kolkata:20261226T111100
 SUMMARY:Rahu Kaal — Hisar
@@ -334,7 +318,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 09:55 – 11:11 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Chaturthi · Ashlesha — Hisar Panchang
@@ -342,7 +326,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 3\, Yoga Vishkambha\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T161600
 DTEND;TZID=Asia/Kolkata:20261227T173200
 SUMMARY:Rahu Kaal — Hisar
@@ -350,7 +334,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 16:16 – 17:32 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Panchami · Magha — Hisar Panchang
@@ -358,7 +342,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitil
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T084000
 DTEND;TZID=Asia/Kolkata:20261228T095600
 SUMMARY:Rahu Kaal — Hisar
@@ -366,7 +350,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 08:40 – 09:56 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Shashthi · Purva Phalguni — Hisar Panchang
@@ -374,7 +358,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T150100
 DTEND;TZID=Asia/Kolkata:20261229T161700
 SUMMARY:Rahu Kaal — Hisar
@@ -382,7 +366,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 15:01 – 16:17 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Saptami · Uttara Phalguni — Hisar Panchang
@@ -390,7 +374,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T122900
 DTEND;TZID=Asia/Kolkata:20261230T134500
 SUMMARY:Rahu Kaal — Hisar
@@ -398,7 +382,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 12:29 – 13:45 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Ashtami · Hasta — Hisar Panchang
@@ -406,7 +390,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T134600
 DTEND;TZID=Asia/Kolkata:20261231T150200
 SUMMARY:Rahu Kaal — Hisar
@@ -414,7 +398,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 13:46 – 15:02 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Navami · Chitra — Hisar Panchang
@@ -422,7 +406,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T111400
 DTEND;TZID=Asia/Kolkata:20270101T123000
 SUMMARY:Rahu Kaal — Hisar
@@ -430,7 +414,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 11:14 – 12:30 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Dashami · Swati — Hisar Panchang
@@ -438,7 +422,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Visht
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T095800
 DTEND;TZID=Asia/Kolkata:20270102T111400
 SUMMARY:Rahu Kaal — Hisar
@@ -446,7 +430,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 09:58 – 11:14 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Ekadashi · Vishakha — Hisar Panchang
@@ -454,7 +438,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Ba
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T162000
 DTEND;TZID=Asia/Kolkata:20270103T173700
 SUMMARY:Rahu Kaal — Hisar
@@ -462,7 +446,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 16:20 – 17:37 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Dwadashi · Anuradha — Hisar Panchang
@@ -470,7 +454,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Tai
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T084200
 DTEND;TZID=Asia/Kolkata:20270104T095800
 SUMMARY:Rahu Kaal — Hisar
@@ -478,7 +462,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 08:42 – 09:58 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trayodashi · Jyeshtha — Hisar Panchang
@@ -486,7 +470,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 2\, Yoga Ganda\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T150500
 DTEND;TZID=Asia/Kolkata:20270105T162200
 SUMMARY:Rahu Kaal — Hisar
@@ -494,7 +478,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 15:05 – 16:22 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Chaturdashi · Moola — Hisar Panchang
@@ -502,7 +486,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T123200
 DTEND;TZID=Asia/Kolkata:20270106T134900
 SUMMARY:Rahu Kaal — Hisar
@@ -510,7 +494,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 12:32 – 13:49 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Amavasya · Purva Ashadha — Hisar Panchang
@@ -518,7 +502,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270107T135000
 DTEND;TZID=Asia/Kolkata:20270107T150600
 SUMMARY:Rahu Kaal — Hisar
@@ -526,7 +510,7 @@ DESCRIPTION:Rahu Kaal in Hisar: 13:50 – 15:06 IST. How it is calculated: https
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-hisar-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Pratipada · Purva Ashadha — Hisar Panchang
@@ -534,10 +518,26 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-hisar-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270108T111600
 DTEND;TZID=Asia/Kolkata:20270108T123300
 SUMMARY:Rahu Kaal — Hisar
 DESCRIPTION:Rahu Kaal in Hisar: 11:16 – 12:33 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-hisar-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Dwitiya · Uttara Ashadha — Hisar Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Karana Balava. Sunrise 07:26\, sunset 17:41. Full day: https://kundlived.pages.dev/panchanga/hisar/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-hisar-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261210T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T100000
+DTEND;TZID=Asia/Kolkata:20270109T111700
+SUMMARY:Rahu Kaal — Hisar
+DESCRIPTION:Rahu Kaal in Hisar: 10:00 – 11:17 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
 END:VEVENT
 END:VCALENDAR

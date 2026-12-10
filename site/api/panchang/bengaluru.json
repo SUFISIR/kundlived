@@ -2,25 +2,25 @@
  "city": "Bengaluru",
  "citySlug": "bengaluru",
  "state": "Karnataka",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "06:33",
- "sunset": "17:49",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "06:34",
+ "sunset": "17:50",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:11 – 13:36",
- "yamaganda": "07:58 – 09:22",
- "gulika": "10:47 – 12:11",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:36 – 15:01",
+ "yamaganda": "06:34 – 07:58",
+ "gulika": "09:23 – 10:47",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

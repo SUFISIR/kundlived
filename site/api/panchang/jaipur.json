@@ -2,25 +2,25 @@
  "city": "Jaipur",
  "citySlug": "jaipur",
  "state": "Rajasthan",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "07:08",
- "sunset": "17:29",
+ "sunset": "17:30",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:19 – 13:36",
- "yamaganda": "08:25 – 09:43",
- "gulika": "11:01 – 12:19",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:37 – 14:54",
+ "yamaganda": "07:08 – 08:26",
+ "gulika": "09:44 – 11:01",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

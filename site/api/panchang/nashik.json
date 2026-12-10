@@ -2,25 +2,25 @@
  "city": "Nashik",
  "citySlug": "nashik",
  "state": "Maharashtra",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "07:02",
- "sunset": "17:51",
+ "sunset": "17:52",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:27 – 13:48",
- "yamaganda": "08:23 – 09:44",
- "gulika": "11:05 – 12:27",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:48 – 15:09",
+ "yamaganda": "07:02 – 08:23",
+ "gulika": "09:45 – 11:06",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

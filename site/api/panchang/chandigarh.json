@@ -2,25 +2,25 @@
  "city": "Chandigarh",
  "citySlug": "chandigarh",
  "state": "Chandigarh",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "07:12",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "07:13",
  "sunset": "17:17",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:15 – 13:30",
- "yamaganda": "08:28 – 09:43",
- "gulika": "10:59 – 12:15",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:30 – 14:46",
+ "yamaganda": "07:13 – 08:29",
+ "gulika": "09:44 – 11:00",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

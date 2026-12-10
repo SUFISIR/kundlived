@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Does My Kundli Differ Between Sites? — Every Cause, With a Checker | KundliVed</title>
+  <meta name="description" content="The same birth, different degrees on different sites: ayanamsa, mean vs true nodes, house systems, timezones, DST and rounding — each cause sized, plus a tool that sizes your difference.">
+  <link rel="canonical" href="https://kundlived.pages.dev/why-kundli-differs/">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KundliVed">
+  <meta property="og:title" content="Why Does My Kundli Differ Between Sites? — Every Cause, With a Checker | KundliVed">
+  <meta property="og:description" content="The same birth, different degrees on different sites: ayanamsa, mean vs true nodes, house systems, timezones, DST and rounding — each cause sized, plus a tool that sizes your difference.">
+  <meta property="og:url" content="https://kundlived.pages.dev/why-kundli-differs/">
+  <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why Does My Kundli Differ Between Sites? — Every Cause, With a Checker | KundliVed">
+  <meta name="twitter:description" content="The same birth, different degrees on different sites: ayanamsa, mean vs true nodes, house systems, timezones, DST and rounding — each cause sized, plus a tool that sizes your difference.">
+  <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Why Does My Kundli Differ Between Sites? — Every Cause, With a Checker | KundliVed","description":"The same birth, different degrees on different sites: ayanamsa, mean vs true nodes, house systems, timezones, DST and rounding — each cause sized, plus a tool that sizes your difference.","url":"https://kundlived.pages.dev/why-kundli-differs/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"Why Kundli Differs","item":"https://kundlived.pages.dev/why-kundli-differs/"}]},{"@type":"Article","headline":"Why does my kundli differ between sites?","url":"https://kundlived.pages.dev/why-kundli-differs"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Two sites show different degrees for my birth. Which one is wrong?","acceptedAnswer":{"@type":"Answer","text":"Usually neither. Kundli degrees are computed under stated conventions — ayanamsa, node type, house system, timezone handling — and sites choose different ones, often without printing them. A difference is a “wrong” number only when two sites claim the same conventions and still disagree beyond rounding. That is exactly the case KundliVed's published benchmark tests against PyJHora."}},{"@type":"Question","name":"What is the single most common cause?","acceptedAnswer":{"@type":"Answer","text":"The ayanamsa. Lahiri, Raman, KP and True Chitra differ by up to about a degree and a half today; every sidereal longitude shifts by that amount, so a graha near a sign or nakshatra edge lands on the other side of it. Check the ayanamsa each site used before comparing anything else."}},{"@type":"Question","name":"Why is only my Rahu/Ketu different?","acceptedAnswer":{"@type":"Answer","text":"The node convention. Mean Rahu and true Rahu can differ by about 1.5°, and only the nodes move — every other graha stays identical. KundliVed defaults to the mean node (the PyJHora convention) and prints the choice on the chart."}},{"@type":"Question","name":"Can a few minutes of birth time really change the chart?","acceptedAnswer":{"@type":"Answer","text":"Yes for the Lagna, which moves about a degree every four minutes, and for anything near an edge. The Moon moves about half a degree an hour, so a rounded birth time can also flip a nakshatra pada. KundliVed's Sandhi and birth-time sensitivity tools exist for exactly this case."}}]}]}</script>
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQWE1V59GM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQWE1V59GM');
+  </script>
+  <style>
+  :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --gold-soft:#FDF6E4; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --radius:10px; --radius-lg:16px; --shadow-card:0 1px 2px rgb(42 27 22 / 0.05), 0 12px 32px -20px rgb(42 27 22 / 0.28); color-scheme:light; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0B0A14; --surface:#131122; --surface-2:#1B1830; --ink:#F4F3F8; --muted:#A8A4C4; --accent:#E0594F; --accent-hover:#EC766D; --on-accent:#1B1830; --gold:#F5B942; --gold-soft:#2A2118; --border:#2A2750; --focus:#F5B942; --kicker:#E3B04B; --shadow-card:0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -20px rgb(0 0 0 / 0.6); color-scheme:dark; } }
+  @media print { :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --gold-soft:#FDF6E4; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --shadow-card:none; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:46rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+  header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+  .logo { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+  .logo b { color:var(--accent); }
+  .logo:hover { color:var(--ink); }
+  nav.crumbs { font-size:.92rem; color:var(--muted); margin-bottom:1rem; }
+  nav.crumbs a { color:var(--accent); font-weight:600; text-decoration:none; }
+  h1 { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:2.05rem; font-weight:600; line-height:1.2; margin:.2rem 0 .6rem; }
+  h2 { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:1.4rem; font-weight:600; margin:1.8rem 0 .4rem; }
+  h3 { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:1.25rem; font-weight:600; }
+  .kicker { color:var(--kicker); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.78rem; }
+  .muted { color:var(--muted); }
+  a { text-underline-offset:3px; }
+  a:hover { color:var(--accent-hover); }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-card); padding:1rem 1.25rem; margin:1.4rem 0; }
+  .cta { display:inline-block; background:var(--accent); color:var(--on-accent); padding:10px 18px; border:1px solid var(--accent); border-radius:var(--radius); font-weight:700; text-decoration:none; margin-top:.6rem; transition:background-color .15s ease, border-color .15s ease; }
+  .cta:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--on-accent); }
+  .wa { display:inline-block; border:1px solid var(--accent); color:var(--accent); padding:10px 18px; border-radius:var(--radius); font-weight:700; text-decoration:none; margin-top:.6rem; transition:background-color .15s ease; }
+  .wa:hover { background:var(--surface-2); }
+  table.data { width:100%; border-collapse:collapse; margin:.8rem 0; font-size:.95rem; font-variant-numeric:tabular-nums; }
+  table.data th, table.data td { text-align:left; padding:.38rem .5rem; border-bottom:1px solid var(--border); }
+  table.data th { background:var(--surface-2); color:var(--ink); font-weight:600; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr)); gap:.7rem; margin:1rem 0; }
+  .fact { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:.6rem .8rem; }
+  .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
+  .fact .v { font-weight:700; font-size:1.05rem; }
+  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
+  input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
+  ul.tight { margin:.4rem 0; padding-left:1.2rem; }
+  footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+  footer a, .card a { color:var(--accent); }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="/">Kundli<b>Ved</b></a>
+      <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
+    </header>
+    <nav class="crumbs"><a href="/">Home</a> › <a href="/why-kundli-differs/">Why Kundli Differs</a></nav>
+    
+    <p class="kicker">The Difference Guide · With a Checker Tool</p>
+    <h1>Why does my kundli differ between sites?</h1>
+    <p>You entered the same date, time and place into two kundli sites and got
+    different degrees — sometimes a different Lagna or Moon sign altogether. The
+    instinct is to ask which site is broken. Almost always, the honest answer is:
+    <strong>neither — they are using different conventions, and at least one of them
+    didn't tell you.</strong> A kundli is not a single number; it is a number plus the
+    choices made while computing it. This page sizes every common cause, and the
+    checker below sizes yours.</p>
+    <h2>Size your difference</h2>
+    <div class="card">
+      <label>Point <select id="dBody"><option>Lagna</option><option>Moon</option><option>Sun</option><option>Rahu</option><option>Ketu</option><option>Another graha</option></select></label>
+      <label>KundliVed: sign <select id="dSignA"><option>Aries</option><option>Taurus</option><option>Gemini</option><option>Cancer</option><option>Leo</option><option>Virgo</option><option>Libra</option><option>Scorpio</option><option>Sagittarius</option><option>Capricorn</option><option>Aquarius</option><option>Pisces</option></select></label>
+      <label>degree <input type="number" id="dDegA" min="0" max="29" step="0.01" placeholder="14.50"></label>
+      <label>Other site: sign <select id="dSignB"><option>Aries</option><option>Taurus</option><option>Gemini</option><option>Cancer</option><option>Leo</option><option>Virgo</option><option>Libra</option><option>Scorpio</option><option>Sagittarius</option><option>Capricorn</option><option>Aquarius</option><option>Pisces</option></select></label>
+      <label>degree <input type="number" id="dDegB" min="0" max="29" step="0.01" placeholder="14.62"></label>
+      <p><button type="button" class="cta" id="dGo" style="border:0;cursor:pointer">Size the difference</button></p>
+      <div id="dOut" aria-live="polite"></div>
+      <p class="muted">A diagnostic aid, not a verdict: it matches the size of your
+      difference against the known sizes of the causes below. The cause itself is
+      confirmed by comparing the two sites' printed settings.</p>
+    </div>
+    <script>
+      (function () {
+        var SIGNS = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+        function absOf(signEl, degEl) {
+          var d = parseFloat(document.getElementById(degEl).value);
+          if (isNaN(d)) return null;
+          return SIGNS.indexOf(document.getElementById(signEl).value) * 30 + d;
+        }
+        document.getElementById("dGo").addEventListener("click", function () {
+          var out = document.getElementById("dOut");
+          var a = absOf("dSignA", "dDegA"), b = absOf("dSignB", "dDegB");
+          if (a === null || b === null) { out.textContent = "Enter both degrees first."; return; }
+          var diff = Math.abs(((a - b + 540) % 360) - 180);
+          var arcmin = Math.round(diff * 60);
+          var body = document.getElementById("dBody").value;
+          var cause;
+          if (diff === 0) cause = "The two values are identical — any visible difference is in the sign or nakshatra label, which means a boundary case: check which side of the edge each site places it on.";
+          else if (arcmin <= 3) cause = "Rounding and display precision. Sites print degrees to different precision, and a value like 14°59.6′ rounds differently in different formats. This size of difference changes nothing.";
+          else if (arcmin <= 15) cause = "A close ayanamsa variant (the KP / True Chitra class sits within a few arc-minutes of Lahiri), or a different ephemeris basis. Check each site's stated ayanamsa first.";
+          else if (arcmin <= 100 && (body === "Rahu" || body === "Ketu")) cause = "The node convention: mean vs true Rahu–Ketu differ by up to about 1.5°, and only the nodes move. If only your Rahu/Ketu differ, this is almost certainly it.";
+          else if (arcmin <= 100) cause = "A substantially different ayanamsa (the Raman class runs about 1.4° behind Lahiri today), or — for the Lagna — a birth-time or timezone difference of a few minutes. Compare the ayanamsa each site prints.";
+          else cause = "Too large for a convention difference on the same inputs. Recheck the inputs themselves: birth date, time (AM/PM and rounding), birthplace coordinates, and the historical timezone offset — especially for births before 1970.";
+          out.innerHTML = "<p><strong>Difference: " + diff.toFixed(2) + "° (" + arcmin + "′).</strong> " + cause + "</p>";
+        });
+      })();
+    </script>
+    <h2>The causes, sized</h2>
+    <table class="data"><thead><tr><th>Cause</th><th>Typical size</th><th>What moves</th></tr></thead><tbody>
+      <tr><td>Ayanamsa choice (Lahiri / KP / Raman / True Chitra)</td><td>0.1° – 1.5°</td><td>Every sidereal longitude, equally</td></tr>
+      <tr><td>Mean vs true node</td><td>up to ~1.5°</td><td>Rahu and Ketu only</td></tr>
+      <tr><td>House system (whole-sign vs Placidus / KP)</td><td>house cusps differ; graha signs usually don't</td><td>Bhava cusps and house placements</td></tr>
+      <tr><td>Birthplace precision (city centre vs exact locality)</td><td>arc-minutes on the Lagna</td><td>Mainly the Lagna</td></tr>
+      <tr><td>Historical timezone / LMT handling</td><td>minutes to over a degree on the Lagna</td><td>Everything time-derived; worst before 1970</td></tr>
+      <tr><td>DST handling (births outside India)</td><td>1 hour of time = ~15° of Lagna</td><td>Everything, catastrophically, when wrong</td></tr>
+      <tr><td>Birth-time rounding (“about 5 pm”)</td><td>~1° of Lagna per 4 minutes</td><td>Lagna first, then Moon pada near edges</td></tr>
+      <tr><td>Sunrise convention (disc-centre vs upper limb)</td><td>a few minutes of clock time</td><td>Tithi/vara at dawn, daily timings — not graha degrees</td></tr>
+      <tr><td>Dasha settings (solar vs true tropical year, start rules)</td><td>days to months on boundaries</td><td>Vimshottari period dates, not positions</td></tr>
+    </tbody></table>
+    <h2>How to compare fairly</h2>
+    <p>Set both sites to the same ayanamsa, the same node type and the same birth
+    inputs, then compare. What remains should be rounding — and if it isn't, one of
+    the two has a real defect, and the one that publishes its benchmark is the one
+    you can check. KundliVed prints every setting on the chart itself (the Chart
+    Receipt), offers a “Compare With Another Software” view in the calculator, and
+    publishes its <a href="/accuracy-benchmark/">103-chart benchmark</a> so the
+    comparison never has to rest on anyone's say-so. We never call a competitor
+    “wrong” for a different convention — only different, and we invite corrections
+    the same way: the <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report">report channel</a> is public.</p>
+    <h2>Questions people ask</h2>
+    <h3>Two sites show different degrees for my birth. Which one is wrong?</h3><p>Usually neither — they are using different conventions, often unprinted ones. A difference is a defect only when the same conventions still disagree beyond rounding.</p>
+    <h3>What is the single most common cause?</h3><p>The ayanamsa — up to about a degree and a half between the common systems today.</p>
+    <h3>Why is only my Rahu/Ketu different?</h3><p>The node convention: mean vs true nodes differ by up to ~1.5°, and nothing else moves.</p>
+    <h3>Can a few minutes of birth time really change the chart?</h3><p>Yes — the Lagna moves about a degree every four minutes. See the <a href="/sandhi-calculator/">Sandhi calculator</a> and the <a href="/guides/birth-time-uncertainty">birth-time uncertainty guide</a>.</p>
+    
+    
+    <section class="related">
+      <h2>Related Tools &amp; Guides</h2>
+      <ul class="tight"><li><a href="/methodology/ayanamsa-comparison/">Ayanamsa Comparison — methodology</a> — The four values today, and what each does to a chart.</li><li><a href="/methodology/timezone-accuracy/">Timezone Accuracy — methodology</a> — LMT, wartime offsets, and the cases tzdb misses.</li><li><a href="/accuracy-benchmark/">Accuracy Benchmark — 103 charts in full</a> — What “agreeing under the same conventions” looks like, measured.</li><li><a href="/guides/why-numbers-differ">Why numbers differ — the short guide</a> — The four commonest conventions, in brief.</li></ul>
+    </section>
+    <footer>
+      <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
+      sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
+      convention), printed openly on every page. These public pages contain no
+      personal data; the calculator itself never stores birth data.</p>
+      <p><a href="/">KundliVed</a> · <a href="/guides/accuracy">How we verify our numbers</a> ·
+      <a href="/api/v1/index.json">Static JSON API</a> · AGPL-3.0</p>
+      <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> ·
+      <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
+      <a href="/guides/">Guides</a></p>
+      <p><a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> ·
+      <a href="/hi/">हिन्दी</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
+      <a href="/calendar/">Festival Calendar</a></p>
+      <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
+      <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
+      <a href="/follow/">Follow KundliVed</a></p>
+    </footer>
+  </div>
+</body>
+</html>

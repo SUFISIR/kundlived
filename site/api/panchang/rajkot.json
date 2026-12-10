@@ -2,25 +2,25 @@
  "city": "Rajkot",
  "citySlug": "rajkot",
  "state": "Gujarat",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "07:18",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "07:19",
  "sunset": "17:59",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:38 – 13:59",
- "yamaganda": "08:38 – 09:58",
- "gulika": "11:18 – 12:38",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:59 – 15:19",
+ "yamaganda": "07:19 – 08:39",
+ "gulika": "09:59 – 11:19",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

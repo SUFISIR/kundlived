@@ -6,11 +6,21 @@
 <atom:link href="https://kundlived.pages.dev/feed.xml" rel="self" type="application/rss+xml"/>
 <description>Today's tithi, nakshatra, yoga and Rahu Kaal for Delhi, computed daily by KundliVed's own engine.</description>
 <language>en</language>
-<lastBuildDate>Tue, 08 Dec 2026 18:45:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 09 Dec 2026 18:45:00 GMT</lastBuildDate>
 <item>
-<title>Daily Panchang — Wednesday, 9 December 2026: Shukla Paksha Pratipada, Jyeshtha</title>
+<title>Daily Panchang — Thursday, 10 December 2026: Shukla Paksha Pratipada, Moola</title>
 <link>https://kundlived.pages.dev/daily/</link>
 <guid isPermaLink="true">https://kundlived.pages.dev/daily/</guid>
+<pubDate>Wed, 09 Dec 2026 18:45:00 GMT</pubDate>
+<description>KundliVed Daily Panchang — Thursday, 10 December 2026 (Delhi)
+Tithi: Shukla Paksha Pratipada · Nakshatra: Moola (pada 2) · Yoga: Shula · Karana: Bava
+Sunrise 07:07 · Sunset 17:20 · Rahu Kaal 13:30 – 14:47
+Full panchang: https://kundlived.pages.dev/panchanga/delhi/</description>
+</item>
+<item>
+<title>Daily Panchang — Wednesday, 9 December 2026: Shukla Paksha Pratipada, Jyeshtha</title>
+<link>https://kundlived.pages.dev/daily/2026-12-09/</link>
+<guid isPermaLink="true">https://kundlived.pages.dev/daily/2026-12-09/</guid>
 <pubDate>Tue, 08 Dec 2026 18:45:00 GMT</pubDate>
 <description>KundliVed Daily Panchang — Wednesday, 9 December 2026 (Delhi)
 Tithi: Shukla Paksha Pratipada · Nakshatra: Jyeshtha (pada 2) · Yoga: Dhriti · Karana: Kimstughna
@@ -295,16 +305,6 @@ Full panchang: https://kundlived.pages.dev/panchanga/delhi/</description>
 <description>KundliVed Daily Panchang — Wednesday, 11 November 2026 (Delhi)
 Tithi: Shukla Paksha Dwitiya · Nakshatra: Anuradha (pada 4) · Yoga: Atiganda · Karana: Kaulava
 Sunrise 06:44 · Sunset 17:25 · Rahu Kaal 12:05 – 13:25
-Full panchang: https://kundlived.pages.dev/panchanga/delhi/</description>
-</item>
-<item>
-<title>Daily Panchang — Tuesday, 10 November 2026: Shukla Paksha Pratipada, Vishakha</title>
-<link>https://kundlived.pages.dev/daily/2026-11-10/</link>
-<guid isPermaLink="true">https://kundlived.pages.dev/daily/2026-11-10/</guid>
-<pubDate>Mon, 09 Nov 2026 18:45:00 GMT</pubDate>
-<description>KundliVed Daily Panchang — Tuesday, 10 November 2026 (Delhi)
-Tithi: Shukla Paksha Pratipada · Nakshatra: Vishakha (pada 4) · Yoga: Shobhana · Karana: Bava
-Sunrise 06:43 · Sunset 17:26 · Rahu Kaal 14:45 – 16:05
 Full panchang: https://kundlived.pages.dev/panchanga/delhi/</description>
 </item>
 </channel>

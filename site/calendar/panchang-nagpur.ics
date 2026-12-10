@@ -13,24 +13,8 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:panchang-nagpur-2026-12-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
-DTSTART;VALUE=DATE:20261207
-DTEND;VALUE=DATE:20261208
-SUMMARY:Chaturdashi · Vishakha — Nagpur Panchang
-DESCRIPTION:Tithi Chaturdashi\, Nakshatra Vishakha pada 3\, Yoga Atiganda\, Karana Vishti. Sunrise 06:41\, sunset 17:27. Full day: https://kundlived.pages.dev/panchanga/nagpur/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-nagpur-2026-12-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
-DTSTART;TZID=Asia/Kolkata:20261207T080200
-DTEND;TZID=Asia/Kolkata:20261207T092300
-SUMMARY:Rahu Kaal — Nagpur
-DESCRIPTION:Rahu Kaal in Nagpur: 08:02 – 09:23 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261208
 DTEND;VALUE=DATE:20261209
 SUMMARY:Amavasya · Anuradha — Nagpur Panchang
@@ -38,7 +22,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Anuradha pada 3\, Yoga Sukarma\, Karana C
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261208T144600
 DTEND;TZID=Asia/Kolkata:20261208T160700
 SUMMARY:Rahu Kaal — Nagpur
@@ -46,7 +30,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 14:46 – 16:07 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-09@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Pratipada · Jyeshtha — Nagpur Panchang
@@ -54,7 +38,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Jyeshtha pada 2\, Yoga Dhriti\, Karana K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-09@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261209T120500
 DTEND;TZID=Asia/Kolkata:20261209T132600
 SUMMARY:Rahu Kaal — Nagpur
@@ -62,7 +46,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 12:05 – 13:26 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-10@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:Pratipada · Moola — Nagpur Panchang
@@ -70,7 +54,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Moola pada 2\, Yoga Shula\, Karana Bava.
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-10@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261210T132600
 DTEND;TZID=Asia/Kolkata:20261210T144700
 SUMMARY:Rahu Kaal — Nagpur
@@ -78,7 +62,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 13:26 – 14:47 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-11@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Dwitiya · Purva Ashadha — Nagpur Panchang
@@ -86,7 +70,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Purva Ashadha pada 1\, Yoga Ganda\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-11@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261211T104600
 DTEND;TZID=Asia/Kolkata:20261211T120600
 SUMMARY:Rahu Kaal — Nagpur
@@ -94,7 +78,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 10:46 – 12:06 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-12@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:Tritiya · Uttara Ashadha — Nagpur Panchang
@@ -102,7 +86,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Uttara Ashadha pada 1\, Yoga Vriddhi\, Kar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-12@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261212T092600
 DTEND;TZID=Asia/Kolkata:20261212T104600
 SUMMARY:Rahu Kaal — Nagpur
@@ -110,7 +94,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 09:26 – 10:46 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-13@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261213
 DTEND;VALUE=DATE:20261214
 SUMMARY:Chaturthi · Shravana — Nagpur Panchang
@@ -118,7 +102,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Shravana pada 1\, Yoga Dhruva\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-13@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261213T160900
 DTEND;TZID=Asia/Kolkata:20261213T172900
 SUMMARY:Rahu Kaal — Nagpur
@@ -126,7 +110,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 16:09 – 17:29 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-14@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Panchami · Shravana — Nagpur Panchang
@@ -134,7 +118,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Shravana pada 4\, Yoga Vyaghata\, Karana 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-14@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261214T080600
 DTEND;TZID=Asia/Kolkata:20261214T092700
 SUMMARY:Rahu Kaal — Nagpur
@@ -142,7 +126,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 08:06 – 09:27 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-15@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Shashthi · Dhanishta — Nagpur Panchang
@@ -150,7 +134,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Dhanishta pada 4\, Yoga Harshana\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-15@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261215T144900
 DTEND;TZID=Asia/Kolkata:20261215T161000
 SUMMARY:Rahu Kaal — Nagpur
@@ -158,7 +142,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 14:49 – 16:10 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-16@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261216
 DTEND;VALUE=DATE:20261217
 SUMMARY:Saptami · Shatabhisha — Nagpur Panchang
@@ -166,7 +150,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Shatabhisha pada 3\, Yoga Vajra\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-16@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261216T120900
 DTEND;TZID=Asia/Kolkata:20261216T132900
 SUMMARY:Rahu Kaal — Nagpur
@@ -174,7 +158,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 12:09 – 13:29 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-17@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Ashtami · Purva Bhadrapada — Nagpur Panchang
@@ -182,7 +166,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Purva Bhadrapada pada 3\, Yoga Siddhi\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-17@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261217T133000
 DTEND;TZID=Asia/Kolkata:20261217T145000
 SUMMARY:Rahu Kaal — Nagpur
@@ -190,7 +174,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 13:30 – 14:50 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-18@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:Navami · Uttara Bhadrapada — Nagpur Panchang
@@ -198,7 +182,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Uttara Bhadrapada pada 3\, Yoga Vyatipata\,
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-18@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261218T104900
 DTEND;TZID=Asia/Kolkata:20261218T121000
 SUMMARY:Rahu Kaal — Nagpur
@@ -206,7 +190,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 10:49 – 12:10 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-19@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:Dashami · Revati — Nagpur Panchang
@@ -214,7 +198,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Revati pada 3\, Yoga Variyan\, Karana Tait
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-19@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261219T092900
 DTEND;TZID=Asia/Kolkata:20261219T105000
 SUMMARY:Rahu Kaal — Nagpur
@@ -222,7 +206,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 09:29 – 10:50 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-20@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261220
 DTEND;VALUE=DATE:20261221
 SUMMARY:Ekadashi · Ashwini — Nagpur Panchang
@@ -230,7 +214,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Ashwini pada 3\, Yoga Parigha\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-20@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261220T161200
 DTEND;TZID=Asia/Kolkata:20261220T173200
 SUMMARY:Rahu Kaal — Nagpur
@@ -238,7 +222,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 16:12 – 17:32 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-21@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
 SUMMARY:Dwadashi · Bharani — Nagpur Panchang
@@ -246,7 +230,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Bharani pada 3\, Yoga Siddha\, Karana Bav
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-21@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261221T081000
 DTEND;TZID=Asia/Kolkata:20261221T093000
 SUMMARY:Rahu Kaal — Nagpur
@@ -254,7 +238,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 08:10 – 09:30 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-22@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261222
 DTEND;VALUE=DATE:20261223
 SUMMARY:Trayodashi · Krittika — Nagpur Panchang
@@ -262,7 +246,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Krittika pada 4\, Yoga Sadhya\, Karana 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-22@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261222T145200
 DTEND;TZID=Asia/Kolkata:20261222T161300
 SUMMARY:Rahu Kaal — Nagpur
@@ -270,7 +254,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 14:52 – 16:13 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261223
 DTEND;VALUE=DATE:20261224
 SUMMARY:Chaturdashi · Rohini — Nagpur Panchang
@@ -278,7 +262,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261223T121200
 DTEND;TZID=Asia/Kolkata:20261223T133200
 SUMMARY:Rahu Kaal — Nagpur
@@ -286,7 +270,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 12:12 – 13:32 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Purnima · Ardra — Nagpur Panchang
@@ -294,7 +278,7 @@ DESCRIPTION:Tithi Purnima\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bava. 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261224T133300
 DTEND;TZID=Asia/Kolkata:20261224T145300
 SUMMARY:Rahu Kaal — Nagpur
@@ -302,7 +286,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 13:33 – 14:53 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Dwitiya · Punarvasu — Nagpur Panchang
@@ -310,7 +294,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 1\, Yoga Brahma\, Karana Ta
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261225T105300
 DTEND;TZID=Asia/Kolkata:20261225T121300
 SUMMARY:Rahu Kaal — Nagpur
@@ -318,7 +302,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 10:53 – 12:13 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Tritiya · Pushya — Nagpur Panchang
@@ -326,7 +310,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T093300
 DTEND;TZID=Asia/Kolkata:20261226T105300
 SUMMARY:Rahu Kaal — Nagpur
@@ -334,7 +318,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 09:33 – 10:53 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Chaturthi · Ashlesha — Nagpur Panchang
@@ -342,7 +326,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 2\, Yoga Vishkambha\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T161500
 DTEND;TZID=Asia/Kolkata:20261227T173600
 SUMMARY:Rahu Kaal — Nagpur
@@ -350,7 +334,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 16:15 – 17:36 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Panchami · Magha — Nagpur Panchang
@@ -358,7 +342,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitil
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T081300
 DTEND;TZID=Asia/Kolkata:20261228T093400
 SUMMARY:Rahu Kaal — Nagpur
@@ -366,7 +350,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 08:13 – 09:34 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Shashthi · Purva Phalguni — Nagpur Panchang
@@ -374,7 +358,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T145600
 DTEND;TZID=Asia/Kolkata:20261229T161600
 SUMMARY:Rahu Kaal — Nagpur
@@ -382,7 +366,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 14:56 – 16:16 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Saptami · Uttara Phalguni — Nagpur Panchang
@@ -390,7 +374,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T121600
 DTEND;TZID=Asia/Kolkata:20261230T133600
 SUMMARY:Rahu Kaal — Nagpur
@@ -398,7 +382,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 12:16 – 13:36 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Ashtami · Hasta — Nagpur Panchang
@@ -406,7 +390,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T133700
 DTEND;TZID=Asia/Kolkata:20261231T145700
 SUMMARY:Rahu Kaal — Nagpur
@@ -414,7 +398,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 13:37 – 14:57 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Navami · Chitra — Nagpur Panchang
@@ -422,7 +406,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T105600
 DTEND;TZID=Asia/Kolkata:20270101T121700
 SUMMARY:Rahu Kaal — Nagpur
@@ -430,7 +414,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 10:56 – 12:17 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Dashami · Swati — Nagpur Panchang
@@ -438,7 +422,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Visht
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T093600
 DTEND;TZID=Asia/Kolkata:20270102T105600
 SUMMARY:Rahu Kaal — Nagpur
@@ -446,7 +430,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 09:36 – 10:56 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Ekadashi · Vishakha — Nagpur Panchang
@@ -454,7 +438,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Ba
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T161900
 DTEND;TZID=Asia/Kolkata:20270103T174000
 SUMMARY:Rahu Kaal — Nagpur
@@ -462,7 +446,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 16:19 – 17:40 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Dwadashi · Anuradha — Nagpur Panchang
@@ -470,7 +454,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Tai
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T081600
 DTEND;TZID=Asia/Kolkata:20270104T093700
 SUMMARY:Rahu Kaal — Nagpur
@@ -478,7 +462,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 08:16 – 09:37 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trayodashi · Jyeshtha — Nagpur Panchang
@@ -486,7 +470,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 1\, Yoga Ganda\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T150000
 DTEND;TZID=Asia/Kolkata:20270105T162100
 SUMMARY:Rahu Kaal — Nagpur
@@ -494,7 +478,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 15:00 – 16:21 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Chaturdashi · Moola — Nagpur Panchang
@@ -502,7 +486,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T121900
 DTEND;TZID=Asia/Kolkata:20270106T134000
 SUMMARY:Rahu Kaal — Nagpur
@@ -510,7 +494,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 12:19 – 13:40 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Amavasya · Purva Ashadha — Nagpur Panchang
@@ -518,7 +502,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270107T134000
 DTEND;TZID=Asia/Kolkata:20270107T150100
 SUMMARY:Rahu Kaal — Nagpur
@@ -526,7 +510,7 @@ DESCRIPTION:Rahu Kaal in Nagpur: 13:40 – 15:01 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-nagpur-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Pratipada · Purva Ashadha — Nagpur Panchang
@@ -534,10 +518,26 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-nagpur-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261209T000000Z
+DTSTAMP:20261210T000000Z
 DTSTART;TZID=Asia/Kolkata:20270108T105900
 DTEND;TZID=Asia/Kolkata:20270108T122000
 SUMMARY:Rahu Kaal — Nagpur
 DESCRIPTION:Rahu Kaal in Nagpur: 10:59 – 12:20 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-nagpur-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261210T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Dwitiya · Uttara Ashadha — Nagpur Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Karana Balava. Sunrise 06:56\, sunset 17:44. Full day: https://kundlived.pages.dev/panchanga/nagpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-nagpur-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261210T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T093800
+DTEND;TZID=Asia/Kolkata:20270109T105900
+SUMMARY:Rahu Kaal — Nagpur
+DESCRIPTION:Rahu Kaal in Nagpur: 09:38 – 10:59 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
 END:VEVENT
 END:VCALENDAR

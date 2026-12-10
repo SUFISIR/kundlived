@@ -2,25 +2,25 @@
  "city": "Kolkata",
  "citySlug": "kolkata",
  "state": "West Bengal",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "06:08",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "06:09",
  "sunset": "16:48",
  "tithi": {
-  "name": "Amavasya",
-  "number": 30
+  "name": "Pratipada",
+  "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Naga",
- "moonSign": "Scorpio",
- "rahuKaal": "11:28 – 12:48",
- "yamaganda": "07:28 – 08:48",
- "gulika": "10:08 – 11:28",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "12:49 – 14:08",
+ "yamaganda": "06:09 – 07:29",
+ "gulika": "08:49 – 10:09",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

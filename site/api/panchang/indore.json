@@ -2,8 +2,8 @@
  "city": "Indore",
  "citySlug": "indore",
  "state": "Madhya Pradesh",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "06:59",
  "sunset": "17:38",
  "tithi": {
@@ -11,16 +11,16 @@
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:18 – 13:38",
- "yamaganda": "08:19 – 09:38",
- "gulika": "10:58 – 12:18",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:39 – 14:58",
+ "yamaganda": "06:59 – 08:19",
+ "gulika": "09:39 – 10:59",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

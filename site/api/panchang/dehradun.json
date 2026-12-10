@@ -2,25 +2,25 @@
  "city": "Dehradun",
  "citySlug": "dehradun",
  "state": "Uttarakhand",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "07:06",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "07:07",
  "sunset": "17:13",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:10 – 13:25",
- "yamaganda": "08:22 – 09:38",
- "gulika": "10:54 – 12:10",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:26 – 14:41",
+ "yamaganda": "07:07 – 08:23",
+ "gulika": "09:39 – 10:54",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

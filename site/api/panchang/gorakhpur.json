@@ -2,25 +2,25 @@
  "city": "Gorakhpur",
  "citySlug": "gorakhpur",
  "state": "Uttar Pradesh",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "06:37",
- "sunset": "16:59",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "06:38",
+ "sunset": "17:00",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "11:48 – 13:06",
- "yamaganda": "07:55 – 09:13",
- "gulika": "10:30 – 11:48",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:06 – 14:24",
+ "yamaganda": "06:38 – 07:55",
+ "gulika": "09:13 – 10:31",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

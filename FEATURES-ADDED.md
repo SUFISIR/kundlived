@@ -2246,3 +2246,32 @@ Full narrative in SEO-AUDIT.md §11.
   **103/103**, e2e **295/295** locally. Site files 11,141 (guard
   19,000). New pages: 40 (26 daily rashifal, 10 grahan, 3 dosha,
   1 sade-sati calculator).
+
+## SEO Round 3 — benchmark flagship, calculators, 2027 cluster, Marathi pilot (2026-12-09)
+
+Owner approved the full Round 3 list ("Do all") from the three external
+reviews; A1 (custom domain) explicitly excluded (owner declined twice).
+Full detail: SEO-AUDIT.md §12. Shipped: B1 homepage retargeting
+("Free Kundli (Janam Kundli) Online"; homepage owns the head query);
+B2 /accuracy-benchmark/ (all 103 cases + downloadable JSON/CSV dataset
+v1.0.0 + Dataset schema) and three /methodology/ pages; B3
+/why-kundli-differs/ article + difference-checker tool; B4 eight
+single-purpose calculator landings with working on-device tools
+(Vimshottari, Navamsa, Shadbala, Ashtakavarga, Nakshatra, Moon sign,
+Lagna, Gun Milan — all calling the engine's own exported functions);
+B5 /panchang-2027/ + /vivah-muhurat-2027/ (284/364 days pass Delhi's
+chart-independent marriage filters; griha pravesh honestly unpublished
+— no declared rule-set); C1/C2 eleven new guides + /houses/ reference
+(13 pages) + /ayanamsa-by-year/ (1900–2100 + CSV); C3 Hindi guide +
+/hi/ resource links and the Marathi daily-rashifal pilot (13 evergreen
+pages, reciprocal hreflang); C4 /show-your-math/ + DPDP privacy guide;
+D1 footer + city-silo internal links; D2 About trust-layer extension
+(editorial + corrections policies, named author, honest no-reviewer
+line, Person/Organization sameAs schema); D3 outreach drafts saved,
+nothing sent; D4 Bing prepared (owner sign-in step remains). E-items
+verified: trailing-slash audit 0 violations over 16,160 links; claims
+audit fixes (ayanamsa scope EN/HI/MR/TA, without-ads FAQ exception);
+file budget 11,198 (10,256 JSON, rolling API window bounded); no
+llms.txt. Battery 37/37 suites 0 failed, benchmark 103/103, e2e
+295/295, golden + benchmark hashes byte-identical. Sitemap union
+423 → 477 URLs.

@@ -2,25 +2,25 @@
  "city": "Madurai",
  "citySlug": "madurai",
  "state": "Tamil Nadu",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "06:26",
- "sunset": "17:52",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "06:27",
+ "sunset": "17:53",
  "tithi": {
   "name": "Pratipada",
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:09 – 13:35",
- "yamaganda": "07:52 – 09:18",
- "gulika": "10:43 – 12:09",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:35 – 15:01",
+ "yamaganda": "06:27 – 07:52",
+ "gulika": "09:18 – 10:44",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

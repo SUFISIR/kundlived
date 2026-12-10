@@ -2,8 +2,8 @@
  "city": "Ludhiana",
  "citySlug": "ludhiana",
  "state": "Punjab",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "07:17",
  "sunset": "17:20",
  "tithi": {
@@ -11,16 +11,16 @@
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:18 – 13:34",
- "yamaganda": "08:32 – 09:47",
- "gulika": "11:03 – 12:18",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:34 – 14:49",
+ "yamaganda": "07:17 – 08:33",
+ "gulika": "09:48 – 11:03",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

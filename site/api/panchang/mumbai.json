@@ -2,8 +2,8 @@
  "city": "Mumbai",
  "citySlug": "mumbai",
  "state": "Maharashtra",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "07:04",
  "sunset": "17:57",
  "tithi": {
@@ -11,16 +11,16 @@
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:30 – 13:52",
- "yamaganda": "08:25 – 09:47",
- "gulika": "11:09 – 12:30",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:52 – 15:14",
+ "yamaganda": "07:04 – 08:26",
+ "gulika": "09:47 – 11:09",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334

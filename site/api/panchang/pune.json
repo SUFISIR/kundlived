@@ -2,8 +2,8 @@
  "city": "Pune",
  "citySlug": "pune",
  "state": "Maharashtra",
- "date": "2026-12-09",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-10",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "06:59",
  "sunset": "17:54",
  "tithi": {
@@ -11,16 +11,16 @@
   "number": 1
  },
  "nakshatra": {
-  "name": "Jyeshtha",
+  "name": "Moola",
   "pada": 2,
-  "lord": "Mercury"
+  "lord": "Ketu"
  },
- "yoga": "Dhriti",
- "karana": "Kimstughna",
- "moonSign": "Scorpio",
- "rahuKaal": "12:26 – 13:48",
- "yamaganda": "08:20 – 09:42",
- "gulika": "11:04 – 12:26",
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:49 – 15:10",
+ "yamaganda": "06:59 – 08:21",
+ "gulika": "09:43 – 11:05",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2334
