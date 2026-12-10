@@ -1726,3 +1726,19 @@ Object.assign(TA, {
   newBadge: "புதியது",
   advSettings: "மேம்பட்ட அமைப்புகள்",
 });
+
+// Design stages S3/S4 (2026-12-10): profiles-modal empty state +
+// skip-to-content link. Key parity across hi/mr/ta, as every other
+// dictionary block; English lives in the HTML.
+Object.assign(HI, {
+  profEmpty: "अभी कोई सहेजी गई प्रोफ़ाइल नहीं है — जन्म विवरण भरें और उन्हें यहाँ रखने के लिए “+ वर्तमान विवरण सहेजें” दबाएँ।",
+  skipToContent: "मुख्य सामग्री पर जाएँ",
+});
+Object.assign(MR, {
+  profEmpty: "अजून कोणतीही जतन केलेली प्रोफाइल नाही — जन्म तपशील भरा आणि ते येथे ठेवण्यासाठी “+ सध्याचे तपशील जतन करा” दाबा.",
+  skipToContent: "मुख्य मजकुराकडे जा",
+});
+Object.assign(TA, {
+  profEmpty: "இன்னும் சேமித்த சுயவிவரங்கள் இல்லை — பிறப்பு விவரங்களை நிரப்பி, அவற்றை இங்கே வைக்க “+ தற்போதைய விவரங்களைச் சேமி” என்பதைத் தட்டவும்.",
+  skipToContent: "முக்கிய உள்ளடக்கத்திற்குச் செல்",
+});

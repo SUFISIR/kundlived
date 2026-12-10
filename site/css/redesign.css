@@ -714,3 +714,66 @@ footer { padding-top: var(--p-space-5); }
   :root[data-theme="paper"],
   :root[data-theme="light"] { --focus: var(--p-marigold-600); }
 }
+
+/* ================================================================
+   DESIGN STAGES S1–S4 — 2026-12-10 (owner-approved)
+   From the read-only design audit (Impeccable + ui-ux-pro-max):
+   measured defects only, presentation-only, tokens only — no new
+   colours, no identity change. S5 (generated-page type scale) was
+   NOT approved; generated pages are untouched.
+   ================================================================ */
+
+/* S1 — Touch-target stragglers. Audit measured at 390px: footer
+   links 19px tall (several added in the SEO rounds, never in the
+   Phase 6 set), trust-strip links ~21px, Daily #monthBtn 42px,
+   and the "Explain this" note links under 44px. Inline links get
+   an inline-flex 44px box so the tap target, not just the glyph
+   line, meets the project standard. Checkbox rows (F8): the
+   input box is 20px but the label is the effective target — the
+   unsure-time label measured 308×26px, i.e. under 44px tall, so
+   the row itself is raised; the cloud-check label was already
+   231px tall and is unaffected in practice. */
+.site-footer a, .trust-strip a {
+  display: inline-flex; align-items: center;
+  min-height: 44px; padding-inline: 0.15em; vertical-align: middle;
+}
+#monthBtn, #calRahuBtn { min-height: 44px; }
+#daily .note-text a {
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.check-row { min-height: 44px; }
+/* The intake form's fold budget is pinned by e2e (Generate above
+   the fold at 360px): the taller row would push it 18px down, so
+   inside the intake card the extra height is absorbed into the
+   12px grid gaps via negative block margins — tap area stays
+   44px, layout height is byte-identical to before. */
+#kundliForm .check-row { margin-block: -9px; }
+
+/* S2 — Gold-text + focus unification. .promise-grid .num rendered
+   --gold (#C68B17) at 12.48px bold ≈2.6–3.0:1 on paper/white —
+   the same defect class Phase 7 fixed for --focus/--kicker. It
+   now takes --pod-kicker (marigold-600 #7D550A on paper, the
+   dark-theme marigold-400 in dark — the token already switches).
+   The hero CTAs carried their own 2px --gold focus ring at
+   offset 3px; they now take the system ring every other stop
+   has (3px var(--focus), offset 2px). The primary CTA's resting
+   glow shadow is identity and stays. */
+.promise-grid .num { color: var(--pod-kicker); }
+.hero-cta:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* S3 — Accordion inset: details.math-source content sat flush to
+   the panel border (only border-top + padding-top existed). */
+details.math-source { padding-inline: var(--p-space-3, 0.75rem); }
+
+/* S4 — Skip link (visually hidden until focused, standard
+   pattern) + small-text floor: the field-label <small> computed
+   to 11.67px; 12px is the floor. Colours are existing tokens. */
+.skip-link {
+  position: absolute; left: var(--p-space-3, 0.75rem); top: -100px;
+  z-index: 200; padding: 0.65rem 1rem; border-radius: var(--btn-radius, 10px);
+  background: var(--btn-bg); color: var(--btn-ink);
+  font-weight: 600; text-decoration: none;
+}
+.skip-link:focus-visible { top: var(--p-space-3, 0.75rem); }
+.field-label small { font-size: 12px; }
+@media print { .skip-link { display: none !important; } }

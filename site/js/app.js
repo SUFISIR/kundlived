@@ -1975,6 +1975,14 @@ function paintProfileSelects() {
     if (list.some((p) => p.id === cur)) lib.value = cur;
     else if (activeId && list.some((p) => p.id === activeId)) lib.value = activeId;
   }
+  // S3 empty state: explanatory copy + Load disabled when there is
+  // nothing to load (the note is visible by default in the HTML so
+  // the shell fallback also shows it; this hides it once profiles
+  // exist).
+  const emptyNote = $("profileEmptyNote");
+  if (emptyNote) emptyNote.hidden = list.length > 0;
+  const loadBtn = $("profileLoadBtn");
+  if (loadBtn) loadBtn.disabled = list.length === 0;
   const sw = $("profileSwitch");
   if (sw) {
     sw.innerHTML = opts || `<option value="">—</option>`;

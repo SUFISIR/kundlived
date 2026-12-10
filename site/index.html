@@ -144,6 +144,7 @@
   <link rel="stylesheet" href="css/redesign.css">
 </head>
 <body>
+  <a class="skip-link" href="#mainContent" data-i18n="skipToContent">Skip to main content</a>
   <div class="cosmos-bg" aria-hidden="true"></div>
 
   <div class="wrap">
@@ -266,7 +267,7 @@
       </div>
     </aside>
 
-    <main>
+    <main id="mainContent" tabindex="-1">
       <!-- HERO & INTAKE -->
       <section class="hero" id="top">
         <div class="watermark" aria-hidden="true" lang="hi">कुंडली</div>
@@ -1856,6 +1857,7 @@
         <button type="button" class="modal-close" id="profilesModalClose" aria-label="Close">×</button>
       </div>
             <div class="profiles-box" id="profilesBox">
+              <p class="note-text" id="profileEmptyNote" data-i18n="profEmpty">No saved profiles yet — fill in the birth details and tap “+ Save Current Details” to keep them here.</p>
               <div class="form-row">
                 <label class="field">
                   <span class="field-label" data-i18n="profSaved">Saved profiles (this device only)</span>
