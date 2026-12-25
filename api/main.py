@@ -75,6 +75,28 @@ async def request_guards(request: Request, call_next):
             except ValueError:
                 return JSONResponse({"detail": "Invalid Content-Length header."}, status_code=400)
 
+        # Enforce the cap on the actual streamed bytes as well. Content-
+        # Length is optional for chunked/HTTP2 requests and cannot be the
+        # only guard. Buffer at most MAX_BODY_BYTES, then replay the
+        # bounded body to FastAPI for normal Pydantic parsing.
+        body = bytearray()
+        try:
+            async for chunk in request.stream():
+                if len(body) + len(chunk) > MAX_BODY_BYTES:
+                    return JSONResponse({"detail": "Request body too large."}, status_code=413)
+                body.extend(chunk)
+        except Exception:
+            return JSONResponse({"detail": "Could not read request body."}, status_code=400)
+
+        replayed = False
+        async def receive():
+            nonlocal replayed
+            if replayed:
+                return {"type": "http.request", "body": b"", "more_body": False}
+            replayed = True
+            return {"type": "http.request", "body": bytes(body), "more_body": False}
+        request = Request(request.scope, receive)
+
         render_ip = request.headers.get("true-client-ip", "").strip() if os.environ.get("RENDER") == "true" else ""
         ip = render_ip or (request.client.host if request.client else "unknown")
         now = time.monotonic()

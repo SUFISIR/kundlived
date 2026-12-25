@@ -51,6 +51,23 @@ def post_status(path, payload, extra_headers=None):
         return e.code
 
 
+def post_chunked_status(path, payload):
+    """Send JSON without Content-Length to exercise the streamed body cap."""
+    import http.client
+    from urllib.parse import urlsplit
+    target = urlsplit(BASE)
+    conn = http.client.HTTPConnection(target.hostname, target.port or 80, timeout=30)
+    raw = json.dumps(payload).encode()
+    chunks = (raw[i:i + 4096] for i in range(0, len(raw), 4096))
+    conn.request("POST", path, body=chunks,
+                 headers={"Content-Type": "application/json"}, encode_chunked=True)
+    response = conn.getresponse()
+    status = response.status
+    response.read()
+    conn.close()
+    return status
+
+
 def main():
     golden = json.load(open("qa/golden-chart.json"))
     passed = failed = 0
@@ -142,7 +159,8 @@ def main():
 
     # Oversized body → 413 (16 KB cap in the request-guards middleware).
     big = {**base, "pad": "x" * 20000}
-    ok("kundli oversized body → 413", post_status("/api/kundli", big) == 413)
+    ok("kundli oversized body with Content-Length → 413", post_status("/api/kundli", big) == 413)
+    ok("kundli oversized chunked body without Content-Length → 413", post_chunked_status("/api/kundli", big) == 413)
 
     # Rate limit burst → 429 (default cap: 60 /api requests per minute
     # per IP; this suite has already used some of the window). Runs last.
