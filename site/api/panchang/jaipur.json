@@ -2,25 +2,25 @@
  "city": "Jaipur",
  "citySlug": "jaipur",
  "state": "Rajasthan",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "07:17",
  "sunset": "17:36",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
+  "name": "Pushya",
   "pada": 2,
-  "lord": "Jupiter"
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:09 – 12:26",
- "yamaganda": "15:01 – 16:18",
- "gulika": "08:34 – 09:52",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:52 – 11:09",
+ "yamaganda": "13:44 – 15:02",
+ "gulika": "07:17 – 08:35",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

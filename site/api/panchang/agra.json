@@ -2,25 +2,25 @@
  "city": "Agra",
  "citySlug": "agra",
  "state": "Uttar Pradesh",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "07:09",
- "sunset": "17:26",
+ "sunset": "17:27",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
+  "name": "Pushya",
   "pada": 2,
-  "lord": "Jupiter"
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:00 – 12:17",
- "yamaganda": "14:52 – 16:09",
- "gulika": "08:26 – 09:43",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:44 – 11:01",
+ "yamaganda": "13:35 – 14:52",
+ "gulika": "07:09 – 08:26",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

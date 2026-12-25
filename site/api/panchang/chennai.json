@@ -2,25 +2,25 @@
  "city": "Chennai",
  "citySlug": "chennai",
  "state": "Tamil Nadu",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "06:31",
- "sunset": "17:45",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "06:32",
+ "sunset": "17:46",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 1,
-  "lord": "Jupiter"
+  "name": "Pushya",
+  "pada": 2,
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "10:44 – 12:08",
- "yamaganda": "14:57 – 16:21",
- "gulika": "07:56 – 09:20",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:20 – 10:45",
+ "yamaganda": "13:33 – 14:57",
+ "gulika": "06:32 – 07:56",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

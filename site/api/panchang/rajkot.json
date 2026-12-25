@@ -2,25 +2,25 @@
  "city": "Rajkot",
  "citySlug": "rajkot",
  "state": "Gujarat",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "07:27",
- "sunset": "18:05",
+ "sunset": "18:06",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
+  "name": "Pushya",
   "pada": 2,
-  "lord": "Jupiter"
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:26 – 12:46",
- "yamaganda": "15:26 – 16:46",
- "gulika": "08:47 – 10:07",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "10:07 – 11:27",
+ "yamaganda": "14:07 – 15:26",
+ "gulika": "07:27 – 08:47",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

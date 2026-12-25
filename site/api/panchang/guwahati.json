@@ -2,25 +2,25 @@
  "city": "Guwahati",
  "citySlug": "guwahati",
  "state": "Assam",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "06:11",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "06:12",
  "sunset": "16:34",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 1,
-  "lord": "Jupiter"
+  "name": "Pushya",
+  "pada": 2,
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "10:05 – 11:23",
- "yamaganda": "13:58 – 15:16",
- "gulika": "07:29 – 08:47",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "08:47 – 10:05",
+ "yamaganda": "12:41 – 13:59",
+ "gulika": "06:12 – 07:30",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

@@ -2,25 +2,25 @@
  "city": "Gorakhpur",
  "citySlug": "gorakhpur",
  "state": "Uttar Pradesh",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "06:46",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "06:47",
  "sunset": "17:06",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 1,
-  "lord": "Jupiter"
+  "name": "Pushya",
+  "pada": 2,
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "10:39 – 11:56",
- "yamaganda": "14:31 – 15:48",
- "gulika": "08:04 – 09:21",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:22 – 10:39",
+ "yamaganda": "13:14 – 14:31",
+ "gulika": "06:47 – 08:04",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

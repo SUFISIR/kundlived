@@ -2,25 +2,25 @@
  "city": "Nagpur",
  "citySlug": "nagpur",
  "state": "Maharashtra",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "06:52",
  "sunset": "17:35",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 1,
-  "lord": "Jupiter"
+  "name": "Pushya",
+  "pada": 2,
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "10:53 – 12:13",
- "yamaganda": "14:54 – 16:14",
- "gulika": "08:12 – 09:32",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:33 – 10:53",
+ "yamaganda": "13:34 – 14:54",
+ "gulika": "06:52 – 08:12",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

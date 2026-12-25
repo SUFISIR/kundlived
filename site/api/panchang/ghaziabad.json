@@ -2,25 +2,25 @@
  "city": "Ghaziabad",
  "citySlug": "ghaziabad",
  "state": "Uttar Pradesh",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:14",
- "sunset": "17:25",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "07:15",
+ "sunset": "17:26",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
+  "name": "Pushya",
   "pada": 2,
-  "lord": "Jupiter"
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:03 – 12:20",
- "yamaganda": "14:52 – 16:09",
- "gulika": "08:31 – 09:47",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:47 – 11:04",
+ "yamaganda": "13:37 – 14:53",
+ "gulika": "07:15 – 08:31",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

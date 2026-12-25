@@ -2,25 +2,25 @@
  "city": "Amritsar",
  "citySlug": "amritsar",
  "state": "Punjab",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "07:32",
- "sunset": "17:28",
+ "sunset": "17:29",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
+  "name": "Pushya",
   "pada": 2,
-  "lord": "Jupiter"
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:15 – 12:30",
- "yamaganda": "14:59 – 16:14",
- "gulika": "08:46 – 10:01",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "10:01 – 11:16",
+ "yamaganda": "13:45 – 15:00",
+ "gulika": "07:32 – 08:47",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

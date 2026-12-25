@@ -2,25 +2,25 @@
  "city": "Meerut",
  "citySlug": "meerut",
  "state": "Uttar Pradesh",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "07:14",
- "sunset": "17:23",
+ "sunset": "17:24",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
+  "name": "Pushya",
   "pada": 2,
-  "lord": "Jupiter"
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:02 – 12:19",
- "yamaganda": "14:51 – 16:07",
- "gulika": "08:30 – 09:46",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:47 – 11:03",
+ "yamaganda": "13:35 – 14:51",
+ "gulika": "07:14 – 08:31",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

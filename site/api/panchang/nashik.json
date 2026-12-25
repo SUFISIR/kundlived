@@ -2,25 +2,25 @@
  "city": "Nashik",
  "citySlug": "nashik",
  "state": "Maharashtra",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:10",
- "sunset": "17:58",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "07:11",
+ "sunset": "17:59",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
+  "name": "Pushya",
   "pada": 2,
-  "lord": "Jupiter"
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:13 – 12:34",
- "yamaganda": "15:16 – 16:37",
- "gulika": "08:31 – 09:52",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:53 – 11:14",
+ "yamaganda": "13:56 – 15:17",
+ "gulika": "07:11 – 08:32",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

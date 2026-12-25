@@ -2,25 +2,25 @@
  "city": "Madurai",
  "citySlug": "madurai",
  "state": "Tamil Nadu",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "06:34",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "06:35",
  "sunset": "18:00",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 1,
-  "lord": "Jupiter"
+  "name": "Pushya",
+  "pada": 2,
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "10:51 – 12:17",
- "yamaganda": "15:08 – 16:34",
- "gulika": "08:00 – 09:26",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:26 – 10:52",
+ "yamaganda": "13:43 – 15:09",
+ "gulika": "06:35 – 08:00",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

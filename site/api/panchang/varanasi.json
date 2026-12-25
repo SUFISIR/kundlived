@@ -2,25 +2,25 @@
  "city": "Varanasi",
  "citySlug": "varanasi",
  "state": "Uttar Pradesh",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "06:45",
- "sunset": "17:10",
+ "sunset": "17:11",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 1,
-  "lord": "Jupiter"
+  "name": "Pushya",
+  "pada": 2,
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "10:39 – 11:58",
- "yamaganda": "14:34 – 15:52",
- "gulika": "08:03 – 09:21",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:22 – 10:40",
+ "yamaganda": "13:16 – 14:35",
+ "gulika": "06:45 – 08:03",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

@@ -13,24 +13,8 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:panchang-chandigarh-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:Chaturdashi · Rohini — Chandigarh Panchang
-DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana Vanija. Sunrise 07:21\, sunset 17:22. Full day: https://kundlived.pages.dev/panchanga/chandigarh/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-chandigarh-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;TZID=Asia/Kolkata:20261223T122100
-DTEND;TZID=Asia/Kolkata:20261223T133600
-SUMMARY:Rahu Kaal — Chandigarh
-DESCRIPTION:Rahu Kaal in Chandigarh: 12:21 – 13:36 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
 UID:panchang-chandigarh-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Pratipada · Ardra — Chandigarh Panchang
@@ -38,7 +22,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bala
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261224T133700
 DTEND;TZID=Asia/Kolkata:20261224T145200
 SUMMARY:Rahu Kaal — Chandigarh
@@ -46,7 +30,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 13:37 – 14:52 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Dwitiya · Punarvasu — Chandigarh Panchang
@@ -54,7 +38,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 2\, Yoga Brahma\, Karana Ta
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261225T110700
 DTEND;TZID=Asia/Kolkata:20261225T122200
 SUMMARY:Rahu Kaal — Chandigarh
@@ -62,7 +46,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 11:07 – 12:22 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Tritiya · Pushya — Chandigarh Panchang
@@ -70,7 +54,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T095300
 DTEND;TZID=Asia/Kolkata:20261226T110800
 SUMMARY:Rahu Kaal — Chandigarh
@@ -78,7 +62,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 09:53 – 11:08 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Chaturthi · Ashlesha — Chandigarh Panchang
@@ -86,7 +70,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 3\, Yoga Vishkambha\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T160900
 DTEND;TZID=Asia/Kolkata:20261227T172400
 SUMMARY:Rahu Kaal — Chandigarh
@@ -94,7 +78,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 16:09 – 17:24 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Panchami · Magha — Chandigarh Panchang
@@ -102,7 +86,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitil
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T083800
 DTEND;TZID=Asia/Kolkata:20261228T095300
 SUMMARY:Rahu Kaal — Chandigarh
@@ -110,7 +94,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 08:38 – 09:53 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Shashthi · Purva Phalguni — Chandigarh Panchang
@@ -118,7 +102,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T145500
 DTEND;TZID=Asia/Kolkata:20261229T161000
 SUMMARY:Rahu Kaal — Chandigarh
@@ -126,7 +110,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 14:55 – 16:10 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Saptami · Uttara Phalguni — Chandigarh Panchang
@@ -134,7 +118,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T122500
 DTEND;TZID=Asia/Kolkata:20261230T134000
 SUMMARY:Rahu Kaal — Chandigarh
@@ -142,7 +126,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 12:25 – 13:40 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Ashtami · Hasta — Chandigarh Panchang
@@ -150,7 +134,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T134100
 DTEND;TZID=Asia/Kolkata:20261231T145600
 SUMMARY:Rahu Kaal — Chandigarh
@@ -158,7 +142,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 13:41 – 14:56 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Navami · Chitra — Chandigarh Panchang
@@ -166,7 +150,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T111000
 DTEND;TZID=Asia/Kolkata:20270101T122600
 SUMMARY:Rahu Kaal — Chandigarh
@@ -174,7 +158,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 11:10 – 12:26 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Dashami · Swati — Chandigarh Panchang
@@ -182,7 +166,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Visht
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T095500
 DTEND;TZID=Asia/Kolkata:20270102T111100
 SUMMARY:Rahu Kaal — Chandigarh
@@ -190,7 +174,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 09:55 – 11:11 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Ekadashi · Vishakha — Chandigarh Panchang
@@ -198,7 +182,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Ba
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T161300
 DTEND;TZID=Asia/Kolkata:20270103T172900
 SUMMARY:Rahu Kaal — Chandigarh
@@ -206,7 +190,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 16:13 – 17:29 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Dwadashi · Anuradha — Chandigarh Panchang
@@ -214,7 +198,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Tai
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T084000
 DTEND;TZID=Asia/Kolkata:20270104T095600
 SUMMARY:Rahu Kaal — Chandigarh
@@ -222,7 +206,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 08:40 – 09:56 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trayodashi · Jyeshtha — Chandigarh Panchang
@@ -230,7 +214,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 2\, Yoga Ganda\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T145900
 DTEND;TZID=Asia/Kolkata:20270105T161500
 SUMMARY:Rahu Kaal — Chandigarh
@@ -238,7 +222,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 14:59 – 16:15 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Chaturdashi · Moola — Chandigarh Panchang
@@ -246,7 +230,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T122800
 DTEND;TZID=Asia/Kolkata:20270106T134400
 SUMMARY:Rahu Kaal — Chandigarh
@@ -254,7 +238,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 12:28 – 13:44 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Amavasya · Purva Ashadha — Chandigarh Panchang
@@ -262,7 +246,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270107T134400
 DTEND;TZID=Asia/Kolkata:20270107T150000
 SUMMARY:Rahu Kaal — Chandigarh
@@ -270,7 +254,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 13:44 – 15:00 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Pratipada · Purva Ashadha — Chandigarh Panchang
@@ -278,7 +262,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270108T111300
 DTEND;TZID=Asia/Kolkata:20270108T122900
 SUMMARY:Rahu Kaal — Chandigarh
@@ -286,7 +270,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 11:13 – 12:29 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-09@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Dwitiya · Uttara Ashadha — Chandigarh Panchang
@@ -294,7 +278,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-09@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270109T095700
 DTEND;TZID=Asia/Kolkata:20270109T111300
 SUMMARY:Rahu Kaal — Chandigarh
@@ -302,7 +286,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 09:57 – 11:13 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-10@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Tritiya · Shravana — Chandigarh Panchang
@@ -310,7 +294,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Shravana pada 3\, Yoga Vajra\, Karana Tait
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-10@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270110T161800
 DTEND;TZID=Asia/Kolkata:20270110T173400
 SUMMARY:Rahu Kaal — Chandigarh
@@ -318,7 +302,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 16:18 – 17:34 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-11@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Tritiya · Dhanishta — Chandigarh Panchang
@@ -326,7 +310,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Dhanishta pada 3\, Yoga Siddhi\, Karana Ga
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-11@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270111T084100
 DTEND;TZID=Asia/Kolkata:20270111T095800
 SUMMARY:Rahu Kaal — Chandigarh
@@ -334,7 +318,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 08:41 – 09:58 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-12@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Chaturthi · Shatabhisha — Chandigarh Panchang
@@ -342,7 +326,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Shatabhisha pada 3\, Yoga Vyatipata\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-12@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270112T150300
 DTEND;TZID=Asia/Kolkata:20270112T162000
 SUMMARY:Rahu Kaal — Chandigarh
@@ -350,7 +334,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 15:03 – 16:20 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-13@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Panchami · Purva Bhadrapada — Chandigarh Panchang
@@ -358,7 +342,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Purva Bhadrapada pada 2\, Yoga Variyan\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-13@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270113T123100
 DTEND;TZID=Asia/Kolkata:20270113T134700
 SUMMARY:Rahu Kaal — Chandigarh
@@ -366,7 +350,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 12:31 – 13:47 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-14@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Shashthi · Uttara Bhadrapada — Chandigarh Panchang
@@ -374,7 +358,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Uttara Bhadrapada pada 2\, Yoga Parigha\,
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-14@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270114T134800
 DTEND;TZID=Asia/Kolkata:20270114T150500
 SUMMARY:Rahu Kaal — Chandigarh
@@ -382,7 +366,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 13:48 – 15:05 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-15@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Saptami · Revati — Chandigarh Panchang
@@ -390,7 +374,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Revati pada 2\, Yoga Shiva\, Karana Vanija
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-15@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270115T111500
 DTEND;TZID=Asia/Kolkata:20270115T123200
 SUMMARY:Rahu Kaal — Chandigarh
@@ -398,7 +382,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 11:15 – 12:32 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-16@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Ashtami · Ashwini — Chandigarh Panchang
@@ -406,7 +390,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Ashwini pada 2\, Yoga Siddha\, Karana Bava
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-16@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270116T095800
 DTEND;TZID=Asia/Kolkata:20270116T111500
 SUMMARY:Rahu Kaal — Chandigarh
@@ -414,7 +398,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 09:58 – 11:15 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-17@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Navami · Bharani — Chandigarh Panchang
@@ -422,7 +406,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Bharani pada 2\, Yoga Sadhya\, Karana Kaula
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-17@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270117T162300
 DTEND;TZID=Asia/Kolkata:20270117T174000
 SUMMARY:Rahu Kaal — Chandigarh
@@ -430,7 +414,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 16:23 – 17:40 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-18@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Dashami · Krittika — Chandigarh Panchang
@@ -438,7 +422,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Krittika pada 2\, Yoga Shubha\, Karana Gar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-18@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270118T084100
 DTEND;TZID=Asia/Kolkata:20270118T095900
 SUMMARY:Rahu Kaal — Chandigarh
@@ -446,7 +430,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 08:41 – 09:59 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-19@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Ekadashi · Rohini — Chandigarh Panchang
@@ -454,7 +438,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Rohini pada 2\, Yoga Brahma\, Karana Vish
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-19@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270119T150800
 DTEND;TZID=Asia/Kolkata:20270119T162500
 SUMMARY:Rahu Kaal — Chandigarh
@@ -462,7 +446,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 15:08 – 16:25 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-20@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Trayodashi · Mrigashira — Chandigarh Panchang
@@ -470,7 +454,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Mrigashira pada 3\, Yoga Indra\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-20@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270120T123300
 DTEND;TZID=Asia/Kolkata:20270120T135100
 SUMMARY:Rahu Kaal — Chandigarh
@@ -478,7 +462,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 12:33 – 13:51 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-21@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:Chaturdashi · Ardra — Chandigarh Panchang
@@ -486,7 +470,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Ardra pada 3\, Yoga Vaidhriti\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-21@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270121T135100
 DTEND;TZID=Asia/Kolkata:20270121T150900
 SUMMARY:Rahu Kaal — Chandigarh
@@ -494,7 +478,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 13:51 – 15:09 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-22@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Purnima · Punarvasu — Chandigarh Panchang
@@ -502,7 +486,7 @@ DESCRIPTION:Tithi Purnima\, Nakshatra Punarvasu pada 4\, Yoga Vishkambha\, Karan
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-22@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270122T111600
 DTEND;TZID=Asia/Kolkata:20270122T123400
 SUMMARY:Rahu Kaal — Chandigarh
@@ -510,7 +494,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 11:16 – 12:34 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Pratipada · Pushya — Chandigarh Panchang
@@ -518,7 +502,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Pushya pada 4\, Yoga Priti\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270123T095800
 DTEND;TZID=Asia/Kolkata:20270123T111600
 SUMMARY:Rahu Kaal — Chandigarh
@@ -526,7 +510,7 @@ DESCRIPTION:Rahu Kaal in Chandigarh: 09:58 – 11:16 IST. How it is calculated: 
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-chandigarh-2027-01-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Dwitiya · Magha — Chandigarh Panchang
@@ -534,10 +518,26 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Magha pada 1\, Yoga Saubhagya\, Karana Gar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-chandigarh-2027-01-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270124T162900
 DTEND;TZID=Asia/Kolkata:20270124T174700
 SUMMARY:Rahu Kaal — Chandigarh
 DESCRIPTION:Rahu Kaal in Chandigarh: 16:29 – 17:47 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-chandigarh-2027-01-25@kundlived.pages.dev
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Tritiya · Purva Phalguni — Chandigarh Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Purva Phalguni pada 1\, Yoga Shobhana\, Karana Vishti. Sunrise 07:22\, sunset 17:48. Full day: https://kundlived.pages.dev/panchanga/chandigarh/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-chandigarh-2027-01-25@kundlived.pages.dev
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Kolkata:20270125T084000
+DTEND;TZID=Asia/Kolkata:20270125T095800
+SUMMARY:Rahu Kaal — Chandigarh
+DESCRIPTION:Rahu Kaal in Chandigarh: 08:40 – 09:58 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
 END:VEVENT
 END:VCALENDAR

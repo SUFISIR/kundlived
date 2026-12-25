@@ -2,25 +2,25 @@
  "city": "Ahmedabad",
  "citySlug": "ahmedabad",
  "state": "Gujarat",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:21",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "07:22",
  "sunset": "17:57",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
+  "name": "Pushya",
   "pada": 2,
-  "lord": "Jupiter"
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:20 – 12:39",
- "yamaganda": "15:18 – 16:37",
- "gulika": "08:41 – 10:00",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "10:01 – 11:20",
+ "yamaganda": "13:59 – 15:19",
+ "gulika": "07:22 – 08:41",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

@@ -13,24 +13,8 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:panchang-jodhpur-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:Chaturdashi · Rohini — Jodhpur Panchang
-DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana Vanija. Sunrise 07:26\, sunset 17:47. Full day: https://kundlived.pages.dev/panchanga/jodhpur/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-jodhpur-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;TZID=Asia/Kolkata:20261223T123600
-DTEND;TZID=Asia/Kolkata:20261223T135400
-SUMMARY:Rahu Kaal — Jodhpur
-DESCRIPTION:Rahu Kaal in Jodhpur: 12:36 – 13:54 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
 UID:panchang-jodhpur-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Pratipada · Ardra — Jodhpur Panchang
@@ -38,7 +22,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bala
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261224T135500
 DTEND;TZID=Asia/Kolkata:20261224T151200
 SUMMARY:Rahu Kaal — Jodhpur
@@ -46,7 +30,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 13:55 – 15:12 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Dwitiya · Punarvasu — Jodhpur Panchang
@@ -54,7 +38,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 2\, Yoga Brahma\, Karana Ta
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261225T112000
 DTEND;TZID=Asia/Kolkata:20261225T123700
 SUMMARY:Rahu Kaal — Jodhpur
@@ -62,7 +46,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 11:20 – 12:37 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Tritiya · Pushya — Jodhpur Panchang
@@ -70,7 +54,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T100200
 DTEND;TZID=Asia/Kolkata:20261226T112000
 SUMMARY:Rahu Kaal — Jodhpur
@@ -78,7 +62,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 10:02 – 11:20 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Chaturthi · Ashlesha — Jodhpur Panchang
@@ -86,7 +70,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 3\, Yoga Vishkambha\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T163200
 DTEND;TZID=Asia/Kolkata:20261227T174900
 SUMMARY:Rahu Kaal — Jodhpur
@@ -94,7 +78,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 16:32 – 17:49 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Panchami · Magha — Jodhpur Panchang
@@ -102,7 +86,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitil
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T084600
 DTEND;TZID=Asia/Kolkata:20261228T100300
 SUMMARY:Rahu Kaal — Jodhpur
@@ -110,7 +94,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 08:46 – 10:03 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Shashthi · Purva Phalguni — Jodhpur Panchang
@@ -118,7 +102,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T151500
 DTEND;TZID=Asia/Kolkata:20261229T163300
 SUMMARY:Rahu Kaal — Jodhpur
@@ -126,7 +110,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 15:15 – 16:33 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Saptami · Uttara Phalguni — Jodhpur Panchang
@@ -134,7 +118,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T124000
 DTEND;TZID=Asia/Kolkata:20261230T135800
 SUMMARY:Rahu Kaal — Jodhpur
@@ -142,7 +126,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 12:40 – 13:58 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Ashtami · Hasta — Jodhpur Panchang
@@ -150,7 +134,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T135800
 DTEND;TZID=Asia/Kolkata:20261231T151600
 SUMMARY:Rahu Kaal — Jodhpur
@@ -158,7 +142,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 13:58 – 15:16 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Navami · Chitra — Jodhpur Panchang
@@ -166,7 +150,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T112300
 DTEND;TZID=Asia/Kolkata:20270101T124100
 SUMMARY:Rahu Kaal — Jodhpur
@@ -174,7 +158,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 11:23 – 12:41 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Dashami · Swati — Jodhpur Panchang
@@ -182,7 +166,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Visht
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T100500
 DTEND;TZID=Asia/Kolkata:20270102T112300
 SUMMARY:Rahu Kaal — Jodhpur
@@ -190,7 +174,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 10:05 – 11:23 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Ekadashi · Vishakha — Jodhpur Panchang
@@ -198,7 +182,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Ba
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T163600
 DTEND;TZID=Asia/Kolkata:20270103T175400
 SUMMARY:Rahu Kaal — Jodhpur
@@ -206,7 +190,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 16:36 – 17:54 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Dwadashi · Anuradha — Jodhpur Panchang
@@ -214,7 +198,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Tai
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T084800
 DTEND;TZID=Asia/Kolkata:20270104T100600
 SUMMARY:Rahu Kaal — Jodhpur
@@ -222,7 +206,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 08:48 – 10:06 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trayodashi · Jyeshtha — Jodhpur Panchang
@@ -230,7 +214,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 2\, Yoga Ganda\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T151900
 DTEND;TZID=Asia/Kolkata:20270105T163700
 SUMMARY:Rahu Kaal — Jodhpur
@@ -238,7 +222,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 15:19 – 16:37 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Chaturdashi · Moola — Jodhpur Panchang
@@ -246,7 +230,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T124300
 DTEND;TZID=Asia/Kolkata:20270106T140100
 SUMMARY:Rahu Kaal — Jodhpur
@@ -254,7 +238,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 12:43 – 14:01 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Amavasya · Purva Ashadha — Jodhpur Panchang
@@ -262,7 +246,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270107T140200
 DTEND;TZID=Asia/Kolkata:20270107T152000
 SUMMARY:Rahu Kaal — Jodhpur
@@ -270,7 +254,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 14:02 – 15:20 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Pratipada · Purva Ashadha — Jodhpur Panchang
@@ -278,7 +262,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270108T112600
 DTEND;TZID=Asia/Kolkata:20270108T124400
 SUMMARY:Rahu Kaal — Jodhpur
@@ -286,7 +270,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 11:26 – 12:44 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-09@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Dwitiya · Uttara Ashadha — Jodhpur Panchang
@@ -294,7 +278,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-09@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270109T100700
 DTEND;TZID=Asia/Kolkata:20270109T112600
 SUMMARY:Rahu Kaal — Jodhpur
@@ -302,7 +286,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 10:07 – 11:26 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-10@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Tritiya · Shravana — Jodhpur Panchang
@@ -310,7 +294,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Shravana pada 3\, Yoga Vajra\, Karana Tait
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-10@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270110T164000
 DTEND;TZID=Asia/Kolkata:20270110T175900
 SUMMARY:Rahu Kaal — Jodhpur
@@ -318,7 +302,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 16:40 – 17:59 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-11@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Tritiya · Dhanishta — Jodhpur Panchang
@@ -326,7 +310,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Dhanishta pada 3\, Yoga Siddhi\, Karana Ga
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-11@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270111T084900
 DTEND;TZID=Asia/Kolkata:20270111T100800
 SUMMARY:Rahu Kaal — Jodhpur
@@ -334,7 +318,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 08:49 – 10:08 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-12@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Chaturthi · Shatabhisha — Jodhpur Panchang
@@ -342,7 +326,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Shatabhisha pada 3\, Yoga Vyatipata\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-12@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270112T152300
 DTEND;TZID=Asia/Kolkata:20270112T164200
 SUMMARY:Rahu Kaal — Jodhpur
@@ -350,7 +334,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 15:23 – 16:42 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-13@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Panchami · Purva Bhadrapada — Jodhpur Panchang
@@ -358,7 +342,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Purva Bhadrapada pada 2\, Yoga Variyan\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-13@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270113T124600
 DTEND;TZID=Asia/Kolkata:20270113T140500
 SUMMARY:Rahu Kaal — Jodhpur
@@ -366,7 +350,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 12:46 – 14:05 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-14@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Shashthi · Uttara Bhadrapada — Jodhpur Panchang
@@ -374,7 +358,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Uttara Bhadrapada pada 2\, Yoga Parigha\,
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-14@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270114T140500
 DTEND;TZID=Asia/Kolkata:20270114T152400
 SUMMARY:Rahu Kaal — Jodhpur
@@ -382,7 +366,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 14:05 – 15:24 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-15@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Saptami · Revati — Jodhpur Panchang
@@ -390,7 +374,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Revati pada 2\, Yoga Shiva\, Karana Vanija
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-15@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270115T112800
 DTEND;TZID=Asia/Kolkata:20270115T124700
 SUMMARY:Rahu Kaal — Jodhpur
@@ -398,7 +382,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 11:28 – 12:47 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-16@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Ashtami · Ashwini — Jodhpur Panchang
@@ -406,7 +390,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Ashwini pada 2\, Yoga Siddha\, Karana Bava
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-16@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270116T100900
 DTEND;TZID=Asia/Kolkata:20270116T112800
 SUMMARY:Rahu Kaal — Jodhpur
@@ -414,7 +398,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 10:09 – 11:28 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-17@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Navami · Bharani — Jodhpur Panchang
@@ -422,7 +406,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Bharani pada 2\, Yoga Sadhya\, Karana Kaula
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-17@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270117T164500
 DTEND;TZID=Asia/Kolkata:20270117T180400
 SUMMARY:Rahu Kaal — Jodhpur
@@ -430,7 +414,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 16:45 – 18:04 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-18@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Dashami · Krittika — Jodhpur Panchang
@@ -438,7 +422,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Krittika pada 2\, Yoga Shubha\, Karana Gar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-18@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270118T085000
 DTEND;TZID=Asia/Kolkata:20270118T100900
 SUMMARY:Rahu Kaal — Jodhpur
@@ -446,7 +430,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 08:50 – 10:09 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-19@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Ekadashi · Rohini — Jodhpur Panchang
@@ -454,7 +438,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Rohini pada 2\, Yoga Brahma\, Karana Vish
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-19@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270119T152700
 DTEND;TZID=Asia/Kolkata:20270119T164700
 SUMMARY:Rahu Kaal — Jodhpur
@@ -462,7 +446,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 15:27 – 16:47 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-20@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Trayodashi · Mrigashira — Jodhpur Panchang
@@ -470,7 +454,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Mrigashira pada 3\, Yoga Indra\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-20@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270120T124800
 DTEND;TZID=Asia/Kolkata:20270120T140800
 SUMMARY:Rahu Kaal — Jodhpur
@@ -478,7 +462,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 12:48 – 14:08 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-21@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:Chaturdashi · Ardra — Jodhpur Panchang
@@ -486,7 +470,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Ardra pada 3\, Yoga Vaidhriti\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-21@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270121T140800
 DTEND;TZID=Asia/Kolkata:20270121T152800
 SUMMARY:Rahu Kaal — Jodhpur
@@ -494,7 +478,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 14:08 – 15:28 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-22@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Purnima · Punarvasu — Jodhpur Panchang
@@ -502,7 +486,7 @@ DESCRIPTION:Tithi Purnima\, Nakshatra Punarvasu pada 4\, Yoga Vishkambha\, Karan
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-22@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270122T112900
 DTEND;TZID=Asia/Kolkata:20270122T124900
 SUMMARY:Rahu Kaal — Jodhpur
@@ -510,7 +494,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 11:29 – 12:49 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Pratipada · Pushya — Jodhpur Panchang
@@ -518,7 +502,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Pushya pada 4\, Yoga Priti\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270123T100900
 DTEND;TZID=Asia/Kolkata:20270123T112900
 SUMMARY:Rahu Kaal — Jodhpur
@@ -526,7 +510,7 @@ DESCRIPTION:Rahu Kaal in Jodhpur: 10:09 – 11:29 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-jodhpur-2027-01-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Dwitiya · Magha — Jodhpur Panchang
@@ -534,10 +518,26 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Magha pada 1\, Yoga Saubhagya\, Karana Gar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-jodhpur-2027-01-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270124T165000
 DTEND;TZID=Asia/Kolkata:20270124T181000
 SUMMARY:Rahu Kaal — Jodhpur
 DESCRIPTION:Rahu Kaal in Jodhpur: 16:50 – 18:10 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-jodhpur-2027-01-25@kundlived.pages.dev
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Tritiya · Purva Phalguni — Jodhpur Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Purva Phalguni pada 1\, Yoga Shobhana\, Karana Vishti. Sunrise 07:29\, sunset 18:11. Full day: https://kundlived.pages.dev/panchanga/jodhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-jodhpur-2027-01-25@kundlived.pages.dev
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Kolkata:20270125T084900
+DTEND;TZID=Asia/Kolkata:20270125T100900
+SUMMARY:Rahu Kaal — Jodhpur
+DESCRIPTION:Rahu Kaal in Jodhpur: 08:49 – 10:09 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
 END:VEVENT
 END:VCALENDAR

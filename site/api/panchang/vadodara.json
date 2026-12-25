@@ -2,25 +2,25 @@
  "city": "Vadodara",
  "citySlug": "vadodara",
  "state": "Gujarat",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "07:18",
- "sunset": "17:56",
+ "sunset": "17:57",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
+  "name": "Pushya",
   "pada": 2,
-  "lord": "Jupiter"
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:17 – 12:37",
- "yamaganda": "15:16 – 16:36",
- "gulika": "08:37 – 09:57",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:58 – 11:17",
+ "yamaganda": "13:57 – 15:17",
+ "gulika": "07:18 – 08:38",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

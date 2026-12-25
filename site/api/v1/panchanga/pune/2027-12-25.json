@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-25",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "07:07",
+ "sunset": "18:01",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Dhriti",
+ "karana": "Gara",
+ "moonSign": "Scorpio",
+ "rahuKaal": "09:51 – 11:12",
+ "abhijitMuhurta": "12:12 – 12:56"
+}

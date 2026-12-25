@@ -2,25 +2,25 @@
  "city": "Hisar",
  "citySlug": "hisar",
  "state": "Haryana",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:22",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "07:23",
  "sunset": "17:31",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
+  "name": "Pushya",
   "pada": 2,
-  "lord": "Jupiter"
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:11 – 12:27",
- "yamaganda": "14:59 – 16:15",
- "gulika": "08:38 – 09:54",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:55 – 11:11",
+ "yamaganda": "13:43 – 14:59",
+ "gulika": "07:23 – 08:39",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

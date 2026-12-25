@@ -2,25 +2,25 @@
  "city": "Thiruvananthapuram",
  "citySlug": "thiruvananthapuram",
  "state": "Kerala",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "06:36",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "06:37",
  "sunset": "18:07",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 1,
-  "lord": "Jupiter"
+  "name": "Pushya",
+  "pada": 2,
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "10:55 – 12:22",
- "yamaganda": "15:14 – 16:41",
- "gulika": "08:03 – 09:29",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:30 – 10:56",
+ "yamaganda": "13:49 – 15:15",
+ "gulika": "06:37 – 08:03",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

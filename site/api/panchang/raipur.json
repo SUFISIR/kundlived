@@ -2,25 +2,25 @@
  "city": "Raipur",
  "citySlug": "raipur",
  "state": "Chhattisgarh",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "06:42",
- "sunset": "17:24",
+ "sunset": "17:25",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 1,
-  "lord": "Jupiter"
+  "name": "Pushya",
+  "pada": 2,
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "10:43 – 12:03",
- "yamaganda": "14:44 – 16:04",
- "gulika": "08:02 – 09:22",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:23 – 10:43",
+ "yamaganda": "13:24 – 14:44",
+ "gulika": "06:42 – 08:02",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

@@ -13,24 +13,8 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:panchang-rajkot-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:Chaturdashi · Rohini — Rajkot Panchang
-DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana Vanija. Sunrise 07:26\, sunset 18:04. Full day: https://kundlived.pages.dev/panchanga/rajkot/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-rajkot-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;TZID=Asia/Kolkata:20261223T124500
-DTEND;TZID=Asia/Kolkata:20261223T140500
-SUMMARY:Rahu Kaal — Rajkot
-DESCRIPTION:Rahu Kaal in Rajkot: 12:45 – 14:05 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
 UID:panchang-rajkot-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Pratipada · Ardra — Rajkot Panchang
@@ -38,7 +22,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bala
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261224T140600
 DTEND;TZID=Asia/Kolkata:20261224T152500
 SUMMARY:Rahu Kaal — Rajkot
@@ -46,7 +30,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 14:06 – 15:25 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Dwitiya · Punarvasu — Rajkot Panchang
@@ -54,7 +38,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 2\, Yoga Brahma\, Karana Ta
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261225T112600
 DTEND;TZID=Asia/Kolkata:20261225T124600
 SUMMARY:Rahu Kaal — Rajkot
@@ -62,7 +46,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 11:26 – 12:46 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Tritiya · Pushya — Rajkot Panchang
@@ -70,7 +54,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T100700
 DTEND;TZID=Asia/Kolkata:20261226T112700
 SUMMARY:Rahu Kaal — Rajkot
@@ -78,7 +62,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 10:07 – 11:27 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Chaturthi · Ashlesha — Rajkot Panchang
@@ -86,7 +70,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 3\, Yoga Vishkambha\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T164700
 DTEND;TZID=Asia/Kolkata:20261227T180700
 SUMMARY:Rahu Kaal — Rajkot
@@ -94,7 +78,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 16:47 – 18:07 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Panchami · Magha — Rajkot Panchang
@@ -102,7 +86,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitil
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T084800
 DTEND;TZID=Asia/Kolkata:20261228T100800
 SUMMARY:Rahu Kaal — Rajkot
@@ -110,7 +94,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 08:48 – 10:08 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Shashthi · Purva Phalguni — Rajkot Panchang
@@ -118,7 +102,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T152800
 DTEND;TZID=Asia/Kolkata:20261229T164800
 SUMMARY:Rahu Kaal — Rajkot
@@ -126,7 +110,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 15:28 – 16:48 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Saptami · Uttara Phalguni — Rajkot Panchang
@@ -134,7 +118,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T124900
 DTEND;TZID=Asia/Kolkata:20261230T140900
 SUMMARY:Rahu Kaal — Rajkot
@@ -142,7 +126,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 12:49 – 14:09 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Ashtami · Hasta — Rajkot Panchang
@@ -150,7 +134,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T140900
 DTEND;TZID=Asia/Kolkata:20261231T152900
 SUMMARY:Rahu Kaal — Rajkot
@@ -158,7 +142,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 14:09 – 15:29 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Navami · Chitra — Rajkot Panchang
@@ -166,7 +150,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T113000
 DTEND;TZID=Asia/Kolkata:20270101T125000
 SUMMARY:Rahu Kaal — Rajkot
@@ -174,7 +158,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 11:30 – 12:50 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Dashami · Swati — Rajkot Panchang
@@ -182,7 +166,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Visht
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T101000
 DTEND;TZID=Asia/Kolkata:20270102T113000
 SUMMARY:Rahu Kaal — Rajkot
@@ -190,7 +174,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 10:10 – 11:30 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Ekadashi · Vishakha — Rajkot Panchang
@@ -198,7 +182,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Ba
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T165100
 DTEND;TZID=Asia/Kolkata:20270103T181100
 SUMMARY:Rahu Kaal — Rajkot
@@ -206,7 +190,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 16:51 – 18:11 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Dwadashi · Anuradha — Rajkot Panchang
@@ -214,7 +198,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Tai
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T085100
 DTEND;TZID=Asia/Kolkata:20270104T101100
 SUMMARY:Rahu Kaal — Rajkot
@@ -222,7 +206,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 08:51 – 10:11 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trayodashi · Jyeshtha — Rajkot Panchang
@@ -230,7 +214,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 2\, Yoga Ganda\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T153200
 DTEND;TZID=Asia/Kolkata:20270105T165200
 SUMMARY:Rahu Kaal — Rajkot
@@ -238,7 +222,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 15:32 – 16:52 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Chaturdashi · Moola — Rajkot Panchang
@@ -246,7 +230,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T125200
 DTEND;TZID=Asia/Kolkata:20270106T141200
 SUMMARY:Rahu Kaal — Rajkot
@@ -254,7 +238,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 12:52 – 14:12 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Amavasya · Purva Ashadha — Rajkot Panchang
@@ -262,7 +246,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270107T141300
 DTEND;TZID=Asia/Kolkata:20270107T153300
 SUMMARY:Rahu Kaal — Rajkot
@@ -270,7 +254,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 14:13 – 15:33 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Pratipada · Purva Ashadha — Rajkot Panchang
@@ -278,7 +262,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270108T113300
 DTEND;TZID=Asia/Kolkata:20270108T125300
 SUMMARY:Rahu Kaal — Rajkot
@@ -286,7 +270,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 11:33 – 12:53 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-09@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Dwitiya · Uttara Ashadha — Rajkot Panchang
@@ -294,7 +278,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-09@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270109T101200
 DTEND;TZID=Asia/Kolkata:20270109T113300
 SUMMARY:Rahu Kaal — Rajkot
@@ -302,7 +286,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 10:12 – 11:33 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-10@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Tritiya · Shravana — Rajkot Panchang
@@ -310,7 +294,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Shravana pada 3\, Yoga Vajra\, Karana Tait
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-10@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270110T165500
 DTEND;TZID=Asia/Kolkata:20270110T181600
 SUMMARY:Rahu Kaal — Rajkot
@@ -318,7 +302,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 16:55 – 18:16 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-11@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Tritiya · Dhanishta — Rajkot Panchang
@@ -326,7 +310,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Dhanishta pada 3\, Yoga Siddhi\, Karana Ga
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-11@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270111T085200
 DTEND;TZID=Asia/Kolkata:20270111T101300
 SUMMARY:Rahu Kaal — Rajkot
@@ -334,7 +318,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 08:52 – 10:13 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-12@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Chaturthi · Shatabhisha — Rajkot Panchang
@@ -342,7 +326,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Shatabhisha pada 3\, Yoga Vyatipata\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-12@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270112T153600
 DTEND;TZID=Asia/Kolkata:20270112T165600
 SUMMARY:Rahu Kaal — Rajkot
@@ -350,7 +334,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 15:36 – 16:56 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-13@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Panchami · Purva Bhadrapada — Rajkot Panchang
@@ -358,7 +342,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Purva Bhadrapada pada 2\, Yoga Variyan\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-13@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270113T125500
 DTEND;TZID=Asia/Kolkata:20270113T141600
 SUMMARY:Rahu Kaal — Rajkot
@@ -366,7 +350,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 12:55 – 14:16 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-14@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Shashthi · Uttara Bhadrapada — Rajkot Panchang
@@ -374,7 +358,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Uttara Bhadrapada pada 2\, Yoga Parigha\,
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-14@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270114T141600
 DTEND;TZID=Asia/Kolkata:20270114T153700
 SUMMARY:Rahu Kaal — Rajkot
@@ -382,7 +366,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 14:16 – 15:37 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-15@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Saptami · Revati — Rajkot Panchang
@@ -390,7 +374,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Revati pada 2\, Yoga Shiva\, Karana Vanija
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-15@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270115T113500
 DTEND;TZID=Asia/Kolkata:20270115T125600
 SUMMARY:Rahu Kaal — Rajkot
@@ -398,7 +382,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 11:35 – 12:56 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-16@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Ashtami · Ashwini — Rajkot Panchang
@@ -406,7 +390,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Ashwini pada 2\, Yoga Siddha\, Karana Bava
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-16@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270116T101400
 DTEND;TZID=Asia/Kolkata:20270116T113500
 SUMMARY:Rahu Kaal — Rajkot
@@ -414,7 +398,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 10:14 – 11:35 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-17@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Navami · Bharani — Rajkot Panchang
@@ -422,7 +406,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Bharani pada 2\, Yoga Sadhya\, Karana Kaula
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-17@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270117T170000
 DTEND;TZID=Asia/Kolkata:20270117T182100
 SUMMARY:Rahu Kaal — Rajkot
@@ -430,7 +414,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 17:00 – 18:21 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-18@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Dashami · Krittika — Rajkot Panchang
@@ -438,7 +422,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Krittika pada 2\, Yoga Shubha\, Karana Gar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-18@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270118T085300
 DTEND;TZID=Asia/Kolkata:20270118T101400
 SUMMARY:Rahu Kaal — Rajkot
@@ -446,7 +430,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 08:53 – 10:14 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-19@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Ekadashi · Rohini — Rajkot Panchang
@@ -454,7 +438,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Rohini pada 2\, Yoga Brahma\, Karana Vish
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-19@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270119T153900
 DTEND;TZID=Asia/Kolkata:20270119T170100
 SUMMARY:Rahu Kaal — Rajkot
@@ -462,7 +446,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 15:39 – 17:01 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-20@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Trayodashi · Mrigashira — Rajkot Panchang
@@ -470,7 +454,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Mrigashira pada 3\, Yoga Indra\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-20@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270120T125700
 DTEND;TZID=Asia/Kolkata:20270120T141900
 SUMMARY:Rahu Kaal — Rajkot
@@ -478,7 +462,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 12:57 – 14:19 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-21@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:Chaturdashi · Ardra — Rajkot Panchang
@@ -486,7 +470,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Ardra pada 3\, Yoga Vaidhriti\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-21@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270121T141900
 DTEND;TZID=Asia/Kolkata:20270121T154000
 SUMMARY:Rahu Kaal — Rajkot
@@ -494,7 +478,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 14:19 – 15:40 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-22@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Purnima · Punarvasu — Rajkot Panchang
@@ -502,7 +486,7 @@ DESCRIPTION:Tithi Purnima\, Nakshatra Punarvasu pada 4\, Yoga Vishkambha\, Karan
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-22@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270122T113600
 DTEND;TZID=Asia/Kolkata:20270122T125800
 SUMMARY:Rahu Kaal — Rajkot
@@ -510,7 +494,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 11:36 – 12:58 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Pratipada · Ashlesha — Rajkot Panchang
@@ -518,7 +502,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Ashlesha pada 1\, Yoga Priti\, Karana Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270123T101500
 DTEND;TZID=Asia/Kolkata:20270123T113600
 SUMMARY:Rahu Kaal — Rajkot
@@ -526,7 +510,7 @@ DESCRIPTION:Rahu Kaal in Rajkot: 10:15 – 11:36 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-rajkot-2027-01-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Dwitiya · Magha — Rajkot Panchang
@@ -534,10 +518,26 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Magha pada 1\, Yoga Saubhagya\, Karana Gar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-rajkot-2027-01-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270124T170400
 DTEND;TZID=Asia/Kolkata:20270124T182500
 SUMMARY:Rahu Kaal — Rajkot
 DESCRIPTION:Rahu Kaal in Rajkot: 17:04 – 18:25 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-rajkot-2027-01-25@kundlived.pages.dev
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Tritiya · Purva Phalguni — Rajkot Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Purva Phalguni pada 1\, Yoga Shobhana\, Karana Vishti. Sunrise 07:31\, sunset 18:26. Full day: https://kundlived.pages.dev/panchanga/rajkot/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-rajkot-2027-01-25@kundlived.pages.dev
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Kolkata:20270125T085300
+DTEND;TZID=Asia/Kolkata:20270125T101500
+SUMMARY:Rahu Kaal — Rajkot
+DESCRIPTION:Rahu Kaal in Rajkot: 08:53 – 10:15 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
 END:VEVENT
 END:VCALENDAR

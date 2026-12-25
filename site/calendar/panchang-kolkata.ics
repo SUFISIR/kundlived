@@ -13,24 +13,8 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:panchang-kolkata-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:Chaturdashi · Rohini — Kolkata Panchang
-DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana Vanija. Sunrise 06:16\, sunset 16:54. Full day: https://kundlived.pages.dev/panchanga/kolkata/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-kolkata-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;TZID=Asia/Kolkata:20261223T113500
-DTEND;TZID=Asia/Kolkata:20261223T125500
-SUMMARY:Rahu Kaal — Kolkata
-DESCRIPTION:Rahu Kaal in Kolkata: 11:35 – 12:55 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
 UID:panchang-kolkata-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
 SUMMARY:Purnima · Ardra — Kolkata Panchang
@@ -38,7 +22,7 @@ DESCRIPTION:Tithi Purnima\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bava. 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261224T125500
 DTEND;TZID=Asia/Kolkata:20261224T141500
 SUMMARY:Rahu Kaal — Kolkata
@@ -46,7 +30,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 12:55 – 14:15 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Dwitiya · Punarvasu — Kolkata Panchang
@@ -54,7 +38,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 1\, Yoga Brahma\, Karana Ta
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261225T101600
 DTEND;TZID=Asia/Kolkata:20261225T113600
 SUMMARY:Rahu Kaal — Kolkata
@@ -62,7 +46,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 10:16 – 11:36 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Tritiya · Pushya — Kolkata Panchang
@@ -70,7 +54,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T085700
 DTEND;TZID=Asia/Kolkata:20261226T101700
 SUMMARY:Rahu Kaal — Kolkata
@@ -78,7 +62,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 08:57 – 10:17 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Chaturthi · Ashlesha — Kolkata Panchang
@@ -86,7 +70,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 2\, Yoga Vishkambha\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T153600
 DTEND;TZID=Asia/Kolkata:20261227T165600
 SUMMARY:Rahu Kaal — Kolkata
@@ -94,7 +78,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 15:36 – 16:56 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Panchami · Magha — Kolkata Panchang
@@ -102,7 +86,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitil
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T073800
 DTEND;TZID=Asia/Kolkata:20261228T085800
 SUMMARY:Rahu Kaal — Kolkata
@@ -110,7 +94,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 07:38 – 08:58 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Shashthi · Purva Phalguni — Kolkata Panchang
@@ -118,7 +102,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T141700
 DTEND;TZID=Asia/Kolkata:20261229T153700
 SUMMARY:Rahu Kaal — Kolkata
@@ -126,7 +110,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 14:17 – 15:37 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Saptami · Uttara Phalguni — Kolkata Panchang
@@ -134,7 +118,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T113800
 DTEND;TZID=Asia/Kolkata:20261230T125800
 SUMMARY:Rahu Kaal — Kolkata
@@ -142,7 +126,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 11:38 – 12:58 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Ashtami · Hasta — Kolkata Panchang
@@ -150,7 +134,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T125900
 DTEND;TZID=Asia/Kolkata:20261231T141900
 SUMMARY:Rahu Kaal — Kolkata
@@ -158,7 +142,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 12:59 – 14:19 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Navami · Chitra — Kolkata Panchang
@@ -166,7 +150,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T102000
 DTEND;TZID=Asia/Kolkata:20270101T113900
 SUMMARY:Rahu Kaal — Kolkata
@@ -174,7 +158,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 10:20 – 11:39 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Dashami · Swati — Kolkata Panchang
@@ -182,7 +166,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Visht
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T090000
 DTEND;TZID=Asia/Kolkata:20270102T102000
 SUMMARY:Rahu Kaal — Kolkata
@@ -190,7 +174,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 09:00 – 10:20 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Ekadashi · Vishakha — Kolkata Panchang
@@ -198,7 +182,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Ba
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T154000
 DTEND;TZID=Asia/Kolkata:20270103T170000
 SUMMARY:Rahu Kaal — Kolkata
@@ -206,7 +190,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 15:40 – 17:00 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Dwadashi · Anuradha — Kolkata Panchang
@@ -214,7 +198,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Tai
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T074100
 DTEND;TZID=Asia/Kolkata:20270104T090100
 SUMMARY:Rahu Kaal — Kolkata
@@ -222,7 +206,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 07:41 – 09:01 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trayodashi · Jyeshtha — Kolkata Panchang
@@ -230,7 +214,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 1\, Yoga Ganda\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T142100
 DTEND;TZID=Asia/Kolkata:20270105T154100
 SUMMARY:Rahu Kaal — Kolkata
@@ -238,7 +222,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 14:21 – 15:41 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Chaturdashi · Moola — Kolkata Panchang
@@ -246,7 +230,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T114200
 DTEND;TZID=Asia/Kolkata:20270106T130200
 SUMMARY:Rahu Kaal — Kolkata
@@ -254,7 +238,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 11:42 – 13:02 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Amavasya · Purva Ashadha — Kolkata Panchang
@@ -262,7 +246,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270107T130200
 DTEND;TZID=Asia/Kolkata:20270107T142200
 SUMMARY:Rahu Kaal — Kolkata
@@ -270,7 +254,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 13:02 – 14:22 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Pratipada · Purva Ashadha — Kolkata Panchang
@@ -278,7 +262,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270108T102200
 DTEND;TZID=Asia/Kolkata:20270108T114300
 SUMMARY:Rahu Kaal — Kolkata
@@ -286,7 +270,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 10:22 – 11:43 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-09@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Dwitiya · Uttara Ashadha — Kolkata Panchang
@@ -294,7 +278,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-09@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270109T090200
 DTEND;TZID=Asia/Kolkata:20270109T102300
 SUMMARY:Rahu Kaal — Kolkata
@@ -302,7 +286,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 09:02 – 10:23 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-10@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Dwitiya · Shravana — Kolkata Panchang
@@ -310,7 +294,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Shravana pada 3\, Yoga Vajra\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-10@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270110T154500
 DTEND;TZID=Asia/Kolkata:20270110T170500
 SUMMARY:Rahu Kaal — Kolkata
@@ -318,7 +302,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 15:45 – 17:05 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-11@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Tritiya · Dhanishta — Kolkata Panchang
@@ -326,7 +310,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Dhanishta pada 3\, Yoga Siddhi\, Karana Ga
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-11@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270111T074300
 DTEND;TZID=Asia/Kolkata:20270111T090300
 SUMMARY:Rahu Kaal — Kolkata
@@ -334,7 +318,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 07:43 – 09:03 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-12@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Chaturthi · Shatabhisha — Kolkata Panchang
@@ -342,7 +326,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Shatabhisha pada 2\, Yoga Vyatipata\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-12@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270112T142500
 DTEND;TZID=Asia/Kolkata:20270112T154600
 SUMMARY:Rahu Kaal — Kolkata
@@ -350,7 +334,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 14:25 – 15:46 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-13@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Panchami · Purva Bhadrapada — Kolkata Panchang
@@ -358,7 +342,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Purva Bhadrapada pada 2\, Yoga Variyan\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-13@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270113T114500
 DTEND;TZID=Asia/Kolkata:20270113T130500
 SUMMARY:Rahu Kaal — Kolkata
@@ -366,7 +350,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 11:45 – 13:05 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-14@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Shashthi · Uttara Bhadrapada — Kolkata Panchang
@@ -374,7 +358,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Uttara Bhadrapada pada 2\, Yoga Parigha\,
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-14@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270114T130600
 DTEND;TZID=Asia/Kolkata:20270114T142600
 SUMMARY:Rahu Kaal — Kolkata
@@ -382,7 +366,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 13:06 – 14:26 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-15@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Saptami · Revati — Kolkata Panchang
@@ -390,7 +374,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Revati pada 2\, Yoga Shiva\, Karana Vanija
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-15@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270115T102500
 DTEND;TZID=Asia/Kolkata:20270115T114500
 SUMMARY:Rahu Kaal — Kolkata
@@ -398,7 +382,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 10:25 – 11:45 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-16@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Ashtami · Ashwini — Kolkata Panchang
@@ -406,7 +390,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Ashwini pada 2\, Yoga Siddha\, Karana Bava
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-16@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270116T090400
 DTEND;TZID=Asia/Kolkata:20270116T102500
 SUMMARY:Rahu Kaal — Kolkata
@@ -414,7 +398,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 09:04 – 10:25 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-17@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Navami · Bharani — Kolkata Panchang
@@ -422,7 +406,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Bharani pada 2\, Yoga Sadhya\, Karana Kaula
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-17@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270117T154900
 DTEND;TZID=Asia/Kolkata:20270117T171000
 SUMMARY:Rahu Kaal — Kolkata
@@ -430,7 +414,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 15:49 – 17:10 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-18@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Dashami · Krittika — Kolkata Panchang
@@ -438,7 +422,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Krittika pada 2\, Yoga Shubha\, Karana Gar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-18@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270118T074300
 DTEND;TZID=Asia/Kolkata:20270118T090400
 SUMMARY:Rahu Kaal — Kolkata
@@ -446,7 +430,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 07:43 – 09:04 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-19@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Ekadashi · Rohini — Kolkata Panchang
@@ -454,7 +438,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Rohini pada 2\, Yoga Brahma\, Karana Vish
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-19@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270119T142900
 DTEND;TZID=Asia/Kolkata:20270119T155000
 SUMMARY:Rahu Kaal — Kolkata
@@ -462,7 +446,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 14:29 – 15:50 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-20@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Trayodashi · Mrigashira — Kolkata Panchang
@@ -470,7 +454,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Mrigashira pada 3\, Yoga Indra\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-20@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270120T114700
 DTEND;TZID=Asia/Kolkata:20270120T130800
 SUMMARY:Rahu Kaal — Kolkata
@@ -478,7 +462,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 11:47 – 13:08 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-21@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:Chaturdashi · Ardra — Kolkata Panchang
@@ -486,7 +470,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Ardra pada 3\, Yoga Vaidhriti\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-21@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270121T130900
 DTEND;TZID=Asia/Kolkata:20270121T143000
 SUMMARY:Rahu Kaal — Kolkata
@@ -494,7 +478,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 13:09 – 14:30 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-22@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Purnima · Punarvasu — Kolkata Panchang
@@ -502,7 +486,7 @@ DESCRIPTION:Tithi Purnima\, Nakshatra Punarvasu pada 4\, Yoga Vishkambha\, Karan
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-22@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270122T102600
 DTEND;TZID=Asia/Kolkata:20270122T114800
 SUMMARY:Rahu Kaal — Kolkata
@@ -510,7 +494,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 10:26 – 11:48 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Pratipada · Pushya — Kolkata Panchang
@@ -518,7 +502,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Pushya pada 4\, Yoga Priti\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270123T090500
 DTEND;TZID=Asia/Kolkata:20270123T102600
 SUMMARY:Rahu Kaal — Kolkata
@@ -526,7 +510,7 @@ DESCRIPTION:Rahu Kaal in Kolkata: 09:05 – 10:26 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-kolkata-2027-01-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Dwitiya · Magha — Kolkata Panchang
@@ -534,10 +518,26 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Magha pada 1\, Yoga Saubhagya\, Karana Gar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-kolkata-2027-01-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261226T000000Z
 DTSTART;TZID=Asia/Kolkata:20270124T155300
 DTEND;TZID=Asia/Kolkata:20270124T171500
 SUMMARY:Rahu Kaal — Kolkata
 DESCRIPTION:Rahu Kaal in Kolkata: 15:53 – 17:15 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-kolkata-2027-01-25@kundlived.pages.dev
+DTSTAMP:20261226T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Tritiya · Purva Phalguni — Kolkata Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Purva Phalguni pada 1\, Yoga Shobhana\, Karana Vishti. Sunrise 06:21\, sunset 17:15. Full day: https://kundlived.pages.dev/panchanga/kolkata/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-kolkata-2027-01-25@kundlived.pages.dev
+DTSTAMP:20261226T000000Z
+DTSTART;TZID=Asia/Kolkata:20270125T074300
+DTEND;TZID=Asia/Kolkata:20270125T090500
+SUMMARY:Rahu Kaal — Kolkata
+DESCRIPTION:Rahu Kaal in Kolkata: 07:43 – 09:05 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
 END:VEVENT
 END:VCALENDAR

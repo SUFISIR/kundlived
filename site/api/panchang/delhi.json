@@ -2,25 +2,25 @@
  "city": "Delhi",
  "citySlug": "delhi",
  "state": "Delhi",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:15",
- "sunset": "17:26",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "07:16",
+ "sunset": "17:27",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
+  "name": "Pushya",
   "pada": 2,
-  "lord": "Jupiter"
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:04 – 12:21",
- "yamaganda": "14:53 – 16:10",
- "gulika": "08:31 – 09:48",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:48 – 11:05",
+ "yamaganda": "13:38 – 14:54",
+ "gulika": "07:16 – 08:32",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

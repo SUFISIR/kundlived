@@ -2,25 +2,25 @@
  "city": "Coimbatore",
  "citySlug": "coimbatore",
  "state": "Tamil Nadu",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "06:41",
- "sunset": "18:02",
+ "sunset": "18:03",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 1,
-  "lord": "Jupiter"
+  "name": "Pushya",
+  "pada": 2,
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "10:56 – 12:22",
- "yamaganda": "15:12 – 16:37",
- "gulika": "08:06 – 09:31",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:32 – 10:57",
+ "yamaganda": "13:47 – 15:13",
+ "gulika": "06:41 – 08:07",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234

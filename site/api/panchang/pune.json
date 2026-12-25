@@ -2,25 +2,25 @@
  "city": "Pune",
  "citySlug": "pune",
  "state": "Maharashtra",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:07",
+ "date": "2026-12-26",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "07:08",
  "sunset": "18:01",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Tritiya",
+  "number": 18
  },
  "nakshatra": {
-  "name": "Punarvasu",
+  "name": "Pushya",
   "pada": 2,
-  "lord": "Jupiter"
+  "lord": "Saturn"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:12 – 12:34",
- "yamaganda": "15:17 – 16:39",
- "gulika": "08:29 – 09:51",
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:51 – 11:13",
+ "yamaganda": "13:56 – 15:18",
+ "gulika": "07:08 – 08:29",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234
