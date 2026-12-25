@@ -58,7 +58,7 @@ jobs:
                    verify-plain verify-sangam verify-profiles i18n-coverage \
                    verify-phaseA verify-kp249 verify-yogas \
                    verify-worker verify-themes verify-batch2 verify-batch3 verify-phaseB verify-phaseB2 verify-phaseC verify-phaseD verify-phaseE verify-seo verify-combined verify-shellfix verify-phaseF \
-                   verify-nadi verify-vastu-axis verify-summary16 verify-phase2a verify-phase2b verify-consent; do
+                   verify-nadi verify-vastu-axis verify-summary16 verify-phase2a verify-phase2b verify-consent verify-deep-panels; do
             echo "=== $t ==="
             node "tests/$t.mjs"
           done

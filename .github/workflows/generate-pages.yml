@@ -37,7 +37,7 @@ name: generate-pages
 #      SHA, waited on again, and the merge retried (one retry).
 #
 # The in-workflow battery is still the first gate: the same full
-# Node battery as verify.yml's Node step (37 suites, including
+# Node battery as verify.yml's Node step (43 suites, including
 # verify-phaseC, verify-combined and verify-phaseF) against the
 # freshly generated output, plus verify.yml's Cloudflare Pages
 # 25 MB file-size guard, all before any PR exists. verify-api is
@@ -135,7 +135,7 @@ jobs:
                    verify-benchmark verify-btr verify-tz verify-review2 \
                    verify-plain verify-sangam verify-profiles i18n-coverage \
                    verify-phaseA verify-kp249 verify-yogas \
-                   verify-worker verify-themes verify-batch2 verify-batch3 verify-phaseB verify-phaseB2 verify-phaseC verify-phaseD verify-phaseE verify-seo verify-combined verify-shellfix verify-phaseF; do
+                   verify-worker verify-themes verify-batch2 verify-batch3 verify-phaseB verify-phaseB2 verify-phaseC verify-phaseD verify-phaseE verify-seo verify-combined verify-shellfix verify-phaseF verify-nadi verify-vastu-axis verify-summary16 verify-phase2a verify-phase2b verify-deep-panels; do
             echo "=== $t ==="
             node "tests/$t.mjs"
           done
@@ -179,7 +179,7 @@ jobs:
 
           PR_BODY="Automated daily regeneration of site/ (IST date ${IST_DATE}).
 
-          The full Node verification battery (37 suites) and the Cloudflare Pages 25 MB guard already passed in-workflow before this PR was created: ${RUN_URL}
+          The full Node verification battery (43 suites) and the Cloudflare Pages 25 MB guard already passed in-workflow before this PR was created: ${RUN_URL}
 
           Merging is gated by the required verify + verify-api checks, dispatched on this branch by the generate-pages workflow (PRs created with GITHUB_TOKEN do not auto-trigger workflows)."
           PR_URL=$(gh pr create --base main --head "$BRANCH" \

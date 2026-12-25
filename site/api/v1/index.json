@@ -2,7 +2,7 @@
  "name": "KundliVed Static JSON API",
  "version": "v1",
  "generatedAt": "2026-12-25",
- "whatThisIs": "Static files computed by KundliVed's own engine and refreshed weekly. No server, no key, no quota — link and cache freely (AGPL-3.0 code; data CC-BY with attribution to KundliVed).",
+ "whatThisIs": "Static files computed by KundliVed's own engine and refreshed daily. No server, no key, no quota — link and cache freely (AGPL-3.0 code; data CC-BY with attribution to KundliVed).",
  "conventions": {
   "ayanamsa": "Lahiri (sidereal)",
   "sunrise": "Centre of the Sun's disc, no refraction — the PyJHora convention, same as the KundliVed app",

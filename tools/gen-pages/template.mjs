@@ -64,7 +64,7 @@ const CSS = `
   input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
   ul.tight { margin:.4rem 0; padding-left:1.2rem; }
   footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
-  footer a, .card a { color:var(--accent); }
+  a:visited, footer a, .card a, p a, li a { color:var(--accent); }
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 `;
 

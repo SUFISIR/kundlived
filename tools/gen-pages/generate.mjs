@@ -1256,6 +1256,52 @@ seoPage("hi/index.html", {
     <p class="muted">English: <a href="/">KundliVed home</a>। मराठी और தமிழ் इंटरफ़ेस ऐप के अंदर उपलब्ध हैं।</p>`,
 });
 
+/* Marathi + Tamil home routes (audit 2026-12-24 m3): indexable
+   landing pages; the app interface itself is fully MR/TA in-app. */
+seoPage("mr/index.html", {
+  title: "मोफत कुंडली (जन्म कुंडली) ऑनलाइन — KundliVed",
+  description: "KundliVed — प्रत्येक सेटिंग चार्टवर छापलेली मोफत वैदिक जन्म कुंडली: लाहिरी अयनांश, Swiss Ephemeris, तुमच्या ब्राउझरमध्ये गणना; जन्म-डेटा कधीही साठवला जात नाही.",
+  path: "/mr/", lang: "mr",
+  crumbs: [["मुख्य पृष्ठ", "/mr/"]],
+  jsonld: [{ ...WA_TOOL, name: "KundliVed — वैदिक जन्म कुंडली", url: SITE + "/mr/", inLanguage: "mr" }],
+  body: `
+    <p class="kicker">KundliVed</p>
+    <h1 lang="mr">मोफत कुंडली (जन्म कुंडली) ऑनलाइन — प्रत्येक आकड्याची तपासणी सह</h1>
+    <p>KundliVed तुमच्या ब्राउझरमध्येच Swiss Ephemeris ने कुंडली बनवते — वर्ग चार्ट, दशा,
+    षड्बल, मिलान आणि दैनिक पंचांग यासह. अयनांश आणि प्रत्येक पद्धत चार्टवर छापलेली असते;
+    जन्म-डेटा कधीही सर्व्हरवर जात नाही.</p>
+    <ul class="tight">
+      <li><a href="/mr/rashifal/daily/">दैनिक राशीभविष्य — सर्व १२ चंद्र राशी, तथ्यांसह</a></li>
+      <li><a href="/hi/panchang">दैनिक पंचांग आणि मुहूर्त (हिंदी)</a></li>
+      <li><a href="/hi/compatibility">कुंडली मिलान (हिंदी)</a></li>
+    </ul>
+    <p><a class="cta" href="/">कुंडली कॅल्क्युलेटर उघडा</a></p>
+    <p class="muted">मराठी इंटरफेस अॅपमध्ये उपलब्ध आहे — भाषा निवडीत मराठी निवडा.
+    English: <a href="/">KundliVed home</a> · हिंदी: <a href="/hi/">हिंदी मुख्य पृष्ठ</a></p>`,
+});
+seoPage("ta/index.html", {
+  title: "இலவச ஜாதகம் (ஜனன ஜாதகம்) ஆன்லைன் — KundliVed",
+  description: "KundliVed — ஒவ்வொரு அமைப்பும் வரைபடத்தில் அச்சிடப்பட்ட இலவச வேத ஜனன ஜாதகம்: லாஹிரி அயனாம்சம், Swiss Ephemeris, உங்கள் உலாவியிலேயே கணக்கீடு; பிறப்பு தரவு ஒருபோதும் சேமிக்கப்படாது.",
+  path: "/ta/", lang: "ta",
+  crumbs: [["முகப்பு", "/ta/"]],
+  jsonld: [{ ...WA_TOOL, name: "KundliVed — வேத ஜனன ஜாதகம்", url: SITE + "/ta/", inLanguage: "ta" }],
+  body: `
+    <p class="kicker">KundliVed</p>
+    <h1 lang="ta">இலவச ஜாதகம் (ஜனன ஜாதகம்) ஆன்லைன் — ஒவ்வொரு எண்ணும் சரிபார்ப்புடன்</h1>
+    <p>KundliVed உங்கள் உலாவியிலேயே Swiss Ephemeris கொண்டு ஜாதகம் உருவாக்குகிறது —
+    வர்க்க வரைபடங்கள், தசைகள், ஷட்பலம், பொருத்தம் மற்றும் தினசரி பஞ்சாங்கம் உட்பட.
+    அயனாம்சமும் ஒவ்வொரு முறையும் வரைபடத்தில் அச்சிடப்படும்; பிறப்பு தரவு ஒருபோதும்
+    சேவையகத்திற்குச் செல்லாது.</p>
+    <ul class="tight">
+      <li><a href="/hi/panchang">தினசரி பஞ்சாங்கம் மற்றும் முகூர்த்தம் (இந்தி)</a></li>
+      <li><a href="/hi/compatibility">ஜாதகப் பொருத்தம் (இந்தி)</a></li>
+      <li><a href="/mr/rashifal/daily/">தினசரி ராசிபலன் (மராத்தி)</a></li>
+    </ul>
+    <p><a class="cta" href="/">ஜாதக கால்குலேட்டரைத் திறக்கவும்</a></p>
+    <p class="muted">தமிழ் இடைமுகம் செயலியில் உள்ளது — மொழித் தேர்வில் தமிழைத் தேர்ந்தெடுக்கவும்.
+    English: <a href="/">KundliVed home</a> · हिंदी: <a href="/hi/">हिंदी मुख्य पृष्ठ</a></p>`,
+});
+
 /* ---- Ayanamsa comparison ---- */
 {
   const jdRef = engine.swe.julday(GY, GM, GD, 12);
@@ -3287,7 +3333,7 @@ write("api/v1/index.json", JSON.stringify({
   name: "KundliVed Static JSON API",
   version: "v1",
   generatedAt: GEN_DATE,
-  whatThisIs: "Static files computed by KundliVed's own engine and refreshed weekly. No server, no key, no quota — link and cache freely (AGPL-3.0 code; data CC-BY with attribution to KundliVed).",
+  whatThisIs: "Static files computed by KundliVed's own engine and refreshed daily. No server, no key, no quota — link and cache freely (AGPL-3.0 code; data CC-BY with attribution to KundliVed).",
   conventions: {
     ayanamsa: "Lahiri (sidereal)",
     sunrise: "Centre of the Sun's disc, no refraction — the PyJHora convention, same as the KundliVed app",
