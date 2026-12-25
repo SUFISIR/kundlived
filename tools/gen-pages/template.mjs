@@ -168,6 +168,7 @@ ${GA_SNIPPET}
       <p><a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> ·
       <a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a> · <a href="/lagna-calculator/">Lagna Calculator</a> · <a href="/moon-sign-calculator/">Moon Sign Calculator</a> · <a href="/nakshatra-calculator/">Nakshatra Calculator</a> · <a href="/navamsa-chart-calculator/">Navamsa Calculator</a> · <a href="/vimshottari-dasha-calculator/">Dasha Calculator</a> · <a href="/daily/">Daily Panchang Post</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
       <a href="/calendar/">Festival Calendar</a></p>
+      <p>Place data: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) · Geocoding: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · AGPL-3.0 source: <a href="https://github.com/SUFISIR/kundlived">github.com/SUFISIR/kundlived</a></p>
       <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
       <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
       <a href="/follow/">Follow KundliVed</a></p>

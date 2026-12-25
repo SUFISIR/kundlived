@@ -19,7 +19,7 @@ judged at the site's 0.01° tolerance:
   - Whole-sign houses; Vimshottari dasha boundaries by PyJHora's
     true-tropical-year Sun-crossing method (solcross_ut).
 
-Privacy: the service is stateless. It stores nothing and does not log
+Privacy: the service stores no birth data (only in-memory per-IP rate-limit timestamps) and does not log
 request bodies (run uvicorn with --no-access-log; see api/README.md).
 """
 import math
@@ -38,7 +38,9 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 # --- CORS: allowed origins (edit this one line to add a domain) -----------
-ALLOWED_ORIGINS = ["https://kundlived.pages.dev", "http://localhost:8000", "http://127.0.0.1:8000", "http://localhost:5173", "http://127.0.0.1:5173"]
+ALLOWED_ORIGINS = ["https://kundlived.pages.dev"]
+if os.environ.get("KV_API_DEV") == "1":  # localhost only in explicit dev mode
+    ALLOWED_ORIGINS += ["http://localhost:8000", "http://127.0.0.1:8000", "http://localhost:5173", "http://127.0.0.1:5173"]
 
 app = FastAPI(title="KundliVed API", docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(

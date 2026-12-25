@@ -9,3 +9,9 @@ site/*.bsp
 
 # Design/redesign screenshot sets (local review artifacts)
 *-shots/
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key

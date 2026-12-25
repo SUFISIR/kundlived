@@ -10,10 +10,10 @@
   };
   const load=()=>{
     window["ga-disable-"+ID]=false;
-    if(window.__kvGaLoaded){if(window.gtag)window.gtag("consent","update",{analytics_storage:"granted"});return;}
+    if(window.__kvGaLoaded){if(window.gtag)window.gtag("consent","update",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});return;}
     window.__kvGaLoaded=true;
     window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
-    window.gtag("consent","default",{analytics_storage:"granted"});
+    window.gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
     window.gtag("js",new Date());window.gtag("config",ID,{anonymize_ip:true});
     const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s);
   };
@@ -25,7 +25,7 @@
   document.body.appendChild(banner);
   const settings=document.createElement("button");settings.id="kv-cookie-settings";settings.type="button";settings.textContent="Cookie settings";settings.setAttribute("aria-label","Change cookie and analytics settings");document.body.appendChild(settings);
   const show=()=>{banner.hidden=false;settings.hidden=true},hide=()=>{banner.hidden=true;settings.hidden=false};
-  const choose=v=>{save(v);if(v==="accepted")load();else{window["ga-disable-"+ID]=true;if(window.gtag)window.gtag("consent","update",{analytics_storage:"denied"});clearCookies()}hide()};
+  const choose=v=>{save(v);if(v==="accepted")load();else{window["ga-disable-"+ID]=true;if(window.gtag)window.gtag("consent","update",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});clearCookies()}hide()};
   document.getElementById("kv-cookie-accept").addEventListener("click",()=>choose("accepted"));
   document.getElementById("kv-cookie-reject").addEventListener("click",()=>choose("rejected"));
   settings.addEventListener("click",show);

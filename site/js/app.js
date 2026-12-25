@@ -2162,6 +2162,7 @@ function profileSay(en, hi, mr, ta) {
 // Every successful generation becomes the active profile, so a
 // returning visitor finds their chart again (restored on load below).
 function rememberActiveProfile() {
+  if (window.__kvFromShareLink) return; // never silently persist a share-link recipient's chart
   const p = readFormProfile();
   if (!p) return;
   formProfileId = p.id;

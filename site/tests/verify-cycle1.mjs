@@ -85,4 +85,22 @@ check("tz rounding noted",/minute-rounded/.test(app));
  check("sw precache deep",sw.includes("deep-panels.js")&&sw.includes("phase2b.js"));
  check("phase2b lazy",!fs.readFileSync(new URL("../js/app.js",import.meta.url),"utf8").includes('from "./phase2b.js"'));
 }
+
+// Stage4 privacy/security
+{
+ const gen=fs.readFileSync(new URL("../../tools/gen-pages/generate.mjs",import.meta.url),"utf8");
+ const consent=fs.readFileSync(new URL("../js/analytics-consent.js",import.meta.url),"utf8");
+ const hdr=fs.readFileSync(new URL("../_headers",import.meta.url),"utf8");
+ const app4=fs.readFileSync(new URL("../js/app.js",import.meta.url),"utf8");
+ check("open-meteo disclosed",gen.includes("Open-Meteo geocoding API")&&fs.readFileSync(new URL("../index.html",import.meta.url),"utf8").includes("Open-Meteo geocoding"));
+ check("share-link not autosaved",app4.includes("__kvFromShareLink) return"));
+ check("ad consent denied",consent.includes('ad_storage:"denied"')&&consent.includes('ad_personalization:"denied"'));
+ check("privacy opt-in withdraw CF homepage",gen.includes("opt-in")&&gen.includes("Cookie settings")&&gen.includes("homepage only"));
+ check("no-tracking softened",!gen.includes("carries no tracking"));
+ check("HSTS + widget detach",hdr.includes("Strict-Transport-Security")&&hdr.includes("! X-Frame-Options"));
+ check("attribution footer",fs.readFileSync(new URL("../../tools/gen-pages/template.mjs",import.meta.url),"utf8").includes("GeoNames"));
+ check("gitignore env",fs.readFileSync(new URL("../../.gitignore",import.meta.url),"utf8").includes(".env"));
+ check("api lockfile",fs.existsSync(new URL("../../api/requirements.lock",import.meta.url)));
+ check("cors localhost dev only",fs.readFileSync(new URL("../../api/main.py",import.meta.url),"utf8").includes("KV_API_DEV"));
+}
 console.log(fail?`\n${fail} FAILURES`:"\nALL PASS"); process.exit(fail?1:0);

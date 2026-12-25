@@ -1166,7 +1166,7 @@ const CORE_ROUTES = [
       { q: "Which ayanamsa does KundliVed use?", a: "Lahiri (Chitrapaksha) by default — the value is printed on every chart to the arc-second. Raman, KP (Krishnamurti) and True Chitra can be selected in the calculator, and the chart reprints its receipt with the new value." },
       { q: "What is the Sandhi (sign-boundary) warning?", a: "A graha or Lagna within 1° of a sign edge is flagged as Sandhi, with the exact birth-time margin shown: the ±30-minute sensitivity slider shows whether a small time change would move it across the edge. KundliVed's own reference chart is a live example — the Moon sits minutes from the Virgo–Libra boundary at the recorded birth time, and both frames are shown rather than one being hidden." },
       { q: "How accurate are the calculations?", a: "A 103-chart golden benchmark (polar, eclipse, DST-gap, LMT and historical births) agrees with the reference implementation within 0.02° on every computed case (102 of 103; the year-1000 case is outside Swiss Ephemeris 3's built-in ephemeris and is listed as skipped, not approximated) — the largest per-chart difference measured is 0.0164°, on the year-1200 case, where the current ΔT model moves the Moon against the older reference. An independent Skyfield + JPL DE440 ladder agrees within about 0.001° for the modern era — published on the Accuracy page, not hidden." },
-      { q: "Is my birth data stored?", a: "No. Charts are calculated in your browser with the Swiss Ephemeris (WebAssembly), and nothing is stored on any server; saved profiles live only in your browser's local storage, on your device. The calculator also offers an optional cloud cross-check (Advanced settings, off by default): only if you switch it on are your birth date, time and coordinates sent to the verification API for that one check, and the API stores nothing." },
+      { q: "Is my birth data stored?", a: "No. Charts are calculated in your browser with the Swiss Ephemeris (WebAssembly), and nothing is stored on any server; saved profiles live only in your browser's local storage, on your device. The calculator also offers an optional cloud cross-check (Advanced settings, off by default): only if you switch it on are your birth date, time and coordinates sent to the verification API for that one check, and the API stores no birth data (it keeps only in-memory per-IP rate-limit timestamps)." },
       { q: "Why do other sites show different degrees?", a: "Usually a different convention, not an error: the ayanamsa variant (Lahiri, Raman, KP and True Chitra differ by up to about a degree), mean vs true Rahu–Ketu (up to about 1.5°), or the sunrise convention behind daily timings. KundliVed prints its conventions on every chart so the comparison is always visible." },
     ],
   },
@@ -1976,7 +1976,7 @@ seoPage("ta/index.html", {
     { q: "Why do KundliVed's numbers sometimes differ from other sites?", a: "Conventions: the ayanamsa variant, mean vs true node, and the sunrise rule differ between sites by up to ~1.5°. KundliVed prints its choices on the chart and verifies them against a published 103-chart benchmark — see the Method page." },
     { q: "What details are needed to make a kundli?", a: "Your birth date, birth time and birth place. The date fixes the planets' signs, the time fixes the Lagna and the Moon's nakshatra precisely, and the place fixes the local horizon and timezone. Everything is entered and computed in your browser — nothing is uploaded." },
     { q: "How accurate is this kundli?", a: "Positions come from Swiss Ephemeris 3.02.00 (JPL DE441 basis) and are verified against a public 103-chart golden benchmark and an independent Skyfield/JPL DE440 oracle ladder, re-run on every release. Every chart prints a Chart Receipt — ayanamsa, node convention, house system, engine version — so any number can be checked against another ephemeris." },
-    { q: "Is my birth data private?", a: "Yes. The chart is calculated on your device and your birth details are never stored on a server. The one exception is yours to switch on: an optional cloud cross-check in Advanced settings (off by default) sends the birth date, time and coordinates to the verification API once, and the API stores nothing." },
+    { q: "Is my birth data private?", a: "Yes. The chart is calculated on your device and your birth details are never stored on a server. The one exception is yours to switch on: an optional cloud cross-check in Advanced settings (off by default) sends the birth date, time and coordinates to the verification API once, and the API stores no birth data (it keeps only in-memory per-IP rate-limit timestamps)." },
     { q: "What are dashas and vargas in a kundli?", a: "Vargas are divisional charts — the D9 Navamsa and fifteen more — that re-read the birth chart at finer resolution for specific topics. Dashas are planetary periods that time the chart's promises; KundliVed computes Vimshottari and six other dasha systems, with the current period and the full sequence printed." },
     { q: "Can I make a kundli without knowing my birth time?", a: "You can, but the Lagna and the Moon's nakshatra pada will be approximate, and the dasha balance shifts with them. KundliVed flags a chart made from an uncertain time as such rather than hiding the uncertainty — enter the closest time you have and treat the time-sensitive outputs as ranges." },
   ];
@@ -2415,7 +2415,7 @@ seoPage("ta/index.html", {
     <h2>The principles</h2>
     <ul class="tight">
       <li><strong>Every setting printed.</strong> Each chart carries its ayanamsa and value, node convention, house system and engine — plus a Chart Receipt with the Julian Day and the timezone actually applied.</li>
-      <li><strong>Nothing stored.</strong> Calculation happens in your browser (Swiss Ephemeris, WebAssembly). Birth data is never kept on a server, and it is sent nowhere unless you switch on the optional cloud cross-check in Advanced settings (off by default) — that check sends the birth date, time and coordinates to the verification API once, and the API stores nothing; saved profiles live only in your browser, on your device.</li>
+      <li><strong>Nothing stored.</strong> Calculation happens in your browser (Swiss Ephemeris, WebAssembly). Birth data is never kept on a server, and it is sent nowhere unless you switch on the optional cloud cross-check in Advanced settings (off by default) — that check sends the birth date, time and coordinates to the verification API once, and the API stores no birth data (it keeps only in-memory per-IP rate-limit timestamps); saved profiles live only in your browser, on your device.</li>
       <li><strong>Open source.</strong> The site is published under the AGPL-3.0 licence in <a href="${GH}">the KundliVed repository on GitHub</a>; the calculation engine is the Swiss Ephemeris (AGPL-3.0-or-later).</li>
       <li><strong>Verified in public.</strong> A 103-chart golden benchmark, an independent Skyfield/JPL DE440 oracle ladder, and a public corrections log — see the <a href="/method/">Method page</a> and the <a href="/guides/accuracy">accuracy guide</a>.</li>
       <li><strong>No invented authority.</strong> Traditional readings are labelled as the tradition's; the site makes no predictions about death, health or legal outcomes, and sells nothing — no gemstones, no remedies, no premium tier.</li>
@@ -2461,8 +2461,11 @@ seoPage("ta/index.html", {
     device and are never stored on a server — and they are sent nowhere either, unless you
     switch on the optional cloud cross-check described below. There are no accounts and no
     advertising. Visits are counted by two analytics tools — Cloudflare's cookieless counts
-    and Google Analytics, which uses cookies; exactly what that means is set out under
-    Counting visits below.</p>
+    and Google Analytics, which uses cookies <strong>only if you opt in</strong> (see
+    Counting visits). Place search sends only the typed place text to the Open-Meteo
+    geocoding service, and the calculator loads fonts from Google Fonts; neither receives
+    birth details. Generating a chart auto-saves it as a profile in your browser only —
+    charts opened from a share link are not auto-saved.</p>
     <h2>How calculation works</h2>
     <p>The Swiss Ephemeris runs as WebAssembly inside your browser. When you enter a birth
     date, time and place, the arithmetic happens on your phone or computer; the numbers never
@@ -2473,7 +2476,7 @@ seoPage("ta/index.html", {
     it recomputes the same chart with an independent server copy of the ephemeris and flags
     any disagreement. It is <strong>off by default</strong>. Only if you switch it on does the
     calculator send your birth date, time and coordinates to the KundliVed verification API
-    for that one check. The API is stateless: it stores nothing, keeps no logs of request
+    for that one check. The API is stateless: it stores no birth data (only in-memory per-IP rate-limit timestamps, pruned within a minute), keeps no logs of request
     bodies, and its answer is used only to compare numbers — the chart you see is always the
     one calculated on your device.</p>
     <h2>Sharing links</h2>
@@ -2482,15 +2485,18 @@ seoPage("ta/index.html", {
     but anyone you give the link to can open the chart, so treat it like the chart itself.
     Creating the link is always your choice; nothing is shared automatically.</p>
     <h2>Counting visits</h2>
-    <p>One honest qualification: KundliVed counts visits with two analytics tools.
-    Cloudflare Web Analytics is cookieless and aggregate — it reports that a page was
-    viewed a number of times, without cookies, without fingerprinting, and without
-    recording anything about you or your chart. Google Analytics also collects aggregate
-    usage statistics — which pages are viewed, roughly where from, what class of device —
-    and, unlike Cloudflare's tool, it uses cookies to tell visits apart. Neither tool
-    receives your birth details or anything you calculate: charts are computed on your
-    device and are never part of analytics. No advertising network or data broker
-    receives anything from this site, and nothing collected is used for advertising.</p>
+    <p>Cloudflare Web Analytics (cookieless, aggregate) runs on the homepage only.
+    Google Analytics is <strong>opt-in</strong>: it loads only after you allow it in the
+    cookie banner, with advertising storage, ad user data and ad personalization always
+    denied; you can withdraw at any time via the “Cookie settings” button, which also
+    clears its cookies. Neither tool receives your birth details. No advertising network
+    or data broker receives anything from this site.</p>
+    <h2>Place search and fonts</h2>
+    <p>Typing in a place field queries the Open-Meteo geocoding API with the typed text
+    only (no birth date/time); the built-in place list and GeoNames gazetteer (CC BY 4.0,
+    geonames.org) work without it. The calculator loads fonts from Google Fonts, which
+    sees the font request like any web request. Open-Meteo data is CC BY 4.0
+    (open-meteo.com).</p>
     <h2>How to verify this yourself</h2>
     <p>Open your browser's developer tools (in Chrome: menu → More tools → Developer tools),
     select the <strong>Network</strong> tab, then generate a chart. You will see requests for
@@ -3304,7 +3310,7 @@ ${feedItems.map(({ iso, rec, link }) => `<item>
     <p class="kicker">Follow Along</p>
     <h1>Follow KundliVed</h1>
     <p>No accounts, no mailing list, no notifications to sell you — the old, open ways instead.
-    Everything below is free and carries no tracking.</p>
+    Everything below is free; the feeds and widget carry no tracking scripts (site pages count visits as described in the privacy notice).</p>
     <h2>Daily Panchang by RSS</h2>
     <p><a href="/feed.xml">/feed.xml</a> — the last 30 days of the <a href="/daily/">daily
     Panchang post</a> (Delhi: tithi, nakshatra, yoga, Rahu Kaal), one entry a day at 00:15 IST.
@@ -4015,7 +4021,7 @@ write("api/v1/index.json", JSON.stringify({
     by default): a second, server-side computation of the same chart, so a broken
     engine build on your device would be caught. Only if you switch it on are the
     birth date, time and coordinates sent to the verification API for that one
-    check — and the API stores nothing. The toggle is the whole point: the claim on
+    check — and the API stores no birth data (it keeps only in-memory per-IP rate-limit timestamps). The toggle is the whole point: the claim on
     this page is checkable, and the exception is visible rather than buried.</p>
     <h2>Prove it in two minutes</h2>
     <ul class="tight">
@@ -4028,7 +4034,7 @@ write("api/v1/index.json", JSON.stringify({
     <h2>What the site itself measures</h2>
     <p>Visits are counted with aggregate analytics — Cloudflare's cookieless counts
     and Google Analytics (which uses cookies): how many visits, roughly from
-    where, never who, and never anything about any chart. No ads, no tracking
+    where, never who, and never anything about any chart. No ads; visit counting is described in the privacy notice
     pixels, no advertising identifiers. The <a href="/privacy/">privacy page</a>
     carries the full wording.</p>`,
   });
