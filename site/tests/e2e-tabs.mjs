@@ -911,7 +911,7 @@ try {
   await waitFor("document.getElementById('result').classList.contains('on') && document.querySelector('#chartHolder svg') && !document.getElementById('boundaryAlert').hidden", 60000, "360 sample chart");
   log("360px: North chart fits without page-level horizontal scroll", (await ev(`document.documentElement.scrollWidth`)) <= 360);
   log("360px: sample Moon Sandhi warning is shown",
-    await ev(`!document.getElementById('boundaryAlert').hidden && document.getElementById('boundaryText').textContent.includes('Moon')`));
+    await ev(`!document.getElementById('boundaryAlert').hidden && /Moon|चंद्र|சந்திரன்/.test(document.getElementById('boundaryText').textContent)`));
   await click('[data-style="south"]');
   await waitFor("document.querySelector('#chartHolder svg')", 10000, "south chart svg");
   log("360px: South chart fits without page-level horizontal scroll", (await ev(`document.documentElement.scrollWidth`)) <= 360);
@@ -919,7 +919,7 @@ try {
   await waitFor("document.querySelector('#chartHolder svg')", 10000, "east chart svg");
   log("360px: East chart fits without page-level horizontal scroll", (await ev(`document.documentElement.scrollWidth`)) <= 360);
   await ev(`(() => { document.getElementById('dobInput').value = '1996-05-29'; document.getElementById('tobInput').value = '00:16'; document.getElementById('kundliForm').requestSubmit(); })()`);
-  await waitFor(`document.getElementById('boundaryText').textContent.includes('Lagna')`, 60000, "crafted Lagna sandhi");
+  await waitFor(`/Lagna|लग्न|லக்னம்/.test(document.getElementById('boundaryText').textContent)`, 60000, "crafted Lagna sandhi");
   log("360px: crafted near-boundary Lagna (29 May 1996, 00:16) shows the Sandhi warning", true);
   await click('[data-view="daily"]');
   log("360px: Hora table scrolls inside its own container",
