@@ -1007,7 +1007,7 @@ for (let t = 1; t <= 30; t++) {
   const info = tithiInfo(t);
   const slug = `${t}-${slugify(info.name)}`;
   page(`tithi/${slug}.html`, {
-    title: `${info.name} Tithi — Karanas & Next Dates | KundliVed`,
+    title: `${info.paksha} ${info.name} Tithi (${t}) — Next Dates | KundliVed`,
     description: `Tithi ${t}, ${info.name}: ${info.paksha}, elongation ${info.elongStart}°–${info.elongEnd}°, karanas ${info.karanas.join(" and ")}. Next dates it prevails at Delhi sunrise — by KundliVed.`,
     path: `/tithi/${slug}.html`,
     crumbs: [["Home", "/"], ["Tithis", "/tithi/"], [`${info.name} (${t})`, `/tithi/${slug}.html`]],
@@ -1152,7 +1152,7 @@ const CORE_ROUTES = [
     body: `<p>Every KundliVed chart states its own settings: the ayanamsa and its value to the
     arc-second, the node convention (mean by default, true selectable), the house system, the
     engine and ephemeris basis, and a Chart Receipt with the Julian Day and the timezone
-    actually applied. The engine is Swiss Ephemeris 3.02.00 (ephemeris basis JPL DE441, built-in ephemeris 1200–2400; births computed 1200–2399),
+    actually applied. The engine is Swiss Ephemeris 3.02.00 (ephemeris basis JPL DE441, built-in ephemeris 1200–2400; births whose UTC moment falls in 1200–2399),
     run entirely in your browser; the conventions mirror PyJHora 5.0.8.</p>
     <p>Verification is published, not promised: a <strong>103-chart golden benchmark</strong>
     (edge cases — polar births, eclipse births, DST gaps, LMT offsets, years 1200 and 2300, plus one year-1000 case listed as skipped, outside the ephemeris range)
@@ -1211,7 +1211,7 @@ for (const r of CORE_ROUTES) {
     <p class="muted">हिंदी में: <a href="${hiPath}">${esc(r.hiTitle)}</a></p>`,
   });
   seoPage(`hi/${r.slug}/index.html`, {
-    title: `${r.hiTitle} | KundliVed`, description: r.description, path: hiPath, lang: "hi",
+    title: `${r.hiTitle} | KundliVed`, description: ({panchang:"किसी भी स्थान व तिथि का पंचांग: तिथि, नक्षत्र, योग, करण, सूर्योदय, राहु काल, होरा, चौघड़िया — आपके ब्राउज़र में गणना।",compatibility:"कुंडली मिलान: अष्ट कूट 36 अंक हर कूट की व्याख्या सहित, मंगल दोष भंग सहित, D9 सिनेस्ट्री और दशा-संधि जाँच।",astrocartography:"एस्ट्रोकॉर्टोग्राफ़ी: नौ ग्रहों की MC, IC, उदय व अस्त रेखाएँ विश्व मानचित्र पर — आपकी कुंडली के निर्देशांकों से।",method:"KundliVed गणना विधि: Swiss Ephemeris, लाहिड़ी अयनांश, मीन नोड, PyJHora परिपाटियाँ, 103-कुंडली बेंचमार्क और सुधार-सूची।","hast-rekha":"हस्त रेखा (सामुद्रिक) स्व-पठन मार्गदर्शिका: रेखाएँ व पर्वत परम्परा के अनुसार। जीवन रेखा आयु के रूप में कभी नहीं पढ़ी जाती।"})[r.slug]||r.description, path: hiPath, lang: "hi",
     crumbs: [["मुख्य पृष्ठ", "/hi/"], [r.hiTitle, hiPath]],
     alternates: pairAlts(enPath, hiPath),
     jsonld: [
@@ -1234,7 +1234,7 @@ seoPage("hi/index.html", {
   description: "KundliVed — हर सेटिंग चार्ट पर छपी हुई मुफ़्त वैदिक जन्म कुंडली: लाहिड़ी अयनांश, Swiss Ephemeris, आपके ब्राउज़र में गणना; जन्म-डेटा कभी संग्रहीत नहीं होता।",
   path: "/hi/", lang: "hi",
   crumbs: [["मुख्य पृष्ठ", "/hi/"]],
-  alternates: pairAlts("/", "/hi/"),
+  alternates: [{hreflang:"en",href:"/"},{hreflang:"hi",href:"/hi/"},{hreflang:"mr",href:"/mr/"},{hreflang:"ta",href:"/ta/"},{hreflang:"x-default",href:"/"}],
   jsonld: [{ ...WA_TOOL, name: "KundliVed — वैदिक जन्म कुंडली", url: SITE + "/hi/", inLanguage: "hi" }],
   body: `
     <p class="kicker">KundliVed</p>
@@ -1252,7 +1252,7 @@ seoPage("hi/index.html", {
       <li><a href="/guides/kundli-kaise-dekhe">कुंडली कैसे देखें — अपनी कुंडली पढ़ने की सरल विधि</a></li>
       <li><a href="/mr/rashifal/daily/">दैनिक राशीभविष्य (मराठी) — मराठी पायलट</a></li>
     </ul>
-    <p><a class="cta" href="/">कुंडली कैलकुलेटर खोलें</a></p>
+    <p><a class="cta" href="/?lang=hi">कुंडली कैलकुलेटर खोलें</a></p>
     <p class="muted">English: <a href="/">KundliVed home</a>। मराठी और தமிழ் इंटरफ़ेस ऐप के अंदर उपलब्ध हैं।</p>`,
 });
 
@@ -1262,6 +1262,7 @@ seoPage("mr/index.html", {
   title: "मोफत कुंडली (जन्म कुंडली) ऑनलाइन — KundliVed",
   description: "KundliVed — प्रत्येक सेटिंग चार्टवर छापलेली मोफत वैदिक जन्म कुंडली: लाहिरी अयनांश, Swiss Ephemeris, तुमच्या ब्राउझरमध्ये गणना; जन्म-डेटा कधीही साठवला जात नाही.",
   path: "/mr/", lang: "mr",
+  alternates: [{hreflang:"en",href:"/"},{hreflang:"hi",href:"/hi/"},{hreflang:"mr",href:"/mr/"},{hreflang:"ta",href:"/ta/"},{hreflang:"x-default",href:"/"}],
   crumbs: [["मुख्य पृष्ठ", "/mr/"]],
   jsonld: [{ ...WA_TOOL, name: "KundliVed — वैदिक जन्म कुंडली", url: SITE + "/mr/", inLanguage: "mr" }],
   body: `
@@ -1275,7 +1276,7 @@ seoPage("mr/index.html", {
       <li><a href="/hi/panchang">दैनिक पंचांग आणि मुहूर्त (हिंदी)</a></li>
       <li><a href="/hi/compatibility">कुंडली मिलान (हिंदी)</a></li>
     </ul>
-    <p><a class="cta" href="/">कुंडली कॅल्क्युलेटर उघडा</a></p>
+    <p><a class="cta" href="/?lang=mr">कुंडली कॅल्क्युलेटर उघडा</a></p>
     <p class="muted">मराठी इंटरफेस अॅपमध्ये उपलब्ध आहे — भाषा निवडीत मराठी निवडा.
     English: <a href="/">KundliVed home</a> · हिंदी: <a href="/hi/">हिंदी मुख्य पृष्ठ</a></p>`,
 });
@@ -1283,6 +1284,7 @@ seoPage("ta/index.html", {
   title: "இலவச ஜாதகம் (ஜனன ஜாதகம்) ஆன்லைன் — KundliVed",
   description: "KundliVed — ஒவ்வொரு அமைப்பும் வரைபடத்தில் அச்சிடப்பட்ட இலவச வேத ஜனன ஜாதகம்: லாஹிரி அயனாம்சம், Swiss Ephemeris, உங்கள் உலாவியிலேயே கணக்கீடு; பிறப்பு தரவு ஒருபோதும் சேமிக்கப்படாது.",
   path: "/ta/", lang: "ta",
+  alternates: [{hreflang:"en",href:"/"},{hreflang:"hi",href:"/hi/"},{hreflang:"mr",href:"/mr/"},{hreflang:"ta",href:"/ta/"},{hreflang:"x-default",href:"/"}],
   crumbs: [["முகப்பு", "/ta/"]],
   jsonld: [{ ...WA_TOOL, name: "KundliVed — வேத ஜனன ஜாதகம்", url: SITE + "/ta/", inLanguage: "ta" }],
   body: `
@@ -1295,9 +1297,9 @@ seoPage("ta/index.html", {
     <ul class="tight">
       <li><a href="/hi/panchang">தினசரி பஞ்சாங்கம் மற்றும் முகூர்த்தம் (இந்தி)</a></li>
       <li><a href="/hi/compatibility">ஜாதகப் பொருத்தம் (இந்தி)</a></li>
-      <li><a href="/mr/rashifal/daily/">தினசரி ராசிபலன் (மராத்தி)</a></li>
+      <li>தினசரி ராசிபலன் தமிழில் விரைவில் — இப்போது செயலியில் தமிழ் தினசரி பார்வை உள்ளது.</li>
     </ul>
-    <p><a class="cta" href="/">ஜாதக கால்குலேட்டரைத் திறக்கவும்</a></p>
+    <p><a class="cta" href="/?lang=ta">ஜாதக கால்குலேட்டரைத் திறக்கவும்</a></p>
     <p class="muted">தமிழ் இடைமுகம் செயலியில் உள்ளது — மொழித் தேர்வில் தமிழைத் தேர்ந்தெடுக்கவும்.
     English: <a href="/">KundliVed home</a> · हिंदी: <a href="/hi/">हिंदी मुख्य पृष्ठ</a></p>`,
 });
@@ -2549,8 +2551,8 @@ seoPage("ta/index.html", {
     is open source under AGPL-3.0, and verifies its engine against a published 103-chart
     benchmark.</p></div>
     <h2>Images</h2>
-    <p><img src="/icons/og-1200x630.png" width="1200" height="630" alt="KundliVed — Your sky, the exact moment you arrived" style="max-width:100%;height:auto"></p>
-    <p><img src="/images/press-homepage.png" width="1280" height="900" alt="The KundliVed homepage — the birth-chart calculator" style="max-width:100%;height:auto"></p>
+    <p><img src="/icons/og-1200x630.png" width="1200" height="630" loading="lazy" alt="KundliVed — Your sky, the exact moment you arrived" style="max-width:100%;height:auto"></p>
+    <p><img src="/images/press-homepage.png" width="1280" height="900" loading="lazy" alt="The KundliVed homepage — the birth-chart calculator" style="max-width:100%;height:auto"></p>
     <h2>Facts</h2>
     <ul class="tight">
       <li>Site: <a href="/">kundlived.pages.dev</a> · Code: <a href="${GH}">the KundliVed repository on GitHub</a> (AGPL-3.0)</li>
@@ -3151,8 +3153,8 @@ ${GA_SNIPPET}
       <div class="fact"><div class="k">Sunrise · Sunset</div><div class="v">${esc(rec.sunrise)} · ${esc(rec.sunset)}</div></div>
       <div class="fact"><div class="k">Rahu Kaal</div><div class="v">${esc(rec.rahuKaal)}</div></div>
     </div>
-    <p><img src="${dailyImgPath}" alt="Today's Panchang card for Delhi — ${esc(fmtDateLong(dateISO))}" style="max-width:100%;border-radius:1rem" ${isToday ? "" : "loading=\"lazy\""}></p>
-    <p><a class="cta" href="${dailyImgPath}" download>Download image</a>
+    ${isToday ? `<p><img src="${dailyImgPath}" alt="Today's Panchang card for Delhi — ${esc(fmtDateLong(dateISO))}" style="max-width:100%;border-radius:1rem"></p>
+    <p><a class="cta" href="${dailyImgPath}" download>Download image</a>` : `<p class="muted">Archive page for ${esc(fmtDateLong(dateISO))} — no image card is kept for past days (the card image always shows the current day).</p><p>`}
     <a class="wa" href="/panchanga/delhi/">Full Delhi panchanga — the whole month</a></p>
     <h2>Today's post (English)</h2>
     <pre id="postEn" style="white-space:pre-wrap">${esc(postText(rec, dateISO).en)}</pre>
@@ -3167,6 +3169,7 @@ ${GA_SNIPPET}
         var b = this; setTimeout(function () { b.textContent = "Copy text"; }, 2000);
       });
     </script>
+    ${isToday ? `<h2>Daily archive (past 29 days)</h2><ul class="tight">${Array.from({length:29},(_,i)=>addDays(dateISO,-(i+1))).map(iso=>`<li><a href="/daily/${iso}/">Daily Panchang — ${esc(fmtDateLong(iso))}</a></li>`).join("")}</ul>` : `<p><a href="/daily/">← Today's Daily Panchang</a></p>`}
     <p class="muted">Computed by KundliVed's own engine for Delhi (disc-centre sunrise, no
     refraction — the PyJHora convention), regenerated daily at 00:15 IST. Follow along via the
     <a href="/feed.xml">RSS feed</a>, the <a href="/calendar/">calendar feeds</a> or the
@@ -3470,7 +3473,7 @@ write("api/v1/index.json", JSON.stringify({
   /* ---------- B2 support: methodology subpages -------------------- */
   const methPages = [
     {
-      slug: "ayanamsa-comparison", title: "Ayanamsa Comparison — Lahiri, KP, Raman, True Chitra | KundliVed Methodology",
+      slug: "ayanamsa-comparison", title: "Ayanamsa Comparison — Lahiri, KP, Raman | KundliVed",
       h1: "Ayanamsa comparison — the four values, printed",
       desc: "How the Lahiri, KP, Raman and True Chitra ayanamsas differ, what the difference does to a chart, and why KundliVed defaults to Lahiri.",
       body: `
@@ -3497,7 +3500,7 @@ write("api/v1/index.json", JSON.stringify({
       and read <a href="/guides/ayanamsa-why-lahiri">why Lahiri, in the guide</a>.</p>`,
     },
     {
-      slug: "timezone-accuracy", title: "Timezone Accuracy — LMT, Wartime IST & the Cases tzdb Misses | KundliVed Methodology",
+      slug: "timezone-accuracy", title: "Timezone Accuracy — LMT & Wartime IST | KundliVed",
       h1: "Timezone accuracy — the quiet source of wrong kundlis",
       desc: "How KundliVed resolves historical timezones: local mean time before 1906, wartime UTC+6:30, Calcutta and Bombay Time, and why the offset is printed on every chart.",
       body: `
@@ -3519,7 +3522,7 @@ write("api/v1/index.json", JSON.stringify({
       from that era, check the offset on your receipt before anything else.</p>`,
     },
     {
-      slug: "ephemeris-validation", title: "Ephemeris Validation — the Skyfield + JPL DE440 Ladder | KundliVed Methodology",
+      slug: "ephemeris-validation", title: "Ephemeris Validation — Skyfield + DE440 | KundliVed",
       h1: "Ephemeris validation — an independent second opinion",
       desc: "KundliVed's second verification layer: Skyfield reading JPL DE440 directly, in CI on every push — different code and different data from the Swiss Ephemeris.",
       body: `
@@ -3557,7 +3560,7 @@ write("api/v1/index.json", JSON.stringify({
 
   /* ---------- B3: why does my kundli differ? ----------------------- */
   seoPage("why-kundli-differs/index.html", {
-    title: "Why Does My Kundli Differ Between Sites? — Every Cause, With a Checker | KundliVed",
+    title: "Why Does My Kundli Differ Between Sites? | KundliVed",
     description: "The same birth, different degrees on different sites: ayanamsa, mean vs true nodes, house systems, timezones, DST and rounding — each cause sized, plus a tool that sizes your difference.",
     path: "/why-kundli-differs",
     crumbs: [["Home", "/"], ["Why Kundli Differs", "/why-kundli-differs"]],
@@ -3745,7 +3748,7 @@ write("api/v1/index.json", JSON.stringify({
       what: "In Vedic astrology your “sign” for rashifal and matching is the Moon sign (janma rashi / Chandra rashi), not the Sun sign of Western astrology. It is the sidereal (Lahiri) sign containing the Moon at your birth moment. This page computes it from full birth details; rashifal, Sade Sati and Gun Milan are all read from it.",
       limits: "The Moon changes sign about every 2¼ days, so a birth near a sign change — or a rounded birth time — can put the Moon on either side of the edge. The full kundli shows the boundary distance and both frames in that case.",
       faq: [["Is my Moon sign the same as my rashi?", "Yes — janma rashi and Moon sign are the same thing: the Moon's sidereal sign at birth."], ["Why is my Vedic Moon sign different from a Western site's?", "Western sites print the tropical Moon sign; the sidereal sign sits about 24° earlier (the Lahiri ayanamsa), which is often the previous sign."]] },
-    { slug: "lagna-calculator", mode: "lagna", title: "Lagna Calculator — Ascendant by Birth Date, Time & Place | KundliVed", h1: "Lagna (ascendant) calculator", btn: "Find my Lagna",
+    { slug: "lagna-calculator", mode: "lagna", title: "Lagna Calculator — Ascendant by Birth Time | KundliVed", h1: "Lagna (ascendant) calculator", btn: "Find my Lagna",
       desc: "Free Lagna calculator: your sidereal ascendant sign, degree, nakshatra and D9 sign, from your birth date, time and place — on your device.",
       what: "The Lagna is the sidereal sign rising on the eastern horizon at your birth moment; it anchors the houses of the whole chart. It is the most time-sensitive point in the kundli — about a degree every four minutes — which is why this calculator insists on time and place, and why KundliVed prints the applied timezone offset on every full chart's receipt.",
       limits: "A birth time rounded to the nearest half hour can move the Lagna by several degrees, and across a sign edge near boundaries. If your result sits within a degree of an edge, read the birth-time uncertainty guide before trusting either frame.",
@@ -3859,7 +3862,7 @@ write("api/v1/index.json", JSON.stringify({
     const ecl27 = eclipsesOfYears(engine, [2027]);
     const dateList = (arr) => arr.map((e) => fmtDateLong(e.dateISO)).join(" · ");
     seoPage("panchang-2027/index.html", {
-      title: "Panchang 2027 — Ekadashi, Purnima, Amavasya, Grahan & Muhurat Dates | KundliVed",
+      title: "Panchang 2027 — Ekadashi, Purnima, Grahan Dates | KundliVed",
       description: "The 2027 panchang hub: every Ekadashi, Purnima and Amavasya date of 2027, the year's eclipses, and the vivah muhurat windows — all computed, with rules printed.",
       path: "/panchang-2027",
       crumbs: [["Home", "/"], ["Panchang 2027", "/panchang-2027"]],
@@ -3987,7 +3990,7 @@ write("api/v1/index.json", JSON.stringify({
 
   /* ---------- C4: Show Your Math — the zero-knowledge proof page --- */
   seoPage("show-your-math/index.html", {
-    title: "Show Your Math — How KundliVed Keeps Birth Data On Your Device | KundliVed",
+    title: "Show Your Math — Birth Data On Your Device | KundliVed",
     description: "The zero-knowledge architecture of KundliVed: Swiss Ephemeris compiled to WebAssembly, computed in your browser — and a two-minute network-inspector test to prove it yourself.",
     path: "/show-your-math",
     crumbs: [["Home", "/"], ["Show Your Math", "/show-your-math"]],
@@ -4229,10 +4232,12 @@ write("api/v1/index.json", JSON.stringify({
         alts = `\n    <xhtml:link rel="alternate" hreflang="en" href="${en}"/>`
           + `\n    <xhtml:link rel="alternate" hreflang="hi" href="${hi}"/>`
           + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>`;
-      } else if (p === "/" || p === "/hi/") {
-        alts = `\n    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/"/>`
-          + `\n    <xhtml:link rel="alternate" hreflang="hi" href="${SITE}/hi/"/>`
-          + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>`;
+      } else if (["/","/hi/","/mr/","/ta/"].includes(p)) {
+        alts = ["en:/","hi:/hi/","mr:/mr/","ta:/ta/","x-default:/"].map(x=>{const [h,href]=x.split(":");return `\n    <xhtml:link rel="alternate" hreflang="${h}" href="${SITE}${href}"/>`;}).join("");
+      } else if (/^\/(hi\/|mr\/)?rashifal\/daily\//.test(p)) {
+        const tail=p.replace(/^\/(hi\/|mr\/)?rashifal\/daily\//,"");
+        alts = [["en","/rashifal/daily/"],["hi","/hi/rashifal/daily/"],["mr","/mr/rashifal/daily/"]].map(([h,pre])=>`\n    <xhtml:link rel="alternate" hreflang="${h}" href="${SITE}${pre}${tail}"/>`).join("")
+          + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/rashifal/daily/${tail}"/>`;
       }
       const lm = lastmods[u] ? `<lastmod>${lastmods[u]}</lastmod>` : "";
       return `  <url><loc>${u}</loc>${lm}${alts}</url>`;
@@ -4289,9 +4294,10 @@ write("api/v1/index.json", JSON.stringify({
      their content genuinely changes every day (Round 2 rule — never
      bump a page whose content did not change). */
   const dailyLastmods = {};
-  for (const u of [...fam("/rashifal/daily/"), ...fam("/hi/rashifal/daily/"), ...fam("/mr/rashifal/daily/")]) dailyLastmods[u] = GEN_DATE;
+  const DATED_FAMS=["/rashifal/","/hi/rashifal/","/mr/rashifal/","/daily/","/panchanga/","/calendar/","/muhurta/","/rahu-kaal-today/","/choghadiya-today/","/panchang-today/","/tithi/","/nakshatra/"];
+  for (const u of generatedUrls) if (DATED_FAMS.some(pre=>u.startsWith(pre))) dailyLastmods[SITE+u]=GEN_DATE;
   for (const [file, urls] of Object.entries(fams)) {
-    write(file, urlset(urls, file === "sitemap-rashifal.xml" ? dailyLastmods : {}));
+    write(file, urlset(urls, dailyLastmods));
   }
   const all = [...new Set(Object.values(fams).flat())];
   write("sitemap-index.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${

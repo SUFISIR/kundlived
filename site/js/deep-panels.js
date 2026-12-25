@@ -12,7 +12,8 @@ import { rahuKetuAxis, nakshatraDeep } from "./axis-nakshatra.js";
 import { shodashavargaSummary, combinedAnalysis } from "./summary16.js";
 import { modernRemedies, SITUATIONS } from "./remedies-modern.js";
 import { functionalNature, conditionalDashas, doubleTransitWindows, gocharVedha, kakshyaBindu } from "./phase2a.js";
-import { expandedYogas, professionPanel, muhurtaActivity, MUHURTA_ACTIVITY_NAMES } from "./phase2b.js";
+import { expandedYogas, professionPanel, muhurtaActivity, MUHURTA_ACTIVITY_NAMES, dashakoota } from "./phase2b.js";
+export { dashakoota };
 import { SIGNS } from "./kundli.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

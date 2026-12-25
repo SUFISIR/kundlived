@@ -65,4 +65,24 @@ check("tz rounding noted",/minute-rounded/.test(app));
  check("vastu lang",deep.includes("VASTU_L")&&!deep.includes("Pehle kamron"));
  check("deep disclosure hi",deep.includes("विस्तृत विवरण अभी अंग्रेज़ी"));
 }
+
+// Stage3 SEO/perf (generator/template/index sources; generated output checked post-regen in verify-seo)
+{
+ const gen=fs.readFileSync(new URL("../../tools/gen-pages/generate.mjs",import.meta.url),"utf8");
+ const idx3=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ const hdr=fs.readFileSync(new URL("../_headers",import.meta.url),"utf8");
+ const sw=fs.readFileSync(new URL("../sw.js",import.meta.url),"utf8");
+ check("no wasm prefetch",!idx3.includes('rel="prefetch"'));
+ check("hreflang cluster home",idx3.includes('hreflang="mr"')&&idx3.includes('hreflang="ta"'));
+ check("mr/ta alternates gen",gen.includes('path: "/mr/"')&&gen.includes('hreflang:"ta",href:"/ta/"'));
+ check("lang CTA",gen.includes("/?lang=mr")&&gen.includes("/?lang=ta"));
+ check("ta no marathi rashifal link",!gen.includes('<li><a href="/mr/rashifal/daily/">தினசரி'));
+ check("daily archive links+image",gen.includes("Daily archive (past 29 days)")&&gen.includes("no image card is kept"));
+ check("tithi title paksha",gen.includes("${info.paksha} ${info.name} Tithi"));
+ check("hindi meta desc",gen.includes("किसी भी स्थान व तिथि का पंचांग"));
+ check("sitemap lastmod families",gen.includes("DATED_FAMS"));
+ check("cache swr + theme rule",hdr.includes("stale-while-revalidate")&&hdr.includes("/kundlived-theme.css"));
+ check("sw precache deep",sw.includes("deep-panels.js")&&sw.includes("phase2b.js"));
+ check("phase2b lazy",!fs.readFileSync(new URL("../js/app.js",import.meta.url),"utf8").includes('from "./phase2b.js"'));
+}
 console.log(fail?`\n${fail} FAILURES`:"\nALL PASS"); process.exit(fail?1:0);

@@ -44,7 +44,6 @@ import remediesData from "./remedies-data.js";
 // render, not in the initial bundle for every visitor.
 let deepPanelsMod = null;
 const loadDeepPanels = () => (deepPanelsMod ??= import("./deep-panels.js"));
-import { dashakoota } from "./phase2b.js";
 
 // --- Live Backend (owner: fill in the Render service URL once it exists;
 // see render.yaml + DEPLOY.md). While this is empty, the site runs purely
@@ -2893,7 +2892,7 @@ $("matchBtn").addEventListener("click", async () => {
         : `<p><strong>${label} Dosha:</strong> present by the raw koota (0 points), and none of the classical cancellations checked here applies.</p>`;
     $("matchFlags").innerHTML = flagLine("Nadi", gm.flags.nadi) + flagLine("Bhakoota", gm.flags.bhakoot);
     $("matchFlags").innerHTML += explainLink("/guides/what-is-gun-milan", "What is Gun Milan (Ashtakoota)? The 36 points explained", "गुण मिलान (अष्टकूट) क्या है? 36 अंक समझें", "गुण मिलन (अष्टकूट) म्हणजे काय? 36 गुण समजून घ्या", "குண மிலன் (அஷ்டகூடம்) என்றால் என்ன? 36 புள்ளிகள் விளக்கம்");
-    try { const dkHost = $("dashakootaBlock"); if (dkHost) { dkHost.innerHTML=`<p class="note-text" role="status">Loading Dashakoota…</p>`; const { dashakootaHtml } = await loadDeepPanels(); dkHost.innerHTML = dashakootaHtml(dashakoota(gMoon.abs, bMoon.abs)); } } catch (e) { const dkHost=$("dashakootaBlock"); if(dkHost) dkHost.innerHTML=`<p class="note-text" role="alert">Dashakoota failed to load: ${esc(e.message)}</p><button type="button" class="btn-outline" onclick="document.getElementById('matchBtn').click()">Retry matching</button>`; }
+    try { const dkHost = $("dashakootaBlock"); if (dkHost) { dkHost.innerHTML=`<p class="note-text" role="status">Loading Dashakoota…</p>`; const { dashakootaHtml, dashakoota } = await loadDeepPanels(); dkHost.innerHTML = dashakootaHtml(dashakoota(gMoon.abs, bMoon.abs)); } } catch (e) { const dkHost=$("dashakootaBlock"); if(dkHost) dkHost.innerHTML=`<p class="note-text" role="alert">Dashakoota failed to load: ${esc(e.message)}</p><button type="button" class="btn-outline" onclick="document.getElementById('matchBtn').click()">Retry matching</button>`; }
     const notes = deepCompare(gChart, bChart, "Partner A", "Partner B");
     const gm2 = doshaChecks(gChart).manglik, bm2 = doshaChecks(bChart).manglik;
     const mStatus = (m) => !m.present ? "not present" : m.effective ? "present, no cancellation found" : "present but cancelled (" + m.cancellations[0] + ")";
@@ -3661,6 +3660,8 @@ function setLang(l) {
 $("langToggle").addEventListener("click", () => setLang(lang === "en" ? "hi" : "en"));
 document.querySelectorAll(".lang-choice").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
 try {
+  const qLang = new URLSearchParams(location.search).get("lang");
+  if (qLang && LANGS[qLang]) { lang=qLang; localStorage.setItem("kv-lang",qLang); applyLang(); }
   const saved = localStorage.getItem("kv-lang");
   if (saved && LANGS[saved] && saved !== "en") { lang = saved; applyLang(); }
 } catch { /* private mode */ }

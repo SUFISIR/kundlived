@@ -23,14 +23,12 @@
   <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
   <title>Free Kundli (Janam Kundli) Online — KundliVed</title>
   <link rel="canonical" href="https://kundlived.pages.dev/">
-  <!-- Engine warm-up (inspection round, Dec 2026): the Swiss Ephemeris
-       payload (~5.5 MB, ~4.6 MB compressed) still loads LAZILY — only on first interaction,
-       so a passive visit downloads none of it and LCP stays shell-only.
-       These idle-time prefetches merely warm the HTTP cache so that
-       first interaction finds the bytes already on the device; the
-       worker still fetches the same URLs itself. No engine code or
-       value changes; browsers on data-saver may ignore them. -->
-  <link rel="prefetch" href="/lib/swe3-3.2.0/wasm/swe3.wasm">
+  <link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/">
+  <link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/">
+  <link rel="alternate" hreflang="mr" href="https://kundlived.pages.dev/mr/">
+  <link rel="alternate" hreflang="ta" href="https://kundlived.pages.dev/ta/">
+  <link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/">
+  <!-- Engine loads lazily on first interaction; no WASM prefetch (Cycle1 finding 29). -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -1793,7 +1791,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>For study and guidance only. KundliVed is open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, AGPL-3.0-or-later) — <a href="https://github.com/SUFISIR/kundlived" target="_blank" rel="noopener">Source code</a> · <a href="#sec-licences" id="footerSourceLink">Licences &amp; Source</a> · <a href="guides/accuracy">Accuracy</a> · <a href="guides/corrections">Corrections log</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="/press/">Press</a> · <a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> · <a href="/hi/">हिन्दी</a> · <a href="/panchang-today/">Panchang Today by City</a> · <a href="/calendar/">Festival Calendar</a> · <a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> · <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> · <a href="/follow/">Follow</a> · <a href="/feed.xml">RSS</a> · <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report a wrong number</a></span>
+      <span>For study and guidance only. KundliVed is open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, AGPL-3.0-or-later) — <a href="https://github.com/SUFISIR/kundlived" target="_blank" rel="noopener">Source code</a> · <a href="#sec-licences" id="footerSourceLink">Licences &amp; Source</a> · <a href="guides/accuracy">Accuracy</a> · <a href="guides/corrections">Corrections log</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="/press/">Press</a> · <a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> · <a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a> · <a href="/lagna-calculator/">Lagna Calculator</a> · <a href="/moon-sign-calculator/">Moon Sign Calculator</a> · <a href="/nakshatra-calculator/">Nakshatra Calculator</a> · <a href="/navamsa-chart-calculator/">Navamsa Calculator</a> · <a href="/vimshottari-dasha-calculator/">Dasha Calculator</a> · <a href="/daily/">Daily Panchang Post</a> · <a href="/panchang-today/">Panchang Today by City</a> · <a href="/calendar/">Festival Calendar</a> · <a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> · <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> · <a href="/follow/">Follow</a> · <a href="/feed.xml">RSS</a> · <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report a wrong number</a></span>
       <span>KundliVed · Free, transparent Vedic astrology — every number on this site can be audited.</span>
     </div>
   </footer>

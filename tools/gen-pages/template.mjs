@@ -92,9 +92,10 @@ export function pageShell({ title, description, path, crumbs = [], jsonld = [], 
   const altTags = alternates.map((a) =>
     `  <link rel="alternate" hreflang="${esc(a.hreflang)}" href="${SITE}${esc(a.href)}">`).join("\n");
   const rel = related === undefined ? RELATED_DEFAULT : related;
+  const REL_H={hi:"संबंधित उपकरण और मार्गदर्शिकाएँ",mr:"संबंधित साधने आणि मार्गदर्शके",ta:"தொடர்புடைய கருவிகள் மற்றும் வழிகாட்டிகள்"};
   const relatedHtml = rel.length ? `
     <section class="related">
-      <h2>Related Tools &amp; Guides</h2>
+      <h2>${REL_H[lang]||"Related Tools &amp; Guides"}</h2>
       <ul class="tight">${rel.map(([label, href, desc]) =>
         `<li><a href="${esc(href)}">${esc(label)}</a>${desc ? ` — ${esc(desc)}` : ""}</li>`).join("")}</ul>
     </section>` : "";
@@ -165,7 +166,7 @@ ${GA_SNIPPET}
       <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
       <a href="/guides/">Guides</a></p>
       <p><a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> ·
-      <a href="/hi/">हिन्दी</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
+      <a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a> · <a href="/lagna-calculator/">Lagna Calculator</a> · <a href="/moon-sign-calculator/">Moon Sign Calculator</a> · <a href="/nakshatra-calculator/">Nakshatra Calculator</a> · <a href="/navamsa-chart-calculator/">Navamsa Calculator</a> · <a href="/vimshottari-dasha-calculator/">Dasha Calculator</a> · <a href="/daily/">Daily Panchang Post</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
       <a href="/calendar/">Festival Calendar</a></p>
       <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
       <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
