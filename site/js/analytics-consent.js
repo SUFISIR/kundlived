@@ -21,7 +21,7 @@
   banner.innerHTML='<p id="kv-cookie-title"><strong>Privacy choices</strong></p><p>Google Analytics uses cookies to measure visits. It stays off unless you allow it. Birth details are not sent to Google Analytics. Read our <a href="/privacy/">privacy notice</a>. You can change this choice at any time.</p><div class="kv-cookie-actions"><button type="button" id="kv-cookie-accept">Allow analytics</button><button type="button" id="kv-cookie-reject">Reject analytics</button></div>';
   document.body.appendChild(banner);
   const settings=document.createElement("button");settings.id="kv-cookie-settings";settings.type="button";settings.textContent="Cookie settings";settings.setAttribute("aria-label","Change cookie and analytics settings");document.body.appendChild(settings);
-  const show=()=>{banner.hidden=false;document.getElementById("kv-cookie-accept").focus({preventScroll:true})},hide=()=>{banner.hidden=true};
+  const show=()=>{banner.hidden=false},hide=()=>{banner.hidden=true};
   const choose=v=>{save(v);if(v==="accepted")load();else clearCookies();hide()};
   document.getElementById("kv-cookie-accept").addEventListener("click",()=>choose("accepted"));
   document.getElementById("kv-cookie-reject").addEventListener("click",()=>choose("rejected"));

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://kundlived.pages.dev/sitemap-index.xml
