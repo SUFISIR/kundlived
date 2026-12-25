@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/kundlived-banner.svg" alt="KundliVed — Vedic astrology, made transparent" width="100%">
+
 # 🪷 KundliVed
 
 ### Vedic astrology, made transparent.
