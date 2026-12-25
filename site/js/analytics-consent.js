@@ -9,6 +9,7 @@
     for(const n of names){document.cookie=n+"=; Max-Age=0; path=/; SameSite=Lax";document.cookie=n+"=; Max-Age=0; path=/; domain=."+location.hostname+"; SameSite=Lax";}
   };
   const load=()=>{
+    window["ga-disable-"+ID]=false;
     if(window.__kvGaLoaded)return;window.__kvGaLoaded=true;
     window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
     window.gtag("js",new Date());window.gtag("config",ID,{anonymize_ip:true});
@@ -21,8 +22,8 @@
   banner.innerHTML='<p id="kv-cookie-title"><strong>Privacy choices</strong></p><p>Google Analytics uses cookies to measure visits. It stays off unless you allow it. Birth details are not sent to Google Analytics. Read our <a href="/privacy/">privacy notice</a>. You can change this choice at any time.</p><div class="kv-cookie-actions"><button type="button" id="kv-cookie-accept">Allow analytics</button><button type="button" id="kv-cookie-reject">Reject analytics</button></div>';
   document.body.appendChild(banner);
   const settings=document.createElement("button");settings.id="kv-cookie-settings";settings.type="button";settings.textContent="Cookie settings";settings.setAttribute("aria-label","Change cookie and analytics settings");document.body.appendChild(settings);
-  const show=()=>{banner.hidden=false},hide=()=>{banner.hidden=true};
-  const choose=v=>{save(v);if(v==="accepted")load();else clearCookies();hide()};
+  const show=()=>{banner.hidden=false;settings.hidden=true},hide=()=>{banner.hidden=true;settings.hidden=false};
+  const choose=v=>{save(v);if(v==="accepted")load();else{window["ga-disable-"+ID]=true;if(window.gtag)window.gtag("consent","update",{analytics_storage:"denied"});clearCookies()}hide()};
   document.getElementById("kv-cookie-accept").addEventListener("click",()=>choose("accepted"));
   document.getElementById("kv-cookie-reject").addEventListener("click",()=>choose("rejected"));
   settings.addEventListener("click",show);
