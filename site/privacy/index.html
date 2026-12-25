@@ -21,13 +21,7 @@
   <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Privacy — KundliVed","description":"Charts calculated on your device. Birth details stay local unless you enable the optional cloud cross-check. Visits use Cloudflare and Google Analytics.","url":"https://kundlived.pages.dev/privacy/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"Privacy","item":"https://kundlived.pages.dev/privacy/"}]},{"@type":"WebPage","name":"Privacy — KundliVed","url":"https://kundlived.pages.dev/privacy/","description":"KundliVed's privacy position in plain language."}]}</script>
   <!-- Google Analytics (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQWE1V59GM"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-YQWE1V59GM');
-  </script>
+  <!-- Google Analytics loads only after explicit opt-in. -->
   <style>
   :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --gold-soft:#FDF6E4; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --radius:10px; --radius-lg:16px; --shadow-card:0 1px 2px rgb(42 27 22 / 0.05), 0 12px 32px -20px rgb(42 27 22 / 0.28); color-scheme:light; }
   @media (prefers-color-scheme: dark) { :root { --bg:#0B0A14; --surface:#131122; --surface-2:#1B1830; --ink:#F4F3F8; --muted:#A8A4C4; --accent:#E0594F; --accent-hover:#EC766D; --on-accent:#1B1830; --gold:#F5B942; --gold-soft:#2A2118; --border:#2A2750; --focus:#F5B942; --kicker:#E3B04B; --shadow-card:0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -20px rgb(0 0 0 / 0.6); color-scheme:dark; } }
@@ -68,6 +62,7 @@
   footer a, .card a { color:var(--accent); }
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>
+  <script defer src="/js/analytics-consent.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -83,7 +78,7 @@
     device and are never stored on a server — and they are sent nowhere either, unless you
     switch on the optional cloud cross-check described below. There are no accounts and no
     advertising. Visits are counted by two analytics tools — Cloudflare's cookieless counts
-    and Google Analytics, which uses cookies; exactly what that means is set out under
+    and Google Analytics, which is disabled unless you allow it and uses cookies only after consent; exactly what that means is set out under
     Counting visits below.</p>
     <h2>How calculation works</h2>
     <p>The Swiss Ephemeris runs as WebAssembly inside your browser. When you enter a birth
