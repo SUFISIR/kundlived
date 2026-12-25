@@ -34,11 +34,11 @@ const server = createServer(async (req, res) => {
     let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
     if (p === "/") p = "/index.html";
     // SEO foundation: the module harness page lives OUTSIDE the
-    // deployed tree (repo-root browser-check.html) so it is never
+    // deployed tree (qa/manual/browser-check.html) so it is never
     // published; it is served here under its old URL so its relative
     // module imports (../js/...) resolve exactly as before.
     if (p === "/tests/browser-check.html") {
-      const body = await readFile(new URL("../../browser-check.html", import.meta.url));
+      const body = await readFile(new URL("../../qa/manual/browser-check.html", import.meta.url));
       res.writeHead(200, { "Content-Type": "text/html" });
       return res.end(body);
     }
