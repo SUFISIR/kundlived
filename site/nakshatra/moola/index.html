@@ -55,21 +55,24 @@
   .fact { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:.6rem .8rem; }
   .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
   .fact .v { font-weight:700; font-size:1.05rem; }
-  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
+  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--muted); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
   input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
   ul.tight { margin:.4rem 0; padding-left:1.2rem; }
   footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
   a:visited, footer a, .card a, p a, li a { color:var(--accent); }
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--accent);padding:.6rem 1rem;z-index:99} .skip-link:focus{left:0}
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="wrap">
     <header class="site">
       <a class="logo" href="/">Kundli<b>Ved</b></a>
       <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
     </header>
     <nav class="crumbs"><a href="/">Home</a> › <a href="/nakshatra/">Nakshatras</a> › <a href="/nakshatra/moola/">Moola</a></nav>
+    <main id="main">
     
     <p class="kicker">Nakshatra 19 of 27</p>
     <h1>Moola Nakshatra</h1>
@@ -125,6 +128,7 @@
     <h3>What is the Moola nakshatra?</h3><p>Moola is nakshatra 19 of the 27 — the Moon's station spanning 240°00′ to 253°20′ of the sidereal zodiac, across Sagittarius. Its Vimshottari lord is Ketu, so a person born with the Moon here begins the dasha sequence with Ketu's period.</p><h3>Who is the deity of Moola, and what is its symbol?</h3><p>The classical nakshatra lists name Nirriti, goddess of dissolution as the deity of Moola, and its symbol is a bunch of tied roots. Its gana (temperament class) is Rakshasa. These attributions come from the tradition's own tables and are given for study and guidance only.</p><h3>What are the four padas of Moola and their name syllables?</h3><p>Each pada covers 3°20′: pada 1 (240°00′–243°20′, syllable Ye, navamsa Aries), pada 2 (Yo, navamsa Taurus), pada 3 (Bha, navamsa Gemini) and pada 4 (Bhi, navamsa Cancer). The syllable is the classical starting sound suggested for a name when the Moon is in that pada.</p><h3>When is the Moon in Moola next?</h3><p>At sunrise in Delhi the Moon is next in Moola on Wednesday, 6 January 2027; Wednesday, 3 February 2027; Tuesday, 2 March 2027. The Moon crosses each nakshatra in a little over a day, so it returns roughly every 27⅓ days; KundliVed computes these dates from the ephemeris, never from a printed table.</p>
     <p><a href="/nakshatra/jyeshtha/">← Jyeshtha</a> · <a href="/nakshatra/purva-ashadha/">Purva Ashadha →</a> · <a href="/nakshatra/">All 27 nakshatras</a></p>
     <p><a class="cta" href="/">Find your own Janma Nakshatra — free kundli</a></p>
+    </main>
     <p><a class="wa" href="https://wa.me/?text=Moola%20nakshatra%20%E2%80%94%20lord%20Ketu%2C%20deity%20Nirriti%2C%20padas%20%26%20syllables%3A%20https%3A%2F%2Fkundlived.pages.dev%2Fnakshatra%2Fmoola%2F" rel="noopener">Share on WhatsApp</a></p>
     
     <section class="related">
@@ -132,6 +136,7 @@
       <ul class="tight"><li><a href="/nakshatra/jyeshtha/">Jyeshtha nakshatra</a> — The station before this one in the Moon's round.</li><li><a href="/nakshatra/purva-ashadha/">Purva Ashadha nakshatra</a> — The station after this one in the Moon's round.</li><li><a href="/nakshatra-finder/">Find your nakshatra by birth date</a> — A free on-device lookup — your Moon's nakshatra and rashi from your date of birth.</li><li><a href="/kundli-matching/">Kundli matching (Gun Milan)</a> — How the janma nakshatra is scored in Ashtakoota matching.</li></ul>
     </section>
     <footer>
+      
       <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
       sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
       convention), printed openly on every page. These public pages contain no
@@ -143,8 +148,9 @@
       <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
       <a href="/guides/">Guides</a></p>
       <p><a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> ·
-      <a href="/hi/">हिन्दी</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
+      <a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a> · <a href="/lagna-calculator/">Lagna Calculator</a> · <a href="/moon-sign-calculator/">Moon Sign Calculator</a> · <a href="/nakshatra-calculator/">Nakshatra Calculator</a> · <a href="/navamsa-chart-calculator/">Navamsa Calculator</a> · <a href="/vimshottari-dasha-calculator/">Dasha Calculator</a> · <a href="/daily/">Daily Panchang Post</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
       <a href="/calendar/">Festival Calendar</a></p>
+      <p>Place data: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) · Geocoding: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · AGPL-3.0 source: <a href="https://github.com/SUFISIR/kundlived">Source code (AGPL-3.0)</a></p>
       <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
       <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
       <a href="/follow/">Follow KundliVed</a></p>

@@ -55,21 +55,24 @@
   .fact { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:.6rem .8rem; }
   .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
   .fact .v { font-weight:700; font-size:1.05rem; }
-  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
+  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--muted); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
   input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
   ul.tight { margin:.4rem 0; padding-left:1.2rem; }
   footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
   a:visited, footer a, .card a, p a, li a { color:var(--accent); }
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--accent);padding:.6rem 1rem;z-index:99} .skip-link:focus{left:0}
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="wrap">
     <header class="site">
       <a class="logo" href="/">Kundli<b>Ved</b></a>
       <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
     </header>
     <nav class="crumbs"><a href="/">Home</a> › <a href="/privacy/">Privacy</a></nav>
+    <main id="main">
     
     <p class="kicker">Privacy</p>
     <h1>Privacy — what KundliVed does with your data</h1>
@@ -77,8 +80,11 @@
     device and are never stored on a server — and they are sent nowhere either, unless you
     switch on the optional cloud cross-check described below. There are no accounts and no
     advertising. Visits are counted by two analytics tools — Cloudflare's cookieless counts
-    and Google Analytics, which uses cookies; exactly what that means is set out under
-    Counting visits below.</p>
+    and Google Analytics, which uses cookies <strong>only if you opt in</strong> (see
+    Counting visits). Place search sends only the typed place text to the Open-Meteo
+    geocoding service, and the calculator loads fonts from Google Fonts; neither receives
+    birth details. Generating a chart auto-saves it as a profile in your browser only —
+    charts opened from a share link are not auto-saved.</p>
     <h2>How calculation works</h2>
     <p>The Swiss Ephemeris runs as WebAssembly inside your browser. When you enter a birth
     date, time and place, the arithmetic happens on your phone or computer; the numbers never
@@ -89,7 +95,7 @@
     it recomputes the same chart with an independent server copy of the ephemeris and flags
     any disagreement. It is <strong>off by default</strong>. Only if you switch it on does the
     calculator send your birth date, time and coordinates to the KundliVed verification API
-    for that one check. The API is stateless: it stores nothing, keeps no logs of request
+    for that one check. The API is stateless: it stores no birth data (only in-memory per-IP rate-limit timestamps, pruned within a minute), keeps no logs of request
     bodies, and its answer is used only to compare numbers — the chart you see is always the
     one calculated on your device.</p>
     <h2>Sharing links</h2>
@@ -98,15 +104,18 @@
     but anyone you give the link to can open the chart, so treat it like the chart itself.
     Creating the link is always your choice; nothing is shared automatically.</p>
     <h2>Counting visits</h2>
-    <p>One honest qualification: KundliVed counts visits with two analytics tools.
-    Cloudflare Web Analytics is cookieless and aggregate — it reports that a page was
-    viewed a number of times, without cookies, without fingerprinting, and without
-    recording anything about you or your chart. Google Analytics also collects aggregate
-    usage statistics — which pages are viewed, roughly where from, what class of device —
-    and, unlike Cloudflare's tool, it uses cookies to tell visits apart. Neither tool
-    receives your birth details or anything you calculate: charts are computed on your
-    device and are never part of analytics. No advertising network or data broker
-    receives anything from this site, and nothing collected is used for advertising.</p>
+    <p>Cloudflare Web Analytics (cookieless, aggregate) runs on the homepage only.
+    Google Analytics is <strong>opt-in</strong>: it loads only after you allow it in the
+    cookie banner, with advertising storage, ad user data and ad personalization always
+    denied; you can withdraw at any time via the “Cookie settings” button, which also
+    clears its cookies. Neither tool receives your birth details. No advertising network
+    or data broker receives anything from this site.</p>
+    <h2>Place search and fonts</h2>
+    <p>Typing in a place field queries the Open-Meteo geocoding API with the typed text
+    only (no birth date/time); the built-in place list and GeoNames gazetteer (CC BY 4.0,
+    geonames.org) work without it. The calculator loads fonts from Google Fonts, which
+    sees the font request like any web request. Open-Meteo data is CC BY 4.0
+    (open-meteo.com).</p>
     <h2>How to verify this yourself</h2>
     <p>Open your browser's developer tools (in Chrome: menu → More tools → Developer tools),
     select the <strong>Network</strong> tab, then generate a chart. You will see requests for
@@ -118,6 +127,7 @@
     and we would rather you checked it than believed it.</p>
     <p>Questions: the <a href="/contact/">Contact page</a>. Wrong number in a chart? The
     <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report">report channel</a> is public.</p>
+    </main>
     
     
     <section class="related">
@@ -125,6 +135,7 @@
       <ul class="tight"><li><a href="/">Free Kundli Calculator</a> — Your full birth chart — vargas, dashas, Shadbala — computed in your browser — nothing stored on any server.</li><li><a href="/panchang/">Daily Panchanga &amp; Muhurta</a> — Today's tithi, nakshatra, Rahu Kaal and muhurta windows for your city.</li><li><a href="/ayanamsa-comparison/">Ayanamsa Comparison — Lahiri vs KP vs Raman vs True Chitra</a> — See the four ayanamsas side by side, in degrees, and what the difference does to a chart.</li><li><a href="/method/">Method &amp; the 103-Chart Benchmark</a> — How every number is calculated, and the published benchmark that verifies it.</li></ul>
     </section>
     <footer>
+      
       <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
       sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
       convention), printed openly on every page. These public pages contain no
@@ -136,8 +147,9 @@
       <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
       <a href="/guides/">Guides</a></p>
       <p><a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> ·
-      <a href="/hi/">हिन्दी</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
+      <a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a> · <a href="/lagna-calculator/">Lagna Calculator</a> · <a href="/moon-sign-calculator/">Moon Sign Calculator</a> · <a href="/nakshatra-calculator/">Nakshatra Calculator</a> · <a href="/navamsa-chart-calculator/">Navamsa Calculator</a> · <a href="/vimshottari-dasha-calculator/">Dasha Calculator</a> · <a href="/daily/">Daily Panchang Post</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
       <a href="/calendar/">Festival Calendar</a></p>
+      <p>Place data: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) · Geocoding: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · AGPL-3.0 source: <a href="https://github.com/SUFISIR/kundlived">Source code (AGPL-3.0)</a></p>
       <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
       <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
       <a href="/follow/">Follow KundliVed</a></p>

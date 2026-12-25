@@ -55,21 +55,24 @@
   .fact { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:.6rem .8rem; }
   .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
   .fact .v { font-weight:700; font-size:1.05rem; }
-  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
+  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--muted); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
   input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
   ul.tight { margin:.4rem 0; padding-left:1.2rem; }
   footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
   a:visited, footer a, .card a, p a, li a { color:var(--accent); }
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--accent);padding:.6rem 1rem;z-index:99} .skip-link:focus{left:0}
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="wrap">
     <header class="site">
       <a class="logo" href="/">Kundli<b>Ved</b></a>
       <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
     </header>
     <nav class="crumbs"><a href="/">Home</a> › <a href="/calendar/">Calendar</a> › <a href="/calendar/2026/">2026</a> › <a href="/calendar/2026/amavasya/">Amavasya</a></nav>
+    <main id="main">
     
       <p class="kicker">Vrat Calendar · 2026</p>
       <h1>Amavasya dates in 2026</h1>
@@ -79,6 +82,7 @@
       <tr><td>Sunday, 18 January 2026</td><td>Magha Amavasya</td><td>Amavasya</td><td>Amavasya tithi prevailing at sunrise — the last day of amanta Pausha; the Amavasya itself is named for the month that begins after it (Magha)</td></tr><tr><td>Tuesday, 17 February 2026</td><td>Phalguna Amavasya</td><td>Amavasya</td><td>Amavasya tithi prevailing at sunrise — the last day of amanta Magha; the Amavasya itself is named for the month that begins after it (Phalguna)</td></tr><tr><td>Thursday, 19 March 2026</td><td>Chaitra Amavasya</td><td>Amavasya</td><td>Amavasya tithi prevailing at sunrise — the last day of amanta Phalguna; the Amavasya itself is named for the month that begins after it (Chaitra)</td></tr><tr><td>Friday, 17 April 2026</td><td>Vaishakha Amavasya</td><td>Amavasya</td><td>Amavasya tithi prevailing at sunrise — the last day of amanta Chaitra; the Amavasya itself is named for the month that begins after it (Vaishakha)</td></tr><tr><td>Saturday, 16 May 2026</td><td>Jyeshtha Amavasya</td><td>Amavasya</td><td>Amavasya tithi prevailing at sunrise — the last day of amanta Vaishakha; the Amavasya itself is named for the month that begins after it (Jyeshtha)</td></tr><tr><td>Monday, 15 June 2026</td><td>Jyeshtha Amavasya</td><td>Amavasya</td><td>Amavasya tithi prevailing at sunrise — the last day of amanta Adhika Jyeshtha; the Amavasya itself is named for the month that begins after it (Jyeshtha)</td></tr><tr><td>Tuesday, 14 July 2026</td><td>Ashadha Amavasya</td><td>Amavasya</td><td>Amavasya tithi prevailing at sunrise — the last day of amanta Jyeshtha; the Amavasya itself is named for the month that begins after it (Ashadha)</td></tr><tr><td>Wednesday, 12 August 2026</td><td>Shravana Amavasya</td><td>Amavasya</td><td>Amavasya tithi prevailing at sunrise — the last day of amanta Ashadha; the Amavasya itself is named for the month that begins after it (Shravana)</td></tr><tr><td>Friday, 11 September 2026</td><td>Bhadrapada Amavasya</td><td>Amavasya</td><td>Amavasya tithi prevailing at sunrise — the last day of amanta Shravana; the Amavasya itself is named for the month that begins after it (Bhadrapada)</td></tr><tr><td>Saturday, 10 October 2026</td><td>Ashwin Amavasya</td><td>Amavasya</td><td>Amavasya tithi prevailing at sunrise — the last day of amanta Bhadrapada; the Amavasya itself is named for the month that begins after it (Ashwin)</td></tr><tr><td>Monday, 9 November 2026</td><td>Kartik Amavasya</td><td>Amavasya</td><td>Amavasya tithi prevailing at sunrise — the last day of amanta Ashwin; the Amavasya itself is named for the month that begins after it (Kartik)</td></tr><tr><td>Tuesday, 8 December 2026</td><td>Margashirsha Amavasya</td><td>Amavasya</td><td>Amavasya tithi prevailing at sunrise — the last day of amanta Kartik; the Amavasya itself is named for the month that begins after it (Margashirsha)</td></tr>
       </tbody></table>
       <p><a class="cta" href="/calendar/2026/">Full 2026 calendar</a></p>
+    </main>
     <p><a class="wa" href="https://wa.me/?text=Amavasya%20dates%202026%20(12%20observances)%3A%20https%3A%2F%2Fkundlived.pages.dev%2Fcalendar%2F2026%2Famavasya%2F" rel="noopener">Share on WhatsApp</a></p>
     
     <section class="related">
@@ -86,6 +90,7 @@
       <ul class="tight"><li><a href="/">Free Kundli Calculator</a> — Your full birth chart — vargas, dashas, Shadbala — computed in your browser — nothing stored on any server.</li><li><a href="/panchang/">Daily Panchanga &amp; Muhurta</a> — Today's tithi, nakshatra, Rahu Kaal and muhurta windows for your city.</li><li><a href="/ayanamsa-comparison/">Ayanamsa Comparison — Lahiri vs KP vs Raman vs True Chitra</a> — See the four ayanamsas side by side, in degrees, and what the difference does to a chart.</li><li><a href="/method/">Method &amp; the 103-Chart Benchmark</a> — How every number is calculated, and the published benchmark that verifies it.</li></ul>
     </section>
     <footer>
+      
       <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
       sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
       convention), printed openly on every page. These public pages contain no
@@ -97,8 +102,9 @@
       <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
       <a href="/guides/">Guides</a></p>
       <p><a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> ·
-      <a href="/hi/">हिन्दी</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
+      <a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a> · <a href="/lagna-calculator/">Lagna Calculator</a> · <a href="/moon-sign-calculator/">Moon Sign Calculator</a> · <a href="/nakshatra-calculator/">Nakshatra Calculator</a> · <a href="/navamsa-chart-calculator/">Navamsa Calculator</a> · <a href="/vimshottari-dasha-calculator/">Dasha Calculator</a> · <a href="/daily/">Daily Panchang Post</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
       <a href="/calendar/">Festival Calendar</a></p>
+      <p>Place data: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) · Geocoding: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · AGPL-3.0 source: <a href="https://github.com/SUFISIR/kundlived">Source code (AGPL-3.0)</a></p>
       <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
       <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
       <a href="/follow/">Follow KundliVed</a></p>

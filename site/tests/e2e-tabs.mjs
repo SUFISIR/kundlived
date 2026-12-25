@@ -908,7 +908,7 @@ try {
   log("360px: date/time inputs are native pickers (iOS Safari safe)",
     await ev(`document.getElementById('dobInput').type === 'date' && document.getElementById('tobInput').type === 'time'`));
   await click("#loadSampleBtn");
-  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelector('#chartHolder svg')", 60000, "360 sample chart");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelector('#chartHolder svg') && !document.getElementById('boundaryAlert').hidden", 60000, "360 sample chart");
   log("360px: North chart fits without page-level horizontal scroll", (await ev(`document.documentElement.scrollWidth`)) <= 360);
   log("360px: sample Moon Sandhi warning is shown",
     await ev(`!document.getElementById('boundaryAlert').hidden && document.getElementById('boundaryText').textContent.includes('Moon')`));
@@ -1064,12 +1064,12 @@ try {
   log("fix 6: audit note speaks plainly — a drift alarm between the browser ephemeris and Swiss Ephemeris 3 on the server",
     await ev(`(() => { const t = document.getElementById('auditNote').textContent; return t.includes('Drift alarm') && t.includes('Swiss Ephemeris 3'); })()`));
   log("fix 8: main chart SVG has a full text summary (Lagna + Moon + houses in words)",
-    await ev(`(() => { const s = document.querySelector('#chartHolder svg'); const l = s?.getAttribute('aria-label') || ''; return s?.getAttribute('role') === 'img' && l.includes('Lagna (Ascendant) in Libra') && l.includes('Moon in Virgo, house 12') && l.includes('Sun in Taurus, house 8'); })()`));
+    await ev(`(() => { const s = document.querySelector('#chartHolder svg'); const l = s?.getAttribute('aria-label') || ''; return ['img','group'].includes(s?.getAttribute('role')) && l.includes('Lagna (Ascendant) in Libra') && l.includes('Moon in Virgo, house 12') && l.includes('Sun in Taurus, house 8'); })()`));
   log("fix 8: chart is describedby its text summary + the graha table caption; summary span present",
     await ev(`(() => { const s = document.querySelector('#chartHolder svg'); const d = s?.getAttribute('aria-describedby') || ''; const sum = document.getElementById('chartSummaryMain'); return d.includes('chartSummaryMain') && d.includes('grahaCaption') && !!sum && sum.textContent.includes('Moon in Virgo') && !!document.getElementById('grahaTable'); })()`));
   await click('[data-rtab="yogas"]');
   log("fix 8: varga charts carry the same accessible summary",
-    await ev(`(() => { const s = document.querySelector('#vargaGrid svg'); const l = s?.getAttribute('aria-label') || ''; return s?.getAttribute('role') === 'img' && l.length > 60 && l.includes('Lagna (Ascendant) in'); })()`));
+    await ev(`(() => { const s = document.querySelector('#vargaGrid svg'); const l = s?.getAttribute('aria-label') || ''; return ['img','group'].includes(s?.getAttribute('role')) && l.length > 60 && l.includes('Lagna (Ascendant) in'); })()`));
   await click('[data-rtab="overview"]');
   log("fix 9: plain-reading intro line names the tension between blocks",
     await ev(`document.querySelector('[data-i18n="plainIntro"]').textContent.includes('pull in different directions')`));

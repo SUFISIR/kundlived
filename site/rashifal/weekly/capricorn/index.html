@@ -55,21 +55,24 @@
   .fact { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:.6rem .8rem; }
   .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
   .fact .v { font-weight:700; font-size:1.05rem; }
-  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
+  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--muted); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
   input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
   ul.tight { margin:.4rem 0; padding-left:1.2rem; }
   footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
   a:visited, footer a, .card a, p a, li a { color:var(--accent); }
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--accent);padding:.6rem 1rem;z-index:99} .skip-link:focus{left:0}
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="wrap">
     <header class="site">
       <a class="logo" href="/">Kundli<b>Ved</b></a>
       <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
     </header>
     <nav class="crumbs"><a href="/">Home</a> › <a href="/rashifal/">Rashifal</a> › <a href="/rashifal/weekly/">Weekly</a> › <a href="/rashifal/weekly/capricorn/">Capricorn</a></nav>
+    <main id="main">
     
       <p class="kicker">Weekly Rashifal · Moon-sign (Chandra Rashi)</p>
       <h1>Capricorn — 21–27 December 2026</h1>
@@ -90,6 +93,7 @@
       <h2>Questions people ask</h2>
       <h3>What is weekly rashifal based on?</h3><p>On the Moon sign (Chandra rashi). KundliVed places Saturn, Jupiter, Rahu and Ketu by sign at the week's start (sidereal, Lahiri ayanamsa), counts the house each occupies from your Moon sign, and reads the classical themes of that house. The transit table on every sign page prints those positions, so the reading can be checked.</p><h3>Why do rashifal readings differ between websites?</h3><p>Because they are read from different points — some from the Sun sign, some from the Moon sign — and computed with different ayanamsas or node conventions. KundliVed reads from the Moon sign, uses the Lahiri ayanamsa and the mean node, and prints all three choices on the page.</p><h3>How do I find my Moon sign?</h3><p>From your birth date, time and place — the Moon changes sign about every 2¼ days, so the birth time matters. The free KundliVed calculator works it out on your device; your Moon sign is the sign shown for the Moon in the chart.</p><h3>How often is this weekly rashifal updated?</h3><p>It is recomputed for every week (Monday to Sunday) from the Swiss Ephemeris. The daily rashifal — the Moon's sign, nakshatra and the day's ingresses — is recomputed every day.</p>
       <p><a class="cta" href="/">Your own kundli, dashas and transits — free</a></p>
+    </main>
     <p><a class="wa" href="https://wa.me/?text=Capricorn%20Weekly%20Rashifal%20(21%E2%80%9327%20December%202026)%3A%20Saturn%20transits%20your%203rd%20house%20%E2%80%94%20effort%20and%20initiative%20are%20favoured%3B%20results%20come%20through%20your%20own%20exertion.%20https%3A%2F%2Fkundlived.pages.dev%2Frashifal%2Fweekly%2Fcapricorn%2F" rel="noopener">Share on WhatsApp</a></p>
     
     <section class="related">
@@ -97,6 +101,7 @@
       <ul class="tight"><li><a href="/rashifal/daily/capricorn/">Capricorn daily rashifal</a> — Today's Moon position and the day's ingresses for this sign, updated daily.</li><li><a href="/sade-sati-2026-2027/">Sade Sati &amp; Dhaiya 2026–2027</a> — Saturn's windows by Moon sign, computed — check whether yours is running.</li><li><a href="/panchang/">Daily Panchanga &amp; Muhurta</a> — Today's tithi, nakshatra and Rahu Kaal for your city.</li><li><a href="/">Free Kundli Calculator</a> — Your own chart — find the Moon sign this rashifal is read from.</li></ul>
     </section>
     <footer>
+      
       <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
       sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
       convention), printed openly on every page. These public pages contain no
@@ -108,8 +113,9 @@
       <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
       <a href="/guides/">Guides</a></p>
       <p><a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> ·
-      <a href="/hi/">हिन्दी</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
+      <a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a> · <a href="/lagna-calculator/">Lagna Calculator</a> · <a href="/moon-sign-calculator/">Moon Sign Calculator</a> · <a href="/nakshatra-calculator/">Nakshatra Calculator</a> · <a href="/navamsa-chart-calculator/">Navamsa Calculator</a> · <a href="/vimshottari-dasha-calculator/">Dasha Calculator</a> · <a href="/daily/">Daily Panchang Post</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
       <a href="/calendar/">Festival Calendar</a></p>
+      <p>Place data: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) · Geocoding: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · AGPL-3.0 source: <a href="https://github.com/SUFISIR/kundlived">Source code (AGPL-3.0)</a></p>
       <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
       <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
       <a href="/follow/">Follow KundliVed</a></p>

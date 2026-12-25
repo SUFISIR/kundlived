@@ -55,21 +55,24 @@
   .fact { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:.6rem .8rem; }
   .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
   .fact .v { font-weight:700; font-size:1.05rem; }
-  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
+  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--muted); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
   input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
   ul.tight { margin:.4rem 0; padding-left:1.2rem; }
   footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
   a:visited, footer a, .card a, p a, li a { color:var(--accent); }
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--accent);padding:.6rem 1rem;z-index:99} .skip-link:focus{left:0}
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="wrap">
     <header class="site">
       <a class="logo" href="/">Kundli<b>Ved</b></a>
       <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
     </header>
     <nav class="crumbs"><a href="/">Home</a> › <a href="/calendar/">Calendar</a> › <a href="/calendar/2026/">2026</a> › <a href="/calendar/2026/sharad-navratri-begins/">Sharad Navratri begins</a></nav>
+    <main id="main">
     
       <p class="kicker">Festival · 2026</p>
       <h1>Sharad Navratri begins — Sunday, 11 October 2026</h1>
@@ -90,6 +93,7 @@
       <h3>When is Sharad Navratri begins in 2026?</h3><p>Sharad Navratri begins in 2026 falls on Sunday, 11 October 2026 (Delhi, India). Pratipada tithi runs from 21:20 on Saturday, 10 October 2026 to 21:32 on Sunday, 11 October 2026 (Delhi).</p><h3>Which tithi decides Sharad Navratri begins?</h3><p>Ashwin Shukla Pratipada at sunrise; the nine nights close with Vijayadashami</p><h3>What are the day's timings in Delhi?</h3><p>Sunrise 06:23, sunset 17:52, Rahu Kaal 16:26 – 17:52, and the Abhijit midday muhurta 11:44 – 12:30. Pratipada tithi runs from 21:20 on Saturday, 10 October 2026 to 21:32 on Sunday, 11 October 2026 (Delhi).</p><h3>Why can another calendar show a different date for Sharad Navratri begins?</h3><p>Calendars differ when they use a different deciding moment (sunrise, pradosh, midnight or moonrise) or a different sunrise convention. KundliVed prints the rule it used on this page, so the difference can be checked rather than guessed.</p>
       <p><a class="cta" href="/#daily">See the full festival calendar in the app</a></p>
       <p class="muted">All of 2026: <a href="/calendar/2026/">2026 festival &amp; vrat calendar</a></p>
+    </main>
     <p><a class="wa" href="https://wa.me/?text=Sharad%20Navratri%20begins%202026%3A%20Sunday%2C%2011%20October%202026.%20Rule%20%26%20katha%3A%20https%3A%2F%2Fkundlived.pages.dev%2Fcalendar%2F2026%2Fsharad-navratri-begins%2F" rel="noopener">Share on WhatsApp</a></p>
     
     <section class="related">
@@ -97,6 +101,7 @@
       <ul class="tight"><li><a href="/calendar/2026/">2026 festival &amp; vrat calendar</a> — Every festival and vrat of 2026 with its deciding rule.</li><li><a href="/panchang/">Daily Panchanga &amp; Muhurta</a> — Today's tithi, nakshatra and Rahu Kaal for your city.</li><li><a href="/grahan/">Eclipse (Grahan) dates 2026–2027</a> — Every solar and lunar eclipse of 2026–27 with its computed facts.</li><li><a href="/">Free Kundli Calculator</a> — Your own chart, dashas and transits — calculated on your device.</li></ul>
     </section>
     <footer>
+      
       <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
       sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
       convention), printed openly on every page. These public pages contain no
@@ -108,8 +113,9 @@
       <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
       <a href="/guides/">Guides</a></p>
       <p><a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> ·
-      <a href="/hi/">हिन्दी</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
+      <a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a> · <a href="/lagna-calculator/">Lagna Calculator</a> · <a href="/moon-sign-calculator/">Moon Sign Calculator</a> · <a href="/nakshatra-calculator/">Nakshatra Calculator</a> · <a href="/navamsa-chart-calculator/">Navamsa Calculator</a> · <a href="/vimshottari-dasha-calculator/">Dasha Calculator</a> · <a href="/daily/">Daily Panchang Post</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
       <a href="/calendar/">Festival Calendar</a></p>
+      <p>Place data: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) · Geocoding: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · AGPL-3.0 source: <a href="https://github.com/SUFISIR/kundlived">Source code (AGPL-3.0)</a></p>
       <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
       <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
       <a href="/follow/">Follow KundliVed</a></p>

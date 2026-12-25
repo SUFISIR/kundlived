@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lagna Calculator — Ascendant by Birth Date, Time &amp; Place | KundliVed</title>
+  <title>Lagna Calculator — Ascendant by Birth Time | KundliVed</title>
   <meta name="description" content="Free Lagna calculator: your sidereal ascendant sign, degree, nakshatra and D9 sign, from your birth date, time and place — on your device.">
   <link rel="canonical" href="https://kundlived.pages.dev/lagna-calculator/">
   <link rel="icon" href="/icons/icon-192.png" type="image/png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KundliVed">
-  <meta property="og:title" content="Lagna Calculator — Ascendant by Birth Date, Time &amp; Place | KundliVed">
+  <meta property="og:title" content="Lagna Calculator — Ascendant by Birth Time | KundliVed">
   <meta property="og:description" content="Free Lagna calculator: your sidereal ascendant sign, degree, nakshatra and D9 sign, from your birth date, time and place — on your device.">
   <meta property="og:url" content="https://kundlived.pages.dev/lagna-calculator/">
   <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Lagna Calculator — Ascendant by Birth Date, Time &amp; Place | KundliVed">
+  <meta name="twitter:title" content="Lagna Calculator — Ascendant by Birth Time | KundliVed">
   <meta name="twitter:description" content="Free Lagna calculator: your sidereal ascendant sign, degree, nakshatra and D9 sign, from your birth date, time and place — on your device.">
   <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Lagna Calculator — Ascendant by Birth Date, Time & Place | KundliVed","description":"Free Lagna calculator: your sidereal ascendant sign, degree, nakshatra and D9 sign, from your birth date, time and place — on your device.","url":"https://kundlived.pages.dev/lagna-calculator/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://kundlived.pages.dev/free-kundli/"},{"@type":"ListItem","position":3,"name":"Lagna (ascendant) calculator","item":"https://kundlived.pages.dev/lagna-calculator/"}]},{"@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"name":"KundliVed — Lagna (ascendant) calculator","url":"https://kundlived.pages.dev/lagna-calculator"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What if I don't know my birth time?","acceptedAnswer":{"@type":"Answer","text":"Then no Lagna calculator can honestly answer — the Moon sign (which needs only the date, roughly) is the fallback the tradition itself uses. The guide to kundli without an exact birth time explains the options."}},{"@type":"Question","name":"Why do two Lagna calculators disagree by a degree?","acceptedAnswer":{"@type":"Answer","text":"Usually the ayanamsa or the timezone handling; for old births, historical offsets. Both are printed on KundliVed's Chart Receipt."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Lagna Calculator — Ascendant by Birth Time | KundliVed","description":"Free Lagna calculator: your sidereal ascendant sign, degree, nakshatra and D9 sign, from your birth date, time and place — on your device.","url":"https://kundlived.pages.dev/lagna-calculator/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://kundlived.pages.dev/free-kundli/"},{"@type":"ListItem","position":3,"name":"Lagna (ascendant) calculator","item":"https://kundlived.pages.dev/lagna-calculator/"}]},{"@type":"WebApplication","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"name":"KundliVed — Lagna (ascendant) calculator","url":"https://kundlived.pages.dev/lagna-calculator"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What if I don't know my birth time?","acceptedAnswer":{"@type":"Answer","text":"Then no Lagna calculator can honestly answer — the Moon sign (which needs only the date, roughly) is the fallback the tradition itself uses. The guide to kundli without an exact birth time explains the options."}},{"@type":"Question","name":"Why do two Lagna calculators disagree by a degree?","acceptedAnswer":{"@type":"Answer","text":"Usually the ayanamsa or the timezone handling; for old births, historical offsets. Both are printed on KundliVed's Chart Receipt."}}]}]}</script>
   <!-- Analytics loads only after explicit visitor opt-in. -->
   <script defer src="/js/analytics-consent.js"></script>
   <style>
@@ -55,21 +55,24 @@
   .fact { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:.6rem .8rem; }
   .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
   .fact .v { font-weight:700; font-size:1.05rem; }
-  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
+  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--muted); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
   input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
   ul.tight { margin:.4rem 0; padding-left:1.2rem; }
   footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
   a:visited, footer a, .card a, p a, li a { color:var(--accent); }
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--accent);padding:.6rem 1rem;z-index:99} .skip-link:focus{left:0}
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="wrap">
     <header class="site">
       <a class="logo" href="/">Kundli<b>Ved</b></a>
       <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
     </header>
     <nav class="crumbs"><a href="/">Home</a> › <a href="/free-kundli/">Calculators</a> › <a href="/lagna-calculator/">Lagna (ascendant) calculator</a></nav>
+    <main id="main">
     
       <p class="kicker">Free Calculator · Runs On Your Device</p>
       <h1>Lagna (ascendant) calculator</h1>
@@ -143,6 +146,7 @@
         } catch (e) { out.textContent = "The calculator could not load — check the connection and try again."; }
       });
     </script>
+    </main>
     
     
     <section class="related">
@@ -150,6 +154,7 @@
       <ul class="tight"><li><a href="/free-kundli/">Free Kundli — the full chart</a> — Every calculator on one page, with vargas, dashas, strengths and the Chart Receipt.</li><li><a href="/why-kundli-differs/">Why does my kundli differ between sites?</a> — The conventions that move these numbers, sized.</li><li><a href="/accuracy-benchmark/">Accuracy Benchmark</a> — The engine behind these tools, verified in public.</li></ul>
     </section>
     <footer>
+      
       <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
       sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
       convention), printed openly on every page. These public pages contain no
@@ -161,8 +166,9 @@
       <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
       <a href="/guides/">Guides</a></p>
       <p><a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> ·
-      <a href="/hi/">हिन्दी</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
+      <a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a> · <a href="/lagna-calculator/">Lagna Calculator</a> · <a href="/moon-sign-calculator/">Moon Sign Calculator</a> · <a href="/nakshatra-calculator/">Nakshatra Calculator</a> · <a href="/navamsa-chart-calculator/">Navamsa Calculator</a> · <a href="/vimshottari-dasha-calculator/">Dasha Calculator</a> · <a href="/daily/">Daily Panchang Post</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
       <a href="/calendar/">Festival Calendar</a></p>
+      <p>Place data: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) · Geocoding: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · AGPL-3.0 source: <a href="https://github.com/SUFISIR/kundlived">Source code (AGPL-3.0)</a></p>
       <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
       <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
       <a href="/follow/">Follow KundliVed</a></p>

@@ -59,21 +59,24 @@
   .fact { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:.6rem .8rem; }
   .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
   .fact .v { font-weight:700; font-size:1.05rem; }
-  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
+  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--muted); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
   input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
   ul.tight { margin:.4rem 0; padding-left:1.2rem; }
   footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
   a:visited, footer a, .card a, p a, li a { color:var(--accent); }
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--accent);padding:.6rem 1rem;z-index:99} .skip-link:focus{left:0}
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="wrap">
     <header class="site">
       <a class="logo" href="/">Kundli<b>Ved</b></a>
       <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
     </header>
     <nav class="crumbs"><a href="/">Home</a> › <a href="/rashifal/">Rashifal</a> › <a href="/rashifal/daily/">Daily</a> › <a href="/rashifal/daily/scorpio/">Scorpio</a></nav>
+    <main id="main">
     
       <p class="kicker">Daily Rashifal · Moon-sign (Chandra Rashi)</p>
       <h1>Scorpio — Daily Rashifal, Friday, 25 December 2026</h1>
@@ -105,6 +108,7 @@
       <h2>Questions people ask</h2>
       <h3>What is daily rashifal based on?</h3><p>On the Moon sign (Chandra rashi). The day's reading follows the Moon — its sign and nakshatra today and any sign change during the day, with its exact time — set against the slow transits of Saturn, Jupiter, Rahu and Ketu counted from your Moon sign. Every position on the page is computed with the Swiss Ephemeris (sidereal, Lahiri ayanamsa) and printed in the facts table.</p><h3>Why is the daily reading read from the Moon sign?</h3><p>The Moon is the fastest graha — it changes sign about every 2¼ days and nakshatra roughly every day — so it is the one whose position meaningfully changes from one day to the next. The classical rashifal tradition reads the day from the Moon sign, and this page is built around the Moon's actual position today.</p><h3>When is this page updated?</h3><p>Every day. This URL always shows the current date's transits — the page is recomputed in place, so a bookmark or a search result never lands on a stale date, and there are no dated archive copies.</p><h3>What are today's favourable and avoid windows?</h3><p>The panchanga's daily windows are printed on this page for Delhi: Rahu Kaal (11:04 – 12:21 today) is the segment tradition avoids for new beginnings, and the Abhijit midday muhurta (12:00 – 12:41) is the one it favours. The same windows for 300+ cities are on the Panchanga hub.</p>
       <p><a class="cta" href="/">Your own kundli, dashas and transits — free</a></p>
+    </main>
     <p><a class="wa" href="https://wa.me/?text=Scorpio%20Daily%20Rashifal%20(Friday%2C%2025%20December%202026)%3A%20The%20Moon%20begins%20today%20in%20Gemini%20%E2%80%94%20your%208th%20house%2C%20in%20Ardra%20nakshatra%20%E2%80%94%20and%20enters%20Cancer%2C%20your%209th%20house%2C%20at%2017%3A33%20IST.%20https%3A%2F%2Fkundlived.pages.dev%2Frashifal%2Fdaily%2Fscorpio%2F" rel="noopener">Share on WhatsApp</a></p>
     
     <section class="related">
@@ -112,6 +116,7 @@
       <ul class="tight"><li><a href="/rashifal/weekly/scorpio/">Scorpio weekly rashifal</a> — The same transits read over the week.</li><li><a href="/rashifal/monthly/scorpio/">Scorpio monthly rashifal</a> — The same transits read over the month.</li><li><a href="/panchang/">Daily Panchanga &amp; Muhurta</a> — Today's tithi, nakshatra and Rahu Kaal for your city.</li><li><a href="/">Free Kundli Calculator</a> — Your own chart — find the Moon sign this rashifal is read from.</li></ul>
     </section>
     <footer>
+      
       <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
       sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
       convention), printed openly on every page. These public pages contain no
@@ -123,8 +128,9 @@
       <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
       <a href="/guides/">Guides</a></p>
       <p><a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> ·
-      <a href="/hi/">हिन्दी</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
+      <a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a> · <a href="/lagna-calculator/">Lagna Calculator</a> · <a href="/moon-sign-calculator/">Moon Sign Calculator</a> · <a href="/nakshatra-calculator/">Nakshatra Calculator</a> · <a href="/navamsa-chart-calculator/">Navamsa Calculator</a> · <a href="/vimshottari-dasha-calculator/">Dasha Calculator</a> · <a href="/daily/">Daily Panchang Post</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
       <a href="/calendar/">Festival Calendar</a></p>
+      <p>Place data: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) · Geocoding: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · AGPL-3.0 source: <a href="https://github.com/SUFISIR/kundlived">Source code (AGPL-3.0)</a></p>
       <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
       <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
       <a href="/follow/">Follow KundliVed</a></p>

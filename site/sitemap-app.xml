@@ -3,5 +3,7 @@
   <url><loc>https://kundlived.pages.dev/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/"/>
     <xhtml:link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/"/>
+    <xhtml:link rel="alternate" hreflang="mr" href="https://kundlived.pages.dev/mr/"/>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://kundlived.pages.dev/ta/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/"/></url>
 </urlset>

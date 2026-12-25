@@ -2699,7 +2699,7 @@ seoPage("ta/index.html", {
       <label>Size <select id="wSize"><option value="compact">Compact</option><option value="full">Full</option></select></label>
       <label>Theme <select id="wTheme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
       <p><iframe id="wPreview" title="Panchang widget preview" style="width:100%;max-width:430px;height:430px;border:0" src="/widget/embed/?city=delhi&size=compact"></iframe></p>
-      <p><textarea id="wCode" rows="3" readonly style="width:100%"></textarea></p>
+      <p><label for="wCode">Embed code</label><textarea id="wCode" aria-label="Embed code" rows="3" readonly style="width:100%"></textarea></p>
       <p><button type="button" class="cta" id="wCopy" style="border:0;cursor:pointer">Copy embed code</button></p>
     </div>
     <script>

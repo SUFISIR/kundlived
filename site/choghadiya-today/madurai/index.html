@@ -55,21 +55,24 @@
   .fact { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:.6rem .8rem; }
   .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
   .fact .v { font-weight:700; font-size:1.05rem; }
-  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
+  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--muted); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
   input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
   ul.tight { margin:.4rem 0; padding-left:1.2rem; }
   footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
   a:visited, footer a, .card a, p a, li a { color:var(--accent); }
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--accent);padding:.6rem 1rem;z-index:99} .skip-link:focus{left:0}
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="wrap">
     <header class="site">
       <a class="logo" href="/">Kundli<b>Ved</b></a>
       <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
     </header>
     <nav class="crumbs"><a href="/">Home</a> › <a href="/choghadiya-today/">Choghadiya Today</a> › <a href="/choghadiya-today/madurai/">Madurai</a></nav>
+    <main id="main">
     
     <p class="kicker">Choghadiya · Tamil Nadu · Refreshed daily</p>
     <h1>Choghadiya Today in Madurai — Friday, 25 December 2026</h1>
@@ -89,6 +92,7 @@
     <h3>What is the choghadiya in Madurai now?</h3><p>This page is regenerated every morning with the full day and night tables for Friday, 25 December 2026. Find the row whose start–end window contains the current time: that is the running choghadiya in Madurai. The live Daily view in the app highlights the running segment automatically.</p><h3>Which choghadiya are traditionally favoured today in Madurai?</h3><p>Of today's eight daytime segments, 5 carry the traditionally favoured names (Chara, Labha, Amrit, Shubha). Amrit is traditionally read as the strongest of them; Rog, Kaal and Udveg are the ones the tradition avoids for new beginnings.</p><h3>How is choghadiya calculated?</h3><p>The daylight (sunrise to sunset) is divided into eight equal parts and the night (sunset to next sunrise) into eight more. The names follow two fixed weekday rotations — one for the day, one for the night — preserved in the muhurta tables KundliVed mirrors from PyJHora. Segment length therefore changes daily with the sunrise.</p><h3>What is the difference between Gauri and Shubha choghadiya?</h3><p>They are two naming layers for the same daylight division: the Gauri table is the one most printed panchangas carry, while Shubha Hora names the day's twelve horas by their lords. KundliVed's guide to Choghadiya explains both tables and where each is used.</p>
     <p class="muted">All 40 cities: <a href="/choghadiya-today/">Choghadiya today by city</a> ·
     Rahu Kaal here: <a href="/rahu-kaal-today/madurai/">Madurai Rahu Kaal</a>.</p>
+    </main>
     
     
     <section class="related">
@@ -96,6 +100,7 @@
       <ul class="tight"><li><a href="/rahu-kaal-today/madurai/">Rahu Kaal today in Madurai</a> — The day's reserved segment, with its arithmetic shown.</li><li><a href="/panchang-today/madurai/">Panchang today in Madurai</a> — The five limbs and the Hora table for today.</li><li><a href="/guides/what-is-choghadiya">What is Choghadiya? — the guide</a> — Gauri vs Shubha Hora, the two rotations, and how the tables are built.</li><li><a href="/panchang/">Daily Panchanga &amp; Muhurta</a> — The live Daily view with the running segment highlighted.</li></ul>
     </section>
     <footer>
+      
       <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
       sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
       convention), printed openly on every page. These public pages contain no
@@ -107,8 +112,9 @@
       <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
       <a href="/guides/">Guides</a></p>
       <p><a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> ·
-      <a href="/hi/">हिन्दी</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
+      <a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a> · <a href="/lagna-calculator/">Lagna Calculator</a> · <a href="/moon-sign-calculator/">Moon Sign Calculator</a> · <a href="/nakshatra-calculator/">Nakshatra Calculator</a> · <a href="/navamsa-chart-calculator/">Navamsa Calculator</a> · <a href="/vimshottari-dasha-calculator/">Dasha Calculator</a> · <a href="/daily/">Daily Panchang Post</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
       <a href="/calendar/">Festival Calendar</a></p>
+      <p>Place data: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) · Geocoding: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · AGPL-3.0 source: <a href="https://github.com/SUFISIR/kundlived">Source code (AGPL-3.0)</a></p>
       <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
       <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
       <a href="/follow/">Follow KundliVed</a></p>

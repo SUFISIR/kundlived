@@ -55,21 +55,24 @@
   .fact { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:.6rem .8rem; }
   .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
   .fact .v { font-weight:700; font-size:1.05rem; }
-  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
+  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--muted); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
   input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
   ul.tight { margin:.4rem 0; padding-left:1.2rem; }
   footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
   a:visited, footer a, .card a, p a, li a { color:var(--accent); }
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--accent);padding:.6rem 1rem;z-index:99} .skip-link:focus{left:0}
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="wrap">
     <header class="site">
       <a class="logo" href="/">Kundli<b>Ved</b></a>
       <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
     </header>
     <nav class="crumbs"><a href="/">Home</a> › <a href="/rahu-kaal-today/">Rahu Kaal Today</a> › <a href="/rahu-kaal-today/nagpur/">Nagpur</a></nav>
+    <main id="main">
     
     <p class="kicker">Rahu Kaal · Maharashtra · Refreshed daily</p>
     <h1>Rahu Kaal Today in Nagpur — Friday, 25 December 2026</h1>
@@ -92,6 +95,7 @@
     <h3>What is Rahu Kaal in Nagpur today?</h3><p>Today, Friday, 25 December 2026, Rahu Kaal in Nagpur is 10:53 – 12:13 (IST). It is the 4th of the eight equal segments of the daylight between sunrise 06:52 and sunset 17:35.</p><h3>Why is Rahu Kaal different in Nagpur and Delhi?</h3><p>Because it is a fraction of the local daylight, not a fixed clock interval. Nagpur's sunrise today is 06:52; a city whose sunrise falls a few minutes earlier or later shifts every one of its eight segments by the same amount, so the Rahu segment lands at a different clock time.</p><h3>How is Rahu Kaal calculated?</h3><p>Divide the time from sunrise to sunset into eight equal parts and take the part assigned to the weekday — Monday the 2nd, Saturday the 3rd, Friday the 4th, Wednesday the 5th, Thursday the 6th, Tuesday the 7th, Sunday the 8th. KundliVed prints this working on the page (Show Math &amp; Source) and uses the PyJHora sunrise convention.</p><h3>What should not be done during Rahu Kaal?</h3><p>The muhurta tradition reserves the segment: new ventures, signings and journeys are traditionally not begun inside it. That is the tradition's guidance, stated for study; work already under way is not interrupted, and KundliVed makes no claim about outcomes either way.</p>
     <p class="muted">All 40 cities: <a href="/rahu-kaal-today/">Rahu Kaal today by city</a> ·
     This city all month: <a href="/panchanga/nagpur/">Nagpur panchanga</a>.</p>
+    </main>
     
     
     <section class="related">
@@ -99,6 +103,7 @@
       <ul class="tight"><li><a href="/choghadiya-today/nagpur/">Choghadiya today in Nagpur</a> — All sixteen day and night segments with their start and end times.</li><li><a href="/panchang-today/nagpur/">Panchang today in Nagpur</a> — Tithi, nakshatra, yoga, karana and the full Hora table for today.</li><li><a href="/guides/what-is-rahu-kaal">What is Rahu Kaal? — the guide</a> — The weekday order, the eighth-part rule and where the convention comes from.</li><li><a href="/panchang/">Daily Panchanga &amp; Muhurta</a> — The live Daily view — any city, any date, with Tara Bala against your own chart.</li></ul>
     </section>
     <footer>
+      
       <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
       sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
       convention), printed openly on every page. These public pages contain no
@@ -110,8 +115,9 @@
       <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
       <a href="/guides/">Guides</a></p>
       <p><a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> ·
-      <a href="/hi/">हिन्दी</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
+      <a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a> · <a href="/lagna-calculator/">Lagna Calculator</a> · <a href="/moon-sign-calculator/">Moon Sign Calculator</a> · <a href="/nakshatra-calculator/">Nakshatra Calculator</a> · <a href="/navamsa-chart-calculator/">Navamsa Calculator</a> · <a href="/vimshottari-dasha-calculator/">Dasha Calculator</a> · <a href="/daily/">Daily Panchang Post</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
       <a href="/calendar/">Festival Calendar</a></p>
+      <p>Place data: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) · Geocoding: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · AGPL-3.0 source: <a href="https://github.com/SUFISIR/kundlived">Source code (AGPL-3.0)</a></p>
       <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
       <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
       <a href="/follow/">Follow KundliVed</a></p>

@@ -132,16 +132,16 @@ check("shell fallback looks profilesModal up lazily (it is parsed after the scri
   !indexHtml.includes('var modal = document.getElementById("profilesModal");') &&
   indexHtml.includes('return document.getElementById("profilesModal");'));
 const headers = read("_headers");
-check("_headers: /js/* and /css/* are no-cache (unhashed filenames)",
-  /\/js\/\*\s*\n\s*Cache-Control: no-cache/.test(headers) &&
-  /\/css\/\*\s*\n\s*Cache-Control: no-cache/.test(headers) &&
+check("_headers: /js/* and /css/* short SWR cache, never immutable (unhashed filenames; SW is network-first)",
+  /\/js\/\*\s*\n\s*Cache-Control: public, max-age=3600, stale-while-revalidate=86400/.test(headers) &&
+  /\/css\/\*\s*\n\s*Cache-Control: public, max-age=3600, stale-while-revalidate=86400/.test(headers) &&
   !/\/js\/\*\s*\n\s*Cache-Control: public, max-age=31536000, immutable/.test(headers));
 check("_headers: security headers present on /*, widget embed framing preserved",
   headers.includes("X-Content-Type-Options: nosniff") &&
   headers.includes("Referrer-Policy: strict-origin-when-cross-origin") &&
   headers.includes("Permissions-Policy: geolocation=(), microphone=(), camera=()") &&
   headers.includes("X-Frame-Options: SAMEORIGIN") &&
-  headers.includes("Content-Security-Policy: frame-ancestors *"));
+  headers.includes("! X-Frame-Options") && headers.includes("frame-ancestors *") && headers.includes("Strict-Transport-Security"));
 check("sw.js network-first fetch bypasses the HTTP cache",
   sw.includes('fetch(event.request, { cache: "no-cache" })'));
 

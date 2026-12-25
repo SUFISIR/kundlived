@@ -55,21 +55,24 @@
   .fact { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow-card); padding:.6rem .8rem; }
   .fact .k { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
   .fact .v { font-weight:700; font-size:1.05rem; }
-  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--border); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
+  input, select, textarea { background:var(--surface); color:var(--ink); border:1px solid var(--muted); border-radius:var(--radius); padding:10px 12px; font:inherit; max-width:100%; }
   input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
   ul.tight { margin:.4rem 0; padding-left:1.2rem; }
   footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
   a:visited, footer a, .card a, p a, li a { color:var(--accent); }
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--accent);padding:.6rem 1rem;z-index:99} .skip-link:focus{left:0}
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <div class="wrap">
     <header class="site">
       <a class="logo" href="/">Kundli<b>Ved</b></a>
       <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
     </header>
     <nav class="crumbs"><a href="/">Home</a> › <a href="/free-kundli/">Calculators</a> › <a href="/gun-milan-calculator/">Gun Milan Calculator</a></nav>
+    <main id="main">
     
     <p class="kicker">Free Calculator · Runs On Your Device</p>
     <h1>Gun Milan calculator — Ashtakoota score</h1>
@@ -79,11 +82,11 @@
     as the <a href="/kundli-matching/">full matching report</a>, North Indian mode)
     on the two birth Moons, in your browser.</p>
     <div class="card">
-      <h3>Partner A</h3>
+      <h2>Partner A</h2>
       <label>Date of birth <input type="date" id="aDob"></label>
       <label>Time <input type="time" id="aTob" value="12:00"></label>
       <label>Birthplace <select id="aCity"><option value="0">Delhi</option><option value="1">Mumbai</option><option value="2">Chennai</option><option value="3">Kolkata</option><option value="4">Bengaluru</option><option value="5">Hyderabad</option><option value="6">Ahmedabad</option><option value="7">Pune</option><option value="8">Surat</option><option value="9">Jaipur</option><option value="10">Lucknow</option><option value="11">Kanpur</option><option value="12">Nagpur</option><option value="13">Indore</option><option value="14">Patna</option><option value="15">Vadodara</option><option value="16">Bhopal</option><option value="17">Coimbatore</option><option value="18">Ludhiana</option><option value="19">Agra</option><option value="20">Nashik</option><option value="21">Faridabad</option><option value="22">Meerut</option><option value="23">Rajkot</option><option value="24">Varanasi</option><option value="25">Hisar</option><option value="26">Chandigarh</option><option value="27">Ghaziabad</option><option value="28">Prayagraj</option><option value="29">Jodhpur</option><option value="30">Madurai</option><option value="31">Ranchi</option><option value="32">Raipur</option><option value="33">Guwahati</option><option value="34">Kochi</option><option value="35">Thiruvananthapuram</option><option value="36">Amritsar</option><option value="37">Dehradun</option><option value="38">Gorakhpur</option><option value="39">Gwalior</option></select></label>
-      <h3>Partner B</h3>
+      <h2>Partner B</h2>
       <label>Date of birth <input type="date" id="bDob"></label>
       <label>Time <input type="time" id="bTob" value="12:00"></label>
       <label>Birthplace <select id="bCity"><option value="0">Delhi</option><option value="1">Mumbai</option><option value="2">Chennai</option><option value="3">Kolkata</option><option value="4">Bengaluru</option><option value="5">Hyderabad</option><option value="6">Ahmedabad</option><option value="7">Pune</option><option value="8">Surat</option><option value="9">Jaipur</option><option value="10">Lucknow</option><option value="11">Kanpur</option><option value="12">Nagpur</option><option value="13">Indore</option><option value="14">Patna</option><option value="15">Vadodara</option><option value="16">Bhopal</option><option value="17">Coimbatore</option><option value="18">Ludhiana</option><option value="19">Agra</option><option value="20">Nashik</option><option value="21">Faridabad</option><option value="22">Meerut</option><option value="23">Rajkot</option><option value="24">Varanasi</option><option value="25">Hisar</option><option value="26">Chandigarh</option><option value="27">Ghaziabad</option><option value="28">Prayagraj</option><option value="29">Jodhpur</option><option value="30">Madurai</option><option value="31">Ranchi</option><option value="32">Raipur</option><option value="33">Guwahati</option><option value="34">Kochi</option><option value="35">Thiruvananthapuram</option><option value="36">Amritsar</option><option value="37">Dehradun</option><option value="38">Gorakhpur</option><option value="39">Gwalior</option></select></label>
@@ -123,8 +126,9 @@
     points and are covered in the full report; a score alone is not a verdict on a
     marriage, and KundliVed does not present it as one.</p>
     <h2>Questions people ask</h2>
-    <h3>What is a good Gun Milan score?</h3><p>The tradition reads 18 of 36 as the usual acceptability line, with the koota pattern mattering alongside the total.</p>
-    <h3>Does this page store the two birth details?</h3><p>No — both charts are computed in your browser; nothing is uploaded.</p>
+    <h2>What is a good Gun Milan score?</h2><p>The tradition reads 18 of 36 as the usual acceptability line, with the koota pattern mattering alongside the total.</p>
+    <h2>Does this page store the two birth details?</h2><p>No — both charts are computed in your browser; nothing is uploaded.</p>
+    </main>
     
     
     <section class="related">
@@ -132,6 +136,7 @@
       <ul class="tight"><li><a href="/kundli-matching/">Kundli Matching — the full report</a> — Dosha checks, cancellations and the deep comparison beyond the score.</li><li><a href="/dosha-checker/">Dosha Checker — Manglik &amp; Kaal Sarp</a> — The dosha rules the matching report applies, explained.</li><li><a href="/guides/what-is-gun-milan">What is Gun Milan? — the guide</a> — The eight kootas and where the 36 points come from.</li></ul>
     </section>
     <footer>
+      
       <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
       sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
       convention), printed openly on every page. These public pages contain no
@@ -143,8 +148,9 @@
       <a href="/contact/">Contact</a> · <a href="/press/">Press</a> ·
       <a href="/guides/">Guides</a></p>
       <p><a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> ·
-      <a href="/hi/">हिन्दी</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
+      <a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a> · <a href="/lagna-calculator/">Lagna Calculator</a> · <a href="/moon-sign-calculator/">Moon Sign Calculator</a> · <a href="/nakshatra-calculator/">Nakshatra Calculator</a> · <a href="/navamsa-chart-calculator/">Navamsa Calculator</a> · <a href="/vimshottari-dasha-calculator/">Dasha Calculator</a> · <a href="/daily/">Daily Panchang Post</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
       <a href="/calendar/">Festival Calendar</a></p>
+      <p>Place data: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) · Geocoding: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · AGPL-3.0 source: <a href="https://github.com/SUFISIR/kundlived">Source code (AGPL-3.0)</a></p>
       <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
       <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
       <a href="/follow/">Follow KundliVed</a></p>
