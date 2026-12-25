@@ -843,3 +843,53 @@ details.math-source { padding-inline: var(--p-space-3, 0.75rem); }
      keep both columns shrinkable there too. */
   .form-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
+
+
+/* ================================================================
+   KundliVed interface refinement — compact shell and clearer entry.
+   Presentation only: no DOM hooks, IDs, copy, calculations, or
+   navigation behaviour are changed. All colours remain theme tokens.
+   ================================================================ */
+@media (min-width: 62rem) {
+  #viewNav .view-tab {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.45rem 0.72rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    color: var(--color-muted);
+    transition: background-color var(--dur) var(--ease),
+                border-color var(--dur) var(--ease),
+                color var(--dur) var(--ease);
+  }
+  #viewNav .view-tab[aria-selected="true"] {
+    color: var(--color-text);
+    background: var(--color-surface-2);
+    border-color: var(--color-border);
+  }
+  #viewNav .view-tab:hover {
+    color: var(--color-text);
+    background: var(--color-surface-2);
+  }
+}
+@media (max-width: 700px) {
+  .hero {
+    gap: var(--p-space-4);
+    padding-top: var(--p-space-2);
+    padding-bottom: var(--p-space-4);
+  }
+  .intake-card {
+    gap: var(--p-space-3);
+    padding: clamp(0.9rem, 3.5vw, 1.2rem);
+  }
+  .intake-card .field { min-width: 0; }
+}
+.site-header .logo { flex: 0 0 auto; }
+.site-header :is(button, a):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  #viewNav .view-tab { transition: none; }
+}
