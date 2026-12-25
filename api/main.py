@@ -32,7 +32,7 @@ from typing import Literal
 from zoneinfo import ZoneInfo
 
 import swisseph3 as swe
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
@@ -63,44 +63,58 @@ _rate_lock = threading.Lock()
 _last_rate_prune = 0.0
 
 
-@app.middleware("http")
-async def request_guards(request: Request, call_next):
-    global _last_rate_prune
-    if request.url.path.startswith("/api/"):
-        cl = request.headers.get("content-length")
-        if cl is not None:
+class RequestGuards:
+    """Pure ASGI request guard: bounded body buffering + per-client throttling."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or not scope.get("path", "").startswith("/api/"):
+            await self.app(scope, receive, send)
+            return
+
+        headers = {}
+        for key, value in scope.get("headers", []):
+            name = key.decode("latin-1").lower()
+            if name in headers:
+                headers[name] += b"," + value
+            else:
+                headers[name] = value
+
+        raw_length = headers.get("content-length")
+        if raw_length is not None:
             try:
-                if int(cl) > MAX_BODY_BYTES:
-                    return JSONResponse({"detail": "Request body too large."}, status_code=413)
+                if int(raw_length) > MAX_BODY_BYTES:
+                    await self._reject(send, 413, "Request body too large.")
+                    return
             except ValueError:
-                return JSONResponse({"detail": "Invalid Content-Length header."}, status_code=400)
+                await self._reject(send, 400, "Invalid Content-Length header.")
+                return
 
-        # Enforce the cap on the actual streamed bytes as well. Content-
-        # Length is optional for chunked/HTTP2 requests and cannot be the
-        # only guard. Buffer at most MAX_BODY_BYTES, then replay the
-        # bounded body to FastAPI for normal Pydantic parsing.
+        # Read the actual ASGI body, including chunked/HTTP2 requests that
+        # have no Content-Length. Buffer no more than the configured cap.
         body = bytearray()
-        try:
-            async for chunk in request.stream():
-                if len(body) + len(chunk) > MAX_BODY_BYTES:
-                    return JSONResponse({"detail": "Request body too large."}, status_code=413)
-                body.extend(chunk)
-        except Exception:
-            return JSONResponse({"detail": "Could not read request body."}, status_code=400)
+        while True:
+            message = await receive()
+            if message["type"] == "http.disconnect":
+                return
+            chunk = message.get("body", b"")
+            if len(body) + len(chunk) > MAX_BODY_BYTES:
+                await self._reject(send, 413, "Request body too large.")
+                return
+            body.extend(chunk)
+            if not message.get("more_body", False):
+                break
 
-        replayed = False
-        async def receive():
-            nonlocal replayed
-            if replayed:
-                return {"type": "http.request", "body": b"", "more_body": False}
-            replayed = True
-            return {"type": "http.request", "body": bytes(body), "more_body": False}
-        request = Request(request.scope, receive)
-
-        render_ip = request.headers.get("true-client-ip", "").strip() if os.environ.get("RENDER") == "true" else ""
-        ip = render_ip or (request.client.host if request.client else "unknown")
+        render_ip = ""
+        if os.environ.get("RENDER", "").lower() == "true":
+            render_ip = headers.get("true-client-ip", b"").decode("latin-1").strip()
+        peer = scope.get("client")
+        ip = render_ip or (peer[0] if peer else "unknown")
         now = time.monotonic()
         with _rate_lock:
+            global _last_rate_prune
             if now - _last_rate_prune >= 60.0:
                 expired = [key for key, stamps in _rate_hits.items()
                            if not stamps or now - stamps[-1] >= 60.0]
@@ -111,14 +125,35 @@ async def request_guards(request: Request, call_next):
             hits = [t for t in _rate_hits.get(ip, []) if now - t < 60.0]
             if len(hits) >= RATE_LIMIT_PER_MIN:
                 retry = max(1, int(60.0 - (now - hits[0])) + 1)
-                return JSONResponse({"detail": "Too many requests — please slow down and retry shortly."},
-                                    status_code=429, headers={"Retry-After": str(retry)})
+                await self._reject(send, 429, "Too many requests — please slow down and retry shortly.",
+                                   [(b"retry-after", str(retry).encode("ascii"))])
+                return
             hits.append(now)
             _rate_hits[ip] = hits
             _rate_hits.move_to_end(ip)
             while len(_rate_hits) > MAX_RATE_KEYS:
                 _rate_hits.popitem(last=False)
-    return await call_next(request)
+
+        replayed = False
+        async def replay_receive():
+            nonlocal replayed
+            if not replayed:
+                replayed = True
+                return {"type": "http.request", "body": bytes(body), "more_body": False}
+            return await receive()
+
+        await self.app(scope, replay_receive, send)
+
+    @staticmethod
+    async def _reject(send, status, detail, extra_headers=None):
+        payload = ('{"detail":"' + detail.replace('"', '\\"') + '"}').encode("utf-8")
+        headers = [(b"content-type", b"application/json"), (b"content-length", str(len(payload)).encode("ascii"))]
+        headers.extend(extra_headers or [])
+        await send({"type": "http.response.start", "status": status, "headers": headers})
+        await send({"type": "http.response.body", "body": payload})
+
+
+app.add_middleware(RequestGuards)
 
 FLAGS = swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_TRUEPOS | swe.FLG_NOGDEFL | swe.FLG_NONUT | swe.FLG_SPEED
 AVG_GREGORIAN_YEAR = 365.2425
