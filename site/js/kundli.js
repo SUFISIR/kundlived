@@ -206,10 +206,13 @@ export async function createKundliEngine() {
     return swe.solcross_ut(target, seed, 0);
   }
 
-  /** JD (UT) -> local calendar date parts, given tz offset in minutes east. */
+  /** JD (UT) -> local calendar date parts, given tz offset in minutes east.
+   *  hourFloat (local clock hour, 0-24) rides along for callers that
+   *  print a local time; fmtDate ignores it, so existing callers are
+   *  unaffected. */
   function jdToLocalDate(jdUt, tzOffsetMinutes) {
     const r = swe.revjul(jdUt + tzOffsetMinutes / 1440.0, 1);
-    return { year: r.year, month: r.month, day: r.day };
+    return { year: r.year, month: r.month, day: r.day, hourFloat: r.hour };
   }
   const fmtDate = (p) =>
     `${String(p.year).padStart(4, "0")}-${String(p.month).padStart(2, "0")}-${String(p.day).padStart(2, "0")}`;

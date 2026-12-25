@@ -63,7 +63,13 @@ const TZ_OPTIONS = [
 ];
 
 let lang = "en";
-const signName = (i) => ((SIGNS_BY_LANG[lang] || SIGNS)[i] ?? SIGNS[i]);
+// signName takes a sign INDEX (0-11); a sign NAME is also accepted
+// (defensive: several data packs carry names, and passing one through
+// used to render the literal text "undefined").
+const signName = (i) => {
+  const idx = typeof i === "string" ? SIGNS.indexOf(i) : i;
+  return (SIGNS_BY_LANG[lang] || SIGNS)[idx] ?? SIGNS[idx] ?? (typeof i === "string" ? i : "—");
+};
 const planetName = (n) => ((PLANETS_BY_LANG[lang] || {})[n] || n);
 const nakName = (i) => ((NAKSHATRAS_BY_LANG[lang] || NAKSHATRAS)[i] ?? NAKSHATRAS[i]);
 // Phase D: four-way UI string picker. en stays the canonical authoring
@@ -112,12 +118,6 @@ function fillTz(sel, def = 330) {
   }
 }
 fillTz($("tzSelect")); fillTz($("g-tz")); fillTz($("b-tz")); fillTz($("d-tz"));
-const dl = $("places-list");
-for (const p of PLACES) {
-  const o = document.createElement("option");
-  o.value = `${p.name}, ${p.state}`;
-  dl.appendChild(o);
-}
 // IANA zone per form (main / matching g,b / daily d). When a listed or
 // geocoded place is picked, its IANA zone is remembered and the UTC
 // offset is derived for the actual birth date from the tz database
@@ -219,38 +219,61 @@ $("tzSelect").addEventListener("change", () => { selectedIanaTz = null; updatePi
 $("latInput").addEventListener("change", updatePill);
 $("lonInput").addEventListener("change", updatePill);
 
-// v3-style autocomplete dropdown for the main place field (built-in list;
-// the Live Backend geocoding extension is staged in docs/live-backend-task.md)
-const cityList = $("cityList");
-// Mobile pick hardening (bug fix, Dec 2026): on touch browsers the
-// tap on a suggestion must register before the field's blur/scroll
-// eats it — a delegated pointerdown fires first and forwards to the
-// item's own click handler. Where pointer events are unavailable the
-// plain click path below still applies.
-cityList.addEventListener("pointerdown", (e) => {
-  const li = e.target.closest("li");
-  if (li) { e.preventDefault(); li.click(); }
+// v3-style autocomplete dropdown for every place field (main birth
+// place, Matching Partner A/B, Daily). One parameterised implementation:
+// curated PLACES render instantly, GeoNames gazetteer hits and
+// Open-Meteo web geocoding append debounced. (Matching/Daily used to
+// rely on a native <datalist> inside #matching — display:none whenever
+// another view was active, so Daily got no suggestions at all, and
+// neither field ever saw gazetteer/web hits.) The main field's
+// behaviour is unchanged: same curated render, same pick flows.
+let selectedIanaTz = null;
+// tzOffsetMinutesFor is imported from ./tz.js (iterative IANA lookup,
+// verified in tests/verify-tz.mjs against documented tzdb rules).
+const PLACE_FIELDS = [
+  { inputId: "placeInput", listId: "cityList", latId: "latInput", lonId: "lonInput", tzId: "tzSelect", key: "main", dateId: "dobInput", timeId: "tobInput", onPick: () => updatePill() },
+  { inputId: "g-place", listId: "g-cityList", latId: "g-lat", lonId: "g-lon", tzId: "g-tz", key: "g", dateId: "g-date", timeId: "g-time", onPick: null },
+  { inputId: "b-place", listId: "b-cityList", latId: "b-lat", lonId: "b-lon", tzId: "b-tz", key: "b", dateId: "b-date", timeId: "b-time", onPick: null },
+  { inputId: "d-place", listId: "d-cityList", latId: "d-lat", lonId: "d-lon", tzId: "d-tz", key: "d", dateId: "d-date", timeId: null, onPick: null },
+];
+for (const f of PLACE_FIELDS) {
+  f.input = $(f.inputId);
+  f.list = $(f.listId);
+  f.gazTimer = null; f.gazToken = 0;
+  f.geoTimer = null; f.geoToken = 0;
+  if (!f.input || !f.list) continue;
+  // Mobile pick hardening (bug fix, Dec 2026): on touch browsers the
+  // tap on a suggestion must register before the field's blur/scroll
+  // eats it — a delegated pointerdown fires first and forwards to the
+  // item's own click handler. Where pointer events are unavailable
+  // the plain click path below still applies.
+  f.list.addEventListener("pointerdown", (e) => {
+    const li = e.target.closest("li");
+    if (li) { e.preventDefault(); li.click(); }
+  });
+  f.input.addEventListener("input", (e) => {
+    // The gazetteer/web lookups go FIRST: the curated branch below
+    // returns early when nothing curated matches, and a town that is
+    // only in the gazetteer must still be searched. Both lookups are
+    // debounced, so their hits append after the curated render.
+    fetchGazSuggestions(f, e.target.value);
+    fetchGeoSuggestions(f, e.target.value);
+    const q = e.target.value.trim().toLowerCase();
+    const matches = (q ? PLACES.filter((pl) => `${pl.name}, ${pl.state}`.toLowerCase().includes(q)) : PLACES.slice(0, 6)).slice(0, 8);
+    if (!matches.length) { f.list.classList.remove("open"); return; }
+    f.list.innerHTML = matches.map((pl) => `<li role="option" data-v="${esc(pl.name)}, ${esc(pl.state)}">${esc(pl.name)}, ${esc(pl.state)}</li>`).join("");
+    f.list.classList.add("open");
+    f.list.querySelectorAll("li").forEach((li) => li.addEventListener("click", () => {
+      f.input.value = li.dataset.v;
+      setFormIana(f.key, null);
+      f.input.dispatchEvent(new Event("change"));
+      f.list.classList.remove("open");
+    }));
+  });
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".autocomplete-wrap")) for (const f of PLACE_FIELDS) f.list?.classList.remove("open");
 });
-$("placeInput").addEventListener("input", (e) => {
-  // The gazetteer/web lookups go FIRST: the curated branch below
-  // returns early when nothing curated matches, and a town that is
-  // only in the gazetteer must still be searched. Both lookups are
-  // debounced, so their hits append after the curated render.
-  fetchGazSuggestions(e.target.value);
-  fetchGeoSuggestions(e.target.value);
-  const q = e.target.value.trim().toLowerCase();
-  const matches = (q ? PLACES.filter((p) => `${p.name}, ${p.state}`.toLowerCase().includes(q)) : PLACES.slice(0, 6)).slice(0, 8);
-  if (!matches.length) { cityList.classList.remove("open"); return; }
-  cityList.innerHTML = matches.map((p) => `<li role="option" data-v="${esc(p.name)}, ${esc(p.state)}">${esc(p.name)}, ${esc(p.state)}</li>`).join("");
-  cityList.classList.add("open");
-  cityList.querySelectorAll("li").forEach((li) => li.addEventListener("click", () => {
-    $("placeInput").value = li.dataset.v;
-    selectedIanaTz = null;
-    $("placeInput").dispatchEvent(new Event("change"));
-    cityList.classList.remove("open");
-  }));
-});
-document.addEventListener("click", (e) => { if (!e.target.closest(".autocomplete-wrap")) cityList.classList.remove("open"); });
 
 $("unsureCheck").addEventListener("change", (e) => { const n = $("unsureNote"); n.hidden = !e.target.checked; n.classList.toggle("on", e.target.checked); });
 
@@ -270,34 +293,32 @@ $("ayanamsaSelect").addEventListener("change", (e) => {
 // change flow (lat/lon, IANA zone, historical offset) applies —
 // the same path a curated pick takes. Curated entries always win:
 // a gazetteer hit whose label matches a curated place is skipped.
-let gazTimer = null;
-let gazToken = 0;
-function fetchGazSuggestions(q) {
-  clearTimeout(gazTimer);
-  const token = ++gazToken;
-  gazTimer = setTimeout(async () => {
+function fetchGazSuggestions(f, q) {
+  clearTimeout(f.gazTimer);
+  const token = ++f.gazToken;
+  f.gazTimer = setTimeout(async () => {
     if (q.trim().length < 2) return;
     let hits = [];
     try { hits = await searchGazetteer(q, 8); } catch { return; }
-    if (token !== gazToken || $("placeInput").value.trim() !== q.trim()) return;
+    if (token !== f.gazToken || f.input.value.trim() !== q.trim()) return;
     for (const h of hits) {
       const label = `${h.name}, ${h.state}`;
-      if (PLACES.some((p) => `${p.name}, ${p.state}`.toLowerCase() === label.toLowerCase())) continue;
-      if ([...cityList.querySelectorAll("li")].some((li) => li.dataset.v === label)) continue;
+      if (PLACES.some((pl) => `${pl.name}, ${pl.state}`.toLowerCase() === label.toLowerCase())) continue;
+      if ([...f.list.querySelectorAll("li")].some((li) => li.dataset.v === label)) continue;
       const li = document.createElement("li");
       li.setAttribute("role", "option");
       li.dataset.v = label;
       li.textContent = label + "  · GeoNames";
       li.addEventListener("click", () => {
         registerPlace(h);
-        $("placeInput").value = label;
-        selectedIanaTz = null;
-        $("placeInput").dispatchEvent(new Event("change"));
-        cityList.classList.remove("open");
+        f.input.value = label;
+        setFormIana(f.key, null);
+        f.input.dispatchEvent(new Event("change"));
+        f.list.classList.remove("open");
       });
-      cityList.appendChild(li);
+      f.list.appendChild(li);
     }
-    if (hits.length) cityList.classList.add("open");
+    if (hits.length) f.list.classList.add("open");
   }, 250);
 }
 
@@ -306,18 +327,18 @@ function fetchGazSuggestions(q) {
 // are appended live (300ms debounce, query >= 2 chars). Picking a
 // geocoded place stores its IANA timezone; the UTC offset is computed
 // for the actual birth date, so DST is handled correctly.
-let selectedIanaTz = null;
-// tzOffsetMinutesFor is imported from ./tz.js (iterative IANA lookup,
-// verified in tests/verify-tz.mjs against documented tzdb rules).
-let geoTimer = null;
-function fetchGeoSuggestions(q) {
-  clearTimeout(geoTimer);
-  geoTimer = setTimeout(async () => {
+function fetchGeoSuggestions(f, q) {
+  clearTimeout(f.geoTimer);
+  const token = ++f.geoToken;
+  f.geoTimer = setTimeout(async () => {
     if (q.trim().length < 2) return;
     try {
       const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&format=json`);
       if (!res.ok) return;
       const data = await res.json();
+      // Stale-query guard (same discipline as the gazetteer): a slow
+      // response for an older query must not append under a newer one.
+      if (token !== f.geoToken || f.input.value.trim() !== q.trim()) return;
       const items = (data.results || []).map((r) => ({
         label: `${r.name}${r.admin1 ? ", " + r.admin1 : ""}, ${r.country}`,
         lat: r.latitude, lon: r.longitude, tz: r.timezone,
@@ -328,23 +349,23 @@ function fetchGeoSuggestions(q) {
         li.setAttribute("role", "option");
         li.textContent = it.label + "  · web";
         li.addEventListener("click", () => {
-          $("placeInput").value = it.label;
-          $("latInput").value = it.lat;
-          $("lonInput").value = it.lon;
-          selectedIanaTz = it.tz;
-          const dv = $("dobInput").value, tv = $("tobInput").value || "12:00";
+          f.input.value = it.label;
+          $(f.latId).value = it.lat;
+          $(f.lonId).value = it.lon;
+          setFormIana(f.key, it.tz);
+          const dv = $(f.dateId)?.value, tv = (f.timeId && $(f.timeId)?.value) || "12:00";
           if (dv) {
             const [yy, mm2, dd] = dv.split("-").map(Number);
             const [hh2, mi2] = tv.split(":").map(Number);
             const off = tzOffsetMinutesFor(it.tz, yy, mm2, dd, hh2, mi2);
-            if (off !== null) ensureTzOption($("tzSelect"), off, it.tz);
+            if (off !== null) ensureTzOption($(f.tzId), off, it.tz);
           }
-          updatePill();
-          cityList.classList.remove("open");
+          if (f.onPick) f.onPick();
+          f.list.classList.remove("open");
         });
-        cityList.appendChild(li);
+        f.list.appendChild(li);
       }
-      cityList.classList.add("open");
+      f.list.classList.add("open");
     } catch { /* geocoding is an enhancement; built-in list still works */ }
   }, 300);
 }
@@ -492,6 +513,15 @@ function renderMainChart() {
 // (position, nakshatra/pada, dignityOf) plus house lordships for this
 // chart's Lagna. One source of truth; this is only an interaction layer.
 const OWN_SIGNS_TAP = { Sun: [4], Moon: [3], Mars: [0, 7], Mercury: [2, 5], Jupiter: [8, 11], Venus: [1, 6], Saturn: [9, 10] };
+// Navamsa (D9) position from a D1 absolute longitude: the navamsa
+// longitude is (abs x 9) mod 360, so sign, degree-in-sign and
+// nakshatra-pada all derive from that one value (its sign agrees with
+// kundli.js navamsaSign). D9 displays must use this for ALL THREE —
+// pairing the D9 sign with the D1 degree/nakshatra was inconsistent.
+const navamsaPos = (abs) => {
+  const lon = norm360(abs * 9);
+  return { sign: Math.floor(lon / 30), degree: lon % 30, nakshatra: nakshatraOf(lon) };
+};
 const ordinalEn = (n) => n + (n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th");
 function closePlanetCard() {
   const el = $("planetDetail");
@@ -517,14 +547,16 @@ function openPlanetCard(abbr) {
   let name, sign, degree, nak, pada, house;
   if (abbr === "As") {
     name = tx("Lagna (Ascendant)", "लग्न", "लग्न", "லக்னம்");
-    sign = d9 ? chart.lagna.d9Sign : chart.lagna.sign;
-    degree = chart.lagna.degree; nak = chart.lagna.nakshatra.index; pada = chart.lagna.nakshatra.pada; house = 1;
+    const pos = d9 ? navamsaPos(chart.lagna.abs) : chart.lagna;
+    sign = pos.sign;
+    degree = pos.degree; nak = pos.nakshatra.index; pada = pos.nakshatra.pada; house = 1;
   } else {
     const g = chart.grahas.find((x) => x.abbr === abbr);
     if (!g) return;
     name = planetName(g.name);
-    sign = d9 ? g.d9Sign : g.sign;
-    degree = g.degree; nak = g.nakshatra.index; pada = g.nakshatra.pada;
+    const pos = d9 ? navamsaPos(g.abs) : g;
+    sign = pos.sign;
+    degree = pos.degree; nak = pos.nakshatra.index; pada = pos.nakshatra.pada;
     house = ((sign - (d9 ? chart.lagna.d9Sign : chart.lagna.sign) + 12) % 12) + 1;
   }
   const gName = abbr === "As" ? null : chart.grahas.find((x) => x.abbr === abbr).name;
@@ -583,8 +615,22 @@ function wireHighlight() {
 function renderTable(chart) {
   const rows = [];
   const L = chart.lagna;
-  const lagHouse = state.div === "D9" ? 1 : 1;
-  rows.push(`<tr data-house="1"><th scope="row">${tx("Lagna (Ascendant)", "लग्न", "लग्न", "லக்னம்")}</th><td>${signName(L.sign)}</td><td class="num">${fmtDMS(L.degree)}</td><td>${nakName(L.nakshatra.index)} · Pada ${L.nakshatra.pada}</td><td class="num">${lagHouse}</td></tr>`);
+  const d9 = state.div === "D9";
+  // Headers + caption say which chart the numbers belong to: in D9
+  // every value below is navamsa-derived; D1 restores the originals.
+  const heads = document.querySelectorAll("#grahaTable thead th");
+  if (heads.length >= 5) {
+    heads[1].textContent = d9 ? "Rashi (Sign) · D9" : "Rashi (Sign)";
+    heads[2].textContent = d9 ? "Longitude · D9" : "Longitude";
+    heads[3].textContent = d9 ? "Nakshatra & Pada · D9" : "Nakshatra & Pada";
+    heads[4].textContent = d9 ? "Bhava · D9" : "Bhava";
+  }
+  const cap = $("grahaCaption");
+  if (cap) cap.textContent = d9
+    ? "Navamsa (D9) planetary longitudes, signs, nakshatras and padas, and house placements counted from the D9 Lagna"
+    : "Sidereal planetary longitudes, signs, nakshatras and padas, and house placements";
+  const lagPos = d9 ? navamsaPos(L.abs) : L;
+  rows.push(`<tr data-house="1"><th scope="row">${tx("Lagna (Ascendant)", "लग्न", "लग्न", "லக்னம்")}</th><td>${signName(lagPos.sign)}</td><td class="num">${fmtDMS(lagPos.degree)}</td><td>${nakName(lagPos.nakshatra.index)} · Pada ${lagPos.nakshatra.pada}</td><td class="num">1</td></tr>`);
   const combust = combustInfo(chart);
   const yuddha = yuddhaPairs(chart);
   const vargottama = vargottamaGrahas(chart);
@@ -601,10 +647,10 @@ function renderTable(chart) {
       if (y.b === g.name) badges.push(`<span class="tag tag-edge">graha yuddha with ${y.a} (${y.distance.toFixed(2)}°)</span>`);
     }
     if (vargottama.includes(g.name)) badges.push(`<span class="tag tag-exalt">vargottama</span>`);
-    const sign = state.div === "D9" ? g.d9Sign : g.sign;
-    const house = state.div === "D9" ? ((g.d9Sign - chart.lagna.d9Sign + 12) % 12) + 1
+    const pos = d9 ? navamsaPos(g.abs) : g;
+    const house = d9 ? ((pos.sign - chart.lagna.d9Sign + 12) % 12) + 1
       : rotBase !== null ? ((g.sign - rotBase + 12) % 12) + 1 : g.house;
-    rows.push(`<tr data-house="${house}"><th scope="row">${planetName(g.name)}${badges.join(" ")}</th><td>${signName(sign)}</td><td class="num">${fmtDMS(g.degree)}</td><td>${nakName(g.nakshatra.index)} · Pada ${g.nakshatra.pada}</td><td class="num">${house}</td></tr>`);
+    rows.push(`<tr data-house="${house}"><th scope="row">${planetName(g.name)}${badges.join(" ")}</th><td>${signName(pos.sign)}</td><td class="num">${fmtDMS(pos.degree)}</td><td>${nakName(pos.nakshatra.index)} · Pada ${pos.nakshatra.pada}</td><td class="num">${house}</td></tr>`);
   }
   $("grahaRows").innerHTML = rows.join("");
 }
@@ -1240,9 +1286,17 @@ function buildCompareForm(chart) {
 // Set at every compute entry, consumed by renderAll, so an aborted
 // compute can never leak the preference into the next one.
 let pendingResultScroll = true;
+// Deep-link guard: the on-load profile restore passes keepView when the
+// visitor arrived on a non-Calculator view (/#matching, /#daily,
+// /#method, /#astro, /#sec-…), so restoring their chart in the
+// background must not yank them to Calculator or rewrite the hash.
+// Set at every compute entry, consumed by renderAll (same discipline
+// as pendingResultScroll).
+let pendingKeepView = false;
 
 async function computeFromForm(fromSample = false, opts = {}) {
   pendingResultScroll = opts.scroll !== false;
+  pendingKeepView = !!opts.keepView;
   const status = $("formStatus");
   const dateVal = $("dobInput").value;
   const timeVal = $("unsureCheck").checked ? "12:00" : $("tobInput").value;
@@ -1269,7 +1323,7 @@ async function computeFromForm(fromSample = false, opts = {}) {
     // user back if they deliberately navigate elsewhere while the
     // worker jobs are still running.
     viewAtGenerateStart = currentView;
-    if (currentView !== "calculator") setView("calculator", { scroll: false });
+    if (!opts.keepView && currentView !== "calculator") setView("calculator", { scroll: false });
     const input = { year: y, month: mo, day: d, hour: hh, minute: mm, tzOffsetMinutes: tzMins, lat, lon, nodeType: state.node };
     // Batch 1: the chart, advanced pack and KP come from one worker job
     // (ayanamsa shift included — Phase 6.1 behaviour unchanged), then
@@ -1347,14 +1401,14 @@ function renderDashas(chart, adv) {
   const periodRows = (rows, label) => `<thead><tr><th>${label}</th><th>Years</th><th>From</th><th>To</th></tr></thead><tbody>` +
     rows.map((r) => `<tr><td>${esc(r.label)}</td><td class="num">${r.years}</td><td>${r.startDate}</td><td>${r.endDate}</td></tr>`).join("") + "</tbody>";
   $("yoginiTable").innerHTML = periodRows(D.yogini.map((r) => ({ ...r, label: `${r.name} (${planetName(PLANET_NAMES[r.lord])})` })), "Yogini");
-  $("charaTable").innerHTML = periodRows(D.chara.map((r) => ({ ...r, label: signName(SIGNS[r.sign]) })), "Sign");
-  $("kalachakraTable").innerHTML = periodRows(D.kalachakra.map((r) => ({ ...r, label: signName(SIGNS[r.sign]) })), "Sign");
+  $("charaTable").innerHTML = periodRows(D.chara.map((r) => ({ ...r, label: signName(r.sign) })), "Sign");
+  $("kalachakraTable").innerHTML = periodRows(D.kalachakra.map((r) => ({ ...r, label: signName(r.sign) })), "Sign");
   $("sudarshanaTable").innerHTML = `<thead><tr><th>Year from</th><th>Lagna sign</th><th>Moon sign</th><th>Sun sign</th></tr></thead><tbody>` +
-    D.sudarshana.map((r) => `<tr><td>${r.startDate}</td><td>${signName(SIGNS[r.lagnaSign])}</td><td>${signName(SIGNS[r.moonSign])}</td><td>${signName(SIGNS[r.sunSign])}</td></tr>`).join("") + "</tbody>";
+    D.sudarshana.map((r) => `<tr><td>${r.startDate}</td><td>${signName(r.lagnaSign)}</td><td>${signName(r.moonSign)}</td><td>${signName(r.sunSign)}</td></tr>`).join("") + "</tbody>";
   $("jaiminiLine").innerHTML = `Karakamsha (Atmakaraka in D9): <strong>${signName(SIGNS_SAFE(adv.karakamsa))}</strong> · Arudha Lagna (AL): <strong>${signName(adv.arudhas[0])}</strong> · Upapada (UL, arudha of the 12th): <strong>${signName(adv.arudhas[11])}</strong>`;
   const pName = (id) => planetName(PLANET_NAMES[id]);
   $("argalaTable").innerHTML = `<thead><tr><th>House</th><th>Sign</th><th>Argala (intervening grahas, from 2/4/5/11)</th><th>Virodhargala (obstructing, from 12/10/9/3)</th></tr></thead><tbody>` +
-    argala(chart).map((r) => `<tr><td>${r.house}</td><td>${signName(SIGNS[r.sign])}</td><td>${r.argala.length ? r.argala.map(pName).join(", ") : "—"}</td><td>${r.virodha.length ? r.virodha.map(pName).join(", ") : "—"}</td></tr>`).join("") + "</tbody>";
+    argala(chart).map((r) => `<tr><td>${r.house}</td><td>${signName(r.sign)}</td><td>${r.argala.length ? r.argala.map(pName).join(", ") : "—"}</td><td>${r.virodha.length ? r.virodha.map(pName).join(", ") : "—"}</td></tr>`).join("") + "</tbody>";
   renderVarshaphal();
   renderDeep(chart);
   renderLalKitab(chart);
@@ -1801,12 +1855,12 @@ async function renderVarshaphal() {
   const C = res.C;
   inp.value = C;
   const annual = res.annual;
-  $("varshaReturnLine").innerHTML = `Solar return for the year beginning at age <strong>${C}</strong>: <strong>${res.returnDate}</strong> (local time at the birth place). Varsha Lagna: <strong>${signName(SIGNS[annual.lagna.sign])}</strong>.`;
+  $("varshaReturnLine").innerHTML = `Solar return for the year beginning at age <strong>${C}</strong>: <strong>${res.returnDate}</strong> (local time at the birth place). Varsha Lagna: <strong>${signName(annual.lagna.sign)}</strong>.`;
   $("varshaChartHolder").innerHTML = renderChartSvg(state.style, occupantsFor(annual, "D1"));
   $("varshaTable").innerHTML = `<thead><tr><th>Graha</th><th>Sign</th><th>Degree</th></tr></thead><tbody>` +
     annual.grahas.map((g) => `<tr><td>${planetName(g.name)}</td><td>${signName(g.sign)}</td><td class="num">${fmtDMS(g.degree)}</td></tr>`).join("") + "</tbody>";
   const muntha = (chart.lagna.sign + C) % 12;
-  $("munthaLine").innerHTML = `Muntha: <strong>${signName(SIGNS[muntha])}</strong> (birth Lagna ${signName(SIGNS[chart.lagna.sign])} advanced ${C} sign${C === 1 ? "" : "s"}), in house ${((muntha - annual.lagna.sign + 12) % 12) + 1} of the annual chart.`;
+  $("munthaLine").innerHTML = `Muntha: <strong>${signName(muntha)}</strong> (birth Lagna ${signName(chart.lagna.sign)} advanced ${C} sign${C === 1 ? "" : "s"}), in house ${((muntha - annual.lagna.sign + 12) % 12) + 1} of the annual chart.`;
   const vs = res.varshesha;
   $("varsheshaBlock").innerHTML = `<h3>Varshesha (Lord of the Year)</h3><p><strong>${planetName(PLANET_NAMES[vs.lord])}</strong> — chosen as ${esc(vs.via)}.</p>` +
     `<p class="note-text">Panchadhikari candidates: ${vs.candidates.map((c) => planetName(PLANET_NAMES[c])).join(", ")}. Panchavargiya Bala: ${Object.entries(vs.pvb).map(([p, v]) => `${planetName(PLANET_NAMES[p])} ${v}`).join(" · ")}. ${vs.night ? "The return moment falls at night by local sunrise/sunset, so the Moon-side officers were used." : "The return moment falls in daytime by local sunrise/sunset, so the Sun-side officers were used."}</p>`;
@@ -2030,7 +2084,13 @@ function restoreActiveProfile() {
   const p = getActiveProfile(profileStore);
   if (!p) return;
   fillFormFromProfile(p);
-  computeFromForm(false, { scroll: false });
+  // A deep link wins over the restore: arriving on /#matching (etc.)
+  // or a Method section (/#sec-…) keeps that view and hash while the
+  // chart regenerates behind it. A plain visit (no hash, #top,
+  // #result) still restores straight to Calculator with the chart.
+  const v = viewFromHash(location.hash);
+  const keepView = (v !== null && v !== "calculator") || location.hash.startsWith("#sec-");
+  computeFromForm(false, { scroll: false, keepView });
 }
 
 {
@@ -2190,9 +2250,12 @@ function fillRail(chart) {
 
 let viewAtGenerateStart = null;
 function renderAll(chart) {
+  const keepView = pendingKeepView;
+  pendingKeepView = false;
   // Only switch when the user is still where this generate started —
-  // a mid-computation navigation is a deliberate choice and wins.
-  if (currentView !== "calculator" && currentView === viewAtGenerateStart) setView("calculator", { scroll: false });
+  // a mid-computation navigation is a deliberate choice and wins. A
+  // keepView restore (deep link) never switches at all.
+  if (!keepView && currentView !== "calculator" && currentView === viewAtGenerateStart) setView("calculator", { scroll: false });
   setResultTab("overview");
   $("result").hidden = false;
   $("result").classList.add("on"); // v3 CSS shows the section via .on
@@ -3158,7 +3221,7 @@ function renderDailyPlus(bundle, place, y, mo, d, dp) {
   $("taraBlock").innerHTML = `<div class="panel-head"><h3>${tx("Tara Bala", "तारा बल", "तारा बल", "தாரா பலம்")}</h3></div>
     <p>${tx(`From your birth star <strong>${nakName(birthNak)}</strong> to today's <strong>${nakName(dp.nakshatra.index)}</strong>: count ${tb.count} → <strong>${esc(tb.name)}</strong> (${esc(tb.quality)}) — ${tb.good ? "favourable" : "not favourable"} today.`, `आपके जन्म नक्षत्र <strong>${nakName(birthNak)}</strong> से आज के <strong>${nakName(dp.nakshatra.index)}</strong> तक: गिनती ${tb.count} → <strong>${esc(tb.name)}</strong> (${esc(tb.quality)}) — आज ${tb.good ? "शुभ" : "शुभ नहीं"}।`, `तुमच्या जन्म नक्षत्र <strong>${nakName(birthNak)}</strong> पासून आजच्या <strong>${nakName(dp.nakshatra.index)}</strong> पर्यंत: मोजणी ${tb.count} → <strong>${esc(tb.name)}</strong> (${esc(tb.quality)}) — आज ${tb.good ? "शुभ" : "शुभ नाही"}.`, `உங்கள் பிறப்பு நட்சத்திரம் <strong>${nakName(birthNak)}</strong> இலிருந்து இன்றைய <strong>${nakName(dp.nakshatra.index)}</strong> வரை: எண்ணிக்கை ${tb.count} → <strong>${esc(tb.name)}</strong> (${esc(tb.quality)}) — இன்று ${tb.good ? "சாதகம்" : "சாதகமல்ல"}.`)}</p>`;
   $("taraBlock").innerHTML += explainLink("/guides/tara-bala-chandra-bala", "Tara Bala and Chandra Bala explained simply", "तारा बल और चंद्र बल सरल भाषा में", "तारा बल आणि चंद्र बल सोप्या भाषेत", "தாரா பலம் மற்றும் சந்திர பலம் எளிய விளக்கம்");
-  const cb = chandraBala(birthSign, dp.moonSign);
+  const cb = chandraBala(birthSign, SIGNS_SAFE(dp.moonSign)); // dp.moonSign is a sign NAME (daily.js); chandraBala expects an index
   $("chandraBlock").innerHTML = `<div class="panel-head"><h3>${tx("Chandra Bala", "चंद्र बल", "चंद्र बल", "சந்திர பலம்")}</h3></div>
     <p>${tx(`Transit Moon is in the <strong>${cb.house}${["st", "nd", "rd"][cb.house - 1] || "th"}</strong> house from your birth Moon sign (${signName(birthSign)}) — ${cb.favourable ? "favourable (houses 1, 3, 6, 7, 10, 11)" : "not in the favourable set (1, 3, 6, 7, 10, 11)"} today.`, `गोचर चंद्र आपकी जन्म चंद्र राशि (${signName(birthSign)}) से <strong>${cb.house}वें</strong> भाव में है — आज ${cb.favourable ? "शुभ (भाव 1, 3, 6, 7, 10, 11)" : "शुभ समूह (1, 3, 6, 7, 10, 11) में नहीं"}।`, `गोचर चंद्र तुमच्या जन्म चंद्र राशी (${signName(birthSign)}) पासून <strong>${cb.house}व्या</strong> भावात आहे — आज ${cb.favourable ? "शुभ (भाव 1, 3, 6, 7, 10, 11)" : "शुभ संचात नाही (1, 3, 6, 7, 10, 11)"}.`, `கோசார சந்திரன் உங்கள் பிறப்பு சந்திர ராசியிலிருந்து (${signName(birthSign)}) <strong>${cb.house}</strong> ஆம் பாவத்தில் உள்ளார் — இன்று ${cb.favourable ? "சாதகம் (பாவங்கள் 1, 3, 6, 7, 10, 11)" : "சாதக தொகுப்பில் இல்லை (1, 3, 6, 7, 10, 11)"}.`)}</p>`;
 
@@ -3488,7 +3551,7 @@ try {
 // ---------- sample fallback (only if the engine itself fails) ----------
 function renderSampleFallback() {
   // v3 reference dataset (29 May 1996, 16:59 IST, Hisar), labelled as sample.
-  if (currentView !== "calculator") setView("calculator", { scroll: false });
+  if (!pendingKeepView && currentView !== "calculator") setView("calculator", { scroll: false });
   setResultTab("overview");
   $("result").hidden = false;
   $("result").classList.add("on");

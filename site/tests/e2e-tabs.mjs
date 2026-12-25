@@ -1584,6 +1584,123 @@ try {
     (await ev(`document.getElementById('matchModeRow').hidden`)) === true);
   await click('[data-view="calculator"]');
 
+  // ---------- Stage 1 bug-fix regressions ----------
+  // (1) No literal "undefined" / "NaN" / "0-00-00" in the Dasha pack
+  // or Daily rendered text (signName name-vs-index, Chandra Bala
+  // index, eclipse local-time format).
+  await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+  await nav(base + "/");
+  await appReady();
+  await click("#loadSampleBtn");
+  await waitFor("document.querySelectorAll('#charaTable tbody tr').length === 12 && document.getElementById('munthaLine').textContent.length > 10 && document.getElementById('chandraBlock').textContent.length > 10", 60000, "stage1 sample dasha+daily");
+  const stage1Text = await ev(`(() => {
+    const ids = ['charaTable', 'kalachakraTable', 'sudarshanaTable', 'argalaTable', 'varshaReturnLine', 'munthaLine', 'jaiminiLine'];
+    const dasha = ids.map((id) => document.getElementById(id)?.textContent || '').join(' ');
+    const daily = document.getElementById('daily').textContent;
+    return { dasha, daily, chandra: document.getElementById('chandraBlock').textContent, grahan: document.getElementById('grahanBlock').textContent };
+  })()`);
+  log("stage1: Dasha pack text has no undefined/NaN (Chara/Kalachakra/Sudarshana/Argala/Varsha/Muntha)",
+    !/undefined|NaN/.test(stage1Text.dasha) && stage1Text.dasha.includes("Muntha"), stage1Text.dasha.slice(0, 120));
+  log("stage1: Daily text has no undefined/NaN/0-00-00 (Chandra Bala + eclipses)",
+    !/undefined|NaN|0-00-00/.test(stage1Text.daily) && /\d+(st|nd|rd|th)/.test(stage1Text.chandra) &&
+    /\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(stage1Text.grahan), stage1Text.grahan.slice(0, 120));
+
+  // (2) Deep links survive the returning-user profile restore: the
+  // sample generation above seeded an active profile, so /#matching
+  // must stay on Matching (hash intact) while the chart regenerates
+  // behind it; a plain / still restores to Calculator with chart.
+  log("stage1: active profile seeded for deep-link checks",
+    await ev(`JSON.parse(localStorage.getItem('kv-profiles') || '[]').length >= 1 && !!localStorage.getItem('kv-active-profile')`));
+  await nav(base + "/#matching");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "stage1 matching restore compute");
+  log("stage1: /#matching deep link stays on Matching after profile restore (hash intact)",
+    (await vis("#matching")) === true && (await vis("#top")) === false &&
+    (await ev(`location.hash`)) === "#matching");
+  await nav(base + "/#sec-palmistry");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "stage1 sec restore compute");
+  log("stage1: /#sec-palmistry deep link stays on Method after profile restore (hash intact)",
+    (await vis("#method")) === true && (await ev(`location.hash`)) === "#sec-palmistry" &&
+    (await ev(`document.getElementById('sec-palmistry').classList.contains('open')`)) === true);
+  await nav(base + "/");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "stage1 plain restore");
+  log("stage1: plain / restores to Calculator with the chart",
+    (await vis("#top")) === true && (await vis("#matching")) === false &&
+    (await ev(`document.getElementById('statMoon').textContent`)).includes("Virgo"));
+
+  // (3) Place dropdowns on Matching Partner A/B and Daily (the old
+  // native datalist lived inside #matching, so Daily never got
+  // suggestions): typing opens the list, picking fills coordinates.
+  await click('[data-view="matching"]');
+  await ev(`(() => { const i = document.getElementById('g-place'); i.value = 'Mum'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await waitFor("document.getElementById('g-cityList').classList.contains('open') && [...document.querySelectorAll('#g-cityList li')].some((li) => li.textContent.trim() === 'Mumbai, Maharashtra')", 10000, "g-place dropdown");
+  await ev(`[...document.querySelectorAll('#g-cityList li')].find((li) => li.textContent.trim() === 'Mumbai, Maharashtra').click()`);
+  log("stage1: Matching Partner A place dropdown opens for 'Mum' and fills Mumbai coordinates",
+    (await ev(`document.getElementById('g-place').value`)) === "Mumbai, Maharashtra" &&
+    (await ev(`document.getElementById('g-lat').value`)) === "19.076" &&
+    (await ev(`document.getElementById('g-lon').value`)) === "72.8777");
+  await ev(`(() => { const i = document.getElementById('b-place'); i.value = 'Del'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await waitFor("document.getElementById('b-cityList').classList.contains('open') && [...document.querySelectorAll('#b-cityList li')].some((li) => li.textContent.trim() === 'Delhi, Delhi')", 10000, "b-place dropdown");
+  await ev(`[...document.querySelectorAll('#b-cityList li')].find((li) => li.textContent.trim() === 'Delhi, Delhi').click()`);
+  log("stage1: Matching Partner B place dropdown opens for 'Del' and fills Delhi coordinates",
+    (await ev(`document.getElementById('b-place').value`)) === "Delhi, Delhi" &&
+    (await ev(`document.getElementById('b-lat').value`)) === "28.6139" &&
+    (await ev(`document.getElementById('b-lon').value`)) === "77.209");
+  await click('[data-view="daily"]');
+  await ev(`(() => { const i = document.getElementById('d-place'); i.value = 'Del'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await waitFor("document.getElementById('d-cityList').classList.contains('open') && [...document.querySelectorAll('#d-cityList li')].some((li) => li.textContent.trim() === 'Delhi, Delhi')", 10000, "d-place dropdown");
+  await ev(`[...document.querySelectorAll('#d-cityList li')].find((li) => li.textContent.trim() === 'Delhi, Delhi').click()`);
+  log("stage1: Daily place dropdown opens for 'Del' and fills Delhi coordinates",
+    (await ev(`document.getElementById('d-place').value`)) === "Delhi, Delhi" &&
+    (await ev(`document.getElementById('d-lat').value`)) === "28.6139" &&
+    (await ev(`document.getElementById('d-lon').value`)) === "77.209");
+  log("stage1: no native places datalist remains",
+    (await ev(`document.getElementById('places-list') === null && !document.getElementById('g-place').hasAttribute('list') && !document.getElementById('d-place').hasAttribute('list')`)) === true);
+
+  // (4) D9 table consistency: sign, degree AND nakshatra-pada are
+  // navamsa-derived (sample chart: Lagna Libra 15° Swati -> D9
+  // Aquarius 19° Shatabhisha Pada 4; Mars Aries 25° Bharani -> D9
+  // Scorpio 23° Jyeshtha Pada 3), headers/caption labelled D9, and
+  // switching back to D1 restores the D1 values and headers.
+  await click('[data-view="calculator"]');
+  const rowText = (name) => ev(`(() => { const tr = [...document.querySelectorAll('#grahaRows tr')].find((r) => r.querySelector('th').textContent.startsWith(${JSON.stringify(name)})); return tr ? tr.textContent.replace(/\\s+/g, ' ') : ''; })()`);
+  await click('[data-div="D9"]');
+  const d9Head = await ev(`document.querySelector('#grahaTable thead').textContent + '|' + document.getElementById('grahaCaption').textContent`);
+  const d9Lagna = await rowText("Lagna");
+  const d9Mars = await rowText("Mars");
+  log("stage1: D9 headers + caption are labelled D9", d9Head.includes("D9"), d9Head.slice(0, 100));
+  log("stage1: D9 Lagna row is navamsa-derived (Aquarius 19° Shatabhisha Pada 4)",
+    d9Lagna.includes("Aquarius") && d9Lagna.includes("19°") && d9Lagna.includes("Shatabhisha") && d9Lagna.includes("Pada 4"), d9Lagna);
+  log("stage1: D9 Mars row is navamsa-derived (Scorpio 23° Jyeshtha Pada 3)",
+    d9Mars.includes("Scorpio") && d9Mars.includes("23°") && d9Mars.includes("Jyeshtha") && d9Mars.includes("Pada 3"), d9Mars);
+  await click('[data-div="D1"]');
+  const d1Head = await ev(`document.querySelector('#grahaTable thead').textContent + '|' + document.getElementById('grahaCaption').textContent`);
+  const d1Lagna = await rowText("Lagna");
+  const d1Mars = await rowText("Mars");
+  log("stage1: back to D1 restores D1 values + headers (Lagna Libra 15° Swati, Mars Aries 25° Bharani)",
+    !d1Head.includes("D9") && d1Lagna.includes("Libra") && d1Lagna.includes("15°") && d1Lagna.includes("Swati") &&
+    d1Mars.includes("Aries") && d1Mars.includes("25°") && d1Mars.includes("Bharani"), d1Lagna + " // " + d1Mars);
+
+  // (5) 540px: nothing clips past its panel — Rashifal Yearly
+  // button, intake time-of-birth, Matching Partner A time.
+  await send("Emulation.setDeviceMetricsOverride", { width: 540, height: 800, deviceScaleFactor: 1, mobile: true });
+  await nav(base + "/#daily");
+  await appReady();
+  const yearlyGeom = await ev(`(() => { const b = document.getElementById('rfBtnYearly').getBoundingClientRect(); const p = document.getElementById('rashifalPanel').getBoundingClientRect(); return { btn: b.right, panel: p.right, scrollW: document.documentElement.scrollWidth }; })()`);
+  log("stage1: 540px Yearly button right edge inside its panel",
+    yearlyGeom.btn <= yearlyGeom.panel + 1 && yearlyGeom.btn <= 540,
+    `btn=${Math.round(yearlyGeom.btn)} panel=${Math.round(yearlyGeom.panel)} scrollW=${yearlyGeom.scrollW}`);
+  await click('[data-view="calculator"]');
+  const tobGeom = await ev(`(() => { const b = document.getElementById('tobInput').getBoundingClientRect(); const p = document.getElementById('kundliForm').getBoundingClientRect(); return { btn: b.right, panel: p.right }; })()`);
+  log("stage1: 540px time-of-birth right edge inside the intake card",
+    tobGeom.btn <= tobGeom.panel + 1 && tobGeom.btn <= 540,
+    `tob=${Math.round(tobGeom.btn)} card=${Math.round(tobGeom.panel)}`);
+  await click('[data-view="matching"]');
+  const gTimeGeom = await ev(`(() => { const el = document.getElementById('g-time'); const b = el.getBoundingClientRect(); const p = el.closest('.panel').getBoundingClientRect(); return { btn: b.right, panel: p.right }; })()`);
+  log("stage1: 540px Partner A time right edge inside its panel",
+    gTimeGeom.btn <= gTimeGeom.panel + 1 && gTimeGeom.btn <= 540,
+    `g-time=${Math.round(gTimeGeom.btn)} panel=${Math.round(gTimeGeom.panel)}`);
+  await ev(`localStorage.removeItem('kv-profiles'); localStorage.removeItem('kv-active-profile');`);
+
   log("zero page errors across the whole run", exceptions.length === 0, exceptions.slice(0, 2).join(" | "));
 } catch (e) {
   log("E2E harness exception", false, e.message);

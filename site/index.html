@@ -1191,7 +1191,7 @@
                 <label class="field"><span class="field-label" data-i18n="dob">Date of birth</span><input type="date" id="g-date" required></label>
                 <label class="field"><span class="field-label" data-i18n="tob">Time of birth</span><input type="time" id="g-time" required></label>
               </div>
-              <label class="field"><span class="field-label" data-i18n="fPlacePick">Place (pick from list or type coordinates below)</span><input type="text" id="g-place" list="places-list" autocomplete="off" placeholder="e.g. Delhi, Delhi"></label>
+              <div class="field autocomplete-wrap"><label class="field-label" for="g-place" data-i18n="fPlacePick">Place (pick from list or type coordinates below)</label><input type="text" id="g-place" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="g-cityList" aria-autocomplete="list" placeholder="e.g. Delhi, Delhi"><ul class="ac-list" id="g-cityList" role="listbox" aria-label="Suggested cities"></ul></div>
               <details class="adv-settings">
                 <summary class="note-text" data-i18n="advSettings">Advanced settings</summary>
               <div class="form-row">
@@ -1210,7 +1210,7 @@
                 <label class="field"><span class="field-label" data-i18n="dob">Date of birth</span><input type="date" id="b-date" required></label>
                 <label class="field"><span class="field-label" data-i18n="tob">Time of birth</span><input type="time" id="b-time" required></label>
               </div>
-              <label class="field"><span class="field-label" data-i18n="fPlacePick">Place (pick from list or type coordinates below)</span><input type="text" id="b-place" list="places-list" autocomplete="off" placeholder="e.g. Hisar, Haryana"></label>
+              <div class="field autocomplete-wrap"><label class="field-label" for="b-place" data-i18n="fPlacePick">Place (pick from list or type coordinates below)</label><input type="text" id="b-place" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="b-cityList" aria-autocomplete="list" placeholder="e.g. Hisar, Haryana"><ul class="ac-list" id="b-cityList" role="listbox" aria-label="Suggested cities"></ul></div>
               <details class="adv-settings">
                 <summary class="note-text" data-i18n="advSettings">Advanced settings</summary>
               <div class="form-row">
@@ -1222,7 +1222,6 @@
             </form>
           </div>
         </div>
-        <datalist id="places-list"></datalist>
         <div class="kv-actions no-print">
           <button class="btn-primary" type="button" id="matchBtn"><span data-i18n="bMatch">Match the Kundlis</span></button>
           <span class="note-text" id="matchStatus" role="status"></span>
@@ -1282,7 +1281,7 @@
         <div class="panel">
           <form class="mini-form" id="dailyForm">
             <div class="form-row">
-              <label class="field"><span class="field-label" data-i18n="fPlace">Place</span><input type="text" id="d-place" list="places-list" autocomplete="off" value="Hisar, Haryana"></label>
+              <div class="field autocomplete-wrap"><label class="field-label" for="d-place" data-i18n="fPlace">Place</label><input type="text" id="d-place" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="d-cityList" aria-autocomplete="list" value="Hisar, Haryana"><ul class="ac-list" id="d-cityList" role="listbox" aria-label="Suggested cities"></ul></div>
               <label class="field"><span class="field-label" data-i18n="fDate">Date</span><input type="date" id="d-date"></label>
             </div>
             <details class="adv-settings" id="dailyAdvanced">

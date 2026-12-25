@@ -279,7 +279,10 @@ export function panchakaPeriod(engine, place, y, m, d) {
   // 300° crossing at/after 6 days before the date (a full Aquarius+
   // Pisces passage lasts ~4.6 days, so 6 days back always brackets it).
   const startJd = nextMoonEntry(engine, jdStart - 6, 300);
-  const endJd = nextMoonEntry(engine, jdStart - 6, 0);
+  // The end is the Aries (0°) entry AFTER that Aquarius entry — searching
+  // from jdStart-6 independently found the PREVIOUS Aries entry whenever
+  // the Moon was between Aries and Aquarius, reversing the period.
+  const endJd = startJd === null ? null : nextMoonEntry(engine, startJd, 0);
   const toLocal = (jd) => {
     if (jd === null) return null;
     const g = engine.swe.revjul(jd + tz / 1440, 1);

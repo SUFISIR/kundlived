@@ -129,6 +129,13 @@ check(`benchmark-through-jobs: ${bPass}/${ref.cases.length} pass`, bPass === ref
   const gcDirect = gocharToday(engine, 330);
   check("daily: gochar rows identical (same frozen minute)", deepEqual(job.gc.rows.map((r) => r.abs), gcDirect.rows.map((r) => r.abs)));
   check("daily: bundle carries timings + prasna chart", !!job.timings && !!job.prasnaChart && !!job.prasnaChart.lagna);
+  // Stage 1 regression: eclipse local times printed as "0-00-00"
+  // because locFmt pre-shifted the JD and omitted jdToLocalDate's tz
+  // argument (NaN shift). Every entry must be a real local datetime.
+  check("daily: eclipse local times are YYYY-MM-DD HH:MM (never 0-00-00)",
+    Array.isArray(job.eclipses) && job.eclipses.length > 0 &&
+    job.eclipses.every((e) => /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(e.local)),
+    JSON.stringify(job.eclipses));
 }
 
 // ---- 5b. Fan-out bundle shapes (the exact fields app.js renders) -----

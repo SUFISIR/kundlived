@@ -41,10 +41,8 @@ import { periodRashifal } from "./rashifal-period.js";
 export const AYANAMSA_MODES = { raman: "SE_SIDM_RAMAN", kp: "SE_SIDM_KRISHNAMURTI", truechitra: "SE_SIDM_TRUE_CITRA" };
 export const AYANAMSA_LABELS_JOB = { raman: "Raman", kp: "KP (Krishnamurti)", truechitra: "True Chitra" };
 const pad2 = (n) => String(n).padStart(2, "0");
-// Byte-identical copy of app.js's fmtHours — used only by the Daily
-// bundle's eclipse locFmt, whose hour component is undefined by
-// construction (jdToLocalDate returns no hour), so it renders "—"
-// exactly as the pre-worker page did.
+// Byte-identical copy of app.js's fmtHours — used by the Daily
+// bundle's eclipse locFmt to print the local clock time.
 function fmtHoursApp(h) {
   if (h === null || h === undefined || !Number.isFinite(h)) return "—";
   const day = Math.floor(h / 24);
@@ -289,8 +287,12 @@ export function createJobRunner(engine) {
         const jdNow = swe.julday(now.getUTCFullYear(), now.getUTCMonth() + 1, now.getUTCDate(), now.getUTCHours() + now.getUTCMinutes() / 60);
         const ecl = nextEclipses(engine, jdNow, 3);
         const locFmt = (jd) => {
-          const loc = engine.jdToLocalDate(jd + place.tzOffsetMinutes / 1440);
-          return `${loc.year}-${pad2(loc.month)}-${pad2(Math.floor(loc.day))} ${fmtHoursApp(loc.hourFloat)}`;
+          // jdToLocalDate applies the tz shift itself and returns the
+          // local clock hour as hourFloat. (The old call pre-shifted
+          // the JD and omitted the tz argument, so the shift was NaN
+          // and every eclipse printed as 0-00-00.)
+          const loc = engine.jdToLocalDate(jd, place.tzOffsetMinutes);
+          return `${String(loc.year).padStart(4, "0")}-${pad2(loc.month)}-${pad2(Math.floor(loc.day))} ${fmtHoursApp(loc.hourFloat)}`;
         };
         const eclipses = [
           ...ecl.solar.map((e) => ({ kind: "Solar", type: e.type, central: !!e.central, local: locFmt(e.jd) })),

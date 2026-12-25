@@ -777,3 +777,69 @@ details.math-source { padding-inline: var(--p-space-3, 0.75rem); }
 .skip-link:focus-visible { top: var(--p-space-3, 0.75rem); }
 .field-label small { font-size: 12px; }
 @media print { .skip-link { display: none !important; } }
+
+/* ================================================================
+   Stage 1 bug fixes — 540px overflow/clipping (measured defects).
+   At ~540px the Rashifal panel-head's segmented control (Daily /
+   Weekly / Monthly / Yearly) could not wrap, so "Yearly" clipped
+   past the panel edge; paired form rows (date/time in the intake
+   card, Partner A/B, Daily) used bare 1fr columns whose inputs'
+   intrinsic min-content pushed the time field past the panel; the
+   graha table's 32rem min-width forced sideways scrolling with no
+   affordance; and the Matching koota table's long detail text
+   squeezed its columns. Tokens only — Parchment & Kumkum identity
+   unchanged.
+   ================================================================ */
+@media (max-width: 700px) {
+  /* Panel heads wrap instead of clipping their controls; a seg
+     keeps its natural width on its own line rather than shrinking
+     its buttons into the heading. */
+  .panel-head { flex-wrap: wrap; }
+  .panel-head .seg { flex: 0 0 auto; max-width: 100%; }
+  .seg { flex-wrap: wrap; }
+
+  /* Paired fields: both columns may shrink below content size, and
+     the controls inside them may too (date/time inputs carry a
+     large intrinsic min-width in some browsers). */
+  .form-row { grid-template-columns: minmax(0, 1fr); }
+  .mini-form .form-row, .intake-card .form-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .form-row .field, .form-row .field-label { min-width: 0; }
+  .form-row input, .form-row select, .form-row textarea { min-width: 0; }
+
+  /* Graha table fits the panel instead of forcing a 32rem scroll. */
+  .graha-table { min-width: 0; font-size: 0.85rem; }
+  .graha-table th, .graha-table td { padding: 0.5rem 0.35rem; }
+
+  /* Scroll-shadow affordance on horizontally scrolling tables:
+     edge shadows that appear only while more content sits that
+     way (local-attachment cover gradients over scroll-attachment
+     shadows; cover colour is the pod surface the tables sit on). */
+  .table-scroll {
+    background:
+      linear-gradient(to right, var(--pod-bg) 30%, transparent),
+      linear-gradient(to left, var(--pod-bg) 30%, transparent) 100% 0,
+      radial-gradient(farthest-side at 0 50%, rgb(42 27 22 / 0.22), transparent),
+      radial-gradient(farthest-side at 100% 50%, rgb(42 27 22 / 0.22), transparent) 100% 0;
+    background-repeat: no-repeat;
+    background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
+    background-attachment: local, local, scroll, scroll;
+  }
+
+  /* Matching koota table: fixed column shares, tighter padding,
+     long detail text wraps instead of widening the table. */
+  #matchTable { table-layout: fixed; font-size: 0.82rem; }
+  #matchTable th, #matchTable td {
+    padding: 0.4rem 0.35rem;
+    overflow-wrap: break-word;
+  }
+  #matchTable th:nth-child(1), #matchTable td:nth-child(1) { width: 24%; }
+  #matchTable th:nth-child(2), #matchTable td:nth-child(2) { width: 30%; }
+  #matchTable th:nth-child(4), #matchTable td:nth-child(4) { width: 15%; }
+}
+@media (min-width: 34rem) and (max-width: 700px) {
+  /* Generic paired rows are two-column in this band (styles.css);
+     keep both columns shrinkable there too. */
+  .form-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}

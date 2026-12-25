@@ -177,5 +177,27 @@ for (const rd of REF.days) {
   ok("A4 sankranti entry moments (within 3 min) match PyJHora", sankOk, JSON.stringify(cal.slice(0, 3)));
 }
 
+/* ---- Stage 1 regression: Panchaka period is never reversed ----
+ * The end search used to run independently from 6 days before the
+ * date, so whenever the Moon sat between Aries and Aquarius the
+ * "end" (previous Aries entry) preceded the "start" (next Aquarius
+ * entry) and the Daily panel printed a backwards period. Sweep 90
+ * consecutive days: every period must satisfy end > start with a
+ * plausible Aquarius->Aries duration (~4.3-4.5 days). */
+{
+  const place = { lat: 29.1492, lon: 75.7217, tzOffsetMinutes: 330 };
+  let bad = 0, minDur = Infinity, maxDur = 0;
+  for (let i = 0; i < 90; i++) {
+    const d = new Date(Date.UTC(2026, 0, 1 + i));
+    const pk = panchakaPeriod(engine, place, d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+    const dur = pk.endJd - pk.startJd;
+    if (!(pk.endJd > pk.startJd)) bad++;
+    minDur = Math.min(minDur, dur); maxDur = Math.max(maxDur, dur);
+  }
+  ok("Stage 1: panchakaPeriod end > start on all 90 swept days", bad === 0, `${bad} reversed`);
+  ok("Stage 1: panchaka duration is the Aquarius->Aries passage (4-5 days)",
+    minDur > 4 && maxDur < 5, `${minDur.toFixed(2)}..${maxDur.toFixed(2)} d`);
+}
+
 console.log(`\n== Stage A verify: ${pass} passed, ${fail} failed ==`);
 process.exit(fail ? 1 : 0);
