@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-22",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:43",
+ "sunset": "18:01",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Sukarma",
+ "karana": "Taitila",
+ "moonSign": "Leo",
+ "rahuKaal": "08:07 – 09:32",
+ "abhijitMuhurta": "11:59 – 12:44"
+}

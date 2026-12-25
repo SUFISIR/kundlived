@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-13",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:56",
+ "sunset": "18:12",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Atiganda",
+ "karana": "Kaulava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "07:28 – 09:00",
+ "abhijitMuhurta": "11:40 – 12:29"
+}

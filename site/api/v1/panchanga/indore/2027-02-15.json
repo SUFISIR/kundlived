@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-15",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:02",
+ "sunset": "18:19",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Indra",
+ "karana": "Balava",
+ "moonSign": "Taurus",
+ "rahuKaal": "08:27 – 09:51",
+ "abhijitMuhurta": "12:18 – 13:03"
+}

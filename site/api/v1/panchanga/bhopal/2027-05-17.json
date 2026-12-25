@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-17",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:42",
+ "sunset": "18:51",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Siddhi",
+ "karana": "Balava",
+ "moonSign": "Virgo",
+ "rahuKaal": "07:20 – 08:59",
+ "abhijitMuhurta": "11:50 – 12:43"
+}

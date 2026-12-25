@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-14",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "07:18",
+ "sunset": "18:16",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Parigha",
+ "karana": "Taitila",
+ "moonSign": "Pisces",
+ "rahuKaal": "14:09 – 15:31",
+ "abhijitMuhurta": "12:25 – 13:09"
+}

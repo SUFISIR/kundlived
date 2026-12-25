@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-02",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:35",
+ "sunset": "18:22",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Taitila",
+ "moonSign": "Libra",
+ "rahuKaal": "09:32 – 11:00",
+ "abhijitMuhurta": "12:05 – 12:52"
+}

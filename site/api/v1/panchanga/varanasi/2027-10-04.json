@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-04",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:54",
+ "sunset": "17:38",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Priti",
+ "karana": "Bava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "07:22 – 08:50",
+ "abhijitMuhurta": "11:23 – 12:10"
+}

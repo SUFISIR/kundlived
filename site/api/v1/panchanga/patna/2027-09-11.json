@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-11",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:37",
+ "sunset": "17:54",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Vanija",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "08:41 – 10:13",
+ "abhijitMuhurta": "11:21 – 12:10"
+}

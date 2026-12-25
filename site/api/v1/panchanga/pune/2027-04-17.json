@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-17",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:20",
+ "sunset": "18:48",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Vishti",
+ "moonSign": "Leo",
+ "rahuKaal": "09:27 – 11:00",
+ "abhijitMuhurta": "12:09 – 12:59"
+}

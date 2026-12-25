@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-07",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:13",
+ "sunset": "18:09",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Variyan",
+ "karana": "Kimstughna",
+ "moonSign": "Capricorn",
+ "rahuKaal": "16:47 – 18:09",
+ "abhijitMuhurta": "12:19 – 13:02"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-17",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:08",
+ "sunset": "18:18",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Ganda",
+ "karana": "Taitila",
+ "moonSign": "Pisces",
+ "rahuKaal": "10:42 – 12:13",
+ "abhijitMuhurta": "11:49 – 12:37"
+}

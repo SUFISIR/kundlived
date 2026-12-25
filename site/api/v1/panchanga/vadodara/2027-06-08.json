@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-08",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:56",
+ "sunset": "19:16",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Dhruva",
+ "karana": "Vishti",
+ "moonSign": "Cancer",
+ "rahuKaal": "15:56 – 17:36",
+ "abhijitMuhurta": "12:09 – 13:02"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-28",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:17",
+ "sunset": "18:29",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Vanija",
+ "moonSign": "Scorpio",
+ "rahuKaal": "16:57 – 18:29",
+ "abhijitMuhurta": "11:58 – 12:47"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-13",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "07:04",
+ "sunset": "18:05",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Shukla",
+ "karana": "Gara",
+ "moonSign": "Aries",
+ "rahuKaal": "09:49 – 11:12",
+ "abhijitMuhurta": "12:13 – 12:57"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-24",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:06",
+ "sunset": "18:34",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Ganda",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:50 – 14:16",
+ "abhijitMuhurta": "12:27 – 13:13"
+}

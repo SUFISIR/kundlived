@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-10",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:52",
+ "sunset": "18:36",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Virgo",
+ "rahuKaal": "09:03 – 10:38",
+ "abhijitMuhurta": "11:48 – 12:39"
+}

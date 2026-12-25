@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-14",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:11",
+ "sunset": "18:45",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Variyan",
+ "karana": "Vanija",
+ "moonSign": "Libra",
+ "rahuKaal": "06:53 – 08:34",
+ "abhijitMuhurta": "11:31 – 12:25"
+}

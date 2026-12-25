@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-21",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:25",
+ "sunset": "18:25",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Shula",
+ "karana": "Gara",
+ "moonSign": "Leo",
+ "rahuKaal": "16:55 – 18:25",
+ "abhijitMuhurta": "12:01 – 12:49"
+}

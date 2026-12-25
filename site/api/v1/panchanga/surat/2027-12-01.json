@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-01",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:02",
+ "sunset": "17:51",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Ganda",
+ "karana": "Gara",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "12:27 – 13:48",
+ "abhijitMuhurta": "12:05 – 12:49"
+}

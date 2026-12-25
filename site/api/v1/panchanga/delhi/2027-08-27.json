@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-27",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:00",
+ "sunset": "18:44",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Vajra",
+ "karana": "Vishti",
+ "moonSign": "Gemini",
+ "rahuKaal": "10:47 – 12:22",
+ "abhijitMuhurta": "11:57 – 12:48"
+}

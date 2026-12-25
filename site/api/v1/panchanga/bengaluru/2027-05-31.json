@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-31",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:56",
+ "sunset": "18:38",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Ayushman",
+ "karana": "Vishti",
+ "moonSign": "Pisces",
+ "rahuKaal": "07:31 – 09:06",
+ "abhijitMuhurta": "11:51 – 12:42"
+}

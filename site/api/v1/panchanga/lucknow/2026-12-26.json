@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-26",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:57",
+ "sunset": "17:16",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:31 – 10:49",
+ "abhijitMuhurta": "11:46 – 12:27"
+}

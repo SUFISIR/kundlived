@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-05",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:11",
+ "sunset": "18:37",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Shukla",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "07:44 – 09:17",
+ "abhijitMuhurta": "11:59 – 12:49"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-20",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:17",
+ "sunset": "18:22",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Balava",
+ "moonSign": "Aries",
+ "rahuKaal": "07:47 – 09:18",
+ "abhijitMuhurta": "11:55 – 12:44"
+}

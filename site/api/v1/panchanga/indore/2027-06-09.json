@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-09",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:44",
+ "sunset": "19:06",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Balava",
+ "moonSign": "Cancer",
+ "rahuKaal": "12:25 – 14:06",
+ "abhijitMuhurta": "11:59 – 12:52"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-28",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:19",
+ "sunset": "18:14",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Sadhya",
+ "karana": "Bava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "11:47 – 13:24",
+ "abhijitMuhurta": "11:21 – 12:13"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-28",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:36",
+ "sunset": "18:45",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Bava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "10:32 – 12:10",
+ "abhijitMuhurta": "11:44 – 12:37"
+}

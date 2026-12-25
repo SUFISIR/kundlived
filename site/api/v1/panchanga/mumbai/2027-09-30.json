@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-30",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:32",
+ "sunset": "18:24",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Brahma",
+ "karana": "Naga",
+ "moonSign": "Virgo",
+ "rahuKaal": "13:57 – 15:26",
+ "abhijitMuhurta": "12:04 – 12:52"
+}

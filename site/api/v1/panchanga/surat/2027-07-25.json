@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-25",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:13",
+ "sunset": "19:16",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Sukarma",
+ "karana": "Vanija",
+ "moonSign": "Pisces",
+ "rahuKaal": "17:38 – 19:16",
+ "abhijitMuhurta": "12:18 – 13:11"
+}

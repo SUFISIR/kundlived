@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-28",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:38",
+ "sunset": "17:26",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Dhriti",
+ "karana": "Vishti",
+ "moonSign": "Virgo",
+ "rahuKaal": "13:23 – 14:44",
+ "abhijitMuhurta": "11:40 – 12:23"
+}

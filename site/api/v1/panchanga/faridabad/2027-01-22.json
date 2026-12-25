@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-22",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "07:16",
+ "sunset": "17:47",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 4,
+  "lord": "Jupiter"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Vishti",
+ "moonSign": "Cancer",
+ "rahuKaal": "11:13 – 12:32",
+ "abhijitMuhurta": "12:11 – 12:53"
+}

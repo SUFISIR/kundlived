@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-19",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:38",
+ "sunset": "17:04",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Balava",
+ "moonSign": "Taurus",
+ "rahuKaal": "14:13 – 15:38",
+ "abhijitMuhurta": "10:58 – 11:44"
+}

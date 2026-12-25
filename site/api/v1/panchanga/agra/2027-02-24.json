@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-24",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:51",
+ "sunset": "18:11",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Ganda",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:31 – 13:56",
+ "abhijitMuhurta": "12:08 – 12:54"
+}

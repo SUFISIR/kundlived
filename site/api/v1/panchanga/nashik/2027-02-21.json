@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-21",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:04",
+ "sunset": "18:32",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Atiganda",
+ "karana": "Balava",
+ "moonSign": "Leo",
+ "rahuKaal": "17:06 – 18:32",
+ "abhijitMuhurta": "12:25 – 13:11"
+}

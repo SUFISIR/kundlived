@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-11",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:00",
+ "sunset": "19:16",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Vajra",
+ "karana": "Vishti",
+ "moonSign": "Leo",
+ "rahuKaal": "10:58 – 12:38",
+ "abhijitMuhurta": "12:11 – 13:04"
+}

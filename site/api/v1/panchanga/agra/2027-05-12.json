@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-12",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:35",
+ "sunset": "18:53",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Ganda",
+ "karana": "Gara",
+ "moonSign": "Cancer",
+ "rahuKaal": "12:14 – 13:54",
+ "abhijitMuhurta": "11:47 – 12:41"
+}

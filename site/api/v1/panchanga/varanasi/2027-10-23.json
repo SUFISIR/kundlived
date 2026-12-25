@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-23",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:04",
+ "sunset": "17:20",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Sadhya",
+ "karana": "Kaulava",
+ "moonSign": "Cancer",
+ "rahuKaal": "08:53 – 10:17",
+ "abhijitMuhurta": "11:19 – 12:04"
+}

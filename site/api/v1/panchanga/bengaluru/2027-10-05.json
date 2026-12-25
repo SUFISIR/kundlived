@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-05",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:12",
+ "sunset": "18:03",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Ayushman",
+ "karana": "Kaulava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "15:05 – 16:34",
+ "abhijitMuhurta": "11:44 – 12:31"
+}

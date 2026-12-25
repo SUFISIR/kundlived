@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-21",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:18",
+ "sunset": "18:59",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Vajra",
+ "karana": "Balava",
+ "moonSign": "Libra",
+ "rahuKaal": "12:38 – 14:13",
+ "abhijitMuhurta": "12:13 – 13:04"
+}

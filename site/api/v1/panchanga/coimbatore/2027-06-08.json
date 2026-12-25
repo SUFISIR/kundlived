@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-08",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:02",
+ "sunset": "18:40",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Dhruva",
+ "karana": "Vishti",
+ "moonSign": "Cancer",
+ "rahuKaal": "15:30 – 17:05",
+ "abhijitMuhurta": "11:55 – 12:46"
+}

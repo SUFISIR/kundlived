@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-31",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:11",
+ "sunset": "18:39",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Ayushman",
+ "karana": "Vishti",
+ "moonSign": "Pisces",
+ "rahuKaal": "06:52 – 08:33",
+ "abhijitMuhurta": "11:28 – 12:22"
+}

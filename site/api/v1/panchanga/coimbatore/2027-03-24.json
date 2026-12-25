@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-24",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:27",
+ "sunset": "18:29",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Dhruva",
+ "karana": "Gara",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:28 – 13:58",
+ "abhijitMuhurta": "12:04 – 12:52"
+}

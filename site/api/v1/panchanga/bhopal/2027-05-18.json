@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-18",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:41",
+ "sunset": "18:51",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Taitila",
+ "moonSign": "Libra",
+ "rahuKaal": "15:34 – 17:13",
+ "abhijitMuhurta": "11:50 – 12:43"
+}

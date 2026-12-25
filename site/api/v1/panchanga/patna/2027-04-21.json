@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-21",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:25",
+ "sunset": "18:11",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Vajra",
+ "karana": "Balava",
+ "moonSign": "Libra",
+ "rahuKaal": "11:48 – 13:24",
+ "abhijitMuhurta": "11:22 – 12:13"
+}

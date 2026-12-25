@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-03",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:44",
+ "sunset": "18:43",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Atiganda",
+ "karana": "Vanija",
+ "moonSign": "Aries",
+ "rahuKaal": "13:51 – 15:28",
+ "abhijitMuhurta": "11:48 – 12:40"
+}

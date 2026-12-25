@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-07",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:12",
+ "sunset": "18:23",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Vanija",
+ "moonSign": "Scorpio",
+ "rahuKaal": "15:20 – 16:51",
+ "abhijitMuhurta": "11:53 – 12:42"
+}

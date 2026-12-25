@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-28",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:16",
+ "sunset": "18:56",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Sadhya",
+ "karana": "Bava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "12:36 – 14:11",
+ "abhijitMuhurta": "12:10 – 13:01"
+}

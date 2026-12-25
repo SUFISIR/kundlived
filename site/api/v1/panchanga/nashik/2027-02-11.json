@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-11",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "07:10",
+ "sunset": "18:28",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Sadhya",
+ "karana": "Bava",
+ "moonSign": "Pisces",
+ "rahuKaal": "14:13 – 15:38",
+ "abhijitMuhurta": "12:26 – 13:11"
+}

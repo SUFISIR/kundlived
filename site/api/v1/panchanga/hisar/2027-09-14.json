@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-14",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:14",
+ "sunset": "18:30",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Sukarma",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "15:26 – 16:58",
+ "abhijitMuhurta": "11:58 – 12:47"
+}

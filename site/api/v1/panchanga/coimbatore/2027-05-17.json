@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-17",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:03",
+ "sunset": "18:34",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Siddhi",
+ "karana": "Balava",
+ "moonSign": "Virgo",
+ "rahuKaal": "07:36 – 09:10",
+ "abhijitMuhurta": "11:53 – 12:43"
+}

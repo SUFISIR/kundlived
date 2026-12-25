@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-23",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:58",
+ "sunset": "17:58",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Balava",
+ "moonSign": "Gemini",
+ "rahuKaal": "13:28 – 14:58",
+ "abhijitMuhurta": "11:34 – 12:22"
+}

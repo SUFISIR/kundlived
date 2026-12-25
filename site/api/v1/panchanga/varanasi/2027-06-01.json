@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-01",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:11",
+ "sunset": "18:40",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Balava",
+ "moonSign": "Pisces",
+ "rahuKaal": "15:18 – 16:59",
+ "abhijitMuhurta": "11:29 – 12:22"
+}

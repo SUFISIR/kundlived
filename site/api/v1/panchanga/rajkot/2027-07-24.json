@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-24",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:19",
+ "sunset": "19:27",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Atiganda",
+ "karana": "Taitila",
+ "moonSign": "Pisces",
+ "rahuKaal": "09:36 – 11:14",
+ "abhijitMuhurta": "12:26 – 13:19"
+}

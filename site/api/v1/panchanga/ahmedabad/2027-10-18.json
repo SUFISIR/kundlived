@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-18",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:41",
+ "sunset": "18:08",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Siddhi",
+ "karana": "Vishti",
+ "moonSign": "Taurus",
+ "rahuKaal": "08:07 – 09:33",
+ "abhijitMuhurta": "12:01 – 12:47"
+}

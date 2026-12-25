@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-05",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:58",
+ "sunset": "18:31",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Leo",
+ "rahuKaal": "13:48 – 15:23",
+ "abhijitMuhurta": "11:49 – 12:40"
+}

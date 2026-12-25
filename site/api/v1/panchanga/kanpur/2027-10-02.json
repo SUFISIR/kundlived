@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-02",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:05",
+ "sunset": "17:50",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Taitila",
+ "moonSign": "Libra",
+ "rahuKaal": "09:01 – 10:29",
+ "abhijitMuhurta": "11:34 – 12:21"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-15",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:54",
+ "sunset": "19:10",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Shukla",
+ "karana": "Balava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "14:11 – 15:51",
+ "abhijitMuhurta": "12:05 – 12:58"
+}

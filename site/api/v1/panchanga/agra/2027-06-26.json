@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-26",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:29",
+ "sunset": "19:12",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Ayushman",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "08:55 – 10:37",
+ "abhijitMuhurta": "11:53 – 12:48"
+}

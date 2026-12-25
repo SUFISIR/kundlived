@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-27",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:13",
+ "sunset": "18:05",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Balava",
+ "moonSign": "Cancer",
+ "rahuKaal": "16:43 – 18:05",
+ "abhijitMuhurta": "12:17 – 13:01"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-10",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:40",
+ "sunset": "18:22",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 4,
+  "lord": "Saturn"
+ },
+ "yoga": "Shukla",
+ "karana": "Kaulava",
+ "moonSign": "Pisces",
+ "rahuKaal": "12:31 – 13:59",
+ "abhijitMuhurta": "12:08 – 12:55"
+}

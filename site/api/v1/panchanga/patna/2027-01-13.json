@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-13",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:41",
+ "sunset": "17:14",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Variyan",
+ "karana": "Balava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "11:58 – 13:17",
+ "abhijitMuhurta": "11:36 – 12:19"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-22",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:47",
+ "sunset": "18:34",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Indra",
+ "karana": "Vishti",
+ "moonSign": "Capricorn",
+ "rahuKaal": "15:22 – 16:58",
+ "abhijitMuhurta": "11:45 – 12:36"
+}

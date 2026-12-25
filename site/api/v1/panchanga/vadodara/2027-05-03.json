@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-03",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:08",
+ "sunset": "19:00",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Kaulava",
+ "moonSign": "Pisces",
+ "rahuKaal": "07:44 – 09:21",
+ "abhijitMuhurta": "12:08 – 13:00"
+}

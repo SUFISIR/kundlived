@@ -1,0 +1,1050 @@
+/* KundliVed — Phase 2 design system (redesign.css).
+   Load order: tokens.css → styles.css → kundlived-theme.css → THIS
+   file (last). It standardises the Part 6 component system on top of
+   the existing tokens: every value below is a theme variable or a
+   tokens.css primitive/component token — no new colours, no new
+   fonts, no layout restructure (hero/results layouts are Phases
+   3–4). All four themes (Auto / Paper / Light / Dark) flow through
+   the same variables, so every rule here is theme-agnostic.
+   REVERSIBILITY: removing the single <link> to this file in
+   index.html restores the v23 appearance exactly. */
+
+/* ---------- Foundations ---------- */
+::selection { background: var(--gold-soft); color: var(--text); }
+
+/* ---------- 1. Page containers ---------- */
+.wrap { max-width: var(--wrap-max); }
+
+/* ---------- 2. Header ---------- */
+.site-header {
+  box-shadow: var(--shadow-bar);
+  backdrop-filter: blur(10px) saturate(1.05);
+  -webkit-backdrop-filter: blur(10px) saturate(1.05);
+}
+.header-right { gap: var(--p-space-2); align-items: center; }
+
+/* ---------- 3. Navigation (header view tabs) ---------- */
+nav a.view-tab {
+  border-radius: var(--p-radius-m);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+/* ---------- 4. Drawer ---------- */
+.site-drawer { box-shadow: var(--shadow-pop); }
+.drawer-top { letter-spacing: 0.01em; }
+.drawer-link { transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.drawer-block { padding-top: var(--p-space-2); }
+
+/* ---------- 5. Buttons ---------- */
+button, .btn, [type="submit"] {
+  border-radius: var(--btn-radius);
+  padding: var(--btn-pad);
+  transition: background-color var(--dur) var(--ease),
+              border-color var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease);
+}
+.btn-primary {
+  background: var(--btn-bg); color: var(--btn-ink); border-color: var(--btn-border);
+}
+.btn-primary:hover {
+  background: var(--btn-bg-hover); border-color: var(--btn-bg-hover);
+  box-shadow: var(--shadow-card);
+}
+button.secondary, .btn-secondary, .btn-outline, .btn-ghost, .btn-gold-outline {
+  transition: background-color var(--dur) var(--ease),
+              border-color var(--dur) var(--ease),
+              color var(--dur) var(--ease);
+}
+button:disabled, .btn:disabled, [type="submit"]:disabled,
+button[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+.saved-pill, .coord-pill, .tools-btn {
+  transition: border-color var(--dur) var(--ease),
+              background-color var(--dur) var(--ease);
+}
+
+/* ---------- 6. Inputs & selects ---------- */
+input, select, textarea {
+  background: var(--field-bg); color: var(--field-ink);
+  border-color: var(--field-border); border-radius: var(--field-radius);
+  padding: var(--field-pad);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.field { gap: var(--p-space-1); }
+.field-label { font-weight: 600; }
+
+/* ---------- 7. Form rows ---------- */
+.form-row { gap: var(--p-space-3); }
+.form-actions { gap: var(--p-space-3); }
+
+/* ---------- 8. Cards & panels ---------- */
+.card, .panel, .folio, article {
+  border-color: var(--pod-border);
+  border-radius: var(--pod-radius);
+  box-shadow: var(--shadow-card);
+}
+.intake-card {
+  border-color: var(--pod-border);
+  border-radius: var(--pod-radius);
+  box-shadow: var(--shadow-pop);
+}
+.planet-card, .yoga-card, .sangam-card {
+  border: 1px solid var(--pod-border);
+  border-radius: var(--p-radius-m);
+  box-shadow: var(--shadow-card);
+}
+.panel-head { margin-bottom: var(--p-space-3); }
+.folio-kicker {
+  color: var(--pod-kicker); text-transform: uppercase;
+  letter-spacing: 0.08em; font-size: 0.78rem; font-weight: 700;
+}
+
+/* ---------- 9. Panels (menus & popovers share the menu tokens) --- */
+.export-menu, .tools-menu, .ac-list {
+  background: var(--menu-bg);
+  border: 1px solid var(--menu-border);
+  border-radius: var(--p-radius-m);
+  box-shadow: var(--menu-shadow);
+}
+
+/* ---------- 10. Tabs & segmented controls ---------- */
+.result-tabs { gap: var(--p-space-1); }
+.result-tabs [role="tab"] {
+  background: var(--tab-bg); color: var(--tab-ink);
+  border-color: var(--tab-border); border-radius: 999px;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.result-tabs [role="tab"].active {
+  background: var(--tab-active-bg); color: var(--tab-active-ink);
+  border-color: var(--tab-active-bg);
+}
+.seg, .system-switcher { border-color: var(--tab-border); }
+.seg button, .system-switcher button {
+  background: var(--tab-bg); color: var(--tab-ink); border-color: var(--tab-border);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.seg button[aria-pressed="true"], .system-switcher button.active {
+  background: var(--tab-active-bg); color: var(--tab-active-ink);
+  border-color: var(--tab-active-bg);
+}
+
+/* ---------- 11. Tables ---------- */
+th { background: var(--table-head-bg); }
+th, td { border-bottom-color: var(--table-row-line); }
+.table-wrap, .table-scroll, .matrix-scroll {
+  border-radius: var(--p-radius-m);
+  scrollbar-width: thin;
+}
+@media screen and (min-width: 62rem) {
+  /* Sticky table heads are deferred to Phase 6: the sticky site
+     header's height is not yet pinned to --header-h at desktop
+     widths, so a sticky <th> could slide underneath it. */
+  tbody tr { transition: background-color var(--dur) var(--ease); }
+  tbody tr:hover { background: color-mix(in srgb, var(--color-surface-2) 65%, transparent); }
+}
+
+/* ---------- 12. Accordions ---------- */
+details { border-radius: var(--p-radius-m); }
+details > summary { border-radius: var(--p-radius-m); }
+.acc-item { box-shadow: var(--shadow-card); }
+.acc-trigger { transition: background-color var(--dur) var(--ease); }
+.rc-trigger { border-radius: var(--p-radius-s); }
+
+/* ---------- 13. Badges & status indicators ---------- */
+.tag { border-radius: var(--p-radius-s); }
+.chip { transition: border-color var(--dur) var(--ease); }
+.new-badge, .acc-badge { padding: var(--badge-pad); font-size: 0.72rem; }
+.engine-status {
+  background: var(--color-surface-2); border: 1px solid var(--color-border);
+  border-radius: 999px; padding: 0.3rem 0.8rem;
+}
+.engine-dot, .warn-dot, .profile-dot { border-radius: 50%; flex: none; }
+.note, .disclaimer, .alert-flag, .info-callout, .plain-why {
+  border-radius: 0 var(--p-radius-m) var(--p-radius-m) 0;
+}
+
+/* ---------- 14. Modals ---------- */
+.modal-backdrop { backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.modal-card {
+  border-color: var(--pod-border); border-radius: var(--pod-radius);
+  box-shadow: var(--shadow-pop);
+}
+
+/* ---------- 15. Toasts ---------- */
+.toast-wrap { gap: var(--p-space-2); }
+.toast { box-shadow: var(--shadow-pop); }
+
+/* ---------- 16. Chart containers ---------- */
+.chart-frame {
+  background: var(--field-bg); border-color: var(--pod-border);
+  border-radius: var(--p-radius-m); box-shadow: var(--shadow-card);
+}
+.chart-svg { max-width: 100%; height: auto; }
+.chart-legend { gap: var(--p-space-2); }
+
+/* ---------- 17. Summary rail ---------- */
+#summaryRail {
+  background: var(--rail-bg); border: 1px solid var(--rail-border);
+  border-radius: var(--rail-radius); box-shadow: var(--shadow-card);
+  padding: var(--p-space-4);
+}
+
+/* ---------- 18. Chart receipt ---------- */
+#chartReceipt {
+  background: var(--receipt-bg); border: 1px solid var(--receipt-border);
+  border-radius: var(--p-radius-m); color: var(--receipt-ink);
+  padding: var(--p-space-4);
+}
+.colophon { border-top-color: var(--receipt-border); }
+
+/* ---------- 19. Panchanga strip ---------- */
+.p-item {
+  border: 1px solid var(--pod-border); border-radius: var(--p-radius-m);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- 20. Footer ---------- */
+footer { padding-top: var(--p-space-5); }
+.footer-inner { gap: var(--p-space-3); align-items: baseline; }
+
+/* ---------- Print: the design layer must not wash the folio ------ */
+@media print {
+  .card, .panel, .folio, article, .intake-card, .planet-card,
+  .yoga-card, .sangam-card, .acc-item, .chart-frame, .p-item,
+  #summaryRail, .modal-card, .toast {
+    box-shadow: none !important;
+  }
+  .site-header, .modal-backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+/* ==================================================================
+   Phase 3 — Homepage hero + calculator form presentation.
+   Every pre-existing hero element and hook is untouched: the
+   mandala is a static inline SVG (aria-hidden, no animation, no
+   asset, absolutely positioned so it can never shift layout), the
+   supporting line and the CTA row are new static elements whose
+   strings live in the i18n dictionaries (heroSub / heroCtaGenerate
+   / heroCtaHow; the H1 keeps its pageTitle key). The primary CTA is
+   a plain fragment anchor to #nameInput — fragment navigation
+   scrolls the intake card into view and focuses the first field;
+   the secondary CTA reuses the [data-view] hook the view tabs use,
+   so app.js's init-time binding switches to Method & Guides. On
+   small screens the supporting line and CTAs collapse away with
+   the rest of the marketing copy (the form itself is the call to
+   action there — the same treatment .eyebrow/.lead already get),
+   keeping Date/Time/Place/Generate above the fold. Tokens only;
+   all four themes flow through the same variables.
+   ================================================================== */
+.hero-mandala {
+  position: absolute;
+  top: -2.5rem;
+  right: -2.5rem;
+  width: min(24rem, 72vw);
+  height: auto;
+  z-index: -1;
+  opacity: 0.45;
+  pointer-events: none;
+}
+.hero-mandala .hm-ring { fill: none; stroke: var(--gold); stroke-width: 1; }
+.hero-mandala .hm-ticks {
+  fill: none; stroke: var(--color-muted); stroke-width: 9;
+  stroke-dasharray: 2.2 43.875; opacity: 0.55;
+}
+.hero-mandala .hm-ring-accent { stroke: var(--accent); }
+.hero-mandala .hm-core { fill: var(--accent); }
+
+.hero-sub {
+  font-size: var(--fs-lead);
+  color: var(--text);
+  max-width: 52ch;
+  margin: 0 0 var(--s3);
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin: 0 0 var(--s6);
+}
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+.hero-cta:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* The intake card is the page's visual centre: a gold hairline caps
+   it, and fragment landings (the hero CTA) stop clear of the sticky
+   header instead of sliding underneath it. */
+.hero .intake-card { border-top: 2px solid var(--gold); }
+#kundliForm { scroll-margin-top: calc(var(--header-h) + var(--s3)); }
+#nameInput { scroll-margin-top: calc(var(--header-h) + var(--s7)); }
+
+@media (max-width: 62rem) {
+  .hero-sub, .hero-ctas { display: none; }
+  .hero-mandala {
+    width: min(15rem, 60vw);
+    top: -1.5rem;
+    right: -1.5rem;
+    opacity: 0.35;
+  }
+}
+
+@media print {
+  .hero-ctas, .hero-mandala { display: none; }
+}
+
+/* ==================================================================
+   Phase 4 — Results workspace presentation.
+   Presentation only: no DOM, ID, class or render-target changes, no
+   new strings. Three layout facts shape this section:
+   (1) styles.css carries TWO ≥1240px blocks for #result — the
+       Phase L grid (content column + 292px rail column) and a later
+       redesign-round block that retired it (display:block, rail
+       static) at equal specificity by source order. This section,
+       loading last, restores the Phase L geometry with the rail
+       sticky under the 58px header (master brief Part 4.4A), its
+       offset and travel bound to the --header-h token, plus a
+       max-height guard so a short viewport scrolls the rail
+       internally instead of clipping it. One Phase L defect is
+       corrected in passing: the rail's span started at row 3,
+       exactly where the full-width folio head lands when the
+       profile card is visible, which pushed the folio head (and,
+       by the auto-flow cursor, everything after it) below the
+       rail's whole span. The span now starts at row 4 — below the
+       folio head whether or not the profile card is shown.
+   (2) The tab bar can only travel where #result is in block flow
+       (< 1240px); inside the ≥1240px grid it is confined to its own
+       row, so there the sticky rail carries the at-a-glance role.
+       Its sticky top is the header height itself: Chrome positions
+       the stuck border box at the `top` value (the bar's own top
+       margin only sets its at-rest gap), so the pills land flush
+       at 58px under the header (z 40 > bar z 30).
+   (3) The brief's 7-tab bar is NOT built: the baseline proved 4
+       tabs exist (overview/dasha/yogas/audit) and splitting them
+       would change the setResultTab rendering contract. The 4 real
+       tabs are restyled in place.
+   ================================================================== */
+
+/* ---------- 4.1 Summary rail: sticky beside the results ---------- */
+@media (min-width: 1240px) {
+  #result.on {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 292px;
+    column-gap: 1.25rem;
+    align-items: start;
+  }
+  #result.on > #summaryRail {
+    grid-row: 4 / span 60;
+    position: sticky;
+    top: calc(var(--header-h) + var(--p-space-3));
+    max-height: calc(100dvh - var(--header-h) - var(--p-space-5));
+    overflow-y: auto;
+    scrollbar-width: thin;
+    margin: 0;
+  }
+  #result.on .rail-rows { grid-template-columns: 1fr; }
+}
+#summaryRail .rail-rows dd { font-variant-numeric: tabular-nums; }
+
+/* Mobile: the rail rows are a swipe strip (styles.css ≤700px turns
+   .rail-rows into a flex scroller and app.js moves the rail below
+   the chart there) — add snap so a swipe settles on a whole fact. */
+@media (max-width: 700px) {
+  #summaryRail .rail-rows { scroll-snap-type: x proximity; }
+  #summaryRail .rail-rows > div { scroll-snap-align: start; }
+}
+
+/* ---------- 4.2 Result tab bar: compact, sticky, accessible ------ */
+/* The bar keeps its exact at-rest height (pills + a 1px hairline):
+   the 390px e2e geometry check gives the plain-language reading
+   ~1.2 viewports of headroom below the result opening, and an
+   earlier draft of this section spent ~21px of it on band padding
+   and taller pills — measured as a new failure against pristine
+   HEAD, so the height came back out. The sticky band needs no
+   padding of its own; the pills carry theirs. */
+.result-tabs {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+.result-tabs [role="tab"]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+/* Deep-link landings inside the results clear the header + tab bar. */
+#result .section-block { scroll-margin-top: calc(var(--header-h) + var(--p-space-6) + 2.75rem); }
+
+/* ---------- 4.3 Workspace: section separation inside the panels -- */
+.data-panel .dasha-block {
+  border-top: 1px solid var(--pod-border);
+  padding-top: var(--p-space-4);
+}
+
+/* ---------- 4.4 Section headers --------------------------------- */
+#result .section-block > h2 {
+  border-bottom: 1px solid var(--pod-border);
+  padding-bottom: var(--p-space-2);
+  margin-bottom: var(--p-space-4);
+}
+
+/* ---------- 4.5 Accordions: one disclosure affordance ------------ */
+#result details > summary::after {
+  content: "▾";
+  display: inline-block;
+  margin-left: var(--p-space-2);
+  color: var(--pod-kicker);
+  transition: transform var(--dur) var(--ease);
+}
+#result details[open] > summary::after { transform: rotate(180deg); }
+#result details.md-block > summary::after { float: right; margin-left: 0; }
+#result details.math-source {
+  border-top-color: var(--color-border);
+}
+@media (prefers-reduced-motion: reduce) {
+  #result details > summary::after { transition: none; }
+}
+
+/* ---------- 4.6 Current-period highlight, one treatment ---------- */
+#result tr.current > td {
+  background: color-mix(in srgb, var(--marigold) 10%, transparent);
+}
+#result details.md-block.md-current > summary {
+  background: color-mix(in srgb, var(--marigold) 8%, transparent);
+}
+
+/* ---------- 4.7 Tables: container-scoped sticky heads ------------ */
+#result .table-scroll { -webkit-overflow-scrolling: touch; }
+#result .table-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* ---------- Print: neutralise every Phase 4 screen behaviour ----- */
+@media print {
+  .result-tabs {
+    position: static;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  #result.on > #summaryRail {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  #result .table-scroll thead th { position: static; }
+  #result details > summary::after { content: none; }
+}
+
+/* ==================================================================
+   Phase 5 — The remaining app views: Daily & Muhurta, Compatibility,
+   Astrocartography, Method & Guides, the Saved Profiles modal and
+   the Export menu. Presentation only, same discipline as Phases
+   2–4: no DOM, ID, class or render-target changes, no new strings,
+   tokens only, all four themes through the same variables.
+   View-specific notes:
+   (1) Stacked blocks in #daily sat at a measured 0px gap (only the
+       section intro carried a margin), while #result pods breathe
+       at --pod-gap. §5.1 gives the three panel views the same
+       rhythm; margins collapse against the intro's existing
+       margin-bottom, so the first gap is unchanged.
+   (2) The Daily "now" cards (#dailyHoraNow / #dailyChogNow /
+       #dailyRahuCard and the .nowbar live remaining-time bars
+       inside them) are DELIBERATELY untouched by this section —
+       no rule below selects them or their ancestors' inner
+       geometry, so the bars keep their exact size, fill and
+       visibility (proven by the isolated now-card check run
+       before and after this phase).
+   (3) The ACG map is an inline-styled SVG rendered by app.js;
+       §5.5 frames its container only — engine, data and the SVG's
+       own inline geometry are untouched.
+   (4) Method's accordion bodies keep the theme's flattened inner
+       panels (.acc-body-inner > .panel stays borderless): every
+       rule here is scoped to the toolbar, pills, cards and items,
+       never to .acc-body-inner.
+   ================================================================== */
+
+/* ---------- 5.1 View rhythm: one pod gap between stacked blocks -- */
+#daily > * + *, #matching > * + *, #astro > * + * { margin-top: var(--pod-gap); }
+
+/* ---------- 5.2 Panel heads: the Phase 4 hairline, in the views --- */
+#daily .panel-head, #matching .panel-head, #astro .panel-head {
+  border-bottom: 1px solid var(--pod-border);
+  padding-bottom: var(--p-space-2);
+}
+
+/* ---------- 5.3 Daily: rashifal + festival surfaces on pod tokens  */
+.rashifal-grid .rf-card {
+  background: var(--pod-bg); border-color: var(--pod-border);
+  border-radius: var(--p-radius-m); box-shadow: var(--shadow-card);
+}
+.fest-cell { border-radius: var(--p-radius-s); }
+.fest-entry { border-top-color: var(--pod-border); }
+
+/* ---------- 5.4 Disclosures in the views: the Phase 4 chevron ---- */
+#daily details.explain > summary::after,
+#daily details.math-source > summary::after,
+#matching details.explain > summary::after,
+#matching details.math-source > summary::after {
+  content: "▾";
+  display: inline-block;
+  margin-left: var(--p-space-2);
+  color: var(--pod-kicker);
+  transition: transform var(--dur) var(--ease);
+}
+#daily details.explain[open] > summary::after,
+#daily details.math-source[open] > summary::after,
+#matching details.explain[open] > summary::after,
+#matching details.math-source[open] > summary::after { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  #daily details.explain > summary::after,
+  #daily details.math-source > summary::after,
+  #matching details.explain > summary::after,
+  #matching details.math-source > summary::after { transition: none; }
+}
+
+/* ---------- 5.5 Compatibility: score prominence + flag callouts -- */
+#matchScore {
+  font-size: clamp(2.6rem, 6vw, 3.5rem);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+#matchFlags > p {
+  background: var(--color-surface-2);
+  border: 1px solid var(--pod-border);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--p-radius-s);
+  padding: var(--p-space-2) var(--p-space-3);
+  margin: 0 0 var(--p-space-2);
+}
+
+/* ---------- 5.6 Astrocartography: map frame, filter chips, info -- */
+#acgMap {
+  border: 1px solid var(--pod-border);
+  border-radius: var(--p-radius-m);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+#acgMap svg { display: block; }
+#acgFilters label.field {
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  background: var(--color-surface-2);
+  cursor: pointer;
+}
+#acgInfo {
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--p-radius-m);
+  padding: var(--p-space-2) var(--p-space-3);
+}
+
+/* ---------- 5.7 Method & Guides: toolbar pills + promise cards --- */
+.acc-pills button {
+  background: var(--tab-bg); color: var(--tab-ink); border-color: var(--tab-border);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.acc-pills button[aria-pressed="true"] {
+  background: var(--tab-active-bg); color: var(--tab-active-ink);
+  border-color: var(--tab-active-bg);
+}
+.acc-trigger:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.promise-grid li {
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.promise-grid li:hover { border-color: var(--gold); }
+
+/* ---------- 5.8 Profiles modal + drawer Export menu -------------- */
+.modal-head {
+  border-bottom: 1px solid var(--pod-border);
+  padding-bottom: var(--p-space-3);
+  margin-bottom: var(--p-space-3);
+}
+#profilesModal .kv-actions { gap: var(--p-space-2); }
+.site-drawer .export-menu { gap: var(--p-space-2); }
+
+/* ---------- Print: neutralise every Phase 5 screen behaviour ----- */
+@media print {
+  #matchFlags > p {
+    background: none; border: none; border-left: none;
+    padding: 0; margin: 0 0 var(--p-space-2);
+  }
+  #acgMap { box-shadow: none; border: none; }
+  #acgInfo { background: none; border: none; padding: 0; }
+  .promise-grid li, .rashifal-grid .rf-card { box-shadow: none; }
+  #daily details.explain > summary::after,
+  #daily details.math-source > summary::after,
+  #matching details.explain > summary::after,
+  #matching details.math-source > summary::after { content: none; }
+}
+
+/* ================================================================
+   PHASE 6 — mobile + accessibility (v28-responsive)
+   Viewport hardening, 44px touch targets, focus consolidation,
+   reduced-motion guard, sticky-head parity for Daily. Every change
+   below answers a measurement from the Phase 6 probe matrix
+   (9 widths × 5 views); before-values are recorded in each comment.
+   Tokens only; no new colours, no new strings, no layout changes
+   beyond the measured fixes.
+   ================================================================ */
+
+/* 6.1 Viewport hardening — the matrix's one true overflow: in the
+   Daily view at 320px the advanced mini-form row (a fixed two-column
+   grid, styles.css .mini-form.form-row) could not shrink below the
+   select's intrinsic min-content, so the "Month naming" field label
+   ended at right=329 on a 320px viewport (page scrollWidth 329).
+   Letting the grid items shrink lets the label wrap inside its own
+   column; the select keeps its full width and native rendering.
+   Applies to every .mini-form (Daily, Bala, Compare share it). */
+@media (max-width: 430px) {
+  .mini-form .field, .mini-form .field-label,
+  .mini-form input, .mini-form select, .mini-form textarea { min-width: 0; }
+}
+
+/* 6.2 Touch targets — measured short at 390px before this phase:
+   header pills 40px tall, drawer/modal close buttons 40×40, intake
+   + matching form controls 40–42px, result tabs 36px, segmented
+   controls 36px, folio action buttons 36px, export items 42px,
+   profile save 42px, Method filter pills 36px, drawer tool links
+   34px, single-line details summaries 23px. All are raised to the
+   44px minimum with min-height/min-width only — no padding, font or
+   layout changes. Header pills and result tabs are sized at every
+   width: the 58px header bar already fits a 44px control (the
+   drawer button is 44×44), and a uniform 44px tab also pins the
+   result-tab bar's height, which Phases 2/4 found un-tokenised.
+   The :not() forms are deliberate: they raise specificity above the
+   theme's .intake-card input/select min-height (40px) rules, which
+   a plain `form select` selector loses to. */
+.site-header .lang-toggle, .site-header .saved-pill { min-height: 44px; min-width: 44px; }
+.drawer-close, .modal-close { min-width: 44px; min-height: 44px; }
+.result-tabs [role="tab"] { min-height: 44px; }
+@media (max-width: 700px) {
+  form input:not([type="checkbox"]):not([type="radio"]),
+  form select:not([multiple]), form textarea { min-height: 44px; }
+  .seg button, .system-switcher button { min-height: 44px; }
+  .folio-actions .btn-outline, .folio-actions .btn-gold-outline { min-height: 44px; }
+  .export-menu button { min-height: 44px; }
+  .modal-card button { min-height: 44px; }
+  .acc-pills button { min-height: 44px; }
+  .site-drawer .tools-group a { display: flex; align-items: center; min-height: 44px; }
+  #result details > summary, #daily details > summary,
+  #matching details > summary { min-height: 44px; }
+}
+
+/* 6.3 Focus visibility — the theme already ships a global
+   :focus-visible outline (3px var(--focus)); this restates the same
+   treatment in the design-system layer so it is the single place
+   that owns it and it wins over component-level rules by cascade
+   order. Values are identical to the theme's — no visual change. */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* 6.4 Reduced motion — the theme's global kill switch
+   (@media (prefers-reduced-motion: reduce) in kundlived-theme.css)
+   already zeroes every transition/animation, redesign layers
+   included (probe-verified: 0s computed durations under emulation).
+   This scoped restatement is defence-in-depth for the components
+   the redesign layer styles, in case the theme rule is ever edited. */
+@media (prefers-reduced-motion: reduce) {
+  .pod, .panel, .btn-primary, .btn-gold, .btn-outline, .btn-ghost,
+  .result-tabs [role="tab"], .seg button, .acc-trigger, .acc-panel,
+  .site-drawer, .drawer-backdrop, .modal-card, .modal-backdrop,
+  .folio-head, .folio-stat, .p-item, .match-score-num {
+    transition: none !important; animation: none !important;
+  }
+}
+
+/* 6.5 Sticky table heads — parity: Phase 4 scoped the
+   container-sticky rule to #result; Daily's eight tables sit in the
+   same .table-scroll wrappers but their heads stayed static. Same
+   rule, same container scope. Page-scroll sticky was evaluated and
+   NOT enabled — see the Phase 6 report: every long table already
+   lives inside a .table-scroll wrapper (where the wrapper, not the
+   page, is the scroll context, so a page offset cannot apply), and
+   the only unwrapped tables are the dasha accordion tables, whose
+   heads would detach from the period <summary> that gives them
+   context and whose offset breaks at ≥1240px, where the results
+   grid's tab bar does not travel with the page. */
+#daily .table-scroll thead th { position: sticky; top: 0; }
+
+/* 6.6 Print — the all-width min-heights above must not leak into
+   print (header, drawer and modal are display:none there anyway;
+   this keeps the folio print flow byte-identical in geometry). */
+@media print {
+  .site-header .lang-toggle, .site-header .saved-pill,
+  .drawer-close, .modal-close,
+  .result-tabs [role="tab"] { min-height: 0; }
+}
+
+/* ================================================================
+   PHASE 7 — final: focus-indicator contrast (paper + light)
+   Phase 6 measured the paper/light focus colour #C8921B at
+   2.57:1 on the paper background #FAF6EC — below the 3:1
+   non-text guideline (WCAG 1.4.11) for a keyboard focus
+   indicator. The fix is a theme-scoped token assignment, not a
+   new colour: --p-marigold-600 (#7D550A, ≈5.9:1 on paper) is
+   already the design system's "gold that must stay legible on
+   paper" (it carries .pod-kicker's small text), and it keeps the
+   ring in the same marigold hue family as the old #C8921B —
+   darkened one step. --accent was the other candidate (≈6.94:1)
+   but it is kumkum red, the link / primary-action colour; a red
+   ring would read as a link or an error, not as focus. Dark
+   themes are untouched: their #F5B942 measures 11.15:1. The
+   assignment is screen-scoped so print keeps the theme's own
+   print focus value (#8A5F0E) exactly as before. Specificity is
+   deliberate: the plain :root rule recolours the base (auto in a
+   light OS) while the theme's dark-OS :root:not([data-theme])
+   block still wins for auto-dark, and the two attribute rules
+   match the theme's paper/light blocks at equal specificity,
+   later in cascade order. */
+@media screen {
+  :root,
+  :root[data-theme="paper"],
+  :root[data-theme="light"] { --focus: var(--p-marigold-600); }
+}
+
+/* ================================================================
+   DESIGN STAGES S1–S4 — 2026-12-10 (owner-approved)
+   From the read-only design audit (Impeccable + ui-ux-pro-max):
+   measured defects only, presentation-only, tokens only — no new
+   colours, no identity change. S5 (generated-page type scale) was
+   NOT approved; generated pages are untouched.
+   ================================================================ */
+
+/* S1 — Touch-target stragglers. Audit measured at 390px: footer
+   links 19px tall (several added in the SEO rounds, never in the
+   Phase 6 set), trust-strip links ~21px, Daily #monthBtn 42px,
+   and the "Explain this" note links under 44px. Inline links get
+   an inline-flex 44px box so the tap target, not just the glyph
+   line, meets the project standard. Checkbox rows (F8): the
+   input box is 20px but the label is the effective target — the
+   unsure-time label measured 308×26px, i.e. under 44px tall, so
+   the row itself is raised; the cloud-check label was already
+   231px tall and is unaffected in practice. */
+.site-footer a, .trust-strip a {
+  display: inline-flex; align-items: center;
+  min-height: 44px; padding-inline: 0.15em; vertical-align: middle;
+}
+#monthBtn, #calRahuBtn { min-height: 44px; }
+#daily .note-text a {
+  display: inline-flex; align-items: center; min-height: 44px;
+}
+.check-row { min-height: 44px; }
+/* The intake form's fold budget is pinned by e2e (Generate above
+   the fold at 360px): the taller row would push it 18px down, so
+   inside the intake card the extra height is absorbed into the
+   12px grid gaps via negative block margins — tap area stays
+   44px, layout height is byte-identical to before. */
+#kundliForm .check-row { margin-block: -9px; }
+
+/* S2 — Gold-text + focus unification. .promise-grid .num rendered
+   --gold (#C68B17) at 12.48px bold ≈2.6–3.0:1 on paper/white —
+   the same defect class Phase 7 fixed for --focus/--kicker. It
+   now takes --pod-kicker (marigold-600 #7D550A on paper, the
+   dark-theme marigold-400 in dark — the token already switches).
+   The hero CTAs carried their own 2px --gold focus ring at
+   offset 3px; they now take the system ring every other stop
+   has (3px var(--focus), offset 2px). The primary CTA's resting
+   glow shadow is identity and stays. */
+.promise-grid .num { color: var(--pod-kicker); }
+.hero-cta:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* S3 — Accordion inset: details.math-source content sat flush to
+   the panel border (only border-top + padding-top existed). */
+details.math-source { padding-inline: var(--p-space-3, 0.75rem); }
+
+/* S4 — Skip link (visually hidden until focused, standard
+   pattern) + small-text floor: the field-label <small> computed
+   to 11.67px; 12px is the floor. Colours are existing tokens. */
+.skip-link {
+  position: absolute; left: var(--p-space-3, 0.75rem); top: -100px;
+  z-index: 200; padding: 0.65rem 1rem; border-radius: var(--btn-radius, 10px);
+  background: var(--btn-bg); color: var(--btn-ink);
+  font-weight: 600; text-decoration: none;
+}
+.skip-link:focus-visible { top: var(--p-space-3, 0.75rem); }
+.field-label small { font-size: 12px; }
+@media print { .skip-link { display: none !important; } }
+
+/* ================================================================
+   Stage 1 bug fixes — 540px overflow/clipping (measured defects).
+   At ~540px the Rashifal panel-head's segmented control (Daily /
+   Weekly / Monthly / Yearly) could not wrap, so "Yearly" clipped
+   past the panel edge; paired form rows (date/time in the intake
+   card, Partner A/B, Daily) used bare 1fr columns whose inputs'
+   intrinsic min-content pushed the time field past the panel; the
+   graha table's 32rem min-width forced sideways scrolling with no
+   affordance; and the Matching koota table's long detail text
+   squeezed its columns. Tokens only — Parchment & Kumkum identity
+   unchanged.
+   ================================================================ */
+@media (max-width: 700px) {
+  /* Panel heads wrap instead of clipping their controls; a seg
+     keeps its natural width on its own line rather than shrinking
+     its buttons into the heading. */
+  .panel-head { flex-wrap: wrap; }
+  .panel-head .seg { flex: 0 0 auto; max-width: 100%; }
+  .seg { flex-wrap: wrap; }
+
+  /* Paired fields: both columns may shrink below content size, and
+     the controls inside them may too (date/time inputs carry a
+     large intrinsic min-width in some browsers). */
+  .form-row { grid-template-columns: minmax(0, 1fr); }
+  .mini-form .form-row, .intake-card .form-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .form-row .field, .form-row .field-label { min-width: 0; }
+  .form-row input, .form-row select, .form-row textarea { min-width: 0; }
+
+  /* Graha table fits the panel instead of forcing a 32rem scroll. */
+  .graha-table { min-width: 0; font-size: 0.85rem; }
+  .graha-table th, .graha-table td { padding: 0.5rem 0.35rem; }
+
+  /* Scroll-shadow affordance on horizontally scrolling tables:
+     edge shadows that appear only while more content sits that
+     way (local-attachment cover gradients over scroll-attachment
+     shadows; cover colour is the pod surface the tables sit on). */
+  .table-scroll {
+    background:
+      linear-gradient(to right, var(--pod-bg) 30%, transparent),
+      linear-gradient(to left, var(--pod-bg) 30%, transparent) 100% 0,
+      radial-gradient(farthest-side at 0 50%, rgb(42 27 22 / 0.22), transparent),
+      radial-gradient(farthest-side at 100% 50%, rgb(42 27 22 / 0.22), transparent) 100% 0;
+    background-repeat: no-repeat;
+    background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
+    background-attachment: local, local, scroll, scroll;
+  }
+
+  /* Matching koota table: fixed column shares, tighter padding,
+     long detail text wraps instead of widening the table. */
+  #matchTable { table-layout: fixed; font-size: 0.82rem; }
+  #matchTable th, #matchTable td {
+    padding: 0.4rem 0.35rem;
+    overflow-wrap: break-word;
+  }
+  #matchTable th:nth-child(1), #matchTable td:nth-child(1) { width: 24%; }
+  #matchTable th:nth-child(2), #matchTable td:nth-child(2) { width: 30%; }
+  #matchTable th:nth-child(4), #matchTable td:nth-child(4) { width: 15%; }
+}
+@media (min-width: 34rem) and (max-width: 700px) {
+  /* Generic paired rows are two-column in this band (styles.css);
+     keep both columns shrinkable there too. */
+  .form-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* ================================================================
+   Stage 6 — design polish (docs/DESIGN-POLISH.md).
+   Micro-interactions only: Parchment & Kumkum identity, layout and
+   type are untouched. Everything here is compositor-friendly
+   (transform / opacity / background / box-shadow), token-driven,
+   and killed wholesale by the reduced-motion guard at the end
+   (on top of the theme's own global kill switch). Hover lifts are
+   gated to fine pointers so touch never gets hover-only states;
+   every hover affordance also has a :focus-visible / :active twin.
+   ================================================================ */
+
+/* 6a. Anchors land clear of the sticky header; smooth scrolling is
+   already on (styles.css/theme) and already disabled under
+   reduced-motion there. */
+html { scroll-padding-top: calc(var(--header-h) + var(--p-space-3)); }
+
+/* 6b. Buttons & pressables: transform joins the transition list (the
+   primary CTA's hover lift used to jump because redesign §5 replaced
+   the transition without it), and every pressable answers a press
+   with a small scale — no ripple, no JS. Disabled stays still. */
+button, .btn, [type="submit"], .hero-cta, .saved-pill, .coord-pill,
+.tools-btn, nav a.view-tab, .result-tabs [role="tab"], .seg button,
+.system-switcher button, .acc-pills button, .drawer-link {
+  transition: background-color var(--dur) var(--ease),
+              border-color var(--dur) var(--ease),
+              color var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease),
+              transform var(--dur-fast) var(--ease-out);
+}
+button:not(:disabled):active, .btn:active, [type="submit"]:not(:disabled):active,
+.hero-cta:active, .saved-pill:active, .tools-btn:active,
+nav a.view-tab:active, .result-tabs [role="tab"]:active,
+.seg button:active, .acc-pills button:active, .drawer-link:active {
+  transform: scale(var(--press-scale));
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover, .hero-cta.btn-primary:hover { transform: translateY(-1px); }
+  .btn-primary:active, .hero-cta:active { transform: translateY(0) scale(var(--press-scale)); }
+}
+
+/* 6c. Cards: a 2px lift + deeper shadow on fine-pointer hover, a
+   settle on press. Transition is declared once here so the lift
+   eases both ways; layout never moves (transform only). */
+.planet-card, .yoga-card, .sangam-card, .rashifal-grid .rf-card,
+.promise-grid li, .p-item, .fest-cell {
+  transition: transform var(--dur-med) var(--ease-out),
+              box-shadow var(--dur-med) var(--ease-out),
+              border-color var(--dur) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .planet-card:hover, .yoga-card:hover, .sangam-card:hover,
+  .rashifal-grid .rf-card:hover, .promise-grid li:hover, .p-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--gold);
+    box-shadow: var(--shadow-pop);
+  }
+}
+.planet-card:active, .yoga-card:active, .sangam-card:active,
+.rashifal-grid .rf-card:active, .p-item:active { transform: translateY(0) scale(0.995); }
+
+/* 6d. View / sub-tab / result reveal: fade + 8px rise, staggered
+   for the result's opening blocks and planet cards. Classes are
+   added by app.js (kvEnter/kvReveal) and removed on animationend
+   or a timeout, and the keyframes end at opacity 1 / no transform,
+   so no element can be left invisible if an animation is cut short.
+   `both` only fills backwards during the stagger delay. */
+@keyframes kv-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.kv-view-enter { animation: kv-rise var(--dur-med) var(--ease-out) both; }
+.kv-tab-enter { animation: kv-rise var(--dur) var(--ease-out) both; }
+#result.kv-reveal .folio-head,
+#result.kv-reveal .panchang-strip,
+#result.kv-reveal .workspace-grid > *,
+#matchResultPanel.kv-reveal, #daily.kv-reveal .grid-2 > .panel {
+  animation: kv-rise var(--dur-slow) var(--ease-out) both;
+}
+#result.kv-reveal .panchang-strip { animation-delay: 40ms; }
+#result.kv-reveal .workspace-grid > *:nth-child(2) { animation-delay: 80ms; }
+#result.kv-reveal .workspace-grid > *:nth-child(3) { animation-delay: 120ms; }
+#result.kv-reveal #planetCards .planet-card {
+  animation: kv-rise var(--dur-slow) var(--ease-out) both;
+}
+#result.kv-reveal #planetCards .planet-card:nth-child(2) { animation-delay: 30ms; }
+#result.kv-reveal #planetCards .planet-card:nth-child(3) { animation-delay: 60ms; }
+#result.kv-reveal #planetCards .planet-card:nth-child(4) { animation-delay: 90ms; }
+#result.kv-reveal #planetCards .planet-card:nth-child(5) { animation-delay: 120ms; }
+#result.kv-reveal #planetCards .planet-card:nth-child(n+6) { animation-delay: 150ms; }
+
+/* 6e. Loading skeletons: shimmering placeholder bars in the shape of
+   the coming result (folio head / chart square / table rows), shown
+   by app.js while the worker computes instead of a blank wait.
+   aria-hidden in markup; the role=status line carries the words.
+   Colours are the surface tokens, so all four themes shimmer in
+   their own palette. */
+.kv-skeleton {
+  display: grid; gap: var(--p-space-3);
+  padding: var(--p-space-4); margin-top: var(--p-space-3);
+  border: 1px solid var(--pod-border); border-radius: var(--pod-radius);
+  background: var(--pod-bg); box-shadow: var(--shadow-card);
+}
+.kv-skeleton[hidden] { display: none !important; }
+.kv-skel-bar, .kv-skel-chart {
+  border-radius: var(--p-radius-s);
+  background: linear-gradient(100deg,
+    var(--color-surface-2) 40%,
+    color-mix(in srgb, var(--color-surface-2) 45%, var(--gold-soft)) 50%,
+    var(--color-surface-2) 60%);
+  background-size: 200% 100%;
+  animation: kv-shimmer 1.3s linear infinite;
+}
+.kv-skel-bar { height: 0.9rem; }
+.kv-skel-bar.w40 { width: 40%; } .kv-skel-bar.w60 { width: 60%; }
+.kv-skel-bar.w80 { width: 80%; }
+.kv-skel-chart { height: 9rem; border-radius: var(--p-radius-m); }
+@keyframes kv-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -80% 0; }
+}
+
+/* 6f. Segmented control sliding thumb: app.js inserts one
+   .kv-seg-thumb per .seg and positions it over the pressed button
+   (transform + size, transitioned here); the pressed button's own
+   background goes transparent only once the thumb is live
+   (.kv-seg-ready), so no-JS / first paint keeps today's look.
+   The thumb is absolutely positioned — it cannot affect the 540px
+   geometry — and pointer-events:none, so taps land on buttons. */
+.seg { position: relative; }
+.kv-seg-thumb {
+  position: absolute; top: 0; left: 0; width: 0; height: 0;
+  border-radius: 999px; background: var(--tab-active-bg);
+  pointer-events: none; z-index: 0;
+  transition: transform var(--dur-med) var(--ease-out),
+              width var(--dur-med) var(--ease-out),
+              height var(--dur-med) var(--ease-out);
+}
+.seg.kv-seg-ready button { position: relative; z-index: 1; }
+.seg.kv-seg-ready button[aria-pressed="true"] { background: transparent; }
+
+/* 6g. Native <details> accordions: a content fade on open for the
+   small advanced-settings disclosures (the large math-source /
+   explain bodies are repainted by Daily renders, so they do not
+   animate — chevron rotation only).
+   Method/reading-card accordions
+   already animate via grid-template-rows (theme .acc-body/.rc-body)
+   and are untouched. Print forces the open height (below). */
+details.adv-settings[open] > :not(summary) { animation: kv-rise var(--dur-med) var(--ease-out) both; }
+/* NOTE: no ::details-content height transition — with large
+   math-source <details> open, every Daily repaint would re-animate
+   their height. The content fade above is the feasible
+   native-details animation; Method/reading accordions keep their
+   grid-template-rows height animation. */
+details > summary { transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  details > summary:hover { color: var(--color-accent); }
+}
+
+/* 6h. Focus ring: restated once more with the Stage 6 selectors so
+   summaries and seg buttons (not just links/buttons) carry the same
+   3px var(--focus) ring; :focus:not(:focus-visible) stays clean. */
+summary:focus-visible, .seg button:focus-visible,
+.result-tabs [role="tab"]:focus-visible, nav a.view-tab:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 2px;
+}
+
+/* 6i. Reduced motion: every Stage 6 motion off, skeletons become
+   static placeholder bars (still informative, no shimmer), reveal
+   classes are inert, smooth scrolling already handled by the
+   theme/styles guards and by app.js's kvScrollBehavior(). */
+@media (prefers-reduced-motion: reduce) {
+  .kv-view-enter, .kv-tab-enter,
+  #result.kv-reveal .folio-head, #result.kv-reveal .panchang-strip,
+  #result.kv-reveal .workspace-grid > *,
+  #result.kv-reveal #planetCards .planet-card,
+  #matchResultPanel.kv-reveal, #daily.kv-reveal .grid-2 > .panel,
+  details.adv-settings[open] > :not(summary) { animation: none !important; }
+  .kv-skel-bar, .kv-skel-chart { animation: none !important; }
+  .kv-seg-thumb, .planet-card, .yoga-card, .sangam-card,
+  .rashifal-grid .rf-card, .promise-grid li, .p-item, .fest-cell,
+  button, .btn, [type="submit"], .hero-cta, nav a.view-tab,
+  .result-tabs [role="tab"], .seg button, details > summary {
+    transition: none !important;
+  }
+  button:active, .btn:active, .hero-cta:active, .planet-card:active,
+  .yoga-card:active, .sangam-card:active, .p-item:active {
+    transform: none !important;
+  }
+}
+
+/* 6j. Print: no skeleton, no thumb, no reveal offset, details open. */
+@media print {
+  .kv-skeleton, .kv-seg-thumb { display: none !important; }
+  .kv-view-enter, .kv-tab-enter, details.adv-settings[open] > :not(summary),
+  #result.kv-reveal .folio-head, #result.kv-reveal .panchang-strip,
+  #result.kv-reveal .workspace-grid > *,
+  #result.kv-reveal #planetCards .planet-card { animation: none !important; }
+  .planet-card, .yoga-card, .sangam-card, .rashifal-grid .rf-card,
+  .p-item { transform: none !important; box-shadow: none !important; }
+}
+
+/* Sample-chart action: readable white text in every interactive state. */
+#loadSampleBtn, #loadSampleBtn:hover, #loadSampleBtn:active, #loadSampleBtn:focus, #loadSampleBtn:focus-visible { color:#fff !important; background:#7f1717 !important; border-color:#7f1717 !important; }
+#loadSampleBtn:focus-visible { outline:3px solid #c68b17 !important; outline-offset:3px; }

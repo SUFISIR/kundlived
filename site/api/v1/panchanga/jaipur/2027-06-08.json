@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-08",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:36",
+ "sunset": "19:15",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Dhruva",
+ "karana": "Vishti",
+ "moonSign": "Cancer",
+ "rahuKaal": "15:50 – 17:32",
+ "abhijitMuhurta": "11:58 – 12:53"
+}

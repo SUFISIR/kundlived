@@ -1,0 +1,15 @@
+# KundliVed API — Render blueprint (owner creates the service from this
+# file: Render dashboard -> New -> Blueprint -> pick the kundlived repo).
+# Free plan; the service sleeps after ~15 min idle and wakes on the next
+# request. The website's in-browser engine covers visitors meanwhile.
+services:
+  - type: web
+    name: kundlived-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r api/requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT --no-access-log
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7

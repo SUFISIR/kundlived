@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-06",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:48",
+ "sunset": "18:18",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Chatushpada",
+ "moonSign": "Capricorn",
+ "rahuKaal": "09:41 – 11:07",
+ "abhijitMuhurta": "12:10 – 12:56"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-19",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:37",
+ "sunset": "19:09",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Variyan",
+ "karana": "Vanija",
+ "moonSign": "Libra",
+ "rahuKaal": "12:23 – 14:05",
+ "abhijitMuhurta": "11:56 – 12:50"
+}

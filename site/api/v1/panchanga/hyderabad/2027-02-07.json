@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-07",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:49",
+ "sunset": "18:10",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Variyan",
+ "karana": "Kimstughna",
+ "moonSign": "Capricorn",
+ "rahuKaal": "16:45 – 18:10",
+ "abhijitMuhurta": "12:07 – 12:52"
+}

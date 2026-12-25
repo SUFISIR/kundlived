@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-18",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:37",
+ "sunset": "18:32",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Atiganda",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "14:04 – 15:33",
+ "abhijitMuhurta": "12:11 – 12:58"
+}

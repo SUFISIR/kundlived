@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-26",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:37",
+ "sunset": "18:01",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 4,
+  "lord": "Rahu"
+ },
+ "yoga": "Dhruva",
+ "karana": "Gara",
+ "moonSign": "Libra",
+ "rahuKaal": "10:53 – 12:19",
+ "abhijitMuhurta": "11:56 – 12:42"
+}

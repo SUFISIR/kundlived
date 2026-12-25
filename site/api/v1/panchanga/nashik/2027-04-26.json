@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-26",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:12",
+ "sunset": "18:52",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Shiva",
+ "karana": "Taitila",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "07:47 – 09:22",
+ "abhijitMuhurta": "12:07 – 12:58"
+}

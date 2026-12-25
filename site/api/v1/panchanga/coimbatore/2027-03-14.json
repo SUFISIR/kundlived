@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-14",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:33",
+ "sunset": "18:29",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Taitila",
+ "moonSign": "Taurus",
+ "rahuKaal": "16:59 – 18:29",
+ "abhijitMuhurta": "12:07 – 12:55"
+}

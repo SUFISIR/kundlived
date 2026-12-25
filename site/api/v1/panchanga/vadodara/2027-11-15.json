@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-15",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:53",
+ "sunset": "17:50",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Parigha",
+ "karana": "Kaulava",
+ "moonSign": "Taurus",
+ "rahuKaal": "08:15 – 09:37",
+ "abhijitMuhurta": "11:59 – 12:43"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-16",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:07",
+ "sunset": "18:30",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Taitila",
+ "moonSign": "Taurus",
+ "rahuKaal": "15:39 – 17:05",
+ "abhijitMuhurta": "12:26 – 13:11"
+}

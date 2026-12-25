@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-26",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:44",
+ "sunset": "19:21",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Dhriti",
+ "karana": "Bava",
+ "moonSign": "Aries",
+ "rahuKaal": "07:26 – 09:08",
+ "abhijitMuhurta": "12:05 – 13:00"
+}

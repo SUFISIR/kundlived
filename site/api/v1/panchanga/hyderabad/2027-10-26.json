@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-26",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:15",
+ "sunset": "17:44",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Brahma",
+ "karana": "Kaulava",
+ "moonSign": "Leo",
+ "rahuKaal": "14:52 – 16:18",
+ "abhijitMuhurta": "11:37 – 12:22"
+}

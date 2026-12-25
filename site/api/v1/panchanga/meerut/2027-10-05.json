@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-05",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:17",
+ "sunset": "17:57",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Ayushman",
+ "karana": "Kaulava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "15:02 – 16:29",
+ "abhijitMuhurta": "11:44 – 12:30"
+}

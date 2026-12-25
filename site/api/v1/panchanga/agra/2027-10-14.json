@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-14",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:20",
+ "sunset": "17:47",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Dhruva",
+ "karana": "Gara",
+ "moonSign": "Pisces",
+ "rahuKaal": "13:29 – 14:55",
+ "abhijitMuhurta": "11:41 – 12:26"
+}

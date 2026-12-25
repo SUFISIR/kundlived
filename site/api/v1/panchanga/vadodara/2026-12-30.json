@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-30",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:20",
+ "sunset": "17:59",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:39 – 13:59",
+ "abhijitMuhurta": "12:18 – 13:01"
+}

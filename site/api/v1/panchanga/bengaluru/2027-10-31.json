@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-31",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:16",
+ "sunset": "17:49",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 4,
+  "lord": "Jupiter"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Kaulava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "16:23 – 17:49",
+ "abhijitMuhurta": "11:40 – 12:26"
+}

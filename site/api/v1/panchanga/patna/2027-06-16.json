@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-16",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:02",
+ "sunset": "18:37",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Shiva",
+ "karana": "Kaulava",
+ "moonSign": "Libra",
+ "rahuKaal": "11:50 – 13:32",
+ "abhijitMuhurta": "11:22 – 12:17"
+}

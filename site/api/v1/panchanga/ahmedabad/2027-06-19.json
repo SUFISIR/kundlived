@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-19",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:58",
+ "sunset": "19:23",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Shubha",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "09:19 – 11:00",
+ "abhijitMuhurta": "12:14 – 13:07"
+}

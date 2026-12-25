@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-30",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:10",
+ "sunset": "17:47",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:28 – 13:48",
+ "abhijitMuhurta": "12:07 – 12:50"
+}

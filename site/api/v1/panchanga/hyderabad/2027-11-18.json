@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-18",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:26",
+ "sunset": "17:36",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Sadhya",
+ "karana": "Kaulava",
+ "moonSign": "Gemini",
+ "rahuKaal": "13:24 – 14:48",
+ "abhijitMuhurta": "11:38 – 12:23"
+}

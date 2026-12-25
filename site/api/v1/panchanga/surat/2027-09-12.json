@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-12",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:28",
+ "sunset": "18:41",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Shobhana",
+ "karana": "Bava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "17:09 – 18:41",
+ "abhijitMuhurta": "12:10 – 12:59"
+}

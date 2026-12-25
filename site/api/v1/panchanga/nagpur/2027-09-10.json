@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-10",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:02",
+ "sunset": "18:18",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Gara",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "10:38 – 12:10",
+ "abhijitMuhurta": "11:46 – 12:35"
+}

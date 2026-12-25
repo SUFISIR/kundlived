@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-22",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:05",
+ "sunset": "18:06",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 3,
+  "lord": "Moon"
+ },
+ "yoga": "Siddhi",
+ "karana": "Vishti",
+ "moonSign": "Taurus",
+ "rahuKaal": "12:06 – 13:36",
+ "abhijitMuhurta": "11:42 – 12:30"
+}

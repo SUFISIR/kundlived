@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-25",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:59",
+ "sunset": "17:48",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Ayushman",
+ "karana": "Taitila",
+ "moonSign": "Libra",
+ "rahuKaal": "13:45 – 15:06",
+ "abhijitMuhurta": "12:02 – 12:45"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-07",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:30",
+ "sunset": "18:53",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Indra",
+ "karana": "Kimstughna",
+ "moonSign": "Pisces",
+ "rahuKaal": "12:42 – 14:15",
+ "abhijitMuhurta": "12:17 – 13:06"
+}

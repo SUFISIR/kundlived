@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-10",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:35",
+ "sunset": "19:28",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Virgo",
+ "rahuKaal": "09:03 – 10:47",
+ "abhijitMuhurta": "12:04 – 12:59"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-01",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:00",
+ "sunset": "18:35",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Siddha",
+ "karana": "Kimstughna",
+ "moonSign": "Leo",
+ "rahuKaal": "12:17 – 13:52",
+ "abhijitMuhurta": "11:52 – 12:43"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-29",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:18",
+ "sunset": "18:15",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Shubha",
+ "karana": "Kaulava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "13:24 – 15:01",
+ "abhijitMuhurta": "11:21 – 12:12"
+}

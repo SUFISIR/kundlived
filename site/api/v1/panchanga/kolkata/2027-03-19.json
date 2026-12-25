@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-19",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:45",
+ "sunset": "17:43",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Sukarma",
+ "karana": "Bava",
+ "moonSign": "Cancer",
+ "rahuKaal": "10:14 – 11:44",
+ "abhijitMuhurta": "11:20 – 12:08"
+}

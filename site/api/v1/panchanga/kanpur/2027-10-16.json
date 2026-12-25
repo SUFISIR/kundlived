@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-16",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:11",
+ "sunset": "17:36",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 2,
+  "lord": "Ketu"
+ },
+ "yoga": "Harshana",
+ "karana": "Balava",
+ "moonSign": "Aries",
+ "rahuKaal": "09:03 – 10:28",
+ "abhijitMuhurta": "11:31 – 12:16"
+}

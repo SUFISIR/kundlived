@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-28",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:19",
+ "sunset": "18:59",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Shobhana",
+ "karana": "Taitila",
+ "moonSign": "Pisces",
+ "rahuKaal": "07:01 – 08:44",
+ "abhijitMuhurta": "11:42 – 12:36"
+}

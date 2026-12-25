@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-18",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:06",
+ "sunset": "19:03",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Taitila",
+ "moonSign": "Libra",
+ "rahuKaal": "15:49 – 17:26",
+ "abhijitMuhurta": "12:09 – 13:00"
+}

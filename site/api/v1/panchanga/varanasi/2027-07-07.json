@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-07",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:17",
+ "sunset": "18:48",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Siddhi",
+ "karana": "Vanija",
+ "moonSign": "Leo",
+ "rahuKaal": "12:02 – 13:44",
+ "abhijitMuhurta": "11:35 – 12:29"
+}

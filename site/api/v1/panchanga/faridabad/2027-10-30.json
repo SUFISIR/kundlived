@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-30",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:34",
+ "sunset": "17:33",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 4,
+  "lord": "Rahu"
+ },
+ "yoga": "Ayushman",
+ "karana": "Bava",
+ "moonSign": "Libra",
+ "rahuKaal": "09:19 – 10:41",
+ "abhijitMuhurta": "11:42 – 12:26"
+}

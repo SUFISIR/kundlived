@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-12",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:38",
+ "sunset": "17:55",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "15:06 – 16:31",
+ "abhijitMuhurta": "11:54 – 12:39"
+}

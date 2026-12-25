@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-13",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:31",
+ "sunset": "19:22",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 3,
+  "lord": "Moon"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Taitila",
+ "moonSign": "Virgo",
+ "rahuKaal": "17:38 – 19:22",
+ "abhijitMuhurta": "11:59 – 12:54"
+}

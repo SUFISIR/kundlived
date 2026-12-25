@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-26",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:08",
+ "sunset": "18:05",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Shiva",
+ "karana": "Bava",
+ "moonSign": "Cancer",
+ "rahuKaal": "16:36 – 18:05",
+ "abhijitMuhurta": "11:43 – 12:31"
+}

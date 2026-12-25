@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is My Birth Data Safe on Kundli Sites? — What Sites Collect, and the DPDP Act</title>
+  <meta name="description" content="Birth date, time and place are identifying data. What typical kundli sites collect and keep, what India's DPDP Act says, and how to check any site — including this one.">
+  <link rel="canonical" href="https://kundlived.pages.dev/guides/birth-data-privacy">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KundliVed">
+  <meta property="og:title" content="Is My Birth Data Safe on Kundli Sites? — What Sites Collect, and the DPDP Act">
+  <meta property="og:description" content="Birth date, time and place are identifying data. What typical kundli sites collect and keep, what India's DPDP Act says, and how to check any site — including this one.">
+  <meta property="og:url" content="https://kundlived.pages.dev/guides/birth-data-privacy">
+  <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Is My Birth Data Safe on Kundli Sites? — What Sites Collect, and the DPDP Act">
+  <meta name="twitter:description" content="Birth date, time and place are identifying data. What typical kundli sites collect and keep, what India's DPDP Act says, and how to check any site — including this one.">
+  <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Is my birth data safe on kundli sites?", "description": "Birth date, time and place are identifying data. What typical kundli sites collect and keep, what India's DPDP Act says, and how to check any site — including this one.", "url": "https://kundlived.pages.dev/guides/birth-data-privacy", "author": {"@type": "Organization", "name": "KundliVed"}, "publisher": {"@type": "Organization", "name": "KundliVed"}}</script>
+  <link rel="icon" href="../icons/icon-192.png" type="image/png">
+  <style>
+    :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; line-height:1.65; }
+    .wrap { max-width:44rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+    .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+    .logo b { color:var(--accent); }
+    nav a { color:var(--accent); font-weight:600; text-decoration:none; }
+    h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.1rem; line-height:1.2; margin:.2rem 0 .6rem; }
+    h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.45rem; margin:1.8rem 0 .4rem; }
+    .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+    .muted { color:var(--muted); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1rem 1.2rem; margin:1.4rem 0; }
+    .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+    footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+    footer a, .card a { color:var(--accent); }
+  </style>
+  <!-- Google Analytics (GA4, Dec 2026): aggregate usage statistics only;
+       birth details are never part of analytics. See /privacy/. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQWE1V59GM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQWE1V59GM');
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="/">Kundli<b>Ved</b></a>
+      <nav><a href="/#top">Open the calculator →</a></nav>
+    </header>
+
+    <p class="kicker">KundliVed Guide · Privacy</p>
+    <h1>Is my birth data safe on kundli sites?</h1>
+
+    <p>Your birth details feel harmless — a date, a time, a town. Combined, they are close to a fingerprint: date of birth is a standard identity-verification fact at banks and government offices, and birthplace plus time narrows a person sharply. It is worth asking what a kundli site actually does with them. This guide answers for the industry as its own privacy policies describe it, and for KundliVed — whose claims you can verify yourself in two minutes.</p>
+    <h2>What typical sites do</h2>
+    <p>Read the privacy policies of the large kundli sites (they are public documents) and a pattern repeats: birth details are <strong>uploaded to a server</strong> (the calculation is server-side), commonly <strong>stored against an account</strong>, and the policy typically reserves rights to use the data for service improvement, communication and marketing, with third-party analytics and advertising SDKs named in the same document. None of that makes a site wicked — but “we need your email to show your chart” is a business choice, not a technical necessity, and the storage is forever unless a deletion right is exercised.</p>
+    <h2>What the law says</h2>
+    <p>India's <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong> treats birth details as personal data: a data fiduciary must take consent for a specified purpose, collect only what that purpose needs, and delete on withdrawal — with penalties for breaches. A site that computes in your browser and stores nothing is not being generous; it is simply outside most of the risk the Act exists to govern. (This is a plain-language summary, not legal advice.)</p>
+    <h2>How KundliVed differs — verifiably</h2>
+    <p>KundliVed's calculation runs as WebAssembly <strong>in your browser</strong>: there is no account, no stored birth data, and one optional, default-off cloud cross-check whose single request you can watch happen. The <a href="/show-your-math/">Show Your Math page</a> gives the two-minute network-inspector test — run it on any site that makes the same claim, including this one. Visits (not charts) are counted with aggregate analytics, disclosed on the <a href="/privacy/">privacy page</a>: Cloudflare's cookieless counts and Google Analytics, which uses cookies.</p>
+    <h2>A five-point check for any kundli site</h2>
+    <ul>
+      <li>Does it demand an account or email before showing a chart? (Unnecessary for calculation.)</li>
+      <li>Does its privacy policy say birth details are stored, and for how long?</li>
+      <li>Does it name advertising or marketing uses, or third-party trackers?</li>
+      <li>Can you verify the claim — offline mode, network tab, open source?</li>
+      <li>Is there a deletion route, and does it answer?</li>
+    </ul>
+
+    <footer>
+      <p>KundliVed — free, transparent Vedic astrology. For study and guidance only.</p>
+    </footer>
+    <section class="related-guides">
+      <h2>Related Tools &amp; Guides</h2>
+      <ul>
+        <li><a href="/">Free Kundli Calculator</a> — your full birth chart, computed in your browser; nothing stored on any server.</li>
+        <li><a href="/method/">Method & the 103-Chart Benchmark</a> — how every number is calculated and verified.</li>
+        <li><a href="/guides/accuracy">Accuracy — how we verify</a> — the benchmark, the oracle ladder and the known limitations.</li>
+        <li><a href="/show-your-math/">Show Your Math</a> — the on-device architecture and the two-minute proof.</li>
+        <li><a href="/free-kundli-no-signup/">Free Kundli, No Sign-Up</a> — the no-account promise in full.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

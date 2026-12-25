@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-17",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:00",
+ "sunset": "19:01",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Shobhana",
+ "karana": "Bava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "15:46 – 17:24",
+ "abhijitMuhurta": "12:05 – 12:57"
+}

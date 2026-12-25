@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-04",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:56",
+ "sunset": "18:39",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Sukarma",
+ "karana": "Chatushpada",
+ "moonSign": "Taurus",
+ "rahuKaal": "10:42 – 12:17",
+ "abhijitMuhurta": "11:52 – 12:43"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-04",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "07:09",
+ "sunset": "17:49",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Taitila",
+ "moonSign": "Capricorn",
+ "rahuKaal": "09:49 – 11:09",
+ "abhijitMuhurta": "12:08 – 12:51"
+}

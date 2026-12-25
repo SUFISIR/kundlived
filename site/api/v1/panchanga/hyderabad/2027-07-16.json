@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-16",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:53",
+ "sunset": "18:50",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Brahma",
+ "karana": "Taitila",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "10:45 – 12:22",
+ "abhijitMuhurta": "11:56 – 12:47"
+}

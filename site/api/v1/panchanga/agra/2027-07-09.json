@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-09",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:34",
+ "sunset": "19:11",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Variyan",
+ "karana": "Taitila",
+ "moonSign": "Leo",
+ "rahuKaal": "10:40 – 12:23",
+ "abhijitMuhurta": "11:55 – 12:50"
+}

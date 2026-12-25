@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-12",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:22",
+ "sunset": "18:08",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "15:26 – 16:47",
+ "abhijitMuhurta": "12:23 – 13:06"
+}

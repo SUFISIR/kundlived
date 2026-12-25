@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-01",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:43",
+ "sunset": "18:46",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Brahma",
+ "karana": "Vanija",
+ "moonSign": "Aquarius",
+ "rahuKaal": "08:59 – 10:37",
+ "abhijitMuhurta": "11:49 – 12:41"
+}

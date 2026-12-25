@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-26",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:15",
+ "sunset": "17:56",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Brahma",
+ "karana": "Kaulava",
+ "moonSign": "Leo",
+ "rahuKaal": "15:01 – 16:28",
+ "abhijitMuhurta": "11:42 – 12:29"
+}

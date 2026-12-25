@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-11",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:03",
+ "sunset": "18:17",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Shobhana",
+ "karana": "Vanija",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "09:06 – 10:38",
+ "abhijitMuhurta": "11:45 – 12:34"
+}

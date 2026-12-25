@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-23",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:46",
+ "sunset": "18:49",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Balava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "12:18 – 13:56",
+ "abhijitMuhurta": "11:52 – 12:44"
+}

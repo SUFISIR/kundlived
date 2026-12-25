@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-13",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:09",
+ "sunset": "18:45",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Sadhya",
+ "karana": "Gara",
+ "moonSign": "Libra",
+ "rahuKaal": "15:36 – 17:11",
+ "abhijitMuhurta": "12:02 – 12:53"
+}

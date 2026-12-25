@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-18",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:46",
+ "sunset": "18:33",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Sadhya",
+ "karana": "Vishti",
+ "moonSign": "Scorpio",
+ "rahuKaal": "10:34 – 12:10",
+ "abhijitMuhurta": "11:44 – 12:35"
+}

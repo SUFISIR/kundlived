@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-28",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:20",
+ "sunset": "19:25",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Ganda",
+ "karana": "Gara",
+ "moonSign": "Aries",
+ "rahuKaal": "12:53 – 14:31",
+ "abhijitMuhurta": "12:27 – 13:19"
+}

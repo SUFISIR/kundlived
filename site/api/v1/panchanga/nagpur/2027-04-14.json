@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-14",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:59",
+ "sunset": "18:28",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 4,
+  "lord": "Jupiter"
+ },
+ "yoga": "Sukarma",
+ "karana": "Bava",
+ "moonSign": "Cancer",
+ "rahuKaal": "12:14 – 13:47",
+ "abhijitMuhurta": "11:49 – 12:39"
+}

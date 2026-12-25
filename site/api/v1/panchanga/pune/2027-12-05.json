@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-05",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:56",
+ "sunset": "17:53",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Harshana",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "16:31 – 17:53",
+ "abhijitMuhurta": "12:03 – 12:46"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-15",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:20",
+ "sunset": "18:47",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Shukla",
+ "karana": "Balava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "13:44 – 15:25",
+ "abhijitMuhurta": "11:37 – 12:30"
+}

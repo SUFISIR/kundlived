@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-12",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:45",
+ "sunset": "19:05",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Siddha",
+ "karana": "Kaulava",
+ "moonSign": "Libra",
+ "rahuKaal": "07:25 – 09:05",
+ "abhijitMuhurta": "11:59 – 12:52"
+}

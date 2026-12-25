@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-04",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:33",
+ "sunset": "18:07",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Variyan",
+ "karana": "Balava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "13:47 – 15:14",
+ "abhijitMuhurta": "11:57 – 12:43"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-07",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:09",
+ "sunset": "18:00",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Variyan",
+ "karana": "Kimstughna",
+ "moonSign": "Capricorn",
+ "rahuKaal": "16:39 – 18:00",
+ "abhijitMuhurta": "12:13 – 12:56"
+}

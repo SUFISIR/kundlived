@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-23",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:52",
+ "sunset": "18:55",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Kaulava",
+ "moonSign": "Virgo",
+ "rahuKaal": "15:54 – 17:24",
+ "abhijitMuhurta": "12:29 – 13:17"
+}

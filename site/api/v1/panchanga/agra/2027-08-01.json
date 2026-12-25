@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-01",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:45",
+ "sunset": "19:02",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Vajra",
+ "karana": "Vishti",
+ "moonSign": "Gemini",
+ "rahuKaal": "17:23 – 19:02",
+ "abhijitMuhurta": "11:57 – 12:50"
+}

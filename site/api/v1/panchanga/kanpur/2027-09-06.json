@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-06",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:54",
+ "sunset": "18:19",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Taitila",
+ "moonSign": "Libra",
+ "rahuKaal": "07:27 – 09:00",
+ "abhijitMuhurta": "11:42 – 12:31"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-29",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:44",
+ "sunset": "19:10",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Vishti",
+ "moonSign": "Taurus",
+ "rahuKaal": "14:08 – 15:48",
+ "abhijitMuhurta": "12:00 – 12:54"
+}

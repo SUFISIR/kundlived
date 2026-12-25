@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-06",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:25",
+ "sunset": "18:14",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Shiva",
+ "karana": "Vanija",
+ "moonSign": "Capricorn",
+ "rahuKaal": "09:23 – 10:51",
+ "abhijitMuhurta": "11:56 – 12:43"
+}

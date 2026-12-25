@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-23",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:45",
+ "sunset": "17:43",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Atiganda",
+ "karana": "Bava",
+ "moonSign": "Libra",
+ "rahuKaal": "13:37 – 14:59",
+ "abhijitMuhurta": "11:52 – 12:36"
+}

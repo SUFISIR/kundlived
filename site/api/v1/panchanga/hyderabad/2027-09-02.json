@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-02",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:05",
+ "sunset": "18:25",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Sadhya",
+ "karana": "Balava",
+ "moonSign": "Virgo",
+ "rahuKaal": "13:48 – 15:20",
+ "abhijitMuhurta": "11:51 – 12:40"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-04",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:50",
+ "sunset": "17:29",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Taitila",
+ "moonSign": "Capricorn",
+ "rahuKaal": "09:30 – 10:50",
+ "abhijitMuhurta": "11:48 – 12:31"
+}

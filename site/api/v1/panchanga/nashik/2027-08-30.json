@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-30",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:22",
+ "sunset": "18:48",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Parigha",
+ "karana": "Vishti",
+ "moonSign": "Cancer",
+ "rahuKaal": "07:55 – 09:28",
+ "abhijitMuhurta": "12:10 – 13:00"
+}

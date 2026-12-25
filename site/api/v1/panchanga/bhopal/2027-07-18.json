@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-18",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:48",
+ "sunset": "19:04",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Vishti",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "17:25 – 19:04",
+ "abhijitMuhurta": "11:59 – 12:53"
+}

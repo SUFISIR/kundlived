@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-17",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:15",
+ "sunset": "18:26",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Ganda",
+ "karana": "Taitila",
+ "moonSign": "Pisces",
+ "rahuKaal": "10:49 – 12:20",
+ "abhijitMuhurta": "11:56 – 12:45"
+}

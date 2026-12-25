@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-21",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:45",
+ "sunset": "18:25",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Shiva",
+ "karana": "Kaulava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "10:30 – 12:05",
+ "abhijitMuhurta": "11:40 – 12:30"
+}

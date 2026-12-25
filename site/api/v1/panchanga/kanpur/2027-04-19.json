@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-19",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:45",
+ "sunset": "18:30",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Taitila",
+ "moonSign": "Virgo",
+ "rahuKaal": "07:21 – 08:56",
+ "abhijitMuhurta": "11:42 – 12:33"
+}

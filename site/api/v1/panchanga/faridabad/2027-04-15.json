@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-15",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:59",
+ "sunset": "18:42",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 4,
+  "lord": "Saturn"
+ },
+ "yoga": "Dhriti",
+ "karana": "Kaulava",
+ "moonSign": "Cancer",
+ "rahuKaal": "13:56 – 15:31",
+ "abhijitMuhurta": "11:55 – 12:46"
+}

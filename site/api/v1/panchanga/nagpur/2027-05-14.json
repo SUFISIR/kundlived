@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-14",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:40",
+ "sunset": "18:40",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Dhruva",
+ "karana": "Balava",
+ "moonSign": "Leo",
+ "rahuKaal": "10:32 – 12:10",
+ "abhijitMuhurta": "11:44 – 12:36"
+}

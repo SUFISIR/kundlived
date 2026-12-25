@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-24",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:48",
+ "sunset": "18:46",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 4,
+  "lord": "Saturn"
+ },
+ "yoga": "Variyan",
+ "karana": "Bava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "09:03 – 10:40",
+ "abhijitMuhurta": "11:51 – 12:43"
+}

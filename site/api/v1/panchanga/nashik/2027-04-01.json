@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-01",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:32",
+ "sunset": "18:45",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Shiva",
+ "karana": "Vanija",
+ "moonSign": "Capricorn",
+ "rahuKaal": "14:10 – 15:42",
+ "abhijitMuhurta": "12:14 – 13:03"
+}

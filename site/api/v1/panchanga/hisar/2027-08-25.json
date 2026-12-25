@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-25",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:04",
+ "sunset": "18:53",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Balava",
+ "moonSign": "Taurus",
+ "rahuKaal": "12:29 – 14:05",
+ "abhijitMuhurta": "12:03 – 12:54"
+}

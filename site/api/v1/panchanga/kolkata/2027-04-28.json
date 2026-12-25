@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-28",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:10",
+ "sunset": "17:58",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Sadhya",
+ "karana": "Bava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "11:34 – 13:10",
+ "abhijitMuhurta": "11:08 – 11:59"
+}

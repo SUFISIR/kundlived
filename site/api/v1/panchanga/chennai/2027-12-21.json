@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-21",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:29",
+ "sunset": "17:43",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Taitila",
+ "moonSign": "Virgo",
+ "rahuKaal": "14:55 – 16:19",
+ "abhijitMuhurta": "11:44 – 12:29"
+}

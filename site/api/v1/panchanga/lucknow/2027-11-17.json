@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-17",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:30",
+ "sunset": "17:10",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Siddha",
+ "karana": "Bava",
+ "moonSign": "Gemini",
+ "rahuKaal": "11:50 – 13:10",
+ "abhijitMuhurta": "11:29 – 12:12"
+}

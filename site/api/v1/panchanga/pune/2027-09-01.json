@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-01",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:23",
+ "sunset": "18:45",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Siddha",
+ "karana": "Kimstughna",
+ "moonSign": "Leo",
+ "rahuKaal": "12:34 – 14:07",
+ "abhijitMuhurta": "12:09 – 12:59"
+}

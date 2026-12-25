@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-31",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:39",
+ "sunset": "17:05",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 3,
+  "lord": "Moon"
+ },
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
+ "moonSign": "Virgo",
+ "rahuKaal": "13:10 – 14:28",
+ "abhijitMuhurta": "11:31 – 12:13"
+}

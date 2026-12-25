@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-20",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:12",
+ "sunset": "18:16",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Balava",
+ "moonSign": "Aries",
+ "rahuKaal": "07:42 – 09:13",
+ "abhijitMuhurta": "11:50 – 12:38"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-05",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:01",
+ "sunset": "18:46",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 4,
+  "lord": "Jupiter"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Balava",
+ "moonSign": "Cancer",
+ "rahuKaal": "07:37 – 09:13",
+ "abhijitMuhurta": "11:58 – 12:49"
+}

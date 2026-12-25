@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-10",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:11",
+ "sunset": "19:16",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Virgo",
+ "rahuKaal": "09:27 – 11:05",
+ "abhijitMuhurta": "12:17 – 13:09"
+}

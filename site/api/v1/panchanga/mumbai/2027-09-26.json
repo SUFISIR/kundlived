@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-26",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:31",
+ "sunset": "18:28",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Shiva",
+ "karana": "Bava",
+ "moonSign": "Cancer",
+ "rahuKaal": "16:58 – 18:28",
+ "abhijitMuhurta": "12:05 – 12:53"
+}

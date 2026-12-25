@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-27",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:52",
+ "sunset": "19:14",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Shula",
+ "karana": "Kaulava",
+ "moonSign": "Aries",
+ "rahuKaal": "15:53 – 17:33",
+ "abhijitMuhurta": "12:06 – 12:59"
+}

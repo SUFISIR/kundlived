@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-17",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:02",
+ "sunset": "18:38",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Vishti",
+ "moonSign": "Leo",
+ "rahuKaal": "09:11 – 10:45",
+ "abhijitMuhurta": "11:54 – 12:45"
+}

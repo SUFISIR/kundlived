@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-10",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:05",
+ "sunset": "18:58",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 4,
+  "lord": "Jupiter"
+ },
+ "yoga": "Brahma",
+ "karana": "Balava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "15:45 – 17:21",
+ "abhijitMuhurta": "12:06 – 12:57"
+}

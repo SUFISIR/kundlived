@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-06",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "07:02",
+ "sunset": "18:06",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Chatushpada",
+ "moonSign": "Capricorn",
+ "rahuKaal": "09:48 – 11:11",
+ "abhijitMuhurta": "12:12 – 12:56"
+}

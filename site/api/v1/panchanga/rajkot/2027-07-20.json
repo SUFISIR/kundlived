@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-20",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:17",
+ "sunset": "19:28",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 3,
+  "lord": "Moon"
+ },
+ "yoga": "Priti",
+ "karana": "Taitila",
+ "moonSign": "Capricorn",
+ "rahuKaal": "16:10 – 17:49",
+ "abhijitMuhurta": "12:26 – 13:19"
+}

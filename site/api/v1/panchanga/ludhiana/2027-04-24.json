@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-24",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:53",
+ "sunset": "18:56",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 4,
+  "lord": "Saturn"
+ },
+ "yoga": "Variyan",
+ "karana": "Bava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "09:09 – 10:47",
+ "abhijitMuhurta": "11:58 – 12:51"
+}

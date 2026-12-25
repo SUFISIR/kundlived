@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-30",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:17",
+ "sunset": "18:05",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Brahma",
+ "karana": "Naga",
+ "moonSign": "Virgo",
+ "rahuKaal": "13:39 – 15:08",
+ "abhijitMuhurta": "11:47 – 12:34"
+}

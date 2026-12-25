@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-08",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:47",
+ "sunset": "18:04",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Kimstughna",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "11:01 – 12:26",
+ "abhijitMuhurta": "12:03 – 12:48"
+}

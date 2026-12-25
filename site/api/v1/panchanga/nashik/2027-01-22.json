@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-22",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "07:16",
+ "sunset": "18:16",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 4,
+  "lord": "Jupiter"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Vishti",
+ "moonSign": "Cancer",
+ "rahuKaal": "11:23 – 12:46",
+ "abhijitMuhurta": "12:24 – 13:08"
+}

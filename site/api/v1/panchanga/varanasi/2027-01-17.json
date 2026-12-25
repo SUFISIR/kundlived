@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-17",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:49",
+ "sunset": "17:26",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Sadhya",
+ "karana": "Kaulava",
+ "moonSign": "Aries",
+ "rahuKaal": "16:07 – 17:26",
+ "abhijitMuhurta": "11:46 – 12:29"
+}

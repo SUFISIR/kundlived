@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-03",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "07:00",
+ "sunset": "17:55",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Dhruva",
+ "karana": "Balava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "11:06 – 12:28",
+ "abhijitMuhurta": "12:06 – 12:49"
+}

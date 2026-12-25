@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-08",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:00",
+ "sunset": "18:42",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Shubha",
+ "karana": "Gara",
+ "moonSign": "Libra",
+ "rahuKaal": "17:07 – 18:42",
+ "abhijitMuhurta": "11:56 – 12:47"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-11",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:16",
+ "sunset": "19:08",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 4,
+  "lord": "Saturn"
+ },
+ "yoga": "Indra",
+ "karana": "Taitila",
+ "moonSign": "Scorpio",
+ "rahuKaal": "12:42 – 14:18",
+ "abhijitMuhurta": "12:16 – 13:08"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-28",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:33",
+ "sunset": "17:47",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Priti",
+ "karana": "Taitila",
+ "moonSign": "Leo",
+ "rahuKaal": "07:57 – 09:21",
+ "abhijitMuhurta": "11:47 – 12:32"
+}

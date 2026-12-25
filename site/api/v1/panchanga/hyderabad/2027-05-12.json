@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-12",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:49",
+ "sunset": "18:36",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Ganda",
+ "karana": "Gara",
+ "moonSign": "Cancer",
+ "rahuKaal": "12:12 – 13:48",
+ "abhijitMuhurta": "11:46 – 12:38"
+}

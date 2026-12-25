@@ -1,0 +1,138 @@
+name: verify
+
+# Full verification battery on every push / PR to main.
+# The Node suites are dependency-free; the e2e harness speaks raw CDP
+# to chrome-headless-shell, so CI just downloads that binary into the
+# exact path the harness expects ($HOME/.cache/ms-playwright/...).
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  # Daily-generation bot dispatches this on its PR branch so the
+  # required verify/verify-api checks exist on the PR head SHA
+  # (GITHUB_TOKEN-created PRs do not trigger pull_request workflows).
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Cloudflare Pages rejects any single file over 25 MB and fails the
+      # whole deployment silently (check-run only). A stray 32 MB
+      # site/de440s.bsp (Skyfield kernel downloaded into the wrong CWD)
+      # blocked every deploy from 4415767 onward. Guard the limit here.
+      - name: Guard the Cloudflare Pages 25 MB single-file limit
+        run: |
+          BIG=$(find site -type f -size +25M)
+          if [ -n "$BIG" ]; then echo "Files over the Pages 25 MB limit:"; echo "$BIG"; exit 1; fi
+          echo "No oversized files in site/."
+
+      # verify.mjs cross-checks 3 sanity charts against the Swiss
+      # Ephemeris via a Python oracle at a fixed local path
+      # (tests/pyjhora_ref.py, needs only pyswisseph). Provision a
+      # venv at that exact path so the check runs in CI unchanged.
+      - name: Provision the Swiss Ephemeris oracle for verify.mjs
+        run: |
+          sudo mkdir -p /home/hatch/workspace/research_notes/kundli-github-upgrade-20261206
+          sudo chown -R "$USER" /home/hatch
+          python3 -m venv /home/hatch/workspace/research_notes/kundli-github-upgrade-20261206/venv
+          /home/hatch/workspace/research_notes/kundli-github-upgrade-20261206/venv/bin/pip install --quiet pyswisseph==2.10.3.2
+
+      - name: Node verification suites
+        working-directory: site
+        run: |
+          set -e
+          for t in verify verify-phase2 verify-phase3-6 \
+                   verify-stageA verify-stageB verify-stageC verify-stageD \
+                   verify-stageE verify-stageF verify-stageG verify-stageH \
+                   verify-stageI verify-stageJ \
+                   verify-benchmark verify-btr verify-tz verify-review2 \
+                   verify-plain verify-sangam verify-profiles i18n-coverage \
+                   verify-phaseA verify-kp249 verify-yogas \
+                   verify-worker verify-themes verify-batch2 verify-batch3 verify-phaseB verify-phaseB2 verify-phaseC verify-phaseD verify-phaseE verify-seo verify-combined verify-shellfix verify-phaseF \
+                   verify-nadi verify-vastu-axis verify-summary16 verify-phase2a verify-phase2b; do
+            echo "=== $t ==="
+            node "tests/$t.mjs"
+          done
+
+      # Phase 0.3 oracle ladder: Skyfield reading JPL DE440 directly —
+      # independent code AND data from both Swiss and PyJHora. Catches
+      # ephemeris/porting bugs the agreement benchmark cannot. A real
+      # disagreement fails this step on purpose (see the docstring in
+      # site/tests/oracle_ladder.py — tolerances are never loosened).
+      - name: Cache the DE440s ephemeris kernel
+        uses: actions/cache@v4
+        with:
+          path: ~/skyfield-data
+          key: skyfield-de440s-v1
+
+      - name: Oracle ladder (Skyfield + JPL DE440)
+        working-directory: site
+        run: |
+          python3 -m pip install --quiet skyfield
+          node tests/dump_tropical.mjs
+          python3 tests/oracle_ladder.py
+
+      - name: Install chrome-headless-shell for the e2e harness
+        run: |
+          set -e
+          VER=$(curl -fsSL https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.parse(d).channels.Stable.version))")
+          echo "chrome-for-testing stable: $VER"
+          DEST="$HOME/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64"
+          mkdir -p "$DEST"
+          curl -fsSL "https://storage.googleapis.com/chrome-for-testing-public/$VER/linux64/chrome-headless-shell-linux64.zip" -o /tmp/chs.zip
+          unzip -q /tmp/chs.zip -d /tmp/chs
+          # Copy the WHOLE build directory, not just the binary: the
+          # shell needs its sibling files (icudtl.dat etc.) beside it,
+          # or it dies with "Invalid file descriptor to ICU data".
+          cp -r /tmp/chs/chrome-headless-shell-linux64/* "$DEST/"
+          chmod +x "$DEST/chrome-headless-shell"
+          "$DEST/chrome-headless-shell" --version
+          # Shared libraries the headless shell needs on a bare runner.
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libnspr4 libdbus-1-3 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 > /dev/null
+          # Smoke test: the DevTools endpoint must answer.
+          "$DEST/chrome-headless-shell" --no-sandbox --disable-gpu --disable-dev-shm-usage --remote-debugging-port=9455 --user-data-dir=/tmp/chs-smoke about:blank &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:9455/json/list > /dev/null && break || sleep 0.5; done
+          curl -fsS http://127.0.0.1:9455/json/list | head -c 200; echo
+          kill %1 || true
+
+      - name: Browser e2e (CDP harness)
+        working-directory: site
+        run: node tests/e2e-tabs.mjs
+
+  # Backend verification (audit round): the FastAPI service gets its own
+  # job — install api/requirements.txt, boot the app, wait for /health,
+  # then run api/verify_api.py (golden chart + Milan pairs + the 422 /
+  # 413 / 429 hardening checks). A fresh server matters: the rate-limit
+  # burst check assumes a clean per-IP window.
+  verify-api:
+    runs-on: ubuntu-latest
+    env:
+      # Exercise the same trusted edge-IP path used by the Render deployment.
+      RENDER: "true"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install API dependencies
+        run: pip install -r api/requirements.txt
+
+      - name: Boot the API and run api/verify_api.py
+        run: |
+          set -e
+          uvicorn api.main:app --port 8937 --no-access-log &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8937/health > /dev/null && break || sleep 1; done
+          curl -fsS http://127.0.0.1:8937/health
+          python3 api/verify_api.py http://127.0.0.1:8937

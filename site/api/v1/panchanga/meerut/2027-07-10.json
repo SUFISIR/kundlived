@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-10",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:32",
+ "sunset": "19:16",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Virgo",
+ "rahuKaal": "08:58 – 10:41",
+ "abhijitMuhurta": "11:56 – 12:51"
+}

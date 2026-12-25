@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-24",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:55",
+ "sunset": "18:13",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Ganda",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:34 – 13:58",
+ "abhijitMuhurta": "12:11 – 12:56"
+}

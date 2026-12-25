@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-25",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:41",
+ "sunset": "18:02",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Brahma",
+ "karana": "Taitila",
+ "moonSign": "Gemini",
+ "rahuKaal": "10:56 – 12:22",
+ "abhijitMuhurta": "11:59 – 12:44"
+}

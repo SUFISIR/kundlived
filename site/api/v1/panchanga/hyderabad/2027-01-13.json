@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-13",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:52",
+ "sunset": "17:56",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Variyan",
+ "karana": "Balava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "12:24 – 13:47",
+ "abhijitMuhurta": "12:02 – 12:46"
+}

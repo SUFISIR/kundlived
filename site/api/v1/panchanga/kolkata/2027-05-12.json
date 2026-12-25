@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-12",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:01",
+ "sunset": "18:04",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Ganda",
+ "karana": "Gara",
+ "moonSign": "Cancer",
+ "rahuKaal": "11:33 – 13:10",
+ "abhijitMuhurta": "11:06 – 11:59"
+}

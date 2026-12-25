@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-16",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:21",
+ "sunset": "18:13",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Ayushman",
+ "karana": "Bava",
+ "moonSign": "Gemini",
+ "rahuKaal": "15:15 – 16:44",
+ "abhijitMuhurta": "11:53 – 12:41"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-24",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:38",
+ "sunset": "19:20",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Taitila",
+ "moonSign": "Aquarius",
+ "rahuKaal": "14:11 – 15:54",
+ "abhijitMuhurta": "12:01 – 12:56"
+}

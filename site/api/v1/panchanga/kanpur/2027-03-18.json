@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-18",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:19",
+ "sunset": "18:14",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Atiganda",
+ "karana": "Vanija",
+ "moonSign": "Cancer",
+ "rahuKaal": "13:46 – 15:16",
+ "abhijitMuhurta": "11:53 – 12:40"
+}

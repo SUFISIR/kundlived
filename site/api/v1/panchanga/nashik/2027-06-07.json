@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-07",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:58",
+ "sunset": "19:08",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Gara",
+ "moonSign": "Gemini",
+ "rahuKaal": "07:37 – 09:16",
+ "abhijitMuhurta": "12:07 – 13:00"
+}

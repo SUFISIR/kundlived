@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-21",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:09",
+ "sunset": "18:12",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Vajra",
+ "karana": "Taitila",
+ "moonSign": "Taurus",
+ "rahuKaal": "15:11 – 16:42",
+ "abhijitMuhurta": "11:46 – 12:35"
+}

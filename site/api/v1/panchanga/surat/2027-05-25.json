@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-25",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:01",
+ "sunset": "19:09",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Shukla",
+ "karana": "Kaulava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "15:52 – 17:31",
+ "abhijitMuhurta": "12:09 – 13:01"
+}

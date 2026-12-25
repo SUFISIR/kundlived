@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-12",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:50",
+ "sunset": "17:13",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Siddha",
+ "karana": "Gara",
+ "moonSign": "Taurus",
+ "rahuKaal": "15:55 – 17:13",
+ "abhijitMuhurta": "11:41 – 12:22"
+}

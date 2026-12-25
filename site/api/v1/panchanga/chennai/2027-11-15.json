@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-15",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:11",
+ "sunset": "17:35",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Parigha",
+ "karana": "Kaulava",
+ "moonSign": "Taurus",
+ "rahuKaal": "07:36 – 09:02",
+ "abhijitMuhurta": "11:30 – 12:16"
+}

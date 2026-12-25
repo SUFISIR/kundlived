@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-03",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:50",
+ "sunset": "17:50",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Dhriti",
+ "karana": "Balava",
+ "moonSign": "Libra",
+ "rahuKaal": "16:27 – 17:50",
+ "abhijitMuhurta": "11:58 – 12:42"
+}

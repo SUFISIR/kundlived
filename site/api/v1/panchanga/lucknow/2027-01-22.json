@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-22",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:59",
+ "sunset": "17:36",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 4,
+  "lord": "Jupiter"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Vishti",
+ "moonSign": "Cancer",
+ "rahuKaal": "10:58 – 12:17",
+ "abhijitMuhurta": "11:56 – 12:38"
+}

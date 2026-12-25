@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-26",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:59",
+ "sunset": "17:55",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Shiva",
+ "karana": "Bava",
+ "moonSign": "Cancer",
+ "rahuKaal": "16:25 – 17:55",
+ "abhijitMuhurta": "11:33 – 12:21"
+}

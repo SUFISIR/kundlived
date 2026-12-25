@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-16",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:04",
+ "sunset": "18:49",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 4,
+  "lord": "Mercury"
+ },
+ "yoga": "Ganda",
+ "karana": "Gara",
+ "moonSign": "Cancer",
+ "rahuKaal": "10:51 – 12:27",
+ "abhijitMuhurta": "12:01 – 12:52"
+}

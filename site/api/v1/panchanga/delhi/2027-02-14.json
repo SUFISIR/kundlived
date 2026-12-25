@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-14",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:04",
+ "sunset": "18:06",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Brahma",
+ "karana": "Vishti",
+ "moonSign": "Aries",
+ "rahuKaal": "16:43 – 18:06",
+ "abhijitMuhurta": "12:13 – 12:57"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-13",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:36",
+ "sunset": "19:16",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Sadhya",
+ "karana": "Gara",
+ "moonSign": "Libra",
+ "rahuKaal": "15:51 – 17:33",
+ "abhijitMuhurta": "11:59 – 12:53"
+}

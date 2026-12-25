@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-25",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:38",
+ "sunset": "18:00",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Kaulava",
+ "moonSign": "Libra",
+ "rahuKaal": "13:44 – 15:10",
+ "abhijitMuhurta": "11:56 – 12:42"
+}

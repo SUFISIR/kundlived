@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-28",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:09",
+ "sunset": "18:02",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Priti",
+ "karana": "Taitila",
+ "moonSign": "Leo",
+ "rahuKaal": "08:30 – 09:52",
+ "abhijitMuhurta": "12:14 – 12:57"
+}

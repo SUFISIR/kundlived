@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-04",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:43",
+ "sunset": "18:00",
+ "tithi": "Shashthi",
+ "tithiNo": 6,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Dhriti",
+ "karana": "Kaulava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "13:46 – 15:11",
+ "abhijitMuhurta": "11:59 – 12:44"
+}

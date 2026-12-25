@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-16",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:37",
+ "sunset": "18:45",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Shula",
+ "karana": "Balava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "14:12 – 15:43",
+ "abhijitMuhurta": "12:17 – 13:05"
+}

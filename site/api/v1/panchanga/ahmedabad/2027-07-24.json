@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-24",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:10",
+ "sunset": "19:21",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Atiganda",
+ "karana": "Taitila",
+ "moonSign": "Pisces",
+ "rahuKaal": "09:28 – 11:07",
+ "abhijitMuhurta": "12:19 – 13:12"
+}

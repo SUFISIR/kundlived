@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-08",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:14",
+ "sunset": "18:40",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Shubha",
+ "karana": "Gara",
+ "moonSign": "Libra",
+ "rahuKaal": "17:07 – 18:40",
+ "abhijitMuhurta": "12:02 – 12:52"
+}

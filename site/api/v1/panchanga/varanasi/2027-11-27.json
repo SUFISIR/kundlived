@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-27",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:27",
+ "sunset": "17:03",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Atiganda",
+ "karana": "Shakuni",
+ "moonSign": "Libra",
+ "rahuKaal": "09:06 – 10:25",
+ "abhijitMuhurta": "11:24 – 12:06"
+}

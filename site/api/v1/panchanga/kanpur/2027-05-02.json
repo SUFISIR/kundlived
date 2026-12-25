@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-02",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:34",
+ "sunset": "18:37",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Indra",
+ "karana": "Bava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "16:59 – 18:37",
+ "abhijitMuhurta": "11:39 – 12:31"
+}

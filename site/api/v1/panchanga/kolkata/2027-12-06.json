@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-06",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:06",
+ "sunset": "16:47",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 4,
+  "lord": "Rahu"
+ },
+ "yoga": "Harshana",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "07:26 – 08:47",
+ "abhijitMuhurta": "11:05 – 11:48"
+}

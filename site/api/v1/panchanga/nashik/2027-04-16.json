@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-16",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:20",
+ "sunset": "18:49",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 4,
+  "lord": "Mercury"
+ },
+ "yoga": "Ganda",
+ "karana": "Gara",
+ "moonSign": "Cancer",
+ "rahuKaal": "11:01 – 12:34",
+ "abhijitMuhurta": "12:09 – 12:59"
+}

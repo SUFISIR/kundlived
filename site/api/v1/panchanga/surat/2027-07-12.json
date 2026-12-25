@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-12",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:08",
+ "sunset": "19:20",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Siddha",
+ "karana": "Kaulava",
+ "moonSign": "Libra",
+ "rahuKaal": "07:47 – 09:26",
+ "abhijitMuhurta": "12:17 – 13:10"
+}

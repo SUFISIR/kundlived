@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-23",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:40",
+ "sunset": "17:22",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 4,
+  "lord": "Saturn"
+ },
+ "yoga": "Priti",
+ "karana": "Kaulava",
+ "moonSign": "Cancer",
+ "rahuKaal": "09:20 – 10:41",
+ "abhijitMuhurta": "11:39 – 12:22"
+}

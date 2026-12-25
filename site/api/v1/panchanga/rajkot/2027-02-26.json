@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-26",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "07:14",
+ "sunset": "18:45",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 4,
+  "lord": "Rahu"
+ },
+ "yoga": "Dhruva",
+ "karana": "Gara",
+ "moonSign": "Libra",
+ "rahuKaal": "11:33 – 12:59",
+ "abhijitMuhurta": "12:36 – 13:22"
+}

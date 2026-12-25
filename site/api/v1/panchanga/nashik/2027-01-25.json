@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-25",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:15",
+ "sunset": "18:18",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Shobhana",
+ "karana": "Vishti",
+ "moonSign": "Leo",
+ "rahuKaal": "08:38 – 10:01",
+ "abhijitMuhurta": "12:25 – 13:09"
+}

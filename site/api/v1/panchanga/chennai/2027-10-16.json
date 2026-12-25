@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-16",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:02",
+ "sunset": "17:46",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 2,
+  "lord": "Ketu"
+ },
+ "yoga": "Harshana",
+ "karana": "Balava",
+ "moonSign": "Aries",
+ "rahuKaal": "08:58 – 10:26",
+ "abhijitMuhurta": "11:31 – 12:17"
+}

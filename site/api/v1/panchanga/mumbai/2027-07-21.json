@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-21",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:15",
+ "sunset": "19:14",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Ayushman",
+ "karana": "Vanija",
+ "moonSign": "Capricorn",
+ "rahuKaal": "12:44 – 14:22",
+ "abhijitMuhurta": "12:18 – 13:10"
+}

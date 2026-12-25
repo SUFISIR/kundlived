@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-25",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:50",
+ "sunset": "18:47",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 4,
+  "lord": "Mercury"
+ },
+ "yoga": "Parigha",
+ "karana": "Kaulava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "17:10 – 18:47",
+ "abhijitMuhurta": "11:53 – 12:44"
+}

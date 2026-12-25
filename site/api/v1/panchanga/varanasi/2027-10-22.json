@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-22",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:03",
+ "sunset": "17:21",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Siddha",
+ "karana": "Bava",
+ "moonSign": "Gemini",
+ "rahuKaal": "10:17 – 11:42",
+ "abhijitMuhurta": "11:19 – 12:05"
+}

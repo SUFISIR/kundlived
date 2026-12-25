@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-15",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:34",
+ "sunset": "19:15",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Shukla",
+ "karana": "Balava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "14:07 – 15:50",
+ "abhijitMuhurta": "11:57 – 12:52"
+}

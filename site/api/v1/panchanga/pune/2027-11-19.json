@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-19",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:46",
+ "sunset": "17:52",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Shukla",
+ "karana": "Gara",
+ "moonSign": "Cancer",
+ "rahuKaal": "10:56 – 12:19",
+ "abhijitMuhurta": "11:57 – 12:41"
+}

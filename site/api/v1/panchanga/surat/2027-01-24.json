@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-24",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:21",
+ "sunset": "18:19",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Gara",
+ "moonSign": "Leo",
+ "rahuKaal": "16:57 – 18:19",
+ "abhijitMuhurta": "12:28 – 13:12"
+}

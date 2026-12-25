@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-03",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:58",
+ "sunset": "18:31",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Bava",
+ "moonSign": "Cancer",
+ "rahuKaal": "15:23 – 16:57",
+ "abhijitMuhurta": "11:49 – 12:40"
+}

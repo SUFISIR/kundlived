@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-08",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:37",
+ "sunset": "18:17",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Atiganda",
+ "karana": "Balava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "10:59 – 12:27",
+ "abhijitMuhurta": "12:03 – 12:50"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-14",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:13",
+ "sunset": "18:32",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Brahma",
+ "karana": "Vishti",
+ "moonSign": "Aries",
+ "rahuKaal": "17:07 – 18:32",
+ "abhijitMuhurta": "12:30 – 13:15"
+}

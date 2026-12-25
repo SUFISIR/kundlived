@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-25",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:37",
+ "sunset": "18:54",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Priti",
+ "karana": "Gara",
+ "moonSign": "Aquarius",
+ "rahuKaal": "10:36 – 12:16",
+ "abhijitMuhurta": "11:49 – 12:42"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-03",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:18",
+ "sunset": "17:32",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Dhriti",
+ "karana": "Balava",
+ "moonSign": "Libra",
+ "rahuKaal": "16:15 – 17:32",
+ "abhijitMuhurta": "12:05 – 12:45"
+}

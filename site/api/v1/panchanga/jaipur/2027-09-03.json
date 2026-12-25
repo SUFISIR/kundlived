@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-03",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:10",
+ "sunset": "18:41",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 3,
+  "lord": "Moon"
+ },
+ "yoga": "Shubha",
+ "karana": "Gara",
+ "moonSign": "Virgo",
+ "rahuKaal": "10:52 – 12:26",
+ "abhijitMuhurta": "12:01 – 12:51"
+}

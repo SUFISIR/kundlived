@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-21",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:04",
+ "sunset": "18:16",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Atiganda",
+ "karana": "Balava",
+ "moonSign": "Leo",
+ "rahuKaal": "16:52 – 18:16",
+ "abhijitMuhurta": "12:18 – 13:03"
+}

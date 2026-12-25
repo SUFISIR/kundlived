@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-19",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:22",
+ "sunset": "18:16",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Brahma",
+ "karana": "Vishti",
+ "moonSign": "Taurus",
+ "rahuKaal": "15:32 – 16:54",
+ "abhijitMuhurta": "12:27 – 13:11"
+}

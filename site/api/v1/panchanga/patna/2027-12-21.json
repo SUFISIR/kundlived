@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-21",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:35",
+ "sunset": "16:59",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Taitila",
+ "moonSign": "Virgo",
+ "rahuKaal": "14:23 – 15:41",
+ "abhijitMuhurta": "11:26 – 12:08"
+}

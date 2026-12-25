@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-15",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:59",
+ "sunset": "19:03",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Ayushman",
+ "karana": "Taitila",
+ "moonSign": "Capricorn",
+ "rahuKaal": "17:25 – 19:03",
+ "abhijitMuhurta": "12:05 – 12:57"
+}

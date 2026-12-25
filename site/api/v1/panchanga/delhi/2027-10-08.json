@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-08",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:21",
+ "sunset": "17:55",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Atiganda",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "10:41 – 12:08",
+ "abhijitMuhurta": "11:45 – 12:31"
+}

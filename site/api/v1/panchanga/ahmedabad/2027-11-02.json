@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-02",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:48",
+ "sunset": "17:57",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 4,
+  "lord": "Mercury"
+ },
+ "yoga": "Atiganda",
+ "karana": "Vishti",
+ "moonSign": "Scorpio",
+ "rahuKaal": "15:10 – 16:33",
+ "abhijitMuhurta": "12:00 – 12:45"
+}

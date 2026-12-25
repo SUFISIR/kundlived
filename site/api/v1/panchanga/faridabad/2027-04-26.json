@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-26",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:49",
+ "sunset": "18:48",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Shiva",
+ "karana": "Taitila",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "07:26 – 09:03",
+ "abhijitMuhurta": "11:52 – 12:44"
+}

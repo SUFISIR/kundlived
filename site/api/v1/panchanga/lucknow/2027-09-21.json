@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-21",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:57",
+ "sunset": "18:00",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Vajra",
+ "karana": "Taitila",
+ "moonSign": "Taurus",
+ "rahuKaal": "14:59 – 16:30",
+ "abhijitMuhurta": "11:35 – 12:23"
+}

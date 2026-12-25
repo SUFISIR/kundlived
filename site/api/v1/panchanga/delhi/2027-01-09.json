@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-09",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "07:19",
+ "sunset": "17:37",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Harshana",
+ "karana": "Balava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "09:53 – 11:10",
+ "abhijitMuhurta": "12:07 – 12:48"
+}

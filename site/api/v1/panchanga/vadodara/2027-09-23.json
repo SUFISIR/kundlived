@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-23",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:29",
+ "sunset": "18:29",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Balava",
+ "moonSign": "Gemini",
+ "rahuKaal": "13:59 – 15:29",
+ "abhijitMuhurta": "12:05 – 12:53"
+}

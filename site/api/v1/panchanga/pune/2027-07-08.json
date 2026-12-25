@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-08",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:07",
+ "sunset": "19:11",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Balava",
+ "moonSign": "Leo",
+ "rahuKaal": "14:17 – 15:55",
+ "abhijitMuhurta": "12:13 – 13:05"
+}

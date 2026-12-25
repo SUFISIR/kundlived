@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-15",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:03",
+ "sunset": "17:21",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 4,
+  "lord": "Rahu"
+ },
+ "yoga": "Shukla",
+ "karana": "Gara",
+ "moonSign": "Gemini",
+ "rahuKaal": "12:12 – 13:30",
+ "abhijitMuhurta": "11:52 – 12:33"
+}

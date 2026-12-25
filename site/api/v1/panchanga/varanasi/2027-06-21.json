@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-21",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:12",
+ "sunset": "18:47",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Brahma",
+ "karana": "Gara",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "06:54 – 08:36",
+ "abhijitMuhurta": "11:32 – 12:26"
+}

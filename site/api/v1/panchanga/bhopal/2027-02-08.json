@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-08",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:01",
+ "sunset": "18:08",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Parigha",
+ "karana": "Balava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "08:24 – 09:47",
+ "abhijitMuhurta": "12:12 – 12:56"
+}

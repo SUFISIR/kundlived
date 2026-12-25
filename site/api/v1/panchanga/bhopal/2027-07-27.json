@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-27",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:52",
+ "sunset": "19:01",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Shula",
+ "karana": "Kaulava",
+ "moonSign": "Aries",
+ "rahuKaal": "15:44 – 17:22",
+ "abhijitMuhurta": "12:00 – 12:53"
+}

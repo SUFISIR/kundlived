@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-03",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:50",
+ "sunset": "18:27",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "12:38 – 14:05",
+ "abhijitMuhurta": "12:15 – 13:01"
+}

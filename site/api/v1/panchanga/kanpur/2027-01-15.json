@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-15",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "07:02",
+ "sunset": "17:33",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Shiva",
+ "karana": "Vanija",
+ "moonSign": "Pisces",
+ "rahuKaal": "10:59 – 12:18",
+ "abhijitMuhurta": "11:56 – 12:39"
+}

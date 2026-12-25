@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-13",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:41",
+ "sunset": "19:24",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Sadhya",
+ "karana": "Gara",
+ "moonSign": "Libra",
+ "rahuKaal": "15:58 – 17:41",
+ "abhijitMuhurta": "12:05 – 13:00"
+}

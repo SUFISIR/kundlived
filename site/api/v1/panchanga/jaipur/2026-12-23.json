@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-23",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:16",
+ "sunset": "17:35",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Shubha",
+ "karana": "Vanija",
+ "moonSign": "Taurus",
+ "rahuKaal": "12:25 – 13:43",
+ "abhijitMuhurta": "12:05 – 12:46"
+}

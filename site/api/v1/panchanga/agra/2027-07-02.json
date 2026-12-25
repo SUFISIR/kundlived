@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-02",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:31",
+ "sunset": "19:12",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Ganda",
+ "karana": "Vanija",
+ "moonSign": "Taurus",
+ "rahuKaal": "10:39 – 12:21",
+ "abhijitMuhurta": "11:54 – 12:49"
+}

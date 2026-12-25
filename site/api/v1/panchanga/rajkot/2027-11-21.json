@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-21",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:06",
+ "sunset": "17:58",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 2,
+  "lord": "Ketu"
+ },
+ "yoga": "Indra",
+ "karana": "Kaulava",
+ "moonSign": "Leo",
+ "rahuKaal": "16:36 – 17:58",
+ "abhijitMuhurta": "12:10 – 12:54"
+}

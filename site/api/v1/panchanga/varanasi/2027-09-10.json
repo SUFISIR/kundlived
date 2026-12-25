@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-10",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:45",
+ "sunset": "18:04",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Gara",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "10:22 – 11:55",
+ "abhijitMuhurta": "11:30 – 12:19"
+}

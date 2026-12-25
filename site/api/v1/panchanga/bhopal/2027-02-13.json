@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-13",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:58",
+ "sunset": "18:11",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Shukla",
+ "karana": "Gara",
+ "moonSign": "Aries",
+ "rahuKaal": "09:46 – 11:10",
+ "abhijitMuhurta": "12:12 – 12:57"
+}

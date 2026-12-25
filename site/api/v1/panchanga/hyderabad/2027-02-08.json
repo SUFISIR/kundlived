@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-08",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:49",
+ "sunset": "18:10",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Parigha",
+ "karana": "Balava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "08:14 – 09:39",
+ "abhijitMuhurta": "12:07 – 12:52"
+}

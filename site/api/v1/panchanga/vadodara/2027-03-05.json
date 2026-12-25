@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-05",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:59",
+ "sunset": "18:38",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Parigha",
+ "karana": "Taitila",
+ "moonSign": "Capricorn",
+ "rahuKaal": "11:21 – 12:48",
+ "abhijitMuhurta": "12:25 – 13:12"
+}

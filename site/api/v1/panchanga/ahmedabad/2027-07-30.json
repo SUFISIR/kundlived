@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-30",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:13",
+ "sunset": "19:18",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Dhruva",
+ "karana": "Kaulava",
+ "moonSign": "Taurus",
+ "rahuKaal": "11:07 – 12:46",
+ "abhijitMuhurta": "12:19 – 13:12"
+}

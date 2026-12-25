@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-26",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:46",
+ "sunset": "18:29",
+ "tithi": "Navami",
+ "tithiNo": 24,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 3,
+  "lord": "Moon"
+ },
+ "yoga": "Harshana",
+ "karana": "Taitila",
+ "moonSign": "Taurus",
+ "rahuKaal": "13:43 – 15:18",
+ "abhijitMuhurta": "11:42 – 12:33"
+}

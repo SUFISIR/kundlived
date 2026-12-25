@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-12",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:07",
+ "sunset": "17:21",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Siddha",
+ "karana": "Gara",
+ "moonSign": "Taurus",
+ "rahuKaal": "16:04 – 17:21",
+ "abhijitMuhurta": "11:53 – 12:34"
+}

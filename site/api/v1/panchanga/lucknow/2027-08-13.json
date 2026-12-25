@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-13",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:40",
+ "sunset": "18:41",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "10:33 – 12:11",
+ "abhijitMuhurta": "11:44 – 12:37"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-21",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:26",
+ "sunset": "18:28",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Vajra",
+ "karana": "Taitila",
+ "moonSign": "Taurus",
+ "rahuKaal": "15:28 – 16:58",
+ "abhijitMuhurta": "12:03 – 12:51"
+}

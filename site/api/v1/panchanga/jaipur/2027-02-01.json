@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-01",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:16",
+ "sunset": "18:04",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Dhruva",
+ "karana": "Vishti",
+ "moonSign": "Scorpio",
+ "rahuKaal": "08:37 – 09:58",
+ "abhijitMuhurta": "12:18 – 13:02"
+}

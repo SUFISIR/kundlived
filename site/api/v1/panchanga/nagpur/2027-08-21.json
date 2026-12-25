@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-21",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:57",
+ "sunset": "18:35",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 4,
+  "lord": "Saturn"
+ },
+ "yoga": "Shula",
+ "karana": "Bava",
+ "moonSign": "Pisces",
+ "rahuKaal": "09:07 – 10:42",
+ "abhijitMuhurta": "11:51 – 12:42"
+}

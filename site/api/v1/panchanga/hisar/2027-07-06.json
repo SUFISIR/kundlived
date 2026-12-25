@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-06",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:37",
+ "sunset": "19:25",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 4,
+  "lord": "Saturn"
+ },
+ "yoga": "Harshana",
+ "karana": "Taitila",
+ "moonSign": "Cancer",
+ "rahuKaal": "15:58 – 17:42",
+ "abhijitMuhurta": "12:04 – 12:59"
+}

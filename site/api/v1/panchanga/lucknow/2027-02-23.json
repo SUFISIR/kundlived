@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-23",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:40",
+ "sunset": "17:59",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Shula",
+ "karana": "Vanija",
+ "moonSign": "Virgo",
+ "rahuKaal": "15:09 – 16:34",
+ "abhijitMuhurta": "11:57 – 12:42"
+}

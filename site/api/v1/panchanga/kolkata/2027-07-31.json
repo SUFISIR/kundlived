@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-31",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:11",
+ "sunset": "18:14",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Gara",
+ "moonSign": "Gemini",
+ "rahuKaal": "08:27 – 10:04",
+ "abhijitMuhurta": "11:16 – 12:08"
+}

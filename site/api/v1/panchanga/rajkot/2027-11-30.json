@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-30",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:12",
+ "sunset": "17:57",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 2,
+  "lord": "Ketu"
+ },
+ "yoga": "Shula",
+ "karana": "Kaulava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "15:16 – 16:37",
+ "abhijitMuhurta": "12:13 – 12:56"
+}

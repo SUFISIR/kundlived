@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-30",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:36",
+ "sunset": "17:59",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 4,
+  "lord": "Rahu"
+ },
+ "yoga": "Ayushman",
+ "karana": "Bava",
+ "moonSign": "Libra",
+ "rahuKaal": "09:27 – 10:52",
+ "abhijitMuhurta": "11:55 – 12:40"
+}

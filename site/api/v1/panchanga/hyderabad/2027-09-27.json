@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-27",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:09",
+ "sunset": "18:05",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 4,
+  "lord": "Mercury"
+ },
+ "yoga": "Siddha",
+ "karana": "Kaulava",
+ "moonSign": "Cancer",
+ "rahuKaal": "07:38 – 09:08",
+ "abhijitMuhurta": "11:43 – 12:30"
+}

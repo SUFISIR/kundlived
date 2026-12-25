@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-25",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:13",
+ "sunset": "18:36",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Shukla",
+ "karana": "Kaulava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "15:15 – 16:56",
+ "abhijitMuhurta": "11:28 – 12:21"
+}

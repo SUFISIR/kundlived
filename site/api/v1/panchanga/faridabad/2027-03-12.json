@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-12",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:38",
+ "sunset": "18:23",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Indra",
+ "karana": "Vishti",
+ "moonSign": "Aries",
+ "rahuKaal": "11:02 – 12:30",
+ "abhijitMuhurta": "12:07 – 12:54"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-16",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "07:12",
+ "sunset": "17:31",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 4,
+  "lord": "Jupiter"
+ },
+ "yoga": "Brahma",
+ "karana": "Vishti",
+ "moonSign": "Cancer",
+ "rahuKaal": "13:39 – 14:56",
+ "abhijitMuhurta": "12:01 – 12:42"
+}

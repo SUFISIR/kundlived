@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-10",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:46",
+ "sunset": "17:57",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Harshana",
+ "karana": "Vishti",
+ "moonSign": "Pisces",
+ "rahuKaal": "12:22 – 13:46",
+ "abhijitMuhurta": "11:59 – 12:44"
+}

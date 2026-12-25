@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-27",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:38",
+ "sunset": "17:46",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Vajra",
+ "karana": "Taitila",
+ "moonSign": "Scorpio",
+ "rahuKaal": "08:40 – 10:11",
+ "abhijitMuhurta": "11:17 – 12:06"
+}

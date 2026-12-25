@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-26",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:40",
+ "sunset": "18:12",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 4,
+  "lord": "Rahu"
+ },
+ "yoga": "Dhruva",
+ "karana": "Gara",
+ "moonSign": "Libra",
+ "rahuKaal": "11:00 – 12:26",
+ "abhijitMuhurta": "12:03 – 12:49"
+}

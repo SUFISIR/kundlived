@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-19",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:30",
+ "sunset": "18:34",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Dhruva",
+ "karana": "Vishti",
+ "moonSign": "Aries",
+ "rahuKaal": "17:04 – 18:34",
+ "abhijitMuhurta": "12:08 – 12:56"
+}

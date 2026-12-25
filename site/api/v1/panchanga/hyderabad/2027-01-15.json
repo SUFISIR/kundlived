@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-15",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:53",
+ "sunset": "17:57",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 2,
+  "lord": "Mercury"
+ },
+ "yoga": "Shiva",
+ "karana": "Vanija",
+ "moonSign": "Pisces",
+ "rahuKaal": "11:02 – 12:25",
+ "abhijitMuhurta": "12:03 – 12:47"
+}

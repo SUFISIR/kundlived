@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-02",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:31",
+ "sunset": "18:35",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Indra",
+ "karana": "Bava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "16:57 – 18:35",
+ "abhijitMuhurta": "11:37 – 12:29"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-28",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "07:15",
+ "sunset": "17:52",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Dhriti",
+ "karana": "Vishti",
+ "moonSign": "Virgo",
+ "rahuKaal": "13:53 – 15:13",
+ "abhijitMuhurta": "12:12 – 12:55"
+}

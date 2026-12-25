@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-07",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:32",
+ "sunset": "17:48",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Vajra",
+ "karana": "Balava",
+ "moonSign": "Aquarius",
+ "rahuKaal": "14:59 – 16:24",
+ "abhijitMuhurta": "11:48 – 12:33"
+}

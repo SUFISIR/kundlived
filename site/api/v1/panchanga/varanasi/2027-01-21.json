@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-21",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:48",
+ "sunset": "17:29",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Gara",
+ "moonSign": "Gemini",
+ "rahuKaal": "13:29 – 14:49",
+ "abhijitMuhurta": "11:48 – 12:30"
+}

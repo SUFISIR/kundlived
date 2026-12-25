@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-01",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:36",
+ "sunset": "17:32",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 4,
+  "lord": "Saturn"
+ },
+ "yoga": "Shobhana",
+ "karana": "Gara",
+ "moonSign": "Scorpio",
+ "rahuKaal": "07:58 – 09:20",
+ "abhijitMuhurta": "11:42 – 12:26"
+}

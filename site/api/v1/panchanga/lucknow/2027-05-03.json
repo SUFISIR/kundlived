@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-03",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:30",
+ "sunset": "18:35",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Kaulava",
+ "moonSign": "Pisces",
+ "rahuKaal": "07:08 – 08:47",
+ "abhijitMuhurta": "11:37 – 12:29"
+}

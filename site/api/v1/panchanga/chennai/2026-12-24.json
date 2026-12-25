@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-24",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:31",
+ "sunset": "17:45",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Shukla",
+ "karana": "Bava",
+ "moonSign": "Gemini",
+ "rahuKaal": "13:32 – 14:56",
+ "abhijitMuhurta": "11:45 – 12:30"
+}

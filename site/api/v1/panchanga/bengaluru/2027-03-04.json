@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-04",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:37",
+ "sunset": "18:25",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Variyan",
+ "karana": "Balava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "13:59 – 15:28",
+ "abhijitMuhurta": "12:07 – 12:55"
+}

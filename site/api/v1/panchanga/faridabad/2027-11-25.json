@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-25",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:54",
+ "sunset": "17:20",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Ayushman",
+ "karana": "Taitila",
+ "moonSign": "Libra",
+ "rahuKaal": "13:25 – 14:43",
+ "abhijitMuhurta": "11:46 – 12:28"
+}

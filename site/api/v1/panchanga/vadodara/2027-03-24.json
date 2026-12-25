@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-24",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:41",
+ "sunset": "18:45",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Dhruva",
+ "karana": "Gara",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:43 – 14:14",
+ "abhijitMuhurta": "12:19 – 13:07"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-25",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:13",
+ "sunset": "18:57",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 4,
+  "lord": "Mercury"
+ },
+ "yoga": "Parigha",
+ "karana": "Kaulava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "17:21 – 18:57",
+ "abhijitMuhurta": "12:10 – 13:00"
+}

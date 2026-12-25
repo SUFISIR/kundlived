@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-09",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:19",
+ "sunset": "18:28",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Shiva",
+ "karana": "Taitila",
+ "moonSign": "Aquarius",
+ "rahuKaal": "15:41 – 17:04",
+ "abhijitMuhurta": "12:31 – 13:16"
+}

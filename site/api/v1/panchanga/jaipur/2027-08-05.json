@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-05",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:57",
+ "sunset": "19:08",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Leo",
+ "rahuKaal": "14:11 – 15:50",
+ "abhijitMuhurta": "12:06 – 12:59"
+}

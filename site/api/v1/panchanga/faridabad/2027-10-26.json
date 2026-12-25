@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-26",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:31",
+ "sunset": "17:37",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Brahma",
+ "karana": "Kaulava",
+ "moonSign": "Leo",
+ "rahuKaal": "14:50 – 16:14",
+ "abhijitMuhurta": "11:42 – 12:26"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-16",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:34",
+ "sunset": "18:26",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Ayushman",
+ "karana": "Bava",
+ "moonSign": "Gemini",
+ "rahuKaal": "15:28 – 16:57",
+ "abhijitMuhurta": "12:06 – 12:53"
+}

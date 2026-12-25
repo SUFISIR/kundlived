@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-18",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:26",
+ "sunset": "17:40",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Ayushman",
+ "karana": "Balava",
+ "moonSign": "Gemini",
+ "rahuKaal": "13:27 – 14:52",
+ "abhijitMuhurta": "11:41 – 12:26"
+}

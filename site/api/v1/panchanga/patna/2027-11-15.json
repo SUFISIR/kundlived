@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-15",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:10",
+ "sunset": "16:57",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Krittika",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Parigha",
+ "karana": "Kaulava",
+ "moonSign": "Taurus",
+ "rahuKaal": "07:31 – 08:52",
+ "abhijitMuhurta": "11:12 – 11:55"
+}

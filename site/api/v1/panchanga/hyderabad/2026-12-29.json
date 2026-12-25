@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-29",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:48",
+ "sunset": "17:47",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Ayushman",
+ "karana": "Vanija",
+ "moonSign": "Leo",
+ "rahuKaal": "15:02 – 16:24",
+ "abhijitMuhurta": "11:56 – 12:39"
+}

@@ -1,0 +1,341 @@
+name: generate-pages
+
+# Daily regeneration of the static SEO pages + static JSON API
+# (tools/gen-pages). The generator computes everything from the
+# site's own engine modules, the full Node verification battery
+# verifies the output, and only then is the result published (via
+# the bot PR flow below) — the Git-connected Cloudflare Pages
+# deploy picks the merge up like any other push to main.
+# Generation never runs inside the Pages build.
+#
+# Why a PR + dispatched checks (the deadlock): main has classic
+# branch protection requiring the verify + verify-api status
+# checks, strict (branch must be up to date with main),
+# enforce_admins=false. Commits and PRs created with GITHUB_TOKEN
+# do not trigger workflows (GitHub's recursion guard; the
+# exceptions are workflow_dispatch and repository_dispatch), so a
+# direct bot push could never produce the required checks on its
+# own commit and is rejected (daily since 2026-12-11), and a
+# token-created PR gets no auto-triggered verify run either. A
+# ruleset bypass for GitHub Actions is not available on a personal
+# repo ("Actor GitHub Actions integration must be part of the
+# ruleset source or owner organization"). But workflow_dispatch
+# with GITHUB_TOKEN IS allowed, so this workflow:
+#   1. generates, then runs the full battery in-workflow (below);
+#   2. if site/ changed, pushes it to an unprotected branch
+#      bot/daily-<IST date>-<run_id> created from current HEAD;
+#   3. opens a PR to main;
+#   4. dispatches verify.yml on the bot branch (verify.yml must
+#      declare a workflow_dispatch trigger) and waits for the run
+#      whose headSha is the bot commit — run conclusion success
+#      means both required jobs (verify + verify-api) passed on
+#      exactly the PR head commit;
+#   5. merges the PR (merge commit, branch deleted). The branch
+#      starts up to date (created from main HEAD); if main moved
+#      meanwhile and strict protection reports the PR BEHIND, the
+#      branch is updated, verify is re-dispatched on the new head
+#      SHA, waited on again, and the merge retried (one retry).
+#
+# The in-workflow battery is still the first gate: the same full
+# Node battery as verify.yml's Node step (37 suites, including
+# verify-phaseC, verify-combined and verify-phaseF) against the
+# freshly generated output, plus verify.yml's Cloudflare Pages
+# 25 MB file-size guard, all before any PR exists. verify-api is
+# not re-run in-workflow (these commits change generated data
+# only, never the API service code), but the dispatched verify.yml
+# run does execute it, so both required checks are genuinely
+# produced on the PR head. If anything fails, nothing is merged
+# to main (a created PR is left open, its URL included in the
+# alert) and a "Daily generation failing" issue is opened /
+# updated, closed again on the next successful run. The separate
+# freshness.yml watchdog independently checks the deployed site's
+# generatedAt stamp, so a silently stalled pipeline is caught even
+# if this workflow stops running entirely.
+
+on:
+  schedule:
+    # Daily at 00:15 IST (= 18:45 UTC) — regenerates the today-shaped
+    # Panchang API (/api/panchang/*.json), the Panchang pages, the daily
+    # post (/daily/ + /out/daily-post.txt), the RSS feed (/feed.xml),
+    # the ICS calendar feeds and the sitemap lastmod values, then the
+    # bot PR merge below redeploys via the Git-connected Cloudflare Pages
+    # build. The generator anchors on the Asia/Kolkata date, so this
+    # 00:15 IST run labels pages with the new IST day. (Equivalent
+    # without GitHub Actions: a Cloudflare Pages deploy hook POSTed by
+    # any 00:15 IST scheduler would rebuild the same committed output;
+    # the Git route is used because generation itself must run where
+    # Node + the engine live.)
+    - cron: "45 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+  issues: write
+
+# A manual dispatch must not race the scheduled run's push.
+concurrency:
+  group: generate-pages
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      # Pillow renders the daily Panchang share image (the generator
+      # falls back to a themed SVG when Pillow is unavailable).
+      - name: Install Pillow for the daily image
+        run: pip install pillow
+
+      - name: Generate static pages + API
+        run: node tools/gen-pages/generate.mjs
+
+      # Same guard as verify.yml: Cloudflare Pages rejects any single
+      # file over 25 MB and fails the whole deployment.
+      - name: Guard the Cloudflare Pages 25 MB single-file limit
+        run: |
+          BIG=$(find site -type f -size +25M)
+          if [ -n "$BIG" ]; then echo "Files over the Pages 25 MB limit:"; echo "$BIG"; exit 1; fi
+          echo "No oversized files in site/."
+
+      # verify.mjs cross-checks 3 sanity charts against the Swiss
+      # Ephemeris via a Python oracle at a fixed local path
+      # (tests/pyjhora_ref.py, needs only pyswisseph). Provision a
+      # venv at that exact path, exactly as verify.yml does, so the
+      # battery below runs unchanged.
+      - name: Provision the Swiss Ephemeris oracle for verify.mjs
+        run: |
+          sudo mkdir -p /home/hatch/workspace/research_notes/kundli-github-upgrade-20261206
+          sudo chown -R "$USER" /home/hatch
+          python3 -m venv /home/hatch/workspace/research_notes/kundli-github-upgrade-20261206/venv
+          /home/hatch/workspace/research_notes/kundli-github-upgrade-20261206/venv/bin/pip install --quiet pyswisseph==2.10.3.2
+
+      # THE GATE (see header): the full Node battery, same suite list
+      # as verify.yml's "Node verification suites" step. This includes
+      # verify-phaseC / verify-combined / verify-phaseF, which check
+      # the output generated above (verify-phaseC reads the new
+      # generatedAt stamp from site/api/v1/index.json), so they are
+      # not repeated as separate steps. Keep this list in sync with
+      # verify.yml.
+      - name: Node verification suites (full battery, pre-PR gate)
+        working-directory: site
+        run: |
+          set -e
+          for t in verify verify-phase2 verify-phase3-6 \
+                   verify-stageA verify-stageB verify-stageC verify-stageD \
+                   verify-stageE verify-stageF verify-stageG verify-stageH \
+                   verify-stageI verify-stageJ \
+                   verify-benchmark verify-btr verify-tz verify-review2 \
+                   verify-plain verify-sangam verify-profiles i18n-coverage \
+                   verify-phaseA verify-kp249 verify-yogas \
+                   verify-worker verify-themes verify-batch2 verify-batch3 verify-phaseB verify-phaseB2 verify-phaseC verify-phaseD verify-phaseE verify-seo verify-combined verify-shellfix verify-phaseF; do
+            echo "=== $t ==="
+            node "tests/$t.mjs"
+          done
+
+      # Publish via bot PR + dispatched verify (see header). Direct
+      # push to main is rejected by branch protection and a
+      # token-created PR does not auto-trigger verify, so: push an
+      # unprotected bot branch, open the PR, dispatch verify.yml on
+      # that branch (requires a workflow_dispatch trigger in
+      # verify.yml), wait for that run on the exact head SHA, then
+      # merge. One retry if main moved and strict protection
+      # reports the PR BEHIND: update-branch, re-dispatch, re-wait,
+      # merge. On any failure the PR (if created) is left open; its
+      # URL is written to $RUNNER_TEMP/pr-url.txt immediately so
+      # the failure-issue step can include it even if this step
+      # dies later.
+      - name: Publish regenerated output via bot PR
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git config user.name "kundlived-bot"
+          git config user.email "actions@github.com"
+          git add -A site
+          if git diff --cached --quiet; then
+            echo "No changes in site/ — nothing to publish."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          IST_DATE=$(TZ=Asia/Kolkata date +%F)
+          BRANCH="bot/daily-${IST_DATE}-${RUN_ID}"
+          git switch -c "$BRANCH"
+          git commit -m "Daily regeneration (${IST_DATE} IST)"
+          HEAD_SHA=$(git rev-parse HEAD)
+          git push origin "$BRANCH"
+          echo "Pushed $BRANCH @ $HEAD_SHA"
+
+          PR_BODY="Automated daily regeneration of site/ (IST date ${IST_DATE}).
+
+          The full Node verification battery (37 suites) and the Cloudflare Pages 25 MB guard already passed in-workflow before this PR was created: ${RUN_URL}
+
+          Merging is gated by the required verify + verify-api checks, dispatched on this branch by the generate-pages workflow (PRs created with GITHUB_TOKEN do not auto-trigger workflows)."
+          PR_URL=$(gh pr create --base main --head "$BRANCH" \
+            --title "Daily regeneration (${IST_DATE})" --body "$PR_BODY")
+          echo "$PR_URL" > "$RUNNER_TEMP/pr-url.txt"
+          echo "pr_url=$PR_URL" >> "$GITHUB_OUTPUT"
+          echo "Opened PR: $PR_URL"
+
+          # Detach so `gh pr merge --delete-branch` can delete the
+          # local bot branch too. HEAD stays on the bot commit, so
+          # the IndexNow step's HEAD~1..HEAD diff is exactly the
+          # generated changes (also after an update-branch retry,
+          # which only moves the remote branch).
+          git switch --detach HEAD
+
+          # Dispatch verify.yml on the bot branch and wait for the
+          # workflow_dispatch run whose headSha is $1. Run
+          # conclusion success covers both required jobs (verify +
+          # verify-api). Poll every 30 s, give up after ~25 min.
+          dispatch_and_wait() {
+            local sha="$1"
+            echo "Dispatching verify.yml on $BRANCH @ $sha"
+            gh workflow run verify.yml --ref "$BRANCH"
+            local deadline=$(( $(date +%s) + 1500 ))
+            local row run_id status conclusion run_url
+            while :; do
+              row=$(gh run list --workflow verify.yml --branch "$BRANCH" \
+                --limit 20 \
+                --json databaseId,headSha,status,conclusion,event,url \
+                --jq "[.[] | select(.headSha == \"$sha\" and .event == \"workflow_dispatch\")][0] | if . == null then empty else [.databaseId, .status, .conclusion, .url] | @tsv end") || row=""
+              if [ -n "$row" ]; then
+                IFS=$'\t' read -r run_id status conclusion run_url <<< "$row"
+                echo "verify run $run_id: status=$status conclusion=${conclusion:-pending} $run_url"
+                if [ "$status" = "completed" ]; then
+                  if [ "$conclusion" = "success" ]; then
+                    return 0
+                  fi
+                  echo "::error::Dispatched verify run $run_id concluded '$conclusion': $run_url"
+                  return 1
+                fi
+              else
+                echo "Dispatched verify run for $sha not visible yet."
+              fi
+              if [ "$(date +%s)" -ge "$deadline" ]; then
+                echo "::error::Timed out after ~25 min waiting for verify on $sha"
+                return 1
+              fi
+              sleep 30
+            done
+          }
+
+          for attempt in 1 2; do
+            dispatch_and_wait "$HEAD_SHA"
+            if gh pr merge "$PR_URL" --merge --delete-branch; then
+              echo "Merged $PR_URL"
+              break
+            fi
+            # Merge failed. mergeStateStatus is computed async, so
+            # poll briefly until it settles before deciding.
+            PR_STATE="" MERGE_STATE=""
+            for i in $(seq 1 6); do
+              row=$(gh pr view "$PR_URL" --json state,mergeStateStatus \
+                --jq '[.state, .mergeStateStatus] | @tsv') || row=""
+              if [ -n "$row" ]; then
+                IFS=$'\t' read -r PR_STATE MERGE_STATE <<< "$row"
+              fi
+              [ -n "$MERGE_STATE" ] && [ "$MERGE_STATE" != "UNKNOWN" ] && break
+              sleep 10
+            done
+            echo "Merge attempt $attempt failed: state=${PR_STATE:-?} mergeStateStatus=${MERGE_STATE:-?}"
+            if [ "$PR_STATE" = "MERGED" ]; then
+              echo "PR is merged despite the merge command error."
+              break
+            fi
+            if [ "$attempt" -eq 1 ] && [ "$MERGE_STATE" = "BEHIND" ]; then
+              echo "main moved; updating PR branch and re-dispatching verify."
+              gh pr update-branch "$PR_URL"
+              NEW_SHA=""
+              for i in $(seq 1 24); do
+                NEW_SHA=$(gh pr view "$PR_URL" --json headRefOid --jq '.headRefOid') || NEW_SHA=""
+                if [ -n "$NEW_SHA" ] && [ "$NEW_SHA" != "$HEAD_SHA" ]; then
+                  break
+                fi
+                sleep 5
+              done
+              if [ -z "$NEW_SHA" ] || [ "$NEW_SHA" = "$HEAD_SHA" ]; then
+                echo "::error::PR head did not move after update-branch; PR left open: $PR_URL"
+                exit 1
+              fi
+              HEAD_SHA="$NEW_SHA"
+              continue
+            fi
+            echo "::error::gh pr merge failed (state=${PR_STATE:-?}, mergeStateStatus=${MERGE_STATE:-?}); PR left open: $PR_URL"
+            exit 1
+          done
+
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # IndexNow (Bing/DuckDuckGo/Yandex family — Google does not
+      # participate): ping the URLs this regeneration changed.
+      # Local HEAD is still the bot commit (see publish step), so
+      # HEAD~1..HEAD is the generated diff that just merged.
+      - name: Submit changed URLs to IndexNow
+        if: steps.publish.outputs.changed == 'true'
+        continue-on-error: true
+        run: node tools/gen-pages/indexnow.mjs --from-git HEAD~1..HEAD
+
+      # Failure alerting: one idempotent tracking issue. Search open
+      # issues for the exact title first; comment on it if it exists,
+      # create it otherwise — never a fresh issue per failed run.
+      - name: Open/update failure issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Daily generation failing"
+          NUM=$(gh issue list --state open --search "in:title \"$TITLE\"" \
+            --json number,title \
+            --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+          # If the failure happened after PR creation, the publish
+          # step left the PR open and recorded its URL here.
+          PR_URL=""
+          if [ -f "$RUNNER_TEMP/pr-url.txt" ]; then
+            PR_URL=$(cat "$RUNNER_TEMP/pr-url.txt")
+          fi
+          PR_LINE=""
+          if [ -n "$PR_URL" ]; then
+            PR_LINE="
+
+          Open PR (left open for inspection): $PR_URL"
+          fi
+          BODY="The daily generation workflow failed; no regenerated output was merged to main, so the deployed site keeps serving the previous day's pages.
+
+          Failed run: $RUN_URL$PR_LINE
+
+          This issue is updated on each failure and closed automatically by the next successful run."
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body "Still failing. Failed run: $RUN_URL$PR_LINE"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi
+
+      - name: Close failure issue on success
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          TITLE="Daily generation failing"
+          NUM=$(gh issue list --state open --search "in:title \"$TITLE\"" \
+            --json number,title \
+            --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body "Daily generation succeeded again: $RUN_URL — closing."
+            gh issue close "$NUM"
+          else
+            echo "No open '$TITLE' issue."
+          fi

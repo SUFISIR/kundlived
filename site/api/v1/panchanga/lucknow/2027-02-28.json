@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-28",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:35",
+ "sunset": "18:02",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Harshana",
+ "karana": "Balava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "16:36 – 18:02",
+ "abhijitMuhurta": "11:56 – 12:41"
+}

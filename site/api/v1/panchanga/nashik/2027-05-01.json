@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-01",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:09",
+ "sunset": "18:54",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Brahma",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "09:20 – 10:56",
+ "abhijitMuhurta": "12:06 – 12:57"
+}

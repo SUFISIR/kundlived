@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-18",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:17",
+ "sunset": "18:24",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Gara",
+ "moonSign": "Pisces",
+ "rahuKaal": "09:19 – 10:49",
+ "abhijitMuhurta": "11:56 – 12:45"
+}

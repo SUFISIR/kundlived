@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-22",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:55",
+ "sunset": "18:48",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Revati",
+  "pada": 4,
+  "lord": "Mercury"
+ },
+ "yoga": "Ganda",
+ "karana": "Kaulava",
+ "moonSign": "Pisces",
+ "rahuKaal": "17:11 – 18:48",
+ "abhijitMuhurta": "11:56 – 12:47"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-05",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:46",
+ "sunset": "19:01",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Priti",
+ "karana": "Vishti",
+ "moonSign": "Aries",
+ "rahuKaal": "12:24 – 14:03",
+ "abhijitMuhurta": "11:57 – 12:50"
+}

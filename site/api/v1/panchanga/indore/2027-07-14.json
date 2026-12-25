@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-14",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:53",
+ "sunset": "19:10",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Shubha",
+ "karana": "Vishti",
+ "moonSign": "Scorpio",
+ "rahuKaal": "12:32 – 14:11",
+ "abhijitMuhurta": "12:05 – 12:58"
+}

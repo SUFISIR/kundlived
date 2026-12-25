@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-15",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:07",
+ "sunset": "17:59",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 4,
+  "lord": "Rahu"
+ },
+ "yoga": "Shukla",
+ "karana": "Gara",
+ "moonSign": "Gemini",
+ "rahuKaal": "12:33 – 13:54",
+ "abhijitMuhurta": "12:11 – 12:55"
+}

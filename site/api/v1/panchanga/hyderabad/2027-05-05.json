@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-05",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:52",
+ "sunset": "18:33",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Priti",
+ "karana": "Vishti",
+ "moonSign": "Aries",
+ "rahuKaal": "12:12 – 13:48",
+ "abhijitMuhurta": "11:47 – 12:38"
+}

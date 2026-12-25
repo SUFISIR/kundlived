@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-05",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:41",
+ "sunset": "18:54",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Priti",
+ "karana": "Vishti",
+ "moonSign": "Aries",
+ "rahuKaal": "12:18 – 13:57",
+ "abhijitMuhurta": "11:51 – 12:44"
+}

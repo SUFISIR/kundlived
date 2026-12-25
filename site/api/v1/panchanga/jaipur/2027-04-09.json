@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-09",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:13",
+ "sunset": "18:44",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Priti",
+ "karana": "Taitila",
+ "moonSign": "Aries",
+ "rahuKaal": "10:54 – 12:28",
+ "abhijitMuhurta": "12:03 – 12:53"
+}

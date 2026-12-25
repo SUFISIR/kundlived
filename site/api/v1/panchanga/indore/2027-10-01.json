@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-01",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:21",
+ "sunset": "18:10",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Indra",
+ "karana": "Balava",
+ "moonSign": "Virgo",
+ "rahuKaal": "10:47 – 12:16",
+ "abhijitMuhurta": "11:52 – 12:39"
+}

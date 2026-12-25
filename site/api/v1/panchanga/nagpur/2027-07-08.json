@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-08",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:41",
+ "sunset": "18:55",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Balava",
+ "moonSign": "Leo",
+ "rahuKaal": "13:57 – 15:37",
+ "abhijitMuhurta": "11:52 – 12:45"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-24",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "07:22",
+ "sunset": "17:30",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Shukla",
+ "karana": "Balava",
+ "moonSign": "Gemini",
+ "rahuKaal": "13:42 – 14:58",
+ "abhijitMuhurta": "12:06 – 12:46"
+}

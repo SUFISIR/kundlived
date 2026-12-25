@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-04",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "07:20",
+ "sunset": "18:00",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Vajra",
+ "karana": "Vanija",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "14:00 – 15:20",
+ "abhijitMuhurta": "12:19 – 13:01"
+}

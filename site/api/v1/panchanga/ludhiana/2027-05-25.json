@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-25",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "05:30",
+ "sunset": "19:16",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Shukla",
+ "karana": "Kaulava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "15:50 – 17:33",
+ "abhijitMuhurta": "11:56 – 12:51"
+}

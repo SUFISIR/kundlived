@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-22",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:05",
+ "sunset": "18:15",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Sukarma",
+ "karana": "Taitila",
+ "moonSign": "Leo",
+ "rahuKaal": "08:28 – 09:52",
+ "abhijitMuhurta": "12:17 – 13:02"
+}

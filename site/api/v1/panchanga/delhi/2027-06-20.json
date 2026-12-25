@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-20",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "05:27",
+ "sunset": "19:17",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Shukla",
+ "karana": "Kaulava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "17:33 – 19:17",
+ "abhijitMuhurta": "11:55 – 12:50"
+}

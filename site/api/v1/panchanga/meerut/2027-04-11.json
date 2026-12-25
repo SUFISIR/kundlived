@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-11",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:02",
+ "sunset": "18:38",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 3,
+  "lord": "Moon"
+ },
+ "yoga": "Saubhagya",
+ "karana": "Bava",
+ "moonSign": "Taurus",
+ "rahuKaal": "17:04 – 18:38",
+ "abhijitMuhurta": "11:55 – 12:45"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-16",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:44",
+ "sunset": "18:54",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Brahma",
+ "karana": "Taitila",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "10:40 – 12:19",
+ "abhijitMuhurta": "11:53 – 12:45"
+}

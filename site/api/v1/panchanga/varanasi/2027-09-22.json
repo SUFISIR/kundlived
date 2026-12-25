@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-22",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:50",
+ "sunset": "17:51",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Siddhi",
+ "karana": "Vanija",
+ "moonSign": "Taurus",
+ "rahuKaal": "11:50 – 13:20",
+ "abhijitMuhurta": "11:26 – 12:14"
+}

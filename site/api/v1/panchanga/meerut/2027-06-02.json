@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-02",
+ "city": "Meerut",
+ "citySlug": "meerut",
+ "place": {
+  "lat": 28.9845,
+  "lon": 77.7064,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:25",
+ "sunset": "19:09",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Shobhana",
+ "karana": "Taitila",
+ "moonSign": "Aries",
+ "rahuKaal": "12:17 – 14:00",
+ "abhijitMuhurta": "11:49 – 12:44"
+}

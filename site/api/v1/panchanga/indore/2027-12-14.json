@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-14",
+ "city": "Indore",
+ "citySlug": "indore",
+ "place": {
+  "lat": 22.7196,
+  "lon": 75.8577,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:02",
+ "sunset": "17:39",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Shubha",
+ "karana": "Balava",
+ "moonSign": "Gemini",
+ "rahuKaal": "15:00 – 16:20",
+ "abhijitMuhurta": "11:59 – 12:42"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-28",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:23",
+ "sunset": "17:59",
+ "tithi": "Panchami",
+ "tithiNo": 20,
+ "nakshatra": {
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
+ },
+ "yoga": "Priti",
+ "karana": "Taitila",
+ "moonSign": "Leo",
+ "rahuKaal": "08:42 – 10:02",
+ "abhijitMuhurta": "12:19 – 13:02"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-30",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:06",
+ "sunset": "18:44",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Sukarma",
+ "karana": "Bava",
+ "moonSign": "Aries",
+ "rahuKaal": "12:25 – 14:00",
+ "abhijitMuhurta": "12:00 – 12:51"
+}

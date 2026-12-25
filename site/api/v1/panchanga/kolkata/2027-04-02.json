@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-02",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:32",
+ "sunset": "17:48",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 3,
+  "lord": "Moon"
+ },
+ "yoga": "Siddha",
+ "karana": "Bava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "10:08 – 11:40",
+ "abhijitMuhurta": "11:15 – 12:04"
+}

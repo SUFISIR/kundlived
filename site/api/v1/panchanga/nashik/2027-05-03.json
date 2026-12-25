@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-03",
+ "city": "Nashik",
+ "citySlug": "nashik",
+ "place": {
+  "lat": 19.9975,
+  "lon": 73.7898,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:08",
+ "sunset": "18:55",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Kaulava",
+ "moonSign": "Pisces",
+ "rahuKaal": "07:44 – 09:20",
+ "abhijitMuhurta": "12:06 – 12:57"
+}

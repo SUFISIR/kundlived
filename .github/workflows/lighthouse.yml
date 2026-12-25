@@ -1,0 +1,47 @@
+name: lighthouse
+
+# Combined round (Part B): a manually-dispatched Lighthouse mobile
+# audit of the live homepage. CI numbers are a lab proxy only — real
+# Core Web Vitals field data comes from Search Console. The workflow
+# uploads the JSON + HTML reports as artifacts and never gates a
+# deploy on the score.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install Lighthouse + Chrome for Testing
+        run: |
+          set -e
+          npm install -g lighthouse
+          VER=$(curl -fsSL https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.parse(d).channels.Stable.version))")
+          echo "chrome-for-testing stable: $VER"
+          curl -fsSL "https://storage.googleapis.com/chrome-for-testing-public/$VER/linux64/chrome-linux64.zip" -o /tmp/chrome.zip
+          unzip -q /tmp/chrome.zip -d /tmp/chrome
+          echo "CHROME_PATH=/tmp/chrome/chrome-linux64/chrome" >> "$GITHUB_ENV"
+
+      - name: Audit the live homepage (mobile)
+        run: |
+          lighthouse https://kundlived.pages.dev/ \
+            --preset=perf \
+            --form-factor=mobile \
+            --screenEmulation.mobile \
+            --throttling-method=devtools \
+            --chrome-flags="--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage" \
+            --output=json --output=html \
+            --output-path=./lighthouse-home
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-homepage
+          path: |
+            lighthouse-home.report.json
+            lighthouse-home.report.html

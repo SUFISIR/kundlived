@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-08",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:13",
+ "sunset": "17:09",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Dhruva",
+ "karana": "Taitila",
+ "moonSign": "Aquarius",
+ "rahuKaal": "07:35 – 08:57",
+ "abhijitMuhurta": "11:19 – 12:03"
+}

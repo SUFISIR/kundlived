@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-12",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:52",
+ "sunset": "17:40",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Indra",
+ "karana": "Vishti",
+ "moonSign": "Aries",
+ "rahuKaal": "10:17 – 11:46",
+ "abhijitMuhurta": "11:22 – 12:10"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-20",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:07",
+ "sunset": "17:55",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Indra",
+ "karana": "Kaulava",
+ "moonSign": "Gemini",
+ "rahuKaal": "12:31 – 13:52",
+ "abhijitMuhurta": "12:09 – 12:52"
+}

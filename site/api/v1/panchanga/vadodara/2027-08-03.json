@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-03",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:13",
+ "sunset": "19:13",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 3,
+  "lord": "Mercury"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Bava",
+ "moonSign": "Cancer",
+ "rahuKaal": "15:58 – 17:35",
+ "abhijitMuhurta": "12:17 – 13:09"
+}

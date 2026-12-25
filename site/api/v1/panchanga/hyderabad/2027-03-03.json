@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-03",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:36",
+ "sunset": "18:19",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 2,
+  "lord": "Venus"
+ },
+ "yoga": "Vyatipata",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "12:28 – 13:55",
+ "abhijitMuhurta": "12:04 – 12:51"
+}

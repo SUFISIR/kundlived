@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-30",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:50",
+ "sunset": "19:16",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Dhruva",
+ "karana": "Kaulava",
+ "moonSign": "Taurus",
+ "rahuKaal": "10:52 – 12:33",
+ "abhijitMuhurta": "12:06 – 13:00"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-30",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:17",
+ "sunset": "18:33",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Variyan",
+ "karana": "Balava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "15:29 – 17:01",
+ "abhijitMuhurta": "12:00 – 12:50"
+}

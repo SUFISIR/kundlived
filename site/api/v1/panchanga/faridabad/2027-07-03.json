@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-03",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:31",
+ "sunset": "19:17",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Shakuni",
+ "moonSign": "Gemini",
+ "rahuKaal": "08:58 – 10:41",
+ "abhijitMuhurta": "11:57 – 12:52"
+}

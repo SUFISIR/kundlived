@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-06",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:13",
+ "sunset": "18:11",
+ "tithi": "Panchami",
+ "tithiNo": 5,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Siddha",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "10:05 – 11:42",
+ "abhijitMuhurta": "11:16 – 12:08"
+}

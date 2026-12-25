@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-29",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:35",
+ "sunset": "18:43",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Variyan",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "08:06 – 09:37",
+ "abhijitMuhurta": "12:15 – 13:03"
+}

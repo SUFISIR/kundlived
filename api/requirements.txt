@@ -1,0 +1,14 @@
+fastapi==0.115.6
+uvicorn==0.34.0
+# pyswisseph3 0.1.1 = Astrodienst's official Python wrapper for Swiss
+# Ephemeris 3.00.01. The ephemeris for 1200-2400 is compiled into the
+# library (JPL DE441 basis, Delta T Stephenson/Morrison/Hohenkerk
+# 2016+2020), so no .se1/.se3 data files are needed and there is no
+# silent Moshier fallback: dates outside the built-in range raise
+# swisseph3.Error instead of quietly degrading. (The old pyswisseph
+# 2.10.3.2 wheel shipped no ephemeris files and this service never set
+# an ephemeris path, so it silently computed with Moshier.)
+pyswisseph3==0.1.1
+# PyJHora is NOT a runtime dependency: nothing in api/ imports it (the
+# service mirrors PyJHora's conventions with its own Swiss Ephemeris
+# code). It lives only in the offline reference/benchmark tooling.

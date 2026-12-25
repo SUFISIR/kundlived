@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-30",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:21",
+ "sunset": "19:24",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Dhruva",
+ "karana": "Kaulava",
+ "moonSign": "Taurus",
+ "rahuKaal": "11:15 – 12:53",
+ "abhijitMuhurta": "12:27 – 13:19"
+}

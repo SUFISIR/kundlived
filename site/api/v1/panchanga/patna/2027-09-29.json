@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-29",
+ "city": "Patna",
+ "citySlug": "patna",
+ "place": {
+  "lat": 25.5941,
+  "lon": 85.1376,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "05:44",
+ "sunset": "17:35",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Shukla",
+ "karana": "Shakuni",
+ "moonSign": "Leo",
+ "rahuKaal": "11:39 – 13:08",
+ "abhijitMuhurta": "11:16 – 12:03"
+}

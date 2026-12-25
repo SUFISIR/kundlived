@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-19",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:11",
+ "sunset": "18:45",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Balava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "07:45 – 09:19",
+ "abhijitMuhurta": "12:03 – 12:53"
+}

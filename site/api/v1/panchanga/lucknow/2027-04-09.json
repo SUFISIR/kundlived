@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-09",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:52",
+ "sunset": "18:23",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Bharani",
+  "pada": 3,
+  "lord": "Venus"
+ },
+ "yoga": "Priti",
+ "karana": "Taitila",
+ "moonSign": "Aries",
+ "rahuKaal": "10:34 – 12:08",
+ "abhijitMuhurta": "11:43 – 12:33"
+}

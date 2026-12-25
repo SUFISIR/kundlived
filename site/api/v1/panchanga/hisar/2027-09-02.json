@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-02",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:08",
+ "sunset": "18:44",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 2,
+  "lord": "Sun"
+ },
+ "yoga": "Sadhya",
+ "karana": "Balava",
+ "moonSign": "Virgo",
+ "rahuKaal": "14:01 – 15:35",
+ "abhijitMuhurta": "12:01 – 12:51"
+}

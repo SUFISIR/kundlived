@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-29",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:10",
+ "sunset": "18:16",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Variyan",
+ "karana": "Bava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "07:41 – 09:12",
+ "abhijitMuhurta": "11:49 – 12:38"
+}

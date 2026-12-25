@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-10",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:19",
+ "sunset": "19:08",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 4,
+  "lord": "Jupiter"
+ },
+ "yoga": "Brahma",
+ "karana": "Balava",
+ "moonSign": "Scorpio",
+ "rahuKaal": "15:56 – 17:32",
+ "abhijitMuhurta": "12:18 – 13:09"
+}

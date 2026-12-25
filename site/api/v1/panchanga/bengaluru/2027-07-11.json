@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-11",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:03",
+ "sunset": "18:46",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Chitra",
+  "pada": 2,
+  "lord": "Mars"
+ },
+ "yoga": "Shiva",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "17:11 – 18:46",
+ "abhijitMuhurta": "11:59 – 12:50"
+}

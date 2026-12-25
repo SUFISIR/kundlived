@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-22",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:55",
+ "sunset": "18:54",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Siddhi",
+ "karana": "Taitila",
+ "moonSign": "Libra",
+ "rahuKaal": "14:02 – 15:40",
+ "abhijitMuhurta": "11:59 – 12:51"
+}

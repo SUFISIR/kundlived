@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-26",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:31",
+ "sunset": "18:53",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Ashwini",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Dhriti",
+ "karana": "Bava",
+ "moonSign": "Aries",
+ "rahuKaal": "07:11 – 08:52",
+ "abhijitMuhurta": "11:45 – 12:39"
+}

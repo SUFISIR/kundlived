@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-19",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:26",
+ "sunset": "18:14",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Brahma",
+ "karana": "Vishti",
+ "moonSign": "Taurus",
+ "rahuKaal": "15:32 – 16:53",
+ "abhijitMuhurta": "12:28 – 13:11"
+}

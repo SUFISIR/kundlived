@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-26",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:00",
+ "sunset": "18:08",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Harshana",
+ "karana": "Balava",
+ "moonSign": "Libra",
+ "rahuKaal": "10:33 – 12:04",
+ "abhijitMuhurta": "11:39 – 12:28"
+}

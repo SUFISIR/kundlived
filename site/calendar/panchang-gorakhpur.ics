@@ -1,0 +1,543 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KundliVed//Panchang Feed//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:KundliVed Panchang — Gorakhpur
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2026-12-23@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Chaturdashi · Rohini — Gorakhpur Panchang
+DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana Vanija. Sunrise 06:45\, sunset 17:05. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2026-12-23@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261223T115500
+DTEND;TZID=Asia/Kolkata:20261223T131200
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 11:55 – 13:12 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2026-12-24@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Purnima · Ardra — Gorakhpur Panchang
+DESCRIPTION:Tithi Purnima\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bava. Sunrise 06:46\, sunset 17:05. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2026-12-24@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261224T131300
+DTEND;TZID=Asia/Kolkata:20261224T143000
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 13:13 – 14:30 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2026-12-25@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Dwitiya · Punarvasu — Gorakhpur Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 1\, Yoga Brahma\, Karana Taitila. Sunrise 06:46\, sunset 17:06. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2026-12-25@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261225T103900
+DTEND;TZID=Asia/Kolkata:20261225T115600
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 10:39 – 11:56 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2026-12-26@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Tritiya · Pushya — Gorakhpur Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Vanija. Sunrise 06:47\, sunset 17:06. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2026-12-26@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261226T092200
+DTEND;TZID=Asia/Kolkata:20261226T103900
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 09:22 – 10:39 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2026-12-27@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Chaturthi · Ashlesha — Gorakhpur Panchang
+DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 2\, Yoga Vishkambha\, Karana Balava. Sunrise 06:47\, sunset 17:07. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2026-12-27@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261227T154900
+DTEND;TZID=Asia/Kolkata:20261227T170700
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 15:49 – 17:07 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2026-12-28@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Panchami · Magha — Gorakhpur Panchang
+DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitila. Sunrise 06:47\, sunset 17:07. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2026-12-28@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261228T080500
+DTEND;TZID=Asia/Kolkata:20261228T092200
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 08:05 – 09:22 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2026-12-29@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Shashthi · Purva Phalguni — Gorakhpur Panchang
+DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, Karana Vanija. Sunrise 06:48\, sunset 17:08. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2026-12-29@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261229T143300
+DTEND;TZID=Asia/Kolkata:20261229T155100
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 14:33 – 15:51 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2026-12-30@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Saptami · Uttara Phalguni — Gorakhpur Panchang
+DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, Karana Bava. Sunrise 06:48\, sunset 17:09. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2026-12-30@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261230T115800
+DTEND;TZID=Asia/Kolkata:20261230T131600
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 11:58 – 13:16 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2026-12-31@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Ashtami · Hasta — Gorakhpur Panchang
+DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaulava. Sunrise 06:48\, sunset 17:09. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2026-12-31@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261231T131700
+DTEND;TZID=Asia/Kolkata:20261231T143400
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 13:17 – 14:34 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-01@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Navami · Chitra — Gorakhpur Panchang
+DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara. Sunrise 06:49\, sunset 17:10. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-01@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270101T104200
+DTEND;TZID=Asia/Kolkata:20270101T115900
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 10:42 – 11:59 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-02@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Dashami · Swati — Gorakhpur Panchang
+DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Vishti. Sunrise 06:49\, sunset 17:11. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-02@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270102T092400
+DTEND;TZID=Asia/Kolkata:20270102T104200
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 09:24 – 10:42 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-03@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Ekadashi · Vishakha — Gorakhpur Panchang
+DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Balava. Sunrise 06:49\, sunset 17:11. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-03@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270103T155400
+DTEND;TZID=Asia/Kolkata:20270103T171100
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 15:54 – 17:11 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-04@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Dwadashi · Anuradha — Gorakhpur Panchang
+DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Taitila. Sunrise 06:50\, sunset 17:12. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-04@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270104T080700
+DTEND;TZID=Asia/Kolkata:20270104T092500
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 08:07 – 09:25 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-05@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Trayodashi · Jyeshtha — Gorakhpur Panchang
+DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 1\, Yoga Ganda\, Karana Gara. Sunrise 06:50\, sunset 17:13. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-05@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270105T143700
+DTEND;TZID=Asia/Kolkata:20270105T155500
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 14:37 – 15:55 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-06@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Chaturdashi · Moola — Gorakhpur Panchang
+DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana Vishti. Sunrise 06:50\, sunset 17:14. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-06@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270106T120200
+DTEND;TZID=Asia/Kolkata:20270106T132000
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 12:02 – 13:20 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-07@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Amavasya · Purva Ashadha — Gorakhpur Panchang
+DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Karana Chatushpada. Sunrise 06:50\, sunset 17:14. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-07@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270107T132000
+DTEND;TZID=Asia/Kolkata:20270107T143800
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 13:20 – 14:38 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-08@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Pratipada · Purva Ashadha — Gorakhpur Panchang
+DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, Karana Kimstughna. Sunrise 06:50\, sunset 17:15. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-08@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270108T104400
+DTEND;TZID=Asia/Kolkata:20270108T120300
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 10:44 – 12:03 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Dwitiya · Uttara Ashadha — Gorakhpur Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Karana Balava. Sunrise 06:50\, sunset 17:16. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T092700
+DTEND;TZID=Asia/Kolkata:20270109T104500
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 09:27 – 10:45 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-10@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Dwitiya · Shravana — Gorakhpur Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Shravana pada 3\, Yoga Vajra\, Karana Kaulava. Sunrise 06:50\, sunset 17:17. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-10@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270110T155800
+DTEND;TZID=Asia/Kolkata:20270110T171700
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 15:58 – 17:17 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-11@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Tritiya · Dhanishta — Gorakhpur Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Dhanishta pada 3\, Yoga Siddhi\, Karana Gara. Sunrise 06:50\, sunset 17:17. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-11@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270111T080900
+DTEND;TZID=Asia/Kolkata:20270111T092700
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 08:09 – 09:27 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-12@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Chaturthi · Shatabhisha — Gorakhpur Panchang
+DESCRIPTION:Tithi Chaturthi\, Nakshatra Shatabhisha pada 2\, Yoga Vyatipata\, Karana Vishti. Sunrise 06:50\, sunset 17:18. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-12@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270112T144100
+DTEND;TZID=Asia/Kolkata:20270112T160000
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 14:41 – 16:00 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-13@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Panchami · Purva Bhadrapada — Gorakhpur Panchang
+DESCRIPTION:Tithi Panchami\, Nakshatra Purva Bhadrapada pada 2\, Yoga Variyan\, Karana Balava. Sunrise 06:50\, sunset 17:19. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-13@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270113T120500
+DTEND;TZID=Asia/Kolkata:20270113T132300
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 12:05 – 13:23 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-14@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Shashthi · Uttara Bhadrapada — Gorakhpur Panchang
+DESCRIPTION:Tithi Shashthi\, Nakshatra Uttara Bhadrapada pada 2\, Yoga Parigha\, Karana Taitila. Sunrise 06:50\, sunset 17:20. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-14@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270114T132400
+DTEND;TZID=Asia/Kolkata:20270114T144200
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 13:24 – 14:42 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-15@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Saptami · Revati — Gorakhpur Panchang
+DESCRIPTION:Tithi Saptami\, Nakshatra Revati pada 2\, Yoga Shiva\, Karana Vanija. Sunrise 06:50\, sunset 17:20. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-15@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270115T104700
+DTEND;TZID=Asia/Kolkata:20270115T120500
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 10:47 – 12:05 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-16@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Ashtami · Ashwini — Gorakhpur Panchang
+DESCRIPTION:Tithi Ashtami\, Nakshatra Ashwini pada 2\, Yoga Siddha\, Karana Bava. Sunrise 06:50\, sunset 17:21. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-16@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270116T092800
+DTEND;TZID=Asia/Kolkata:20270116T104700
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 09:28 – 10:47 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-17@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Navami · Bharani — Gorakhpur Panchang
+DESCRIPTION:Tithi Navami\, Nakshatra Bharani pada 2\, Yoga Sadhya\, Karana Kaulava. Sunrise 06:50\, sunset 17:22. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-17@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270117T160300
+DTEND;TZID=Asia/Kolkata:20270117T172200
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 16:03 – 17:22 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-18@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Dashami · Krittika — Gorakhpur Panchang
+DESCRIPTION:Tithi Dashami\, Nakshatra Krittika pada 2\, Yoga Shubha\, Karana Gara. Sunrise 06:50\, sunset 17:23. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-18@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270118T080900
+DTEND;TZID=Asia/Kolkata:20270118T092800
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 08:09 – 09:28 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-19@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Ekadashi · Rohini — Gorakhpur Panchang
+DESCRIPTION:Tithi Ekadashi\, Nakshatra Rohini pada 2\, Yoga Brahma\, Karana Vishti. Sunrise 06:50\, sunset 17:24. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-19@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270119T144500
+DTEND;TZID=Asia/Kolkata:20270119T160400
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 14:45 – 16:04 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-20@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Trayodashi · Mrigashira — Gorakhpur Panchang
+DESCRIPTION:Tithi Trayodashi\, Nakshatra Mrigashira pada 3\, Yoga Indra\, Karana Kaulava. Sunrise 06:50\, sunset 17:24. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-20@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270120T120700
+DTEND;TZID=Asia/Kolkata:20270120T132600
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 12:07 – 13:26 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-21@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Chaturdashi · Ardra — Gorakhpur Panchang
+DESCRIPTION:Tithi Chaturdashi\, Nakshatra Ardra pada 3\, Yoga Vaidhriti\, Karana Gara. Sunrise 06:49\, sunset 17:25. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-21@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270121T132700
+DTEND;TZID=Asia/Kolkata:20270121T144600
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 13:27 – 14:46 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-22@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Purnima · Punarvasu — Gorakhpur Panchang
+DESCRIPTION:Tithi Purnima\, Nakshatra Punarvasu pada 4\, Yoga Vishkambha\, Karana Vishti. Sunrise 06:49\, sunset 17:26. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-22@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270122T104800
+DTEND;TZID=Asia/Kolkata:20270122T120800
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 10:48 – 12:08 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-23@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Pratipada · Pushya — Gorakhpur Panchang
+DESCRIPTION:Tithi Pratipada\, Nakshatra Pushya pada 4\, Yoga Priti\, Karana Kaulava. Sunrise 06:49\, sunset 17:27. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-23@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270123T092800
+DTEND;TZID=Asia/Kolkata:20270123T104800
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 09:28 – 10:48 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-gorakhpur-2027-01-24@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Dwitiya · Magha — Gorakhpur Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Magha pada 1\, Yoga Saubhagya\, Karana Gara. Sunrise 06:49\, sunset 17:28. Full day: https://kundlived.pages.dev/panchanga/gorakhpur/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-gorakhpur-2027-01-24@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270124T160800
+DTEND;TZID=Asia/Kolkata:20270124T172800
+SUMMARY:Rahu Kaal — Gorakhpur
+DESCRIPTION:Rahu Kaal in Gorakhpur: 16:08 – 17:28 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+END:VCALENDAR

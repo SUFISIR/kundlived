@@ -1,0 +1,26 @@
+{
+ "date": "2026-12-24",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "07:27",
+ "sunset": "18:05",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Shukla",
+ "karana": "Balava",
+ "moonSign": "Gemini",
+ "rahuKaal": "14:06 – 15:25",
+ "abhijitMuhurta": "12:24 – 13:07"
+}

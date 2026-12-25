@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-25",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:20",
+ "sunset": "18:16",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Parigha",
+ "karana": "Vanija",
+ "moonSign": "Gemini",
+ "rahuKaal": "09:19 – 10:49",
+ "abhijitMuhurta": "11:54 – 12:42"
+}

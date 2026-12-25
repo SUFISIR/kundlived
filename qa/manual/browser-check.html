@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>module-check</title></head>
+<body>
+<pre id="out">RUNNING</pre>
+<script type="module">
+const out = [];
+const log = (name, ok, detail = "") => out.push(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? " — " + detail : ""}`);
+try {
+  const { createKundliEngine } = await import("../js/kundli.js");
+  const { computeAdvanced } = await import("../js/advanced.js");
+  const { renderChartSvg } = await import("../js/charts.js");
+  const engine = await createKundliEngine();
+  log("engine loads (swisseph-wasm)", !!engine);
+  const chart = engine.computeChart({
+    year: 1996, month: 5, day: 29, hour: 16, minute: 59,
+    tzOffsetMinutes: 330, lat: 29.1492, lon: 75.7217,
+  });
+  const adv = computeAdvanced(engine, chart);
+  log("golden Moon Virgo 29.9946", Math.abs(chart.grahas[1].abs - (5 * 30 + 29.9946)) < 0.01, chart.grahas[1].abs.toFixed(4));
+  log("Shadbala Mercury rupa ≈ 9.39", Math.abs(adv.shadbala.rupas[3] - 9.39) <= 0.05, adv.shadbala.rupas[3]);
+  log("SAV total 337", adv.ashtakavarga.savTotal === 337, adv.ashtakavarga.savTotal);
+  log("AK is Moon", adv.karakas[0].planet === 1);
+  log("Karakamsa Virgo", adv.karakamsa === "Virgo", adv.karakamsa);
+  log("Ashtottari first MD Mars 1993-05-30", adv.ashtottari.rows[0].startDate === "1993-05-30", adv.ashtottari.rows[0].startDate);
+  log("Narayana first MD Aries 1996-05-29", adv.narayana.rows[0].startDate === "1996-05-29", adv.narayana.rows[0].startDate);
+  const occ = Array.from({ length: 12 }, () => []);
+  occ[chart.lagna.sign].push("As");
+  for (const g of chart.grahas) occ[g.sign].push(g.abbr);
+  for (const style of ["north", "south", "east"]) {
+    const svg = renderChartSvg(style, { lagnaSign: chart.lagna.sign, occupants: occ, label: "D1" });
+    log(`chart renders (${style})`, svg.includes("<svg") && svg.includes("house-zone"));
+  }
+  const trueChart = engine.computeChart({
+    year: 1996, month: 5, day: 29, hour: 16, minute: 59,
+    tzOffsetMinutes: 330, lat: 29.1492, lon: 75.7217, nodeType: "true",
+  });
+  const advTrue = computeAdvanced(engine, trueChart);
+  log("D7 Rahu: mean=Cancer, true=Leo (documented convention difference)",
+    adv.vargas[7].find((v) => v.id === 7).sign === 3 && advTrue.vargas[7].find((v) => v.id === 7).sign === 4,
+    `mean ${adv.vargas[7].find((v) => v.id === 7).sign}, true ${advTrue.vargas[7].find((v) => v.id === 7).sign}`);
+} catch (e) {
+  log("module harness exception", false, e.message + " | " + (e.stack || "").split("\n")[1]);
+}
+document.getElementById("out").textContent = "MODULE-CHECK\n" + out.join("\n");
+document.title = "MODULE-CHECK-DONE";
+</script>
+</body>
+</html>

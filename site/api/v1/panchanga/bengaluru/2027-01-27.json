@@ -1,0 +1,26 @@
+{
+ "date": "2027-01-27",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:49",
+ "sunset": "18:14",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 2,
+  "lord": "Moon"
+ },
+ "yoga": "Sukarma",
+ "karana": "Gara",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:32 – 13:57",
+ "abhijitMuhurta": "12:09 – 12:55"
+}

@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KundliVed — Simplified Vedic Astrology Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #faf6ec;
+      --bg-card: #ffffff;
+      --bg-subtle: #f5efe0;
+      --crimson: #a61c1c;
+      --crimson-hover: #8c1616;
+      --gold: #c68b17;
+      --gold-light: #fdf6e4;
+      --text-main: #1f1b16;
+      --text-muted: #6b6257;
+      --border-warm: #e8decb;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-card: 0 8px 28px rgba(45, 32, 12, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Sticky Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 246, 236, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-warm);
+      height: 58px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-card);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-hindi {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .pill-btn.active {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      color: #7c5206;
+    }
+
+    /* Page Container & Views */
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(28px, 6vw, 38px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--crimson);
+    }
+
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Card & Form Controls */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .input {
+      width: 100%;
+      height: 44px;
+      padding: 0 13px;
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      background: #fdfcf9;
+      font-family: inherit;
+      font-size: 14.5px;
+      color: var(--text-main);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(198, 139, 23, 0.14);
+    }
+
+    .input:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 420px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .check-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      margin-top: -4px;
+      margin-bottom: 16px;
+      user-select: none;
+    }
+
+    .check-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--crimson);
+      cursor: pointer;
+    }
+
+    /* Autocomplete Dropdown */
+    .suggestions {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin-top: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+      z-index: 20;
+      display: none;
+      max-height: 190px;
+      overflow-y: auto;
+    }
+
+    .suggestions.open {
+      display: block;
+    }
+
+    .suggestion-item {
+      width: 100%;
+      padding: 10px 13px;
+      border: none;
+      border-bottom: 1px solid #f3ece0;
+      background: transparent;
+      text-align: left;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggestion-item:hover {
+      background: var(--gold-light);
+    }
+
+    .suggestion-coords {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Collapsible Toggles */
+    .text-toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--gold);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .text-toggle:hover {
+      text-decoration: underline;
+    }
+
+    .collapsible-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .collapsible-box.open {
+      display: block;
+    }
+
+    .advanced-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0 14px;
+      border-top: 1px solid #f1e9da;
+      margin-top: 4px;
+    }
+
+    /* Primary CTA */
+    .cta-btn {
+      width: 100%;
+      height: 48px;
+      border: none;
+      border-radius: 12px;
+      background: var(--crimson);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(166, 28, 28, 0.25);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .cta-btn:hover {
+      background: var(--crimson-hover);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.99);
+    }
+
+    .secondary-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .link-btn:hover {
+      color: var(--crimson);
+      text-decoration: underline;
+    }
+
+    .privacy-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Results & Summary Grids */
+    .result-card {
+      display: none;
+    }
+
+    .result-card.open {
+      display: block;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .result-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: #7c5206;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .summary-item {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .summary-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .summary-value {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .kundli-svg-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 8px 0 4px;
+    }
+
+    /* Guide Accordion Items */
+    .guide-item {
+      border-bottom: 1px solid var(--border-warm);
+      padding: 12px 0;
+    }
+
+    .guide-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .guide-q {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .guide-a {
+      display: none;
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .guide-item.open .guide-a {
+      display: block;
+    }
+
+    /* Slide-Out Navigation Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(20, 15, 8, 0.45);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 50;
+      width: 78%;
+      max-width: 300px;
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 6px 0 28px rgba(0, 0, 0, 0.18);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-top {
+      background: var(--crimson);
+      color: #ffffff;
+      height: 58px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .drawer-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-close {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .drawer-close:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .drawer-nav {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 24px;
+    }
+
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 12px 10px 6px;
+    }
+
+    .nav-item {
+      width: 100%;
+      padding: 11px 12px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background-color 0.12s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--bg-cream);
+    }
+
+    .nav-item.active {
+      background: var(--gold-light);
+      color: var(--crimson);
+      font-weight: 600;
+    }
+
+    .nav-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #ffffff;
+    }
+
+    /* Saved Profiles Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(20, 15, 8, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 380px;
+      padding: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .profile-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+    }
+
+    .profile-info {
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .profile-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .profile-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .profile-del {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .profile-del:hover {
+      color: var(--crimson);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: #1f1b16;
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 70;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn" id="openMenuBtn" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <div class="brand" id="brandHomeBtn">
+        <span class="brand-mark">❖</span>
+        <span class="brand-name">KundliVed</span>
+        <span class="brand-hindi">कुंडली</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="pill-btn" id="langToggleBtn">हिंदी</button>
+      <button type="button" class="pill-btn" id="openProfilesBtn">Saved</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- VIEW 1: KUNDLI / BIRTH CHART -->
+    <div class="page-view active" id="view-kundli">
+      <div class="hero">
+        <h1 class="hero-title" id="heroTitle">Your sky, the exact moment you <em>arrived.</em></h1>
+        <p class="hero-sub" id="heroSub">Enter your birth details below to generate your Vedic chart.</p>
+      </div>
+
+      <section class="card">
+        <form id="kundliForm">
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="fullName">Full name</label>
+              <span class="field-hint">Optional</span>
+            </div>
+            <input type="text" id="fullName" class="input" placeholder="e.g., Aarav Sharma" />
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <div class="field-header">
+                <label class="field-label" for="birthDate">Date of birth</label>
+              </div>
+              <input type="date" id="birthDate" class="input" value="1996-05-29" required />
+            </div>
+
+            <div class="field">
+              <div class="field-header">
+                <label class="field-label" for="birthTime">Time of birth</label>
+                <span class="field-hint">24h / local</span>
+              </div>
+              <input type="time" id="birthTime" class="input" value="16:59" required />
+            </div>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="unknownTimeCheck" />
+            <span>I’m not sure of the exact birth time</span>
+          </label>
+
+          <div class="field">
+            <div class="field-header">
+              <label class="field-label" for="birthPlace">Place of birth</label>
+              <span class="field-hint" id="placeCoordsBadge"></span>
+            </div>
+            <input type="text" id="birthPlace" class="input" placeholder="Search city (e.g., Jaipur, Mumbai, Delhi...)" autocomplete="off" />
+            <div class="suggestions" id="citySuggestions"></div>
+
+            <button type="button" class="text-toggle" id="toggleCoordsBtn">+ Enter coordinates manually</button>
+            <div class="collapsible-box" id="manualCoordsBox">
+              <div class="grid-2">
+                <div class="field" style="margin-bottom:0">
+                  <label class="field-label" for="latInput">Latitude</label>
+                  <input type="number" step="0.0001" id="latInput" class="input" placeholder="26.9124" />
+                </div>
+                <div class="field" style="margin-bottom:0">
+                  <label class="field-label" for="lngInput">Longitude</label>
+                  <input type="number" step="0.0001" id="lngInput" class="input" placeholder="75.7873" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="advanced-bar">
+            <button type="button" class="text-toggle" id="toggleAdvancedBtn" style="margin-top:0">
+              Advanced settings (Lahiri)
+            </button>
+          </div>
+          <div class="collapsible-box" id="advancedBox" style="margin-top:0; margin-bottom:16px;">
+            <label class="field-label" for="ayanamsaSelect" style="display:block; margin-bottom:6px;">Ayanamsa</label>
+            <select id="ayanamsaSelect" class="input">
+              <option value="Lahiri (Chitrapaksha)">Lahiri (Chitrapaksha)</option>
+              <option value="Raman">Raman</option>
+              <option value="KP (Krishnamurti)">KP (Krishnamurti)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="cta-btn">
+            <span>Generate Birth Chart</span>
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <div class="secondary-actions">
+            <button type="button" class="link-btn" id="loadSampleBtn">Try sample chart</button>
+            <button type="button" class="link-btn" id="saveProfileBtn">Save this profile</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card result-card" id="resultCard" aria-live="polite">
+        <div class="result-header">
+          <h2 class="result-title" id="resultName">Birth Chart</h2>
+          <span class="badge" id="resultAyanamsa">Lahiri</span>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-item">
+            <div class="summary-label">Ascendant (Lagna)</div>
+            <div class="summary-value" id="resLagna">Libra (Tula)</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Moon Sign (Rashi)</div>
+            <div class="summary-value" id="resMoon">Virgo (Kanya)</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Nakshatra</div>
+            <div class="summary-value" id="resNakshatra">Hasta · Pada 2</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Birth Place</div>
+            <div class="summary-value" id="resPlace">Jaipur, IN</div>
+          </div>
+        </div>
+
+        <div class="kundli-svg-wrap">
+          <svg width="240" height="240" viewBox="0 0 240 240" aria-label="North Indian Birth Chart">
+            <rect x="4" y="4" width="232" height="232" fill="#fdf6e4" stroke="#c68b17" stroke-width="2" rx="6" />
+            <line x1="4" y1="4" x2="236" y2="236" stroke="#c68b17" stroke-width="1.4" />
+            <line x1="236" y1="4" x2="4" y2="236" stroke="#c68b17" stroke-width="1.4" />
+            <polygon points="120,4 236,120 120,236 4,120" fill="none" stroke="#c68b17" stroke-width="1.4" />
+            <text x="120" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#a61c1c">Lg · 7</text>
+            <text x="64" y="124" text-anchor="middle" font-size="11" font-weight="600" fill="#1f1b16">Mo</text>
+            <text x="176" y="124" text-anchor="middle" font-size="11" font-weight="600" fill="#1f1b16">Ju</text>
+            <text x="120" y="184" text-anchor="middle" font-size="11" font-weight="600" fill="#1f1b16">Sa · Ke</text>
+            <text x="64" y="42" text-anchor="middle" font-size="11" fill="#6b6257">Su · Me</text>
+            <text x="176" y="42" text-anchor="middle" font-size="11" fill="#6b6257">Ve</text>
+            <text x="64" y="206" text-anchor="middle" font-size="11" fill="#6b6257">Ma</text>
+            <text x="176" y="206" text-anchor="middle" font-size="11" fill="#6b6257">Ra</text>
+          </svg>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: DAILY & MUHURTA -->
+    <div class="page-view" id="view-muhurta">
+      <div class="hero">
+        <h1 class="hero-title">Daily <em>Panchang</em> &amp; Muhurta</h1>
+        <p class="hero-sub">Auspicious timings for your selected city and date.</p>
+      </div>
+
+      <section class="card">
+        <form id="muhurtaForm">
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="muhurtaDate">Date</label>
+              <input type="date" id="muhurtaDate" class="input" value="2026-12-07" required />
+            </div>
+            <div class="field">
+              <label class="field-label" for="muhurtaCity">City</label>
+              <select id="muhurtaCity" class="input">
+                <option>Jaipur, IN</option>
+                <option>Mumbai, IN</option>
+                <option>New Delhi, IN</option>
+                <option>Calgary, CA</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="cta-btn">Check Today’s Timings →</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="result-header">
+          <h2 class="result-title" id="muhurtaHeader">Panchang Summary</h2>
+          <span class="badge">Shukla Paksha</span>
+        </div>
+        <div class="summary-grid" style="margin-bottom:0">
+          <div class="summary-item">
+            <div class="summary-label">Tithi</div>
+            <div class="summary-value">Trayodashi</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Nakshatra</div>
+            <div class="summary-value">Rohini</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Abhijit Muhurta</div>
+            <div class="summary-value">11:52 AM – 12:34 PM</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Rahu Kaal</div>
+            <div class="summary-value">08:22 AM – 09:41 AM</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 3: COMPATIBILITY (MILAN) -->
+    <div class="page-view" id="view-compatibility">
+      <div class="hero">
+        <h1 class="hero-title">Kundli <em>Compatibility</em></h1>
+        <p class="hero-sub">Ashtakoota Guna Milan between two birth charts.</p>
+      </div>
+
+      <section class="card">
+        <form id="milanForm">
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="partnerA">Person 1 Name</label>
+              <input type="text" id="partnerA" class="input" placeholder="e.g., Aarav" value="Aarav" required />
+            </div>
+            <div class="field">
+              <label class="field-label" for="partnerADate">Date of birth</label>
+              <input type="date" id="partnerADate" class="input" value="1996-05-29" required />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="partnerB">Person 2 Name</label>
+              <input type="text" id="partnerB" class="input" placeholder="e.g., Ananya" value="Ananya" required />
+            </div>
+            <div class="field">
+              <label class="field-label" for="partnerBDate">Date of birth</label>
+              <input type="date" id="partnerBDate" class="input" value="1997-11-14" required />
+            </div>
+          </div>
+          <button type="submit" class="cta-btn">Calculate Guna Score →</button>
+        </form>
+      </section>
+
+      <section class="card result-card open" id="milanResult">
+        <div class="result-header">
+          <h2 class="result-title" id="milanNames">Aarav &amp; Ananya</h2>
+          <span class="badge" id="milanScoreBadge">26.5 / 36 Gunas</span>
+        </div>
+        <div class="summary-grid" style="margin-bottom:0">
+          <div class="summary-item">
+            <div class="summary-label">Nadi Koota</div>
+            <div class="summary-value">8 / 8 · Strong</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Bhakoot</div>
+            <div class="summary-value">7 / 7 · Harmonious</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 4: ASTROCARTOGRAPHY -->
+    <div class="page-view" id="view-astrocartography">
+      <div class="hero">
+        <h1 class="hero-title">Planetary <em>Relocation</em></h1>
+        <p class="hero-sub">See which cities align with your strongest planetary lines.</p>
+      </div>
+
+      <section class="card">
+        <form id="astroMapForm">
+          <div class="field">
+            <label class="field-label" for="focusPlanet">Life Focus</label>
+            <select id="focusPlanet" class="input">
+              <option value="Jupiter">Career &amp; Growth (Jupiter Line)</option>
+              <option value="Venus">Love &amp; Creativity (Venus Line)</option>
+              <option value="Sun">Leadership &amp; Visibility (Sun Line)</option>
+              <option value="Mercury">Study &amp; Business (Mercury Line)</option>
+            </select>
+          </div>
+          <button type="submit" class="cta-btn">Find Aligned Cities →</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="result-header">
+          <h2 class="result-title" id="astroFocusTitle">Jupiter Line Highlights</h2>
+          <span class="badge">Top Matches</span>
+        </div>
+        <div class="summary-grid" style="margin-bottom:0">
+          <div class="summary-item">
+            <div class="summary-label">MC (Career)</div>
+            <div class="summary-value">Bengaluru · Singapore</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">AC (Personal)</div>
+            <div class="summary-value">London · Toronto</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 5: METHODS & GUIDE -->
+    <div class="page-view" id="view-guide">
+      <div class="hero">
+        <h1 class="hero-title">Methods &amp; <em>Guide</em></h1>
+        <p class="hero-sub">Clear answers on how your charts are calculated.</p>
+      </div>
+
+      <section class="card">
+        <div class="guide-item open">
+          <button type="button" class="guide-q">
+            <span>Which Ayanamsa should I choose?</span>
+            <span>▾</span>
+          </button>
+          <p class="guide-a">Lahiri (Chitrapaksha) is the standard in Vedic astrology and is selected by default. Switch to KP if you follow Krishnamurti Paddhati.</p>
+        </div>
+        <div class="guide-item">
+          <button type="button" class="guide-q">
+            <span>What if I don’t know my exact birth time?</span>
+            <span>▾</span>
+          </button>
+          <p class="guide-a">Check "I'm not sure of the exact birth time" on the Kundli form. Moon sign and planetary positions remain accurate, though the Ascendant may shift.</p>
+        </div>
+        <div class="guide-item">
+          <button type="button" class="guide-q">
+            <span>Where are my saved profiles stored?</span>
+            <span>▾</span>
+          </button>
+          <p class="guide-a">Profiles stay locally in your browser on your device and are never uploaded to external servers.</p>
+        </div>
+      </section>
+    </div>
+
+    <p class="privacy-note">Calculated privately on your device. No tracking or server uploads.</p>
+  </main>
+
+  <!-- Slide-Out Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="drawer" aria-label="Navigation menu">
+    <div class="drawer-top">
+      <div class="drawer-brand">
+        <span>❖</span>
+        <span>KundliVed</span>
+      </div>
+      <button type="button" class="drawer-close" id="closeMenuBtn" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="drawer-nav">
+      <div class="nav-section-label">Explore</div>
+      <button type="button" class="nav-item active" data-view="kundli">
+        <span>Kundli / Birth Chart</span>
+      </button>
+      <button type="button" class="nav-item" data-view="muhurta">
+        <span>Daily &amp; Muhurta</span>
+        <span class="nav-badge">NEW</span>
+      </button>
+      <button type="button" class="nav-item" data-view="compatibility">
+        <span>Compatibility (Milan)</span>
+      </button>
+      <button type="button" class="nav-item" data-view="astrocartography">
+        <span>Astrocartography</span>
+      </button>
+
+      <div class="nav-section-label">Tools &amp; Help</div>
+      <button type="button" class="nav-item" data-action="profiles">
+        <span>Saved Profiles</span>
+      </button>
+      <button type="button" class="nav-item" data-action="export">
+        <span>Export Chart</span>
+      </button>
+      <button type="button" class="nav-item" data-view="guide">
+        <span>Methods &amp; Guide</span>
+      </button>
+      <button type="button" class="nav-item" data-action="copycode">
+        <span>Copy Full HTML/CSS/JS</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- Saved Profiles Modal -->
+  <div class="modal-overlay" id="profilesModal" role="dialog" aria-modal="true" aria-labelledby="profilesModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="profilesModalTitle">Saved Profiles</h3>
+        <button type="button" class="icon-btn" id="closeProfilesBtn" aria-label="Close" style="width:32px;height:32px;">✕</button>
+      </div>
+      <div class="profile-list" id="profileList"></div>
+      <button type="button" class="cta-btn" id="modalSaveCurrentBtn" style="height:42px; font-size:14px;">
+        + Save Current Details
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CITIES = [
+      { name: 'Jaipur, Rajasthan, IN', lat: 26.9124, lng: 75.7873 },
+      { name: 'Mumbai, Maharashtra, IN', lat: 19.0760, lng: 72.8777 },
+      { name: 'New Delhi, Delhi, IN', lat: 28.6139, lng: 77.2090 },
+      { name: 'Hisar, Haryana, IN', lat: 29.1492, lng: 75.7217 },
+      { name: 'Bengaluru, Karnataka, IN', lat: 12.9716, lng: 77.5946 },
+      { name: 'Varanasi, Uttar Pradesh, IN', lat: 25.3176, lng: 82.9739 },
+      { name: 'Calgary, Alberta, CA', lat: 51.0447, lng: -114.0719 },
+      { name: 'London, UK', lat: 51.5072, lng: -0.1276 }
+    ];
+
+    const RASHIS = [
+      'Aries (Mesha)', 'Taurus (Vrishabha)', 'Gemini (Mithuna)', 'Cancer (Karka)',
+      'Leo (Simha)', 'Virgo (Kanya)', 'Libra (Tula)', 'Scorpio (Vrishchika)',
+      'Sagittarius (Dhanu)', 'Capricorn (Makara)', 'Aquarius (Kumbha)', 'Pisces (Meena)'
+    ];
+
+    const NAKSHATRAS = [
+      'Ashwini', 'Bharani', 'Krittika', 'Rohini', 'Mrigashira', 'Ardra',
+      'Punarvasu', 'Pushya', 'Ashlesha', 'Magha', 'Hasta', 'Chitra', 'Swati'
+    ];
+
+    let savedProfiles = [
+      { id: 1, name: 'Aarav Sharma', date: '1996-05-29', time: '16:59', place: 'Jaipur, Rajasthan, IN', lat: 26.9124, lng: 75.7873 }
+    ];
+    let isHindi = false;
+
+    const drawer = document.getElementById('drawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const profilesModal = document.getElementById('profilesModal');
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function openDrawer() {
+      drawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+    }
+
+    function switchView(viewId) {
+      document.querySelectorAll('.page-view').forEach((v) => v.classList.remove('active'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.nav-item[data-view]').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-view') === viewId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('openMenuBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeMenuBtn').addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+    document.getElementById('brandHomeBtn').addEventListener('click', () => switchView('kundli'));
+
+    // Drawer Navigation & Actions
+    document.querySelectorAll('.nav-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const viewId = btn.getAttribute('data-view');
+        const action = btn.getAttribute('data-action');
+        closeDrawer();
+
+        if (viewId) {
+          switchView(viewId);
+        } else if (action === 'profiles') {
+          openProfilesModal();
+        } else if (action === 'export') {
+          showToast('Chart exported as PDF');
+        } else if (action === 'copycode') {
+          copyFullCode();
+        }
+      });
+    });
+
+    function copyFullCode() {
+      const code = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => showToast('Full HTML/CSS/JS copied!')).catch(() => fallbackCopy(code));
+      } else {
+        fallbackCopy(code);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Full HTML/CSS/JS copied!');
+      } catch (e) {
+        showToast('Unable to copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Unknown birth time toggle
+    const birthTimeInput = document.getElementById('birthTime');
+    document.getElementById('unknownTimeCheck').addEventListener('change', (e) => {
+      birthTimeInput.disabled = e.target.checked;
+    });
+
+    // City Autocomplete
+    const birthPlaceInput = document.getElementById('birthPlace');
+    const suggestionsBox = document.getElementById('citySuggestions');
+    const latInput = document.getElementById('latInput');
+    const lngInput = document.getElementById('lngInput');
+    const coordsBadge = document.getElementById('placeCoordsBadge');
+
+    function renderSuggestions(query) {
+      const q = query.trim().toLowerCase();
+      const matches = q ? CITIES.filter((c) => c.name.toLowerCase().includes(q)) : CITIES.slice(0, 5);
+      if (!matches.length) {
+        suggestionsBox.classList.remove('open');
+        return;
+      }
+      suggestionsBox.innerHTML = matches.map((c) => `
+        <button type="button" class="suggestion-item" data-name="${c.name}" data-lat="${c.lat}" data-lng="${c.lng}">
+          <span>${c.name}</span>
+          <span class="suggestion-coords">${c.lat.toFixed(2)}°, ${c.lng.toFixed(2)}°</span>
+        </button>
+      `).join('');
+      suggestionsBox.classList.add('open');
+    }
+
+    birthPlaceInput.addEventListener('focus', () => renderSuggestions(birthPlaceInput.value));
+    birthPlaceInput.addEventListener('input', () => renderSuggestions(birthPlaceInput.value));
+
+    suggestionsBox.addEventListener('click', (e) => {
+      const item = e.target.closest('.suggestion-item');
+      if (!item) return;
+      birthPlaceInput.value = item.getAttribute('data-name');
+      latInput.value = item.getAttribute('data-lat');
+      lngInput.value = item.getAttribute('data-lng');
+      coordsBadge.textContent = `${Number(latInput.value).toFixed(2)}°N, ${Number(lngInput.value).toFixed(2)}°E`;
+      suggestionsBox.classList.remove('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.field')) {
+        suggestionsBox.classList.remove('open');
+      }
+    });
+
+    // Collapsibles
+    document.getElementById('toggleCoordsBtn').addEventListener('click', () => {
+      document.getElementById('manualCoordsBox').classList.toggle('open');
+    });
+
+    document.getElementById('toggleAdvancedBtn').addEventListener('click', () => {
+      document.getElementById('advancedBox').classList.toggle('open');
+    });
+
+    document.getElementById('ayanamsaSelect').addEventListener('change', (e) => {
+      const shortName = e.target.value.split(' ')[0];
+      document.getElementById('toggleAdvancedBtn').textContent = `Advanced settings (${shortName})`;
+    });
+
+    // Sample & Chart Generation
+    document.getElementById('loadSampleBtn').addEventListener('click', () => {
+      document.getElementById('fullName').value = 'Aarav Sharma';
+      document.getElementById('birthDate').value = '1996-05-29';
+      document.getElementById('birthTime').value = '16:59';
+      document.getElementById('unknownTimeCheck').checked = false;
+      birthTimeInput.disabled = false;
+      birthPlaceInput.value = 'Jaipur, Rajasthan, IN';
+      latInput.value = '26.9124';
+      lngInput.value = '75.7873';
+      coordsBadge.textContent = '26.91°N, 75.79°E';
+      generateChart();
+    });
+
+    function generateChart() {
+      const name = document.getElementById('fullName').value.trim() || 'Your Birth Chart';
+      const dateStr = document.getElementById('birthDate').value || '1996-05-29';
+      const place = birthPlaceInput.value.trim() || 'Jaipur, IN';
+      const ayanamsa = document.getElementById('ayanamsaSelect').value.split(' ')[0];
+
+      const seed = dateStr.split('-').reduce((acc, n) => acc + Number(n), 0);
+      document.getElementById('resultName').textContent = name;
+      document.getElementById('resultAyanamsa').textContent = ayanamsa;
+      document.getElementById('resLagna').textContent = RASHIS[seed % 12];
+      document.getElementById('resMoon').textContent = RASHIS[(seed + 5) % 12];
+      document.getElementById('resNakshatra').textContent = `${NAKSHATRAS[seed % NAKSHATRAS.length]} · Pada ${(seed % 4) + 1}`;
+      document.getElementById('resPlace').textContent = place.split(',')[0];
+
+      const resultCard = document.getElementById('resultCard');
+      resultCard.classList.add('open');
+      resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showToast('Birth chart generated');
+    }
+
+    document.getElementById('kundliForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      generateChart();
+    });
+
+    // Other Simplified Page Forms
+    document.getElementById('muhurtaForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const city = document.getElementById('muhurtaCity').value;
+      document.getElementById('muhurtaHeader').textContent = `Panchang · ${city}`;
+      showToast(`Updated timings for ${city}`);
+    });
+
+    document.getElementById('milanForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const p1 = document.getElementById('partnerA').value.trim() || 'Person 1';
+      const p2 = document.getElementById('partnerB').value.trim() || 'Person 2';
+      document.getElementById('milanNames').textContent = `${p1} & ${p2}`;
+      const score = (18 + ((p1.length + p2.length) % 15) + 0.5).toFixed(1);
+      document.getElementById('milanScoreBadge').textContent = `${score} / 36 Gunas`;
+      showToast('Compatibility calculated');
+    });
+
+    document.getElementById('astroMapForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const planet = document.getElementById('focusPlanet').value;
+      document.getElementById('astroFocusTitle').textContent = `${planet} Line Highlights`;
+      showToast(`Updated ${planet} relocation lines`);
+    });
+
+    // Guide FAQ Accordions
+    document.querySelectorAll('.guide-q').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.closest('.guide-item').classList.toggle('open');
+      });
+    });
+
+    // Saved Profiles Modal
+    function renderProfiles() {
+      const list = document.getElementById('profileList');
+      if (!savedProfiles.length) {
+        list.innerHTML = '<p style="font-size:13px; color:var(--text-muted); text-align:center; padding:12px 0;">No saved profiles yet.</p>';
+        return;
+      }
+      list.innerHTML = savedProfiles.map((p) => `
+        <div class="profile-row">
+          <div class="profile-info" data-id="${p.id}">
+            <div class="profile-name">${p.name}</div>
+            <div class="profile-meta">${p.date} · ${p.time} · ${p.place.split(',')[0]}</div>
+          </div>
+          <button type="button" class="profile-del" data-del-id="${p.id}" aria-label="Delete profile">&times;</button>
+        </div>
+      `).join('');
+    }
+
+    function openProfilesModal() {
+      renderProfiles();
+      profilesModal.classList.add('open');
+    }
+
+    function saveCurrentProfile() {
+      const name = document.getElementById('fullName').value.trim() || `Profile ${savedProfiles.length + 1}`;
+      const date = document.getElementById('birthDate').value || '1996-05-29';
+      const time = document.getElementById('unknownTimeCheck').checked ? 'Unknown' : (birthTimeInput.value || '12:00');
+      const place = birthPlaceInput.value.trim() || 'Jaipur, IN';
+      savedProfiles.unshift({
+        id: Date.now(),
+        name,
+        date,
+        time,
+        place,
+        lat: Number(latInput.value) || 26.9124,
+        lng: Number(lngInput.value) || 75.7873
+      });
+      renderProfiles();
+      showToast(`Saved "${name}"`);
+    }
+
+    document.getElementById('openProfilesBtn').addEventListener('click', openProfilesModal);
+    document.getElementById('closeProfilesBtn').addEventListener('click', () => profilesModal.classList.remove('open'));
+    profilesModal.addEventListener('click', (e) => {
+      if (e.target === profilesModal) profilesModal.classList.remove('open');
+    });
+    document.getElementById('saveProfileBtn').addEventListener('click', saveCurrentProfile);
+    document.getElementById('modalSaveCurrentBtn').addEventListener('click', saveCurrentProfile);
+
+    document.getElementById('profileList').addEventListener('click', (e) => {
+      const delBtn = e.target.closest('.profile-del');
+      if (delBtn) {
+        const id = Number(delBtn.getAttribute('data-del-id'));
+        savedProfiles = savedProfiles.filter((p) => p.id !== id);
+        renderProfiles();
+        showToast('Profile removed');
+        return;
+      }
+      const info = e.target.closest('.profile-info');
+      if (info) {
+        const id = Number(info.getAttribute('data-id'));
+        const p = savedProfiles.find((item) => item.id === id);
+        if (p) {
+          switchView('kundli');
+          document.getElementById('fullName').value = p.name;
+          document.getElementById('birthDate').value = p.date;
+          if (p.time !== 'Unknown') {
+            birthTimeInput.value = p.time;
+            birthTimeInput.disabled = false;
+            document.getElementById('unknownTimeCheck').checked = false;
+          }
+          birthPlaceInput.value = p.place;
+          latInput.value = p.lat;
+          lngInput.value = p.lng;
+          coordsBadge.textContent = `${p.lat.toFixed(2)}°N, ${p.lng.toFixed(2)}°E`;
+          profilesModal.classList.remove('open');
+          showToast(`Loaded "${p.name}"`);
+        }
+      }
+    });
+
+    // Language Toggle
+    document.getElementById('langToggleBtn').addEventListener('click', (e) => {
+      isHindi = !isHindi;
+      e.target.textContent = isHindi ? 'English' : 'हिंदी';
+      e.target.classList.toggle('active', isHindi);
+      document.getElementById('heroTitle').innerHTML = isHindi
+        ? 'आपका आकाश, आपके <em>जन्म का क्षण।</em>'
+        : 'Your sky, the exact moment you <em>arrived.</em>';
+      document.getElementById('heroSub').textContent = isHindi
+        ? 'अपनी वैदिक जन्म कुंडली बनाने के लिए नीचे विवरण दर्ज करें।'
+        : 'Enter your birth details below to generate your Vedic chart.';
+    });
+  </script>
+</body>
+</html>

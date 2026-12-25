@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-28",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:28",
+ "sunset": "17:03",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 3,
+  "lord": "Saturn"
+ },
+ "yoga": "Sukarma",
+ "karana": "Naga",
+ "moonSign": "Scorpio",
+ "rahuKaal": "15:44 – 17:03",
+ "abhijitMuhurta": "11:24 – 12:06"
+}

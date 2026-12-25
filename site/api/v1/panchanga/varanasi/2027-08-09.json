@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-09",
+ "city": "Varanasi",
+ "citySlug": "varanasi",
+ "place": {
+  "lat": 25.3176,
+  "lon": 82.9739,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "05:32",
+ "sunset": "18:34",
+ "tithi": "Ashtami",
+ "tithiNo": 8,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 4,
+  "lord": "Rahu"
+ },
+ "yoga": "Shukla",
+ "karana": "Vishti",
+ "moonSign": "Libra",
+ "rahuKaal": "07:10 – 08:48",
+ "abhijitMuhurta": "11:37 – 12:29"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-19",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:23",
+ "sunset": "17:46",
+ "tithi": "Shashthi",
+ "tithiNo": 21,
+ "nakshatra": {
+  "name": "Pushya",
+  "pada": 1,
+  "lord": "Saturn"
+ },
+ "yoga": "Shukla",
+ "karana": "Gara",
+ "moonSign": "Cancer",
+ "rahuKaal": "10:39 – 12:04",
+ "abhijitMuhurta": "11:42 – 12:27"
+}

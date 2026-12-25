@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-19",
+ "city": "Pune",
+ "citySlug": "pune",
+ "place": {
+  "lat": 18.5204,
+  "lon": 73.8567,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:11",
+ "sunset": "19:10",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 3,
+  "lord": "Sun"
+ },
+ "yoga": "Vishkambha",
+ "karana": "Balava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "07:48 – 09:26",
+ "abhijitMuhurta": "12:14 – 13:06"
+}

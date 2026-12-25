@@ -1,0 +1,26 @@
+{
+ "date": "2027-05-01",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:18",
+ "sunset": "19:09",
+ "tithi": "Dashami",
+ "tithiNo": 25,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Brahma",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "09:31 – 11:07",
+ "abhijitMuhurta": "12:18 – 13:09"
+}

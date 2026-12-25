@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-08",
+ "city": "Hisar",
+ "citySlug": "hisar",
+ "place": {
+  "lat": 29.1492,
+  "lon": 75.7217,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:48",
+ "sunset": "17:32",
+ "tithi": "Dashami",
+ "tithiNo": 10,
+ "nakshatra": {
+  "name": "Shatabhisha",
+  "pada": 1,
+  "lord": "Rahu"
+ },
+ "yoga": "Dhruva",
+ "karana": "Taitila",
+ "moonSign": "Aquarius",
+ "rahuKaal": "08:09 – 09:29",
+ "abhijitMuhurta": "11:49 – 12:32"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-07",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:35",
+ "sunset": "18:25",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 4,
+  "lord": "Mars"
+ },
+ "yoga": "Siddha",
+ "karana": "Shakuni",
+ "moonSign": "Aquarius",
+ "rahuKaal": "16:57 – 18:25",
+ "abhijitMuhurta": "12:07 – 12:54"
+}

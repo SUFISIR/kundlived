@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-08",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:43",
+ "sunset": "18:24",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Atiganda",
+ "karana": "Balava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "11:06 – 12:34",
+ "abhijitMuhurta": "12:10 – 12:57"
+}

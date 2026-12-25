@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-15",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:07",
+ "sunset": "18:14",
+ "tithi": "Navami",
+ "tithiNo": 9,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Indra",
+ "karana": "Balava",
+ "moonSign": "Taurus",
+ "rahuKaal": "08:30 – 09:54",
+ "abhijitMuhurta": "12:18 – 13:03"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-17",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "05:38",
+ "sunset": "19:26",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 4,
+  "lord": "Ketu"
+ },
+ "yoga": "Indra",
+ "karana": "Gara",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "09:05 – 10:49",
+ "abhijitMuhurta": "12:05 – 13:00"
+}

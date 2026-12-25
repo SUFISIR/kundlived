@@ -1,0 +1,26 @@
+{
+ "date": "2027-02-17",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:11",
+ "sunset": "18:33",
+ "tithi": "Ekadashi",
+ "tithiNo": 11,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 2,
+  "lord": "Rahu"
+ },
+ "yoga": "Priti",
+ "karana": "Vishti",
+ "moonSign": "Gemini",
+ "rahuKaal": "12:52 – 14:18",
+ "abhijitMuhurta": "12:30 – 13:15"
+}

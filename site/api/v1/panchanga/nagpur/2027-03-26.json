@@ -1,0 +1,26 @@
+{
+ "date": "2027-03-26",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:16",
+ "sunset": "18:22",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Harshana",
+ "karana": "Balava",
+ "moonSign": "Libra",
+ "rahuKaal": "10:48 – 12:19",
+ "abhijitMuhurta": "11:55 – 12:43"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-11",
+ "city": "Hyderabad",
+ "citySlug": "hyderabad",
+ "place": {
+  "lat": 17.385,
+  "lon": 78.4867,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "06:22",
+ "sunset": "17:37",
+ "tithi": "Dwadashi",
+ "tithiNo": 12,
+ "nakshatra": {
+  "name": "Uttara Bhadrapada",
+  "pada": 4,
+  "lord": "Saturn"
+ },
+ "yoga": "Vajra",
+ "karana": "Balava",
+ "moonSign": "Pisces",
+ "rahuKaal": "13:24 – 14:48",
+ "abhijitMuhurta": "11:37 – 12:22"
+}

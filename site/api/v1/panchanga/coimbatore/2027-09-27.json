@@ -1,0 +1,26 @@
+{
+ "date": "2027-09-27",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:14",
+ "sunset": "18:11",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 4,
+  "lord": "Mercury"
+ },
+ "yoga": "Siddha",
+ "karana": "Kaulava",
+ "moonSign": "Cancer",
+ "rahuKaal": "07:44 – 09:13",
+ "abhijitMuhurta": "11:49 – 12:37"
+}

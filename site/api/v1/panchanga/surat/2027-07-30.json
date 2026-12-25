@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-30",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:15",
+ "sunset": "19:14",
+ "tithi": "Dwadashi",
+ "tithiNo": 27,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 1,
+  "lord": "Mars"
+ },
+ "yoga": "Dhruva",
+ "karana": "Kaulava",
+ "moonSign": "Taurus",
+ "rahuKaal": "11:07 – 12:45",
+ "abhijitMuhurta": "12:19 – 13:11"
+}

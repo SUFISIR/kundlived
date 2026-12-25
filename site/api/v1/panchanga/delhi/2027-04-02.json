@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-02",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:14",
+ "sunset": "18:35",
+ "tithi": "Ekadashi",
+ "tithiNo": 26,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Siddha",
+ "karana": "Bava",
+ "moonSign": "Capricorn",
+ "rahuKaal": "10:52 – 12:25",
+ "abhijitMuhurta": "12:00 – 12:49"
+}

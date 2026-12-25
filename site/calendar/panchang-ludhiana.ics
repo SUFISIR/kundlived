@@ -1,0 +1,543 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KundliVed//Panchang Feed//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:KundliVed Panchang — Ludhiana
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:panchang-ludhiana-2026-12-23@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Chaturdashi · Rohini — Ludhiana Panchang
+DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana Vanija. Sunrise 07:25\, sunset 17:25. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2026-12-23@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261223T122500
+DTEND;TZID=Asia/Kolkata:20261223T134000
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 12:25 – 13:40 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2026-12-24@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Pratipada · Ardra — Ludhiana Panchang
+DESCRIPTION:Tithi Pratipada\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Balava. Sunrise 07:26\, sunset 17:26. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2026-12-24@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261224T134100
+DTEND;TZID=Asia/Kolkata:20261224T145600
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 13:41 – 14:56 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2026-12-25@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Dwitiya · Punarvasu — Ludhiana Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 2\, Yoga Brahma\, Karana Taitila. Sunrise 07:26\, sunset 17:26. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2026-12-25@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261225T111100
+DTEND;TZID=Asia/Kolkata:20261225T122600
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 11:11 – 12:26 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2026-12-26@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Tritiya · Pushya — Ludhiana Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Vanija. Sunrise 07:26\, sunset 17:27. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2026-12-26@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261226T095600
+DTEND;TZID=Asia/Kolkata:20261226T111100
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 09:56 – 11:11 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2026-12-27@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Chaturthi · Ashlesha — Ludhiana Panchang
+DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 3\, Yoga Vishkambha\, Karana Balava. Sunrise 07:27\, sunset 17:27. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2026-12-27@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261227T161200
+DTEND;TZID=Asia/Kolkata:20261227T172700
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 16:12 – 17:27 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2026-12-28@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Panchami · Magha — Ludhiana Panchang
+DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitila. Sunrise 07:27\, sunset 17:28. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2026-12-28@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261228T084200
+DTEND;TZID=Asia/Kolkata:20261228T095700
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 08:42 – 09:57 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2026-12-29@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Shashthi · Purva Phalguni — Ludhiana Panchang
+DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, Karana Vanija. Sunrise 07:27\, sunset 17:29. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2026-12-29@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261229T145800
+DTEND;TZID=Asia/Kolkata:20261229T161300
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 14:58 – 16:13 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2026-12-30@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Saptami · Uttara Phalguni — Ludhiana Panchang
+DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, Karana Bava. Sunrise 07:28\, sunset 17:29. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2026-12-30@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261230T122900
+DTEND;TZID=Asia/Kolkata:20261230T134400
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 12:29 – 13:44 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2026-12-31@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Ashtami · Hasta — Ludhiana Panchang
+DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaulava. Sunrise 07:28\, sunset 17:30. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2026-12-31@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261231T134400
+DTEND;TZID=Asia/Kolkata:20261231T145900
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 13:44 – 14:59 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-01@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Navami · Chitra — Ludhiana Panchang
+DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara. Sunrise 07:28\, sunset 17:31. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-01@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270101T111400
+DTEND;TZID=Asia/Kolkata:20270101T122900
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 11:14 – 12:29 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-02@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Dashami · Swati — Ludhiana Panchang
+DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Vishti. Sunrise 07:29\, sunset 17:31. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-02@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270102T095900
+DTEND;TZID=Asia/Kolkata:20270102T111500
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 09:59 – 11:15 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-03@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Ekadashi · Vishakha — Ludhiana Panchang
+DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Balava. Sunrise 07:29\, sunset 17:32. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-03@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270103T161700
+DTEND;TZID=Asia/Kolkata:20270103T173200
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 16:17 – 17:32 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-04@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Dwadashi · Anuradha — Ludhiana Panchang
+DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Taitila. Sunrise 07:29\, sunset 17:33. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-04@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270104T084400
+DTEND;TZID=Asia/Kolkata:20270104T100000
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 08:44 – 10:00 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-05@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Trayodashi · Jyeshtha — Ludhiana Panchang
+DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 2\, Yoga Ganda\, Karana Vanija. Sunrise 07:29\, sunset 17:34. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-05@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270105T150200
+DTEND;TZID=Asia/Kolkata:20270105T161800
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 15:02 – 16:18 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-06@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Chaturdashi · Moola — Ludhiana Panchang
+DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana Vishti. Sunrise 07:29\, sunset 17:34. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-06@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270106T123200
+DTEND;TZID=Asia/Kolkata:20270106T134700
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 12:32 – 13:47 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-07@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Amavasya · Purva Ashadha — Ludhiana Panchang
+DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Karana Chatushpada. Sunrise 07:29\, sunset 17:35. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-07@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270107T134800
+DTEND;TZID=Asia/Kolkata:20270107T150400
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 13:48 – 15:04 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-08@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Pratipada · Purva Ashadha — Ludhiana Panchang
+DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, Karana Kimstughna. Sunrise 07:29\, sunset 17:36. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-08@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270108T111700
+DTEND;TZID=Asia/Kolkata:20270108T123300
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 11:17 – 12:33 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Dwitiya · Uttara Ashadha — Ludhiana Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Karana Balava. Sunrise 07:29\, sunset 17:37. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T100100
+DTEND;TZID=Asia/Kolkata:20270109T111700
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 10:01 – 11:17 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-10@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Tritiya · Shravana — Ludhiana Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Shravana pada 3\, Yoga Vajra\, Karana Taitila. Sunrise 07:29\, sunset 17:38. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-10@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270110T162200
+DTEND;TZID=Asia/Kolkata:20270110T173800
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 16:22 – 17:38 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-11@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Tritiya · Dhanishta — Ludhiana Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Dhanishta pada 3\, Yoga Siddhi\, Karana Gara. Sunrise 07:29\, sunset 17:39. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-11@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270111T084500
+DTEND;TZID=Asia/Kolkata:20270111T100200
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 08:45 – 10:02 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-12@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Chaturthi · Shatabhisha — Ludhiana Panchang
+DESCRIPTION:Tithi Chaturthi\, Nakshatra Shatabhisha pada 3\, Yoga Vyatipata\, Karana Vishti. Sunrise 07:29\, sunset 17:39. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-12@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270112T150700
+DTEND;TZID=Asia/Kolkata:20270112T162300
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 15:07 – 16:23 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-13@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Panchami · Purva Bhadrapada — Ludhiana Panchang
+DESCRIPTION:Tithi Panchami\, Nakshatra Purva Bhadrapada pada 2\, Yoga Variyan\, Karana Balava. Sunrise 07:29\, sunset 17:40. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-13@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270113T123500
+DTEND;TZID=Asia/Kolkata:20270113T135100
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 12:35 – 13:51 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-14@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Shashthi · Uttara Bhadrapada — Ludhiana Panchang
+DESCRIPTION:Tithi Shashthi\, Nakshatra Uttara Bhadrapada pada 2\, Yoga Parigha\, Karana Taitila. Sunrise 07:29\, sunset 17:41. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-14@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270114T135200
+DTEND;TZID=Asia/Kolkata:20270114T150800
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 13:52 – 15:08 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-15@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Saptami · Revati — Ludhiana Panchang
+DESCRIPTION:Tithi Saptami\, Nakshatra Revati pada 2\, Yoga Shiva\, Karana Vanija. Sunrise 07:29\, sunset 17:42. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-15@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270115T111900
+DTEND;TZID=Asia/Kolkata:20270115T123500
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 11:19 – 12:35 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-16@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Ashtami · Ashwini — Ludhiana Panchang
+DESCRIPTION:Tithi Ashtami\, Nakshatra Ashwini pada 2\, Yoga Siddha\, Karana Bava. Sunrise 07:29\, sunset 17:43. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-16@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270116T100200
+DTEND;TZID=Asia/Kolkata:20270116T111900
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 10:02 – 11:19 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-17@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Navami · Bharani — Ludhiana Panchang
+DESCRIPTION:Tithi Navami\, Nakshatra Bharani pada 2\, Yoga Sadhya\, Karana Kaulava. Sunrise 07:29\, sunset 17:44. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-17@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270117T162700
+DTEND;TZID=Asia/Kolkata:20270117T174400
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 16:27 – 17:44 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-18@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Dashami · Krittika — Ludhiana Panchang
+DESCRIPTION:Tithi Dashami\, Nakshatra Krittika pada 2\, Yoga Shubha\, Karana Gara. Sunrise 07:28\, sunset 17:45. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-18@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270118T084500
+DTEND;TZID=Asia/Kolkata:20270118T100200
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 08:45 – 10:02 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-19@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Ekadashi · Rohini — Ludhiana Panchang
+DESCRIPTION:Tithi Ekadashi\, Nakshatra Rohini pada 2\, Yoga Brahma\, Karana Vishti. Sunrise 07:28\, sunset 17:45. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-19@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270119T151100
+DTEND;TZID=Asia/Kolkata:20270119T162800
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 15:11 – 16:28 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-20@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Trayodashi · Mrigashira — Ludhiana Panchang
+DESCRIPTION:Tithi Trayodashi\, Nakshatra Mrigashira pada 3\, Yoga Indra\, Karana Kaulava. Sunrise 07:28\, sunset 17:46. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-20@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270120T123700
+DTEND;TZID=Asia/Kolkata:20270120T135400
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 12:37 – 13:54 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-21@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Chaturdashi · Ardra — Ludhiana Panchang
+DESCRIPTION:Tithi Chaturdashi\, Nakshatra Ardra pada 3\, Yoga Vaidhriti\, Karana Gara. Sunrise 07:27\, sunset 17:47. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-21@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270121T135500
+DTEND;TZID=Asia/Kolkata:20270121T151200
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 13:55 – 15:12 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-22@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Purnima · Punarvasu — Ludhiana Panchang
+DESCRIPTION:Tithi Purnima\, Nakshatra Punarvasu pada 4\, Yoga Vishkambha\, Karana Vishti. Sunrise 07:27\, sunset 17:48. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-22@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270122T112000
+DTEND;TZID=Asia/Kolkata:20270122T123800
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 11:20 – 12:38 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-23@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Pratipada · Pushya — Ludhiana Panchang
+DESCRIPTION:Tithi Pratipada\, Nakshatra Pushya pada 4\, Yoga Priti\, Karana Kaulava. Sunrise 07:27\, sunset 17:49. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-23@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270123T100200
+DTEND;TZID=Asia/Kolkata:20270123T112000
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 10:02 – 11:20 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-ludhiana-2027-01-24@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Dwitiya · Magha — Ludhiana Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Magha pada 1\, Yoga Saubhagya\, Karana Gara. Sunrise 07:26\, sunset 17:50. Full day: https://kundlived.pages.dev/panchanga/ludhiana/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-ludhiana-2027-01-24@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270124T163200
+DTEND;TZID=Asia/Kolkata:20270124T175000
+SUMMARY:Rahu Kaal — Ludhiana
+DESCRIPTION:Rahu Kaal in Ludhiana: 16:32 – 17:50 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+END:VCALENDAR

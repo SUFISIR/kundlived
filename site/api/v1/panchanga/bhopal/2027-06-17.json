@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-17",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:38",
+ "sunset": "19:04",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Siddha",
+ "karana": "Gara",
+ "moonSign": "Scorpio",
+ "rahuKaal": "14:01 – 15:42",
+ "abhijitMuhurta": "11:54 – 12:48"
+}

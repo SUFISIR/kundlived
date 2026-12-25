@@ -1,0 +1,26 @@
+{
+ "date": "2027-06-17",
+ "city": "Ludhiana",
+ "citySlug": "ludhiana",
+ "place": {
+  "lat": 30.901,
+  "lon": 75.8573,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "05:27",
+ "sunset": "19:27",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Siddha",
+ "karana": "Gara",
+ "moonSign": "Scorpio",
+ "rahuKaal": "14:12 – 15:57",
+ "abhijitMuhurta": "11:59 – 12:55"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-19",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:20",
+ "sunset": "18:58",
+ "tithi": "Chaturdashi",
+ "tithiNo": 14,
+ "nakshatra": {
+  "name": "Hasta",
+  "pada": 1,
+  "lord": "Moon"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Gara",
+ "moonSign": "Virgo",
+ "rahuKaal": "07:54 – 09:29",
+ "abhijitMuhurta": "12:13 – 13:04"
+}

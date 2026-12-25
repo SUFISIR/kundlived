@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-15",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:57",
+ "sunset": "17:32",
+ "tithi": "Dwitiya",
+ "tithiNo": 17,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 4,
+  "lord": "Rahu"
+ },
+ "yoga": "Shukla",
+ "karana": "Gara",
+ "moonSign": "Gemini",
+ "rahuKaal": "12:15 – 13:34",
+ "abhijitMuhurta": "11:54 – 12:36"
+}

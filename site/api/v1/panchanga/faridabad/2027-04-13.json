@@ -1,0 +1,26 @@
+{
+ "date": "2027-04-13",
+ "city": "Faridabad",
+ "citySlug": "faridabad",
+ "place": {
+  "lat": 28.4089,
+  "lon": 77.3178,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:02",
+ "sunset": "18:41",
+ "tithi": "Saptami",
+ "tithiNo": 7,
+ "nakshatra": {
+  "name": "Ardra",
+  "pada": 3,
+  "lord": "Rahu"
+ },
+ "yoga": "Atiganda",
+ "karana": "Gara",
+ "moonSign": "Gemini",
+ "rahuKaal": "15:31 – 17:06",
+ "abhijitMuhurta": "11:56 – 12:46"
+}

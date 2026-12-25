@@ -1,0 +1,26 @@
+{
+ "date": "2027-11-27",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:00",
+ "sunset": "16:47",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Vishakha",
+  "pada": 3,
+  "lord": "Jupiter"
+ },
+ "yoga": "Atiganda",
+ "karana": "Shakuni",
+ "moonSign": "Libra",
+ "rahuKaal": "08:42 – 10:03",
+ "abhijitMuhurta": "11:02 – 11:45"
+}

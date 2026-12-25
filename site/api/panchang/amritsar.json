@@ -1,0 +1,31 @@
+{
+ "city": "Amritsar",
+ "citySlug": "amritsar",
+ "state": "Punjab",
+ "date": "2026-12-25",
+ "weekday": "Friday (Shukravara)",
+ "sunrise": "07:32",
+ "sunset": "17:28",
+ "tithi": {
+  "name": "Dwitiya",
+  "number": 17
+ },
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 2,
+  "lord": "Jupiter"
+ },
+ "yoga": "Brahma",
+ "karana": "Taitila",
+ "moonSign": "Gemini",
+ "rahuKaal": "11:15 – 12:30",
+ "yamaganda": "14:59 – 16:14",
+ "gulika": "08:46 – 10:01",
+ "ayanamsa": {
+  "name": "Lahiri (Chitrapaksha)",
+  "valueDeg": 24.234
+ },
+ "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
+ "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",
+ "attribution": "KundliVed (https://kundlived.pages.dev/)"
+}

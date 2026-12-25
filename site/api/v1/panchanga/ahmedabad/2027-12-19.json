@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-19",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:18",
+ "sunset": "17:54",
+ "tithi": "Saptami",
+ "tithiNo": 22,
+ "nakshatra": {
+  "name": "Purva Phalguni",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Priti",
+ "karana": "Vishti",
+ "moonSign": "Leo",
+ "rahuKaal": "16:34 – 17:54",
+ "abhijitMuhurta": "12:15 – 12:57"
+}

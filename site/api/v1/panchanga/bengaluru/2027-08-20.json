@@ -1,0 +1,26 @@
+{
+ "date": "2027-08-20",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "06:11",
+ "sunset": "18:34",
+ "tithi": "Tritiya",
+ "tithiNo": 18,
+ "nakshatra": {
+  "name": "Purva Bhadrapada",
+  "pada": 4,
+  "lord": "Jupiter"
+ },
+ "yoga": "Dhriti",
+ "karana": "Vishti",
+ "moonSign": "Pisces",
+ "rahuKaal": "10:50 – 12:23",
+ "abhijitMuhurta": "11:58 – 12:47"
+}

@@ -1,0 +1,543 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//KundliVed//Panchang Feed//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:KundliVed Panchang — Delhi
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:panchang-delhi-2026-12-23@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Chaturdashi · Rohini — Delhi Panchang
+DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana Vanija. Sunrise 07:14\, sunset 17:25. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2026-12-23@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261223T122000
+DTEND;TZID=Asia/Kolkata:20261223T133600
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 12:20 – 13:36 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2026-12-24@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Pratipada · Ardra — Delhi Panchang
+DESCRIPTION:Tithi Pratipada\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Balava. Sunrise 07:15\, sunset 17:26. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2026-12-24@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261224T133600
+DTEND;TZID=Asia/Kolkata:20261224T145300
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 13:36 – 14:53 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2026-12-25@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261226
+SUMMARY:Dwitiya · Punarvasu — Delhi Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 2\, Yoga Brahma\, Karana Taitila. Sunrise 07:15\, sunset 17:26. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2026-12-25@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261225T110400
+DTEND;TZID=Asia/Kolkata:20261225T122100
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 11:04 – 12:21 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2026-12-26@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Tritiya · Pushya — Delhi Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Vanija. Sunrise 07:16\, sunset 17:27. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2026-12-26@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261226T094800
+DTEND;TZID=Asia/Kolkata:20261226T110500
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 09:48 – 11:05 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2026-12-27@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+SUMMARY:Chaturthi · Ashlesha — Delhi Panchang
+DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 3\, Yoga Vishkambha\, Karana Balava. Sunrise 07:16\, sunset 17:27. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2026-12-27@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261227T161100
+DTEND;TZID=Asia/Kolkata:20261227T172700
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 16:11 – 17:27 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2026-12-28@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:Panchami · Magha — Delhi Panchang
+DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitila. Sunrise 07:16\, sunset 17:28. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2026-12-28@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261228T083300
+DTEND;TZID=Asia/Kolkata:20261228T094900
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 08:33 – 09:49 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2026-12-29@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:Shashthi · Purva Phalguni — Delhi Panchang
+DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, Karana Vanija. Sunrise 07:17\, sunset 17:29. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2026-12-29@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261229T145600
+DTEND;TZID=Asia/Kolkata:20261229T161200
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 14:56 – 16:12 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2026-12-30@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:Saptami · Uttara Phalguni — Delhi Panchang
+DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, Karana Bava. Sunrise 07:17\, sunset 17:29. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2026-12-30@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261230T122300
+DTEND;TZID=Asia/Kolkata:20261230T134000
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 12:23 – 13:40 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2026-12-31@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Ashtami · Hasta — Delhi Panchang
+DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaulava. Sunrise 07:17\, sunset 17:30. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2026-12-31@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20261231T134000
+DTEND;TZID=Asia/Kolkata:20261231T145700
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 13:40 – 14:57 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-01@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:Navami · Chitra — Delhi Panchang
+DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara. Sunrise 07:18\, sunset 17:31. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-01@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270101T110700
+DTEND;TZID=Asia/Kolkata:20270101T122400
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 11:07 – 12:24 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-02@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Dashami · Swati — Delhi Panchang
+DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Vishti. Sunrise 07:18\, sunset 17:31. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-02@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270102T095100
+DTEND;TZID=Asia/Kolkata:20270102T110800
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 09:51 – 11:08 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-03@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Ekadashi · Vishakha — Delhi Panchang
+DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Balava. Sunrise 07:18\, sunset 17:32. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-03@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270103T161500
+DTEND;TZID=Asia/Kolkata:20270103T173200
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 16:15 – 17:32 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-04@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Dwadashi · Anuradha — Delhi Panchang
+DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Taitila. Sunrise 07:18\, sunset 17:33. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-04@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270104T083500
+DTEND;TZID=Asia/Kolkata:20270104T095200
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 08:35 – 09:52 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-05@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Trayodashi · Jyeshtha — Delhi Panchang
+DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 2\, Yoga Ganda\, Karana Gara. Sunrise 07:18\, sunset 17:33. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-05@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270105T150000
+DTEND;TZID=Asia/Kolkata:20270105T161700
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 15:00 – 16:17 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-06@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:Chaturdashi · Moola — Delhi Panchang
+DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana Vishti. Sunrise 07:19\, sunset 17:34. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-06@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270106T122600
+DTEND;TZID=Asia/Kolkata:20270106T134300
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 12:26 – 13:43 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-07@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:Amavasya · Purva Ashadha — Delhi Panchang
+DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Karana Chatushpada. Sunrise 07:19\, sunset 17:35. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-07@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270107T134400
+DTEND;TZID=Asia/Kolkata:20270107T150100
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 13:44 – 15:01 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-08@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Pratipada · Purva Ashadha — Delhi Panchang
+DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, Karana Kimstughna. Sunrise 07:19\, sunset 17:36. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-08@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270108T111000
+DTEND;TZID=Asia/Kolkata:20270108T122700
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 11:10 – 12:27 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:Dwitiya · Uttara Ashadha — Delhi Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Karana Balava. Sunrise 07:19\, sunset 17:37. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-09@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270109T095300
+DTEND;TZID=Asia/Kolkata:20270109T111000
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 09:53 – 11:10 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-10@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Tritiya · Shravana — Delhi Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Shravana pada 3\, Yoga Vajra\, Karana Taitila. Sunrise 07:19\, sunset 17:37. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-10@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270110T162000
+DTEND;TZID=Asia/Kolkata:20270110T173700
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 16:20 – 17:37 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-11@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Tritiya · Dhanishta — Delhi Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Dhanishta pada 3\, Yoga Siddhi\, Karana Gara. Sunrise 07:19\, sunset 17:38. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-11@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270111T083600
+DTEND;TZID=Asia/Kolkata:20270111T095400
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 08:36 – 09:54 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-12@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270113
+SUMMARY:Chaturthi · Shatabhisha — Delhi Panchang
+DESCRIPTION:Tithi Chaturthi\, Nakshatra Shatabhisha pada 3\, Yoga Vyatipata\, Karana Vishti. Sunrise 07:19\, sunset 17:39. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-12@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270112T150400
+DTEND;TZID=Asia/Kolkata:20270112T162100
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 15:04 – 16:21 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-13@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270113
+DTEND;VALUE=DATE:20270114
+SUMMARY:Panchami · Purva Bhadrapada — Delhi Panchang
+DESCRIPTION:Tithi Panchami\, Nakshatra Purva Bhadrapada pada 2\, Yoga Variyan\, Karana Balava. Sunrise 07:19\, sunset 17:40. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-13@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270113T122900
+DTEND;TZID=Asia/Kolkata:20270113T134700
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 12:29 – 13:47 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-14@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Shashthi · Uttara Bhadrapada — Delhi Panchang
+DESCRIPTION:Tithi Shashthi\, Nakshatra Uttara Bhadrapada pada 2\, Yoga Parigha\, Karana Taitila. Sunrise 07:19\, sunset 17:41. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-14@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270114T134700
+DTEND;TZID=Asia/Kolkata:20270114T150500
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 13:47 – 15:05 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-15@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:Saptami · Revati — Delhi Panchang
+DESCRIPTION:Tithi Saptami\, Nakshatra Revati pada 2\, Yoga Shiva\, Karana Vanija. Sunrise 07:19\, sunset 17:41. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-15@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270115T111200
+DTEND;TZID=Asia/Kolkata:20270115T123000
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 11:12 – 12:30 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-16@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Ashtami · Ashwini — Delhi Panchang
+DESCRIPTION:Tithi Ashtami\, Nakshatra Ashwini pada 2\, Yoga Siddha\, Karana Bava. Sunrise 07:19\, sunset 17:42. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-16@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270116T095400
+DTEND;TZID=Asia/Kolkata:20270116T111200
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 09:54 – 11:12 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-17@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Navami · Bharani — Delhi Panchang
+DESCRIPTION:Tithi Navami\, Nakshatra Bharani pada 2\, Yoga Sadhya\, Karana Kaulava. Sunrise 07:18\, sunset 17:43. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-17@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270117T162500
+DTEND;TZID=Asia/Kolkata:20270117T174300
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 16:25 – 17:43 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-18@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Dashami · Krittika — Delhi Panchang
+DESCRIPTION:Tithi Dashami\, Nakshatra Krittika pada 2\, Yoga Shubha\, Karana Gara. Sunrise 07:18\, sunset 17:44. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-18@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270118T083600
+DTEND;TZID=Asia/Kolkata:20270118T095500
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 08:36 – 09:55 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-19@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Ekadashi · Rohini — Delhi Panchang
+DESCRIPTION:Tithi Ekadashi\, Nakshatra Rohini pada 2\, Yoga Brahma\, Karana Vishti. Sunrise 07:18\, sunset 17:45. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-19@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270119T150800
+DTEND;TZID=Asia/Kolkata:20270119T162600
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 15:08 – 16:26 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-20@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Trayodashi · Mrigashira — Delhi Panchang
+DESCRIPTION:Tithi Trayodashi\, Nakshatra Mrigashira pada 3\, Yoga Indra\, Karana Kaulava. Sunrise 07:18\, sunset 17:46. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-20@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270120T123200
+DTEND;TZID=Asia/Kolkata:20270120T135000
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 12:32 – 13:50 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-21@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Chaturdashi · Ardra — Delhi Panchang
+DESCRIPTION:Tithi Chaturdashi\, Nakshatra Ardra pada 3\, Yoga Vaidhriti\, Karana Gara. Sunrise 07:18\, sunset 17:46. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-21@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270121T135100
+DTEND;TZID=Asia/Kolkata:20270121T150900
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 13:51 – 15:09 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-22@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Purnima · Punarvasu — Delhi Panchang
+DESCRIPTION:Tithi Purnima\, Nakshatra Punarvasu pada 4\, Yoga Vishkambha\, Karana Vishti. Sunrise 07:17\, sunset 17:47. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-22@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270122T111300
+DTEND;TZID=Asia/Kolkata:20270122T123200
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 11:13 – 12:32 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-23@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:Pratipada · Pushya — Delhi Panchang
+DESCRIPTION:Tithi Pratipada\, Nakshatra Pushya pada 4\, Yoga Priti\, Karana Kaulava. Sunrise 07:17\, sunset 17:48. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-23@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270123T095500
+DTEND;TZID=Asia/Kolkata:20270123T111400
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 09:55 – 11:14 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-delhi-2027-01-24@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Dwitiya · Magha — Delhi Panchang
+DESCRIPTION:Tithi Dwitiya\, Nakshatra Magha pada 1\, Yoga Saubhagya\, Karana Gara. Sunrise 07:17\, sunset 17:49. Full day: https://kundlived.pages.dev/panchanga/delhi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-delhi-2027-01-24@kundlived.pages.dev
+DTSTAMP:20261225T000000Z
+DTSTART;TZID=Asia/Kolkata:20270124T163000
+DTEND;TZID=Asia/Kolkata:20270124T174900
+SUMMARY:Rahu Kaal — Delhi
+DESCRIPTION:Rahu Kaal in Delhi: 16:30 – 17:49 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+END:VCALENDAR

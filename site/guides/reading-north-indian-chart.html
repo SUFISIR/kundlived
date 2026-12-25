@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading a North Indian Chart — the Diamond Layout</title>
+  <meta name="description" content="How to read the North Indian (diamond) chart: fixed houses, Lagna at top centre, counting houses anti-clockwise, sign numbers, Moon and Navamsa charts.">
+  <link rel="canonical" href="https://kundlived.pages.dev/guides/reading-north-indian-chart">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="KundliVed">
+  <meta property="og:title" content="Reading a North Indian Chart — the Diamond Layout — KundliVed Guide">
+  <meta property="og:description" content="How to read the North Indian (diamond) chart: fixed houses, Lagna at top centre, counting houses anti-clockwise, sign numbers, Moon and Navamsa charts.">
+  <meta property="og:url" content="https://kundlived.pages.dev/guides/reading-north-indian-chart">
+  <meta property="og:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reading a North Indian Chart — the Diamond Layout — KundliVed Guide">
+  <meta name="twitter:description" content="How to read the North Indian (diamond) chart: fixed houses, Lagna at top centre, counting houses anti-clockwise, sign numbers, Moon and Navamsa charts.">
+  <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Reading a North Indian Chart — the Diamond Layout","description":"How to read the North Indian (diamond) chart: the fixed houses, the Lagna at the top centre, counting houses anti-clockwise, sign numbers, and the Moon and Navamsa charts. A beginner's guide from KundliVed.","url":"https://kundlived.pages.dev/guides/reading-north-indian-chart","author":{"@type":"Organization","name":"KundliVed"},"publisher":{"@type":"Organization","name":"KundliVed"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is fixed in a North Indian chart?","acceptedAnswer":{"@type":"Answer","text":"The house positions are fixed. The top-centre compartment is always the first house, and the other houses follow in the same compartments in every chart; the signs rotate according to the Lagna."}},{"@type":"Question","name":"What is fixed in a South Indian chart?","acceptedAnswer":{"@type":"Answer","text":"The signs are fixed in a four-by-four grid, with Aries in the second cell from the left in the top row. The Lagna is marked inside its sign, and houses are counted forward from that sign."}},{"@type":"Question","name":"How is an East Indian chart laid out?","acceptedAnswer":{"@type":"Answer","text":"The East Indian or Bengali layout places the Lagna in the central top area of a rectangular diagram and arranges the signs around it in its traditional order. The underlying planetary signs and degrees are the same as in the other layouts."}},{"@type":"Question","name":"Do chart styles change the planets' positions?","acceptedAnswer":{"@type":"Answer","text":"No. North, South and East Indian diagrams are three drawings of the same calculated chart. They change the visual arrangement, not the Lagna, signs, degrees, houses or aspects."}}]}</script>
+  <link rel="icon" href="../icons/icon-192.png" type="image/png">
+  <style>
+    :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; line-height:1.65; }
+    .wrap { max-width:44rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
+    header.site { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid var(--border); padding-bottom:.8rem; margin-bottom:1.6rem; }
+    .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
+    .logo b { color:var(--accent); }
+    nav a { color:var(--accent); font-weight:600; text-decoration:none; }
+    h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.1rem; line-height:1.2; margin:.2rem 0 .6rem; }
+    h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.45rem; margin:1.8rem 0 .4rem; }
+    .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+    .muted { color:var(--muted); }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1rem 1.2rem; margin:1.4rem 0; }
+    .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
+    footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
+    footer a, .card a { color:var(--accent); }
+  </style>
+  <!-- Google Analytics (GA4, Dec 2026): aggregate usage statistics only;
+       birth details are never part of analytics. See /privacy/. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQWE1V59GM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-YQWE1V59GM');
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="logo" href="/">Kundli<b>Ved</b></a>
+      <nav><a href="/#top">Open the calculator →</a></nav>
+    </header>
+
+    <p class="kicker">KundliVed Guide</p>
+    <h1>Reading a North Indian chart</h1>
+    <p>The North Indian chart is the diamond-style diagram used across most of northern India. Its one great convenience: <strong>the houses never move</strong>. The top-centre diamond is always the 1st house, and the layout is identical in every chart — only the signs and planets inside it change.</p>
+    <h2>The fixed frame</h2>
+    <p>The sign rising at birth — the <strong>Lagna</strong> (Ascendant) — goes in the top-centre diamond, marked “As” or “Lg”. Houses then count <strong>anti-clockwise</strong>: the 2nd house is the small triangle up-left, the 4th is the diamond on the left, the 7th is the bottom-centre diamond, and the 10th is the diamond on the right. Each compartment holds a sign number (1 = Aries … 12 = Pisces) written small in a corner, the planets in that sign, and their degrees.</p>
+    <h2>Reading one planet</h2>
+    <p>Pick a planet and ask three questions. <em>Which house?</em> — counted from the Lagna compartment, it tells the area of life. <em>Which sign?</em> — it tells the manner: the planet behaves according to the sign it occupies and the sign's lord. <em>Whose house is it?</em> — every planet rules one or two signs; those houses' topics travel with the planet wherever it sits. KundliVed's graha cards answer exactly these three questions for every planet, and tapping a planet in the chart highlights its house and its aspects (drishti).</p>
+    <h2>The Moon chart and the Navamsa</h2>
+    <p>The same diamond is drawn three ways on this site. The <strong>D1</strong> is the birth chart itself. The <strong>Moon chart</strong> re-counts the houses from the Moon's sign — the tradition reads it alongside the Lagna chart, especially for the mind and for dasha results. The <strong>D9 Navamsa</strong> divides each sign into nine parts and is read mainly for the deeper strength of planets and for marriage; a planet in the same sign in D1 and D9 is called <em>vargottama</em>. Switching between them on the chart toolbar changes nothing but the frame — the birth data stays the same.</p>
+    <h2>The South Indian chart: fixed signs</h2>
+    <p>The <strong>South Indian</strong> layout reverses the North Indian bargain. It is drawn as a four-by-four square with the centre left open, and the <strong>signs never move</strong>: Aries is always the second compartment from the left in the top row, Taurus follows to its right, and the zodiac proceeds clockwise around the frame. The Lagna is therefore not given a permanent compartment; it is marked with a line or the letters “As”/“Lg” inside whichever fixed sign was rising. To count houses, start at the marked Lagna sign and count forward in zodiacal order. A beginner often finds this layout easier for sign relationships — adjacent signs are visually adjacent — but harder at first glance because the first house can appear anywhere around the square.</p>
+    <h2>The East Indian chart: the Bengali layout</h2>
+    <p>The <strong>East Indian</strong> chart, widely used in Bengal and Odisha, is a rectangular diagram in which the Lagna occupies the prominent central-top position and the remaining signs are arranged around the frame in the traditional sequence used by that school. Like the other two, it is a whole-sign chart: a compartment represents a complete sign, and a planet belongs to the house counted from the Lagna sign. Its geometry is less familiar to readers raised on the northern diamond, but no separate calculation hides behind it. If the same birth data, ayanamsa and node convention are used, the Lagna sign, every planet's sign and degree, and every house count must agree across all three drawings.</p>
+    <h2>Three drawings, one chart</h2>
+    <p>Chart style is therefore a reading interface, not an astrological doctrine. Choose the layout whose fixed element helps you: fixed houses in the North Indian diamond, fixed signs in the South Indian square, or the regional East Indian arrangement you learned first. KundliVed offers all three styles for the same calculated chart — if a planet seems to “move”, what has moved is the map, not the sky.</p>
+    <h2>Questions people ask</h2>
+    <h3>What is fixed in a North Indian chart?</h3>
+    <p>The house positions. The top-centre compartment is always the first house; the signs rotate according to the Lagna.</p>
+    <h3>What is fixed in a South Indian chart?</h3>
+    <p>The signs, arranged in a four-by-four grid. The Lagna is marked inside its sign, and houses are counted forward from that sign.</p>
+    <h3>How is an East Indian chart laid out?</h3>
+    <p>The Lagna sits in the central top area of a rectangular diagram, with the signs arranged around it in the traditional order.</p>
+    <h3>Do chart styles change the planets' positions?</h3>
+    <p>No. They are three drawings of the same calculated chart — the arrangement changes, the astronomy does not.</p>
+    <h2 lang="hi">हिंदी में सारांश</h2>
+    <p lang="hi">उत्तर भारतीय कुंडली में भाव स्थिर रहते हैं — ऊपर बीच वाला खाना हमेशा लग्न (पहला भाव) होता है, और भाव वहाँ से वामावर्त गिने जाते हैं। किसी ग्रह को पढ़ने के तीन सवाल हैं: कौन-सा भाव, कौन-सी राशि, और वह ग्रह किन भावों का स्वामी है। चंद्र कुंडली और नवमांश (D9) भी इसी खाके पर बनते हैं।</p>
+    <div class="card">
+      <h2 style="margin-top:0">See it in your own chart</h2>
+      <p>Free, no sign-up, calculated in your browser — your birth details stay on your device by default.</p>
+      <a class="cta" href="/#top">Generate your kundli</a>
+    </div>
+
+    <footer>
+      <p>More guides: <a href="how-to-read-your-chart">How to read your chart in 5 steps</a> · <a href="what-is-sade-sati">What is Sade Sati?</a> · <a href="why-numbers-differ">Why do other sites show different numbers?</a> · <a href="accuracy">Accuracy</a> · <a href="corrections">Corrections log</a></p>
+      <p>KundliVed — free, transparent Vedic astrology. For study and guidance only.</p>
+    </footer>
+    <section class="related-guides">
+      <h2>Related Tools &amp; Guides</h2>
+      <ul>
+        <li><a href="/">Free Kundli Calculator</a> — your full birth chart, computed in your browser; nothing stored on any server.</li>
+        <li><a href="/panchang/">Daily Panchanga &amp; Muhurta</a> — today's tithi, Rahu Kaal and muhurta windows for your city.</li>
+        <li><a href="/method/">Method &amp; the 103-Chart Benchmark</a> — how every number is calculated and verified.</li>
+        <li><a href="/guides/accuracy">Accuracy — how we verify</a> — the benchmark, the oracle ladder and the known limitations.</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

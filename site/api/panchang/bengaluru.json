@@ -1,0 +1,31 @@
+{
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "state": "Karnataka",
+ "date": "2026-12-25",
+ "weekday": "Friday (Shukravara)",
+ "sunrise": "06:42",
+ "sunset": "17:56",
+ "tithi": {
+  "name": "Dwitiya",
+  "number": 17
+ },
+ "nakshatra": {
+  "name": "Punarvasu",
+  "pada": 1,
+  "lord": "Jupiter"
+ },
+ "yoga": "Brahma",
+ "karana": "Taitila",
+ "moonSign": "Gemini",
+ "rahuKaal": "10:55 – 12:19",
+ "yamaganda": "15:08 – 16:32",
+ "gulika": "08:06 – 09:30",
+ "ayanamsa": {
+  "name": "Lahiri (Chitrapaksha)",
+  "valueDeg": 24.234
+ },
+ "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
+ "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",
+ "attribution": "KundliVed (https://kundlived.pages.dev/)"
+}

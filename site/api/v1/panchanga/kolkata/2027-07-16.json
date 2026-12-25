@@ -1,0 +1,26 @@
+{
+ "date": "2027-07-16",
+ "city": "Kolkata",
+ "citySlug": "kolkata",
+ "place": {
+  "lat": 22.5726,
+  "lon": 88.3639,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "05:05",
+ "sunset": "18:20",
+ "tithi": "Trayodashi",
+ "tithiNo": 13,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 4,
+  "lord": "Mercury"
+ },
+ "yoga": "Brahma",
+ "karana": "Taitila",
+ "moonSign": "Scorpio",
+ "rahuKaal": "10:03 – 11:42",
+ "abhijitMuhurta": "11:16 – 12:09"
+}

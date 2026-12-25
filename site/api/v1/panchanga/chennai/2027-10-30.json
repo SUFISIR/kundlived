@@ -1,0 +1,26 @@
+{
+ "date": "2027-10-30",
+ "city": "Chennai",
+ "citySlug": "chennai",
+ "place": {
+  "lat": 13.0827,
+  "lon": 80.2707,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "06:05",
+ "sunset": "17:39",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Swati",
+  "pada": 4,
+  "lord": "Rahu"
+ },
+ "yoga": "Ayushman",
+ "karana": "Kimstughna",
+ "moonSign": "Libra",
+ "rahuKaal": "08:59 – 10:25",
+ "abhijitMuhurta": "11:29 – 12:15"
+}
