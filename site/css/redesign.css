@@ -893,3 +893,163 @@ details.math-source { padding-inline: var(--p-space-3, 0.75rem); }
 @media (prefers-reduced-motion: reduce) {
   #viewNav .view-tab { transition: none; }
 }
+
+
+/* ================================================================
+   Phase 2 — polished intake + chart workspace.
+   Uses existing theme/component tokens only. No DOM or JS changes.
+   ================================================================ */
+
+/* Desktop: keep the brand, primary views and account actions on one
+   deliberate baseline without letting the tabs crowd the logo. */
+@media (min-width: 62.001rem) {
+  .site-header { gap: clamp(0.75rem, 2vw, 1.5rem); }
+  .site-header #viewNav { gap: 0.2rem; }
+  .site-header #viewNav .view-tab {
+    min-height: 38px;
+    padding-inline: clamp(0.5rem, 0.9vw, 0.8rem);
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .site-header .header-right { gap: 0.4rem; }
+}
+
+/* Birth form: a stronger reading order, consistent field rhythm and
+   a clear primary action. Existing inputs and labels keep their IDs. */
+#kundliForm.intake-card {
+  gap: clamp(0.8rem, 2.2vw, 1.15rem);
+  padding: clamp(1rem, 3vw, 1.45rem);
+  border: 1px solid var(--pod-border);
+  border-top: 3px solid var(--color-gold);
+  background: var(--pod-bg);
+  box-shadow: var(--shadow-pop);
+}
+#kundliForm .field-label {
+  color: var(--color-text);
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+#kundliForm .field-label small {
+  color: var(--color-muted);
+  font-size: 0.78rem;
+}
+#kundliForm input:not([type="checkbox"]),
+#kundliForm select {
+  min-height: 46px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--field-radius);
+  background: var(--field-bg);
+  color: var(--field-ink);
+}
+#kundliForm input:not([type="checkbox"]):focus-visible,
+#kundliForm select:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-focus) 42%, transparent);
+  outline-offset: 1px;
+  border-color: var(--color-focus);
+  box-shadow: none;
+}
+#kundliForm .check-row {
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--color-text);
+  line-height: 1.45;
+}
+#kundliForm .check-row input { flex: 0 0 auto; margin-top: 0.18rem; }
+#kundliForm .coord-pill {
+  max-width: 52%;
+  overflow-wrap: anywhere;
+  text-align: right;
+  background: var(--color-surface-2);
+  color: var(--color-muted);
+  border-color: var(--color-border);
+}
+#kundliForm details.adv-settings {
+  border: 1px solid var(--color-border);
+  border-radius: var(--p-radius-m);
+  padding: 0.7rem 0.85rem;
+  background: var(--color-surface-2);
+}
+#kundliForm details.adv-settings > summary {
+  color: var(--color-text);
+  font-weight: 600;
+  line-height: 1.45;
+}
+#kundliForm details.adv-settings[open] > summary { margin-bottom: 0.85rem; }
+#kundliForm .form-actions { align-items: stretch; }
+#kundliForm .form-actions .btn-primary {
+  min-height: 50px;
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+#kundliForm .form-actions .btn-ghost {
+  min-height: 50px;
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+#kundliForm #engineStatus {
+  justify-content: center;
+  min-height: 1.2rem;
+}
+.privacy-line {
+  max-width: 520px;
+  margin: 0.8rem auto 0;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* Result workspace: distinguish identity, summary and navigation.
+   Keep the tab rail scrollable rather than shrinking labels. */
+#result .folio-head {
+  padding: clamp(0.9rem, 2.5vw, 1.35rem) 0 0.25rem;
+}
+#result .folio-head h2 {
+  color: var(--color-text);
+  letter-spacing: -0.025em;
+}
+#result .folio-meta { color: var(--color-muted); }
+#summaryRail {
+  border-color: var(--pod-border);
+  background: var(--rail-bg);
+  box-shadow: var(--shadow-card);
+}
+#summaryRail .rail-rows > div { min-width: 0; }
+#summaryRail dd { overflow-wrap: anywhere; }
+#result .result-tabs {
+  gap: 0.35rem;
+  padding: 0.45rem 0.25rem;
+  border-radius: 0 0 var(--p-radius-m) var(--p-radius-m);
+}
+#result .result-tabs [role="tab"] {
+  min-height: 38px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+}
+#result .result-tabs [role="tab"][aria-selected="true"] {
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tab-active-ink) 12%, transparent);
+}
+#result .source-banner {
+  border-radius: var(--p-radius-m);
+}
+
+/* Small screens: preserve touch targets, prevent long labels from
+   pushing the action row off-canvas, and keep the result rail tidy. */
+@media (max-width: 700px) {
+  #kundliForm.intake-card { padding: 0.95rem; }
+  #kundliForm .form-row { column-gap: 0.65rem; }
+  #kundliForm .form-actions { grid-template-columns: minmax(0, 1fr) auto; gap: 0.55rem; }
+  #kundliForm .form-actions .btn-primary { padding-inline: 0.9rem; font-size: 0.92rem; }
+  #kundliForm .form-actions .btn-ghost { padding-inline: 0.75rem; font-size: 0.82rem; }
+  #kundliForm .coord-pill { font-size: 0.66rem; }
+  .privacy-line { font-size: 0.74rem; padding-inline: 0.35rem; }
+  #result .result-tabs { margin-top: 0.75rem; }
+  #result .result-tabs [role="tab"] { min-height: 40px; padding-inline: 0.72rem; }
+}
+@media (max-width: 360px) {
+  #kundliForm .form-actions { grid-template-columns: 1fr; }
+  #kundliForm .form-actions .btn-ghost { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kundliForm *, #result .result-tabs * { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
