@@ -10,6 +10,10 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # Daily-generation bot dispatches this on its PR branch so the
+  # required verify/verify-api checks exist on the PR head SHA
+  # (GITHUB_TOKEN-created PRs do not trigger pull_request workflows).
+  workflow_dispatch:
 
 jobs:
   verify:
