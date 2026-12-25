@@ -21,14 +21,7 @@ export const SITE = "https://kundlived.pages.dev";
  *  usage only — birth details are calculated on-device and are never
  *  part of analytics. The privacy copy was rewritten in the same round
  *  to say exactly this (no more "no cookies" claims). */
-export const GA_SNIPPET = `  <!-- Google Analytics (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQWE1V59GM"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-YQWE1V59GM');
-  </script>`;
+export const GA_SNIPPET = `  <!-- Analytics loads only after explicit visitor opt-in. -->\n  <script defer src="/js/analytics-consent.js"></script>`;
 
 export const esc = (s) => String(s ?? "")
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
