@@ -28,6 +28,7 @@ assert.match(privacy, /analytics-consent\.js/);
 assert.match(consent, /kv-analytics-consent-v1/);
 assert.match(consent, /choice==="accepted"/);
 assert.match(consent, /choice==="rejected"/);
+assert.match(consent, /consent","update".*analytics_storage:"granted"/);
 assert.match(consent, /Allow analytics/);
 assert.match(consent, /Reject analytics/);
 assert.match(consent, /Cookie settings/);

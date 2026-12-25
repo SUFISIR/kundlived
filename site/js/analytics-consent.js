@@ -10,8 +10,10 @@
   };
   const load=()=>{
     window["ga-disable-"+ID]=false;
-    if(window.__kvGaLoaded)return;window.__kvGaLoaded=true;
+    if(window.__kvGaLoaded){if(window.gtag)window.gtag("consent","update",{analytics_storage:"granted"});return;}
+    window.__kvGaLoaded=true;
     window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};
+    window.gtag("consent","default",{analytics_storage:"granted"});
     window.gtag("js",new Date());window.gtag("config",ID,{anonymize_ip:true});
     const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s);
   };
