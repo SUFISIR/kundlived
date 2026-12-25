@@ -4,61 +4,62 @@
 
 # 🪷 KundliVed
 
-### Vedic astrology, made transparent.
+**Open, auditable Vedic astrology — calculated in your browser.**
 
-**A free, open-source Vedic birth-chart and Panchang platform — calculated on your device.**
+Clear calculation conventions · Local-first privacy · Reproducible checks
 
 [![CI](https://github.com/SUFISIR/kundlived/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/SUFISIR/kundlived/actions/workflows/verify.yml)
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
-[![Hosted on Cloudflare Pages](https://img.shields.io/badge/Hosted%20on-Cloudflare%20Pages-orange.svg)](https://pages.cloudflare.com/)
-[![Swiss Ephemeris](https://img.shields.io/badge/Astronomy-Swiss%20Ephemeris%203.02.00-7257c7.svg)](https://www.astro.com/swisseph/)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
+[![Cloudflare Pages](https://img.shields.io/badge/Hosted%20on-Cloudflare%20Pages-orange.svg)](https://pages.cloudflare.com/)
+[![Swiss Ephemeris](https://img.shields.io/badge/Engine-Swiss%20Ephemeris%203.02.00-7257c7.svg)](https://www.astro.com/swisseph/)
 
-[🌐 Open the live app](https://kundlived.pages.dev/) · [📚 Documentation](docs/README.md) · [🧪 QA guide](qa/README.md) · [🐛 Report a bug](https://github.com/SUFISIR/kundlived/issues/new/choose)
+[🌐 Live app](https://kundlived.pages.dev/) · [📚 Documentation](docs/README.md) · [🧪 QA](qa/README.md) · [🐛 Issues](https://github.com/SUFISIR/kundlived/issues)
 
 </div>
 
 ---
 
-## 🌟 What is KundliVed?
+## ✨ About
 
-KundliVed creates Vedic birth charts and Panchang information with an emphasis on **visible calculation conventions, reproducible checks and user privacy**. Its primary chart calculations run locally in the browser through WebAssembly. You do not need an account.
+KundliVed is a free Vedic birth-chart and Panchang platform. Its main chart calculations run locally in your browser using WebAssembly. No account is required.
 
-## ✨ What you can explore
+The project makes its calculation settings, conventions, verification material and corrections available for inspection.
 
-| 🧭 Area | 🔎 Highlights |
-|---|---|
-| 🪐 Birth charts | D1, D9 and divisional charts, planetary positions and chart details |
-| 🕰️ Timing | Vimshottari dasha, transits, Panchang and daily timings |
-| 📜 Traditions | KP, Lal Kitab, Jaimini and selected classical calculations |
-| 🔬 Verification | Golden-chart fixtures, benchmark notes and an optional cloud comparison |
-| 🌏 Learning | Guides, corrections, public Panchang data and embeddable widgets |
-| 📱 Access | Responsive web app and installable PWA support |
+## 🪐 What it includes
 
-## 🔐 Privacy by design
+| | Feature | Details |
+|---|---|---|
+| 🪷 | Birth charts | D1, D9 and divisional charts, planetary positions and chart details |
+| 🕰️ | Timing | Vimshottari dasha, transits, Panchang and daily timings |
+| 📜 | Traditions | KP, Lal Kitab, Jaimini and selected classical methods |
+| 🔬 | Verification | Golden-chart fixtures, regression suites and optional cloud comparison |
+| 🌏 | Learning | Guides, corrections, public Panchang data and embeddable widgets |
+| 📱 | Access | Responsive website and installable PWA support |
 
-- **Local-first:** the main chart is calculated on the visitor's device.
-- **No account:** visitors can use the app without signing up.
-- **Optional cloud comparison:** off by default. If a visitor enables it, birth date, time and coordinates are sent to the verification API for that comparison.
-- **Analytics choice:** Google Analytics loads only after explicit opt-in. Cloudflare Web Analytics is separate and cookieless.
-- **No death or longevity predictions:** explicitly excluded from the product.
+## 🔐 Privacy
 
-Read the [privacy information](https://kundlived.pages.dev/privacy/) and the [project's technical notes](docs/).
+- **Local-first calculations:** the main chart is computed on the visitor's device.
+- **No account required:** visitors can use the app without signing up.
+- **Optional cloud comparison:** off by default. When enabled, birth date, time and coordinates are sent to the verification API for that comparison.
+- **Analytics consent:** Google Analytics loads only after explicit opt-in. Cloudflare Web Analytics is separate and cookieless.
+
+See the [privacy page](https://kundlived.pages.dev/privacy/) for the visitor-facing explanation.
 
 ## 🧰 Technology
 
-| Layer | Stack |
+| Component | Technology |
 |---|---|
-| Frontend | HTML, CSS and JavaScript modules |
-| Browser astronomy | Swiss Ephemeris **3.02.00**, JPL DE441 basis, via swe3wasm 3.2.0 |
-| Verification API | Python, FastAPI and Render |
+| Website | HTML, CSS and JavaScript modules |
+| Browser astronomy | Swiss Ephemeris 3.02.00 / JPL DE441 via swe3wasm 3.2.0 |
+| Optional verification API | Python and FastAPI |
 | Hosting | Cloudflare Pages |
-| Quality automation | GitHub Actions, Node.js, Python and browser E2E checks |
+| Automated checks | GitHub Actions, Node.js, Python and browser E2E |
 
-> **Version note:** older Git history may mention Swiss Ephemeris 2.10.03 / DE431 or swisseph-wasm 1.1.0. Those are historical engine generations. The current browser engine is Swiss Ephemeris 3.02.00 / DE441 via swe3wasm 3.2.0. See [engine version history](docs/ENGINE-VERSION-HISTORY.md).
+Older engine versions mentioned in Git history are historical records, not the current browser engine. See [engine version history](docs/ENGINE-VERSION-HISTORY.md).
 
-## 🚀 Run it locally
+## 🚀 Run locally
 
-You need Python 3. The static site does not need a frontend build step.
+Requirements: Python 3.
 
 ```bash
 git clone https://github.com/SUFISIR/kundlived.git
@@ -66,56 +67,57 @@ cd kundlived
 python3 -m http.server 8931 --directory site
 ```
 
-Open **http://127.0.0.1:8931** in your browser.
+Open http://127.0.0.1:8931.
 
-For the optional API, see [DEPLOY.md](DEPLOY.md) and the [API directory](api/).
+For the optional API and deployment configuration, see the [deployment guide](DEPLOY.md).
 
-## 🧪 Quality and checks
+## 🧪 Quality
 
-The repository's GitHub Actions workflows are the canonical automated checks. They cover frontend and engine regression suites, independent astronomy comparisons, browser end-to-end checks and API verification.
+The repository includes automated checks for application behaviour, astronomy calculations, browser workflows and the optional API.
 
-- [⚙️ CI workflows](.github/workflows/)
-- [🧪 QA documentation](qa/README.md)
-- [📐 Accuracy and benchmark notes](https://kundlived.pages.dev/guides/accuracy)
-- [🛠️ Corrections log](https://kundlived.pages.dev/guides/corrections)
+- [CI workflows](.github/workflows/)
+- [QA guide and fixtures](qa/README.md)
+- [Accuracy and benchmark notes](https://kundlived.pages.dev/guides/accuracy)
+- [Corrections log](https://kundlived.pages.dev/guides/corrections)
 
-## 🗺️ Repository map
+## 🗂️ Repository structure
 
-| Path | Contents |
+| Directory | Purpose |
 |---|---|
 | `site/` | Production website, browser engine and static content |
-| `api/` | Optional FastAPI verification service |
-| `docs/` | Architecture, licensing, project notes and audit history |
-| `qa/` | Golden charts, regression fixtures and manual QA |
-| `engine-test/` | Engine experiments and reference checks |
+| `api/` | Optional verification API |
+| `qa/` | Regression fixtures and QA tools |
+| `engine-test/` | Astronomy engine experiments and reference checks |
 | `tools/` | Data generation and maintenance utilities |
+| `docs/` | Architecture, licensing, guides and historical records |
 | `.github/` | CI workflows and contribution templates |
 
-## 📖 Project guide
+## 📖 Project documentation
 
-- 🧭 [Documentation index](docs/README.md)
-- 🚢 [Deployment guide](DEPLOY.md)
-- ⚖️ [Licence notes](docs/LICENCE-NOTES.md)
-- 🕰️ [Engine version history](docs/ENGINE-VERSION-HISTORY.md)
-- 🧪 [QA guide](qa/README.md)
-- 🧩 [Feature history](FEATURES-ADDED.md)
-- 📊 [Project report](FINAL-REPORT.md)
-- 🔎 [SEO audit](SEO-AUDIT.md)
+- [Documentation index](docs/README.md)
+- [Architecture and site overview](site/README.md)
+- [Deployment guide](DEPLOY.md)
+- [Licensing notes](docs/LICENCE-NOTES.md)
+- [Engine version history](docs/ENGINE-VERSION-HISTORY.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+
+Historical audits, reports and superseded planning drafts are retained in [docs/archive](docs/archive/).
 
 ## 🤝 Contributing
 
-Contributions are welcome — especially reproducible bug reports, accessibility improvements, documentation fixes and test coverage.
+Bug reports, accessibility improvements, documentation fixes and test coverage are welcome.
 
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md).
-2. Check existing [issues](https://github.com/SUFISIR/kundlived/issues).
-3. Open an issue before large or architecture-changing work.
-4. Include steps to reproduce and tests for code changes.
+2. Search existing [issues](https://github.com/SUFISIR/kundlived/issues).
+3. For large changes, open an issue first.
+4. Include reproduction steps and relevant tests.
 
-Please never publish another person's birth details in issues, screenshots or test fixtures without their explicit permission.
+**Privacy reminder:** never publish real birth details, private chart screenshots, passwords or tokens in issues or test fixtures. Use synthetic data.
 
 ## ⚖️ Licence
 
-KundliVed's own code is licensed under **GNU AGPL-3.0**. The bundled Swiss Ephemeris engine is distributed under **AGPL-3.0-or-later** (or Astrodienst's separate Professional Licence). Review [LICENSE](LICENSE), [licence notes](docs/LICENCE-NOTES.md) and the upstream notices shipped beside the engine. The software is provided without warranty.
+KundliVed's own code is licensed under [GNU AGPL-3.0](LICENSE). The bundled Swiss Ephemeris engine has its own licensing terms; review [LICENCE-NOTES.md](docs/LICENCE-NOTES.md) and the upstream notices before redistributing it. The software is provided without warranty.
 
 ---
 
@@ -123,6 +125,6 @@ KundliVed's own code is licensed under **GNU AGPL-3.0**. The bundled Swiss Ephem
 
 **🪷 Built for clarity. Open to inspection. Respectful of privacy.**
 
-[🌐 kundlived.pages.dev](https://kundlived.pages.dev/) · [⭐ Star the repository](https://github.com/SUFISIR/kundlived)
+[Open KundliVed](https://kundlived.pages.dev/) · [Star the repository](https://github.com/SUFISIR/kundlived)
 
 </div>
