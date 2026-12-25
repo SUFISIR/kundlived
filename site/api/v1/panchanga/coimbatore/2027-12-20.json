@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-20",
+ "city": "Coimbatore",
+ "citySlug": "coimbatore",
+ "place": {
+  "lat": 11.0168,
+  "lon": 76.9558,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "06:38",
+ "sunset": "18:00",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Ayushman",
+ "karana": "Balava",
+ "moonSign": "Leo",
+ "rahuKaal": "08:03 – 09:29",
+ "abhijitMuhurta": "11:56 – 12:42"
+}

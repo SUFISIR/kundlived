@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-14",
+ "city": "Bengaluru",
+ "citySlug": "bengaluru",
+ "place": {
+  "lat": 12.9716,
+  "lon": 77.5946,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "06:36",
+ "sunset": "17:51",
+ "tithi": "Pratipada",
+ "tithiNo": 16,
+ "nakshatra": {
+  "name": "Mrigashira",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Shubha",
+ "karana": "Balava",
+ "moonSign": "Gemini",
+ "rahuKaal": "15:02 – 16:27",
+ "abhijitMuhurta": "11:51 – 12:36"
+}

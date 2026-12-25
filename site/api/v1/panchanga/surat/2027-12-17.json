@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-17",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "07:12",
+ "sunset": "17:56",
+ "tithi": "Chaturthi",
+ "tithiNo": 19,
+ "nakshatra": {
+  "name": "Ashlesha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Vaidhriti",
+ "karana": "Balava",
+ "moonSign": "Cancer",
+ "rahuKaal": "11:14 – 12:34",
+ "abhijitMuhurta": "12:13 – 12:55"
+}

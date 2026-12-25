@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-20",
+ "city": "Surat",
+ "citySlug": "surat",
+ "place": {
+  "lat": 21.1702,
+  "lon": 72.8311,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:14",
+ "sunset": "17:57",
+ "tithi": "Ashtami",
+ "tithiNo": 23,
+ "nakshatra": {
+  "name": "Uttara Phalguni",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Ayushman",
+ "karana": "Balava",
+ "moonSign": "Leo",
+ "rahuKaal": "08:34 – 09:55",
+ "abhijitMuhurta": "12:14 – 12:57"
+}

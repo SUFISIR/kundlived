@@ -10,7 +10,12 @@
  * the Pages build.
  *
  * Usage: node tools/gen-pages/generate.mjs [--date YYYY-MM-DD]
- * Env:   GEN_DATE=YYYY-MM-DD overrides the anchor date (tests).
+ * Env:   KV_GEN_DATE=YYYY-MM-DD (or legacy GEN_DATE=YYYY-MM-DD)
+ *        overrides the anchor date (tests).
+ *
+ * Anchor date: "today" is the Asia/Kolkata calendar date, NOT UTC.
+ * The daily cron fires 18:45 UTC = 00:15 IST the next day, so a UTC
+ * anchor labelled every regenerated page with yesterday's IST date.
  *
  * File budget: the generator counts every file under site/ at the
  * end and FAILS if the total exceeds 19,000 (Cloudflare Pages free
@@ -33,8 +38,18 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..")
 const SITE_DIR = path.join(ROOT, "site");
 const argDate = process.argv.includes("--date")
   ? process.argv[process.argv.indexOf("--date") + 1] : null;
-const GEN_DATE = argDate || process.env.GEN_DATE
-  || new Date().toISOString().slice(0, 10);
+/* IST "today" via Intl (no manual +5:30 arithmetic to get wrong at
+ * month/year edges). en-CA parts assembled explicitly so the result
+ * is YYYY-MM-DD regardless of locale date-order conventions. */
+const istToday = () => {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
+  }).formatToParts(new Date());
+  const p = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  return `${p.year}-${p.month}-${p.day}`;
+};
+const GEN_DATE = argDate || process.env.KV_GEN_DATE || process.env.GEN_DATE
+  || istToday();
 const [GY, GM, GD] = GEN_DATE.split("-").map(Number);
 /* Sexagesimal arc format (inspection round): the tradition writes
    nakshatra spans as 13°20′, not 13.33°. Same values, degrees+minutes

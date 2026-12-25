@@ -34,8 +34,8 @@ Design rules (owner's standing orders):
 Run locally:
 
 ```sh
-node tools/gen-pages/generate.mjs            # anchor = today (UTC)
-GEN_DATE=2026-12-07 node tools/gen-pages/generate.mjs
+node tools/gen-pages/generate.mjs            # anchor = today (Asia/Kolkata)
+KV_GEN_DATE=2026-12-07 node tools/gen-pages/generate.mjs  # override (legacy GEN_DATE also works)
 cd site && node tests/verify-phaseC.mjs
 ```
 

@@ -2,28 +2,28 @@
  "city": "Meerut",
  "citySlug": "meerut",
  "state": "Uttar Pradesh",
- "date": "2026-12-10",
- "weekday": "Thursday (Guruvara)",
- "sunrise": "07:05",
- "sunset": "17:17",
+ "date": "2026-12-25",
+ "weekday": "Friday (Shukravara)",
+ "sunrise": "07:14",
+ "sunset": "17:23",
  "tithi": {
-  "name": "Pratipada",
-  "number": 1
+  "name": "Dwitiya",
+  "number": 17
  },
  "nakshatra": {
-  "name": "Moola",
+  "name": "Punarvasu",
   "pada": 2,
-  "lord": "Ketu"
+  "lord": "Jupiter"
  },
- "yoga": "Shula",
- "karana": "Bava",
- "moonSign": "Sagittarius",
- "rahuKaal": "13:28 – 14:44",
- "yamaganda": "07:05 – 08:22",
- "gulika": "09:38 – 10:55",
+ "yoga": "Brahma",
+ "karana": "Taitila",
+ "moonSign": "Gemini",
+ "rahuKaal": "11:02 – 12:19",
+ "yamaganda": "14:51 – 16:07",
+ "gulika": "08:30 – 09:46",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2334
+  "valueDeg": 24.234
  },
  "ephemeris": "Swiss Ephemeris 2.10.03 (JPL DE431)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

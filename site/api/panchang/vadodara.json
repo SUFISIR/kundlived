@@ -2,28 +2,28 @@
  "city": "Vadodara",
  "citySlug": "vadodara",
  "state": "Gujarat",
- "date": "2026-12-10",
- "weekday": "Thursday (Guruvara)",
- "sunrise": "07:09",
- "sunset": "17:50",
+ "date": "2026-12-25",
+ "weekday": "Friday (Shukravara)",
+ "sunrise": "07:18",
+ "sunset": "17:56",
  "tithi": {
-  "name": "Pratipada",
-  "number": 1
+  "name": "Dwitiya",
+  "number": 17
  },
  "nakshatra": {
-  "name": "Moola",
+  "name": "Punarvasu",
   "pada": 2,
-  "lord": "Ketu"
+  "lord": "Jupiter"
  },
- "yoga": "Shula",
- "karana": "Bava",
- "moonSign": "Sagittarius",
- "rahuKaal": "13:49 – 15:09",
- "yamaganda": "07:09 – 08:29",
- "gulika": "09:49 – 11:09",
+ "yoga": "Brahma",
+ "karana": "Taitila",
+ "moonSign": "Gemini",
+ "rahuKaal": "11:17 – 12:37",
+ "yamaganda": "15:16 – 16:36",
+ "gulika": "08:37 – 09:57",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2334
+  "valueDeg": 24.234
  },
  "ephemeris": "Swiss Ephemeris 2.10.03 (JPL DE431)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

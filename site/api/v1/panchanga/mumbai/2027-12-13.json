@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-13",
+ "city": "Mumbai",
+ "citySlug": "mumbai",
+ "place": {
+  "lat": 19.076,
+  "lon": 72.8777,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:06",
+ "sunset": "17:58",
+ "tithi": "Purnima",
+ "tithiNo": 15,
+ "nakshatra": {
+  "name": "Rohini",
+  "pada": 3,
+  "lord": "Moon"
+ },
+ "yoga": "Sadhya",
+ "karana": "Vishti",
+ "moonSign": "Taurus",
+ "rahuKaal": "08:27 – 09:49",
+ "abhijitMuhurta": "12:10 – 12:54"
+}

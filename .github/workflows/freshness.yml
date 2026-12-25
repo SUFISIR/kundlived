@@ -1,0 +1,74 @@
+name: freshness
+
+# Watchdog for the daily generation pipeline. generate-pages.yml
+# regenerates at 00:15 IST and alerts on its own failures, but it
+# cannot alert if it stops running at all (schedule disabled, repo
+# ruleset change, Cloudflare deploy stuck, ...). This workflow
+# independently fetches the DEPLOYED site's API index and asserts
+# its generatedAt stamp is today or yesterday (Asia/Kolkata). If it
+# is older — or the fetch/parse fails — the run fails and a
+# "Deployed site data is stale" issue is opened / updated; the
+# issue is closed automatically once the stamp is fresh again.
+#
+# 02:00 UTC = 07:30 IST: ~7 hours after the 00:15 IST generation,
+# so a healthy pipeline has long since committed and deployed, and
+# "yesterday IST" tolerance absorbs a late deploy without paging.
+
+on:
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      # No checkout: gh works off GH_REPO, curl reads the live site.
+      - name: Check deployed generatedAt is fresh (IST)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          # SITE constant in tools/gen-pages/template.mjs + the
+          # generated index path (site/api/v1/index.json).
+          INDEX_URL: https://kundlived.pages.dev/api/v1/index.json
+        run: |
+          TITLE="Deployed site data is stale"
+          TODAY_IST=$(TZ=Asia/Kolkata date +%F)
+          YESTERDAY_IST=$(TZ=Asia/Kolkata date -d yesterday +%F)
+          # Cache-bust query: Pages serves the static file regardless,
+          # and no CDN/browser cache can mask a stale deploy.
+          GENERATED_AT=$(curl -fsSL --retry 3 --retry-delay 5 \
+            "$INDEX_URL?cb=$(date +%s)" | jq -r '.generatedAt // empty') || GENERATED_AT=""
+          echo "generatedAt=$GENERATED_AT todayIST=$TODAY_IST yesterdayIST=$YESTERDAY_IST"
+
+          NUM=$(gh issue list --state open --search "in:title \"$TITLE\"" \
+            --json number,title \
+            --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+
+          if [ "$GENERATED_AT" = "$TODAY_IST" ] || [ "$GENERATED_AT" = "$YESTERDAY_IST" ]; then
+            echo "Fresh: deployed data generated $GENERATED_AT (IST today $TODAY_IST)."
+            if [ -n "$NUM" ]; then
+              gh issue comment "$NUM" --body "Deployed generatedAt is fresh again ($GENERATED_AT, IST today $TODAY_IST): $RUN_URL — closing."
+              gh issue close "$NUM"
+            fi
+            exit 0
+          fi
+
+          BODY="The deployed site's data is stale: $INDEX_URL reports generatedAt '${GENERATED_AT:-<fetch/parse failed>}', but IST today is $TODAY_IST (yesterday $YESTERDAY_IST is the oldest acceptable stamp).
+
+          The daily generate-pages workflow (00:15 IST) or the Cloudflare Pages deploy is likely stalled. Check the generate-pages runs and the Pages deployment.
+
+          Watchdog run: $RUN_URL
+
+          This issue is updated daily while stale and closed automatically once the stamp is fresh."
+          if [ -n "$NUM" ]; then
+            gh issue comment "$NUM" --body "Still stale: generatedAt '${GENERATED_AT:-<fetch/parse failed>}', IST today $TODAY_IST. Watchdog run: $RUN_URL"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi
+          echo "::error::Deployed generatedAt '${GENERATED_AT:-<none>}' is stale (IST today $TODAY_IST)."
+          exit 1
