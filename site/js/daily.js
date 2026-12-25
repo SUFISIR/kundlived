@@ -5,7 +5,7 @@
 // advanced.js sunEvent. Rashifal texts are plain classical themes only:
 // no guarantees, no death/health/legal predictions.
 
-import { SIGNS, NAKSHATRAS, TITHI_NAMES, YOGA_NAMES, VARA_NAMES, norm360, nakshatraOf, karanaOf } from "./kundli.js";
+import { validateChartInput, SIGNS, NAKSHATRAS, TITHI_NAMES, YOGA_NAMES, VARA_NAMES, norm360, nakshatraOf, karanaOf } from "./kundli.js";
 
 const RISE_FLAGS = 32768 | 512 | 256; // HINDU_RISING | NO_REFRACTION | DISC_CENTER
 // Phase B Pack 2 "printed panchanga" variant (see dailyplus.js):
@@ -137,6 +137,7 @@ export const MOON_TRANSIT_THEMES_BY_LANG = { hi: MOON_TRANSIT_THEMES_HI, mr: MOO
 export function dailyPanchanga(engine, place, y, m, d, sunMode = "disc") {
   const swe = engine.swe;
   const { lat, lon, tzOffsetMinutes } = place;
+  validateChartInput({year:y,month:m,day:d,hour:12,minute:0,tzOffsetMinutes,lat,lon},{daily:true});
   const sunrise = sunEventHours(engine, y, m, d, tzOffsetMinutes, lat, lon, swe.SE_CALC_RISE | riseFlags(sunMode));
   const sunset = sunEventHours(engine, y, m, d, tzOffsetMinutes, lat, lon, swe.SE_CALC_SET | riseFlags(sunMode));
   // Panchanga is taken at sunrise (the classical convention). At polar
@@ -155,9 +156,12 @@ export function dailyPanchanga(engine, place, y, m, d, sunMode = "disc") {
   const vara = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0=Sun
   const RAHU_SEG = { 1: 2, 2: 7, 3: 5, 4: 6, 5: 4, 6: 3, 0: 8 }; // Mon=2nd segment ... Sun=8th
   const seg = RAHU_SEG[vara];
-  const dayLen = sunset - sunrise;
-  const rkStart = sunrise + (seg - 1) * (dayLen / 8);
-  const rkEnd = sunrise + seg * (dayLen / 8);
+  // Finding 4: polar day/night or sunset past midnight => Rahu Kaal
+  // undefined/reversed; never print 00:00-00:00 or a reversed span.
+  const rkValid = sunrise!==null && sunset!==null && Number.isFinite(sunrise) && Number.isFinite(sunset) && sunset>sunrise && (sunset-sunrise)<24;
+  const dayLen = rkValid ? sunset - sunrise : null;
+  const rkStart = rkValid ? sunrise + (seg - 1) * (dayLen / 8) : null;
+  const rkEnd = rkValid ? sunrise + seg * (dayLen / 8) : null;
   return {
     dateISO: `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`,
     vara: VARA_NAMES[vara], // VARA_NAMES is indexed by getUTCDay() (0 = Sunday), as in kundli.js
@@ -167,7 +171,8 @@ export function dailyPanchanga(engine, place, y, m, d, sunMode = "disc") {
     yoga: YOGA_NAMES[yogaIdx],
     karana: karana.name || karana,
     moonSign: SIGNS[Math.floor(pos.Moon.abs / 30)],
-    rahuKaal: fmtHours(rkStart) + " – " + fmtHours(rkEnd),
+    rahuKaal: rkValid ? fmtHours(rkStart) + " – " + fmtHours(rkEnd) : "— (undefined: no normal sunrise–sunset day at this place/date)",
+    rahuKaalValid: rkValid, rahuKaalStart: rkStart, rahuKaalEnd: rkEnd, sunriseHours: sunrise, sunsetHours: sunset,
   };
 }
 

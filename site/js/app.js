@@ -6,7 +6,7 @@
  * OFF, see cloudCheckEnabled below); place search sends only the
  * typed place text to the geocoder.
  */
-import { SIGNS, SIGN_SHORT, NAKSHATRAS, VIM_ORDER, VIM_YEARS, YOGA_NAMES, TITHI_NAMES, VARA_NAMES, norm360, nakshatraOf, navamsaSign, karanaOf, revjulCalc } from "./kundli.js";
+import { SIGNS, SIGN_SHORT, NAKSHATRAS, VIM_ORDER, VIM_YEARS, YOGA_NAMES, TITHI_NAMES, VARA_NAMES, norm360, nakshatraOf, navamsaSign, karanaOf, revjulCalc, validateChartInput } from "./kundli.js";
 import { ephem, startEphem } from "./ephemeris-client.js";
 import { PLACES, findPlace, registerPlace } from "./places.js";
 import { searchGazetteer } from "./gazetteer.js";
@@ -27,7 +27,7 @@ import { COAST } from "./visuals.js";
 import { loShu, LO_SHU_LAYOUT } from "./numerology.js";
 import { computeMidpoints, computeBNN, computeSynastry, computeComposite } from "./systems.js";
 import { doshaChecks, bhangaChecks, padaSyllable, PADA_SYLLABLES, combustInfo, yuddhaPairs, vargottamaGrahas, dignityOf, KARAKATVA } from "./features.js";
-import { tzOffsetMinutesFor, TZDB_SOURCE_LABEL } from "./tz.js";
+import { tzOffsetMinutesFor, classifyLocalTime, TZDB_SOURCE_LABEL } from "./tz.js";
 import { argala } from "./dashas.js";
 import { aspectedHouses, aspectOrdinals } from "./aspects.js";
 import { findActiveChain, findActivePeriod, localMidnightJd } from "./dasha-tree.js";
@@ -218,6 +218,14 @@ function offsetForForm(key, tzSelId, y, mo, d, hh, mm) {
     if (off !== null) { ensureTzOption($(tzSelId), off, iana); return off; }
   }
   return parseInt($(tzSelId).value, 10);
+}
+/** Finding 2: warn (never silently shift) on DST-gap / ambiguous times. */
+function tzTimeWarning(key,y,mo,d,hh,mm){
+  const iana=formIana(key); if(!iana) return "";
+  const c=classifyLocalTime(iana,y,mo,d,hh,mm);
+  if(c.kind==="nonexistent") return `Warning: ${hh}:${String(mm).padStart(2,"0")} on ${y}-${mo}-${d} did not exist in ${iana} (clock change / skipped day). The chart uses the offset the tz database resolves to — check the recorded birth time.`;
+  if(c.kind==="ambiguous") return `Warning: this local time occurred twice in ${iana} (fall-back). The chart uses the first occurrence (offset ${fmtTz(Math.max(...c.offsets))}); if birth was in the second occurrence, the UTC moment differs by the clock shift.`;
+  return "";
 }
 function wirePlace(inputId, latId, lonId, tzId, pill, key) {
   $(inputId).addEventListener("change", (e) => {
@@ -1280,7 +1288,7 @@ $("ovSensApply")?.addEventListener("click", () => {
 
 function renderKP(kp) {
   $("kpNote").innerHTML =
-    `KP is a separate system with its own ayanamsa — shown openly: <strong>KP ayanamsa ${kp.ayanamsa.toFixed(4)}°</strong> (Krishnamurti), Placidus cusps. Star and sub lords use the standard Vimshottari-proportional subdivision, verified against PyJHora's KP tables (21/21 points). The kpastro package was not available for cross-checking and is not used.`;
+    `KP (Krishnamurti Paddhati) is a 20th-century system, not classical BPHS. It is a separate system with its own ayanamsa — shown openly: <strong>KP ayanamsa ${kp.ayanamsa.toFixed(4)}°</strong> (Krishnamurti), Placidus cusps. Star and sub lords use the standard Vimshottari-proportional subdivision, verified against PyJHora's KP tables (21/21 points). Node: ${esc(kp.nodeConvention||"Mean node")}. Birth seconds are included.${kp.polarWarning?` <strong>${esc(kp.polarWarning)}</strong>`:""} The kpastro package was not available for cross-checking and is not used.`;
   $("kpPlanetTable").innerHTML = `<thead><tr><th>Graha</th><th>Longitude</th><th>Nakshatra</th><th>Star lord</th><th>Sub lord</th></tr></thead><tbody>` +
     kp.planets.map((p) => `<tr><td>${planetName(p.name)}</td><td>${signName(p.sign)} ${fmtDMS(p.degree)}</td><td>${nakName(NAKSHATRAS.indexOf(p.nakshatra))}</td><td>${p.starLord}</td><td>${p.subLord}</td></tr>`).join("") + `</tbody>`;
   $("kpCuspTable").innerHTML = `<thead><tr><th>Cusp</th><th>Longitude</th><th>Nakshatra</th><th>Star lord</th><th>Sub lord</th></tr></thead><tbody>` +
@@ -1377,10 +1385,9 @@ async function computeFromForm(fromSample = false, opts = {}) {
   // Swiss Ephemeris 3's built-in ephemeris covers 1200–2400 with no
   // fallback approximation: refuse out-of-range births up front with
   // the reason, instead of failing mid-calculation.
-  if (!(y >= 1200 && y <= 2399)) {
-    status.textContent = "Birth year is outside the ephemeris range: KundliVed computes births from 1200 to 2399 (the Swiss Ephemeris 3 built-in ephemeris); earlier or later dates are not computed rather than approximated.";
-    return;
-  }
+  try { validateChartInput({year:y,month:mo,day:d,hour:hh,minute:mm,tzOffsetMinutes:0,lat,lon}); }
+  catch(e){ status.textContent=e.message; return; }
+  const tzWarn = tzTimeWarning("main",y,mo,d,hh,mm);
   // Historical offset: if the picked place carries an IANA zone, the
   // offset for THIS birth date comes from the tz database (DST and
   // historical rules included); otherwise the selected fixed offset.
@@ -1451,7 +1458,7 @@ async function computeFromForm(fromSample = false, opts = {}) {
     await Promise.allSettled([renderVarshaphal(), renderMasa(), renderSkyCalendar(), renderLifeWeather(), renderAstro()]);
     const engineStatus = $("engineStatus");
     if (engineStatus) { engineStatus.textContent = "Calculation engine ready · on this device"; engineStatus.dataset.state = "ready"; engineStatus.hidden = true; }
-    status.textContent = fromSample ? "Sample birth data calculated live on this device." : "";
+    status.textContent = tzWarn || (fromSample ? "Sample birth data calculated live on this device." : "");
   } catch (err) {
     status.textContent = `Calculation failed: ${err.message}`;
     renderSampleFallback();
@@ -2262,7 +2269,7 @@ function restoreActiveProfile() {
 // outside 1200–2399 are refused with a stated reason, not approximated.
 // Printed on the folio, repeated in the print footer and in Copy Data,
 // so the chart can be reproduced in any other software.
-const EPH_BASIS = "JPL DE441 — Swiss Ephemeris 3 built-in ephemeris (1200–2400; births computed 1200–2399, no fallback approximation outside)";
+const EPH_BASIS = "JPL DE441 — Swiss Ephemeris 3 built-in ephemeris (1200–2400; births whose UTC moment is in 1200–2399, no fallback approximation outside)";
 function sweVersion() {
   // Batch 1: the version string travels in the COMPUTE_CHART bundle's
   // receipt meta (read from the engine inside the worker).
@@ -2281,7 +2288,7 @@ function receiptLines(chart, meta) {
     houses: "Whole Sign (Rashi = Bhava)",
     deltaT: `Swiss Ephemeris built-in model (Stephenson / Morrison / Hohenkerk 2016, updated 2020)${dtSecs !== null ? ` · ΔT at this birth: ${dtSecs.toFixed(1)} s` : ""}`,
     tz: iana
-      ? `${iana} · applied offset ${fmtTz(meta.tz)} · ${TZDB_SOURCE_LABEL}`
+      ? `${iana} · applied offset ${fmtTz(meta.tz)} (minute-rounded; pre-1900 local-mean-time offsets had sub-minute seconds, rounded here) · ${TZDB_SOURCE_LABEL}`
       : `Manual offset ${fmtTz(meta.tz)} (no IANA zone selected)`,
     place: `${meta.placeStr} · ${meta.lat.toFixed(4)}°, ${meta.lon.toFixed(4)}°`,
     jd: chart.jdUt.toFixed(5),
@@ -2815,7 +2822,10 @@ function readPerson(prefix) {
   if (!dv || !tv || Number.isNaN(lat) || Number.isNaN(lon)) return null;
   const [y, mo, d] = dv.split("-").map(Number);
   const [hh, mm] = tv.split(":").map(Number);
-  return { year: y, month: mo, day: d, hour: hh, minute: mm, tzOffsetMinutes: offsetForForm(prefix, prefix + "-tz", y, mo, d, hh, mm), lat, lon, nodeType: "mean" };
+  const inp={ year: y, month: mo, day: d, hour: hh, minute: mm, tzOffsetMinutes: offsetForForm(prefix, prefix + "-tz", y, mo, d, hh, mm), lat, lon, nodeType: "mean" };
+  try{ validateChartInput(inp); }catch(e){ $("matchStatus").textContent=e.message; return null; }
+  const w=tzTimeWarning(prefix,y,mo,d,hh,mm); if(w) $("matchStatus").textContent=w;
+  return inp;
 }
 // Matching mode toggle: Ashtakoota (classical) vs Synastry (Western) —
 // two separate systems, never blended into one score.
@@ -3031,6 +3041,7 @@ async function renderDaily() {
     const dv = $("d-date").value;
     const [y, mo, d] = dv ? dv.split("-").map(Number) : (() => { const n = new Date(); return [n.getFullYear(), n.getMonth() + 1, n.getDate()]; })();
     const place = { lat: parseFloat($("d-lat").value), lon: parseFloat($("d-lon").value), tzOffsetMinutes: offsetForForm("d", "d-tz", y, mo, d, 12, 0) };
+    validateChartInput({year:y,month:mo,day:d,hour:12,minute:0,...place});
     // Batch 1: the whole Daily bundle (panchanga, gochar, rashifal,
     // timings, Bala inputs, monthly table, sankranti, eclipses and the
     // Prasna chart) comes from one COMPUTE_DAILY worker job.
@@ -3056,7 +3067,9 @@ async function renderDaily() {
       <p class="note-text">${tx("Conventions in use", "उपयोग हुई परिपाटियाँ", "वापरलेल्या परंपरा", "பயன்படுத்தப்படும் மரபுகள்")} — ${tx("sunrise", "सूर्योदय", "सूर्योदय", "சூரிய உதயம்")}: ${dailySunMode() === "limb" ? tx("printed panchanga (upper limb, with refraction)", "छपा पंचांग (ऊपरी किनारा, अपवर्तन सहित)", "छापील पंचांग (वरची किनार, अपवर्तनासह)", "அச்சிட்ட பஞ்சாங்கம் (மேல் விளிம்பு, ஒளிவிலகலுடன்)") : tx("PyJHora disc-centre (no refraction)", "PyJHora चक्र-केंद्र (बिना अपवर्तन)", "PyJHora चक्र-केंद्र (अपवर्तनाशिवाय)", "PyJHora வட்ட மையம் (ஒளிவிலகல் இல்லை)")} · ${tx("festival month naming", "त्योहार मास नामकरण", "सण महिना नामकरण", "பண்டிகை மாதப் பெயரிடல்")}: ${dailyMonthSystem() === "purnimanta" ? tx("Purnimanta", "पूर्णिमांत", "पूर्णिमांत", "பூர்ணிமாந்தம்") : tx("Amanta", "अमांत", "अमांत", "அமாந்தம்")}.</p>
       ${explainLink("/guides/what-is-panchang", "What is Panchang? Tithi, Nakshatra, Yoga, Karana, Vara", "पंचांग क्या है? तिथि, नक्षत्र, योग, करण, वार", "पंचांग म्हणजे काय? तिथी, नक्षत्र, योग, करण, वार", "பஞ்சாங்கம் என்றால் என்ன? திதி, நட்சத்திரம், யோகம், கரணம், வாரம்")}
       ${explainLink("/guides/what-is-rahu-kaal", "What is Rahu Kaal and how is it calculated?", "राहु काल क्या है और इसकी गणना कैसे होती है?", "राहू काळ म्हणजे काय आणि तो कसा मोजतात?", "ராகு காலம் என்றால் என்ன, அது எப்படி கணக்கிடப்படுகிறது?")}`;
+    const rkBtn=$("calRahuBtn"); if(rkBtn && dp.rahuKaalValid===false){ rkBtn.disabled=true; rkBtn.textContent=tx("Rahu Kaal undefined here — no calendar event","यहाँ राहु काल अपरिभाषित — कोई कैलेंडर घटना नहीं","इथे राहू काळ अपरिभाषित — कॅलेंडर घटना नाही","இங்கு ராகு காலம் வரையறுக்கப்படவில்லை — காலண்டர் நிகழ்வு இல்லை"); }
     $("calRahuBtn")?.addEventListener("click", () => {
+      if(dp.rahuKaalValid===false) return;
       const [rkS, rkE] = dp.rahuKaal.split(" – ");
       const toH = (s) => { const [h, m] = s.split(":").map(Number); return h + m / 60; };
       downloadIcs("kundlived-rahu-kaal.ics", [{
@@ -3520,7 +3533,7 @@ $("scanForm")?.addEventListener("submit", async (e) => {
 
 // ---------- method section (Phase 3) ----------
 $("methodDetail").innerHTML = `
-  <p>Your birth date, time and place are turned into a Julian Day. Planet positions come from the Swiss Ephemeris — the same ephemeris used by professional astrology software — run entirely inside your browser (the official <em>swe3wasm</em> build of Swiss Ephemeris 3.02.00, JPL DE441 basis, built-in ephemeris for 1200–2400 — births from 1200 to 2399 are computed; outside that range the site says so instead of approximating, and dasha boundaries beyond 2399 use the mean tropical year). The ayanamsa (Lahiri by default; Raman, KP and True Chitra can be selected) is subtracted to get sidereal positions. Houses are whole-sign: the sign of the Lagna is the first house. Vimshottari dasha boundaries use the same method as the reference implementation (PyJHora's true-tropical-year Sun-crossing method), so dasha dates match the reference to the day.</p>
+  <p>Your birth date, time and place are turned into a Julian Day. Planet positions come from the Swiss Ephemeris — the same ephemeris used by professional astrology software — run entirely inside your browser (the official <em>swe3wasm</em> build of Swiss Ephemeris 3.02.00, JPL DE441 basis, built-in ephemeris for 1200–2400 — births whose UTC moment falls in 1200–2399 are computed; outside that range the site says so instead of approximating, and dasha boundaries beyond 2399 use the mean tropical year). The ayanamsa (Lahiri by default; Raman, KP and True Chitra can be selected) is subtracted to get sidereal positions. Houses are whole-sign: the sign of the Lagna is the first house. Vimshottari dasha boundaries use the same method as the reference implementation (PyJHora's true-tropical-year Sun-crossing method), so dasha dates match the reference to the day.</p>
 `;
 $("transparencyDetail").innerHTML = `
   <p>Most kundli sites never tell you which ayanamsa, which node convention, or which engine produced your chart — yet those three choices change the answers. KundliVed prints all of them on the chart itself: the ayanamsa and its exact value, Mean or True node, the house system, and the engine name and version. If another site gives you different degrees, the built-in comparison tool above shows the difference and the likely reason.</p>
@@ -3914,7 +3927,17 @@ if (q.get("date") && q.get("time") && q.get("lat") && q.get("lon")) {
     document.querySelectorAll("[data-node]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.node === state.node)));
   }
   updatePill();
-  computeFromForm();
+  // Finding 1/41: validate share-link values; legacy query-param links
+  // are migrated to the hash form and stripped from the address bar so
+  // birth data does not stay in the URL query (logs/history).
+  try{
+    const [yy,mo2,dd]=q.get("date").split("-").map(Number); const [hh2,mm2]=q.get("time").split(":").map(Number);
+    validateChartInput({year:yy,month:mo2,day:dd,hour:hh2,minute:mm2,tzOffsetMinutes:Number(q.get("tz")||330),lat:Number(q.get("lat")),lon:Number(q.get("lon"))});
+    if(location.search){ const payload={}; for(const k of ["date","time","lat","lon","tz","place","name","ayanamsa","node"]) if(q.get(k)) payload[k]=q.get(k);
+      history.replaceState(null,"",location.pathname+"#chart="+encodeURIComponent(JSON.stringify(payload))); }
+    window.__kvFromShareLink=true;
+    computeFromForm();
+  }catch(e){ $("formStatus").textContent="This share link is invalid: "+e.message; }
 } else {
   // No share link: restore the visitor's active on-device profile, if
   // they have one, so their chart is waiting for them (fix 1).

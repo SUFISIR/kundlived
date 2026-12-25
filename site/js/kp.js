@@ -9,7 +9,7 @@
 // KP is a separate system with its own ayanamsa; the transparency strip must
 // show the KP ayanamsa whenever this table is shown.
 
-import { SIGNS, NAKSHATRAS, norm360, nakshatraOf } from "./kundli.js";
+import { SIGNS, NAKSHATRAS, norm360, nakshatraOf, validateChartInput } from "./kundli.js";
 
 const VIM_ORDER = ["Ketu", "Venus", "Sun", "Moon", "Mars", "Rahu", "Jupiter", "Saturn", "Mercury"];
 const VIM_YEARS = { Ketu: 7, Venus: 20, Sun: 6, Moon: 10, Mars: 7, Rahu: 18, Jupiter: 16, Saturn: 19, Mercury: 17 };
@@ -34,10 +34,11 @@ export function starSub(abs) {
 // input: same shape as computeChart input. Uses engine.swe directly and
 // restores Lahiri mode afterwards (computeChart also resets it itself).
 export function computeKP(engine, input) {
+  validateChartInput(input);
   const swe = engine.swe;
   const FLAGS = engine.FLAGS;
   // Local -> UTC via epoch arithmetic (same as kundli.js computeChart).
-  const utcMs = Date.UTC(input.year, input.month - 1, input.day, input.hour, input.minute) - input.tzOffsetMinutes * 60000;
+  const utcMs = Date.UTC(input.year, input.month - 1, input.day, input.hour, input.minute, input.second||0) - input.tzOffsetMinutes * 60000;
   const u = new Date(utcMs);
   const jdUt = swe.julday(u.getUTCFullYear(), u.getUTCMonth() + 1, u.getUTCDate(),
     u.getUTCHours() + u.getUTCMinutes() / 60 + u.getUTCSeconds() / 3600);
@@ -47,7 +48,7 @@ export function computeKP(engine, input) {
   const ids = [
     ["Sun", swe.SE_SUN], ["Moon", swe.SE_MOON], ["Mars", swe.SE_MARS],
     ["Mercury", swe.SE_MERCURY], ["Jupiter", swe.SE_JUPITER],
-    ["Venus", swe.SE_VENUS], ["Saturn", swe.SE_SATURN], ["Rahu", swe.SE_MEAN_NODE],
+    ["Venus", swe.SE_VENUS], ["Saturn", swe.SE_SATURN], ["Rahu", input.nodeType==="true" ? swe.SE_TRUE_NODE : swe.SE_MEAN_NODE],
   ];
   const planets = [];
   let rahuAbs = null;
@@ -68,5 +69,6 @@ export function computeKP(engine, input) {
     cusps.push({ house: i, abs, sign: Math.floor(abs / 30), degree: abs % 30, ...starSub(abs) });
   }
   swe.set_sid_mode(swe.SE_SIDM_LAHIRI, 0, 0);
-  return { ayanamsa, planets, cusps, houseSystem: "Placidus (KP)", ayanamsaName: "KP (Krishnamurti)" };
+  const polarWarning = Math.abs(input.lat) > 66.5 ? "Placidus cusps are unreliable/undefined at polar latitudes (|lat| > 66.5°); treat cusp houses with caution." : null;
+  return { ayanamsa, planets, cusps, houseSystem: "Placidus (KP)", ayanamsaName: "KP (Krishnamurti)", nodeConvention: input.nodeType==="true" ? "True node (follows chart node setting)" : "Mean node (follows chart node setting)", polarWarning };
 }

@@ -42,7 +42,7 @@ export function tzOffsetAtInstant(iana, utcMs) {
     formatter(iana).formatToParts(new Date(utcMs)).map((x) => [x.type, x.value])
   );
   const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, (+parts.hour) % 24, +parts.minute, +parts.second);
-  return Math.round((asUtc - utcMs) / 60000);
+  return Math.round((asUtc - utcMs) / 60000); // minute-rounded; sub-minute historical offsets noted on receipt (finding 10)
 }
 
 /**
@@ -64,4 +64,20 @@ export function tzOffsetMinutesFor(iana, y, mo, d, hh, mm) {
   } catch {
     return null;
   }
+}
+
+/** Classify a local wall time: "normal" | "nonexistent" (DST gap /
+ * skipped day) | "ambiguous" (fall-back repeated hour), with the
+ * offset(s) involved. Detection: candidate offsets sampled ±2 days;
+ * a candidate is real iff mapping local->UTC with it round-trips. */
+export function classifyLocalTime(iana, y, mo, d, hh, mm) {
+  try {
+    const localAsUtc = Date.UTC(y, mo - 1, d, hh, mm);
+    const cands = new Set();
+    for (const dh of [-48,-26,-3,0,3,26,48]) cands.add(tzOffsetAtInstant(iana, localAsUtc + dh*3600000));
+    const real = [...cands].filter((off) => tzOffsetAtInstant(iana, localAsUtc - off*60000) === off);
+    if (real.length === 0) return { kind: "nonexistent", offsets: [...cands] };
+    if (real.length > 1) return { kind: "ambiguous", offsets: real.sort((a,b)=>b-a) };
+    return { kind: "normal", offsets: real };
+  } catch { return { kind: "unknown", offsets: [] }; }
 }

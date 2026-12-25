@@ -122,25 +122,43 @@ export function karanaOf(elongation) {
   return KARANA_MOVABLE[(half - 1) % 7];
 }
 
+/** Validate a chart/daily input; throws honest RangeError. Shared by
+ * engine, forms (via worker error), matching, Daily and share links. */
+export function validateChartInput(input, { daily=false }={}) {
+  if (!input || typeof input!=="object") throw new RangeError("Invalid input: missing date, time or place.");
+  const {year,month,day,hour=12,minute=0,second=0,tzOffsetMinutes,lat,lon}=input;
+  const nums={year,month,day,hour,minute,second,tzOffsetMinutes,lat,lon};
+  for (const [k,v] of Object.entries(nums)) if (typeof v!=="number"||!Number.isFinite(v)) throw new RangeError(`Invalid ${k}: must be a finite number.`);
+  if (!Number.isInteger(year)||year<1200||year>2399) throw new RangeError("Year is outside the ephemeris range: must be a whole year from 1200 to 2399 ( the first/last days at extreme timezones may still fall outside and are refused, not approximated).");
+  if (!Number.isInteger(month)||month<1||month>12) throw new RangeError("Month must be 1–12.");
+  const dim=new Date(Date.UTC(year,month,0)).getUTCDate();
+  if (!Number.isInteger(day)||day<1||day>dim) throw new RangeError(`Day must be 1–${dim} for ${year}-${String(month).padStart(2,"0")}; invalid dates are not rolled over.`);
+  if (!Number.isInteger(hour)||hour<0||hour>23) throw new RangeError("Hour must be 0–23.");
+  if (!Number.isInteger(minute)||minute<0||minute>59) throw new RangeError("Minute must be 0–59.");
+  if (!(second>=0&&second<60)) throw new RangeError("Second must be 0–59.");
+  if (lat<-90||lat>90) throw new RangeError("Latitude must be between -90 and 90.");
+  if (lon<-180||lon>180) throw new RangeError("Longitude must be between -180 and 180.");
+  if (tzOffsetMinutes<-840||tzOffsetMinutes>840) throw new RangeError("Timezone offset must be between UTC-14:00 and UTC+14:00.");
+  return input;
+}
+
 /**
  * Pure-JS mirror of swe.revjul(jd, SE_GREG_CAL) — Julian Day (UT) to
  * { year, month, day, hour } in the Gregorian calendar (Richards'
  * algorithm). Exists so display code can format JDs without holding a
  * Swiss Ephemeris handle (Batch 1: the engine lives in a Web Worker).
- * Parity with swe.revjul is asserted over 1900–2100 in
- * tests/verify-worker.mjs; the UI only formats modern-era JDs with it.
- * (Swiss itself applies the Julian calendar before the 1582 cutover
- * even under SE_GREG_CAL; no UI surface formats such JDs.)
+ * Parity with swe.revjul(jd,1) (proleptic Gregorian) is asserted in
+ * tests/verify-cycle1.mjs including pre-1582 dates.
  */
 export function revjulCalc(jd) {
   const jdHalf = jd + 0.5;
   let z = Math.floor(jdHalf);
   const f = jdHalf - z;
-  let a = z;
-  if (z >= 2299161) {
-    const alpha = Math.floor((z - 1867216.25) / 36524.25);
-    a = z + 1 + alpha - Math.floor(alpha / 4);
-  }
+  // Finding 7: Swiss revjul(jd, SE_GREG_CAL=1) is proleptic Gregorian at
+  // every date (verified 1200/1500/1582); apply the Gregorian correction
+  // unconditionally so this mirror never differs by 7–10 days pre-1582.
+  const alpha = Math.floor((z - 1867216.25) / 36524.25);
+  let a = z + 1 + alpha - Math.floor(alpha / 4);
   const b = a + 1524;
   const c = Math.floor((b - 122.1) / 365.25);
   const d = Math.floor(365.25 * c);
@@ -242,6 +260,7 @@ export async function createKundliEngine() {
    * minutes east of UTC, e.g. IST = 330.)
    */
   function computeChart(input) {
+    validateChartInput(input);
     const { year, month, day, hour, minute, tzOffsetMinutes, lat, lon } = input;
     const nodeType = input.nodeType === "true" ? "true" : "mean";
     // Local -> UTC via epoch arithmetic (handles day/month rollover).
@@ -253,7 +272,7 @@ export async function createKundliEngine() {
     );
 
     if (!(jdUt >= EPHEMERIS_JD_MIN && jdUt < EPHEMERIS_JD_MAX)) {
-      throw new Error("Birth date is outside the ephemeris range: KundliVed computes births from 1200 to 2399 (the Swiss Ephemeris 3 built-in ephemeris); earlier or later dates are not computed rather than approximated.");
+      throw new Error("Birth moment is outside the ephemeris range: KundliVed computes births whose UTC moment falls within 1200–2399 (so the first days of 1200 / last days of 2399 at extreme timezones are refused) (the Swiss Ephemeris 3 built-in ephemeris); earlier or later dates are not computed rather than approximated.");
     }
     const ayanamsa = swe.get_ayanamsa(jdUt);
 
@@ -265,12 +284,14 @@ export async function createKundliEngine() {
         : g.body;
       const r = swe.calc_ut(jdUt, swe[body], FLAGS);
       const abs = norm360(r[0]);
-      grahas.push(makeGraha(g.name, g.abbr, abs, r[3] < 0));
+      const gr=makeGraha(g.name, g.abbr, abs, r[3] < 0); gr.speed=r[3]; grahas.push(gr);
     }
     const rahu = grahas.find((g) => g.name === "Rahu");
     const ketuAbs = norm360(rahu.abs + 180);
-    grahas.push(makeGraha("Ketu", "Ke", ketuAbs, true));
-    rahu.retrograde = true;
+    // Finding 3: true node is direct ~25% of the time; use speed sign.
+    // Mean node speed is always negative, so mean mode is unchanged.
+    const ketu=makeGraha("Ketu", "Ke", ketuAbs, rahu.speed < 0); ketu.speed=rahu.speed; grahas.push(ketu);
+    rahu.retrograde = rahu.speed < 0;
 
     // --- Lagna -----------------------------------------------------------
     const h = swe.houses(jdUt, lat, lon, "W");

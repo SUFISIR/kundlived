@@ -78,7 +78,7 @@
       {
         "@type": "Question",
         "name": "How accurate are the calculations?",
-        "acceptedAnswer": { "@type": "Answer", "text": "The engine is Swiss Ephemeris 3.02.00 (JPL DE441 basis, built-in ephemeris 1200–2400; births computed 1200–2399), mirrored against PyJHora's conventions. A published 103-chart golden benchmark — including polar, eclipse, DST-gap and historical births — agrees with the reference implementation within 0.02 degrees on every computed case (one year-1000 case is listed as skipped, outside the ephemeris range), and an independent Skyfield + JPL DE440 ladder cross-checks it in CI. Confirmed errors are entered in a public corrections log." }
+        "acceptedAnswer": { "@type": "Answer", "text": "The engine is Swiss Ephemeris 3.02.00 (JPL DE441 basis, built-in ephemeris 1200–2400; births whose UTC moment falls in 1200–2399 (first/last days at extreme timezones refused)), mirrored against PyJHora's conventions. A published 103-chart golden benchmark — including polar, eclipse, DST-gap and historical births — agrees with the reference implementation within 0.02 degrees on every computed case (one year-1000 case is listed as skipped, outside the ephemeris range), and an independent Skyfield + JPL DE440 ladder cross-checks it in CI. Confirmed errors are entered in a public corrections log." }
       },
       {
         "@type": "Question",
@@ -855,18 +855,18 @@
             <div class="table-scroll"><table class="kv-table" id="interlinkTable"></table></div>
             <p id="sslGroups" class="note-text"></p>
             <details class="math-source"><summary data-i18n="showMath">Show Math &amp; Source</summary>
-              <p>Ruling Planets: sign, star (nakshatra) and sub lords of the Ascendant and Moon at the moment this page generated the chart, plus the weekday lord — the classical KP ruling-planet set for a judgement moment. Significators: A = planets in the star of the bhava's occupants; B = the occupants themselves (cusp-arc occupancy on Placidus cusps); C = planets in the star of the bhava lord; D = the bhava lord. Sub-sub lord: the Vimshottari-proportional subdivision applied a third time (nakshatra → sub → sub-sub), each level starting from the previous level's lord. Interlinks group the cusps by shared sub-sub lord — the Khullar cuspal-interlink map, shown as data.</p>
+              <p>Ruling Planets: sign, star (nakshatra) and sub lords of the Ascendant and Moon at the moment this page generated the chart, plus the weekday lord — the KP ruling-planet set for a judgement moment. Significators: A = planets in the star of the bhava's occupants; B = the occupants themselves (cusp-arc occupancy on Placidus cusps); C = planets in the star of the bhava lord; D = the bhava lord. Sub-sub lord: the Vimshottari-proportional subdivision applied a third time (nakshatra → sub → sub-sub), each level starting from the previous level's lord. Interlinks group the cusps by shared sub-sub lord — the Khullar cuspal-interlink map, shown as data.</p>
             </details>
           </div>
           <div class="panel">
             <h3 data-i18n="hKp249">KP 249 Sub-Lord Table — applied to this chart</h3>
-            <p class="note-text" data-i18n="kp249Note">The classical KP reference table has exactly 249 sub divisions of the zodiac: each nakshatra is split into 9 subs in Vimshottari proportion, and a sub is split again where a sign boundary cuts through it. The two tables below read this chart's Placidus cusps and grahas (KP ayanamsa) against that 249 table — Sign Lord, Star Lord and Sub Lord for each point. It complements the significators and interlinks above; the sub lords shown are the same values the KP tables at the top of this section report (cross-checked in our test suite).</p>
+            <p class="note-text" data-i18n="kp249Note">The KP (20th-century Krishnamurti) reference table has exactly 249 sub divisions of the zodiac: each nakshatra is split into 9 subs in Vimshottari proportion, and a sub is split again where a sign boundary cuts through it. The two tables below read this chart's Placidus cusps and grahas (KP ayanamsa) against that 249 table — Sign Lord, Star Lord and Sub Lord for each point. It complements the significators and interlinks above; the sub lords shown are the same values the KP tables at the top of this section report (cross-checked in our test suite).</p>
             <h4 data-i18n="hKp249Cusps">House cusps (Placidus, KP ayanamsa)</h4>
             <div class="table-scroll"><table class="kv-table" id="kp249CuspTable"></table></div>
             <h4 data-i18n="hKp249Grahas">Grahas (KP ayanamsa)</h4>
             <div class="table-scroll"><table class="kv-table" id="kp249GrahaTable"></table></div>
             <details class="math-source"><summary data-i18n="showMath">Show Math &amp; Source</summary>
-              <p>Construction (deterministic, integer arc-seconds — no rounding drift): nakshatra span 48000″; each sub's width = its lord's Vimshottari years × 400″ (Ketu 2800″, Venus 8000″, Sun 2400″, Moon 4000″, Mars 2800″, Rahu 7200″, Jupiter 6400″, Saturn 7600″, Mercury 6800″), subs running in Vimshottari order from the nakshatra's own lord. Splitting at 30° sign boundaries adds 6 rows to the 243 unsplit subs: in Mrigashira, Chitra and Dhanishta a sub edge lands exactly on the boundary, so those three add none. 243 + 6 = 249 rows, contiguous, spanning exactly 360° — asserted in tests/verify-kp249.mjs, together with full agreement against this module's own star/sub computation for all 12 cusps and 9 grahas of the golden chart and a 0.01° sweep of the whole circle. Provenance: the classical KP 249 sub table (Krishnamurti Paddhati); the same table family as PyJHora's prasna_kp_249_dict, against which the KP module above was verified.</p>
+              <p>Construction (deterministic, integer arc-seconds — no rounding drift): nakshatra span 48000″; each sub's width = its lord's Vimshottari years × 400″ (Ketu 2800″, Venus 8000″, Sun 2400″, Moon 4000″, Mars 2800″, Rahu 7200″, Jupiter 6400″, Saturn 7600″, Mercury 6800″), subs running in Vimshottari order from the nakshatra's own lord. Splitting at 30° sign boundaries adds 6 rows to the 243 unsplit subs: in Mrigashira, Chitra and Dhanishta a sub edge lands exactly on the boundary, so those three add none. 243 + 6 = 249 rows, contiguous, spanning exactly 360° — asserted in tests/verify-kp249.mjs, together with full agreement against this module's own star/sub computation for all 12 cusps and 9 grahas of the golden chart and a 0.01° sweep of the whole circle. Provenance: the KP 249 sub table (Krishnamurti Paddhati); the same table family as PyJHora's prasna_kp_249_dict, against which the KP module above was verified.</p>
             </details>
           </div>
         </div>
@@ -1043,7 +1043,7 @@
         <div class="section-block sys-sec" id="midpointsSection" data-system="classical">
           <h2 data-i18n="hMidpoints">Midpoints &amp; Harmonics</h2>
           <div class="panel">
-            <p class="note-text"><strong>System label:</strong> Midpoints are a <strong>Western technique</strong> (Ebertin / Cosmobiology), shown here as pure longitude arithmetic — not a BPHS method. Note: <strong>harmonics are the same mathematics as varga charts</strong> — the H<i>n</i> harmonic chart places each graha at (longitude × n) mod 360, which is exactly the divisional mapping the Vargas tab shows in sign form.</p>
+            <p class="note-text"><strong>System label:</strong> Midpoints are a <strong>Western technique</strong> (Ebertin / Cosmobiology), shown here as pure longitude arithmetic — not a BPHS method. Note: <strong>harmonics are related to, but not identical with, varga charts</strong> — the H<i>n</i> harmonic chart places each graha at (longitude × n) mod 360; varga divisionals use sign-based starting rules (e.g. navamsa modality starts), so H9 longitudes and D9 signs do not coincide in general.</p>
             <p id="sunMoonMidpoint"></p>
             <div class="table-scroll"><table class="kv-table" id="midpointsTable"></table></div>
             <details class="math-source"><summary data-i18n="showMath">Show Math &amp; Source</summary>
@@ -1468,7 +1468,7 @@
         <div class="section-intro">
           <p class="folio-kicker">Astrocartography</p>
           <h2 data-i18n="hAstroTitle">Where each graha stood on the horizon &amp; meridian</h2>
-          <p class="note-text">Pure astronomical projection from the active profile's birth moment: for every graha, the meridians where it culminated (MC) or anti-culminated (IC), and the curves where it was rising (ASC) or setting (DSC). <strong>Lines and angularity data only</strong> — this site makes no claim that any place is lucky or unlucky for anyone. Coastline is a schematic backdrop.</p>
+          <p class="note-text"><strong>Modern system label:</strong> astrocartography is a 20th-century Western technique (Jim Lewis), not classical Jyotish. Pure astronomical projection from the active profile's birth moment: for every graha, the meridians where it culminated (MC) or anti-culminated (IC), and the curves where it was rising (ASC) or setting (DSC). <strong>Lines and angularity data only</strong> — this site makes no claim that any place is lucky or unlucky for anyone. Coastline is a schematic backdrop.</p>
           <p class="muted" id="astroProfileText">Generate a chart on the Kundli tab first — the map uses the active profile.</p>
         </div>
         <div class="panel" id="astroEmpty">
