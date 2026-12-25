@@ -1691,6 +1691,64 @@ try {
     !d1Head.includes("D9") && d1Lagna.includes("Libra") && d1Lagna.includes("15°") && d1Lagna.includes("Swati") &&
     d1Mars.includes("Aries") && d1Mars.includes("25°") && d1Mars.includes("Bharani"), d1Lagna + " // " + d1Mars);
 
+  // (4b) Stage 6 design polish: skeleton appears during compute and
+  // disappears after, result reveal class is applied, seg thumb
+  // slides to the pressed button, focus-visible ring is the system
+  // 3px ring, and reduced-motion emulation kills the motion.
+  await ev(`(() => {
+    window.__kvSkelSeen = false; window.__kvRevealSeen = false;
+    const sk = document.getElementById('chartSkeleton');
+    new MutationObserver(() => { if (!sk.hidden) window.__kvSkelSeen = true; })
+      .observe(sk, { attributes: true, attributeFilter: ['hidden'] });
+    new MutationObserver(() => { if (document.getElementById('result').classList.contains('kv-reveal')) window.__kvRevealSeen = true; })
+      .observe(document.getElementById('result'), { attributes: true, attributeFilter: ['class'] });
+  })()`);
+  await click("#loadSampleBtn");
+  // Wait for the observer flags themselves: the settled-state
+  // condition alone is already true from the previous chart, so it
+  // would return before this compute even starts.
+  await waitFor("window.__kvSkelSeen && window.__kvRevealSeen && document.getElementById('chartSkeleton').hidden && !document.getElementById('submitBtn').disabled", 60000, "stage6 recompute settled");
+  log("stage6: chart skeleton appeared during compute and is hidden after",
+    (await ev(`window.__kvSkelSeen`)) === true && (await ev(`document.getElementById('chartSkeleton').hidden`)) === true);
+  log("stage6: result reveal class applied after generate (and skeletons exist for matching/daily)",
+    (await ev(`window.__kvRevealSeen`)) === true &&
+    (await ev(`!!(document.getElementById('matchSkeleton') && document.getElementById('dailySkeleton'))`)) === true);
+  const segGeom = () => ev(`(() => { const seg = document.querySelector('[data-div="D1"]').closest('.seg');
+    const thumb = seg.querySelector('.kv-seg-thumb');
+    const btn = seg.querySelector('button[aria-pressed="true"]');
+    const tr = thumb.getBoundingClientRect(), br = btn.getBoundingClientRect();
+    return { ready: seg.classList.contains('kv-seg-ready'), dw: Math.abs(tr.width - br.width),
+             dx: Math.abs(tr.left - br.left), pressed: btn.dataset.div }; })()`);
+  await new Promise((r) => setTimeout(r, 400));
+  const segD1 = await segGeom();
+  await click('[data-div="D9"]');
+  await new Promise((r) => setTimeout(r, 450));
+  const segD9 = await segGeom();
+  log("stage6: seg thumb sits on the pressed button and slides D1 -> D9",
+    segD1.ready && segD1.pressed === "D1" && segD1.dw <= 2 && segD1.dx <= 2 &&
+    segD9.ready && segD9.pressed === "D9" && segD9.dw <= 2 && segD9.dx <= 2,
+    JSON.stringify({ segD1, segD9 }));
+  await click('[data-div="D1"]');
+  await new Promise((r) => setTimeout(r, 400));
+  log("stage6: focus-visible ring is 3px solid on a seg button",
+    await ev(`(() => { const b = document.querySelector('[data-div="D1"]');
+      b.focus({ focusVisible: true }); const cs = getComputedStyle(b);
+      return cs.outlineStyle === 'solid' && cs.outlineWidth === '3px'; })()`));
+  await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
+  await new Promise((r) => setTimeout(r, 200));
+  log("stage6: reduced-motion emulation disables transitions/animations + smooth scroll",
+    await ev(`(() => { const btn = getComputedStyle(document.getElementById('submitBtn'));
+      const bar = getComputedStyle(document.querySelector('#chartSkeleton .kv-skel-bar'));
+      const thumb = getComputedStyle(document.querySelector('.kv-seg-thumb'));
+      return matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        btn.transitionDuration === '0s' && bar.animationName === 'none' &&
+        thumb.transitionDuration === '0s' &&
+        getComputedStyle(document.documentElement).scrollBehavior === 'auto'; })()`));
+  await send("Emulation.setEmulatedMedia", { features: [] });
+  await new Promise((r) => setTimeout(r, 200));
+  log("stage6: motion restored when reduced-motion emulation clears",
+    await ev(`getComputedStyle(document.getElementById('submitBtn')).transitionDuration !== '0s'`));
+
   // (5) 540px: nothing clips past its panel — Rashifal Yearly
   // button, intake time-of-birth, Matching Partner A time.
   await send("Emulation.setDeviceMetricsOverride", { width: 540, height: 800, deviceScaleFactor: 1, mobile: true });

@@ -49,6 +49,68 @@ import remediesData from "./remedies-data.js";
 const KUNDLI_API_URL = "https://kundlived-api.onrender.com";
 
 const $ = (id) => document.getElementById(id);
+// Stage 6 design polish (docs/DESIGN-POLISH.md): tiny motion helpers.
+// CSS does the animating (css/redesign.css §6); JS only toggles
+// classes/visibility, and every helper is a no-op under
+// prefers-reduced-motion so content is never left mid-animation.
+const kvReducedMotion = () =>
+  typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+// JS smooth-scroll must honour reduced-motion too (CSS cannot veto
+// an explicit behavior:"smooth").
+const kvScrollBehavior = () => (kvReducedMotion() ? "auto" : "smooth");
+function kvSkeleton(id, on, busyEl) {
+  const el = $(id);
+  if (el) el.hidden = !on;
+  if (busyEl) busyEl.setAttribute("aria-busy", String(!!on));
+}
+function kvEnter(el, cls = "kv-view-enter") {
+  if (!el || kvReducedMotion()) return;
+  el.classList.remove(cls);
+  void el.offsetWidth; // restart the animation on re-entry
+  el.classList.add(cls);
+  const done = (e) => { if (!e || e.target === el) { el.classList.remove(cls); el.removeEventListener("animationend", done); } };
+  el.addEventListener("animationend", done);
+  setTimeout(() => done(), 950); // belt-and-braces: never stuck
+}
+const kvReveal = (el) => kvEnter(el, "kv-reveal");
+// Segmented-control sliding thumb: one absolutely-positioned pill per
+// .seg, moved over the pressed button. Purely decorative
+// (aria-hidden, pointer-events:none in CSS); if it never positions
+// (hidden view), the pressed button keeps its own background.
+function kvSegThumb(seg) {
+  let thumb = seg.querySelector(":scope > .kv-seg-thumb");
+  if (!thumb) {
+    thumb = document.createElement("span");
+    thumb.className = "kv-seg-thumb";
+    thumb.setAttribute("aria-hidden", "true");
+    seg.prepend(thumb);
+  }
+  const btn = seg.querySelector('button[aria-pressed="true"]');
+  if (!btn || !seg.clientWidth) { seg.classList.remove("kv-seg-ready"); return; }
+  const sr = seg.getBoundingClientRect(), br = btn.getBoundingClientRect();
+  if (!br.width) { seg.classList.remove("kv-seg-ready"); return; }
+  thumb.style.width = `${br.width}px`;
+  thumb.style.height = `${br.height}px`;
+  thumb.style.transform = `translate(${br.left - sr.left - seg.clientLeft}px, ${br.top - sr.top - seg.clientTop}px)`;
+  seg.classList.add("kv-seg-ready");
+}
+function kvSegThumbsAll() {
+  requestAnimationFrame(() => document.querySelectorAll(".seg").forEach(kvSegThumb));
+}
+function kvInitSegThumbs() {
+  // No ResizeObserver: during a Daily repaint the seg containers
+  // resize repeatedly, and each callback forced a layout read of the
+  // whole (large) view. Clicks, aria-pressed changes, view switches,
+  // window resize and font load cover every real geometry change.
+  document.querySelectorAll(".seg").forEach((seg) => {
+    const update = () => requestAnimationFrame(() => kvSegThumb(seg));
+    seg.addEventListener("click", () => setTimeout(update, 0));
+    new MutationObserver(update).observe(seg, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+    update();
+  });
+  window.addEventListener("resize", kvSegThumbsAll);
+  document.fonts?.ready?.then(kvSegThumbsAll);
+}
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const TZ_OPTIONS = [
   [-720, "UTC−12:00"], [-660, "UTC−11:00"], [-600, "UTC−10:00"], [-540, "UTC−09:00"],
@@ -199,7 +261,7 @@ for (const [key, latId, lonId, tzId] of [["g", "g-lat", "g-lon", "g-tz"], ["b", 
   $("varshaBtn")?.addEventListener("click", () => renderVarshaphal());
   $("profileChangeBtn")?.addEventListener("click", () => {
     if (currentView !== "calculator") setView("calculator", { scroll: false });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: kvScrollBehavior() });
     $("nameInput")?.focus({ preventScroll: true });
   });
   $("monthBtn")?.addEventListener("click", async () => {
@@ -873,7 +935,7 @@ $("jumpBtn")?.addEventListener("click", async () => {
   }
   res.innerHTML = `<strong>${fmtDate(v)}:</strong> ${planetName(chain.md.lord)} → ${planetName(chain.ad.lord)}${pd ? ` → ${planetName(pd.lord)}` : ""}` +
     ` <span class="note-text">(${planetName(chain.md.lord)} ${fmtDate(chain.md.startDate)} – ${fmtDate(chain.md.endDate)})</span>`;
-  if (block) block.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (block) block.scrollIntoView({ behavior: kvScrollBehavior(), block: "start" });
 });
 
 
@@ -1322,6 +1384,7 @@ async function computeFromForm(fromSample = false, opts = {}) {
   const btn = $("submitBtn");
   btn.disabled = true;
   status.textContent = "Calculating on this device…";
+  kvSkeleton("chartSkeleton", true, $("kundliForm"));
   try {
     // Switch to the Calculator view synchronously, before the first
     // await — a generate clicked from any other view must land the
@@ -1388,6 +1451,7 @@ async function computeFromForm(fromSample = false, opts = {}) {
     renderSampleFallback();
   } finally {
     btn.disabled = false;
+    kvSkeleton("chartSkeleton", false, $("kundliForm"));
   }
 }
 
@@ -2266,6 +2330,7 @@ function renderAll(chart) {
   setResultTab("overview");
   $("result").hidden = false;
   $("result").classList.add("on"); // v3 CSS shows the section via .on
+  kvReveal($("result"));
   const meta = lastMeta;
   const hiR = lang === "hi";
   $("folioTitle").textContent = meta.name ? `${tx("Birth Chart", "जन्म कुंडली", "जन्म कुंडली", "பிறப்பு ஜாதகம்")} — ${meta.name}` : (tx("Birth Chart", "जन्म कुंडली", "जन्म कुंडली", "பிறப்பு ஜாதகம்"));
@@ -2326,7 +2391,7 @@ function renderAll(chart) {
   renderKP(lastKp);
   buildCompareForm(chart);
   renderPhaseA(chart);
-  if (pendingResultScroll) $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (pendingResultScroll) $("result").scrollIntoView({ behavior: kvScrollBehavior(), block: "start" });
   pendingResultScroll = true;
 }
 
@@ -2742,6 +2807,7 @@ $("matchBtn").addEventListener("click", async () => {
   const gIn = readPerson("g"), bIn = readPerson("b");
   if (!gIn || !bIn) { status.textContent = "Please fill both sides completely."; return; }
   status.textContent = "Calculating both charts on this device…";
+  kvSkeleton("matchSkeleton", $("matchResultPanel").hidden, $("matching"));
   try {
     // Batch 1: both charts come from COMPUTE_CHART_CORE jobs.
     const [{ chart: gChart }, { chart: bChart }] = await Promise.all([
@@ -2824,10 +2890,13 @@ $("matchBtn").addEventListener("click", async () => {
     $("compositeTable").innerHTML = cpt + "</tbody>";
     $("matchModeRow").hidden = false;
     setMatchMode("ashtakoota");
+    kvReveal($("matchResultPanel"));
     status.textContent = "";
-    $("matchResultPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+    $("matchResultPanel").scrollIntoView({ behavior: kvScrollBehavior(), block: "start" });
   } catch (err) {
     status.textContent = `Matching failed: ${err.message}`;
+  } finally {
+    kvSkeleton("matchSkeleton", false, $("matching"));
   }
 });
 
@@ -2928,6 +2997,8 @@ async function renderDaily() {
   // line is read from the CURRENT control values at paint time, so a
   // stale bundle would pair the new line with old numbers.
   const seq = ++dailyRenderSeq;
+  const dailyWasBlank = !$("dailyPanchangaBlock").textContent.trim();
+  kvSkeleton("dailySkeleton", dailyWasBlank, $("daily"));
   try {
     const dv = $("d-date").value;
     const [y, mo, d] = dv ? dv.split("-").map(Number) : (() => { const n = new Date(); return [n.getFullYear(), n.getMonth() + 1, n.getDate()]; })();
@@ -2978,8 +3049,13 @@ async function renderDaily() {
     renderFestivals(place);
     if (rfKind !== "daily") renderPeriodRashifal(place);
     status.textContent = "";
+    // Reveal only on the first fill; re-renders (convention switches)
+    // must not re-animate the whole Daily view on every paint.
+    if (dailyWasBlank && !$("daily").classList.contains("tab-hidden")) kvReveal($("daily"));
   } catch (err) {
     status.textContent = `Daily section failed: ${err.message}`;
+  } finally {
+    if (seq === dailyRenderSeq) kvSkeleton("dailySkeleton", false, $("daily"));
   }
 }
 // ---------- daily plus (Stage A: Hora/Choghadiya/Trikalam, Bala,
@@ -3606,6 +3682,7 @@ function viewFromHash(h) {
 }
 function setView(view, { scroll = true, updateHash = true } = {}) {
   if (!viewSections[view]) return;
+  const viewChanged = view !== currentView;
   currentView = view;
   for (const [name, get] of Object.entries(viewSections)) {
     for (const el of get()) if (el) el.classList.toggle("tab-hidden", name !== view);
@@ -3619,8 +3696,9 @@ function setView(view, { scroll = true, updateHash = true } = {}) {
     const target = VIEW_HASH[view];
     if (location.hash !== target) history.pushState(null, "", target);
   }
+  if (viewChanged) { kvEnter(viewSections[view]()[0]); kvSegThumbsAll(); }
   if (view === "astro") renderAstro();
-  if (scroll) document.querySelector("main").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (scroll) document.querySelector("main").scrollIntoView({ behavior: kvScrollBehavior(), block: "start" });
 }
 document.querySelectorAll("[data-view]").forEach((a) => {
   a.addEventListener("click", (e) => { e.preventDefault(); setView(a.dataset.view); });
@@ -3683,6 +3761,7 @@ let currentRTab = "overview";
 let sysFilter = null; // null | "classical" | "bnn" | "lalkitab"
 function setResultTab(name) {
   if (!RTAB_GROUPS[name]) return;
+  const tabChanged = name !== currentRTab;
   currentRTab = name;
   // An element may sit in two groups (sensitivity/compare are in both
   // "audit" and the lens-only "kp" group) — decide visibility once.
@@ -3700,6 +3779,7 @@ function setResultTab(name) {
     b.classList.toggle("active", on);
     b.setAttribute("aria-selected", String(on));
   });
+  if (tabChanged) for (const el of visible) if (el && !el.classList.contains("result-tab-hidden")) kvEnter(el, "kv-tab-enter");
 }
 // Item 11.3: ONE "Tradition Lens" dropdown (the old 4-pill switcher is
 // gone; the select that mobile already used is now the only control).
@@ -3725,6 +3805,7 @@ setResultTab("overview");
 if ("scrollRestoration" in history) history.scrollRestoration = location.hash ? "auto" : "manual";
 if (!location.hash) window.scrollTo(0, 0);
 setView(viewFromHash(location.hash) || "calculator", { scroll: false, updateHash: false });
+kvInitSegThumbs();
 
 // ---------- init: query params (share links, 6.9) ----------
 updatePill();
@@ -3873,7 +3954,7 @@ function openAccSection(id, scroll = true) {
   accResetFilters();
   accSet(item, true);
   accPaintToggle();
-  if (scroll) item.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (scroll) item.scrollIntoView({ behavior: kvScrollBehavior(), block: "start" });
 }
 function handleSecHash() {
   const h = location.hash;
@@ -4003,8 +4084,8 @@ function showToast(msg, ms = 2600) {
       const host = el?.closest(".acc-item");
       if (host && !host.classList.contains("open")) openAccSection(host.id, false);
       requestAnimationFrame(() => {
-        if (el && !el.hidden && el.offsetParent !== null) el.scrollIntoView({ behavior: "smooth", block: "start" });
-        else document.querySelector("main")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (el && !el.hidden && el.offsetParent !== null) el.scrollIntoView({ behavior: kvScrollBehavior(), block: "start" });
+        else document.querySelector("main")?.scrollIntoView({ behavior: kvScrollBehavior(), block: "start" });
       });
     });
   });

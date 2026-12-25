@@ -133,6 +133,13 @@
   --header-h: 58px;
   --wrap-max: 76rem;
   --dur: 0.15s;
+  /* Stage 6 motion scale (docs/DESIGN-POLISH.md): one easing family,
+     three durations. --ease itself lives in styles.css :root. */
+  --dur-fast: 0.12s;
+  --dur-med: 0.28s;
+  --dur-slow: 0.45s;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --press-scale: 0.98;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {

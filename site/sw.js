@@ -17,10 +17,12 @@
 // handler below runtime-caches each shard on first use, so a place
 // searched once stays searchable offline.
 // GA round (Dec 2026): cache name bumped for the GA-tagged shell.
+// Stage 6 (Dec 2026): bumped again for the design-polish shell
+// (redesign.css §6, skeleton markup, app.js motion helpers).
 // The Google Analytics script itself is cross-origin: the fetch
 // handler below ignores cross-origin requests entirely, so gtag.js
 // is never precached or runtime-cached by this worker.
-const CACHE = "kundlived-v33-swe3";
+const CACHE = "kundlived-v34-polish";
 const SHELL = [
   "./",
   "./index.html",
