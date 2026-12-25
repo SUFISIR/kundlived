@@ -908,7 +908,7 @@ try {
   log("360px: date/time inputs are native pickers (iOS Safari safe)",
     await ev(`document.getElementById('dobInput').type === 'date' && document.getElementById('tobInput').type === 'time'`));
   await click("#loadSampleBtn");
-  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelector('#chartHolder svg') && !document.getElementById('boundaryAlert').hidden", 60000, "360 sample chart");
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelector('#chartHolder svg') && !document.getElementById('boundaryAlert').hidden && /Moon|चंद्र|சந்திரன்/.test(document.getElementById('boundaryText').textContent)", 60000, "360 sample chart");
   log("360px: North chart fits without page-level horizontal scroll", (await ev(`document.documentElement.scrollWidth`)) <= 360);
   log("360px: sample Moon Sandhi warning is shown",
     await ev(`!document.getElementById('boundaryAlert').hidden && /Moon|चंद्र|சந்திரன்/.test(document.getElementById('boundaryText').textContent)`));
