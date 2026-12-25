@@ -3322,11 +3322,30 @@ function renderGrahanPrasna(bundle) {
 }
 
 $("dailyForm").addEventListener("submit", (e) => { e.preventDefault(); renderDaily(); });
-// Phase B Pack 2: changing either convention re-renders the Daily
-// view at once, so the printed convention line always matches the
-// numbers on screen.
+// Phase B Pack 2: sunrise changes affect computed Daily values and
+// therefore rerun the Daily bundle. Month naming affects only the
+// festival calendar labels; refresh that calendar directly instead of
+// recomputing the expensive Daily bundle. This also prevents an older
+// in-flight Daily worker response from delaying or obscuring the new
+// month-system selection.
 $("d-sunMode")?.addEventListener("change", () => renderDaily());
-$("d-monthSystem")?.addEventListener("change", () => renderDaily());
+$("d-monthSystem")?.addEventListener("change", async () => {
+  const conventionNote = $("dailyPanchangaBlock")?.querySelectorAll("p.note-text");
+  const note = conventionNote?.[1];
+  if (note) {
+    note.textContent = `${tx("Conventions in use", "उपयोग हुई परिपाटियाँ", "वापरलेल्या परंपरा", "பயன்படுத்தப்படும் மரபுகள்")} — ${tx("sunrise", "सूर्योदय", "सूर्योदय", "சூரிய உதயம்")}: ${dailySunMode() === "limb" ? tx("printed panchanga (upper limb, with refraction)", "छपा पंचांग (ऊपरी किनारा, अपवर्तन सहित)", "छापील पंचांग (वरची किनार, अपवर्तनासह)", "அச்சிட்ட பஞ்சாங்கம் (மேல் விளிம்பு, ஒளிவிலகலுடன்)") : tx("PyJHora disc-centre (no refraction)", "PyJHora चक्र-केंद्र (बिना अपवर्तन)", "PyJHora चक्र-केंद्र (अपवर्तनाशिवाय)", "PyJHora வட்ட மையம் (ஒளிவிலகல் இல்லை)")} · ${tx("festival month naming", "त्योहार मास नामकरण", "सण महिना नामकरण", "பண்டிகை மாதப் பெயரிடல்")}: ${dailyMonthSystem() === "purnimanta" ? tx("Purnimanta", "पूर्णिमांत", "पूर्णिमांत", "பூர்ணிமாந்தம்") : tx("Amanta", "अमांत", "अमांत", "அமாந்தம்")}.`;
+  }
+  if (lastDailyCtx?.place) {
+    try {
+      await renderFestivals(lastDailyCtx.place);
+    } catch (err) {
+      const status = $("dailyStatus");
+      if (status) status.textContent = `Festival calendar failed: ${err.message}`;
+    }
+  } else {
+    renderDaily();
+  }
+});
 
 // ---------- Batch 3: 30-day Muhurta scanner ----------
 // The scan itself runs in the worker (SCAN_MUHURTA — a loop over the
