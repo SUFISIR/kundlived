@@ -2306,3 +2306,26 @@ verify-phase2b (65) added to CI battery.
 Honest skips: palm-leaf generation, amsa name-meanings (lists diverge),
 Sarvatobhadra grid (unverified), entrance-pada scoring, Moola dasha,
 all longevity/death systems, accuracy percentages.
+
+## Complete-audit fix round (2026-12-25, owner "Fix everything")
+
+Audit: workspace/research_notes/kundlived-complete-audit-20261224.
+M1 vedha/kakshya verdict cells were empty (panel read verdict/status;
+engines return favourable/vedhaHouse and lit/bavGrade) — mapped
+correctly. M2 kakshya now feeds today's transit positions (was natal
+under a transit title). New suite verify-deep-panels (11) renders the
+panels and asserts no empty cells / no 30.0° / transit wiring / dasha
+supplied. Minors: double-transit now receives Vimshottari maha+antar
+periods enriched with lord houses/signs (decimal-year axis); degree
+display clamped below 30°; /sitemap.xml 301 -> /sitemap-index.xml
+(site/_redirects); /mr/ + /ta/ landing pages generated + sitemap;
+stale copy fixed (API "refreshed daily", app.js header, README engine
+line); generate-pages battery synced to 43 suites; deep-panels module
+graph lazy-loaded on first chart render (initial bundle smaller);
+deep-panel titles HI/MR/TA (body notes remain English, as before).
+Skip link was already present (audit m6 was a false positive).
+Not changed: JS/CSS no-cache revalidation (filenames not
+content-hashed; immutable caching would risk stale app.js — correct
+as-is) and WASM size (SE3/DE441 engine, immutable-cached).
+External audit: Gemini Flash (gemini-3.5-flash-lite) completed free;
+ChatGPT/Claude still blocked on OpenRouter credit (402), not retried.

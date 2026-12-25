@@ -10,7 +10,7 @@ Full plan: `~/workspace/your_files/kundli-website-roadmap-all-in-one/kundli-webs
 
 ## Locked decisions (owner-approved 2026-12-06 — do not re-open)
 
-- **Engine:** PyJHora 5.0.8.5 / Swiss Ephemeris (reference implementation).
+- **Engine:** Swiss Ephemeris 3.02.00 (JPL DE441) in the browser/API; PyJHora 5.0.8.5 conventions as the reference implementation.
 - **Ayanamsa:** Lahiri.
 - **Rahu–Ketu:** MEAN node is the default convention (true node only as a
   labelled switch; never mixed in one chart).
