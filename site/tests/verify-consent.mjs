@@ -57,7 +57,7 @@ assert.match(engineHistory, /2\.10\.03 \/ DE431/);
 
 for (const file of [
   "docs/README.md", "docs/LICENCE-NOTES.md", "DEPLOY.md",
-  "FEATURES-ADDED.md", "FINAL-REPORT.md", "SEO-AUDIT.md",
+  "docs/archive/FEATURES-ADDED.md", "docs/archive/FINAL-REPORT.md", "docs/archive/SEO-AUDIT.md",
   "docs/audits/gemini-review.md", "docs/design/redesign-reference.html",
   "qa/manual/browser-check.html"
 ]) assert.ok(fs.existsSync(path.join(root, file)), `Repository document missing: ${file}`);
