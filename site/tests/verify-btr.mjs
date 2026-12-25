@@ -9,7 +9,7 @@ import { starSub } from "../js/kp.js";
 import { SIGNS } from "../js/kundli.js";
 let pass = 0, fail = 0; const failures = [];
 const check = (name, cond, extra = "") => { if (cond) pass++; else { fail++; failures.push(name + " " + extra); } };
-const engine = await createKundliEngine(new URL("../lib/swisseph-1.1.0/wasm/swisseph.wasm", import.meta.url).pathname);
+const engine = await createKundliEngine();
 const input = { year: 1996, month: 5, day: 29, hour: 16, minute: 59, second: 0, lat: 29.1492, lon: 75.7217, tzOffsetMinutes: 330 };
 const got = btrScan(engine, input, 30);
 // independent recomputation

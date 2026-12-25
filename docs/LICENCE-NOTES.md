@@ -1,35 +1,39 @@
 # KundliVed — Licence Notes
 
-*Project working understanding, recorded 2026-12-06 and rewritten
-2026-12-25 for the swisseph-wasm 1.1.0 upgrade (Stage 3). This is a
-plain summary of the licences of the components KundliVed uses, so the
-project stays honest and compliant. It is not legal advice.*
+*Project working understanding, recorded 2026-12-06, rewritten
+2026-12-25 for the swisseph-wasm 1.1.0 upgrade (Stage 3) and updated
+2026-12-25 for the swe3wasm 3.2.0 / Swiss Ephemeris 3.02.00 engine
+(Stage 5b). This is a plain summary of the licences of the components
+KundliVed uses, so the project stays honest and compliant. It is not
+legal advice.*
 
-## 1. The calculation engine shipped to visitors: swisseph-wasm / Swiss Ephemeris — AGPL-3.0-or-later
+## 1. The calculation engine shipped to visitors: swe3wasm / Swiss Ephemeris 3 — AGPL-3.0-or-later
 
 - KundliVed's charts are calculated in the visitor's browser by
-  `swisseph-wasm` **1.1.0** (vendored in `site/lib/swisseph-1.1.0/`),
-  a JavaScript/WebAssembly wrapper (© prolaxu) around the **Swiss
-  Ephemeris 2.10.03** (© Astrodienst AG, JPL DE431 basis).
-- Upstream: https://github.com/prolaxu/swisseph-wasm at gitHead
-  `83d3d059930810c80c9e458652e1ae11086e6482`; npm integrity
-  `sha512-ijprnOijzPsE0K72XNDC/yLYeLE1EuswWfwS5vms+alTMNsLgalwAQO23jrKNHn5awqgETYnvT+PU8O8CWY7Ng==`
-  (verified against the downloaded tarball on 2026-12-25). The notice
-  beside the shipped files, `site/lib/swisseph-1.1.0/NOTICE.md`,
-  records all of this plus the one local modification (below).
-- The licence is **AGPL-3.0-or-later**: the full GNU Affero General
-  Public License v3 text ships at `site/lib/swisseph-1.1.0/LICENSE`
-  and at the repository root (`LICENSE`). The wrapper's source header
-  states `@license AGPL-3.0-or-later`.
+  `swe3wasm` **3.2.0** (vendored in `site/lib/swe3-3.2.0/`), the
+  official JavaScript/WebAssembly build of **Swiss Ephemeris 3.02.00**
+  (© Astrodienst AG, JPL DE441 basis, built-in ephemeris 1200–2400).
+  (npm does not allow leading zeros, so swe3wasm 3.2.0 is the package
+  containing Swiss Ephemeris 3.02.00.)
+- Upstream: https://github.com/aloistr/swe3wasm at gitHead
+  `00eaf64f349e76e74d49fb6abb88e730be440ffa`; npm integrity
+  `sha512-B0ff43pAsL003eSABlfBtWk3JvjlHEEqv5b4RZgaYSOBVSdu+R4Qk8qOXdDchjvPoe8ynv7W9irkdgFHvG6/Mg==`
+  (verified against the downloaded tarball on 2026-12-25). Swiss
+  Ephemeris source: https://github.com/aloistr/swisseph3 (tag
+  v3.02.00). The notice beside the shipped files,
+  `site/lib/swe3-3.2.0/NOTICE.md`, records all of this.
+- The licence is the Swiss Ephemeris dual licence, stated in the
+  upstream `LICENSE` shipped at `site/lib/swe3-3.2.0/LICENSE`:
+  **AGPL-3.0-or-later** (full text at
+  `site/lib/swe3-3.2.0/AGPL-3.0.txt` and the repository root) or a
+  paid Professional Licence.
 
-  *Correction of the earlier record:* the previously vendored
-  swisseph-wasm 0.1.0 carried a short licence stub claiming
-  GPL-3.0-or-later (with an "additional terms" note saying commercial
-  use required a commercial licence). That stub was wrong about the
-  Swiss Ephemeris terms, and every "GPL-3.0 engine" string on the site
-  inherited the error. Upstream 1.1.0 states the position correctly —
-  AGPL-3.0-or-later or a Professional Licence — and the site copy was
-  corrected to AGPL everywhere in the same change.
+  *History:* before Stage 5b the engine was swisseph-wasm 1.1.0
+  (Swiss Ephemeris 2.10.03, © prolaxu wrapper) under the same dual
+  licence; its one local modification (asteroid data file removed
+  from the shipped data package, with the diet tooling in
+  `tools/swisseph-diet/`) went away with that engine — the swe3wasm
+  files ship byte-identical to the pristine npm package.
 
 ### The dual licence, stated plainly
 
@@ -64,23 +68,19 @@ over a network, AGPL §13 applies as well. In plain terms:
   stay live, and the published source matches the code that is
   running.
 - **The licence text must be included** with the distribution. It is:
-  the full AGPL-3.0 text ships at `site/lib/swisseph-1.1.0/LICENSE`
-  and at the repository root.
+  upstream's dual-licence notice ships at
+  `site/lib/swe3-3.2.0/LICENSE`, the full AGPL-3.0 text at
+  `site/lib/swe3-3.2.0/AGPL-3.0.txt` and at the repository root.
 - **Copyright and licence notices must be kept intact** — the notices
-  in the bundled files (© prolaxu for the wrapper, © Astrodienst AG
-  for the Swiss Ephemeris) are not removed or altered; they are
-  restated in `site/lib/swisseph-1.1.0/NOTICE.md` and in the site's
-  Licences panel.
-- **Local modifications must be stated.** One modification is applied
-  (2026-12-25, re-applied at the 1.1.0 upgrade): the Emscripten data
-  package is repacked without `seas_18.se1`, the asteroid ephemeris
-  file no KundliVed code path reads, and the `loadPackage` metadata
-  in the glue is rewritten to match. The WASM binary and every kept
-  data file are byte-identical to the pristine npm package; no
-  calculation or ephemeris value changes. The tool
-  (`tools/swisseph-diet/repack_data.py`), the pristine package
-  (`tools/swisseph-package-orig/`) and the statement in `NOTICE.md`
-  make the modification re-derivable and undoable.
+  in the bundled files (© Astrodienst AG for the Swiss Ephemeris) are
+  not removed or altered; they are restated in
+  `site/lib/swe3-3.2.0/NOTICE.md` and in the site's Licences panel.
+- **Local modifications must be stated.** There are none: the shipped
+  engine files are byte-identical to the pristine npm package
+  `swe3wasm@3.2.0` (only `NOTICE.md` and `AGPL-3.0.txt` are added
+  beside them). KundliVed's own adapter (`site/js/swe3-adapter.js`)
+  maps the package API onto the site's existing call shapes and
+  changes no ephemeris value.
 - **No warranty.** The engine and the site are provided without
   warranty of any kind (AGPL §§15–17); the Licences panel says so.
 - Anyone who receives the code may use, study, share and modify it —
@@ -125,7 +125,7 @@ over a network, AGPL §13 applies as well. In plain terms:
 | Component | Licence | Shipped to visitors? | Source duty |
 |---|---|---|---|
 | KundliVed site code | AGPL-3.0 | Yes | Public GitHub repo, linked as "Source code" in the footer |
-| swisseph-wasm 1.1.0 / Swiss Ephemeris 2.10.03 | AGPL-3.0-or-later (or Astrodienst Professional Licence for closed-source use); files in `site/lib/swisseph-1.1.0/` | Yes (WASM binary) | Same public repo; licence text + NOTICE.md beside the shipped files; upstream source linked at the exact revision |
+| swe3wasm 3.2.0 / Swiss Ephemeris 3.02.00 | AGPL-3.0-or-later (or Astrodienst Professional Licence for closed-source use); files in `site/lib/swe3-3.2.0/` | Yes (WASM binary) | Same public repo; licence texts + NOTICE.md beside the shipped files; upstream source linked |
 | PyJHora 5.0.8.5 | Offline reference implementation | No | None for the website (not distributed) |
 | vedaksha | BSL | No — local benchmark only | Not used in the site |
 

@@ -139,8 +139,12 @@ export function dailyPanchanga(engine, place, y, m, d, sunMode = "disc") {
   const { lat, lon, tzOffsetMinutes } = place;
   const sunrise = sunEventHours(engine, y, m, d, tzOffsetMinutes, lat, lon, swe.SE_CALC_RISE | riseFlags(sunMode));
   const sunset = sunEventHours(engine, y, m, d, tzOffsetMinutes, lat, lon, swe.SE_CALC_SET | riseFlags(sunMode));
-  // Panchanga is taken at sunrise (the classical convention).
-  const srH = Math.floor(sunrise), srM = Math.round((sunrise - srH) * 60);
+  // Panchanga is taken at sunrise (the classical convention). At polar
+  // latitudes there may be no sunrise that day (SE3 also has no Moshier
+  // fallback to paper over a NaN Julian day): fall back to local noon
+  // for the positions and print sunrise/sunset as "—" via fmtHours.
+  const srBase = sunrise === null || sunset === null ? 12 : sunrise;
+  const srH = Math.floor(srBase), srM = Math.round((srBase - srH) * 60);
   const jdSr = jdForLocal(engine, y, m, d, srH, srM, tzOffsetMinutes);
   const pos = positionsAt(engine, jdSr);
   const elong = norm360(pos.Moon.abs - pos.Sun.abs);

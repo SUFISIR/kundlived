@@ -2,7 +2,8 @@
  * kundli.js — Vedic kundli calculation layer (Phase 1).
  *
  * Our own JavaScript Jyotish layer on top of the Swiss Ephemeris
- * (vendored `swisseph-wasm` 1.1.0, AGPL-3.0-or-later). Runs identically in the browser
+ * (official `swe3wasm` 3.2.0 = Swiss Ephemeris 3.02.00, vendored in
+ * lib/swe3-3.2.0/, AGPL-3.0-or-later, via js/swe3-adapter.js). Runs identically in the browser
  * and in Node (used by tests/verify.mjs).
  *
  * Locked conventions (owner-approved 2026-12-06, see project README):
@@ -17,7 +18,7 @@
  * No birth data ever leaves the device: this module is pure local
  * computation.
  */
-import SwissEph from "../lib/swisseph-1.1.0/src/swisseph.js";
+import SwissEph, { EPHEMERIS_JD_MIN, EPHEMERIS_JD_MAX } from "./swe3-adapter.js";
 
 export const SIGNS = [
   "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra",
@@ -176,8 +177,20 @@ export async function createKundliEngine() {
    * (whole years land on the same longitude; the fractional part lands on
    * start_longitude + frac*360), found with swe_solcross_ut.
    */
+  // SE3's built-in ephemeris ends at 2400 (and starts at 1200) with no
+  // Moshier fallback, so a dasha boundary beyond the edge cannot be a
+  // true Sun crossing. There — and only there — the boundary is the
+  // mean tropical year (365.24219 d) from the start, which differs
+  // from the true crossing by well under a day over a full 120-year
+  // Vimshottari cycle; the Method page states this limit.
+  const MEAN_TROPICAL_YEAR = 365.24219;
+  const inEphemeris = (jd) => jd >= EPHEMERIS_JD_MIN && jd < EPHEMERIS_JD_MAX;
+
   function dashaEndJd(startJdUt, years) {
     if (years === 0) return startJdUt;
+    if (!inEphemeris(startJdUt) || !inEphemeris(startJdUt + years * MEAN_TROPICAL_YEAR)) {
+      return startJdUt + years * MEAN_TROPICAL_YEAR;
+    }
     const startSun = tropicalSun(startJdUt);
     const frac = years % 1.0;
     const target = norm360(startSun + frac * 360.0);
@@ -199,7 +212,12 @@ export async function createKundliEngine() {
     const frac = elapsedYears - whole;
     let anchor = birthJdUt;
     for (let i = 0; i < whole; i++) {
-      anchor = swe.solcross_ut(birthSun, anchor - AVG_GREGORIAN_YEAR - 1.0, 0);
+      anchor = inEphemeris(anchor - AVG_GREGORIAN_YEAR)
+        ? swe.solcross_ut(birthSun, anchor - AVG_GREGORIAN_YEAR - 1.0, 0)
+        : anchor - MEAN_TROPICAL_YEAR;
+    }
+    if (!inEphemeris(anchor - frac * MEAN_TROPICAL_YEAR)) {
+      return anchor - frac * MEAN_TROPICAL_YEAR;
     }
     const target = norm360(birthSun - frac * 360.0);
     const seed = anchor - (frac * AVG_GREGORIAN_YEAR + 15.0);
@@ -234,6 +252,9 @@ export async function createKundliEngine() {
       u.getUTCHours() + u.getUTCMinutes() / 60 + u.getUTCSeconds() / 3600,
     );
 
+    if (!(jdUt >= EPHEMERIS_JD_MIN && jdUt < EPHEMERIS_JD_MAX)) {
+      throw new Error("Birth date is outside the ephemeris range: KundliVed computes births from 1200 to 2399 (the Swiss Ephemeris 3 built-in ephemeris); earlier or later dates are not computed rather than approximated.");
+    }
     const ayanamsa = swe.get_ayanamsa(jdUt);
 
     // --- Positions -------------------------------------------------------

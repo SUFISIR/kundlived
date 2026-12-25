@@ -98,7 +98,7 @@ match PyJHora to the day.
 - `js/charts.js` — North/South SVG chart renderers (D1 + D9)
 - `js/places.js` — starter gazetteer (India, incl. Hisar)
 - `js/app.js` — form, rendering, style toggle, print/PDF, query-param auto-run
-- `lib/swisseph-1.1.0/` — vendored `swisseph-wasm` 1.1.0 / Swiss Ephemeris 2.10.03 (AGPL-3.0-or-later; LICENSE + NOTICE.md included)
+- `lib/swe3-3.2.0/` — vendored official `swe3wasm` 3.2.0 / Swiss Ephemeris 3.02.00 (AGPL-3.0-or-later; LICENSE + NOTICE.md included), via `js/swe3-adapter.js`
 - `tests/verify.mjs`, `tests/pyjhora_ref.py` — this gate
 
 ## Feature expansion (Stages A–J + owner additions, 2026-12-06)

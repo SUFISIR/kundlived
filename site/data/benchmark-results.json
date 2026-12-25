@@ -46,7 +46,7 @@
   {
    "name": "tromso-midnight-sun",
    "category": "high latitude / polar day",
-   "maxDiffDeg": 0.0003,
+   "maxDiffDeg": 0.0002,
    "result": "PASS",
    "note": "PyJHora's ascendant errors on this case (its Swiss houses_ex call fails at extreme latitude) — grahas compared only; the site computes the Lagna normally.",
    "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
@@ -214,7 +214,7 @@
   {
    "name": "delhi-2050",
    "category": "far future",
-   "maxDiffDeg": 0.0039,
+   "maxDiffDeg": 0.0043,
    "result": "PASS",
    "note": "",
    "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
@@ -334,7 +334,7 @@
   {
    "name": "pvr-book-shivaji",
    "category": "PyJHora book chart",
-   "maxDiffDeg": 0.0044,
+   "maxDiffDeg": 0.0043,
    "result": "PASS",
    "note": "",
    "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)"
@@ -342,7 +342,7 @@
   {
    "name": "pvr-book-akbar",
    "category": "PyJHora book chart",
-   "maxDiffDeg": 0.0024,
+   "maxDiffDeg": 0.0025,
    "result": "PASS",
    "note": "",
    "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)"
@@ -622,7 +622,7 @@
   {
    "name": "delhi-1700-lmt",
    "category": "LMT era (offset = longitude, rounded to the minute)",
-   "maxDiffDeg": 0.0012,
+   "maxDiffDeg": 0.0013,
    "result": "PASS",
    "note": "",
    "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
@@ -638,7 +638,7 @@
   {
    "name": "rome-1582-cutover",
    "category": "Gregorian cutover day",
-   "maxDiffDeg": 0.0044,
+   "maxDiffDeg": 0.0047,
    "result": "PASS",
    "note": "",
    "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
@@ -646,15 +646,15 @@
   {
    "name": "athens-1000",
    "category": "far past (year 1000)",
-   "maxDiffDeg": 0.0018,
-   "result": "PASS",
-   "note": "",
+   "maxDiffDeg": null,
+   "result": "SKIP",
+   "note": "Outside the Swiss Ephemeris 3 built-in ephemeris range (1200–2399); not computed rather than approximated (Stage 5b).",
    "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "delhi-2300",
    "category": "far future (2300)",
-   "maxDiffDeg": 0.0047,
+   "maxDiffDeg": 0.0043,
    "result": "PASS",
    "note": "",
    "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
@@ -774,7 +774,7 @@
   {
    "name": "beijing-1200-lmt",
    "category": "LMT era (offset = longitude, rounded to the minute)",
-   "maxDiffDeg": 0.0045,
+   "maxDiffDeg": 0.0164,
    "result": "PASS",
    "note": "",
    "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"

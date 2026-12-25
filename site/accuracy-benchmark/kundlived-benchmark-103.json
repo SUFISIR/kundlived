@@ -2,7 +2,7 @@
  "name": "KundliVed Engine Benchmark — 103 charts vs PyJHora 5.0.8",
  "version": "1.0.0",
  "published": "2026-12-09",
- "whatThisMeasures": "Agreement between KundliVed's browser engine (Swiss Ephemeris 2.10.03, JPL DE431 basis) and PyJHora 5.0.8 on identical inputs: Lagna + 9 graha longitudes within toleranceDeg, tithi and Moon nakshatra exact. Agreement with a reference implementation is consistency, not proof of absolute astronomical accuracy; the independent Skyfield/JPL DE440 ladder is described on the Ephemeris Validation methodology page.",
+ "whatThisMeasures": "Agreement between KundliVed's browser engine (Swiss Ephemeris 3.02.00, JPL DE441 basis; 102 cases computed, 1 year-1000 case skipped as outside the built-in ephemeris range) and PyJHora 5.0.8 on identical inputs: Lagna + 9 graha longitudes within toleranceDeg, tithi and Moon nakshatra exact. Agreement with a reference implementation is consistency, not proof of absolute astronomical accuracy; the independent Skyfield/JPL DE440 ladder is described on the Ephemeris Validation methodology page.",
  "oracle": "PyJHora 5.0.8",
  "toleranceDeg": 0.02,
  "settings": {
@@ -189,7 +189,7 @@
     "moonNakshatraIndex": 12
    },
    "result": "PASS",
-   "maxDiffDeg": 0.0003,
+   "maxDiffDeg": 0.0002,
    "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
@@ -819,7 +819,7 @@
     "moonNakshatraIndex": 22
    },
    "result": "PASS",
-   "maxDiffDeg": 0.0039,
+   "maxDiffDeg": 0.0043,
    "source": "KundliVed edge-case set — inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
@@ -1269,7 +1269,7 @@
     "moonNakshatraIndex": 3
    },
    "result": "PASS",
-   "maxDiffDeg": 0.0044,
+   "maxDiffDeg": 0.0043,
    "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)"
   },
   {
@@ -1299,7 +1299,7 @@
     "moonNakshatraIndex": 6
    },
    "result": "PASS",
-   "maxDiffDeg": 0.0024,
+   "maxDiffDeg": 0.0025,
    "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data — P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)"
   },
   {
@@ -2349,7 +2349,7 @@
     "moonNakshatraIndex": 21
    },
    "result": "PASS",
-   "maxDiffDeg": 0.0012,
+   "maxDiffDeg": 0.0013,
    "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
@@ -2409,7 +2409,7 @@
     "moonNakshatraIndex": 5
    },
    "result": "PASS",
-   "maxDiffDeg": 0.0044,
+   "maxDiffDeg": 0.0047,
    "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
@@ -2438,8 +2438,8 @@
     "tithiNumber": 18,
     "moonNakshatraIndex": 9
    },
-   "result": "PASS",
-   "maxDiffDeg": 0.0018,
+   "result": "SKIP",
+   "maxDiffDeg": null,
    "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
@@ -2469,7 +2469,7 @@
     "moonNakshatraIndex": 2
    },
    "result": "PASS",
-   "maxDiffDeg": 0.0047,
+   "maxDiffDeg": 0.0043,
    "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
@@ -2919,7 +2919,7 @@
     "moonNakshatraIndex": 10
    },
    "result": "PASS",
-   "maxDiffDeg": 0.0045,
+   "maxDiffDeg": 0.0164,
    "source": "KundliVed edge-case set, wave 2 — inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {

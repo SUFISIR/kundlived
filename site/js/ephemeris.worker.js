@@ -1,7 +1,7 @@
 /**
  * ephemeris.worker.js — the KundliVed ephemeris Web Worker (Batch 1).
  *
- * All Swiss Ephemeris (swisseph-wasm) computation runs here, off the
+ * All Swiss Ephemeris 3 (swe3wasm) computation runs here, off the
  * main thread, so mobile scrolling and the ±30 min sensitivity slider
  * stay smooth while heavy scans (lifetime eclipse hits, Sade Sati
  * timelines, dasha packs) compute. The worker hosts the exact same

@@ -32,8 +32,9 @@ Golden chart + 3 sanity charts against PyJHora — see `VERIFY.md`.
 - `js/charts.js` — North & South Indian SVG charts
 - `js/places.js` — starter places list (India first; grows over time)
 - `js/app.js` — UI wiring
-- `lib/swisseph-1.1.0/` — vendored `swisseph-wasm` 1.1.0 / Swiss Ephemeris
-  2.10.03 (AGPL-3.0-or-later; see its LICENSE and NOTICE.md)
+- `lib/swe3-3.2.0/` — vendored official `swe3wasm` 3.2.0 / Swiss
+  Ephemeris 3.02.00 (AGPL-3.0-or-later; see its LICENSE and NOTICE.md),
+  adapted by `js/swe3-adapter.js`
 
 ## Deploy (owner account steps, pending)
 

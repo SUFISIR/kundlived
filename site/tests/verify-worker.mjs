@@ -75,11 +75,20 @@ for (const { name, input } of INPUTS) {
 }
 
 // ---- 2. The 103-case benchmark THROUGH the job path -----------------
+// (102 computed + athens-1000, outside SE3's 1200–2399 built-in
+// ephemeris, which must be refused through the job path too.)
 const ref = JSON.parse(fs.readFileSync(new URL("./reference-benchmark.json", import.meta.url), "utf8"));
-let bPass = 0;
+let bPass = 0, bSkip = 0;
 const bFail = [];
 for (const c of ref.cases) {
   const input = { year: c.dob[0], month: c.dob[1], day: c.dob[2], hour: c.tob[0], minute: c.tob[1], second: Math.floor(c.tob[2] || 0), lat: c.lat, lon: c.lon, tzOffsetMinutes: Math.round(c.tz * 60) };
+  if (c.dob[0] < 1200 || c.dob[0] > 2399) {
+    let refused = false;
+    try { await run("COMPUTE_CHART", { input, ayanamsaKey: "lahiri" }); }
+    catch (e) { refused = /outside the ephemeris range/.test(e.message); }
+    if (refused) bSkip++; else bFail.push(`${c.name} should be refused as out of range`);
+    continue;
+  }
   const { chart } = await run("COMPUTE_CHART", { input, ayanamsaKey: "lahiri" });
   let maxDiff = 0, ok = true;
   if (c.lagnaAbs !== null) maxDiff = Math.max(maxDiff, dDiff(chart.lagna.abs, c.lagnaAbs));
@@ -90,7 +99,7 @@ for (const c of ref.cases) {
   if (chart.panchanga.tithi.number !== c.tithi) { ok = false; bFail.push(`${c.name} tithi`); }
   if (ok) bPass++;
 }
-check(`benchmark-through-jobs: ${bPass}/${ref.cases.length} pass`, bPass === ref.cases.length, bFail.join("; "));
+check(`benchmark-through-jobs: ${bPass} pass + ${bSkip} out-of-range refused of ${ref.cases.length}`, bPass + bSkip === ref.cases.length && bSkip === 1, bFail.join("; "));
 
 // ---- 3. revjulCalc parity vs swe.revjul ------------------------------
 {

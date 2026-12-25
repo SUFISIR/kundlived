@@ -10,11 +10,24 @@ import fs from "node:fs";
 import { createKundliEngine } from "../js/kundli.js";
 
 const ref = JSON.parse(fs.readFileSync(new URL("./reference-benchmark.json", import.meta.url), "utf8"));
-const engine = await createKundliEngine(new URL("../lib/swisseph-1.1.0/wasm/swisseph.wasm", import.meta.url).pathname);
+const engine = await createKundliEngine();
 const dDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
-let pass = 0, fail = 0; const failures = [], rows = [];
+let pass = 0, fail = 0, skipped = 0; const failures = [], rows = [];
 for (const c of ref.cases) {
   const input = { year: c.dob[0], month: c.dob[1], day: c.dob[2], hour: c.tob[0], minute: c.tob[1], second: Math.floor(c.tob[2] || 0), lat: c.lat, lon: c.lon, tzOffsetMinutes: Math.round(c.tz * 60) };
+  // Stage 5b: Swiss Ephemeris 3's built-in ephemeris covers 1200–2399
+  // with no Moshier fallback, so the year-1000 case (athens-1000) is
+  // no longer computable. It stays in the published table as an
+  // explicit SKIP with the reason — never silently dropped, never
+  // approximated — and the engine must refuse it with the range error.
+  if (c.dob[0] < 1200 || c.dob[0] > 2399) {
+    let refused = false;
+    try { engine.computeChart(input); } catch (e) { refused = /outside the ephemeris range/.test(e.message); }
+    if (!refused) { fail++; failures.push(`${c.name} should be refused as out of range`); }
+    skipped++;
+    rows.push({ name: c.name, category: c.category, maxDiffDeg: null, result: "SKIP", note: "Outside the Swiss Ephemeris 3 built-in ephemeris range (1200–2399); not computed rather than approximated (Stage 5b).", source: c.source || "" });
+    continue;
+  }
   const chart = engine.computeChart(input);
   let maxDiff = 0, ok = true, note = "";
   if (c.lagnaAbs === null) { note = "PyJHora's ascendant errors on this case (its Swiss houses_ex call fails at extreme latitude) — grahas compared only; the site computes the Lagna normally."; }
@@ -29,5 +42,5 @@ for (const c of ref.cases) {
 }
 fs.mkdirSync(new URL("../data/", import.meta.url), { recursive: true });
 fs.writeFileSync(new URL("../data/benchmark-results.json", import.meta.url), JSON.stringify({ generated: "verify-benchmark.mjs", oracle: "PyJHora 5.0.8", toleranceDeg: 0.02, cases: rows }, null, 1));
-console.log(`Benchmark: ${pass} passed, ${fail} failed of ${ref.cases.length}`);
+console.log(`Benchmark: ${pass} passed, ${fail} failed, ${skipped} skipped (out of ephemeris range) of ${ref.cases.length}`);
 if (failures.length) { console.log(failures.join("\n")); process.exit(1); }

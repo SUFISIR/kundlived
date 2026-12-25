@@ -1146,17 +1146,17 @@ const CORE_ROUTES = [
   {
     slug: "method", hiTitle: "विधि और 103-कुंडली बेंचमार्क",
     title: "Method — Standards & the 103-Chart Benchmark | KundliVed",
-    description: "How KundliVed calculates: Swiss Ephemeris 2.10.03, Lahiri ayanamsa, mean-node default, PyJHora conventions, a 103-chart benchmark and a corrections log.",
+    description: "How KundliVed calculates: Swiss Ephemeris 3.02.00, Lahiri ayanamsa, mean-node default, PyJHora conventions, a 103-chart benchmark and a corrections log.",
     h1: "Method — Open Astronomical Standards",
     cta: ["/#method", "Read the full Method & Audit view"],
     body: `<p>Every KundliVed chart states its own settings: the ayanamsa and its value to the
     arc-second, the node convention (mean by default, true selectable), the house system, the
     engine and ephemeris basis, and a Chart Receipt with the Julian Day and the timezone
-    actually applied. The engine is the Swiss Ephemeris 2.10.03 (ephemeris basis JPL DE431),
+    actually applied. The engine is Swiss Ephemeris 3.02.00 (ephemeris basis JPL DE441, built-in ephemeris 1200–2400; births computed 1200–2399),
     run entirely in your browser; the conventions mirror PyJHora 5.0.8.</p>
     <p>Verification is published, not promised: a <strong>103-chart golden benchmark</strong>
-    (edge cases — polar births, eclipse births, DST gaps, LMT offsets, years 1000 and 2300)
-    passes at a 0.02° tolerance, an independent Skyfield + JPL DE440 oracle ladder fences the
+    (edge cases — polar births, eclipse births, DST gaps, LMT offsets, years 1200 and 2300, plus one year-1000 case listed as skipped, outside the ephemeris range)
+    passes at a 0.02° tolerance on every computed case, an independent Skyfield + JPL DE440 oracle ladder fences the
     engine from a second direction, and every confirmed error is entered in the public
     corrections log with its before/after values.</p>`,
     hiBody: `<p>हर KundliVed कुंडली अपनी सेटिंग्स स्वयं छापती है — अयनांश का मान, नोड परिपाटी,
@@ -1165,7 +1165,7 @@ const CORE_ROUTES = [
     faq: [
       { q: "Which ayanamsa does KundliVed use?", a: "Lahiri (Chitrapaksha) by default — the value is printed on every chart to the arc-second. Raman, KP (Krishnamurti) and True Chitra can be selected in the calculator, and the chart reprints its receipt with the new value." },
       { q: "What is the Sandhi (sign-boundary) warning?", a: "A graha or Lagna within 1° of a sign edge is flagged as Sandhi, with the exact birth-time margin shown: the ±30-minute sensitivity slider shows whether a small time change would move it across the edge. KundliVed's own reference chart is a live example — the Moon sits minutes from the Virgo–Libra boundary at the recorded birth time, and both frames are shown rather than one being hidden." },
-      { q: "How accurate are the calculations?", a: "A 103-chart golden benchmark (polar, eclipse, DST-gap, LMT and historical births) agrees with the reference implementation within 0.02° on every case — the largest per-chart difference measured is 0.0051°. An independent Skyfield + JPL DE440 ladder agrees within about 0.001° for the modern era; the one documented divergence is the pre-1945 Moon, where the site's DE431 ephemeris differs from DE440 by up to ~25 arc-seconds in 1900 — published on the Accuracy page, not hidden." },
+      { q: "How accurate are the calculations?", a: "A 103-chart golden benchmark (polar, eclipse, DST-gap, LMT and historical births) agrees with the reference implementation within 0.02° on every computed case (102 of 103; the year-1000 case is outside Swiss Ephemeris 3's built-in ephemeris and is listed as skipped, not approximated) — the largest per-chart difference measured is 0.0164°, on the year-1200 case, where the current ΔT model moves the Moon against the older reference. An independent Skyfield + JPL DE440 ladder agrees within about 0.001° for the modern era — published on the Accuracy page, not hidden." },
       { q: "Is my birth data stored?", a: "No. Charts are calculated in your browser with the Swiss Ephemeris (WebAssembly), and nothing is stored on any server; saved profiles live only in your browser's local storage, on your device. The calculator also offers an optional cloud cross-check (Advanced settings, off by default): only if you switch it on are your birth date, time and coordinates sent to the verification API for that one check, and the API stores nothing." },
       { q: "Why do other sites show different degrees?", a: "Usually a different convention, not an error: the ayanamsa variant (Lahiri, Raman, KP and True Chitra differ by up to about a degree), mean vs true Rahu–Ketu (up to about 1.5°), or the sunrise convention behind daily timings. KundliVed prints its conventions on every chart so the comparison is always visible." },
     ],
@@ -1927,7 +1927,7 @@ seoPage("hi/index.html", {
     { q: "What does the calculator compute?", a: "The birth chart in three styles, D2–D60 varga charts with the Shodashvarga matrix, Bhava Chalit, Vimshottari and six other dasha systems, Shadbala and Ashtakavarga with prastara, Jaimini karakas, KP (sub-lords, ruling planets, significators, the 249 table), auditable yogas, gochara overlays, astrocartography, and a Chart Receipt printing the ayanamsa, conventions and engine versions behind the numbers." },
     { q: "Why do KundliVed's numbers sometimes differ from other sites?", a: "Conventions: the ayanamsa variant, mean vs true node, and the sunrise rule differ between sites by up to ~1.5°. KundliVed prints its choices on the chart and verifies them against a published 103-chart benchmark — see the Method page." },
     { q: "What details are needed to make a kundli?", a: "Your birth date, birth time and birth place. The date fixes the planets' signs, the time fixes the Lagna and the Moon's nakshatra precisely, and the place fixes the local horizon and timezone. Everything is entered and computed in your browser — nothing is uploaded." },
-    { q: "How accurate is this kundli?", a: "Positions come from the Swiss Ephemeris (JPL DE431 basis) and are verified against a public 103-chart golden benchmark and an independent Skyfield/JPL DE440 oracle ladder, re-run on every release. Every chart prints a Chart Receipt — ayanamsa, node convention, house system, engine version — so any number can be checked against another ephemeris." },
+    { q: "How accurate is this kundli?", a: "Positions come from Swiss Ephemeris 3.02.00 (JPL DE441 basis) and are verified against a public 103-chart golden benchmark and an independent Skyfield/JPL DE440 oracle ladder, re-run on every release. Every chart prints a Chart Receipt — ayanamsa, node convention, house system, engine version — so any number can be checked against another ephemeris." },
     { q: "Is my birth data private?", a: "Yes. The chart is calculated on your device and your birth details are never stored on a server. The one exception is yours to switch on: an optional cloud cross-check in Advanced settings (off by default) sends the birth date, time and coordinates to the verification API once, and the API stores nothing." },
     { q: "What are dashas and vargas in a kundli?", a: "Vargas are divisional charts — the D9 Navamsa and fifteen more — that re-read the birth chart at finer resolution for specific topics. Dashas are planetary periods that time the chart's promises; KundliVed computes Vimshottari and six other dasha systems, with the current period and the full sequence printed." },
     { q: "Can I make a kundli without knowing my birth time?", a: "You can, but the Lagna and the Moon's nakshatra pada will be approximate, and the dasha balance shifts with them. KundliVed flags a chart made from an uncertain time as such rather than hiding the uncertainty — enter the closest time you have and treat the time-sensitive outputs as ranges." },
@@ -1949,7 +1949,7 @@ seoPage("hi/index.html", {
     <h1>Free Kundli — the Full Chart, with Its Receipt</h1>
     <p>Most free kundli pages give you a chart and ask you to trust it. KundliVed gives you
     the chart <em>and</em> the receipt: the ayanamsa value to the arc-second, the node
-    convention, the house system, the ephemeris basis (Swiss Ephemeris, JPL DE431) and the
+    convention, the house system, the ephemeris basis (Swiss Ephemeris 3, JPL DE441) and the
     Julian Day — printed on the result, beside a benchmark-verified engine.</p>
     <p>Inside: three chart styles, the ±30-minute Sandhi sensitivity slider, tap-to-inspect
     grahas with Drishti lines, the Dasha Tree with Jump-to-Date, the Three Lenses reading in
@@ -2508,7 +2508,7 @@ seoPage("hi/index.html", {
     <h2>Facts</h2>
     <ul class="tight">
       <li>Site: <a href="/">kundlived.pages.dev</a> · Code: <a href="${GH}">the KundliVed repository on GitHub</a> (AGPL-3.0)</li>
-      <li>Engine: Swiss Ephemeris 2.10.03 (JPL DE431 basis), run as WebAssembly in the browser</li>
+      <li>Engine: Swiss Ephemeris 3.02.00 (JPL DE441 basis), run as WebAssembly in the browser</li>
       <li>Verification: 103-chart golden benchmark + Skyfield/JPL DE440 oracle ladder, both public</li>
       <li>Privacy: no accounts, no stored birth data, no ads; visits counted with cookieless Cloudflare counts and Google Analytics (uses cookies), aggregate statistics only</li>
       <li>Contact: <a href="/contact/">contact page</a></li>
@@ -2528,7 +2528,7 @@ seoPage("hi/index.html", {
 {
   const GH = "https://github.com/SUFISIR/kundlived";
   const AYAN_NAME = "Lahiri (Chitrapaksha)";
-  const EPHEM = "Swiss Ephemeris 2.10.03 (JPL DE431)";
+  const EPHEM = "Swiss Ephemeris 3.02.00 (JPL DE441)";
   const jdNoon = engine.swe.julday(GY, GM, GD, 6.5); // 12:00 IST
   const lahiriDeg = Number(ayanamsaValues(engine, jdNoon).find((a) => a.key === "lahiri").value.toFixed(4));
   const icsEscF = (s) => String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
@@ -2686,7 +2686,7 @@ seoPage("hi/index.html", {
     <p>Everything KundliVed computes for the public pages is also published as static files —
     no server, no key, no quota, CORS open (<code>Access-Control-Allow-Origin: *</code>). The files
     are regenerated daily at 00:15 IST by the same engine that runs the calculator
-    (Swiss Ephemeris 2.10.03, JPL DE431 basis, Lahiri ayanamsa), so the API can never disagree
+    (Swiss Ephemeris 3.02.00, JPL DE441 basis, Lahiri ayanamsa), so the API can never disagree
     with the site.</p>
     <h2>Today's Panchang, per city</h2>
     <p><code>GET /api/panchang/{city}.json</code> — one file per city for the 40 largest Indian
@@ -3329,7 +3329,7 @@ write("api/v1/index.json", JSON.stringify({
     name: "KundliVed Engine Benchmark — 103 charts vs PyJHora 5.0.8",
     version: "1.0.0",
     published: "2026-12-09",
-    whatThisMeasures: "Agreement between KundliVed's browser engine (Swiss Ephemeris 2.10.03, JPL DE431 basis) and PyJHora 5.0.8 on identical inputs: Lagna + 9 graha longitudes within toleranceDeg, tithi and Moon nakshatra exact. Agreement with a reference implementation is consistency, not proof of absolute astronomical accuracy; the independent Skyfield/JPL DE440 ladder is described on the Ephemeris Validation methodology page.",
+    whatThisMeasures: "Agreement between KundliVed's browser engine (Swiss Ephemeris 3.02.00, JPL DE441 basis; 102 cases computed, 1 year-1000 case skipped as outside the built-in ephemeris range) and PyJHora 5.0.8 on identical inputs: Lagna + 9 graha longitudes within toleranceDeg, tithi and Moon nakshatra exact. Agreement with a reference implementation is consistency, not proof of absolute astronomical accuracy; the independent Skyfield/JPL DE440 ladder is described on the Ephemeris Validation methodology page.",
     oracle: benchRes.oracle,
     toleranceDeg: benchRes.toleranceDeg,
     settings: { ayanamsa: "Lahiri (Chitrapaksha)", node: "Mean node", houseSystem: "Whole sign", sunrise: "Centre of the Sun's disc, no refraction (PyJHora convention)" },
@@ -3368,7 +3368,7 @@ write("api/v1/index.json", JSON.stringify({
         { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: SITE + "/accuracy-benchmark/kundlived-benchmark-103.csv" },
       ] },
       faqLd([
-        { q: "What does 103/103 actually prove?", a: "That KundliVed's browser engine agrees with PyJHora 5.0.8 — a widely used reference implementation of the same Swiss Ephemeris core — on 103 deliberately hostile inputs, within 0.02° on the Lagna and every graha. It proves the port and the conventions were implemented faithfully. It does not by itself prove absolute astronomical accuracy; that is what the independent Skyfield/JPL DE440 ladder is for, and both are described honestly on the methodology pages." },
+        { q: "What does the benchmark actually prove?", a: "That KundliVed's browser engine agrees with PyJHora 5.0.8 — a widely used reference implementation of the Swiss Ephemeris core — on 102 deliberately hostile inputs within the ephemeris range (the 103rd, a year-1000 birth, is outside Swiss Ephemeris 3's built-in ephemeris and is listed as skipped rather than approximated), within 0.02° on the Lagna and every graha. It proves the port and the conventions were implemented faithfully. It does not by itself prove absolute astronomical accuracy; that is what the independent Skyfield/JPL DE440 ladder is for, and both are described honestly on the methodology pages." },
         { q: "Can I re-run the benchmark myself?", a: "Yes. The dataset on this page (JSON and CSV) carries every input and expected value, and the suites that consume it are in the public repository (site/tests/verify-benchmark.mjs and the reference fixtures). The engine itself is open source under AGPL-3.0." },
         { q: "Why publish the failures' headroom instead of just the pass mark?", a: "Because a pass mark alone is marketing. The per-case maximum differences are printed in the table and in the dataset — the largest is " + maxDiff + "°, the median " + medDiff + "° — so anyone can see how much headroom the tolerance actually has." },
       ]),
@@ -3385,12 +3385,12 @@ write("api/v1/index.json", JSON.stringify({
     <p>Most kundli sites ask you to trust their numbers. KundliVed publishes the test set
     instead: <strong>103 charts</strong> — midnight and sunrise-exact births, eclipse dates,
     polar latitudes, LMT-era offsets, Calcutta and Bombay Time, the Gregorian cutover day,
-    births from the year 1000 to 2300, plus 40 inputs from PyJHora's own published test
+    births from the year 1200 to 2300 (plus one year-1000 case, now listed as skipped — outside the Swiss Ephemeris 3 built-in ephemeris range, not approximated), plus 40 inputs from PyJHora's own published test
     corpus — each with its expected Lagna and graha positions from
     <strong>PyJHora ${esc(benchRes.oracle.replace("PyJHora ", ""))}</strong>, the tolerance
     (0.02°), and the measured result.</p>
     <div class="facts">
-      <div class="fact"><div class="k">Cases</div><div class="v">103 / 103 pass</div></div>
+      <div class="fact"><div class="k">Cases</div><div class="v">102 pass · 1 skipped (out of range)</div></div>
       <div class="fact"><div class="k">Largest difference</div><div class="v">${maxDiff}°</div></div>
       <div class="fact"><div class="k">Median difference</div><div class="v">${medDiff}°</div></div>
       <div class="fact"><div class="k">Tolerance</div><div class="v">0.02°</div></div>
@@ -3483,15 +3483,16 @@ write("api/v1/index.json", JSON.stringify({
       <h2>How the ladder works</h2>
       <ul class="tight">
         <li><strong>Different code:</strong> Skyfield, an independent Python astronomy library, computes the same bodies.</li>
-        <li><strong>Different data:</strong> it reads NASA JPL's DE440 ephemeris directly — not the Swiss Ephemeris' DE431 basis.</li>
+        <li><strong>Different data:</strong> it reads NASA JPL's DE440 ephemeris directly — not the Swiss Ephemeris' DE441 basis.</li>
         <li><strong>Compared geometrically</strong> in the mean ecliptic of date, the site's own stated convention, on sampled charts in CI on every push. A real disagreement fails the build on purpose; tolerances are never loosened to make it pass.</li>
       </ul>
       <p>Measured agreement is at the thousandths-of-a-degree level for modern births
       (per-body maxima are printed in the <a href="/guides/accuracy">accuracy
-      guide</a>). For early-20th-century births a real ephemeris-generation
-      difference appears — DE440 and DE431 genuinely diverge slightly there — and the
-      guide states it rather than hiding it. That is the point of the ladder: two
-      independent stacks, and the differences published either way.</p>`,
+      guide</a>). Until Stage 5b the site ran the older DE431 generation, whose
+      pre-1945 Moon diverged from DE440 by up to ~25 arc-seconds; the engine now
+      sits on DE441, the same generation family as the ladder's DE440. That is
+      the point of the ladder: two independent stacks, and the differences
+      published either way.</p>`,
     },
   ];
   for (const mp of methPages) {

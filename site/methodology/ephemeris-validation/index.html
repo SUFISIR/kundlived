@@ -83,15 +83,16 @@
       <h2>How the ladder works</h2>
       <ul class="tight">
         <li><strong>Different code:</strong> Skyfield, an independent Python astronomy library, computes the same bodies.</li>
-        <li><strong>Different data:</strong> it reads NASA JPL's DE440 ephemeris directly — not the Swiss Ephemeris' DE431 basis.</li>
+        <li><strong>Different data:</strong> it reads NASA JPL's DE440 ephemeris directly — not the Swiss Ephemeris' DE441 basis.</li>
         <li><strong>Compared geometrically</strong> in the mean ecliptic of date, the site's own stated convention, on sampled charts in CI on every push. A real disagreement fails the build on purpose; tolerances are never loosened to make it pass.</li>
       </ul>
       <p>Measured agreement is at the thousandths-of-a-degree level for modern births
       (per-body maxima are printed in the <a href="/guides/accuracy">accuracy
-      guide</a>). For early-20th-century births a real ephemeris-generation
-      difference appears — DE440 and DE431 genuinely diverge slightly there — and the
-      guide states it rather than hiding it. That is the point of the ladder: two
-      independent stacks, and the differences published either way.</p>
+      guide</a>). Until Stage 5b the site ran the older DE431 generation, whose
+      pre-1945 Moon diverged from DE440 by up to ~25 arc-seconds; the engine now
+      sits on DE441, the same generation family as the ladder's DE440. That is
+      the point of the ladder: two independent stacks, and the differences
+      published either way.</p>
     
     
     <section class="related">

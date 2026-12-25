@@ -11,7 +11,7 @@ let pass = 0, fail = 0; const failures = [];
 const check = (name, cond, extra = "") => { if (cond) pass++; else { fail++; failures.push(name + " " + extra); } };
 const dDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
 
-const engine = await createKundliEngine(new URL("../lib/swisseph-1.1.0/wasm/swisseph.wasm", import.meta.url).pathname);
+const engine = await createKundliEngine();
 const ref = JSON.parse(fs.readFileSync(new URL("./reference-stageG.json", import.meta.url), "utf8"));
 
 // --- Eclipses vs NASA Five Millennium Canon (published dates/types) ---

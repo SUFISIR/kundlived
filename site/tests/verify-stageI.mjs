@@ -12,7 +12,7 @@ import { acgData, lifeWeather } from "../js/visuals.js";
 let pass = 0, fail = 0; const failures = [];
 const check = (name, cond, extra = "") => { if (cond) pass++; else { fail++; failures.push(name + " " + extra); } };
 const dDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
-const engine = await createKundliEngine(new URL("../lib/swisseph-1.1.0/wasm/swisseph.wasm", import.meta.url).pathname);
+const engine = await createKundliEngine();
 const swe = engine.swe;
 const input = { year: 1996, month: 5, day: 29, hour: 16, minute: 59, second: 0, lat: 29.1492, lon: 75.7217, tzOffsetMinutes: 330 };
 const chart = engine.computeChart(input);

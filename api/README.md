@@ -19,11 +19,13 @@ are 1200–2399; for `/api/kundli` the full 120-year Vimshottari span
 must also lie inside 1200–2400, so very late births (roughly after
 2280, depending on dasha balance) likewise answer 422.
 
-The in-browser engine still runs Swiss Ephemeris 2.10.03 / DE431
-(until a later stage), so the cloud cross-check now compares two
-ephemeris generations. That is fine at the site's 0.01° tolerance:
-measured on the golden chart, SE3-vs-old-Moshier positions shift by at
-most 0.000083° (Moon), and ayanamsa/Lagna/node are unchanged.
+Since Stage 5b the in-browser engine also runs Swiss Ephemeris 3
+(3.02.00 / DE441 via the official swe3wasm build), so the cloud
+cross-check compares two independent implementations of the same
+ephemeris generation at the site's 0.01° tolerance. One range
+difference remains: the browser computes births to 2399 (dasha
+boundaries beyond 2399 use the mean tropical year), while this API
+answers 422 when the full dasha span leaves 1200–2400.
 
 The website works fully without it —
 this backend exists for one job: the calculator's **optional cloud

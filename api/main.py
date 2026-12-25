@@ -7,9 +7,10 @@ JPL DE441 basis, is compiled into the library — no data files, and no
 silent Moshier fallback as under the old pyswisseph 2.10.3.2 wheel,
 which shipped no ephemeris files). It mirrors the exact conventions
 the in-browser engine (site/js/kundli.js) verified against PyJHora
-5.0.8; note the browser still runs Swiss Ephemeris 2.10.03 / DE431, so
-the cloud cross-check compares two ephemeris generations and is judged
-at the site's 0.01° tolerance (measured golden-chart shift: ≤0.0001°):
+5.0.8; since Stage 5b the browser also runs Swiss Ephemeris 3
+(3.02.00 / DE441 via swe3wasm), so the cloud cross-check compares two
+independent implementations of the same ephemeris generation and is
+judged at the site's 0.01° tolerance:
   - Lahiri ayanamsa by default; KP (SIDM_KRISHNAMURTI) and Raman
     (SIDM_RAMAN) selectable.
   - Position flags: SWIEPH | SIDEREAL | TRUEPOS | NOGDEFL | NONUT | SPEED

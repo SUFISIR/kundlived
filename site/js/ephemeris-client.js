@@ -90,7 +90,7 @@ function wireWorkerMessages() {
 }
 
 /* Lazy start (SEO foundation / CWV): the worker — and with it the
- * ~2.5 MB Swiss Ephemeris download — does NOT start at module import.
+ * ~5.5 MB Swiss Ephemeris 3 download (~4.6 MB compressed) — does NOT start at module import.
  * It starts on the first ephem.call(), or when app.js calls
  * startEphem() after first paint / on first interaction. `ready`
  * keeps its promise shape: it resolves once the (deferred) boot has

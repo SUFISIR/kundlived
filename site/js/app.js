@@ -1308,6 +1308,13 @@ async function computeFromForm(fromSample = false, opts = {}) {
   }
   const [y, mo, d] = dateVal.split("-").map(Number);
   const [hh, mm] = timeVal.split(":").map(Number);
+  // Swiss Ephemeris 3's built-in ephemeris covers 1200–2400 with no
+  // fallback approximation: refuse out-of-range births up front with
+  // the reason, instead of failing mid-calculation.
+  if (!(y >= 1200 && y <= 2399)) {
+    status.textContent = "Birth year is outside the ephemeris range: KundliVed computes births from 1200 to 2399 (the Swiss Ephemeris 3 built-in ephemeris); earlier or later dates are not computed rather than approximated.";
+    return;
+  }
   // Historical offset: if the picked place carries an IANA zone, the
   // offset for THIS birth date comes from the tz database (DST and
   // historical rules included); otherwise the selected fixed offset.
@@ -2179,17 +2186,17 @@ function restoreActiveProfile() {
 
 // Chart Receipt (Phase 0.1): the exact engine, ephemeris basis and
 // conventions behind THIS chart, verified against the shipped files —
-// Swiss Ephemeris 2.10.03 (runtime swe.version()), whose compressed
-// data bundle ships sepl_18/semo_18, the DE431-based files (the
-// asteroid file seas_18 was removed in the Phase E diet — no code
-// path computes an asteroid; the full battery re-verified the cut).
+// Swiss Ephemeris 3.02.00 (runtime swe.version(), official swe3wasm
+// 3.2.0 build), whose ephemeris for 1200–2400 (JPL DE441 basis) is
+// built into the WASM binary; there is no Moshier fallback, so births
+// outside 1200–2399 are refused with a stated reason, not approximated.
 // Printed on the folio, repeated in the print footer and in Copy Data,
 // so the chart can be reproduced in any other software.
-const EPH_BASIS = "JPL DE431 — Swiss compressed files (sepl_18 / semo_18, 1800–2399; Swiss Moshier fallback outside that range)";
+const EPH_BASIS = "JPL DE441 — Swiss Ephemeris 3 built-in ephemeris (1200–2400; births computed 1200–2399, no fallback approximation outside)";
 function sweVersion() {
   // Batch 1: the version string travels in the COMPUTE_CHART bundle's
   // receipt meta (read from the engine inside the worker).
-  return lastReceiptMeta?.sweVersion || "2.10.03";
+  return lastReceiptMeta?.sweVersion || "3.02.00";
 }
 function receiptLines(chart, meta) {
   const ver = sweVersion();
@@ -2197,12 +2204,12 @@ function receiptLines(chart, meta) {
   dtSecs = lastReceiptMeta?.deltatSecs ?? null;
   const iana = typeof selectedIanaTz !== "undefined" ? selectedIanaTz : null;
   return {
-    engine: `Swiss Ephemeris ${ver} (swisseph-wasm 1.1.0), running in your browser`,
+    engine: `Swiss Ephemeris ${ver} (swe3wasm 3.2.0), running in your browser`,
     basis: EPH_BASIS,
     ayanamsa: `${chart.settings.ayanamsaName} · ${fmtDMS(chart.ayanamsa)}`,
     nodes: chart.settings.nodeConvention,
     houses: "Whole Sign (Rashi = Bhava)",
-    deltaT: `Swiss Ephemeris built-in model (Stephenson / Morrison / Hohenkerk)${dtSecs !== null ? ` · ΔT at this birth: ${dtSecs.toFixed(1)} s` : ""}`,
+    deltaT: `Swiss Ephemeris built-in model (Stephenson / Morrison / Hohenkerk 2016, updated 2020)${dtSecs !== null ? ` · ΔT at this birth: ${dtSecs.toFixed(1)} s` : ""}`,
     tz: iana
       ? `${iana} · applied offset ${fmtTz(meta.tz)} · ${TZDB_SOURCE_LABEL}`
       : `Manual offset ${fmtTz(meta.tz)} (no IANA zone selected)`,
@@ -2222,7 +2229,7 @@ function fillReceipt(chart, meta) {
   $("rcPlace").textContent = r.place;
   $("rcJd").textContent = r.jd;
   $("printFooter").textContent =
-    `KundliVed · ${meta.name ? meta.name + " · " : ""}${meta.dateStr} ${meta.timeStr} · ${meta.placeStr} · Swiss Ephemeris ${sweVersion()} (DE431) · ${r.ayanamsa} · ${r.nodes} · Whole Sign · JD ${r.jd} · kundlived.pages.dev`;
+    `KundliVed · ${meta.name ? meta.name + " · " : ""}${meta.dateStr} ${meta.timeStr} · ${meta.placeStr} · Swiss Ephemeris ${sweVersion()} (DE441) · ${r.ayanamsa} · ${r.nodes} · Whole Sign · JD ${r.jd} · kundlived.pages.dev`;
 }
 
 // Summary rail (Phase L, Option A): the whole kundli in a few rows.
@@ -2264,7 +2271,7 @@ function renderAll(chart) {
   $("folioTitle").textContent = meta.name ? `${tx("Birth Chart", "जन्म कुंडली", "जन्म कुंडली", "பிறப்பு ஜாதகம்")} — ${meta.name}` : (tx("Birth Chart", "जन्म कुंडली", "जन्म कुंडली", "பிறப்பு ஜாதகம்"));
   $("folioMeta").textContent = `${meta.dateStr} · ${meta.timeStr} · ${meta.placeStr} (${meta.lat.toFixed(4)}°, ${meta.lon.toFixed(4)}° · ${fmtTz(meta.tz)})`;
   $("sourceBadge").textContent = tx("On-device engine", "डिवाइस पर ही गणना", "डिव्हाइसवरच गणना", "சாதனத்திலேயே கணக்கீடு");
-  $("sourceNote").textContent = tx("This chart was calculated live in your browser by the Swiss Ephemeris engine (swisseph-wasm).", "यह कुंडली आपके ब्राउज़र में ही Swiss Ephemeris इंजन (swisseph-wasm) से लाइव गणना की गई।", "ही कुंडली तुमच्या ब्राउझरमध्येच Swiss Ephemeris इंजिनने (swisseph-wasm) थेट गणली गेली.", "இந்த ஜாதகம் உங்கள் உலாவியிலேயே Swiss Ephemeris எஞ்சினால் (swisseph-wasm) நேரடியாகக் கணக்கிடப்பட்டது.");
+  $("sourceNote").textContent = tx("This chart was calculated live in your browser by the Swiss Ephemeris engine (swe3wasm).", "यह कुंडली आपके ब्राउज़र में ही Swiss Ephemeris इंजन (swe3wasm) से लाइव गणना की गई।", "ही कुंडली तुमच्या ब्राउझरमध्येच Swiss Ephemeris इंजिनने (swe3wasm) थेट गणली गेली.", "இந்த ஜாதகம் உங்கள் உலாவியிலேயே Swiss Ephemeris எஞ்சினால் (swe3wasm) நேரடியாகக் கணக்கிடப்பட்டது.");
   const moon = chart.grahas.find((g) => g.name === "Moon");
   const lagBd = Math.min(chart.lagna.degree, 30 - chart.lagna.degree);
   $("statLagna").innerHTML = `${signName(chart.lagna.sign)} ${fmtDMS(chart.lagna.degree)}${lagBd < 1 ? ' <em class="warn-dot" title="Lagna within 1° of a sign boundary (Sandhi)">!</em>' : ""}`;
@@ -2582,7 +2589,7 @@ function summaryText() {
     `KundliVed — Birth Chart${m.name ? " for " + m.name : ""}`,
     `Born: ${m.dateStr} ${m.timeStr} · ${m.placeStr} (${m.lat.toFixed(4)}, ${m.lon.toFixed(4)} · ${fmtTz(m.tz)})`,
     `Ayanamsa: ${c.settings.ayanamsaName} ${fmtDMS(c.ayanamsa)} · Nodes: ${c.settings.nodeConvention} · Houses: Whole Sign`,
-    `Engine: Swiss Ephemeris (swisseph-wasm 1.1.0), verified against PyJHora 5.0.8`,
+    `Engine: Swiss Ephemeris 3.02.00 (swe3wasm 3.2.0), verified against PyJHora 5.0.8`,
     `— Chart Receipt —`,
     ...(() => { const r = receiptLines(c, m); return [
       `Engine: ${r.engine}`,
@@ -3409,7 +3416,7 @@ $("scanForm")?.addEventListener("submit", async (e) => {
 
 // ---------- method section (Phase 3) ----------
 $("methodDetail").innerHTML = `
-  <p>Your birth date, time and place are turned into a Julian Day. Planet positions come from the Swiss Ephemeris — the same ephemeris used by professional astrology software — run entirely inside your browser (the <em>swisseph-wasm</em> build). The ayanamsa (Lahiri by default; Raman, KP and True Chitra can be selected) is subtracted to get sidereal positions. Houses are whole-sign: the sign of the Lagna is the first house. Vimshottari dasha boundaries use the same method as the reference implementation (PyJHora's true-tropical-year Sun-crossing method), so dasha dates match the reference to the day.</p>
+  <p>Your birth date, time and place are turned into a Julian Day. Planet positions come from the Swiss Ephemeris — the same ephemeris used by professional astrology software — run entirely inside your browser (the official <em>swe3wasm</em> build of Swiss Ephemeris 3.02.00, JPL DE441 basis, built-in ephemeris for 1200–2400 — births from 1200 to 2399 are computed; outside that range the site says so instead of approximating, and dasha boundaries beyond 2399 use the mean tropical year). The ayanamsa (Lahiri by default; Raman, KP and True Chitra can be selected) is subtracted to get sidereal positions. Houses are whole-sign: the sign of the Lagna is the first house. Vimshottari dasha boundaries use the same method as the reference implementation (PyJHora's true-tropical-year Sun-crossing method), so dasha dates match the reference to the day.</p>
 `;
 $("transparencyDetail").innerHTML = `
   <p>Most kundli sites never tell you which ayanamsa, which node convention, or which engine produced your chart — yet those three choices change the answers. KundliVed prints all of them on the chart itself: the ayanamsa and its exact value, Mean or True node, the house system, and the engine name and version. If another site gives you different degrees, the built-in comparison tool above shows the difference and the likely reason.</p>
@@ -3436,18 +3443,19 @@ $("benchmarkDetail").innerHTML = `
   <p id="benchmarkIntro">Loading the benchmark…</p>
   <div id="benchmarkBlock"><p class="muted">Loading the benchmark table…</p></div>`;
 $("licencesDetail").innerHTML = `
-  <p>KundliVed's own code is open source under <strong>AGPL-3.0</strong>. The calculation engine is <strong>Swiss Ephemeris 2.10.03</strong> (© Astrodienst AG) through the <em>swisseph-wasm</em> 1.1.0 wrapper (© prolaxu), used under <strong>AGPL-3.0-or-later</strong> — the alternative to that licence is a paid Swiss Ephemeris Professional Licence from Astrodienst, which is the route for closed-source use. The engine and this site are provided <strong>without warranty</strong> of any kind. As the AGPL requires, the complete corresponding source of this site, including this engine build, is published: <a href="https://github.com/SUFISIR/kundlived" target="_blank" rel="noopener">Source code</a> (KundliVed repository). The upstream engine source is at <a href="https://github.com/prolaxu/swisseph-wasm/tree/83d3d059930810c80c9e458652e1ae11086e6482" target="_blank" rel="noopener">prolaxu/swisseph-wasm</a> at the exact published revision we ship. One local modification: the engine's data package is repacked without the asteroid ephemeris file (<em>seas_18.se1</em>), which no calculation here reads — no ephemeris value is changed; the notice beside the shipped engine files (<em>lib/swisseph-1.1.0/NOTICE.md</em>) states the details. Full notes: <em>docs/LICENCE-NOTES.md</em> in the repository.</p>
+  <p>KundliVed's own code is open source under <strong>AGPL-3.0</strong>. The calculation engine is <strong>Swiss Ephemeris 3.02.00</strong> (© Astrodienst AG) through the official <em>swe3wasm</em> 3.2.0 WebAssembly build, used under <strong>AGPL-3.0-or-later</strong> — the alternative to that licence is a paid Swiss Ephemeris Professional Licence from Astrodienst, which is the route for closed-source use. The engine and this site are provided <strong>without warranty</strong> of any kind. As the AGPL requires, the complete corresponding source of this site, including this engine build, is published: <a href="https://github.com/SUFISIR/kundlived" target="_blank" rel="noopener">Source code</a> (KundliVed repository). The upstream engine source is at <a href="https://github.com/aloistr/swe3wasm" target="_blank" rel="noopener">aloistr/swe3wasm</a> (Swiss Ephemeris itself: <a href="https://github.com/aloistr/swisseph3" target="_blank" rel="noopener">aloistr/swisseph3</a>, tag v3.02.00). The shipped engine files are byte-identical to the pristine npm package — no local modification; the notice beside them (<em>lib/swe3-3.2.0/NOTICE.md</em>) states the details. Full notes: <em>docs/LICENCE-NOTES.md</em> in the repository.</p>
   <p>Place-search data: <strong>GeoNames</strong> (geonames.org), available under <strong>CC BY 4.0</strong>. The built-in gazetteer (Indian towns and world cities, searched on this device from <em>data/places/</em>) is derived from the GeoNames database dump; the scope and generation method are recorded in <em>tools/gen-gazetteer/</em> in the repository. The hand-checked places in the form's own list are KundliVed's and take precedence wherever the two disagree.</p>`;
 
 fetch("data/benchmark-results.json").then((r) => r.json()).then((b) => {
   const n = b.cases.length;
   const passed = b.cases.filter((c) => c.result === "PASS").length;
-  const diffs = b.cases.map((c) => c.maxDiffDeg).sort((x, y) => x - y);
+  const skipped = b.cases.filter((c) => c.result === "SKIP").length;
+  const diffs = b.cases.map((c) => c.maxDiffDeg).filter((x) => x !== null).sort((x, y) => x - y);
   const med = diffs[Math.floor(diffs.length / 2)];
   const max = diffs[diffs.length - 1];
   const pvr = b.cases.filter((c) => (c.source || "").startsWith("PyJHora")).length;
   $("benchmarkIntro").innerHTML =
-    `The engine is locked against a benchmark of <strong>${n} golden charts</strong> — KundliVed's own edge-case sets (midnight births, births at the exact sunrise and sunset moments, eclipse dates, polar-latitude births, pre-1970 and DST-transition births, a 45-minute timezone, LMT-era offsets, the Gregorian cutover day, dates from the year 1000 to 2300) plus <strong>${pvr} chart inputs from PyJHora's own published test corpus</strong> (P.V.R. Narasimha Rao's book examples — "JHora-agreement" fixtures). Every case is compared with PyJHora 5.0.8 at a tolerance of 0.02° on the Lagna and all nine grahas, with the Moon's nakshatra and the tithi required to match exactly. <strong>Result: ${passed}/${n} pass — largest difference ${max}°, median ${med}°.</strong> ` +
+    `The engine is locked against a benchmark of <strong>${n} golden charts</strong> — KundliVed's own edge-case sets (midnight births, births at the exact sunrise and sunset moments, eclipse dates, polar-latitude births, pre-1970 and DST-transition births, a 45-minute timezone, LMT-era offsets, the Gregorian cutover day, dates from the year 1200 to 2300, plus one year-1000 case now listed as skipped — see below) plus <strong>${pvr} chart inputs from PyJHora's own published test corpus</strong> (P.V.R. Narasimha Rao's book examples — "JHora-agreement" fixtures). Every case is compared with PyJHora 5.0.8 at a tolerance of 0.02° on the Lagna and all nine grahas, with the Moon's nakshatra and the tithi required to match exactly. <strong>Result: ${passed} of ${n - skipped} computed cases pass (${skipped} skipped, outside the ephemeris range) — largest difference ${max}°, median ${med}°.</strong> The largest difference is the year-1200 case, where Swiss Ephemeris 3's updated ΔT model (Stephenson/Morrison/Hohenkerk 2016+2020) moves the Moon by about 0.016° against the older reference — inside the 0.02° tolerance, and the new value is the one the current ephemeris gives. ` +
     `The benchmark caught one real defect before launch — birth <em>seconds</em> were silently dropped from the Julian Day conversion (up to ~0.25° of Lagna) — fixed and re-verified (see the <a href="guides/corrections.html">corrections log</a>). An independent second check runs in CI against Skyfield reading the JPL DE440 ephemeris directly; the method and its error statistics are on the <a href="guides/accuracy.html">accuracy page</a>. Three honest notes: (1) PyJHora shares the Swiss Ephemeris core, so this benchmark proves agreement and catches porting bugs — the Skyfield/DE440 ladder is the independent-evidence rung; (2) Drik Panchang is a secondary reference whose Lagna is known to differ by about +0.17° from the Swiss/PyJHora value — a convention difference, not an error on either side; (3) on five extreme-latitude cases PyJHora's own ascendant routine errors (its Swiss houses call fails); the grahas still matched, and this site computes those Lagnas normally.`;
   $("benchmarkBlock").innerHTML = `<div class="table-scroll"><table class="kv-table"><thead><tr><th>Case</th><th>Category</th><th>Max diff (°)</th><th>Result</th><th>Source</th></tr></thead><tbody>`
     + b.cases.map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.category)}</td><td class="num">${c.maxDiffDeg}</td><td>${esc(c.result)}${c.note ? ` — ${esc(c.note)}` : ""}</td><td>${esc((c.source || "").split("—")[0].trim())}</td></tr>`).join("") + "</tbody></table></div>";
@@ -3721,7 +3729,7 @@ setView(viewFromHash(location.hash) || "calculator", { scroll: false, updateHash
 // ---------- init: query params (share links, 6.9) ----------
 updatePill();
 // Lazy ephemeris (SEO foundation / CWV; completed in the Combined
-// round): the Swiss Ephemeris WASM + data (~2.5 MB) and the worker
+// round): the Swiss Ephemeris 3 WASM (~5.5 MB, ~4.6 MB compressed) and the worker
 // now load ONLY when the visitor first interacts — a tap, a key
 // press, focus entering the form — or when an explicit action calls
 // ephem.call() (Generate, a share link, a profile restore), which

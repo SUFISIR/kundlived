@@ -15,32 +15,32 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:grahan-2026-02-17-Solar@kundlived.pages.dev
 DTSTAMP:20261225T000000Z
-DTSTART:20260217T121153Z
-DTEND:20260217T131153Z
+DTSTART:20260217T121156Z
+DTEND:20260217T131156Z
 SUMMARY:Solar eclipse — Annular
 DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:grahan-2026-03-03-Lunar@kundlived.pages.dev
 DTSTAMP:20261225T000000Z
-DTSTART:20260303T113341Z
-DTEND:20260303T123341Z
+DTSTART:20260303T113342Z
+DTEND:20260303T123342Z
 SUMMARY:Lunar eclipse — Total
 DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:grahan-2026-08-12-Solar@kundlived.pages.dev
 DTSTAMP:20261225T000000Z
-DTSTART:20260812T174559Z
-DTEND:20260812T184559Z
+DTSTART:20260812T174556Z
+DTEND:20260812T184556Z
 SUMMARY:Solar eclipse — Total
 DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:grahan-2026-08-28-Lunar@kundlived.pages.dev
 DTSTAMP:20261225T000000Z
-DTSTART:20260828T041257Z
-DTEND:20260828T051257Z
+DTSTART:20260828T041255Z
+DTEND:20260828T051255Z
 SUMMARY:Lunar eclipse — Partial
 DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
 END:VEVENT
@@ -55,32 +55,32 @@ END:VEVENT
 BEGIN:VEVENT
 UID:grahan-2027-02-20-Lunar@kundlived.pages.dev
 DTSTAMP:20261225T000000Z
-DTSTART:20270220T231252Z
-DTEND:20270221T001252Z
+DTSTART:20270220T231255Z
+DTEND:20270221T001255Z
 SUMMARY:Lunar eclipse — Penumbral
 DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:grahan-2027-07-18-Lunar@kundlived.pages.dev
 DTSTAMP:20261225T000000Z
-DTSTART:20270718T160300Z
-DTEND:20270718T170300Z
+DTSTART:20270718T160301Z
+DTEND:20270718T170301Z
 SUMMARY:Lunar eclipse — Penumbral
 DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:grahan-2027-08-02-Solar@kundlived.pages.dev
 DTSTAMP:20261225T000000Z
-DTSTART:20270802T100641Z
-DTEND:20270802T110641Z
+DTSTART:20270802T100640Z
+DTEND:20270802T110640Z
 SUMMARY:Solar eclipse — Total
 DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
 END:VEVENT
 BEGIN:VEVENT
 UID:grahan-2027-08-17-Lunar@kundlived.pages.dev
 DTSTAMP:20261225T000000Z
-DTSTART:20270817T071351Z
-DTEND:20270817T081351Z
+DTSTART:20270817T071348Z
+DTEND:20270817T081348Z
 SUMMARY:Lunar eclipse — Penumbral
 DESCRIPTION:Greatest eclipse near this time (UTC). Details and what an eclipse does to a chart: https://kundlived.pages.dev/panchang-2026-2027/
 END:VEVENT

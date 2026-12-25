@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Oracle ladder, rung 3 (Phase 0.3): an INDEPENDENT ephemeris check.
 
-Compares the site's engine (Swiss Ephemeris 2.10.03 WASM) against
+Compares the site's engine (Swiss Ephemeris 3.02.00 WASM, DE441 basis) against
 Skyfield reading the JPL DE440 ephemeris directly (de440s.bsp) —
 different code, different data from both Swiss and PyJHora, so this
 rung catches bugs the PyJHora agreement benchmark cannot.
@@ -23,16 +23,15 @@ Tolerance: 0.005 deg per body. A failure here is a FINDING, not a
 tolerance problem: do not loosen this number to force green.
 
 One documented exception, printed rather than failed: the MOON in
-cases before 1945. The site's ephemeris (Swiss 2.10.03) is based on
-JPL DE431; DE440/DE441 refit the lunar orbit (new tidal model), and
-outside the LLR observation era the two generations' lunar
-longitudes diverge — measured here at ~9 arcsec in the 1920s-40s,
-~25 arcsec by 1900, and cross-checked against JPL Horizons (DE441),
-which
-agrees with Skyfield/DE440 to ~1 arcsec. That is an ephemeris-
-generation difference, not a bug in either pipeline; the pre-1945
-Moon differences are printed as NOTES so the divergence stays
-visible and measured instead of being silently tolerated.
+cases before 1945. On the previous engine (Swiss 2.10.03, JPL DE431
+basis) the DE431-vs-DE440 lunar-orbit refit made pre-1945 Moon
+longitudes diverge by ~9 arcsec in the 1920s-40s and ~25 arcsec by
+1900 (cross-checked against JPL Horizons DE441, agreeing with
+Skyfield/DE440 to ~1 arcsec). Since Stage 5b the site runs Swiss
+Ephemeris 3.02.00 on DE441, so that generation gap should be closed;
+the pre-1945 Moon differences are still printed as NOTES so any
+residual stays visible and measured instead of being silently
+tolerated.
 
 Needs: pip install skyfield; the DE440s kernel (~33 MB) is taken from
 $SKYFIELD_EPH if set, else downloaded by Skyfield on first run.

@@ -17,9 +17,9 @@
  *    session registry; registerPlace/findPlace round-trip works.
  *  - tzdb single source: TZDB_SOURCE_LABEL lives in tz.js and the
  *    receipt in app.js uses it (no scattered literal).
- *  - WASM diet: the loadPackage metadata in the shipped
- *    swisseph.js lists no asteroid file, is contiguous, and its
- *    remote_package_size equals the actual .data length.
+ *  - Vendored engine (Stage 5b): the swe3wasm 3.2.0 package files
+ *    are present with the expected sizes, the version strings in
+ *    app.js / NOTICE agree, and the licence texts ship beside them.
  *  - Service worker: gazetteer.js is in the app-shell precache;
  *    the place shards are NOT (runtime cache only).
  */
@@ -127,46 +127,33 @@ const appSrc = await readFile(new URL("../js/app.js", import.meta.url), "utf-8")
 check("tz: the Chart Receipt takes the tzdb label from the constant",
   appSrc.includes("${TZDB_SOURCE_LABEL}") && !appSrc.includes("IANA tzdb via your browser's Intl/ICU"));
 
-// ---------- WASM diet ----------
-const wasmJs = await readFile(new URL("../lib/swisseph-1.1.0/wasm/swisseph.js", import.meta.url), "utf-8");
-const dataBuf = await readFile(new URL("../lib/swisseph-1.1.0/wasm/swisseph.data", import.meta.url));
-const meta = wasmJs.match(/loadPackage\(\{files:\[(.*?)\],remote_package_size:(\d+)\}\)/);
-check("diet: loadPackage metadata parses", !!meta);
-if (meta) {
-  const entries = [...meta[1].matchAll(/\{filename:"([^"]+)",start:(\d+),end:(\d+)\}/g)]
-    .map((m) => ({ f: m[1], s: +m[2], e: +m[3] }));
-  check("diet: the asteroid file seas_18.se1 is gone from the package",
-    !entries.some((x) => x.f.includes("seas")));
-  check("diet: planet, Moon and fixed-star files are all still shipped",
-    ["sepl_18.se1", "semo_18.se1", "sefstars.txt"].every((n) => entries.some((x) => x.f.includes(n))));
-  let pos = 0, contiguous = true;
-  for (const x of entries) { if (x.s !== pos) contiguous = false; pos = x.e; }
-  check("diet: package files are contiguous from offset 0", contiguous);
-  check("diet: remote_package_size equals the shipped .data length",
-    pos === dataBuf.length && +meta[2] === dataBuf.length, `${pos} / ${dataBuf.length}`);
-  check("diet: the data package is smaller than the undieted 2,151,204 bytes",
-    dataBuf.length < 2151204, String(dataBuf.length));
-}
-
-// ---------- vendored engine version guard (Stage 3) ----------
+// ---------- vendored engine guard (Stage 5b: swe3wasm 3.2.0) ----------
 // The version printed on the Chart Receipt / Copy Data (app.js), the
-// version in the vendored source header and the version stated in the
-// NOTICE beside the shipped files must be one and the same — a vendor
-// swap that forgets any of the three fails here, not on a visitor's
-// chart. The shipped LICENSE must be the AGPL text the copy claims.
+// version stated in the NOTICE beside the shipped files and the
+// package the adapter imports must be one and the same — a vendor
+// swap that forgets any of them fails here, not on a visitor's chart.
+// The shipped LICENSE is upstream's dual-licence notice and the full
+// AGPL-3.0 text ships beside it, as the site copy claims.
 {
-  const srcHead = await readFile(new URL("../lib/swisseph-1.1.0/src/swisseph.js", import.meta.url), "utf-8");
-  const notice = await readFile(new URL("../lib/swisseph-1.1.0/NOTICE.md", import.meta.url), "utf-8");
-  const licence = await readFile(new URL("../lib/swisseph-1.1.0/LICENSE", import.meta.url), "utf-8");
-  const headerVer = srcHead.match(/@version\s+(\S+)/)?.[1];
-  const receiptVers = [...appSrc.matchAll(/swisseph-wasm ([0-9]+\.[0-9]+\.[0-9]+)/g)].map((m) => m[1]);
-  const noticeVer = notice.match(/swisseph-wasm ([0-9]+\.[0-9]+\.[0-9]+)/)?.[1];
-  check("engine version: vendored src header == Chart Receipt/Copy Data string == NOTICE version",
-    !!headerVer && receiptVers.length >= 2 && receiptVers.every((v) => v === headerVer) && noticeVer === headerVer,
-    `header=${headerVer} receipt=${receiptVers.join(",")} notice=${noticeVer}`);
-  check("engine licence: header + NOTICE state AGPL-3.0-or-later and LICENSE is the AGPL-3.0 text",
-    srcHead.includes("@license AGPL-3.0-or-later") && notice.includes("AGPL-3.0-or-later") &&
-    licence.includes("GNU AFFERO GENERAL PUBLIC LICENSE"));
+  const notice = await readFile(new URL("../lib/swe3-3.2.0/NOTICE.md", import.meta.url), "utf-8");
+  const licence = await readFile(new URL("../lib/swe3-3.2.0/LICENSE", import.meta.url), "utf-8");
+  const agpl = await readFile(new URL("../lib/swe3-3.2.0/AGPL-3.0.txt", import.meta.url), "utf-8");
+  const adapter = await readFile(new URL("../js/swe3-adapter.js", import.meta.url), "utf-8");
+  const wasm = await readFile(new URL("../lib/swe3-3.2.0/wasm/swe3.wasm", import.meta.url));
+  const receiptVers = [...appSrc.matchAll(/swe3wasm ([0-9]+\.[0-9]+\.[0-9]+)/g)].map((m) => m[1]);
+  const noticeVer = notice.match(/swe3wasm ([0-9]+\.[0-9]+\.[0-9]+)/)?.[1];
+  check("engine version: Chart Receipt/Copy Data string == NOTICE version == adapter import path",
+    receiptVers.length >= 2 && receiptVers.every((v) => v === noticeVer) &&
+    adapter.includes(`../lib/swe3-${noticeVer}/swe3wasm.mjs`),
+    `receipt=${receiptVers.join(",")} notice=${noticeVer}`);
+  check("engine version: NOTICE names Swiss Ephemeris 3.02.00 and no local modification",
+    notice.includes("Swiss Ephemeris 3.02.00") && /no local modification/i.test(notice) &&
+    appSrc.includes("Swiss Ephemeris 3.02.00"));
+  check("engine licence: NOTICE states AGPL-3.0-or-later, LICENSE is the dual-licence notice, AGPL-3.0.txt is the AGPL text",
+    notice.includes("AGPL-3.0-or-later") && licence.includes("GNU Affero General Public License (AGPL)") &&
+    agpl.includes("GNU AFFERO GENERAL PUBLIC LICENSE"));
+  check("engine payload: swe3.wasm is the 5.4 MB built-in-ephemeris binary (no .data sidecar)",
+    wasm.length > 5_000_000 && wasm.length < 6_000_000, String(wasm.length));
 }
 
 // ---------- service worker ----------

@@ -24,14 +24,13 @@
   <title>Free Kundli (Janam Kundli) Online — KundliVed</title>
   <link rel="canonical" href="https://kundlived.pages.dev/">
   <!-- Engine warm-up (inspection round, Dec 2026): the Swiss Ephemeris
-       payload (~2.5 MB) still loads LAZILY — only on first interaction,
+       payload (~5.5 MB, ~4.6 MB compressed) still loads LAZILY — only on first interaction,
        so a passive visit downloads none of it and LCP stays shell-only.
        These idle-time prefetches merely warm the HTTP cache so that
        first interaction finds the bytes already on the device; the
        worker still fetches the same URLs itself. No engine code or
        value changes; browsers on data-saver may ignore them. -->
-  <link rel="prefetch" href="/lib/swisseph-1.1.0/wasm/swisseph.data">
-  <link rel="prefetch" href="/lib/swisseph-1.1.0/wasm/swisseph.wasm">
+  <link rel="prefetch" href="/lib/swe3-3.2.0/wasm/swe3.wasm">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -79,7 +78,7 @@
       {
         "@type": "Question",
         "name": "How accurate are the calculations?",
-        "acceptedAnswer": { "@type": "Answer", "text": "The engine is the Swiss Ephemeris (JPL DE431 basis), mirrored against PyJHora's conventions. A published 103-chart golden benchmark — including polar, eclipse, DST-gap and historical births — agrees with the reference implementation within 0.02 degrees on every case, and an independent Skyfield + JPL DE440 ladder cross-checks it in CI. Confirmed errors are entered in a public corrections log." }
+        "acceptedAnswer": { "@type": "Answer", "text": "The engine is Swiss Ephemeris 3.02.00 (JPL DE441 basis, built-in ephemeris 1200–2400; births computed 1200–2399), mirrored against PyJHora's conventions. A published 103-chart golden benchmark — including polar, eclipse, DST-gap and historical births — agrees with the reference implementation within 0.02 degrees on every computed case (one year-1000 case is listed as skipped, outside the ephemeris range), and an independent Skyfield + JPL DE440 ladder cross-checks it in CI. Confirmed errors are entered in a public corrections log." }
       },
       {
         "@type": "Question",
@@ -107,7 +106,7 @@
   <!-- SEO foundation: the Swiss Ephemeris WASM/data are NOT preloaded.
        The ephemeris worker starts lazily after first paint (or on
        first interaction), so the page's text, headings and form render
-       immediately and LCP is not taxed by ~2.5 MB of engine payload. -->
+       immediately and LCP is not taxed by ~5.5 MB of engine payload. -->
   <link rel="alternate" hreflang="en" href="https://kundlived.pages.dev/">
   <link rel="alternate" hreflang="hi" href="https://kundlived.pages.dev/hi/">
   <link rel="alternate" hreflang="x-default" href="https://kundlived.pages.dev/">
@@ -372,7 +371,7 @@
               <p class="note-text">Note: when you pick a place from the list, KundliVed derives the offset for your birth date from that place's IANA timezone — including daylight-saving and historical changes (for example India's wartime UTC+6:30 in 1941–45). This manual timezone only applies when you type coordinates by hand; for births before modern timezone rules (roughly before 1906) the real local offset may still differ, and the offset used is always printed on the chart.</p>
               <label class="check-row">
                 <input type="checkbox" id="cloudCheckToggle">
-                <span data-i18n="cloudCheck">Cloud cross-check (optional, off by default): verify this chart against an independent server running Swiss Ephemeris 3 (JPL DE441; this browser runs Swiss Ephemeris 2.10.03 / DE431, so agreement is expected within 0.01°). Only if you switch this on are your birth date, time and coordinates sent to the KundliVed verification API for that one check — the API stores nothing. Leave it off and no birth details ever leave this device.</span>
+                <span data-i18n="cloudCheck">Cloud cross-check (optional, off by default): verify this chart against an independent server running Swiss Ephemeris 3 (JPL DE441; this browser runs Swiss Ephemeris 3.02.00 / DE441, so agreement is expected within 0.01°). Only if you switch this on are your birth date, time and coordinates sent to the KundliVed verification API for that one check — the API stores nothing. Leave it off and no birth details ever leave this device.</span>
               </label>
             </details>
 
@@ -633,7 +632,7 @@
               <div><dt>Ayanamsa</dt><dd id="colAyanamsa">—</dd></div>
               <div><dt>Nodes</dt><dd id="nodeTxt">Mean Node</dd></div>
               <div><dt>House System</dt><dd id="colHouse">Whole Sign (Rashi = Bhava)</dd></div>
-              <div><dt>Ephemeris</dt><dd id="colEngine">Swiss Ephemeris 2.10.03 (swisseph-wasm 1.1.0) · verified against PyJHora 5.0.8</dd></div>
+              <div><dt>Ephemeris</dt><dd id="colEngine">Swiss Ephemeris 3.02.00 (swe3wasm 3.2.0) · verified against PyJHora 5.0.8</dd></div>
             </dl>
             <p class="note-text colophon-link"><a href="#sec-why-differ" id="whyDifferLink" data-i18n="whyDifferLink">Why do other sites show different numbers?</a></p>
 

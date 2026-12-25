@@ -117,14 +117,14 @@ Full plan: `~/workspace/your_files/kundli-website-roadmap-all-in-one/kundli-webs
 
 KundliVed's own code is open source under **AGPL-3.0** (full text in
 [`LICENSE`](LICENSE)). The calculation engine shipped to visitors is
-**Swiss Ephemeris 2.10.03** (© Astrodienst AG) via the
-**swisseph-wasm 1.1.0** wrapper (© prolaxu, vendored in
-`site/lib/swisseph-1.1.0/`), used under **AGPL-3.0-or-later** — the
+**Swiss Ephemeris 3.02.00** (© Astrodienst AG, JPL DE441 basis) via the
+official **swe3wasm 3.2.0** WebAssembly build (vendored in
+`site/lib/swe3-3.2.0/`, byte-identical to the npm package), used under
+**AGPL-3.0-or-later** — the
 alternative is a paid Swiss Ephemeris Professional Licence from
 Astrodienst, which is the route for closed-source use; commercial use
 under the AGPL is permitted as long as the corresponding source stays
 published, as it is here. The engine and this site are provided
-without warranty. See `site/lib/swisseph-1.1.0/NOTICE.md` for the
-upstream revision, integrity hash and the one local modification
-(the asteroid data file removed from the shipped data package), and
+without warranty. See `site/lib/swe3-3.2.0/NOTICE.md` for the
+upstream revision and integrity hash (no local modification), and
 `docs/LICENCE-NOTES.md` for the full working analysis.

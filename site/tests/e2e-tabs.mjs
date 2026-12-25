@@ -249,13 +249,13 @@ try {
     (await ev(`document.getElementById('cloudCheckToggle').checked`)) === false &&
     (await ev(`document.getElementById('auditNote').textContent`)).includes("Cloud cross-check is OFF"));
   // Phase 0.1: the Chart Receipt prints the verified engine facts.
-  log("chart receipt: engine version, DE431 basis, tz + JD lines",
-    (await ev(`document.getElementById('rcEngine').textContent`)).includes("Swiss Ephemeris 2.10.03 (swisseph-wasm 1.1.0)") &&
-    (await ev(`document.getElementById('rcBasis').textContent`)).includes("DE431") &&
+  log("chart receipt: engine version, DE441 basis, tz + JD lines",
+    (await ev(`document.getElementById('rcEngine').textContent`)).includes("Swiss Ephemeris 3.02.00 (swe3wasm 3.2.0)") &&
+    (await ev(`document.getElementById('rcBasis').textContent`)).includes("DE441") &&
     (await ev(`document.getElementById('rcTz').textContent`)).includes("Manual offset") &&
     (await ev(`document.getElementById('rcJd').textContent`)).startsWith("2450232.97"));
   log("print footer carries the receipt line",
-    (await ev(`document.getElementById('printFooter').textContent`)).includes("Swiss Ephemeris 2.10.03 (DE431)"));
+    (await ev(`document.getElementById('printFooter').textContent`)).includes("Swiss Ephemeris 3.02.00 (DE441)"));
   // Phase L (Option A): summary rail mirrors the chart's key facts.
   log("summary rail: Lagna Libra, Moon Virgo, running dasha Jupiter",
     (await ev(`document.getElementById('railLagna').textContent`)).includes("Libra") &&
@@ -1404,14 +1404,24 @@ try {
     (await ev(`document.getElementById('statLagna').textContent`)).includes("Libra"));
   await send("Page.removeScriptToEvaluateOnNewDocument", { identifier: injApi.identifier });
 
-  // Edge births: polar latitude, year 1000, year 2300, antimeridian.
-  // Each must render a chart (engine fallback where the ephemeris
-  // files end) — never a blank or NaN view.
+  // Edge births: polar latitude, year 2300, antimeridian — each must
+  // render a chart, never a blank or NaN view. Year 1000 is outside
+  // Swiss Ephemeris 3's built-in ephemeris (1200–2399 births, no
+  // Moshier fallback since Stage 5b): it must be refused with the
+  // stated range reason, not approximated.
   await nav(base + "/");
   await appReady();
+  await ev(`(() => {
+    const set = (id, v) => { const el = document.getElementById(id); el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); };
+    set('placeInput', "Hisar (manual)"); set('latInput', "29.1492"); set('lonInput', "75.7217");
+    set('tzSelect', "330"); set('dobInput', "1000-05-15"); set('tobInput', "06:00");
+    document.getElementById('kundliForm').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+  })()`);
+  await waitFor("document.getElementById('formStatus').textContent.includes('outside the ephemeris range')", 30000, "year 1000 refusal");
+  log("phase E: edge birth year 1000 refused with the ephemeris-range reason (SE3, no fallback)",
+    (await ev(`document.getElementById('formStatus').textContent`)).includes("1200 to 2399"));
   const edgeCases = [
     ["polar (Tromsø, midsummer)", "Tromsø (manual)", "69.6492", "18.9553", "60", "1990-06-21", "12:00"],
-    ["year 1000", "Hisar (manual)", "29.1492", "75.7217", "330", "1000-05-15", "06:00"],
     ["year 2300", "Hisar (manual)", "29.1492", "75.7217", "330", "2300-05-15", "06:00"],
     ["antimeridian (lon 179.9)", "Fiji (manual)", "-17.7134", "179.9", "720", "1990-01-15", "08:30"],
   ];

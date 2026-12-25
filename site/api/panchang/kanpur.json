@@ -25,7 +25,7 @@
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.234
  },
- "ephemeris": "Swiss Ephemeris 2.10.03 (JPL DE431)",
+ "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",
  "attribution": "KundliVed (https://kundlived.pages.dev/)"
 }
