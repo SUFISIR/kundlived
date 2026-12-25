@@ -1695,24 +1695,70 @@ try {
   // disappears after, result reveal class is applied, seg thumb
   // slides to the pressed button, focus-visible ring is the system
   // 3px ring, and reduced-motion emulation kills the motion.
-  await ev(`(() => {
+  // Pin no-preference first: kvEnter is a deliberate no-op under
+  // prefers-reduced-motion, so on a runner whose default is
+  // "reduce" the reveal class would legitimately never appear and
+  // the wait below would hang on a state the design forbids.
+  // Emulating no-preference exercises the motion path everywhere;
+  // the reduce path is emulated explicitly further down.
+  await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
+  // Arm + trigger atomically in ONE evaluate, and judge mutation
+  // RECORDS (oldValue), not the state at callback time. The old
+  // shape — arm in one evaluate, click in another, callbacks that
+  // read current state — could miss both flips (skeleton/reveal
+  // added and removed before the observer microtask is delivered,
+  // or a background profile-restore compute settling in the gap)
+  // and then hang the full wait in CI even though the recompute
+  // had finished. computeFromForm runs synchronously through
+  // kvSkeleton(true) before its first await, so the post-click
+  // read inside the same evaluate proves the skeleton appeared
+  // for THIS recompute even if it is gone by the next poll.
+  const stage6Trigger = await ev(`(() => {
     window.__kvSkelSeen = false; window.__kvRevealSeen = false;
     const sk = document.getElementById('chartSkeleton');
-    new MutationObserver(() => { if (!sk.hidden) window.__kvSkelSeen = true; })
-      .observe(sk, { attributes: true, attributeFilter: ['hidden'] });
-    new MutationObserver(() => { if (document.getElementById('result').classList.contains('kv-reveal')) window.__kvRevealSeen = true; })
-      .observe(document.getElementById('result'), { attributes: true, attributeFilter: ['class'] });
+    const result = document.getElementById('result');
+    window.__kvStage6Obs = [
+      new MutationObserver((recs) => {
+        // hidden added (oldValue null) proves it was shown before
+        // that record, even if shown+hidden both precede delivery.
+        if (!sk.hidden || recs.some((r) => r.oldValue === null)) window.__kvSkelSeen = true;
+      }),
+      new MutationObserver((recs) => {
+        // A record whose oldValue carries kv-reveal proves the
+        // class was applied, even if already removed by delivery.
+        if (result.classList.contains('kv-reveal') || recs.some((r) => (r.oldValue || '').includes('kv-reveal'))) window.__kvRevealSeen = true;
+      }),
+    ];
+    window.__kvStage6Obs[0].observe(sk, { attributes: true, attributeFilter: ['hidden'], attributeOldValue: true });
+    window.__kvStage6Obs[1].observe(result, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+    document.getElementById('loadSampleBtn').click();
+    if (!sk.hidden) window.__kvSkelSeen = true;
+    return { skelAtTrigger: window.__kvSkelSeen, btnDisabledAtTrigger: document.getElementById('submitBtn').disabled };
   })()`);
-  await click("#loadSampleBtn");
   // Wait for the observer flags themselves: the settled-state
   // condition alone is already true from the previous chart, so it
-  // would return before this compute even starts.
-  await waitFor("window.__kvSkelSeen && window.__kvRevealSeen && document.getElementById('chartSkeleton').hidden && !document.getElementById('submitBtn').disabled", 60000, "stage6 recompute settled");
+  // would return before this compute even starts. On timeout, fail
+  // these two checks with a state dump instead of aborting the
+  // whole suite as a harness exception, so CI shows WHICH flag or
+  // state never flipped and the remaining checks still run.
+  let stage6Settled = true;
+  try {
+    await waitFor("window.__kvSkelSeen && window.__kvRevealSeen && document.getElementById('chartSkeleton').hidden && !document.getElementById('submitBtn').disabled", 90000, "stage6 recompute settled");
+  } catch { stage6Settled = false; }
+  const stage6State = await ev(`(() => { const s = { skelSeen: !!window.__kvSkelSeen, revealSeen: !!window.__kvRevealSeen,
+    skeletonHidden: document.getElementById('chartSkeleton').hidden,
+    submitDisabled: document.getElementById('submitBtn').disabled,
+    formStatus: document.getElementById('formStatus').textContent,
+    reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    trigger: ${JSON.stringify(stage6Trigger)} };
+    (window.__kvStage6Obs || []).forEach((o) => o.disconnect()); delete window.__kvStage6Obs; return s; })()`);
   log("stage6: chart skeleton appeared during compute and is hidden after",
-    (await ev(`window.__kvSkelSeen`)) === true && (await ev(`document.getElementById('chartSkeleton').hidden`)) === true);
+    stage6Settled && stage6State.skelSeen && stage6State.skeletonHidden,
+    stage6Settled ? "" : JSON.stringify(stage6State));
   log("stage6: result reveal class applied after generate (and skeletons exist for matching/daily)",
-    (await ev(`window.__kvRevealSeen`)) === true &&
-    (await ev(`!!(document.getElementById('matchSkeleton') && document.getElementById('dailySkeleton'))`)) === true);
+    stage6Settled && stage6State.revealSeen &&
+    (await ev(`!!(document.getElementById('matchSkeleton') && document.getElementById('dailySkeleton'))`)) === true,
+    stage6Settled ? "" : JSON.stringify(stage6State));
   const segGeom = () => ev(`(() => { const seg = document.querySelector('[data-div="D1"]').closest('.seg');
     const thumb = seg.querySelector('.kv-seg-thumb');
     const btn = seg.querySelector('button[aria-pressed="true"]');
@@ -1744,10 +1790,16 @@ try {
         btn.transitionDuration === '0s' && bar.animationName === 'none' &&
         thumb.transitionDuration === '0s' &&
         getComputedStyle(document.documentElement).scrollBehavior === 'auto'; })()`));
-  await send("Emulation.setEmulatedMedia", { features: [] });
+  // Restore via explicit no-preference (not just clearing the
+  // emulation): on a "reduce"-default runner, clearing would land
+  // back on reduce and this check would fail on the environment,
+  // not the CSS. Clear afterwards so later sections see the
+  // runner default again.
+  await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "no-preference" }] });
   await new Promise((r) => setTimeout(r, 200));
-  log("stage6: motion restored when reduced-motion emulation clears",
+  log("stage6: motion restored when reduced-motion emulation clears (no-preference)",
     await ev(`getComputedStyle(document.getElementById('submitBtn')).transitionDuration !== '0s'`));
+  await send("Emulation.setEmulatedMedia", { features: [] });
 
   // (5) 540px: nothing clips past its panel — Rashifal Yearly
   // button, intake time-of-birth, Matching Partner A time.

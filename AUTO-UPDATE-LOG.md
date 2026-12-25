@@ -52,3 +52,36 @@ Ephemeris 2.10.04/SE3 and swisseph-wasm 1.x involve a Delta T model change,
 DE431→DE441 data, a new major engine, and a GPL→AGPL licence change —
 licence changes are never auto-applied. All items queued for the owner in
 AUTO-UPDATE-REVIEW-QUEUE.md.
+
+## 2026-12-24/25 — owner approved all 3 queued items ("Apply all 3"); applied in stages on main
+
+1. **PyJHora 5.0.6 → 5.0.8.5 parity** (a00d4a49): source diff showed exactly one
+   site-relevant calculation change — Lagna now included in trikona sodhana
+   and as 8th sodhya-pinda row. BAV/SAV unchanged (337, no double-count).
+   Oracle fixtures regenerated with a PyJHora 5.0.8.5 venv: only pinda arrays
+   gained the Lagna entry; every other fixture 0 value diffs; golden 21/21.
+   Ganda Moola and Paapa/Dosha Samsyam remain unbuilt new features (owner
+   decision, still queued below). Other 5.0.8 fixes are absent features or
+   already matched (Argala labels, pinda column order).
+2. **Swiss Ephemeris 2.10.03/DE431 → SE3/DE441** (af8b60da API, ec982005
+   browser): official bindings now exist, so no self-built WASM.
+   API: pyswisseph → pyswisseph3 0.1.1 (SE 3.00.01). This also fixed a silent
+   defect: the old API computed with Moshier (no .se1 files shipped).
+   Browser: swisseph-wasm → official swe3wasm 3.2.0 (SE 3.02.00) behind an
+   adapter; built-in ephemeris 1200–2400, no Moshier, Delta T
+   Stephenson/Morrison/Hohenkerk 2016+2020. Benchmark 102 pass + 1 explicit
+   skip (athens-1000, out of range), max diff 0.0164° (beijing-1200 Moon,
+   Delta T model). Payload 2.62 MB → 5.54 MB raw / 4.59 MB brotli,
+   lazy-loaded. Births outside 1200–2399 now refused with a stated reason.
+3. **swisseph-wasm 0.1.0 → 1.1.0 + AGPL corrections** (079fa14e): applied
+   first as its own stage (byte-identical engine, 47 ayanamsa modes, root
+   LICENSE, NOTICE, source links, GPL→AGPL text corrections everywhere —
+   the 0.1.0 GPL label was always wrong; SE is AGPL-or-professional), then
+   superseded in the browser by swe3wasm in item 2. Licence posture final:
+   site + engine AGPL-3.0-or-later, public repo, footer source link.
+
+Also same night: hard-check bug fixes (623b111), daily-generation pipeline
+deadlock fix + regeneration to 2026-12-25 (72a142e, 009ee238 — bot PR +
+dispatched verify; ruleset bypass for Actions is rejected on personal
+repos), design polish (665aa584). Full battery 37 suites green at each
+stage; e2e 312.
