@@ -92,7 +92,7 @@ jobs:
       # Pillow renders the daily Panchang share image (the generator
       # falls back to a themed SVG when Pillow is unavailable).
       - name: Install Pillow for the daily image
-        run: pip install pillow==11.0.0
+        run: pip install pillow==12.0.0
 
       - name: Generate static pages + API
         run: node tools/gen-pages/generate.mjs
