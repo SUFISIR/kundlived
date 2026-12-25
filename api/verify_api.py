@@ -174,7 +174,7 @@ def main():
         # rate-limit identity. Render supplies True-Client-IP at its edge;
         # local runs use the socket peer. Unique spoofed values must still
         # hit the same per-client bucket.
-        spoof = {"X-Forwarded-For": f"198.51.100.{(i % 250) + 1}"}
+        spoof = {"X-Forwarded-For": f"198.51.100.{(i % 250) + 1}", "True-Client-IP": "203.0.113.77"}
         if post_status("/api/kundli", rate_probe, spoof) == 429:
             got_429 = True
             break

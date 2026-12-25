@@ -116,6 +116,9 @@ jobs:
   # burst check assumes a clean per-IP window.
   verify-api:
     runs-on: ubuntu-latest
+    env:
+      # Exercise the same trusted edge-IP path used by the Render deployment.
+      RENDER: "true"
     steps:
       - uses: actions/checkout@v4
 
