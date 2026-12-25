@@ -11,6 +11,13 @@ Also checks the audit-round hardening: malformed inputs must answer
 HTTP 422 (never 500), oversized bodies 413, and a burst must trip the
 per-IP rate limit (429). The burst runs LAST — after it, this client IP
 is throttled for up to a minute.
+
+Stage 5a (Swiss Ephemeris 3): GET /health must report engine version
+3.x, and its probe retflag must carry the SWIEPH bit (2) with the old
+Moshier bit (4) clear — under the old pyswisseph wheel the deployed
+API silently computed with Moshier (retflag had bit 4 set, SWIEPH
+cleared). Birth years outside the built-in ephemeris range
+(1200–2399) must answer 422, never 500.
 """
 import json
 import sys
@@ -18,6 +25,11 @@ import urllib.error
 import urllib.request
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8937"
+
+
+def get(path):
+    with urllib.request.urlopen(BASE + path, timeout=30) as r:
+        return json.loads(r.read())
 
 
 def post(path, payload):
@@ -50,6 +62,14 @@ def main():
         else:
             failed += 1
             print("FAIL", name, extra)
+
+    # --- Stage 5a: engine identity (SE3, no silent Moshier) ----------
+    h = get("/health")
+    ok("health status ok", h.get("status") == "ok", str(h))
+    ok("health engine version is 3.x", str(h.get("version", "")).startswith("3."), str(h.get("version")))
+    ok("health probe retflag: SWIEPH bit set, old Moshier bit (4) clear",
+       bool(h.get("probeRetflag", 0) & 2) and not (h.get("probeRetflag", 0) & 4),
+       str(h.get("probeRetflag")))
 
     r = post("/api/kundli", {"dob": "1996-05-29", "tob": "16:59", "approximateTime": False,
                              "lat": 29.1492, "lon": 75.7217, "tz": "Asia/Kolkata",
@@ -97,6 +117,14 @@ def main():
         ("kundli tzOffsetMinutes 9999", {**base, "tzOffsetMinutes": 9999}),
         ("kundli ayanamsa bogus", {**base, "ayanamsa": "Bogus"}),
         ("kundli node bogus", {**base, "node": "Bogus"}),
+        # Stage 5a: outside the SE3 built-in ephemeris (1200–2399) the
+        # old Moshier fallback silently answered; now a clean 422.
+        ("kundli year 1199 (before built-in ephemeris)", {**base, "dob": "1199-05-29"}),
+        ("kundli year 2400 (after built-in ephemeris)", {**base, "dob": "2400-05-29"}),
+        ("kundli year 1000", {**base, "dob": "1000-05-29"}),
+        # Birth inside the range but the 120-year Vimshottari span runs
+        # past 2399: ephemeris-range error must also map to 422.
+        ("kundli year 2350 (dasha span past 2399)", {**base, "dob": "2350-05-29"}),
     ]
     for name, payload in bad_cases:
         ok(f"{name} → 422", post_status("/api/kundli", payload) == 422)
@@ -105,6 +133,9 @@ def main():
         "boy": {"dob": "1996-05-29", "tob": "16:59", "tzOffsetMinutes": 330}}) == 422)
     ok("milan tzOffsetMinutes 9999 → 422", post_status("/api/milan", {
         "girl": {"dob": "1995-08-15", "tob": "10:30", "tzOffsetMinutes": 9999},
+        "boy": {"dob": "1996-05-29", "tob": "16:59", "tzOffsetMinutes": 330}}) == 422)
+    ok("milan year 2401 → 422", post_status("/api/milan", {
+        "girl": {"dob": "2401-08-15", "tob": "10:30", "tzOffsetMinutes": 330},
         "boy": {"dob": "1996-05-29", "tob": "16:59", "tzOffsetMinutes": 330}}) == 422)
     ok("kundli valid still → 200", post_status("/api/kundli", base) == 200)
 

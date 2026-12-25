@@ -2,7 +2,30 @@
 
 A stateless FastAPI service that computes the same chart as the site's
 in-browser engine, with the same verified conventions (PyJHora-mirrored,
-Lahiri default, mean node default). The website works fully without it —
+Lahiri default, mean node default).
+
+Engine (Stage 5a, Dec 2026): **Swiss Ephemeris 3.00.01** via
+`pyswisseph3` 0.1.1 (Astrodienst's official Python wrapper). The
+ephemeris for 1200–2400 is compiled into the library (JPL DE441 basis,
+Delta T Stephenson/Morrison/Hohenkerk 2016+2020), so no data files are
+needed. This corrects the previous setup: the old `pyswisseph`
+2.10.3.2 wheel shipped no `.se1` ephemeris files and the service never
+set an ephemeris path, so the deployed API silently computed with the
+Moshier approximation (its retflag carried the Moshier bit) while this
+README implied full Swiss Ephemeris. There is no Moshier fallback now:
+dates outside the built-in range raise an error instead of quietly
+degrading, and the API maps that to HTTP 422. Supported birth years
+are 1200–2399; for `/api/kundli` the full 120-year Vimshottari span
+must also lie inside 1200–2400, so very late births (roughly after
+2280, depending on dasha balance) likewise answer 422.
+
+The in-browser engine still runs Swiss Ephemeris 2.10.03 / DE431
+(until a later stage), so the cloud cross-check now compares two
+ephemeris generations. That is fine at the site's 0.01° tolerance:
+measured on the golden chart, SE3-vs-old-Moshier positions shift by at
+most 0.000083° (Moon), and ayanamsa/Lagna/node are unchanged.
+
+The website works fully without it —
 this backend exists for one job: the calculator's **optional cloud
 cross-check**. That check is strictly opt-in (Advanced settings in the
 calculator, default OFF): the site calls this API only for visitors who
@@ -41,8 +64,12 @@ anywhere. There is no database and no storage of any kind.
 
 Returns the contract fields (`panchang`, `D1`, `D9`, `dashas`,
 `ayanamsaValue`, `sandhiAlert`) plus a full `chart` object in the same
-shape the in-browser engine produces. `GET /health` returns
-`{"status": "ok"}` and no birth data.
+shape the in-browser engine produces (its `chart.settings.engine`
+names the exact Swiss Ephemeris version). `GET /health` returns
+`{"status": "ok", "engine": ..., "version": "3.00.01", "ephemeris":
+..., "probeRetflag": ...}` — the probe retflag of a real `FLG_SWIEPH`
+computation, so a silent ephemeris downgrade would be visible — and
+no birth data.
 
 ## Hosting note
 

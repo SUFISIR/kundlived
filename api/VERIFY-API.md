@@ -1,5 +1,38 @@
 # KundliVed API — Verification Record
 
+## Stage 5a: Swiss Ephemeris 3 (2026-12-24)
+
+Server: FastAPI (api/main.py) run locally with `pyswisseph3==0.1.1`
+(Swiss Ephemeris 3.00.01, built-in DE441 ephemeris 1200–2400, no data
+files). Script: `api/verify_api.py` (40 checks).
+
+### Gate result: PASS — 40/40
+
+| Check | Result |
+|---|---|
+| `GET /health` | `{"status":"ok","engine":"Swiss Ephemeris (pyswisseph3)","version":"3.00.01","ephemeris":"built-in ephemeris 1200–2400, JPL DE441 basis, no data files, no Moshier fallback","probeRetflag":258}` — SWIEPH bit set, old Moshier bit (4) clear |
+| Golden chart vs qa/golden-chart.json | all 10 D1 positions within 0.01° (unchanged gate); ayanamsa 23.806915; SAV exact, total 337; Jupiter–Venus 2025-10-14 → 2028-06-12 exact; Milan pairs 19.5 / 26.5 unchanged |
+| Old-vs-new position shift (golden moment, old = pyswisseph 2.10.03 silently on Moshier, retflag 67412; new = SE3, retflag 67410) | max 0.000083° (Moon); Venus 0.000071°, Saturn 0.000074°, Jupiter 0.000042°, Sun 0.000005°, Mercury 0.000004°, Mars ~0; ayanamsa, Lagna and mean node identical |
+| Out-of-range years | 1000 / 1199 / 2400 / 2401 and 2350 (dasha span past 2399) → HTTP 422, never 500 |
+| Hardening (malformed → 422, oversized → 413, burst → 429) | unchanged, all pass |
+
+Notes:
+
+- Correction of the record below: the Dec 6 verification ran on
+  `pyswisseph` 2.10.3.2, whose wheel ships no `.se1` files; with no
+  ephemeris path set, those computations (and the deployed API's)
+  silently used the Moshier approximation. The numbers still passed
+  because Moshier is accurate to ~0.0001° here, but the ephemeris
+  claim was wrong. SE3 has no such fallback: outside 1200–2400 it
+  errors, which the API maps to 422 (supported birth years 1200–2399;
+  a kundli's 120-year Vimshottari span must also fit).
+- The browser engine still runs Swiss Ephemeris 2.10.03 / DE431, so
+  the cloud cross-check compares two ephemeris generations at the
+  existing 0.01° tolerance — two orders of magnitude above the
+  measured shift.
+
+## Original record (2026-12-06, superseded engine)
+
 Date: 2026-12-06. Server: FastAPI (api/main.py) run locally with the
 project's pinned stack (pyswisseph 2.10.3.2, PyJHora 5.0.6 conventions).
 Script: `api/verify_api.py` (18 checks).

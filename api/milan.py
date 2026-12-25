@@ -3,9 +3,12 @@ KundliVed API — Gun Milan mirror for POST /api/milan.
 Port of engine-test/gun_milan.py (the same tables the on-device
 site/js/matching.js uses; cross-checked against PyJHora and jyotipy).
 This endpoint is only a cross-check mirror — the site computes Milan
-on-device first.
+on-device first. Moon longitudes come from Swiss Ephemeris 3
+(pyswisseph3, built-in DE441 ephemeris, 1200–2400; no Moshier
+fallback — out-of-range dates raise swisseph3.Error, mapped to 422
+by api/main.py).
 """
-import swisseph as swe
+import swisseph3 as swe
 
 SIGNS = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
 NAKSHATRAS = ["Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra", "Punarvasu", "Pushya", "Ashlesha", "Magha", "Purva Phalguni", "Uttara Phalguni", "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha", "Mula", "Purva Ashadha", "Uttara Ashadha", "Shravana", "Dhanishta", "Shatabhisha", "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"]

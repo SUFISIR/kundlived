@@ -2366,7 +2366,7 @@ async function cloudCrossCheck(input) {
   }
   if (crossCheckCtl) crossCheckCtl.abort();
   const ctl = (crossCheckCtl = new AbortController());
-  note.textContent = tx(" Drift alarm: checking the same ephemeris on the server…", " ड्रिफ्ट अलार्म: जाँच हो रही है…", " ड्रिफ्ट अलार्म: तपासणी सुरू आहे…", " டிரிஃப்ட் அலாரம்: சரிபார்க்கப்படுகிறது…");
+  note.textContent = tx(" Drift alarm: checking against Swiss Ephemeris 3 on the server…", " ड्रिफ्ट अलार्म: जाँच हो रही है…", " ड्रिफ्ट अलार्म: तपासणी सुरू आहे…", " டிரிஃப்ட் அலாரம்: சரிபார்க்கப்படுகிறது…");
   note.style.color = "";
   try {
     const ayMap = { lahiri: "Lahiri", kp: "KP", raman: "Raman", truechitra: "True Chitra" };

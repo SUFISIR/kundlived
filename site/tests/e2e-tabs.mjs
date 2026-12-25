@@ -1061,8 +1061,8 @@ try {
   await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "sample for profiles");
   log("fix 1: generating a chart remembers it as the active on-device profile",
     await ev(`(() => { const list = JSON.parse(localStorage.getItem('kv-profiles') || '[]'); return list.length === 1 && localStorage.getItem('kv-active-profile') === list[0].id && list[0].date === '1996-05-29'; })()`));
-  log("fix 6: audit note speaks plainly — a drift alarm between two implementations of the same ephemeris",
-    await ev(`(() => { const t = document.getElementById('auditNote').textContent; return t.includes('Drift alarm') && t.includes('same ephemeris'); })()`));
+  log("fix 6: audit note speaks plainly — a drift alarm between the browser ephemeris and Swiss Ephemeris 3 on the server",
+    await ev(`(() => { const t = document.getElementById('auditNote').textContent; return t.includes('Drift alarm') && t.includes('Swiss Ephemeris 3'); })()`));
   log("fix 8: main chart SVG has a full text summary (Lagna + Moon + houses in words)",
     await ev(`(() => { const s = document.querySelector('#chartHolder svg'); const l = s?.getAttribute('aria-label') || ''; return s?.getAttribute('role') === 'img' && l.includes('Lagna (Ascendant) in Libra') && l.includes('Moon in Virgo, house 12') && l.includes('Sun in Taurus, house 8'); })()`));
   log("fix 8: chart is describedby its text summary + the graha table caption; summary span present",

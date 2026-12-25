@@ -1,9 +1,15 @@
 """
 KundliVed API — stateless FastAPI backend (Live Backend Wiring package).
 
-POST /api/kundli computes a Vedic birth chart with pyswisseph, mirroring
-the exact conventions the in-browser engine (site/js/kundli.js) verified
-against PyJHora 5.0.8:
+POST /api/kundli computes a Vedic birth chart with Swiss Ephemeris 3
+(pyswisseph3, Astrodienst's official wrapper; the 1200–2400 ephemeris,
+JPL DE441 basis, is compiled into the library — no data files, and no
+silent Moshier fallback as under the old pyswisseph 2.10.3.2 wheel,
+which shipped no ephemeris files). It mirrors the exact conventions
+the in-browser engine (site/js/kundli.js) verified against PyJHora
+5.0.8; note the browser still runs Swiss Ephemeris 2.10.03 / DE431, so
+the cloud cross-check compares two ephemeris generations and is judged
+at the site's 0.01° tolerance (measured golden-chart shift: ≤0.0001°):
   - Lahiri ayanamsa by default; KP (SIDM_KRISHNAMURTI) and Raman
     (SIDM_RAMAN) selectable.
   - Position flags: SWIEPH | SIDEREAL | TRUEPOS | NOGDEFL | NONUT | SPEED
@@ -23,7 +29,7 @@ from datetime import date, datetime
 from typing import Literal
 from zoneinfo import ZoneInfo
 
-import swisseph as swe
+import swisseph3 as swe
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -90,7 +96,7 @@ GRAHAS = [("Sun", swe.SUN), ("Moon", swe.MOON), ("Mars", swe.MARS), ("Mercury", 
 NAK_SPAN = 360.0 / 27.0
 AYANAMSA_MODES = {"Lahiri": swe.SIDM_LAHIRI, "KP": swe.SIDM_KRISHNAMURTI, "Raman": swe.SIDM_RAMAN, "True Chitra": swe.SIDM_TRUE_CITRA}
 
-# pyswisseph keeps the sidereal mode in global C state; all computation is
+# Swiss Ephemeris keeps the sidereal mode in global C state; all computation is
 # serialized through this lock so concurrent requests using different
 # ayanamsas can never race.
 SWE_LOCK = threading.Lock()
@@ -104,11 +110,24 @@ def _acquire_swe_lock():
                             detail="Server busy — the ephemeris queue is full; please retry in a few seconds.")
 
 
+# Supported birth years. Swiss Ephemeris 3's built-in ephemeris covers
+# 1200–2400 (in practice up to 2399-12-31; the first days of 1200 also
+# fall outside it). Unlike the old Moshier fallback, which silently
+# answered for any year, SE3 raises swisseph3.Error outside its range —
+# so out-of-range years are rejected here with a clean 422, and any
+# residual ephemeris-range error during computation (e.g. a Vimshottari
+# span that runs past 2399) is likewise mapped to 422, never a 500.
+MIN_BIRTH_YEAR = 1200
+MAX_BIRTH_YEAR = 2399
+
+
 def _parse_dob_tob(dob: str, tob: str):
     """Strict YYYY-MM-DD / HH:MM parsing → (y, mo, d, hh, mm).
 
     Anything malformed or calendrically impossible (Feb 30, 25:99, a
     reordered date) is a client error: HTTP 422, never an unhandled 500.
+    Birth years outside the built-in ephemeris range (1200–2399) are
+    likewise a 422.
     """
     try:
         y, mo, d = (int(x) for x in dob.split("-"))
@@ -119,7 +138,22 @@ def _parse_dob_tob(dob: str, tob: str):
     except (ValueError, AttributeError) as e:
         raise HTTPException(status_code=422,
                             detail=f"Invalid dob/tob: expected dob as YYYY-MM-DD and tob as HH:MM (24-hour). ({e})")
+    if not (MIN_BIRTH_YEAR <= y <= MAX_BIRTH_YEAR):
+        raise HTTPException(
+            status_code=422,
+            detail=(f"Birth year {y} is outside the supported range "
+                    f"{MIN_BIRTH_YEAR}–{MAX_BIRTH_YEAR} (the Swiss Ephemeris 3 "
+                    f"built-in ephemeris covers 1200–2400)."))
     return y, mo, d, hh, mm
+
+
+def _ephemeris_range_422(e: Exception) -> HTTPException:
+    """Map a Swiss Ephemeris range error to a clean client error."""
+    return HTTPException(
+        status_code=422,
+        detail=("Date outside the Swiss Ephemeris 3 built-in ephemeris "
+                "range (1200–2400); for a kundli the full 120-year "
+                f"Vimshottari span must also lie inside it. ({e})"))
 
 
 def norm360(x):
@@ -287,7 +321,21 @@ class KundliRequest(BaseModel):
 
 @app.get("/health")
 def health():
-    return {"status": "ok"}
+    # Backward compatible ("status" unchanged) plus truthful engine
+    # reporting. probeRetflag is the retflag of a real FLG_SWIEPH Sun
+    # computation at J2000: under the old pyswisseph wheel it carried
+    # the Moshier bit (4) with the SWIEPH bit cleared — the silent
+    # fallback this upgrade removes. In SE3 FLG_MOSEPH is an alias of
+    # FLG_SWIEPH (both 2) and bit 4 is unused, so the check is:
+    # SWIEPH bit set, old-Moshier bit 4 clear.
+    probe = swe.calc_ut(2451545.0, swe.SUN, swe.FLG_SWIEPH | swe.FLG_SPEED)
+    return {
+        "status": "ok",
+        "engine": "Swiss Ephemeris (pyswisseph3)",
+        "version": swe.version,
+        "ephemeris": "built-in ephemeris 1200–2400, JPL DE441 basis, no data files, no Moshier fallback",
+        "probeRetflag": probe[1],
+    }
 
 
 @app.post("/api/kundli")
@@ -296,6 +344,8 @@ def kundli(req: KundliRequest):
     _acquire_swe_lock()
     try:
         return _kundli_impl(req)
+    except swe.Error as e:
+        raise _ephemeris_range_422(e)
     finally:
         SWE_LOCK.release()
 
@@ -332,6 +382,10 @@ def _kundli_impl(req: KundliRequest):
     grahas.append(("Rahu", rahu_abs, True))
     grahas.append(("Ketu", norm360(rahu_abs + 180.0), True))
 
+    # pyswisseph3 houses_ex follows C indexing: cusps has 13 entries,
+    # cusps[0] unused, house n at cusps[n] (old pyswisseph returned 12
+    # with house 1 at cusps[0]). Only ascmc[0] (Ascendant) is used
+    # here, whose index is unchanged, so no cusp shift applies.
     cusps, ascmc = swe.houses_ex(jd_ut, req.lat, req.lon, b"W")
     lagna_abs = norm360(ascmc[0] - ayanamsa_value)
     lagna_sign = int(lagna_abs // 30)
@@ -384,7 +438,7 @@ def _kundli_impl(req: KundliRequest):
         "lagna": {**lagna_obj, "name": "Lagna"},
         "grahas": graha_objs, "panchanga": panchanga, "vimshottari": dashas,
         "moonBoundary": moon["boundaryDist"] < 0.05,
-        "settings": {"ayanamsaName": req.ayanamsa, "nodeConvention": f"{req.node} node", "engine": "Swiss Ephemeris (pyswisseph) via PyJHora-mirrored conventions"},
+        "settings": {"ayanamsaName": req.ayanamsa, "nodeConvention": f"{req.node} node", "engine": f"Swiss Ephemeris {swe.version} (pyswisseph3, built-in DE441 ephemeris) via PyJHora-mirrored conventions"},
         "input": {"year": y, "month": mo, "day": d, "hour": hh, "minute": mm, "tzOffsetMinutes": tz_minutes, "lat": req.lat, "lon": req.lon, "nodeType": req.node.lower()},
     }
     return {
@@ -429,6 +483,8 @@ def milan(req: MilanRequest):
             _sidereal_moon(*girl, req.girl.tzOffsetMinutes),
             _sidereal_moon(*boy, req.boy.tzOffsetMinutes),
         )
+    except swe.Error as e:
+        raise _ephemeris_range_422(e)
     finally:
         SWE_LOCK.release()
     result["source"] = "api-mirror"
