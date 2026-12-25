@@ -39,15 +39,33 @@ def post(path, payload):
         return json.loads(r.read())
 
 
-def post_status(path, payload):
+def post_status(path, payload, extra_headers=None):
     """POST and return the HTTP status code, whatever it is."""
+    headers = {"Content-Type": "application/json", **(extra_headers or {})}
     req = urllib.request.Request(BASE + path, data=json.dumps(payload).encode(),
-                                 headers={"Content-Type": "application/json"}, method="POST")
+                                 headers=headers, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return r.status
     except urllib.error.HTTPError as e:
         return e.code
+
+
+def post_chunked_status(path, payload):
+    """Send JSON without Content-Length to exercise the streamed body cap."""
+    import http.client
+    from urllib.parse import urlsplit
+    target = urlsplit(BASE)
+    conn = http.client.HTTPConnection(target.hostname, target.port or 80, timeout=30)
+    raw = json.dumps(payload).encode()
+    chunks = (raw[i:i + 4096] for i in range(0, len(raw), 4096))
+    conn.request("POST", path, body=chunks,
+                 headers={"Content-Type": "application/json"}, encode_chunked=True)
+    response = conn.getresponse()
+    status = response.status
+    response.read()
+    conn.close()
+    return status
 
 
 def main():
@@ -141,16 +159,26 @@ def main():
 
     # Oversized body → 413 (16 KB cap in the request-guards middleware).
     big = {**base, "pad": "x" * 20000}
-    ok("kundli oversized body → 413", post_status("/api/kundli", big) == 413)
+    ok("kundli oversized body with Content-Length → 413", post_status("/api/kundli", big) == 413)
+    ok("kundli oversized chunked body without Content-Length → 413", post_chunked_status("/api/kundli", big) == 413)
 
     # Rate limit burst → 429 (default cap: 60 /api requests per minute
     # per IP; this suite has already used some of the window). Runs last.
     got_429 = False
-    for _ in range(100):
-        if post_status("/api/kundli", base) == 429:
+    # Invalid birth date exits before expensive ephemeris work, keeping
+    # this abuse-control test fast enough to stay inside the 60-second
+    # rate window while still passing through the same API middleware.
+    rate_probe = {**base, "dob": "not-a-date"}
+    for i in range(100):
+        # A caller-supplied X-Forwarded-For value must not create a new
+        # rate-limit identity. Render supplies True-Client-IP at its edge;
+        # local runs use the socket peer. Unique spoofed values must still
+        # hit the same per-client bucket.
+        spoof = {"X-Forwarded-For": f"198.51.100.{(i % 250) + 1}", "True-Client-IP": "203.0.113.77"}
+        if post_status("/api/kundli", rate_probe, spoof) == 429:
             got_429 = True
             break
-    ok("rate limit burst → 429", got_429)
+    ok("rate limit burst resists spoofed X-Forwarded-For → 429", got_429)
 
     print(f"\n== API verify: {passed} passed, {failed} failed ==")
     sys.exit(1 if failed else 0)

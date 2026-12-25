@@ -20,14 +20,8 @@
   <meta name="twitter:description" content="The same birth, different degrees on different sites: ayanamsa, mean vs true nodes, house systems, timezones, DST and rounding — each cause sized, plus a tool that sizes your difference.">
   <meta name="twitter:image" content="https://kundlived.pages.dev/icons/og-1200x630.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Why Does My Kundli Differ Between Sites? — Every Cause, With a Checker | KundliVed","description":"The same birth, different degrees on different sites: ayanamsa, mean vs true nodes, house systems, timezones, DST and rounding — each cause sized, plus a tool that sizes your difference.","url":"https://kundlived.pages.dev/why-kundli-differs/","isPartOf":{"@type":"WebSite","name":"KundliVed","url":"https://kundlived.pages.dev/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kundlived.pages.dev/"},{"@type":"ListItem","position":2,"name":"Why Kundli Differs","item":"https://kundlived.pages.dev/why-kundli-differs/"}]},{"@type":"Article","headline":"Why does my kundli differ between sites?","url":"https://kundlived.pages.dev/why-kundli-differs"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Two sites show different degrees for my birth. Which one is wrong?","acceptedAnswer":{"@type":"Answer","text":"Usually neither. Kundli degrees are computed under stated conventions — ayanamsa, node type, house system, timezone handling — and sites choose different ones, often without printing them. A difference is a “wrong” number only when two sites claim the same conventions and still disagree beyond rounding. That is exactly the case KundliVed's published benchmark tests against PyJHora."}},{"@type":"Question","name":"What is the single most common cause?","acceptedAnswer":{"@type":"Answer","text":"The ayanamsa. Lahiri, Raman, KP and True Chitra differ by up to about a degree and a half today; every sidereal longitude shifts by that amount, so a graha near a sign or nakshatra edge lands on the other side of it. Check the ayanamsa each site used before comparing anything else."}},{"@type":"Question","name":"Why is only my Rahu/Ketu different?","acceptedAnswer":{"@type":"Answer","text":"The node convention. Mean Rahu and true Rahu can differ by about 1.5°, and only the nodes move — every other graha stays identical. KundliVed defaults to the mean node (the PyJHora convention) and prints the choice on the chart."}},{"@type":"Question","name":"Can a few minutes of birth time really change the chart?","acceptedAnswer":{"@type":"Answer","text":"Yes for the Lagna, which moves about a degree every four minutes, and for anything near an edge. The Moon moves about half a degree an hour, so a rounded birth time can also flip a nakshatra pada. KundliVed's Sandhi and birth-time sensitivity tools exist for exactly this case."}}]}]}</script>
-  <!-- Google Analytics (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YQWE1V59GM"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-YQWE1V59GM');
-  </script>
+  <!-- Analytics loads only after explicit visitor opt-in. -->
+  <script defer src="/js/analytics-consent.js"></script>
   <style>
   :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --gold-soft:#FDF6E4; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --radius:10px; --radius-lg:16px; --shadow-card:0 1px 2px rgb(42 27 22 / 0.05), 0 12px 32px -20px rgb(42 27 22 / 0.28); color-scheme:light; }
   @media (prefers-color-scheme: dark) { :root { --bg:#0B0A14; --surface:#131122; --surface-2:#1B1830; --ink:#F4F3F8; --muted:#A8A4C4; --accent:#E0594F; --accent-hover:#EC766D; --on-accent:#1B1830; --gold:#F5B942; --gold-soft:#2A2118; --border:#2A2750; --focus:#F5B942; --kicker:#E3B04B; --shadow-card:0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -20px rgb(0 0 0 / 0.6); color-scheme:dark; } }
@@ -65,7 +59,7 @@
   input[type="checkbox"], input[type="radio"] { accent-color:var(--accent); }
   ul.tight { margin:.4rem 0; padding-left:1.2rem; }
   footer { border-top:1px solid var(--border); margin-top:2.4rem; padding-top:1rem; color:var(--muted); font-size:.9rem; }
-  footer a, .card a { color:var(--accent); }
+  a:visited, footer a, .card a, p a, li a { color:var(--accent); }
   @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
 </style>
 </head>
