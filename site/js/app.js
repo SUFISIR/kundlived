@@ -1,11 +1,11 @@
 /**
  * app.js — KundliVed page wiring (Phases 1–6 integrated).
- * Everything runs locally: the ephemeris is loaded as WASM and every
- * chart is computed on this device. No birth data is sent anywhere.
- * Fallback order (owner's Live Backend spec, docs/live-backend-task.md):
- * a remote API is NOT configured in this build, so the on-device engine
- * is the live source; if the engine itself fails to load, the reference
- * sample dataset is shown and clearly labelled as sample data.
+ * The Swiss Ephemeris WASM computes the chart on this device. An
+ * optional cloud cross-check is available in Advanced settings and is
+ * off by default; only an explicit opt-in sends birth date, time and
+ * coordinates to the verification API for comparison. Saved profiles
+ * remain in this browser's local storage. If the local engine fails to
+ * load, the reference sample dataset is shown and labelled as sample.
  */
 import { SIGNS, SIGN_SHORT, NAKSHATRAS, VIM_ORDER, VIM_YEARS, YOGA_NAMES, TITHI_NAMES, VARA_NAMES, norm360, nakshatraOf, navamsaSign, karanaOf, revjulCalc } from "./kundli.js";
 import { ephem, startEphem } from "./ephemeris-client.js";
