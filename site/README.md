@@ -8,7 +8,7 @@ KundliVed is a browser-first Vedic astrology application. Chart calculations run
 - Saved profiles are stored in that browser's local storage.
 - The optional cloud cross-check is off by default. If a visitor enables it, birth date, time and coordinates are sent to the verification API for a one-time comparison.
 - The verification API is designed to be stateless and does not persist chart request bodies.
-- Aggregate visit analytics are provided by Cloudflare Web Analytics and Google Analytics. Google Analytics uses cookies; neither analytics integration is intended to receive birth-chart inputs.
+- Aggregate visit analytics are provided by Cloudflare Web Analytics and Google Analytics. Google Analytics is disabled until a visitor explicitly opts in through the cookie-choice banner; it uses cookies only after consent, and the choice can be changed later through Cookie settings. Neither analytics integration is intended to receive birth-chart inputs.
 
 See [the privacy page](privacy/index.html) for the complete explanation.
 
