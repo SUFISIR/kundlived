@@ -155,6 +155,7 @@ ${GA_SNIPPET}
     ${wa}
     ${relatedHtml}
     <footer>
+      ${{hi:"<p>नोट: शीर्षक और लेबल हिन्दी में हैं; लंबा विवरण अभी अंग्रेज़ी में है।</p>",mr:"<p>टीप: शीर्षके आणि लेबल मराठीत आहेत; तपशीलवार मजकूर सध्या इंग्रजीत आहे.</p>",ta:"<p>குறிப்பு: தலைப்புகள் மற்றும் லேபிள்கள் தமிழில் உள்ளன; விரிவான உரை இப்போது ஆங்கிலத்தில் உள்ளது.</p>"}[lang]||""}
       <p>Computed by KundliVed's own engine — Swiss Ephemeris, Lahiri ayanamsa,
       sunrise taken at the centre of the Sun's disc with no refraction (the PyJHora
       convention), printed openly on every page. These public pages contain no
@@ -168,7 +169,7 @@ ${GA_SNIPPET}
       <p><a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> ·
       <a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a> · <a href="/lagna-calculator/">Lagna Calculator</a> · <a href="/moon-sign-calculator/">Moon Sign Calculator</a> · <a href="/nakshatra-calculator/">Nakshatra Calculator</a> · <a href="/navamsa-chart-calculator/">Navamsa Calculator</a> · <a href="/vimshottari-dasha-calculator/">Dasha Calculator</a> · <a href="/daily/">Daily Panchang Post</a> · <a href="/panchang-today/">Panchang Today by City</a> ·
       <a href="/calendar/">Festival Calendar</a></p>
-      <p>Place data: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) · Geocoding: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · AGPL-3.0 source: <a href="https://github.com/SUFISIR/kundlived">github.com/SUFISIR/kundlived</a></p>
+      <p>Place data: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) · Geocoding: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · AGPL-3.0 source: <a href="https://github.com/SUFISIR/kundlived">Source code (AGPL-3.0)</a></p>
       <p><a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> ·
       <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> ·
       <a href="/follow/">Follow KundliVed</a></p>

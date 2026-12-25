@@ -103,4 +103,17 @@ check("tz rounding noted",/minute-rounded/.test(app));
  check("api lockfile",fs.existsSync(new URL("../../api/requirements.lock",import.meta.url)));
  check("cors localhost dev only",fs.readFileSync(new URL("../../api/main.py",import.meta.url),"utf8").includes("KV_API_DEV"));
 }
+
+// Stage5 i18n/CI
+{
+ const app5=fs.readFileSync(new URL("../js/app.js",import.meta.url),"utf8");
+ check("fmtDate localized",app5.includes("MONTHS_BY_LANG[lang]||MONTHS"));
+ check("placeholder/aria i18n",app5.includes("Suggested cities")&&app5.includes("अपना जन्म स्थान"));
+ const suites=fs.readFileSync(new URL("./suites.txt",import.meta.url),"utf8").trim().split("\n");
+ check("suites single source 45",suites.length===45&&suites.includes("verify-cycle1")&&suites.includes("verify-consent"));
+ for(const w of ["verify","generate-pages"]){const y=fs.readFileSync(new URL(`../../.github/workflows/${w}.yml`,import.meta.url),"utf8");check(w+" uses suites.txt",y.includes("cat tests/suites.txt"));}
+ check("dead workflow removed",!fs.existsSync(new URL("../../.github/workflows/regenerate-audit-pages.yml",import.meta.url)));
+ const lh=fs.readFileSync(new URL("../../.github/workflows/lighthouse.yml",import.meta.url),"utf8");
+ check("lighthouse pinned+gated",lh.includes("lighthouse@12.2.1")&&lh.includes("performance budget"));
+}
 console.log(fail?`\n${fail} FAILURES`:"\nALL PASS"); process.exit(fail?1:0);

@@ -210,7 +210,7 @@ check("crawl: zero broken internal links in the deployed tree", broken.length ==
       const h = fs.readFileSync(path.join(SITE_DIR, f), "utf8");
       const t = titleOf(h);
       check(`route /${r} has exactly one <h1> and a related section`,
-        h1Count(h) === 1 && h.includes("Related Tools"));
+        h1Count(h) === 1 && (h.includes("Related Tools") || h.includes("संबंधित उपकरण")));
       if (titles.has(t)) check(`route /${r} title unique`, false, `duplicates ${titles.get(t)}`);
       titles.set(t, r);
     }
@@ -227,6 +227,13 @@ check("crawl: zero broken internal links in the deployed tree", broken.length ==
   check("app: GSC verification tag intact", app.includes('name="google-site-verification"'));
   check("app: no WASM preload (lazy ephemeris)", !app.includes('rel="preload" href="lib/swe3-3.2.0') && !app.includes('rel="preload" href="/lib/swe3-3.2.0'));
   check("app: hreflang alternates present", app.includes('hreflang="hi"') && app.includes('hreflang="x-default"'));
+  // Finding 47: mr/ta hreflang cluster gate
+  for (const r of ["mr","ta","hi"]) {
+    const h = fs.readFileSync(path.join(SITE_DIR, r, "index.html"), "utf8");
+    for (const l of ["en","hi","mr","ta","x-default"])
+      check(`hreflang cluster /${r}/ has ${l}`, h.includes(`hreflang="${l}"`));
+  }
+  check("app hreflang mr/ta", app.includes('hreflang="mr"') && app.includes('hreflang="ta"'));
 }
 
 /* ---- 5. visible-text guard: no raw repo address, no placeholder -- */

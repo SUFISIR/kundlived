@@ -15,13 +15,16 @@ on:
   # (GITHUB_TOKEN-created PRs do not trigger pull_request workflows).
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
 
@@ -50,15 +53,7 @@ jobs:
         working-directory: site
         run: |
           set -e
-          for t in verify verify-phase2 verify-phase3-6 \
-                   verify-stageA verify-stageB verify-stageC verify-stageD \
-                   verify-stageE verify-stageF verify-stageG verify-stageH \
-                   verify-stageI verify-stageJ \
-                   verify-benchmark verify-btr verify-tz verify-review2 \
-                   verify-plain verify-sangam verify-profiles i18n-coverage \
-                   verify-phaseA verify-kp249 verify-yogas \
-                   verify-worker verify-themes verify-batch2 verify-batch3 verify-phaseB verify-phaseB2 verify-phaseC verify-phaseD verify-phaseE verify-seo verify-combined verify-shellfix verify-phaseF \
-                   verify-nadi verify-vastu-axis verify-summary16 verify-phase2a verify-phase2b verify-consent verify-deep-panels; do
+          for t in $(cat tests/suites.txt); do
             echo "=== $t ==="
             node "tests/$t.mjs"
           done
@@ -69,7 +64,7 @@ jobs:
       # disagreement fails this step on purpose (see the docstring in
       # site/tests/oracle_ladder.py — tolerances are never loosened).
       - name: Cache the DE440s ephemeris kernel
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: ~/skyfield-data
           key: skyfield-de440s-v1
@@ -77,14 +72,14 @@ jobs:
       - name: Oracle ladder (Skyfield + JPL DE440)
         working-directory: site
         run: |
-          python3 -m pip install --quiet skyfield
+          python3 -m pip install --quiet skyfield==1.49
           node tests/dump_tropical.mjs
           python3 tests/oracle_ladder.py
 
       - name: Install chrome-headless-shell for the e2e harness
         run: |
           set -e
-          VER=$(curl -fsSL https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.parse(d).channels.Stable.version))")
+          VER=131.0.6778.204  # pinned Chrome for Testing (finding 50)
           echo "chrome-for-testing stable: $VER"
           DEST="$HOME/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64"
           mkdir -p "$DEST"
@@ -120,14 +115,14 @@ jobs:
       # Exercise the same trusted edge-IP path used by the Render deployment.
       RENDER: "true"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@7f4fc3e22c37d6ff65e88745f38bd3157c663f7c # v5
         with:
           python-version: "3.12"
 
       - name: Install API dependencies
-        run: pip install -r api/requirements.txt
+        run: pip install -r api/requirements.lock
 
       - name: Boot the API and run api/verify_api.py
         run: |

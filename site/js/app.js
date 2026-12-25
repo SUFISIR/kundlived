@@ -158,7 +158,7 @@ function fmtDMS(deg) {
 function fmtDate(iso) {
   if (!iso) return "—";
   const [y, m, d] = iso.split("-").map(Number);
-  return `${d} ${MONTHS[m - 1]} ${y}`;
+  return `${d} ${(MONTHS_BY_LANG[lang]||MONTHS)[m - 1]} ${y}`;
 }
 function fmtTz(mins) {
   const sign = mins < 0 ? "−" : "+";
@@ -1775,7 +1775,7 @@ function fmtJdLocal(jd, withTime = true) {
   // Batch 1: pure-JS revjulCalc (parity-proven vs swe.revjul in
   // tests/verify-worker.mjs) — no engine handle needed on this thread.
   const r = revjulCalc(jd + lastInput.tzOffsetMinutes / 1440);
-  const base = `${Math.floor(r.day)} ${MONTHS[r.month - 1]} ${r.year}`;
+  const base = `${Math.floor(r.day)} ${(MONTHS_BY_LANG[lang]||MONTHS)[r.month - 1]} ${r.year}`;
   if (!withTime) return base;
   const hh = Math.floor(r.hour), mm = Math.floor((r.hour - hh) * 60 + 1e-9);
   return `${base}, ${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
@@ -3619,6 +3619,18 @@ function applyLang() {
   $("langToggle").textContent = lang === "en" ? "हिंदी" : "English";
   document.documentElement.lang = (LANGS[lang] || LANGS.en).html;
   document.querySelectorAll(".lang-choice").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"));
+  // Finding 51: placeholders + aria-labels follow the language too.
+  const PH={nameInput:tx("e.g., Aarav Sharma","उदा., आरव शर्मा","उदा., आरव शर्मा","எ.கா., ஆரவ் சர்மா"),
+    placeInput:tx("Search your birth place (e.g., Hisar, Jaipur, Mumbai, Calgary)...","अपना जन्म स्थान खोजें (उदा., हिसार, जयपुर, मुंबई)...","तुमचे जन्मस्थान शोधा (उदा., हिसार, जयपूर, मुंबई)...","உங்கள் பிறந்த இடத்தைத் தேடுங்கள் (எ.கா., ஹிசார், ஜெய்ப்பூர்)..."),
+    accSearch:tx("Search topics…","विषय खोजें…","विषय शोधा…","தலைப்புகளைத் தேடவும்…"),
+    nameSearch:tx("Search a name…","नाम खोजें…","नाव शोधा…","பெயரைத் தேடவும்…")};
+  for(const [id,v] of Object.entries(PH)){const el=$(id); if(el)el.placeholder=v;}
+  const AR={drawerBtn:tx("Open menu","मेनू खोलें","मेनू उघडा","மெனுவைத் திறக்கவும்"),
+    drawerCloseBtn:tx("Close menu","मेनू बंद करें","मेनू बंद करा","மெனுவை மூடவும்"),
+    langToggle:tx("Switch language","भाषा बदलें","भाषा बदला","மொழியை மாற்றவும்"),
+    nameSearch:tx("Search names","नाम खोजें","नावे शोधा","பெயர்களைத் தேடவும்")};
+  for(const [id,v] of Object.entries(AR)){const el=$(id); if(el)el.setAttribute("aria-label",v);}
+  document.querySelectorAll(".ac-list").forEach(el=>el.setAttribute("aria-label",tx("Suggested cities","सुझाए गए शहर","सुचवलेली शहरे","பரிந்துரைக்கப்பட்ட நகரங்கள்")));
   const note = $("langNote");
   if (note) {
     if (lang !== "en" && dict && dict.langNote) { note.textContent = dict.langNote; note.hidden = false; }

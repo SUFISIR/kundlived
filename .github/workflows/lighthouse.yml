@@ -8,20 +8,25 @@ name: lighthouse
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"  # weekly, gated below
+
+permissions:
+  contents: read
 
 jobs:
   lighthouse:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
 
       - name: Install Lighthouse + Chrome for Testing
         run: |
           set -e
-          npm install -g lighthouse
-          VER=$(curl -fsSL https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions.json | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.parse(d).channels.Stable.version))")
+          npm install -g lighthouse@12.2.1
+          VER=131.0.6778.204  # pinned
           echo "chrome-for-testing stable: $VER"
           curl -fsSL "https://storage.googleapis.com/chrome-for-testing-public/$VER/linux64/chrome-linux64.zip" -o /tmp/chrome.zip
           unzip -q /tmp/chrome.zip -d /tmp/chrome
@@ -38,8 +43,13 @@ jobs:
             --output=json --output=html \
             --output-path=./lighthouse-home
 
+      - name: Gate on performance budget
+        run: |
+          SCORE=$(node -e "console.log(require('./lighthouse-home.report.json').categories.performance.score)")
+          echo "Lighthouse performance score: $SCORE"
+          node -e "process.exit($SCORE >= 0.5 ? 0 : 1)"
       - name: Upload reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: lighthouse-homepage
           path: |

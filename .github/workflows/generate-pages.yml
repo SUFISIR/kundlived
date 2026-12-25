@@ -37,7 +37,7 @@ name: generate-pages
 #      SHA, waited on again, and the merge retried (one retry).
 #
 # The in-workflow battery is still the first gate: the same full
-# Node battery as verify.yml's Node step (43 suites, including
+# Node battery as verify.yml's Node step (suites.txt, including
 # verify-phaseC, verify-combined and verify-phaseF) against the
 # freshly generated output, plus verify.yml's Cloudflare Pages
 # 25 MB file-size guard, all before any PR exists. verify-api is
@@ -83,16 +83,16 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
 
       # Pillow renders the daily Panchang share image (the generator
       # falls back to a themed SVG when Pillow is unavailable).
       - name: Install Pillow for the daily image
-        run: pip install pillow
+        run: pip install pillow==11.0.0
 
       - name: Generate static pages + API
         run: node tools/gen-pages/generate.mjs
@@ -128,14 +128,7 @@ jobs:
         working-directory: site
         run: |
           set -e
-          for t in verify verify-phase2 verify-phase3-6 \
-                   verify-stageA verify-stageB verify-stageC verify-stageD \
-                   verify-stageE verify-stageF verify-stageG verify-stageH \
-                   verify-stageI verify-stageJ \
-                   verify-benchmark verify-btr verify-tz verify-review2 \
-                   verify-plain verify-sangam verify-profiles i18n-coverage \
-                   verify-phaseA verify-kp249 verify-yogas \
-                   verify-worker verify-themes verify-batch2 verify-batch3 verify-phaseB verify-phaseB2 verify-phaseC verify-phaseD verify-phaseE verify-seo verify-combined verify-shellfix verify-phaseF verify-nadi verify-vastu-axis verify-summary16 verify-phase2a verify-phase2b verify-deep-panels; do
+          for t in $(cat tests/suites.txt); do
             echo "=== $t ==="
             node "tests/$t.mjs"
           done
@@ -179,7 +172,7 @@ jobs:
 
           PR_BODY="Automated daily regeneration of site/ (IST date ${IST_DATE}).
 
-          The full Node verification battery (43 suites) and the Cloudflare Pages 25 MB guard already passed in-workflow before this PR was created: ${RUN_URL}
+          The full Node verification battery (suites.txt) and the Cloudflare Pages 25 MB guard already passed in-workflow before this PR was created: ${RUN_URL}
 
           Merging is gated by the required verify + verify-api checks, dispatched on this branch by the generate-pages workflow (PRs created with GITHUB_TOKEN do not auto-trigger workflows)."
           PR_URL=$(gh pr create --base main --head "$BRANCH" \
