@@ -2275,3 +2275,34 @@ file budget 11,198 (10,256 JSON, rolling API window bounded); no
 llms.txt. Battery 37/37 suites 0 failed, benchmark 103/103, e2e
 295/295, golden + benchmark hashes byte-identical. Sitemap union
 423 → 477 URLs.
+
+## Complete Analysis round — reel methods + top-10 solid works (2026-12-24, owner approved)
+
+Phase 1 (methods the site lacked/partial, own branding, no accuracy %):
+Nadi full section (`js/nadi.js`: BNN deep plain-words reading labelled
+R.G. Rao 20th-century, Chandra Kala nadi amsa both schemes with
+boundary flags, honest palm-leaf guide — no simulated leaf/names);
+Vastu optional room-direction checker (`js/vastu.js`, per-rule
+classical-theme vs modern-convention labels, no score/demolition);
+Rahu-Ketu 12 axis + Nakshatra deep (`js/axis-nakshatra.js`, tradition/
+modern labelled, Kaal Sarp not computed, "12H->12C" no source found);
+16-chart Shodashavarga summary + combined Sampoorna Vishleshan
+(`js/summary16.js`); modern logical/practical remedies
+(`js/remedies-modern.js`, gem rare+caution, BPHS 84 note).
+
+Phase 2 (top-10 solid works): functional nature panel (Laghu
+Parashari), nadi-amsa both schemes (above), conditional dasha pack
+(BPHS 46, 8 systems condition-gated), double-transit windows
+(K.N. Rao modern, approximate mean-motion ingress in UI), gochar
+vedha + kakshya bindu (Phaladeepika 26 / Jataka Parijata X), yoga
+expansion 27 auditable rules, profession panel (Brihat Jataka X /
+Phaladeepika V), BNN completion (exchange/retrograde/degree order in
+nadi.js), Dashakoota 10 porutham in Matching (Kalaprakasika XIII, no
+invented total), Muhurta activity layer (Muhurta Chintamani).
+Rendered by `js/deep-panels.js` into #completeSection (yogas tab);
+Dashakoota in matching panel. New suites verify-nadi (47),
+verify-vastu-axis (42), verify-summary16 (43), verify-phase2a (232),
+verify-phase2b (65) added to CI battery.
+Honest skips: palm-leaf generation, amsa name-meanings (lists diverge),
+Sarvatobhadra grid (unverified), entrance-pada scoring, Moola dasha,
+all longevity/death systems, accuracy percentages.

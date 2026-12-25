@@ -41,6 +41,8 @@ import { BABY_NAMES, NAMES_SOURCE_NOTE } from "./names-data.js";
 import { computeLensFacts, buildLalKitabReading, buildNumerologyReading, buildSangam } from "./threelenses.js";
 import dashaNotes from "./dasha-notes-data.js";
 import remediesData from "./remedies-data.js";
+import { renderDeepPanels, vastuFormHtml, bindVastu, dashakootaHtml } from "./deep-panels.js";
+import { dashakoota } from "./phase2b.js";
 
 // --- Live Backend (owner: fill in the Render service URL once it exists;
 // see render.yaml + DEPLOY.md). While this is empty, the site runs purely
@@ -2391,6 +2393,21 @@ function renderAll(chart) {
   renderKP(lastKp);
   buildCompareForm(chart);
   renderPhaseA(chart);
+  try {
+    const host = $("deepPanelsBlock");
+    if (host) {
+      let weakest = 0;
+      if (lastAdv?.shadbala?.ratios) for (let p = 1; p < 7; p++) if (lastAdv.shadbala.ratios[p] < lastAdv.shadbala.ratios[weakest]) weakest = p;
+      const transitRows = lastGochar ? lastGochar.rows.map((r) => { const abs = ((r.abs + (lastGochar.delta || 0)) % 360 + 360) % 360; return { name: r.name, abs, sign: Math.floor(abs / 30), degree: abs % 30 }; }) : [];
+      host.innerHTML = renderDeepPanels(chart, lastAdv, {
+        birthYear: lastInput?.year, weakestGraha: PLANET_NAMES[weakest],
+        dashaLord: chart.vimshottari?.mahadashas?.find((m) => m.isCurrent)?.lord,
+        transitRows,
+      });
+      const vHost = $("vastuBlock");
+      if (vHost && !vHost.dataset.bound) { vHost.innerHTML = vastuFormHtml(); bindVastu(vHost); vHost.dataset.bound = "1"; }
+    }
+  } catch (e) { console.warn("deep panels", e); }
   if (pendingResultScroll) $("result").scrollIntoView({ behavior: kvScrollBehavior(), block: "start" });
   pendingResultScroll = true;
 }
@@ -2832,6 +2849,7 @@ $("matchBtn").addEventListener("click", async () => {
         : `<p><strong>${label} Dosha:</strong> present by the raw koota (0 points), and none of the classical cancellations checked here applies.</p>`;
     $("matchFlags").innerHTML = flagLine("Nadi", gm.flags.nadi) + flagLine("Bhakoota", gm.flags.bhakoot);
     $("matchFlags").innerHTML += explainLink("/guides/what-is-gun-milan", "What is Gun Milan (Ashtakoota)? The 36 points explained", "गुण मिलान (अष्टकूट) क्या है? 36 अंक समझें", "गुण मिलन (अष्टकूट) म्हणजे काय? 36 गुण समजून घ्या", "குண மிலன் (அஷ்டகூடம்) என்றால் என்ன? 36 புள்ளிகள் விளக்கம்");
+    try { const dkHost = $("dashakootaBlock"); if (dkHost) dkHost.innerHTML = dashakootaHtml(dashakoota(gMoon.abs, bMoon.abs)); } catch (e) { console.warn("dashakoota", e); }
     const notes = deepCompare(gChart, bChart, "Partner A", "Partner B");
     const gm2 = doshaChecks(gChart).manglik, bm2 = doshaChecks(bChart).manglik;
     const mStatus = (m) => !m.present ? "not present" : m.effective ? "present, no cancellation found" : "present but cancelled (" + m.cancellations[0] + ")";
@@ -3750,7 +3768,7 @@ window.addEventListener("hashchange", () => {
 const RTAB_GROUPS = {
   overview: () => [document.querySelector("#result .panchang-strip"), $("plainSection"), document.querySelector("#result .workspace-grid"), $("planetCardsSection")],
   dasha: () => [$("jumpSection"), $("dashaPackSection"), $("varshaphalSection"), $("phaseASection")],
-  yogas: () => [$("advancedSection"), $("doshaSection"), $("sadesatiSection"), $("remediesSection"), $("babySection"), $("midpointsSection"), $("lifeWeatherSection"), $("deepSection"), $("jaiminiSection")],
+  yogas: () => [$("advancedSection"), $("doshaSection"), $("sadesatiSection"), $("remediesSection"), $("babySection"), $("midpointsSection"), $("lifeWeatherSection"), $("deepSection"), $("jaiminiSection"), $("completeSection")],
   audit: () => [$("sensitivitySection"), $("compareSection")],
   kp: () => [$("sensitivitySection"), $("kpSection"), $("compareSection")],
   more: () => [$("bnnSection"), $("lalkitabSection")],
