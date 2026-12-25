@@ -1013,8 +1013,8 @@ function renderAdvanced(chart, adv) {
   }
   renderPrastara();
   let pin = `<thead><tr><th>Graha</th><th>Rasi Pinda</th><th>Graha Pinda</th><th>Sodhya Pinda</th></tr></thead><tbody>`;
-  for (let p = 0; p < 7; p++) {
-    pin += `<tr><td>${planetName(PLANET_NAMES[p])}</td><td class="num">${det.raasiPindas[p]}</td><td class="num">${det.grahaPindas[p]}</td><td class="num"><strong>${det.sodhyaPindas[p]}</strong></td></tr>`;
+  for (let p = 0; p < 8; p++) {
+    pin += `<tr><td>${planetName(bavNames[p])}</td><td class="num">${det.raasiPindas[p]}</td><td class="num">${det.grahaPindas[p]}</td><td class="num"><strong>${det.sodhyaPindas[p]}</strong></td></tr>`;
   }
   $("pindaTable").innerHTML = pin + "</tbody>" +
     `<p class="note-text">Shodhita (post-Shodhana) BAV is the working behind these pindas; Rasimana set used: alternate [7,10,8,4,10,5,7,8,9,5,11,12] (PyJHora default). Full method under “Show Math &amp; Source” below the Prastara table.</p>`;
@@ -2582,7 +2582,7 @@ function summaryText() {
     `KundliVed — Birth Chart${m.name ? " for " + m.name : ""}`,
     `Born: ${m.dateStr} ${m.timeStr} · ${m.placeStr} (${m.lat.toFixed(4)}, ${m.lon.toFixed(4)} · ${fmtTz(m.tz)})`,
     `Ayanamsa: ${c.settings.ayanamsaName} ${fmtDMS(c.ayanamsa)} · Nodes: ${c.settings.nodeConvention} · Houses: Whole Sign`,
-    `Engine: Swiss Ephemeris (swisseph-wasm 1.1.0), verified against PyJHora 5.0.6`,
+    `Engine: Swiss Ephemeris (swisseph-wasm 1.1.0), verified against PyJHora 5.0.8`,
     `— Chart Receipt —`,
     ...(() => { const r = receiptLines(c, m); return [
       `Engine: ${r.engine}`,
@@ -3415,7 +3415,7 @@ $("transparencyDetail").innerHTML = `
   <p>Most kundli sites never tell you which ayanamsa, which node convention, or which engine produced your chart — yet those three choices change the answers. KundliVed prints all of them on the chart itself: the ayanamsa and its exact value, Mean or True node, the house system, and the engine name and version. If another site gives you different degrees, the built-in comparison tool above shows the difference and the likely reason.</p>
 `;
 $("accuracyDetail").innerHTML = `
-  <p>Before this site was published, its output was compared line by line with a reference chart computed by PyJHora 5.0.6 (the "golden chart": 29 May 1996, 16:59 IST, Hisar). All planet positions agreed within 0.01°, and dasha dates matched exactly. The test pack is published with the source code, and the check is re-run on every release. Advanced features (Shadbala, Ashtakavarga, vargas, yogas) are separate mirrors of the same reference and carry their own published test results.</p>
+  <p>Before this site was published, its output was compared line by line with a reference chart computed by PyJHora 5.0.8 (the "golden chart": 29 May 1996, 16:59 IST, Hisar). All planet positions agreed within 0.01°, and dasha dates matched exactly. The test pack is published with the source code, and the check is re-run on every release. Advanced features (Shadbala, Ashtakavarga, vargas, yogas) are separate mirrors of the same reference and carry their own published test results.</p>
 `;
 $("sandhiDetail").innerHTML = `
   <p>Signs are 30° blocks. A planet within 1° of a block edge is in <em>Sandhi</em>; the Moon near an edge is the sensitive case, because the Moon sign decides the dasha you are born into. KundliVed flags these cases and shows a sensitivity explorer: how the Lagna and Moon sign move across ±30 minutes around the entered time. A famous example is built into our own test chart: at 16:59 the Moon is at Virgo 29°59′; about a minute later it is in Libra.</p>
@@ -3447,7 +3447,7 @@ fetch("data/benchmark-results.json").then((r) => r.json()).then((b) => {
   const max = diffs[diffs.length - 1];
   const pvr = b.cases.filter((c) => (c.source || "").startsWith("PyJHora")).length;
   $("benchmarkIntro").innerHTML =
-    `The engine is locked against a benchmark of <strong>${n} golden charts</strong> — KundliVed's own edge-case sets (midnight births, births at the exact sunrise and sunset moments, eclipse dates, polar-latitude births, pre-1970 and DST-transition births, a 45-minute timezone, LMT-era offsets, the Gregorian cutover day, dates from the year 1000 to 2300) plus <strong>${pvr} chart inputs from PyJHora's own published test corpus</strong> (P.V.R. Narasimha Rao's book examples — "JHora-agreement" fixtures). Every case is compared with PyJHora 5.0.6 at a tolerance of 0.02° on the Lagna and all nine grahas, with the Moon's nakshatra and the tithi required to match exactly. <strong>Result: ${passed}/${n} pass — largest difference ${max}°, median ${med}°.</strong> ` +
+    `The engine is locked against a benchmark of <strong>${n} golden charts</strong> — KundliVed's own edge-case sets (midnight births, births at the exact sunrise and sunset moments, eclipse dates, polar-latitude births, pre-1970 and DST-transition births, a 45-minute timezone, LMT-era offsets, the Gregorian cutover day, dates from the year 1000 to 2300) plus <strong>${pvr} chart inputs from PyJHora's own published test corpus</strong> (P.V.R. Narasimha Rao's book examples — "JHora-agreement" fixtures). Every case is compared with PyJHora 5.0.8 at a tolerance of 0.02° on the Lagna and all nine grahas, with the Moon's nakshatra and the tithi required to match exactly. <strong>Result: ${passed}/${n} pass — largest difference ${max}°, median ${med}°.</strong> ` +
     `The benchmark caught one real defect before launch — birth <em>seconds</em> were silently dropped from the Julian Day conversion (up to ~0.25° of Lagna) — fixed and re-verified (see the <a href="guides/corrections.html">corrections log</a>). An independent second check runs in CI against Skyfield reading the JPL DE440 ephemeris directly; the method and its error statistics are on the <a href="guides/accuracy.html">accuracy page</a>. Three honest notes: (1) PyJHora shares the Swiss Ephemeris core, so this benchmark proves agreement and catches porting bugs — the Skyfield/DE440 ladder is the independent-evidence rung; (2) Drik Panchang is a secondary reference whose Lagna is known to differ by about +0.17° from the Swiss/PyJHora value — a convention difference, not an error on either side; (3) on five extreme-latitude cases PyJHora's own ascendant routine errors (its Swiss houses call fails); the grahas still matched, and this site computes those Lagnas normally.`;
   $("benchmarkBlock").innerHTML = `<div class="table-scroll"><table class="kv-table"><thead><tr><th>Case</th><th>Category</th><th>Max diff (°)</th><th>Result</th><th>Source</th></tr></thead><tbody>`
     + b.cases.map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.category)}</td><td class="num">${c.maxDiffDeg}</td><td>${esc(c.result)}${c.note ? ` — ${esc(c.note)}` : ""}</td><td>${esc((c.source || "").split("—")[0].trim())}</td></tr>`).join("") + "</tbody></table></div>";

@@ -420,9 +420,9 @@ try {
     (await ev(`document.getElementById('tbBirthNak').options.length`)) === 27 &&
     (await ev(`document.getElementById('tbBirthSign').options.length`)) === 12);
   await click('[data-rtab="yogas"]');
-  log("Prastara table renders 9 rows (8 contributors + BAV total)",
+  log("Prastara table renders 9 rows (8 contributors + BAV total); pinda table 8 rows (Sun..Saturn + Lagna)",
     (await ev(`document.querySelectorAll('#prastaraTable tbody tr').length`)) === 9 &&
-    (await ev(`document.querySelectorAll('#pindaTable tbody tr').length`)) === 7);
+    (await ev(`document.querySelectorAll('#pindaTable tbody tr').length`)) === 8);
   log("Stage B: varga explorer renders chart + 10-row table; chalit table renders",
     (await ev(`document.querySelectorAll('#vargaPicker option').length`)) === 20 &&
     (await ev(`document.querySelector('#vargaChartHolder svg') !== null`)) === true &&

@@ -28,7 +28,7 @@ Golden chart + 3 sanity charts against PyJHora — see `VERIFY.md`.
 
 - `index.html`, `css/style.css` — the page
 - `js/kundli.js` — calculation layer (Lahiri, mean node, whole-sign
-  houses, D9, Panchanga, Vimshottari mirrored from PyJHora 5.0.6)
+  houses, D9, Panchanga, Vimshottari mirrored from PyJHora 5.0.8)
 - `js/charts.js` — North & South Indian SVG charts
 - `js/places.js` — starter places list (India first; grows over time)
 - `js/app.js` — UI wiring

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate tests/reference-stageA.json — Stage A gate oracle (PyJHora 5.0.6).
+"""Generate tests/reference-stageA.json — Stage A gate oracle (PyJHora 5.0.8).
 
 Covers: Prastara Ashtakavarga + Sodhya Pinda (golden + 3 sanity charts,
 mean-node positions, same construction as gen_reference_phase2.py), and

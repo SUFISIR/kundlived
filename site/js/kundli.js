@@ -9,7 +9,7 @@
  *   - Ayanamsa: Lahiri
  *   - Rahu/Ketu: MEAN node
  *   - Houses: whole-sign from Lagna
- *   - Vimshottari dates mirror PyJHora 5.0.6 exactly: PyJHora's default
+ *   - Vimshottari dates mirror PyJHora 5.0.8 exactly: PyJHora's default
  *     "true tropical year" method, where every dasha boundary is the
  *     moment the tropical Sun completes the corresponding arc
  *     (swe_solcross_ut). Verified against PyJHora in tests/verify.mjs.
@@ -159,7 +159,7 @@ export async function createKundliEngine() {
   const swe = new SwissEph();
   await swe.initSwissEph();
   swe.set_sid_mode(swe.SE_SIDM_LAHIRI, 0, 0);
-  // Position flags mirror PyJHora 5.0.6's PLANET_FLAGS exactly
+  // Position flags mirror PyJHora 5.0.8's PLANET_FLAGS exactly
   // (utils.set_flags_for_planet_positions defaults): Swiss ephemeris,
   // sidereal, TRUE (geometric) positions — no light-time/aberration
   // shift — no gravitational deflection, no nutation, with speed.

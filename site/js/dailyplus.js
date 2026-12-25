@@ -3,7 +3,7 @@
 // Panchaka (period + Rahitha windows), Bhadra (Vishti karana), monthly
 // sunrise/sunset/moonrise/moonset table and the Sankranti calendar.
 //
-// Every function mirrors PyJHora 5.0.6's panchanga/drik.py code paths
+// Every function mirrors PyJHora 5.0.8's panchanga/drik.py code paths
 // (tables copied from jhora/const.py) and is cross-checked in
 // tests/verify-stageA.mjs against tests/reference-stageA.json.
 // Sunrise convention (default, same as the rest of the site): Swiss

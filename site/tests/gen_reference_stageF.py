@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage F oracle: Varshaphal pack from PyJHora 5.0.6 —
+"""Stage F oracle: Varshaphal pack from PyJHora 5.0.8 —
 tajaka.annual_chart (exact solar return), tajaka.lord_of_the_year (Varshesha),
 strength.pancha_vargeeya_bala at PyJHora's approximate annual JD,
 mudda.get_dhasa_antardhasa (exact bounds), vratha.tithi_pravesha."""

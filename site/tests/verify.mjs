@@ -6,7 +6,7 @@
  * 1) Golden chart (29 May 1996, 16:59 IST, Hisar) vs qa/golden-chart.json:
  *    all D1 positions within 0.01°, ayanamsa, D9 signs (from the
  *    2026-12-06 PyJHora computation), birth Panchanga, Moon-boundary
- *    flag, and Vimshottari boundaries vs a full PyJHora 5.0.6 dump
+ *    flag, and Vimshottari boundaries vs a full PyJHora 5.0.8 dump
  *    (mahadasha starts + every antardasha start of the Rahu and
  *    Jupiter mahadashas; dates must match to the day).
  * 2) Three sanity charts (different decades / places, one outside
@@ -81,7 +81,7 @@ check("Golden Moon nakshatra = Chitra pada 2",
 check("Golden Moon-boundary flag ON", golden.moonBoundary === true,
   `Moon ${posOf.Moon.signName} ${posOf.Moon.degree.toFixed(4)}, edge distance ${posOf.Moon.boundaryDist.toFixed(4)}`);
 
-// Vimshottari vs PyJHora 5.0.6 dump (local dates, probed 2026-12-06).
+// Vimshottari vs PyJHora 5.0.8 dump (local dates, probed 2026-12-06).
 const MD_STARTS = {
   Mars: "1992-12-01", Rahu: "1999-12-02", Jupiter: "2017-12-01",
   Saturn: "2033-12-01", Mercury: "2052-12-01", Ketu: "2069-12-01",

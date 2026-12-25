@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate tests/reference-phase2.json — the Phase 2 gate oracle.
 
-Runs PyJHora 5.0.6 (research venv) for the golden chart + the 3 Phase 1
+Runs PyJHora 5.0.8 (research venv) for the golden chart + the 3 Phase 1
 sanity charts and dumps every Phase 2 feature value. Where the site uses
 the MEAN node but PyJHora defaults to the TRUE node, both variants are
 dumped (keys *Mean / *True) so the gate can compare the site against the

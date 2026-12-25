@@ -3,7 +3,7 @@ KundliVed API — stateless FastAPI backend (Live Backend Wiring package).
 
 POST /api/kundli computes a Vedic birth chart with pyswisseph, mirroring
 the exact conventions the in-browser engine (site/js/kundli.js) verified
-against PyJHora 5.0.6:
+against PyJHora 5.0.8:
   - Lahiri ayanamsa by default; KP (SIDM_KRISHNAMURTI) and Raman
     (SIDM_RAMAN) selectable.
   - Position flags: SWIEPH | SIDEREAL | TRUEPOS | NOGDEFL | NONUT | SPEED

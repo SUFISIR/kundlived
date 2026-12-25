@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Reference sidereal positions from the PyJHora venv's Swiss Ephemeris
-(pyswisseph) — the same engine family PyJHora 5.0.6 uses.
+(pyswisseph) — the same engine family PyJHora 5.0.8 uses.
 
 Usage:
   pyjhora_ref.py YEAR MONTH DAY HOUR MINUTE LAT LON     (time in UTC)
@@ -19,7 +19,7 @@ def main() -> int:
     lat, lon = float(sys.argv[6]), float(sys.argv[7])
     swe.set_sid_mode(swe.SIDM_LAHIRI)
     jd = swe.julday(y, mo, d, h + mi / 60.0)
-    # PyJHora 5.0.6 PLANET_FLAGS: true (geometric) positions, no
+    # PyJHora 5.0.8 PLANET_FLAGS: true (geometric) positions, no
     # gravitational deflection, no nutation — mirrors the site exactly.
     flags = (swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_TRUEPOS
              | swe.FLG_NOGDEFL | swe.FLG_NONUT)

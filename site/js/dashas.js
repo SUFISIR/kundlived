@@ -1,5 +1,5 @@
 // KundliVed — Stage D dasha pack + Jaimini data.
-// Every function mirrors the corresponding PyJHora 5.0.6 module, verified in
+// Every function mirrors the corresponding PyJHora 5.0.8 module, verified in
 // tests/verify-stageD.mjs against tests/reference-stageD.json:
 //   Yogini      — jhora/horoscope/dhasa/graha/yogini.py (default options)
 //   Chara       — jhora/horoscope/dhasa/raasi/chara.py, KN Rao method

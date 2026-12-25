@@ -1,5 +1,5 @@
 // Pre-launch benchmark suite (Addition 2, mandatory): 34 edge-case
-// charts vs PyJHora 5.0.6. Tolerance 0.02° on Lagna + all 9 grahas;
+// charts vs PyJHora 5.0.8. Tolerance 0.02° on Lagna + all 9 grahas;
 // Moon nakshatra and tithi must match exactly. Writes the public
 // results table to site/data/benchmark-results.json (rendered on the
 // Methodology page). Jagannatha Hora is Windows-only and cannot run
@@ -28,6 +28,6 @@ for (const c of ref.cases) {
   rows.push({ name: c.name, category: c.category, maxDiffDeg: Number(maxDiff.toFixed(4)), result: ok ? "PASS" : "FAIL", note, source: c.source || "" });
 }
 fs.mkdirSync(new URL("../data/", import.meta.url), { recursive: true });
-fs.writeFileSync(new URL("../data/benchmark-results.json", import.meta.url), JSON.stringify({ generated: "verify-benchmark.mjs", oracle: "PyJHora 5.0.6", toleranceDeg: 0.02, cases: rows }, null, 1));
+fs.writeFileSync(new URL("../data/benchmark-results.json", import.meta.url), JSON.stringify({ generated: "verify-benchmark.mjs", oracle: "PyJHora 5.0.8", toleranceDeg: 0.02, cases: rows }, null, 1));
 console.log(`Benchmark: ${pass} passed, ${fail} failed of ${ref.cases.length}`);
 if (failures.length) { console.log(failures.join("\n")); process.exit(1); }

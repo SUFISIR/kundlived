@@ -4,7 +4,7 @@
  * karakas + arudhas, Ishta Phala, yoga scan, Ashtottari + Narayana
  * dashas) for KundliVed.
  *
- * Every algorithm mirrors PyJHora 5.0.6's own code paths (the same
+ * Every algorithm mirrors PyJHora 5.0.8's own code paths (the same
  * reference engine the Phase 1 layer mirrors), including its rounding
  * steps and its known quirks, so the site's numbers reproduce the
  * reference to the tolerances in tests/verify-phase2.mjs. Conventions:
@@ -809,9 +809,10 @@ function computeAshtakavargaDetail(positions, bav) {
       for (const o of dict[String(p)][op]) prastara[p][op][mod12(o - 1 + signOf(op))] = 1;
     }
   }
-  // Trikona Shodhana (rows Sun..Saturn only)
+  // Trikona Shodhana (all 8 rows Sun..Saturn + Lagna; PyJHora 5.0.8
+  // sodhaya_pindas applies it to the Lagna row too — 5.0.6 skipped it)
   const sodhita = bav.map((row) => row.slice());
-  for (let p = 0; p <= 6; p++) {
+  for (let p = 0; p <= 7; p++) {
     for (let r = 0; r < 4; r++) {
       const a = r, b = r + 4, c = r + 8;
       if (sodhita[p][a] === 0 || sodhita[p][b] === 0 || sodhita[p][c] === 0) continue;
@@ -842,8 +843,10 @@ function computeAshtakavargaDetail(positions, bav) {
       }
     }
   }
+  // Pindas for Sun..Saturn + Lagna (8 entries, PyJHora 5.0.8). The
+  // Ekadhipatya loop above stays Sun..Saturn only, as in PyJHora.
   const raasiPindas = [], grahaPindas = [], sodhyaPindas = [];
-  for (let p = 0; p <= 6; p++) {
+  for (let p = 0; p <= 7; p++) {
     raasiPindas.push(sodhita[p].reduce((s, v, r) => s + v * RASIMANA[r], 0));
     grahaPindas.push(Array.from({ length: 7 }, (_, rp) => GRAHAMANA[rp] * sodhita[p][p2h[rp]]).reduce((a, b) => a + b, 0));
     sodhyaPindas.push(raasiPindas[p] + grahaPindas[p]);

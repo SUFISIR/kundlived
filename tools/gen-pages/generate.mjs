@@ -1153,7 +1153,7 @@ const CORE_ROUTES = [
     arc-second, the node convention (mean by default, true selectable), the house system, the
     engine and ephemeris basis, and a Chart Receipt with the Julian Day and the timezone
     actually applied. The engine is the Swiss Ephemeris 2.10.03 (ephemeris basis JPL DE431),
-    run entirely in your browser; the conventions mirror PyJHora 5.0.6.</p>
+    run entirely in your browser; the conventions mirror PyJHora 5.0.8.</p>
     <p>Verification is published, not promised: a <strong>103-chart golden benchmark</strong>
     (edge cases — polar births, eclipse births, DST gaps, LMT offsets, years 1000 and 2300)
     passes at a 0.02° tolerance, an independent Skyfield + JPL DE440 oracle ladder fences the
@@ -3326,10 +3326,10 @@ write("api/v1/index.json", JSON.stringify({
   const benchRes = JSON.parse(fs.readFileSync(path.join(SITE_DIR, "data/benchmark-results.json"), "utf8"));
   const resByName = new Map(benchRes.cases.map((c) => [c.name, c]));
   const dataset = {
-    name: "KundliVed Engine Benchmark — 103 charts vs PyJHora 5.0.6",
+    name: "KundliVed Engine Benchmark — 103 charts vs PyJHora 5.0.8",
     version: "1.0.0",
     published: "2026-12-09",
-    whatThisMeasures: "Agreement between KundliVed's browser engine (Swiss Ephemeris 2.10.03, JPL DE431 basis) and PyJHora 5.0.6 on identical inputs: Lagna + 9 graha longitudes within toleranceDeg, tithi and Moon nakshatra exact. Agreement with a reference implementation is consistency, not proof of absolute astronomical accuracy; the independent Skyfield/JPL DE440 ladder is described on the Ephemeris Validation methodology page.",
+    whatThisMeasures: "Agreement between KundliVed's browser engine (Swiss Ephemeris 2.10.03, JPL DE431 basis) and PyJHora 5.0.8 on identical inputs: Lagna + 9 graha longitudes within toleranceDeg, tithi and Moon nakshatra exact. Agreement with a reference implementation is consistency, not proof of absolute astronomical accuracy; the independent Skyfield/JPL DE440 ladder is described on the Ephemeris Validation methodology page.",
     oracle: benchRes.oracle,
     toleranceDeg: benchRes.toleranceDeg,
     settings: { ayanamsa: "Lahiri (Chitrapaksha)", node: "Mean node", houseSystem: "Whole sign", sunrise: "Centre of the Sun's disc, no refraction (PyJHora convention)" },
@@ -3368,7 +3368,7 @@ write("api/v1/index.json", JSON.stringify({
         { "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: SITE + "/accuracy-benchmark/kundlived-benchmark-103.csv" },
       ] },
       faqLd([
-        { q: "What does 103/103 actually prove?", a: "That KundliVed's browser engine agrees with PyJHora 5.0.6 — a widely used reference implementation of the same Swiss Ephemeris core — on 103 deliberately hostile inputs, within 0.02° on the Lagna and every graha. It proves the port and the conventions were implemented faithfully. It does not by itself prove absolute astronomical accuracy; that is what the independent Skyfield/JPL DE440 ladder is for, and both are described honestly on the methodology pages." },
+        { q: "What does 103/103 actually prove?", a: "That KundliVed's browser engine agrees with PyJHora 5.0.8 — a widely used reference implementation of the same Swiss Ephemeris core — on 103 deliberately hostile inputs, within 0.02° on the Lagna and every graha. It proves the port and the conventions were implemented faithfully. It does not by itself prove absolute astronomical accuracy; that is what the independent Skyfield/JPL DE440 ladder is for, and both are described honestly on the methodology pages." },
         { q: "Can I re-run the benchmark myself?", a: "Yes. The dataset on this page (JSON and CSV) carries every input and expected value, and the suites that consume it are in the public repository (site/tests/verify-benchmark.mjs and the reference fixtures). The engine itself is open source under AGPL-3.0." },
         { q: "Why publish the failures' headroom instead of just the pass mark?", a: "Because a pass mark alone is marketing. The per-case maximum differences are printed in the table and in the dataset — the largest is " + maxDiff + "°, the median " + medDiff + "° — so anyone can see how much headroom the tolerance actually has." },
       ]),
@@ -3414,7 +3414,7 @@ write("api/v1/index.json", JSON.stringify({
     <table class="data"><thead><tr><th>Case</th><th>Category</th><th>Birth (local)</th><th>Place</th><th>Expected Lagna</th><th>Moon nakshatra</th><th>Max diff (°)</th><th>Result</th></tr></thead>
     <tbody>${benchRows}</tbody></table>
     <p class="muted">Sources are printed per case in the dataset: the KundliVed edge-case
-    set (inputs chosen by KundliVed, expected values computed by PyJHora 5.0.6) and
+    set (inputs chosen by KundliVed, expected values computed by PyJHora 5.0.8) and
     PyJHora's own published test corpus (P.V.R. Narasimha Rao's book examples). Found a
     case we should add, or a value you believe is off? The
     <a href="${REPORT3}">report channel</a> is public, and confirmed corrections land in

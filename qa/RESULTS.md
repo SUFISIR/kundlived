@@ -1,9 +1,9 @@
 # Golden-Chart QA — Results
 
-**Run date:** 2026-12-06
+**Run date:** 2026-12-24 (re-run under PyJHora 5.0.8.5; first run 2026-12-06 under 5.0.6, same 21/21)
 **Script:** `check_golden_chart.py` (run with the pinned PyJHora venv:
-`~/workspace/research_notes/kundli-github-upgrade-20261206/venv/bin/python check_golden_chart.py`)
-**Reference engine:** PyJHora 5.0.6 / Swiss Ephemeris (pyswisseph 2.10.3.2), Lahiri ayanamsa
+`/tmp/pyjhora508-venv/bin/python check_golden_chart.py`)
+**Reference engine:** PyJHora 5.0.8.5 / Swiss Ephemeris (pyswisseph 2.10.3.2), Lahiri ayanamsa
 **Golden values:** `golden-chart.json` (from `computed-values.md` + `benchmark-results.md`, 2026-12-06)
 
 ## Result: 21 / 21 checks PASS (exit code 0)

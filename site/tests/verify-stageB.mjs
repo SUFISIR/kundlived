@@ -1,5 +1,5 @@
 // KundliVed — Stage B verification: full varga set + Bhava Chalit.
-// Oracle: tests/reference-stageB.json (PyJHora 5.0.6,
+// Oracle: tests/reference-stageB.json (PyJHora 5.0.8,
 // charts.divisional_positions_from_rasi_positions with default
 // methods; charts.bhava_chart default method 1 = KN Rao).
 import { readFileSync } from "node:fs";

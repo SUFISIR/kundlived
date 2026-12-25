@@ -1,6 +1,6 @@
 // KundliVed — Stage A verification.
 // Run: node tests/verify-stageA.mjs  (from site/)
-// Oracle: tests/reference-stageA.json (PyJHora 5.0.6, see
+// Oracle: tests/reference-stageA.json (PyJHora 5.0.8, see
 // gen_reference_stageA.py). Covers: Prastara Ashtakavarga + Sodhya
 // Pinda on 4 charts; Hora / Gauri Choghadiya / Trikalam segment types
 // and boundaries on 3 place-days; Tara Bala good-star sets; Chandra
@@ -105,7 +105,7 @@ for (const rd of REF.days) {
   // vaara probed at each window start): the classical remainder
   // (tithi + nakshatra + vaaraNo + lagnaNo) mod 9 must match ours,
   // using the vedic weekday number of the sequence's date. Note:
-  // PyJHora 5.0.6's own panchaka_rahitha output additionally adds +1
+  // PyJHora 5.0.8's own panchaka_rahitha output additionally adds +1
   // to the already 1-based tithi and encodes non-bad windows as 0 —
   // documented quirks of that wrapper; the components are the oracle.
   // (PyJHora's vaara at the first window, which starts exactly at

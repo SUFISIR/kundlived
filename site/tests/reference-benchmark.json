@@ -29,7 +29,7 @@
    ],
    "tithi": 12,
    "moonNak": 14,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "midnight-delhi",
@@ -60,7 +60,7 @@
    ],
    "tithi": 25,
    "moonNak": 15,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "midnight-london",
@@ -91,7 +91,7 @@
    ],
    "tithi": 22,
    "moonNak": 24,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "eclipse-lunar-2026",
@@ -122,7 +122,7 @@
    ],
    "tithi": 15,
    "moonNak": 11,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "eclipse-solar-2026",
@@ -153,7 +153,7 @@
    ],
    "tithi": 30,
    "moonNak": 9,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "tromso-midnight-sun",
@@ -184,7 +184,7 @@
    ],
    "tithi": 8,
    "moonNak": 12,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "tromso-polar-night",
@@ -215,7 +215,7 @@
    ],
    "tithi": 18,
    "moonNak": 9,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "oslo-winter",
@@ -246,7 +246,7 @@
    ],
    "tithi": 19,
    "moonNak": 9,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "edmonton",
@@ -277,7 +277,7 @@
    ],
    "tithi": 29,
    "moonNak": 24,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "london-1985-night",
@@ -308,7 +308,7 @@
    ],
    "tithi": 18,
    "moonNak": 22,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "delhi-1947-midnight",
@@ -339,7 +339,7 @@
    ],
    "tithi": 28,
    "moonNak": 8,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "delhi-1950",
@@ -370,7 +370,7 @@
    ],
    "tithi": 30,
    "moonNak": 4,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "dst-london-spring",
@@ -401,7 +401,7 @@
    ],
    "tithi": 9,
    "moonNak": 7,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "dst-ny-fall",
@@ -432,7 +432,7 @@
    ],
    "tithi": 9,
    "moonNak": 23,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "ny-1990",
@@ -463,7 +463,7 @@
    ],
    "tithi": 6,
    "moonNak": 22,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "sydney",
@@ -494,7 +494,7 @@
    ],
    "tithi": 26,
    "moonNak": 12,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "auckland-dateline",
@@ -525,7 +525,7 @@
    ],
    "tithi": 22,
    "moonNak": 15,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "quito-equator",
@@ -556,7 +556,7 @@
    ],
    "tithi": 13,
    "moonNak": 24,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "reykjavik-1970",
@@ -587,7 +587,7 @@
    ],
    "tithi": 23,
    "moonNak": 13,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "kathmandu-45min-tz",
@@ -618,7 +618,7 @@
    ],
    "tithi": 28,
    "moonNak": 25,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "tehran-half-tz",
@@ -649,7 +649,7 @@
    ],
    "tithi": 15,
    "moonNak": 9,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "mumbai-1900-lmt",
@@ -680,7 +680,7 @@
    ],
    "tithi": 30,
    "moonNak": 19,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "retrograde-season",
@@ -711,7 +711,7 @@
    ],
    "tithi": 22,
    "moonNak": 17,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "moon-libra-frame",
@@ -742,7 +742,7 @@
    ],
    "tithi": 12,
    "moonNak": 14,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "leap-day-2000",
@@ -773,7 +773,7 @@
    ],
    "tithi": 25,
    "moonNak": 19,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "unix-rollover-2038",
@@ -804,7 +804,7 @@
    ],
    "tithi": 13,
    "moonNak": 5,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "delhi-2050",
@@ -835,7 +835,7 @@
    ],
    "tithi": 18,
    "moonNak": 22,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "delhi-1850",
@@ -866,7 +866,7 @@
    ],
    "tithi": 23,
    "moonNak": 23,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "honolulu",
@@ -897,7 +897,7 @@
    ],
    "tithi": 6,
    "moonNak": 24,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "anchorage-solstice",
@@ -928,7 +928,7 @@
    ],
    "tithi": 10,
    "moonNak": 14,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "perth",
@@ -959,7 +959,7 @@
    ],
    "tithi": 13,
    "moonNak": 13,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "capetown-1969",
@@ -990,7 +990,7 @@
    ],
    "tithi": 6,
    "moonNak": 13,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "sunrise-exact-hisar",
@@ -1022,7 +1022,7 @@
    ],
    "tithi": 11,
    "moonNak": 14,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "sunset-exact-hisar",
@@ -1054,7 +1054,7 @@
    ],
    "tithi": 12,
    "moonNak": 14,
-   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)"
+   "source": "KundliVed edge-case set \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)"
   },
   {
    "name": "pvr-book-chart-1",
@@ -1084,7 +1084,7 @@
     95.91931843678564,
     275.91931843678566
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 6,
    "moonNak": 5
   },
@@ -1116,7 +1116,7 @@
     74.51248095398486,
     254.51248095398486
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 21,
    "moonNak": 11
   },
@@ -1148,7 +1148,7 @@
     356.4226575977469,
     176.42265759774682
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 21,
    "moonNak": 17
   },
@@ -1180,7 +1180,7 @@
     95.38623352377058,
     275.38623352377056
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 17,
    "moonNak": 16
   },
@@ -1212,7 +1212,7 @@
     181.16825143437697,
     1.168251434376998
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 16,
    "moonNak": 20
   },
@@ -1244,7 +1244,7 @@
     21.90112368945468,
     201.90112368945466
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 8,
    "moonNak": 2
   },
@@ -1276,7 +1276,7 @@
     48.61085270773332,
     228.61085270773333
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 8,
    "moonNak": 25
   },
@@ -1308,7 +1308,7 @@
     59.900175454762,
     239.900175454762
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 7,
    "moonNak": 3
   },
@@ -1340,7 +1340,7 @@
     307.95178398532516,
     127.95178398532516
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 17,
    "moonNak": 6
   },
@@ -1372,7 +1372,7 @@
     180.7959820186112,
     0.7959820186111983
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 23,
    "moonNak": 26
   },
@@ -1404,7 +1404,7 @@
     182.05803170487883,
     2.058031704878829
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 2,
    "moonNak": 11
   },
@@ -1436,7 +1436,7 @@
     338.5951360775283,
     158.5951360775283
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 7,
    "moonNak": 23
   },
@@ -1468,7 +1468,7 @@
     137.9812679557861,
     317.9812679557861
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 8,
    "moonNak": 23
   },
@@ -1500,7 +1500,7 @@
     331.2154836908416,
     151.2154836908416
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 25,
    "moonNak": 1
   },
@@ -1532,7 +1532,7 @@
     73.11856840453655,
     253.11856840453655
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 18,
    "moonNak": 10
   },
@@ -1564,7 +1564,7 @@
     194.18235232889236,
     14.182352328892364
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 5,
    "moonNak": 2
   },
@@ -1596,7 +1596,7 @@
     295.7139440388852,
     115.71394403888519
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 14,
    "moonNak": 15
   },
@@ -1628,7 +1628,7 @@
     352.7950664967266,
     172.79506649672658
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 26,
    "moonNak": 5
   },
@@ -1660,7 +1660,7 @@
     236.2286795482978,
     56.228679548297805
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 13,
    "moonNak": 26
   },
@@ -1692,7 +1692,7 @@
     316.89206599707194,
     136.89206599707194
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 29,
    "moonNak": 25
   },
@@ -1724,7 +1724,7 @@
     289.0390445587444,
     109.03904455874442
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 23,
    "moonNak": 5
   },
@@ -1756,7 +1756,7 @@
     125.14328164439195,
     305.14328164439195
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 13,
    "moonNak": 19
   },
@@ -1788,7 +1788,7 @@
     275.1113012710379,
     95.11130127103792
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 19,
    "moonNak": 21
   },
@@ -1820,7 +1820,7 @@
     94.9391502291914,
     274.9391502291914
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 24,
    "moonNak": 23
   },
@@ -1852,7 +1852,7 @@
     51.09768926264533,
     231.09768926264533
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 22,
    "moonNak": 6
   },
@@ -1884,7 +1884,7 @@
     85.76121078743702,
     265.761210787437
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 18,
    "moonNak": 24
   },
@@ -1916,7 +1916,7 @@
     254.83536754840418,
     74.83536754840418
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 17,
    "moonNak": 4
   },
@@ -1948,7 +1948,7 @@
     160.55378737447583,
     340.55378737447586
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 27,
    "moonNak": 15
   },
@@ -1980,7 +1980,7 @@
     352.7950664967266,
     172.79506649672658
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 26,
    "moonNak": 5
   },
@@ -2012,7 +2012,7 @@
     301.1635866127854,
     121.16358661278542
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 30,
    "moonNak": 21
   },
@@ -2044,7 +2044,7 @@
     92.81521339855317,
     272.81521339855317
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 2,
    "moonNak": 11
   },
@@ -2076,7 +2076,7 @@
     236.2286795482978,
     56.228679548297805
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 13,
    "moonNak": 26
   },
@@ -2108,7 +2108,7 @@
     35.06972472602197,
     215.06972472602197
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 28,
    "moonNak": 8
   },
@@ -2140,7 +2140,7 @@
     267.89371988296017,
     87.89371988296017
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 10,
    "moonNak": 12
   },
@@ -2172,7 +2172,7 @@
     97.66525800919352,
     277.6652580091935
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 2,
    "moonNak": 26
   },
@@ -2204,7 +2204,7 @@
     16.40249807076238,
     196.4024980707624
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 28,
    "moonNak": 23
   },
@@ -2236,7 +2236,7 @@
     197.42457915520544,
     17.424579155205436
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 11,
    "moonNak": 3
   },
@@ -2268,7 +2268,7 @@
     23.06728222993954,
     203.06728222993954
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 22,
    "moonNak": 24
   },
@@ -2300,7 +2300,7 @@
     95.91711043631994,
     275.91711043631994
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 6,
    "moonNak": 5
   },
@@ -2332,7 +2332,7 @@
     24.81001993659424,
     204.81001993659424
    ],
-   "source": "PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.6 (JHora-agreement fixture)",
+   "source": "PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data \u2014 P.V.R. Narasimha Rao book examples); expected values PyJHora 5.0.8 (JHora-agreement fixture)",
    "tithi": 15,
    "moonNak": 10
   },
@@ -2364,7 +2364,7 @@
     270.54524141945,
     90.54524141945001
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 14,
    "moonNak": 17
   },
@@ -2396,7 +2396,7 @@
     307.0804938523758,
     127.08049385237581
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 6,
    "moonNak": 2
   },
@@ -2428,7 +2428,7 @@
     111.09843293143808,
     291.0984329314381
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 11,
    "moonNak": 20
   },
@@ -2460,7 +2460,7 @@
     143.79567999061985,
     323.7956799906199
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 25,
    "moonNak": 21
   },
@@ -2492,7 +2492,7 @@
     253.99781978235754,
     73.99781978235751
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 27,
    "moonNak": 4
   },
@@ -2524,7 +2524,7 @@
     256.35441171843536,
     76.35441171843536
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 20,
    "moonNak": 5
   },
@@ -2556,7 +2556,7 @@
     16.272542867936934,
     196.27254286793692
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 18,
    "moonNak": 9
   },
@@ -2588,7 +2588,7 @@
     45.978092550513935,
     225.97809255051394
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 27,
    "moonNak": 2
   },
@@ -2620,7 +2620,7 @@
     170.10455244170078,
     350.1045524417008
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 25,
    "moonNak": 16
   },
@@ -2652,7 +2652,7 @@
     92.1257896389788,
     272.1257896389788
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 19,
    "moonNak": 22
   },
@@ -2684,7 +2684,7 @@
     101.24045238213603,
     281.240452382136
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 25,
    "moonNak": 15
   },
@@ -2716,7 +2716,7 @@
     357.84619850178854,
     177.84619850178854
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 27,
    "moonNak": 26
   },
@@ -2748,7 +2748,7 @@
     314.4348757945507,
     134.4348757945507
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 20,
    "moonNak": 15
   },
@@ -2780,7 +2780,7 @@
     170.7140636248762,
     350.7140636248762
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 12,
    "moonNak": 14
   },
@@ -2812,7 +2812,7 @@
     287.29745949037874,
     107.29745949037874
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 30,
    "moonNak": 8
   },
@@ -2844,7 +2844,7 @@
     119.17136523255714,
     299.17136523255715
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 28,
    "moonNak": 25
   },
@@ -2876,7 +2876,7 @@
     229.29908183280122,
     49.29908183280122
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 22,
    "moonNak": 22
   },
@@ -2908,7 +2908,7 @@
     220.05744202237227,
     40.05744202237224
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 20,
    "moonNak": 6
   },
@@ -2940,7 +2940,7 @@
     95.04359908528146,
     275.04359908528147
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 25,
    "moonNak": 12
   },
@@ -2972,7 +2972,7 @@
     188.88589509525954,
     8.88589509525957
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 25,
    "moonNak": 27
   },
@@ -3004,7 +3004,7 @@
     353.5065666760161,
     173.50656667601606
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 20,
    "moonNak": 15
   },
@@ -3036,7 +3036,7 @@
     247.94786378203491,
     67.94786378203491
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 13,
    "moonNak": 20
   },
@@ -3068,7 +3068,7 @@
     100.28456547816613,
     280.28456547816614
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 11,
    "moonNak": 10
   },
@@ -3100,7 +3100,7 @@
     152.43745840200307,
     332.4374584020031
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 24,
    "moonNak": 7
   },
@@ -3132,7 +3132,7 @@
     111.11365035524994,
     291.11365035524994
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 4,
    "moonNak": 15
   },
@@ -3164,7 +3164,7 @@
     105.41622085035607,
     285.41622085035607
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 23,
    "moonNak": 13
   },
@@ -3196,7 +3196,7 @@
     234.35305705303622,
     54.353057053036196
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 15,
    "moonNak": 9
   },
@@ -3228,7 +3228,7 @@
     170.73949476305523,
     350.73949476305523
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 11,
    "moonNak": 14
   },
@@ -3260,7 +3260,7 @@
     170.70931053549634,
     350.70931053549634
    ],
-   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.6 (engine-agreement fixture)",
+   "source": "KundliVed edge-case set, wave 2 \u2014 inputs chosen by KundliVed; expected values PyJHora 5.0.8 (engine-agreement fixture)",
    "tithi": 12,
    "moonNak": 14
   }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage G oracle: upagrahas, special lagnas, sahams from PyJHora 5.0.6.
+"""Stage G oracle: upagrahas, special lagnas, sahams from PyJHora 5.0.8.
 Eclipses are verified separately against the NASA published canon in
 verify-stageG.mjs (no PyJHora oracle needed for those)."""
 import json, os, sys

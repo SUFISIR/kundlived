@@ -6,12 +6,12 @@ Run AFTER gen_reference_benchmark.py (which produces the base 36).
 This script loads that file, stamps a `source` on every base case, and
 appends:
 
-  1. Every chart input shipped in PyJHora 5.0.6's own test corpus —
+  1. Every chart input shipped in PyJHora 5.0.8's own test corpus —
      jhora/tests/book_chart_data.py (P.V.R. Narasimha Rao's book
      examples) and the inline chart inputs inside jhora/tests/
      pvr_tests.py. These are "JHora-agreement" fixtures: the birth
      inputs are published by the PyJHora project; the expected values
-     are computed here with PyJHora 5.0.6 itself, exactly like the
+     are computed here with PyJHora 5.0.8 itself, exactly like the
      base set. They prove engine agreement, not sky accuracy — the
      accuracy evidence is the Skyfield/DE440 ladder (oracle_ladder.py).
   2. A second KundliVed edge-case wave: Calcutta Time and Bombay Time
@@ -42,12 +42,12 @@ from jhora import utils
 
 REF = os.path.join(HERE, "reference-benchmark.json")
 BASE_SOURCE = ("KundliVed edge-case set — inputs chosen by KundliVed; "
-               "expected values PyJHora 5.0.6 (engine-agreement fixture)")
-PVR_SOURCE = ("PyJHora 5.0.6 test corpus (pvr_tests / book_chart_data — "
+               "expected values PyJHora 5.0.8 (engine-agreement fixture)")
+PVR_SOURCE = ("PyJHora 5.0.8 test corpus (pvr_tests / book_chart_data — "
               "P.V.R. Narasimha Rao book examples); expected values "
-              "PyJHora 5.0.6 (JHora-agreement fixture)")
+              "PyJHora 5.0.8 (JHora-agreement fixture)")
 EDGE2_SOURCE = ("KundliVed edge-case set, wave 2 — inputs chosen by "
-                "KundliVed; expected values PyJHora 5.0.6 "
+                "KundliVed; expected values PyJHora 5.0.8 "
                 "(engine-agreement fixture)")
 
 BODIES = [swe.SUN, swe.MOON, swe.MARS, swe.MERCURY, swe.JUPITER,

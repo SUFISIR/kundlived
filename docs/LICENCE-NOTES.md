@@ -104,9 +104,10 @@ over a network, AGPL §13 applies as well. In plain terms:
 
 ## 3. PyJHora — offline reference only, not shipped
 
-- **PyJHora 5.0.6** is the project's offline reference implementation:
-  it produced the frozen golden-chart values and the reference numbers
-  the browser engine is tested against (see `site/VERIFY.md`).
+- **PyJHora 5.0.8.5** is the project's offline reference implementation:
+  5.0.6 produced the frozen golden-chart values, and the reference
+  numbers the browser engine is tested against were re-verified (Stage A
+  Ashtakavarga pindas regenerated) under 5.0.8.5 (see `site/VERIFY.md`).
 - It runs only on the project's own machines during development and
   QA. **No PyJHora code is sent to visitors' browsers**, so it is not
   part of the website's distribution. Its role is recorded here for
@@ -125,7 +126,7 @@ over a network, AGPL §13 applies as well. In plain terms:
 |---|---|---|---|
 | KundliVed site code | AGPL-3.0 | Yes | Public GitHub repo, linked as "Source code" in the footer |
 | swisseph-wasm 1.1.0 / Swiss Ephemeris 2.10.03 | AGPL-3.0-or-later (or Astrodienst Professional Licence for closed-source use); files in `site/lib/swisseph-1.1.0/` | Yes (WASM binary) | Same public repo; licence text + NOTICE.md beside the shipped files; upstream source linked at the exact revision |
-| PyJHora 5.0.6 | Offline reference implementation | No | None for the website (not distributed) |
+| PyJHora 5.0.8.5 | Offline reference implementation | No | None for the website (not distributed) |
 | vedaksha | BSL | No — local benchmark only | Not used in the site |
 
 *Working understanding only. If KundliVed ever ships a closed-source

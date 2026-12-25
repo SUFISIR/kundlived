@@ -7,7 +7,7 @@ Independent implementations, written for this fixture only:
     trigger-date crossings, ayanamsa values, fixed-star positions,
     equatorial declinations, stations, combustion windows, yuddha
     windows, one ephemeris day and Saturn sign ingresses.
-  - PyJHora 5.0.6 for Masa Pravesha monthly moments + chart signs
+  - PyJHora 5.0.8 for Masa Pravesha monthly moments + chart signs
     (drik.next_solar_date / charts.rasi_chart).
 Eclipse dates/types/Saros are NOT generated here: verify-phaseA.mjs
 carries the NASA Five Millennium Canon values as literals, exactly as

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate PyJHora 5.0.6 reference values for Stage B (full vargas +
+"""Generate PyJHora 5.0.8 reference values for Stage B (full vargas +
 Bhava Chalit). Run with the PyJHora venv python:
   venv/bin/python tests/gen_reference_stageB.py
 Writes tests/reference-stageB.json.

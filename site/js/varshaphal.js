@@ -1,6 +1,6 @@
 // KundliVed — Stage F: Varshaphal (Tajika annual) pack.
 // Source system: Tajika Neelakanthi tradition, as implemented by PyJHora
-// 5.0.6 (verified in tests/verify-stageF.mjs):
+// 5.0.8 (verified in tests/verify-stageF.mjs):
 //   Solar return — tajaka.annual_chart via drik.next_solar_date: the moment
 //     the Sun's sidereal longitude returns to its natal value (bisected here
 //     on the geometric sidereal longitude, the Sankranti convention).

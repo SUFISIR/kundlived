@@ -2,7 +2,7 @@
 """Golden-chart QA check for the Kundli website project (Phase 0 gate).
 
 Recomputes the golden chart (29 May 1996, 16:59 IST, Hisar) with the
-reference engine — PyJHora 5.0.6 on Swiss Ephemeris, Lahiri ayanamsa —
+reference engine — PyJHora 5.0.8.5 on Swiss Ephemeris, Lahiri ayanamsa —
 and asserts every frozen value in golden-chart.json:
 
   * D1 sign + degree for Lagna and all 9 grahas   (tolerance 0.01 deg)
@@ -14,8 +14,8 @@ and asserts every frozen value in golden-chart.json:
   * Shadbala total rupas                          (tolerance 0.01)
   * Jupiter-Venus Vimshottari antardasha dates    (exact)
 
-Run with the pinned research venv:
-  ~/workspace/research_notes/kundli-github-upgrade-20261206/venv/bin/python check_golden_chart.py
+Run with the PyJHora 5.0.8.5 venv:
+  /tmp/pyjhora508-venv/bin/python check_golden_chart.py
 
 Prints PASS/FAIL per item and exits 0 only if everything passes.
 """

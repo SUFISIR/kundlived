@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pre-launch benchmark oracle: 34 edge-case charts via PyJHora 5.0.6
+"""Pre-launch benchmark oracle: 34 edge-case charts via PyJHora 5.0.8
 (drik.sidereal_longitude / ascendant / tithi / nakshatra; mean node via
 PyJHora's own sidereal_longitude path). Jagannatha Hora is Windows-only
 and cannot run here; Drik Panchang is a secondary reference whose known

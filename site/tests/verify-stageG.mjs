@@ -1,5 +1,5 @@
 // Stage G verification: eclipses vs NASA's published canon; upagrahas,
-// special lagnas and sahams vs the PyJHora 5.0.6 oracle; night-birth
+// special lagnas and sahams vs the PyJHora 5.0.8 oracle; night-birth
 // upagrahas asserted by property (PyJHora's night arithmetic is defective —
 // see note); avasthas by independent recomputation.
 import fs from "node:fs";
