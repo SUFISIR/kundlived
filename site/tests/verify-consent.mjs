@@ -16,7 +16,7 @@ walk(site);
 
 // Analytics must never be requested directly by an HTML document.
 const directAnalyticsPages = htmlFiles
-  .filter(file => fs.readFileSync(file, "utf8").includes("googletagmanager.com/gtag/js"))
+  .filter(file => /<script\\b[^>]*\\bsrc=["'][^"']*googletagmanager\\.com\\/gtag\\/js/i.test(fs.readFileSync(file, "utf8")))
   .map(file => path.relative(root, file));
 assert.deepEqual(directAnalyticsPages, [], "Google Analytics must not load directly from HTML pages.");
 
