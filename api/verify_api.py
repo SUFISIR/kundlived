@@ -39,10 +39,11 @@ def post(path, payload):
         return json.loads(r.read())
 
 
-def post_status(path, payload):
+def post_status(path, payload, extra_headers=None):
     """POST and return the HTTP status code, whatever it is."""
+    headers = {"Content-Type": "application/json", **(extra_headers or {})}
     req = urllib.request.Request(BASE + path, data=json.dumps(payload).encode(),
-                                 headers={"Content-Type": "application/json"}, method="POST")
+                                 headers=headers, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return r.status
@@ -146,11 +147,16 @@ def main():
     # Rate limit burst → 429 (default cap: 60 /api requests per minute
     # per IP; this suite has already used some of the window). Runs last.
     got_429 = False
-    for _ in range(100):
-        if post_status("/api/kundli", base) == 429:
+    for i in range(100):
+        # A caller-supplied X-Forwarded-For value must not create a new
+        # rate-limit identity. Render supplies True-Client-IP at its edge;
+        # local runs use the socket peer. Unique spoofed values must still
+        # hit the same per-client bucket.
+        spoof = {"X-Forwarded-For": f"198.51.100.{(i % 250) + 1}"}
+        if post_status("/api/kundli", base, spoof) == 429:
             got_429 = True
             break
-    ok("rate limit burst → 429", got_429)
+    ok("rate limit burst resists spoofed X-Forwarded-For → 429", got_429)
 
     print(f"\n== API verify: {passed} passed, {failed} failed ==")
     sys.exit(1 if failed else 0)

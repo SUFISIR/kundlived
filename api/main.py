@@ -25,6 +25,7 @@ request bodies (run uvicorn with --no-access-log; see api/README.md).
 import math
 import os
 import threading
+from collections import OrderedDict
 import time
 from datetime import date, datetime
 from typing import Literal
@@ -48,20 +49,23 @@ app.add_middleware(
 )
 
 # --- Request guards (audit round, Dec 2026) -------------------------------
-# Lightweight, in-process protection for the compute endpoints: a hard
-# request-body cap and a per-IP fixed-window rate limit. The client key
-# is the first X-Forwarded-For hop when present (the service runs behind
-# Render's proxy, where request.client is the proxy for everyone);
-# the limit is deliberately generous for real visitors and only trips
-# on bursts. KV_RATE_LIMIT_PER_MIN overrides it (tests use the default).
+# Lightweight, in-process protection for the compute endpoints. Never
+# trust X-Forwarded-For for security decisions: Render appends to a
+# caller-supplied value, so its leftmost entry can be spoofed. On Render,
+# use the edge-supplied True-Client-IP header; elsewhere use the socket
+# peer. The map is pruned and capped so rotating addresses cannot grow
+# process memory without bound.
 MAX_BODY_BYTES = 16 * 1024
-RATE_LIMIT_PER_MIN = int(os.environ.get("KV_RATE_LIMIT_PER_MIN", "60"))
-_rate_hits: dict[str, list[float]] = {}
+RATE_LIMIT_PER_MIN = max(1, int(os.environ.get("KV_RATE_LIMIT_PER_MIN", "60")))
+MAX_RATE_KEYS = 10_000
+_rate_hits: OrderedDict[str, list[float]] = OrderedDict()
 _rate_lock = threading.Lock()
+_last_rate_prune = 0.0
 
 
 @app.middleware("http")
 async def request_guards(request: Request, call_next):
+    global _last_rate_prune
     if request.url.path.startswith("/api/"):
         cl = request.headers.get("content-length")
         if cl is not None:
@@ -70,10 +74,18 @@ async def request_guards(request: Request, call_next):
                     return JSONResponse({"detail": "Request body too large."}, status_code=413)
             except ValueError:
                 return JSONResponse({"detail": "Invalid Content-Length header."}, status_code=400)
-        xff = request.headers.get("x-forwarded-for", "")
-        ip = xff.split(",")[0].strip() if xff else (request.client.host if request.client else "unknown")
+
+        render_ip = request.headers.get("true-client-ip", "").strip() if os.environ.get("RENDER") == "true" else ""
+        ip = render_ip or (request.client.host if request.client else "unknown")
         now = time.monotonic()
         with _rate_lock:
+            if now - _last_rate_prune >= 60.0:
+                expired = [key for key, stamps in _rate_hits.items()
+                           if not stamps or now - stamps[-1] >= 60.0]
+                for key in expired:
+                    _rate_hits.pop(key, None)
+                _last_rate_prune = now
+
             hits = [t for t in _rate_hits.get(ip, []) if now - t < 60.0]
             if len(hits) >= RATE_LIMIT_PER_MIN:
                 retry = max(1, int(60.0 - (now - hits[0])) + 1)
@@ -81,6 +93,9 @@ async def request_guards(request: Request, call_next):
                                     status_code=429, headers={"Retry-After": str(retry)})
             hits.append(now)
             _rate_hits[ip] = hits
+            _rate_hits.move_to_end(ip)
+            while len(_rate_hits) > MAX_RATE_KEYS:
+                _rate_hits.popitem(last=False)
     return await call_next(request)
 
 FLAGS = swe.FLG_SWIEPH | swe.FLG_SIDEREAL | swe.FLG_TRUEPOS | swe.FLG_NOGDEFL | swe.FLG_NONUT | swe.FLG_SPEED
