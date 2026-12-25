@@ -10,7 +10,7 @@
 //      Saros = attr[9] of swe_sol_eclipse_where / swe_lun_eclipse_how
 //      (Espenak numbering, as Swiss computes it).
 //   3. Ayanamsa explorer — swe_get_ayanamsa_ut per Swiss sidereal mode;
-//      oracle: pyswisseph values for all 43 modes + published epoch
+//      oracle: pyswisseph values for all 47 modes + published epoch
 //      anchors (Lahiri/KP/Raman/Fagan-Bradley at J2000).
 //   4. Fixed stars — swe_fixstar2 on sefstars.txt; oracle: published
 //      J2000 tropical positions (Spica 23°50′ Libra, Regulus 29°50′ Leo)

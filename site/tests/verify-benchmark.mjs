@@ -10,7 +10,7 @@ import fs from "node:fs";
 import { createKundliEngine } from "../js/kundli.js";
 
 const ref = JSON.parse(fs.readFileSync(new URL("./reference-benchmark.json", import.meta.url), "utf8"));
-const engine = await createKundliEngine(new URL("../lib/swisseph/wasm/swisseph.wasm", import.meta.url).pathname);
+const engine = await createKundliEngine(new URL("../lib/swisseph-1.1.0/wasm/swisseph.wasm", import.meta.url).pathname);
 const dDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
 let pass = 0, fail = 0; const failures = [], rows = [];
 for (const c of ref.cases) {

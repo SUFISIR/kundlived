@@ -80,7 +80,7 @@ for tb, tp in [("Saturn", "Moon"), ("Jupiter", "Lagna"), ("Mars", "Sun"), ("Rahu
 
 # --- 3. Ayanamsa values for every Swiss sidereal mode at the birth JD ---
 rec["ayanamsas"] = {}
-for mode in range(0, 43):
+for mode in range(0, 47):  # modes 0..46 (43-46 added by swisseph-wasm 1.1.0)
     swe.set_sid_mode(mode, 0, 0)
     rec["ayanamsas"][str(mode)] = round(swe.get_ayanamsa_ut(jd_ut), 6)
 swe.set_sid_mode(swe.SIDM_LAHIRI, 0, 0)

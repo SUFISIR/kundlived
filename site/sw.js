@@ -5,7 +5,7 @@
 // app, not just the shell page. Strategy unchanged (see below).
 // HTML/CSS/JS are network-first, so a pushed fix shows on the first
 // reload and the cache only serves when offline. The Swiss Ephemeris
-// engine files under lib/swisseph/ are cache-first AND written into the
+// engine files under lib/swisseph-1.1.0/ are cache-first AND written into the
 // cache on first fetch, so after the first load the whole site —
 // engine included — works fully offline.
 // The service worker itself never sends birth data anywhere; it only
@@ -20,7 +20,7 @@
 // The Google Analytics script itself is cross-origin: the fetch
 // handler below ignores cross-origin requests entirely, so gtag.js
 // is never precached or runtime-cached by this worker.
-const CACHE = "kundlived-v31-designfix";
+const CACHE = "kundlived-v32-swisseph110";
 const SHELL = [
   "./",
   "./index.html",
@@ -112,7 +112,7 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
 
   // Engine files: cache-first, and stored on first successful fetch.
-  if (url.pathname.includes("/lib/swisseph/")) {
+  if (url.pathname.includes("/lib/swisseph-1.1.0/")) {
     event.respondWith(
       caches.match(event.request).then((cached) => {
         if (cached) return cached;

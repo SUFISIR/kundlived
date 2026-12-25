@@ -2,7 +2,7 @@
  * kundli.js — Vedic kundli calculation layer (Phase 1).
  *
  * Our own JavaScript Jyotish layer on top of the Swiss Ephemeris
- * (vendored `swisseph-wasm`, GPL-3.0). Runs identically in the browser
+ * (vendored `swisseph-wasm` 1.1.0, AGPL-3.0-or-later). Runs identically in the browser
  * and in Node (used by tests/verify.mjs).
  *
  * Locked conventions (owner-approved 2026-12-06, see project README):
@@ -17,7 +17,7 @@
  * No birth data ever leaves the device: this module is pure local
  * computation.
  */
-import SwissEph from "../lib/swisseph/src/swisseph.js";
+import SwissEph from "../lib/swisseph-1.1.0/src/swisseph.js";
 
 export const SIGNS = [
   "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra",

@@ -30,8 +30,8 @@
        first interaction finds the bytes already on the device; the
        worker still fetches the same URLs itself. No engine code or
        value changes; browsers on data-saver may ignore them. -->
-  <link rel="prefetch" href="/lib/swisseph/wasm/swisseph.data">
-  <link rel="prefetch" href="/lib/swisseph/wasm/swisseph.wasm">
+  <link rel="prefetch" href="/lib/swisseph-1.1.0/wasm/swisseph.data">
+  <link rel="prefetch" href="/lib/swisseph-1.1.0/wasm/swisseph.wasm">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -94,7 +94,7 @@
       {
         "@type": "Question",
         "name": "Is KundliVed free?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes — completely free, no sign-up, no ads and no paywall. The code is open source under AGPL-3.0 and the calculation engine is the Swiss Ephemeris (GPL-3.0)." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes — completely free, no sign-up, no ads and no paywall. The code is open source under AGPL-3.0 and the calculation engine is the Swiss Ephemeris (AGPL-3.0-or-later)." }
       },
       {
         "@type": "Question",
@@ -633,7 +633,7 @@
               <div><dt>Ayanamsa</dt><dd id="colAyanamsa">—</dd></div>
               <div><dt>Nodes</dt><dd id="nodeTxt">Mean Node</dd></div>
               <div><dt>House System</dt><dd id="colHouse">Whole Sign (Rashi = Bhava)</dd></div>
-              <div><dt>Ephemeris</dt><dd id="colEngine">Swiss Ephemeris (swisseph-wasm 0.1.0) · verified against PyJHora 5.0.6</dd></div>
+              <div><dt>Ephemeris</dt><dd id="colEngine">Swiss Ephemeris 2.10.03 (swisseph-wasm 1.1.0) · verified against PyJHora 5.0.6</dd></div>
             </dl>
             <p class="note-text colophon-link"><a href="#sec-why-differ" id="whyDifferLink" data-i18n="whyDifferLink">Why do other sites show different numbers?</a></p>
 
@@ -937,7 +937,7 @@
             <div class="table-scroll"><table class="kv-table" id="ayanamsaTable"></table></div>
             <div id="ayanamsaFlips"></div>
             <details class="math-source"><summary data-i18n="showMath">Show Math &amp; Source</summary>
-              <p>Method: swe_get_ayanamsa_ut for each of the 43 Swiss sidereal modes at the birth Julian day; positions are the chart's tropical longitudes minus each mode's ayanamsa. Values are verified against pyswisseph for all 43 modes and against published J2000 anchors (Lahiri 23.86°, KP 23.76°, Raman 22.41°, Fagan–Bradley 24.74°) in our test battery. The dasha shift is the change in the Moon's Vimshottari balance, in days; when the starting lord itself changes, that is shown instead. Your chart itself always uses Lahiri unless you change it — this panel changes nothing.</p>
+              <p>Method: swe_get_ayanamsa_ut for each of the 47 Swiss sidereal modes at the birth Julian day; positions are the chart's tropical longitudes minus each mode's ayanamsa. Values are verified against pyswisseph for all 47 modes and against published J2000 anchors (Lahiri 23.86°, KP 23.76°, Raman 22.41°, Fagan–Bradley 24.74°) in our test battery. The dasha shift is the change in the Moon's Vimshottari balance, in days; when the starting lord itself changes, that is shown instead. Your chart itself always uses Lahiri unless you change it — this panel changes nothing.</p>
             </details>
           </div>
 
@@ -1630,11 +1630,11 @@
           </div></div>
         </div>
 
-        <div class="acc-item" id="sec-licences" data-category="licences" data-keywords="licence licences agpl gpl open source swiss ephemeris code repository github">
+        <div class="acc-item" id="sec-licences" data-category="licences" data-keywords="licence licences agpl open source swiss ephemeris code repository github">
           <h3 class="acc-head"><button type="button" class="acc-trigger" aria-expanded="false">
             <span class="acc-badge" data-i18n="accPillLic">Licences</span>
             <span class="acc-title" data-i18n="accLicT">Licences &amp; open source</span>
-            <span class="acc-sum" data-i18n="accLicS">AGPL-3.0 site code, GPL-3.0 Swiss Ephemeris — the full source is published.</span>
+            <span class="acc-sum" data-i18n="accLicS">AGPL-3.0 site code and Swiss Ephemeris engine — the full source is published.</span>
             <span class="acc-chevron" aria-hidden="true">▾</span>
           </button></h3>
           <div class="acc-body"><div class="acc-body-inner">
@@ -1785,7 +1785,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>For study and guidance only. KundliVed is open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, GPL-3.0) — <a href="#sec-licences" id="footerSourceLink">Licences &amp; Source</a> · <a href="guides/accuracy">Accuracy</a> · <a href="guides/corrections">Corrections log</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="/press/">Press</a> · <a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> · <a href="/hi/">हिन्दी</a> · <a href="/panchang-today/">Panchang Today by City</a> · <a href="/calendar/">Festival Calendar</a> · <a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> · <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> · <a href="/follow/">Follow</a> · <a href="/feed.xml">RSS</a> · <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report a wrong number</a></span>
+      <span>For study and guidance only. KundliVed is open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, AGPL-3.0-or-later) — <a href="https://github.com/SUFISIR/kundlived" target="_blank" rel="noopener">Source code</a> · <a href="#sec-licences" id="footerSourceLink">Licences &amp; Source</a> · <a href="guides/accuracy">Accuracy</a> · <a href="guides/corrections">Corrections log</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="/press/">Press</a> · <a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> · <a href="/hi/">हिन्दी</a> · <a href="/panchang-today/">Panchang Today by City</a> · <a href="/calendar/">Festival Calendar</a> · <a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> · <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> · <a href="/follow/">Follow</a> · <a href="/feed.xml">RSS</a> · <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report a wrong number</a></span>
       <span>KundliVed · Free, transparent Vedic astrology — every number on this site can be audited.</span>
     </div>
   </footer>

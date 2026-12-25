@@ -8,7 +8,7 @@ import fs from "node:fs";
 import { createKundliEngine } from "../js/kundli.js";
 
 const ref = JSON.parse(fs.readFileSync(new URL("./reference-benchmark.json", import.meta.url), "utf8"));
-const engine = await createKundliEngine(new URL("../lib/swisseph/wasm/swisseph.wasm", import.meta.url).pathname);
+const engine = await createKundliEngine(new URL("../lib/swisseph-1.1.0/wasm/swisseph.wasm", import.meta.url).pathname);
 
 // DE440s covers 1849-2150 and the modern ΔT models agree closely;
 // sample every 6th in-range case plus the golden control.

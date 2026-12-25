@@ -2197,7 +2197,7 @@ function receiptLines(chart, meta) {
   dtSecs = lastReceiptMeta?.deltatSecs ?? null;
   const iana = typeof selectedIanaTz !== "undefined" ? selectedIanaTz : null;
   return {
-    engine: `Swiss Ephemeris ${ver} (swisseph-wasm 0.1.0), running in your browser`,
+    engine: `Swiss Ephemeris ${ver} (swisseph-wasm 1.1.0), running in your browser`,
     basis: EPH_BASIS,
     ayanamsa: `${chart.settings.ayanamsaName} · ${fmtDMS(chart.ayanamsa)}`,
     nodes: chart.settings.nodeConvention,
@@ -2582,7 +2582,7 @@ function summaryText() {
     `KundliVed — Birth Chart${m.name ? " for " + m.name : ""}`,
     `Born: ${m.dateStr} ${m.timeStr} · ${m.placeStr} (${m.lat.toFixed(4)}, ${m.lon.toFixed(4)} · ${fmtTz(m.tz)})`,
     `Ayanamsa: ${c.settings.ayanamsaName} ${fmtDMS(c.ayanamsa)} · Nodes: ${c.settings.nodeConvention} · Houses: Whole Sign`,
-    `Engine: Swiss Ephemeris (swisseph-wasm 0.1.0), verified against PyJHora 5.0.6`,
+    `Engine: Swiss Ephemeris (swisseph-wasm 1.1.0), verified against PyJHora 5.0.6`,
     `— Chart Receipt —`,
     ...(() => { const r = receiptLines(c, m); return [
       `Engine: ${r.engine}`,
@@ -3436,7 +3436,7 @@ $("benchmarkDetail").innerHTML = `
   <p id="benchmarkIntro">Loading the benchmark…</p>
   <div id="benchmarkBlock"><p class="muted">Loading the benchmark table…</p></div>`;
 $("licencesDetail").innerHTML = `
-  <p>KundliVed's own code is open source under AGPL-3.0. The calculation engine is the Swiss Ephemeris, available under GPL-3.0; the site's source (including this engine build) is published with it, as the licence requires. Full notes: <em>docs/LICENCE-NOTES.md</em> in the repository.</p>
+  <p>KundliVed's own code is open source under <strong>AGPL-3.0</strong>. The calculation engine is <strong>Swiss Ephemeris 2.10.03</strong> (© Astrodienst AG) through the <em>swisseph-wasm</em> 1.1.0 wrapper (© prolaxu), used under <strong>AGPL-3.0-or-later</strong> — the alternative to that licence is a paid Swiss Ephemeris Professional Licence from Astrodienst, which is the route for closed-source use. The engine and this site are provided <strong>without warranty</strong> of any kind. As the AGPL requires, the complete corresponding source of this site, including this engine build, is published: <a href="https://github.com/SUFISIR/kundlived" target="_blank" rel="noopener">Source code</a> (KundliVed repository). The upstream engine source is at <a href="https://github.com/prolaxu/swisseph-wasm/tree/83d3d059930810c80c9e458652e1ae11086e6482" target="_blank" rel="noopener">prolaxu/swisseph-wasm</a> at the exact published revision we ship. One local modification: the engine's data package is repacked without the asteroid ephemeris file (<em>seas_18.se1</em>), which no calculation here reads — no ephemeris value is changed; the notice beside the shipped engine files (<em>lib/swisseph-1.1.0/NOTICE.md</em>) states the details. Full notes: <em>docs/LICENCE-NOTES.md</em> in the repository.</p>
   <p>Place-search data: <strong>GeoNames</strong> (geonames.org), available under <strong>CC BY 4.0</strong>. The built-in gazetteer (Indian towns and world cities, searched on this device from <em>data/places/</em>) is derived from the GeoNames database dump; the scope and generation method are recorded in <em>tools/gen-gazetteer/</em> in the repository. The hand-checked places in the form's own list are KundliVed's and take precedence wherever the two disagree.</p>`;
 
 fetch("data/benchmark-results.json").then((r) => r.json()).then((b) => {

@@ -1293,7 +1293,7 @@ seoPage("hi/index.html", {
     <tbody>${rows}</tbody></table>
     <p>A graha within that span of a sign boundary changes sign between ayanamsas — the
     <a href="/sandhi-calculator">Sandhi boundary checker</a> shows what that means for a
-    birth time. KundliVed's full explorer (all 43 Swiss sidereal modes, with sign, nakshatra
+    birth time. KundliVed's full explorer (all 47 Swiss sidereal modes, with sign, nakshatra
     and sub-lord flips listed per chart) lives in the calculator's Deep Sky tab.</p>
     <h2>Open your chart in any ayanamsa</h2>
     <p>${vals.map((v) => `<a class="wa" href="/?ayanamsa=${v.key}">Chart in ${esc(v.label)}</a>`).join(" ")}</p>
@@ -1953,7 +1953,7 @@ seoPage("hi/index.html", {
     Julian Day — printed on the result, beside a benchmark-verified engine.</p>
     <p>Inside: three chart styles, the ±30-minute Sandhi sensitivity slider, tap-to-inspect
     grahas with Drishti lines, the Dasha Tree with Jump-to-Date, the Three Lenses reading in
-    plain words, and Deep Sky — gochar trigger dates, lifetime eclipse hits, the 43-mode
+    plain words, and Deep Sky — gochar trigger dates, lifetime eclipse hits, the 47-mode
     ayanamsa explorer and your Sade Sati timeline.</p>
     <p>Go deeper: <a href="/compatibility/">the compatibility reading</a>,
     <a href="/dosha-checker/">the dosha checks your chart runs</a>, or
@@ -2368,7 +2368,7 @@ seoPage("hi/index.html", {
     <ul class="tight">
       <li><strong>Every setting printed.</strong> Each chart carries its ayanamsa and value, node convention, house system and engine — plus a Chart Receipt with the Julian Day and the timezone actually applied.</li>
       <li><strong>Nothing stored.</strong> Calculation happens in your browser (Swiss Ephemeris, WebAssembly). Birth data is never kept on a server, and it is sent nowhere unless you switch on the optional cloud cross-check in Advanced settings (off by default) — that check sends the birth date, time and coordinates to the verification API once, and the API stores nothing; saved profiles live only in your browser, on your device.</li>
-      <li><strong>Open source.</strong> The site is published under the AGPL-3.0 licence in <a href="${GH}">the KundliVed repository on GitHub</a>; the calculation engine is the Swiss Ephemeris (GPL-3.0).</li>
+      <li><strong>Open source.</strong> The site is published under the AGPL-3.0 licence in <a href="${GH}">the KundliVed repository on GitHub</a>; the calculation engine is the Swiss Ephemeris (AGPL-3.0-or-later).</li>
       <li><strong>Verified in public.</strong> A 103-chart golden benchmark, an independent Skyfield/JPL DE440 oracle ladder, and a public corrections log — see the <a href="/method/">Method page</a> and the <a href="/guides/accuracy">accuracy guide</a>.</li>
       <li><strong>No invented authority.</strong> Traditional readings are labelled as the tradition's; the site makes no predictions about death, health or legal outcomes, and sells nothing — no gemstones, no remedies, no premium tier.</li>
     </ul>
@@ -2712,7 +2712,7 @@ seoPage("hi/index.html", {
     data), and use it reasonably (cache the files; they are static and cheap, but a million
     uncached hits a day is not reasonable use). The site's code is open source under
     AGPL-3.0 — <a href="${GH}">the KundliVed repository on GitHub</a>; the Swiss Ephemeris
-    library it drives is GPL-3.0. Panchanga values carry their conventions in every file:
+    library it drives is AGPL-3.0-or-later. Panchanga values carry their conventions in every file:
     limbs at sunrise, disc-centre sunrise with no refraction (the PyJHora convention).</p>
     <p>Found a wrong number? <a href="/contact/">Tell us</a> — corrections are published in the
     <a href="/guides/corrections">corrections log</a>.</p>`,

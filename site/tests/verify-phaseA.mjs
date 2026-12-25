@@ -102,7 +102,7 @@ check("eclipse hits sorted + orb-bounded", ecHits.every((h, i) => h.orb <= 3 && 
 
 // --- 3. Ayanamsa explorer ---
 const modes = ayanamsaModes(engine);
-check("ayanamsa mode count", modes.length === 43, `${modes.length}`);
+check("ayanamsa mode count", modes.length === 47, `${modes.length}`);
 const expl = ayanamsaExplorer(engine, chart);
 for (const row of expl) check(`ayanamsa mode ${row.mode} value`, Math.abs(row.value - rc.ayanamsas[String(row.mode)]) < 0.001, `${row.value} vs ${rc.ayanamsas[String(row.mode)]}`);
 const anchors = { SE_SIDM_LAHIRI: 23.86, SE_SIDM_KRISHNAMURTI: 23.76, SE_SIDM_RAMAN: 22.41, SE_SIDM_FAGAN_BRADLEY: 24.74 };

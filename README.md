@@ -112,3 +112,19 @@ Full plan: `~/workspace/your_files/kundli-website-roadmap-all-in-one/kundli-webs
   OFF — see the Privacy bullet above).
 - Left out (judgment rule): Muhurta (could not be verified) — see
   FINAL-REPORT.md "Left out — and why".
+
+## Licence
+
+KundliVed's own code is open source under **AGPL-3.0** (full text in
+[`LICENSE`](LICENSE)). The calculation engine shipped to visitors is
+**Swiss Ephemeris 2.10.03** (© Astrodienst AG) via the
+**swisseph-wasm 1.1.0** wrapper (© prolaxu, vendored in
+`site/lib/swisseph-1.1.0/`), used under **AGPL-3.0-or-later** — the
+alternative is a paid Swiss Ephemeris Professional Licence from
+Astrodienst, which is the route for closed-source use; commercial use
+under the AGPL is permitted as long as the corresponding source stays
+published, as it is here. The engine and this site are provided
+without warranty. See `site/lib/swisseph-1.1.0/NOTICE.md` for the
+upstream revision, integrity hash and the one local modification
+(the asteroid data file removed from the shipped data package), and
+`docs/LICENCE-NOTES.md` for the full working analysis.

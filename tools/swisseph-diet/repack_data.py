@@ -3,7 +3,7 @@
 repack_data.py — the KundliVed WASM diet for the swisseph-wasm data
 package (Phase E).
 
-The shipped Emscripten package (site/lib/swisseph/wasm/swisseph.data)
+The shipped Emscripten package (site/lib/swisseph-1.1.0/wasm/swisseph.data)
 bundles six files. One of them — seas_18.se1, the asteroid ephemeris
 (223,002 bytes) — is never read: no code path in the site computes an
 asteroid body (no SE_AST_OFFSET / asteroid number is ever passed to
@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SITE_WASM = HERE.parent.parent / "site" / "lib" / "swisseph" / "wasm"
+SITE_WASM = HERE.parent.parent / "site" / "lib" / "swisseph-1.1.0" / "wasm"
 DROP = {"seas_18.se1"}
 if "--drop" in sys.argv:
     DROP = set(sys.argv[sys.argv.index("--drop") + 1:])

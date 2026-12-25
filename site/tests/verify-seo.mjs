@@ -225,7 +225,7 @@ check("crawl: zero broken internal links in the deployed tree", broken.length ==
   }
   const app = fs.readFileSync(path.join(SITE_DIR, "index.html"), "utf8");
   check("app: GSC verification tag intact", app.includes('name="google-site-verification"'));
-  check("app: no WASM preload (lazy ephemeris)", !app.includes('rel="preload" href="lib/swisseph'));
+  check("app: no WASM preload (lazy ephemeris)", !app.includes('rel="preload" href="lib/swisseph-1.1.0'));
   check("app: hreflang alternates present", app.includes('hreflang="hi"') && app.includes('hreflang="x-default"'));
 }
 

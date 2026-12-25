@@ -153,7 +153,7 @@ try {
   const { createKundliEngine } = await import("../js/kundli.js");
   const ref = JSON.parse(fs.readFileSync(path.join(SITE_DIR, "tests/reference-benchmark.json"), "utf8"));
   const c = ref.cases.find((x) => x.name === "golden-control");
-  const engine = await createKundliEngine(new URL("../lib/swisseph/wasm/swisseph.wasm", import.meta.url).pathname);
+  const engine = await createKundliEngine(new URL("../lib/swisseph-1.1.0/wasm/swisseph.wasm", import.meta.url).pathname);
   const chart = engine.computeChart({ year: c.dob[0], month: c.dob[1], day: c.dob[2], hour: c.tob[0], minute: c.tob[1], second: Math.floor(c.tob[2] || 0), lat: c.lat, lon: c.lon, tzOffsetMinutes: Math.round(c.tz * 60) });
   const GOLD = { lagna: 195.48410558982937, grahas: [44.56587093033863, 179.99450430478373, 25.99378389240502, 25.94764998267584, 262.89526904224977, 62.783784467286296, 341.5456704370413, 170.7140863182401, 350.7140863182401], tithi: 12, moonNak: 14 };
   const moon = chart.grahas[1];

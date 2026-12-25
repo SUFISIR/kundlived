@@ -200,7 +200,8 @@ try {
     !(await ev(`document.body.textContent`)).includes("design v2+v3") &&
     !(await ev(`document.querySelector('.site-footer').textContent`)).includes("github.com/SUFISIR") &&
     (await ev(`document.querySelector('.site-footer').textContent`)).includes("AGPL-3.0") &&
-    (await ev(`document.getElementById('footerSourceLink').getAttribute('href')`)) === "#sec-licences");
+    (await ev(`document.getElementById('footerSourceLink').getAttribute('href')`)) === "#sec-licences" &&
+    (await ev(`[...document.querySelectorAll('.site-footer a')].some((a) => a.textContent.trim() === 'Source code' && a.href === 'https://github.com/SUFISIR/kundlived')`)) === true);
   await click("#footerSourceLink");
   await waitFor(`document.getElementById('sec-licences').classList.contains('open')`, 5000, "footer deep link");
   log("footer: 'Licences & Source' link opens Method + licences item",
@@ -249,7 +250,7 @@ try {
     (await ev(`document.getElementById('auditNote').textContent`)).includes("Cloud cross-check is OFF"));
   // Phase 0.1: the Chart Receipt prints the verified engine facts.
   log("chart receipt: engine version, DE431 basis, tz + JD lines",
-    (await ev(`document.getElementById('rcEngine').textContent`)).includes("2.10.03") &&
+    (await ev(`document.getElementById('rcEngine').textContent`)).includes("Swiss Ephemeris 2.10.03 (swisseph-wasm 1.1.0)") &&
     (await ev(`document.getElementById('rcBasis').textContent`)).includes("DE431") &&
     (await ev(`document.getElementById('rcTz').textContent`)).includes("Manual offset") &&
     (await ev(`document.getElementById('rcJd').textContent`)).startsWith("2450232.97"));
