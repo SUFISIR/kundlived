@@ -36,7 +36,7 @@ function tapTargets(cx, cy, taps) {
   if (!taps || !taps.length) return "";
   return taps.map((t, i) => {
     const x = cx + (i - (taps.length - 1) / 2) * 25;
-    return `<circle class="planet-tap" cx="${x}" cy="${cy}" r="11" tabindex="0" role="button" data-abbr="${t.abbr}" data-sign="${t.sign}" aria-label="Inspect ${t.label}"/>`;
+    return `<circle class="planet-tap" cx="${x}" cy="${cy}" r="16" tabindex="0" role="button" data-abbr="${t.abbr}" data-sign="${t.sign}" aria-label="Inspect ${t.label}"/>`;
   }).join("");
 }
 
@@ -227,12 +227,14 @@ export function chartSummaryText(style, data) {
     }
   }
   if (placed.length) parts.push(placed.join("; ") + ".");
+  if (data.transits) { const tr=[]; for(let s2=0;s2<12;s2++) for(const raw of data.transits[s2]||[]) tr.push(`${ABBR_NAMES[raw.replace("(R)","")]||raw} transiting ${SIGNS[s2]}`); if(tr.length) parts.push("Live transits: "+tr.join("; ")+"."); }
+  if (data.bindus) parts.push("Sarvashtakavarga bindus by sign: "+data.bindus.map((b,s2)=>`${SIGNS[s2]} ${b}`).join(", ")+".");
   return parts.join(" ");
 }
 
 export function renderChartSvg(style, data) {
   const inner = style === "south" ? renderSouth(data) : style === "east" ? renderEast(data) : renderNorth(data);
   const summary = chartSummaryText(style, data).replace(/"/g, "&quot;");
-  return `<svg class="chart-svg" viewBox="0 0 360 360" role="img" aria-label="${summary}"><desc>${summary}</desc>${inner}</svg>` +
+  return `<svg class="chart-svg" viewBox="0 0 360 360" role="${data.taps?"group":"img"}" aria-label="${summary}"><desc>${summary}</desc>${inner}</svg>` +
     `<span class="sr-only chart-summary">${summary}</span>`;
 }

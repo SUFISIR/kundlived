@@ -45,4 +45,24 @@ check("KP not classical",!/classical KP/.test(idx)&&/20th-century/.test(app));
 check("astrocartography modern label",/astrocartography is a 20th-century/.test(idx));
 check("harmonics not identical",/not identical with, varga/.test(idx));
 check("tz rounding noted",/minute-rounded/.test(app));
+
+// Stage2 UX
+{
+ const idx2=fs.readFileSync(new URL("../index.html",import.meta.url),"utf8");
+ const app2=fs.readFileSync(new URL("../js/app.js",import.meta.url),"utf8");
+ const deep=fs.readFileSync(new URL("../js/deep-panels.js",import.meta.url),"utf8");
+ const guide=fs.readFileSync(new URL("../guides/accuracy.html",import.meta.url),"utf8");
+ const tmpl=fs.readFileSync(new URL("../../tools/gen-pages/template.mjs",import.meta.url),"utf8");
+ check("guide dark accent",guide.includes("--accent:#F0958E"));
+ check("guide skip+main",guide.includes("skip-link")&&guide.includes('<main id="main">'));
+ check("template skip+main",tmpl.includes("skip-link")&&tmpl.includes('<main id="main">'));
+ check("combobox keyboard",app2.includes("aria-activedescendant")&&app2.includes("ArrowDown"));
+ check("tabs roving",app2.includes("b.tabIndex")&&app2.includes('role","tabpanel"'));
+ check("focus trap",app2.includes('e.key === "Tab"'));
+ check("labels nameSearch/wCode",idx2.includes('for="nameSearch"')&&fs.readFileSync(new URL("../widget/index.html",import.meta.url),"utf8").includes('for="wCode"'));
+ check("deep collapsible+index+scope",deep.includes("<details")&&deep.includes("deep-index")&&deep.includes('scope="col"'));
+ check("deep transit missing visible",deep.includes("never silently omitted"));
+ check("vastu lang",deep.includes("VASTU_L")&&!deep.includes("Pehle kamron"));
+ check("deep disclosure hi",deep.includes("विस्तृत विवरण अभी अंग्रेज़ी"));
+}
 console.log(fail?`\n${fail} FAILURES`:"\nALL PASS"); process.exit(fail?1:0);

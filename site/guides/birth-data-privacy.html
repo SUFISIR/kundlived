@@ -20,7 +20,7 @@
   <link rel="icon" href="../icons/icon-192.png" type="image/png">
   <style>
     :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
-    @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#D8C9B4; --border:#4A382C; --accent:#F0958E; --gold:#E3B04B; } }
     * { box-sizing: border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; line-height:1.65; }
     .wrap { max-width:44rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
@@ -30,7 +30,7 @@
     nav a { color:var(--accent); font-weight:600; text-decoration:none; }
     h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.1rem; line-height:1.2; margin:.2rem 0 .6rem; }
     h2 { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.45rem; margin:1.8rem 0 .4rem; }
-    .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+    .kicker { color:#7D550A; font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
     .muted { color:var(--muted); }
     .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; padding:1rem 1.2rem; margin:1.4rem 0; }
     .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
@@ -41,11 +41,13 @@
   <script defer src="/js/analytics-consent.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main" style="position:absolute;left:-9999px;top:0;background:#fff;color:#8C1616;padding:.6rem 1rem;z-index:99" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to main content</a>
   <div class="wrap">
     <header class="site">
       <a class="logo" href="/">Kundli<b>Ved</b></a>
       <nav><a href="/#top">Open the calculator →</a></nav>
     </header>
+<main id="main">
 
     <p class="kicker">KundliVed Guide · Privacy</p>
     <h1>Is my birth data safe on kundli sites?</h1>
@@ -66,7 +68,8 @@
       <li>Is there a deletion route, and does it answer?</li>
     </ul>
 
-    <footer>
+    </main>
+<footer>
       <p>KundliVed — free, transparent Vedic astrology. For study and guidance only.</p>
     </footer>
     <section class="related-guides">

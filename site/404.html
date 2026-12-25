@@ -8,7 +8,7 @@
   <link rel="icon" href="/icons/icon-192.png" type="image/png">
   <style>
     :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; }
-    @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#C9BBA6; --border:#4A382C; } }
+    @media (prefers-color-scheme: dark) { :root { --bg:#1E1511; --surface:#2A1D17; --ink:#F5EBDD; --muted:#D8C9B4; --border:#4A382C; --accent:#F0958E; --gold:#E3B04B; } }
     * { box-sizing: border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; line-height:1.65; }
     .wrap { max-width:44rem; margin:0 auto; padding:1.5rem 1.1rem 3rem; }
@@ -16,7 +16,7 @@
     .logo { font-family:"Cormorant Garamond", Georgia, serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
     .logo b { color:var(--accent); }
     h1 { font-family:"Cormorant Garamond", Georgia, serif; font-size:2.1rem; line-height:1.2; margin:.2rem 0 .6rem; }
-    .kicker { color:var(--gold); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
+    .kicker { color:#7D550A; font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; }
     .muted { color:var(--muted); }
     .cta { display:inline-block; background:var(--accent); color:#FFF7EA; padding:.7rem 1.3rem; border-radius:.55rem; font-weight:700; text-decoration:none; margin-top:.6rem; }
     ul.tight { margin:.4rem 0; padding-left:1.2rem; }
@@ -30,11 +30,13 @@
   <script defer src="/js/analytics-consent.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#main" style="position:absolute;left:-9999px;top:0;background:#fff;color:#8C1616;padding:.6rem 1rem;z-index:99" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'">Skip to main content</a>
   <div class="wrap">
     <header class="site">
       <a class="logo" href="/">Kundli<b>Ved</b></a>
       <nav><a href="/" style="color:var(--accent);font-weight:600;text-decoration:none;">Birth Chart Calculator</a></nav>
     </header>
+<main id="main">
     <p class="kicker">404</p>
     <h1>This page isn't in the chart</h1>
     <p>The address you followed doesn't exist on KundliVed — it may have been moved when
@@ -49,7 +51,8 @@
       <li><a href="/guides/">Guides</a> — learn to read your chart, one topic at a time.</li>
     </ul>
     <p><a class="cta" href="/">Go to the calculator</a></p>
-    <footer>
+    </main>
+<footer>
       <p><a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="/press/">Press</a> · AGPL-3.0</p>
     </footer>
   </div>

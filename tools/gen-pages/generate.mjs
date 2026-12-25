@@ -3803,11 +3803,11 @@ write("api/v1/index.json", JSON.stringify({
     as the <a href="/kundli-matching/">full matching report</a>, North Indian mode)
     on the two birth Moons, in your browser.</p>
     <div class="card">
-      <h3>Partner A</h3>
+      <h2>Partner A</h2>
       <label>Date of birth <input type="date" id="aDob"></label>
       <label>Time <input type="time" id="aTob" value="12:00"></label>
       <label>Birthplace <select id="aCity">${cityOptionsCalc}</select></label>
-      <h3>Partner B</h3>
+      <h2>Partner B</h2>
       <label>Date of birth <input type="date" id="bDob"></label>
       <label>Time <input type="time" id="bTob" value="12:00"></label>
       <label>Birthplace <select id="bCity">${cityOptionsCalc}</select></label>
@@ -3847,8 +3847,8 @@ write("api/v1/index.json", JSON.stringify({
     points and are covered in the full report; a score alone is not a verdict on a
     marriage, and KundliVed does not present it as one.</p>
     <h2>Questions people ask</h2>
-    <h3>What is a good Gun Milan score?</h3><p>The tradition reads 18 of 36 as the usual acceptability line, with the koota pattern mattering alongside the total.</p>
-    <h3>Does this page store the two birth details?</h3><p>No — both charts are computed in your browser; nothing is uploaded.</p>`,
+    <h2>What is a good Gun Milan score?</h2><p>The tradition reads 18 of 36 as the usual acceptability line, with the koota pattern mattering alongside the total.</p>
+    <h2>Does this page store the two birth details?</h2><p>No — both charts are computed in your browser; nothing is uploaded.</p>`,
   });
 
   /* ---------- B5: the 2027 calendar cluster ------------------------ */

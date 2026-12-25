@@ -1048,3 +1048,21 @@ summary:focus-visible, .seg button:focus-visible,
 /* Sample-chart action: readable white text in every interactive state. */
 #loadSampleBtn, #loadSampleBtn:hover, #loadSampleBtn:active, #loadSampleBtn:focus, #loadSampleBtn:focus-visible { color:#fff !important; background:#7f1717 !important; border-color:#7f1717 !important; }
 #loadSampleBtn:focus-visible { outline:3px solid #c68b17 !important; outline-offset:3px; }
+
+/* Cycle1 UX fixes */
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--surface);color:var(--accent);padding:.6rem 1rem;z-index:999}
+.skip-link:focus{left:0}
+.ac-list li.ac-active{background:var(--surface-2);outline:2px solid var(--focus)}
+button,a.btn-primary,a.btn-outline,.seg button,.result-tabs button{min-height:44px}
+.planet-tap{min-width:44px;min-height:44px}
+.deep-panel>summary{cursor:pointer;min-height:44px}
+.deep-index{margin:.6rem 0;line-height:2}
+@media (max-width:480px){
+  .kv-table{font-size:.82rem}
+  .kv-table th,.kv-table td{padding:.3rem .35rem;overflow-wrap:anywhere}
+  .table-scroll{max-width:100vw}
+}
+:root{--border-strong:#8A7A63}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--border-strong:#7A74A8}}
+:root[data-theme="dark"]{--border-strong:#7A74A8}
+input,select,textarea{border-color:var(--border-strong)}

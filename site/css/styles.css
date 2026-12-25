@@ -1760,12 +1760,12 @@ details.md-block > summary .md-dates { white-space: nowrap; }
 .planet-tap { fill: transparent; stroke: none; cursor: pointer; pointer-events: all; }
 .planet-tap:focus { outline: none; stroke: var(--color-accent); stroke-width: 1.6; fill: rgba(200, 146, 27, 0.15); }
 .planet-tap:hover { fill: rgba(200, 146, 27, 0.15); }
-.chart-transit { fill: #2f8f6b; font-weight: 700; }
+.chart-transit { fill: #1E6B4A; font-weight: 700; }
 .planet-detail { border: 1px solid var(--line); border-radius: var(--p-radius-l); padding: 0.6rem 0.9rem; margin-top: 0.6rem; }
 .planet-detail[hidden] { display: none; }
 .planet-detail .pd-head { display: flex; justify-content: space-between; align-items: center; }
 .transit-badges { margin: 0.5rem 0 0; }
-.tag-transit { background: #2f8f6b; color: #fff; border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.78rem; }
+.tag-transit { background: #1E6B4A; color: #fff; border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.78rem; }
 .toolbar-select { max-width: 9.5rem; }
 .sens-slider-box { border-top: 1px dashed var(--line); margin-top: 0.8rem; padding-top: 0.6rem; }
 .sens-slider-box input[type="range"] { width: 100%; }
@@ -1891,3 +1891,7 @@ details.md-block.jump-hl { border-color: var(--marigold); box-shadow: 0 0 0 2px 
 details.adv-settings { margin-top: 0.8rem; }
 details.adv-settings > summary { cursor: pointer; font-size: 0.88rem; }
 .adv-current { font-weight: 600; }
+
+@media (prefers-color-scheme:dark){:root:not([data-theme]) .chart-transit{fill:#7ED492}:root:not([data-theme]) .drishti-line{opacity:1}}
+:root[data-theme="dark"] .chart-transit{fill:#7ED492}
+:root[data-theme="dark"] .drishti-line{opacity:1}

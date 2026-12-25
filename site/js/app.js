@@ -310,7 +310,16 @@ const PLACE_FIELDS = [
   { inputId: "b-place", listId: "b-cityList", latId: "b-lat", lonId: "b-lon", tzId: "b-tz", key: "b", dateId: "b-date", timeId: "b-time", onPick: null },
   { inputId: "d-place", listId: "d-cityList", latId: "d-lat", lonId: "d-lon", tzId: "d-tz", key: "d", dateId: "d-date", timeId: null, onPick: null },
 ];
+function syncCombobox(f){
+  const items=[...f.list.querySelectorAll("li")];
+  items.forEach((li,i)=>{ li.id=f.listId+"-opt-"+i; li.setAttribute("aria-selected", String(i===f.activeIdx)); });
+  const open=f.list.classList.contains("open")&&items.length>0;
+  f.input.setAttribute("aria-expanded", String(open));
+  if(open&&f.activeIdx>=0&&items[f.activeIdx]) f.input.setAttribute("aria-activedescendant", items[f.activeIdx].id);
+  else f.input.removeAttribute("aria-activedescendant");
+}
 for (const f of PLACE_FIELDS) {
+  f.activeIdx=-1;
   f.input = $(f.inputId);
   f.list = $(f.listId);
   f.gazTimer = null; f.gazToken = 0;
@@ -325,7 +334,17 @@ for (const f of PLACE_FIELDS) {
     const li = e.target.closest("li");
     if (li) { e.preventDefault(); li.click(); }
   });
-  f.input.addEventListener("input", (e) => {
+  new MutationObserver(()=>syncCombobox(f)).observe(f.list,{childList:true,attributes:true,attributeFilter:["class"]});
+  f.input.addEventListener("keydown",(e)=>{
+    const items=[...f.list.querySelectorAll("li")];
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); if(!items.length)return;
+      f.list.classList.add("open");
+      f.activeIdx=e.key==="ArrowDown"?Math.min(items.length-1,f.activeIdx+1):Math.max(0,f.activeIdx-1);
+      items.forEach((li,i)=>li.classList.toggle("ac-active",i===f.activeIdx)); syncCombobox(f); }
+    else if(e.key==="Enter"&&f.activeIdx>=0&&items[f.activeIdx]){ e.preventDefault(); items[f.activeIdx].click(); f.activeIdx=-1; syncCombobox(f); }
+    else if(e.key==="Escape"){ f.list.classList.remove("open"); f.activeIdx=-1; syncCombobox(f); }
+  });
+  f.input.addEventListener("input", (e) => { f.activeIdx=-1;
     // The gazetteer/web lookups go FIRST: the curated branch below
     // returns early when nothing curated matches, and a town that is
     // only in the gazetteer must still be searched. Both lookups are
@@ -2404,9 +2423,11 @@ function renderAll(chart) {
   renderKP(lastKp);
   buildCompareForm(chart);
   renderPhaseA(chart);
-  (async () => { try {
+  (async () => { const host0=$("deepPanelsBlock"); if(host0&&!host0.textContent.trim()) host0.innerHTML=`<p class="note-text" role="status">${tx("Loading complete analysis…","पूर्ण विश्लेषण लोड हो रहा है…","संपूर्ण विश्लेषण लोड होत आहे…","முழு பகுப்பாய்வு ஏற்றப்படுகிறது…")}</p>`;
+    try {
     const host = $("deepPanelsBlock");
     if (host) {
+      if(!lastGochar && lastInput){ try{ lastGochar=await ephem.call("COMPUTE_GOCHAR",{tzOffsetMinutes:lastInput.tzOffsetMinutes,ayanamsaKey:state.ayanamsa}); lastGocharKey=`${lastInput.tzOffsetMinutes}|${state.ayanamsa}`; }catch{} }
       let weakest = 0;
       if (lastAdv?.shadbala?.ratios) for (let p = 1; p < 7; p++) if (lastAdv.shadbala.ratios[p] < lastAdv.shadbala.ratios[weakest]) weakest = p;
       const transitRows = lastGochar ? lastGochar.rows.map((r) => { const abs = ((r.abs + (lastGochar.delta || 0)) % 360 + 360) % 360; return { name: r.name, abs, sign: Math.floor(abs / 30), degree: abs % 30 }; }) : [];
@@ -2422,9 +2443,12 @@ function renderAll(chart) {
         transitRows,
       });
       const vHost = $("vastuBlock");
-      if (vHost && !vHost.dataset.bound) { vHost.innerHTML = vastuFormHtml(); bindVastu(vHost); vHost.dataset.bound = "1"; }
+      if (vHost && vHost.dataset.lang!==lang) { const prev={}; vHost.querySelectorAll("[data-vastu-room]").forEach(sel=>{if(sel.value)prev[sel.dataset.vastuRoom]=sel.value;});
+        vHost.innerHTML = vastuFormHtml(lang); bindVastu(vHost,lang); vHost.dataset.bound="1"; vHost.dataset.lang=lang;
+        vHost.querySelectorAll("[data-vastu-room]").forEach(sel=>{if(prev[sel.dataset.vastuRoom])sel.value=prev[sel.dataset.vastuRoom];}); }
     }
-  } catch (e) { console.warn("deep panels", e); } })();
+  } catch (e) { const host=$("deepPanelsBlock"); if(host){ host.innerHTML=`<p class="note-text" role="alert">${tx("Complete analysis failed to load.","पूर्ण विश्लेषण लोड नहीं हुआ।","संपूर्ण विश्लेषण लोड झाले नाही.","முழு பகுப்பாய்வு ஏற்றப்படவில்லை.")} ${esc(e.message)}</p><button type="button" class="btn-outline" id="deepRetryBtn">${tx("Retry","फिर कोशिश करें","पुन्हा प्रयत्न करा","மீண்டும் முயற்சிக்கவும்")}</button>`;
+    $("deepRetryBtn")?.addEventListener("click",()=>renderAll(lastChart)); } } })();
   if (pendingResultScroll) $("result").scrollIntoView({ behavior: kvScrollBehavior(), block: "start" });
   pendingResultScroll = true;
 }
@@ -2869,7 +2893,7 @@ $("matchBtn").addEventListener("click", async () => {
         : `<p><strong>${label} Dosha:</strong> present by the raw koota (0 points), and none of the classical cancellations checked here applies.</p>`;
     $("matchFlags").innerHTML = flagLine("Nadi", gm.flags.nadi) + flagLine("Bhakoota", gm.flags.bhakoot);
     $("matchFlags").innerHTML += explainLink("/guides/what-is-gun-milan", "What is Gun Milan (Ashtakoota)? The 36 points explained", "गुण मिलान (अष्टकूट) क्या है? 36 अंक समझें", "गुण मिलन (अष्टकूट) म्हणजे काय? 36 गुण समजून घ्या", "குண மிலன் (அஷ்டகூடம்) என்றால் என்ன? 36 புள்ளிகள் விளக்கம்");
-    try { const dkHost = $("dashakootaBlock"); if (dkHost) { const { dashakootaHtml } = await loadDeepPanels(); dkHost.innerHTML = dashakootaHtml(dashakoota(gMoon.abs, bMoon.abs)); } } catch (e) { console.warn("dashakoota", e); }
+    try { const dkHost = $("dashakootaBlock"); if (dkHost) { dkHost.innerHTML=`<p class="note-text" role="status">Loading Dashakoota…</p>`; const { dashakootaHtml } = await loadDeepPanels(); dkHost.innerHTML = dashakootaHtml(dashakoota(gMoon.abs, bMoon.abs)); } } catch (e) { const dkHost=$("dashakootaBlock"); if(dkHost) dkHost.innerHTML=`<p class="note-text" role="alert">Dashakoota failed to load: ${esc(e.message)}</p><button type="button" class="btn-outline" onclick="document.getElementById('matchBtn').click()">Retry matching</button>`; }
     const notes = deepCompare(gChart, bChart, "Partner A", "Partner B");
     const gm2 = doshaChecks(gChart).manglik, bm2 = doshaChecks(bChart).manglik;
     const mStatus = (m) => !m.present ? "not present" : m.effective ? "present, no cancellation found" : "present but cancelled (" + m.cancellations[0] + ")";
@@ -3819,7 +3843,11 @@ function setResultTab(name) {
     const on = b.dataset.rtab === name;
     b.classList.toggle("active", on);
     b.setAttribute("aria-selected", String(on));
+    b.tabIndex = on ? 0 : -1;
+    if(!b.id) b.id="rtab-"+b.dataset.rtab;
+    b.setAttribute("aria-controls","result");
   });
+  const res=$("result"); if(res){res.setAttribute("role","tabpanel"); const act=document.querySelector(`[data-rtab="${name}"]`); if(act)res.setAttribute("aria-labelledby",act.id);}
   if (tabChanged) for (const el of visible) if (el && !el.classList.contains("result-tab-hidden")) kvEnter(el, "kv-tab-enter");
 }
 // Item 11.3: ONE "Tradition Lens" dropdown (the old 4-pill switcher is
@@ -3836,6 +3864,10 @@ function applySystem(sys) {
 $("systemSelect")?.addEventListener("change", () => applySystem($("systemSelect").value));
 document.querySelectorAll("[data-rtab]").forEach((b) => {
   b.addEventListener("click", () => setResultTab(b.dataset.rtab));
+  b.addEventListener("keydown",(e)=>{ const tabs=[...document.querySelectorAll("[data-rtab]")]; const i=tabs.indexOf(b);
+    let j=null; if(e.key==="ArrowRight")j=(i+1)%tabs.length; else if(e.key==="ArrowLeft")j=(i-1+tabs.length)%tabs.length;
+    else if(e.key==="Home")j=0; else if(e.key==="End")j=tabs.length-1;
+    if(j!==null){e.preventDefault(); setResultTab(tabs[j].dataset.rtab); tabs[j].focus();} });
 });
 setResultTab("overview");
 // Fresh loads without a deep link start at the top: the browser's
@@ -4101,12 +4133,14 @@ function showToast(msg, ms = 2600) {
     drawer.hidden = false;
     if (backdrop) backdrop.hidden = false;
     $("drawerBtn")?.setAttribute("aria-expanded", "true");
+    $("drawerCloseBtn")?.focus();
   };
   const closeDrawer = () => {
     if (!drawer) return;
     drawer.hidden = true;
     if (backdrop) backdrop.hidden = true;
     $("drawerBtn")?.setAttribute("aria-expanded", "false");
+    if(drawer.contains(document.activeElement)) $("drawerBtn")?.focus();
     const menu = $("exportMenu");
     if (menu && !menu.hidden) { menu.hidden = true; $("exportBtn")?.setAttribute("aria-expanded", "false"); }
   };
@@ -4168,6 +4202,12 @@ function showToast(msg, ms = 2600) {
   $("profilesModalClose")?.addEventListener("click", closeProfiles);
   modal?.addEventListener("click", (e) => { if (e.target === modal) closeProfiles(); });
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Tab") { const host=(modal&&!modal.hidden)?modal:(drawer&&!drawer.hidden)?drawer:null;
+      if(host){ const f=[...host.querySelectorAll("a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex='-1'])")].filter(el=>el.offsetParent!==null);
+        if(f.length){ const first=f[0],last=f[f.length-1];
+          if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+          else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();} } }
+      return; }
     if (e.key !== "Escape") return;
     if (modal && !modal.hidden) closeProfiles();
     else if (drawer && !drawer.hidden) closeDrawer();

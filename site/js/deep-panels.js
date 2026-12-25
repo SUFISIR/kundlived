@@ -16,9 +16,10 @@ import { expandedYogas, professionPanel, muhurtaActivity, MUHURTA_ACTIVITY_NAMES
 import { SIGNS } from "./kundli.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const tbl = (head, rows) => `<div class="table-scroll"><table class="kv-table"><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+const tbl = (head, rows, caption="") => `<div class="table-scroll"><table class="kv-table">${caption?`<caption>${esc(caption)}</caption>`:""}<thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 const note = (t) => `<p class="note-text">${esc(t)}</p>`;
-const panel = (title, body) => `<div class="panel-head" style="margin-top:1.2rem"><h3>${esc(title)}</h3></div>${body}`;
+let panelSeq=0;
+const panel = (title, body) => { const id="deep-panel-"+(++panelSeq); return `<details class="deep-panel" id="${id}" open><summary class="panel-head" style="margin-top:1.2rem"><h3 style="display:inline">${esc(title)}</h3></summary>${body}</details>`; };
 // In-sign degree display: never round up to an impossible 30.0°.
 const deg = (d) => Math.min(Math.max(d, 0), 29.99).toFixed(2) + "°";
 // Panel-title i18n (HI/MR/TA); body notes remain English and are
@@ -132,6 +133,7 @@ export function renderDeepPanels(chart, adv, opts = {}) {
   /* ---- 6. Gochar vedha/kakshya + double transit + muhurta today ---- */
   try {
     const rows = opts.transitRows || [];
+    if (!rows.length) out.push(panel(ttl("vedha","Gochar vedha / double transit / muhurta / kakshya"), note("Loading today's transits… if this note remains, regenerate the chart — these panels need today's gochar and are never silently omitted.")));
     if (rows.length) {
       const vRows = rows.filter((r) => r.name !== "Ketu").map((r) => {
         const house = ((r.sign - moon.sign + 12) % 12) + 1;
@@ -213,34 +215,42 @@ export function renderDeepPanels(chart, adv, opts = {}) {
       secs + conv + note(comb.disclaimer || "Methods are shown side by side with their labels; convergence is noted only where two or more methods point to the same graha. No accuracy percentage is claimed.")));
   } catch (e) { out.push(panel("Combined analysis", note("Unavailable: " + e.message))); }
 
-  return out.join("");
+  const DISC={hi:"नोट: पैनल शीर्षक हिन्दी में हैं; विस्तृत विवरण अभी अंग्रेज़ी में है।",mr:"टीप: पॅनेल शीर्षके मराठीत आहेत; तपशीलवार मजकूर सध्या इंग्रजीत आहे.",ta:"குறிப்பு: பலகைத் தலைப்புகள் தமிழில் உள்ளன; விரிவான உரை இப்போது ஆங்கிலத்தில் உள்ளது."};
+  const disc = DISC[opts.lang] ? `<p class="note-text" lang="${opts.lang}">${DISC[opts.lang]}</p>` : "";
+  const titles=[...out.join("").matchAll(/id="(deep-panel-\d+)"[^>]*><summary[^>]*><h3[^>]*>([^<]+)</g)];
+  const index = titles.length?`<nav class="deep-index" aria-label="Complete analysis index"><strong>Index:</strong> ${titles.map(m=>`<a href="#${m[1]}">${esc(m[2].split(" (")[0])}</a>`).join(" · ")}</nav>`:"";
+  return disc+index+out.join("");
 }
 
 /* Vastu interactive block: selects per room, evaluated on-device. */
-export function vastuFormHtml() {
+const VASTU_L={en:{intro:"Optional: tell us where each room sits (direction from the centre of the home). Checked on this device only; no score, no demolition or product advice — usage rearrangement suggestions only, each rule labelled classical-theme or modern convention.",notset:"— not set —",btn:"Check Vastu",empty:"Please choose the direction of at least one room first.",fail:"Vastu check failed: "},
+hi:{intro:"वैकल्पिक: बताएं प्रत्येक कमरा कहाँ है (घर के केंद्र से दिशा)। केवल इस डिवाइस पर जाँच; कोई स्कोर या तोड़-फोड़ सलाह नहीं।",notset:"— नहीं चुना —",btn:"वास्तु जाँचें",empty:"पहले कम से कम एक कमरे की दिशा चुनें।",fail:"वास्तु जाँच विफल: "},
+mr:{intro:"ऐच्छिक: प्रत्येक खोली कुठे आहे ते सांगा (घराच्या केंद्रापासून दिशा). फक्त या डिव्हाइसवर तपासणी; गुण किंवा पाडापाडीचा सल्ला नाही.",notset:"— निवडले नाही —",btn:"वास्तू तपासा",empty:"आधी किमान एका खोलीची दिशा निवडा.",fail:"वास्तू तपासणी अयशस्वी: "},
+ta:{intro:"விருப்பம்: ஒவ்வொரு அறையும் எங்குள்ளது என்று கூறுங்கள் (வீட்டின் மையத்திலிருந்து திசை). இந்த சாதனத்தில் மட்டும் சோதனை; மதிப்பெண் அல்லது இடிப்பு ஆலோசனை இல்லை.",notset:"— தேர்வு செய்யவில்லை —",btn:"வாஸ்து சோதிக்கவும்",empty:"முதலில் குறைந்தது ஒரு அறையின் திசையைத் தேர்ந்தெடுக்கவும்.",fail:"வாஸ்து சோதனை தோல்வி: "}};
+export function vastuFormHtml(lang="en") { const L=VASTU_L[lang]||VASTU_L.en;
   const dirs = DIRECTIONS.map((d) => `<option value="${esc(d.code || d)}">${esc(d.name || d.code || d)}</option>`).join("");
   const rooms = VASTU_RULES.map((r) =>
-    `<label class="field"><span class="field-label">${esc(r.label || r.room)}</span><select data-vastu-room="${esc(r.room)}"><option value="">— not set —</option>${dirs}</select></label>`).join("");
-  return `<p class="note-text">Optional: tell us where each room sits (direction from the centre of the home). Checked on this device only; no score, no demolition or product advice — usage rearrangement suggestions only, each rule labelled classical-theme or modern convention.</p>
+    `<label class="field"><span class="field-label">${esc(r.label || r.room)}</span><select data-vastu-room="${esc(r.room)}"><option value="">${L.notset}</option>${dirs}</select></label>`).join("");
+  return `<p class="note-text">${L.intro}</p>
     <div class="form-row">${rooms}</div>
-    <div class="kv-actions"><button class="btn-primary" type="button" id="vastuBtn">Check Vastu</button></div>
+    <div class="kv-actions"><button class="btn-primary" type="button" id="vastuBtn">${L.btn}</button></div>
     <div id="vastuResult"></div>`;
 }
 
-export function bindVastu(root) {
+export function bindVastu(root, lang="en") { const L=VASTU_L[lang]||VASTU_L.en;
   const btn = root.querySelector("#vastuBtn");
   if (!btn) return;
   btn.onclick = () => {
     const rooms = {};
     root.querySelectorAll("[data-vastu-room]").forEach((s) => { if (s.value) rooms[s.dataset.vastuRoom] = s.value; });
     const host = root.querySelector("#vastuResult");
-    if (!Object.keys(rooms).length) { host.innerHTML = note("Pehle kamron ki disha chunein."); return; }
+    if (!Object.keys(rooms).length) { host.innerHTML = note(L.empty); return; }
     try {
       const res = evaluateVastu({ rooms });
       const rows = res.rooms.map((r) => `<tr><td>${esc(r.label || r.room)}</td><td>${esc(r.zone)}</td><td>${esc(r.verdict)}</td><td class="note-text">${esc(r.reason || "")} ${esc(r.suggestion || "")}</td><td class="note-text">${esc(r.source || "")} (${esc(r.sourceKind || "")})</td></tr>`);
       host.innerHTML = tbl(["Room", "Zone", "Verdict", "Reason / suggestion", "Source"], rows) +
         (res.notes || []).map(note).join("");
-    } catch (e) { host.innerHTML = note("Vastu check failed: " + e.message); }
+    } catch (e) { host.innerHTML = note(L.fail + e.message); }
   };
 }
 
