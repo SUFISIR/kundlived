@@ -165,13 +165,17 @@ def main():
     # Rate limit burst → 429 (default cap: 60 /api requests per minute
     # per IP; this suite has already used some of the window). Runs last.
     got_429 = False
+    # Invalid birth date exits before expensive ephemeris work, keeping
+    # this abuse-control test fast enough to stay inside the 60-second
+    # rate window while still passing through the same API middleware.
+    rate_probe = {**base, "dob": "not-a-date"}
     for i in range(100):
         # A caller-supplied X-Forwarded-For value must not create a new
         # rate-limit identity. Render supplies True-Client-IP at its edge;
         # local runs use the socket peer. Unique spoofed values must still
         # hit the same per-client bucket.
         spoof = {"X-Forwarded-For": f"198.51.100.{(i % 250) + 1}"}
-        if post_status("/api/kundli", base, spoof) == 429:
+        if post_status("/api/kundli", rate_probe, spoof) == 429:
             got_429 = True
             break
     ok("rate limit burst resists spoofed X-Forwarded-For → 429", got_429)
