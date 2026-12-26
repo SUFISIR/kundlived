@@ -2,28 +2,28 @@
  "city": "Patna",
  "citySlug": "patna",
  "state": "Bihar",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
+ "date": "2026-12-27",
+ "weekday": "Sunday (Ravivara)",
  "sunrise": "06:37",
- "sunset": "17:01",
+ "sunset": "17:02",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Chaturthi",
+  "number": 19
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 1,
-  "lord": "Jupiter"
+  "name": "Ashlesha",
+  "pada": 2,
+  "lord": "Mercury"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "10:31 – 11:49",
- "yamaganda": "14:25 – 15:43",
- "gulika": "07:55 – 09:13",
+ "yoga": "Vishkambha",
+ "karana": "Balava",
+ "moonSign": "Cancer",
+ "rahuKaal": "15:44 – 17:02",
+ "yamaganda": "11:50 – 13:08",
+ "gulika": "14:26 – 15:44",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.234
+  "valueDeg": 24.2341
  },
  "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

@@ -13,40 +13,8 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:panchang-varanasi-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:Chaturdashi · Rohini — Varanasi Panchang
-DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana Vanija. Sunrise 06:44\, sunset 17:09. Full day: https://kundlived.pages.dev/panchanga/varanasi/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-varanasi-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;TZID=Asia/Kolkata:20261223T115700
-DTEND;TZID=Asia/Kolkata:20261223T131500
-SUMMARY:Rahu Kaal — Varanasi
-DESCRIPTION:Rahu Kaal in Varanasi: 11:57 – 13:15 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
-UID:panchang-varanasi-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Purnima · Ardra — Varanasi Panchang
-DESCRIPTION:Tithi Purnima\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bava. Sunrise 06:44\, sunset 17:10. Full day: https://kundlived.pages.dev/panchanga/varanasi/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-varanasi-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;TZID=Asia/Kolkata:20261224T131500
-DTEND;TZID=Asia/Kolkata:20261224T143300
-SUMMARY:Rahu Kaal — Varanasi
-DESCRIPTION:Rahu Kaal in Varanasi: 13:15 – 14:33 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
 UID:panchang-varanasi-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Dwitiya · Punarvasu — Varanasi Panchang
@@ -54,7 +22,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 1\, Yoga Brahma\, Karana Ta
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261225T103900
 DTEND;TZID=Asia/Kolkata:20261225T115800
 SUMMARY:Rahu Kaal — Varanasi
@@ -62,7 +30,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 10:39 – 11:58 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Tritiya · Pushya — Varanasi Panchang
@@ -70,7 +38,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T092200
 DTEND;TZID=Asia/Kolkata:20261226T104000
 SUMMARY:Rahu Kaal — Varanasi
@@ -78,7 +46,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 09:22 – 10:40 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Chaturthi · Ashlesha — Varanasi Panchang
@@ -86,7 +54,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 2\, Yoga Vishkambha\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T155300
 DTEND;TZID=Asia/Kolkata:20261227T171200
 SUMMARY:Rahu Kaal — Varanasi
@@ -94,7 +62,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 15:53 – 17:12 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Panchami · Magha — Varanasi Panchang
@@ -102,7 +70,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitil
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T080400
 DTEND;TZID=Asia/Kolkata:20261228T092200
 SUMMARY:Rahu Kaal — Varanasi
@@ -110,7 +78,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 08:04 – 09:22 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Shashthi · Purva Phalguni — Varanasi Panchang
@@ -118,7 +86,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T143600
 DTEND;TZID=Asia/Kolkata:20261229T155400
 SUMMARY:Rahu Kaal — Varanasi
@@ -126,7 +94,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 14:36 – 15:54 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Saptami · Uttara Phalguni — Varanasi Panchang
@@ -134,7 +102,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T120000
 DTEND;TZID=Asia/Kolkata:20261230T131800
 SUMMARY:Rahu Kaal — Varanasi
@@ -142,7 +110,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 12:00 – 13:18 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Ashtami · Hasta — Varanasi Panchang
@@ -150,7 +118,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T131900
 DTEND;TZID=Asia/Kolkata:20261231T143700
 SUMMARY:Rahu Kaal — Varanasi
@@ -158,7 +126,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 13:19 – 14:37 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Navami · Chitra — Varanasi Panchang
@@ -166,7 +134,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T104300
 DTEND;TZID=Asia/Kolkata:20270101T120100
 SUMMARY:Rahu Kaal — Varanasi
@@ -174,7 +142,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 10:43 – 12:01 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Dashami · Swati — Varanasi Panchang
@@ -182,7 +150,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Visht
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T092500
 DTEND;TZID=Asia/Kolkata:20270102T104300
 SUMMARY:Rahu Kaal — Varanasi
@@ -190,7 +158,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 09:25 – 10:43 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Ekadashi · Vishakha — Varanasi Panchang
@@ -198,7 +166,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Ba
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T155800
 DTEND;TZID=Asia/Kolkata:20270103T171600
 SUMMARY:Rahu Kaal — Varanasi
@@ -206,7 +174,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 15:58 – 17:16 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Dwadashi · Anuradha — Varanasi Panchang
@@ -214,7 +182,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Tai
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T080700
 DTEND;TZID=Asia/Kolkata:20270104T092500
 SUMMARY:Rahu Kaal — Varanasi
@@ -222,7 +190,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 08:07 – 09:25 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trayodashi · Jyeshtha — Varanasi Panchang
@@ -230,7 +198,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 1\, Yoga Ganda\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T144000
 DTEND;TZID=Asia/Kolkata:20270105T155900
 SUMMARY:Rahu Kaal — Varanasi
@@ -238,7 +206,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 14:40 – 15:59 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Chaturdashi · Moola — Varanasi Panchang
@@ -246,7 +214,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T120300
 DTEND;TZID=Asia/Kolkata:20270106T132200
 SUMMARY:Rahu Kaal — Varanasi
@@ -254,7 +222,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 12:03 – 13:22 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Amavasya · Purva Ashadha — Varanasi Panchang
@@ -262,7 +230,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270107T132300
 DTEND;TZID=Asia/Kolkata:20270107T144100
 SUMMARY:Rahu Kaal — Varanasi
@@ -270,7 +238,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 13:23 – 14:41 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Pratipada · Purva Ashadha — Varanasi Panchang
@@ -278,7 +246,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270108T104500
 DTEND;TZID=Asia/Kolkata:20270108T120400
 SUMMARY:Rahu Kaal — Varanasi
@@ -286,7 +254,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 10:45 – 12:04 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-09@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Dwitiya · Uttara Ashadha — Varanasi Panchang
@@ -294,7 +262,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-09@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270109T092700
 DTEND;TZID=Asia/Kolkata:20270109T104600
 SUMMARY:Rahu Kaal — Varanasi
@@ -302,7 +270,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 09:27 – 10:46 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-10@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Dwitiya · Shravana — Varanasi Panchang
@@ -310,7 +278,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Shravana pada 3\, Yoga Vajra\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-10@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270110T160200
 DTEND;TZID=Asia/Kolkata:20270110T172100
 SUMMARY:Rahu Kaal — Varanasi
@@ -318,7 +286,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 16:02 – 17:21 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-11@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Tritiya · Dhanishta — Varanasi Panchang
@@ -326,7 +294,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Dhanishta pada 3\, Yoga Siddhi\, Karana Ga
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-11@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270111T080800
 DTEND;TZID=Asia/Kolkata:20270111T092700
 SUMMARY:Rahu Kaal — Varanasi
@@ -334,7 +302,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 08:08 – 09:27 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-12@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Chaturthi · Shatabhisha — Varanasi Panchang
@@ -342,7 +310,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Shatabhisha pada 2\, Yoga Vyatipata\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-12@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270112T144400
 DTEND;TZID=Asia/Kolkata:20270112T160300
 SUMMARY:Rahu Kaal — Varanasi
@@ -350,7 +318,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 14:44 – 16:03 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-13@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Panchami · Purva Bhadrapada — Varanasi Panchang
@@ -358,7 +326,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Purva Bhadrapada pada 2\, Yoga Variyan\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-13@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270113T120600
 DTEND;TZID=Asia/Kolkata:20270113T132500
 SUMMARY:Rahu Kaal — Varanasi
@@ -366,7 +334,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 12:06 – 13:25 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-14@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Shashthi · Uttara Bhadrapada — Varanasi Panchang
@@ -374,7 +342,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Uttara Bhadrapada pada 2\, Yoga Parigha\,
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-14@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270114T132600
 DTEND;TZID=Asia/Kolkata:20270114T144500
 SUMMARY:Rahu Kaal — Varanasi
@@ -382,7 +350,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 13:26 – 14:45 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-15@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Saptami · Revati — Varanasi Panchang
@@ -390,7 +358,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Revati pada 2\, Yoga Shiva\, Karana Vanija
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-15@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270115T104700
 DTEND;TZID=Asia/Kolkata:20270115T120700
 SUMMARY:Rahu Kaal — Varanasi
@@ -398,7 +366,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 10:47 – 12:07 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-16@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Ashtami · Ashwini — Varanasi Panchang
@@ -406,7 +374,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Ashwini pada 2\, Yoga Siddha\, Karana Bava
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-16@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270116T092800
 DTEND;TZID=Asia/Kolkata:20270116T104800
 SUMMARY:Rahu Kaal — Varanasi
@@ -414,7 +382,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 09:28 – 10:48 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-17@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Navami · Bharani — Varanasi Panchang
@@ -422,7 +390,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Bharani pada 2\, Yoga Sadhya\, Karana Kaula
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-17@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270117T160700
 DTEND;TZID=Asia/Kolkata:20270117T172600
 SUMMARY:Rahu Kaal — Varanasi
@@ -430,7 +398,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 16:07 – 17:26 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-18@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Dashami · Krittika — Varanasi Panchang
@@ -438,7 +406,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Krittika pada 2\, Yoga Shubha\, Karana Gar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-18@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270118T080900
 DTEND;TZID=Asia/Kolkata:20270118T092800
 SUMMARY:Rahu Kaal — Varanasi
@@ -446,7 +414,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 08:09 – 09:28 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-19@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Ekadashi · Rohini — Varanasi Panchang
@@ -454,7 +422,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Rohini pada 2\, Yoga Brahma\, Karana Vish
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-19@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270119T144800
 DTEND;TZID=Asia/Kolkata:20270119T160800
 SUMMARY:Rahu Kaal — Varanasi
@@ -462,7 +430,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 14:48 – 16:08 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-20@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Trayodashi · Mrigashira — Varanasi Panchang
@@ -470,7 +438,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Mrigashira pada 3\, Yoga Indra\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-20@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270120T120900
 DTEND;TZID=Asia/Kolkata:20270120T132900
 SUMMARY:Rahu Kaal — Varanasi
@@ -478,7 +446,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 12:09 – 13:29 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-21@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:Chaturdashi · Ardra — Varanasi Panchang
@@ -486,7 +454,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Ardra pada 3\, Yoga Vaidhriti\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-21@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270121T132900
 DTEND;TZID=Asia/Kolkata:20270121T144900
 SUMMARY:Rahu Kaal — Varanasi
@@ -494,7 +462,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 13:29 – 14:49 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-22@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Purnima · Punarvasu — Varanasi Panchang
@@ -502,7 +470,7 @@ DESCRIPTION:Tithi Purnima\, Nakshatra Punarvasu pada 4\, Yoga Vishkambha\, Karan
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-22@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270122T104900
 DTEND;TZID=Asia/Kolkata:20270122T120900
 SUMMARY:Rahu Kaal — Varanasi
@@ -510,7 +478,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 10:49 – 12:09 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Pratipada · Pushya — Varanasi Panchang
@@ -518,7 +486,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Pushya pada 4\, Yoga Priti\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270123T092900
 DTEND;TZID=Asia/Kolkata:20270123T104900
 SUMMARY:Rahu Kaal — Varanasi
@@ -526,7 +494,7 @@ DESCRIPTION:Rahu Kaal in Varanasi: 09:29 – 10:49 IST. How it is calculated: ht
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-varanasi-2027-01-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Dwitiya · Magha — Varanasi Panchang
@@ -534,10 +502,42 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Magha pada 1\, Yoga Saubhagya\, Karana Gar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-varanasi-2027-01-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270124T161100
 DTEND;TZID=Asia/Kolkata:20270124T173200
 SUMMARY:Rahu Kaal — Varanasi
 DESCRIPTION:Rahu Kaal in Varanasi: 16:11 – 17:32 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-varanasi-2027-01-25@kundlived.pages.dev
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Tritiya · Purva Phalguni — Varanasi Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Purva Phalguni pada 1\, Yoga Shobhana\, Karana Vishti. Sunrise 06:47\, sunset 17:32. Full day: https://kundlived.pages.dev/panchanga/varanasi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-varanasi-2027-01-25@kundlived.pages.dev
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=Asia/Kolkata:20270125T080800
+DTEND;TZID=Asia/Kolkata:20270125T092900
+SUMMARY:Rahu Kaal — Varanasi
+DESCRIPTION:Rahu Kaal in Varanasi: 08:08 – 09:29 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-varanasi-2027-01-26@kundlived.pages.dev
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Panchami · Uttara Phalguni — Varanasi Panchang
+DESCRIPTION:Tithi Panchami\, Nakshatra Uttara Phalguni pada 2\, Yoga Atiganda\, Karana Kaulava. Sunrise 06:47\, sunset 17:33. Full day: https://kundlived.pages.dev/panchanga/varanasi/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-varanasi-2027-01-26@kundlived.pages.dev
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=Asia/Kolkata:20270126T145200
+DTEND;TZID=Asia/Kolkata:20270126T161200
+SUMMARY:Rahu Kaal — Varanasi
+DESCRIPTION:Rahu Kaal in Varanasi: 14:52 – 16:12 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
 END:VEVENT
 END:VCALENDAR

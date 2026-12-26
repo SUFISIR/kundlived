@@ -13,40 +13,8 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:panchang-bengaluru-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:Chaturdashi · Rohini — Bengaluru Panchang
-DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana Vanija. Sunrise 06:41\, sunset 17:55. Full day: https://kundlived.pages.dev/panchanga/bengaluru/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-bengaluru-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;TZID=Asia/Kolkata:20261223T121800
-DTEND;TZID=Asia/Kolkata:20261223T134200
-SUMMARY:Rahu Kaal — Bengaluru
-DESCRIPTION:Rahu Kaal in Bengaluru: 12:18 – 13:42 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
-UID:panchang-bengaluru-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Purnima · Ardra — Bengaluru Panchang
-DESCRIPTION:Tithi Purnima\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bava. Sunrise 06:41\, sunset 17:56. Full day: https://kundlived.pages.dev/panchanga/bengaluru/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-bengaluru-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;TZID=Asia/Kolkata:20261224T134300
-DTEND;TZID=Asia/Kolkata:20261224T150700
-SUMMARY:Rahu Kaal — Bengaluru
-DESCRIPTION:Rahu Kaal in Bengaluru: 13:43 – 15:07 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
 UID:panchang-bengaluru-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Dwitiya · Punarvasu — Bengaluru Panchang
@@ -54,7 +22,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 1\, Yoga Brahma\, Karana Ta
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261225T105500
 DTEND;TZID=Asia/Kolkata:20261225T121900
 SUMMARY:Rahu Kaal — Bengaluru
@@ -62,7 +30,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 10:55 – 12:19 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Tritiya · Pushya — Bengaluru Panchang
@@ -70,7 +38,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T093100
 DTEND;TZID=Asia/Kolkata:20261226T105500
 SUMMARY:Rahu Kaal — Bengaluru
@@ -78,7 +46,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 09:31 – 10:55 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Chaturthi · Ashlesha — Bengaluru Panchang
@@ -86,7 +54,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 2\, Yoga Vishkambha\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T163300
 DTEND;TZID=Asia/Kolkata:20261227T175700
 SUMMARY:Rahu Kaal — Bengaluru
@@ -94,7 +62,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 16:33 – 17:57 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Panchami · Magha — Bengaluru Panchang
@@ -102,7 +70,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitil
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T080800
 DTEND;TZID=Asia/Kolkata:20261228T093200
 SUMMARY:Rahu Kaal — Bengaluru
@@ -110,7 +78,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 08:08 – 09:32 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Shashthi · Purva Phalguni — Bengaluru Panchang
@@ -118,7 +86,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T151000
 DTEND;TZID=Asia/Kolkata:20261229T163400
 SUMMARY:Rahu Kaal — Bengaluru
@@ -126,7 +94,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 15:10 – 16:34 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Saptami · Uttara Phalguni — Bengaluru Panchang
@@ -134,7 +102,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T122200
 DTEND;TZID=Asia/Kolkata:20261230T134600
 SUMMARY:Rahu Kaal — Bengaluru
@@ -142,7 +110,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 12:22 – 13:46 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Ashtami · Hasta — Bengaluru Panchang
@@ -150,7 +118,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T134600
 DTEND;TZID=Asia/Kolkata:20261231T151100
 SUMMARY:Rahu Kaal — Bengaluru
@@ -158,7 +126,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 13:46 – 15:11 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Navami · Chitra — Bengaluru Panchang
@@ -166,7 +134,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T105800
 DTEND;TZID=Asia/Kolkata:20270101T122200
 SUMMARY:Rahu Kaal — Bengaluru
@@ -174,7 +142,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 10:58 – 12:22 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Dashami · Swati — Bengaluru Panchang
@@ -182,7 +150,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Visht
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T093400
 DTEND;TZID=Asia/Kolkata:20270102T105900
 SUMMARY:Rahu Kaal — Bengaluru
@@ -190,7 +158,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 09:34 – 10:59 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Ekadashi · Vishakha — Bengaluru Panchang
@@ -198,7 +166,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Ba
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T163700
 DTEND;TZID=Asia/Kolkata:20270103T180100
 SUMMARY:Rahu Kaal — Bengaluru
@@ -206,7 +174,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 16:37 – 18:01 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Dwadashi · Anuradha — Bengaluru Panchang
@@ -214,7 +182,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Tai
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T081000
 DTEND;TZID=Asia/Kolkata:20270104T093500
 SUMMARY:Rahu Kaal — Bengaluru
@@ -222,7 +190,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 08:10 – 09:35 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trayodashi · Jyeshtha — Bengaluru Panchang
@@ -230,7 +198,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 1\, Yoga Ganda\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T151300
 DTEND;TZID=Asia/Kolkata:20270105T163800
 SUMMARY:Rahu Kaal — Bengaluru
@@ -238,7 +206,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 15:13 – 16:38 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Chaturdashi · Moola — Bengaluru Panchang
@@ -246,7 +214,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T122500
 DTEND;TZID=Asia/Kolkata:20270106T134900
 SUMMARY:Rahu Kaal — Bengaluru
@@ -254,7 +222,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 12:25 – 13:49 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Amavasya · Purva Ashadha — Bengaluru Panchang
@@ -262,7 +230,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270107T135000
 DTEND;TZID=Asia/Kolkata:20270107T151400
 SUMMARY:Rahu Kaal — Bengaluru
@@ -270,7 +238,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 13:50 – 15:14 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Pratipada · Purva Ashadha — Bengaluru Panchang
@@ -278,7 +246,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270108T110100
 DTEND;TZID=Asia/Kolkata:20270108T122600
 SUMMARY:Rahu Kaal — Bengaluru
@@ -286,7 +254,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 11:01 – 12:26 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-09@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Dwitiya · Uttara Ashadha — Bengaluru Panchang
@@ -294,7 +262,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-09@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270109T093700
 DTEND;TZID=Asia/Kolkata:20270109T110100
 SUMMARY:Rahu Kaal — Bengaluru
@@ -302,7 +270,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 09:37 – 11:01 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-10@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Dwitiya · Shravana — Bengaluru Panchang
@@ -310,7 +278,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Shravana pada 3\, Yoga Vajra\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-10@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270110T164100
 DTEND;TZID=Asia/Kolkata:20270110T180500
 SUMMARY:Rahu Kaal — Bengaluru
@@ -318,7 +286,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 16:41 – 18:05 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-11@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Tritiya · Dhanishta — Bengaluru Panchang
@@ -326,7 +294,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Dhanishta pada 3\, Yoga Siddhi\, Karana Ga
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-11@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270111T081300
 DTEND;TZID=Asia/Kolkata:20270111T093700
 SUMMARY:Rahu Kaal — Bengaluru
@@ -334,7 +302,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 08:13 – 09:37 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-12@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Chaturthi · Shatabhisha — Bengaluru Panchang
@@ -342,7 +310,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Shatabhisha pada 2\, Yoga Vyatipata\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-12@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270112T151700
 DTEND;TZID=Asia/Kolkata:20270112T164200
 SUMMARY:Rahu Kaal — Bengaluru
@@ -350,7 +318,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 15:17 – 16:42 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-13@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Panchami · Purva Bhadrapada — Bengaluru Panchang
@@ -358,7 +326,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Purva Bhadrapada pada 2\, Yoga Variyan\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-13@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270113T122800
 DTEND;TZID=Asia/Kolkata:20270113T135300
 SUMMARY:Rahu Kaal — Bengaluru
@@ -366,7 +334,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 12:28 – 13:53 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-14@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Shashthi · Uttara Bhadrapada — Bengaluru Panchang
@@ -374,7 +342,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Uttara Bhadrapada pada 2\, Yoga Parigha\,
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-14@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270114T135300
 DTEND;TZID=Asia/Kolkata:20270114T151800
 SUMMARY:Rahu Kaal — Bengaluru
@@ -382,7 +350,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 13:53 – 15:18 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-15@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Saptami · Revati — Bengaluru Panchang
@@ -390,7 +358,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Revati pada 2\, Yoga Shiva\, Karana Vanija
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-15@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270115T110400
 DTEND;TZID=Asia/Kolkata:20270115T122800
 SUMMARY:Rahu Kaal — Bengaluru
@@ -398,7 +366,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 11:04 – 12:28 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-16@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Ashtami · Ashwini — Bengaluru Panchang
@@ -406,7 +374,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Ashwini pada 2\, Yoga Siddha\, Karana Bava
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-16@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270116T093900
 DTEND;TZID=Asia/Kolkata:20270116T110400
 SUMMARY:Rahu Kaal — Bengaluru
@@ -414,7 +382,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 09:39 – 11:04 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-17@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Navami · Bharani — Bengaluru Panchang
@@ -422,7 +390,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Bharani pada 2\, Yoga Sadhya\, Karana Kaula
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-17@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270117T164400
 DTEND;TZID=Asia/Kolkata:20270117T180900
 SUMMARY:Rahu Kaal — Bengaluru
@@ -430,7 +398,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 16:44 – 18:09 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-18@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Dashami · Krittika — Bengaluru Panchang
@@ -438,7 +406,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Krittika pada 2\, Yoga Shubha\, Karana Gar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-18@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270118T081400
 DTEND;TZID=Asia/Kolkata:20270118T093900
 SUMMARY:Rahu Kaal — Bengaluru
@@ -446,7 +414,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 08:14 – 09:39 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-19@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Ekadashi · Rohini — Bengaluru Panchang
@@ -454,7 +422,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Rohini pada 2\, Yoga Brahma\, Karana Vish
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-19@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270119T152000
 DTEND;TZID=Asia/Kolkata:20270119T164500
 SUMMARY:Rahu Kaal — Bengaluru
@@ -462,7 +430,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 15:20 – 16:45 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-20@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Trayodashi · Mrigashira — Bengaluru Panchang
@@ -470,7 +438,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Mrigashira pada 3\, Yoga Indra\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-20@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270120T123000
 DTEND;TZID=Asia/Kolkata:20270120T135500
 SUMMARY:Rahu Kaal — Bengaluru
@@ -478,7 +446,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 12:30 – 13:55 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-21@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:Chaturdashi · Ardra — Bengaluru Panchang
@@ -486,7 +454,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Ardra pada 3\, Yoga Vaidhriti\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-21@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270121T135600
 DTEND;TZID=Asia/Kolkata:20270121T152100
 SUMMARY:Rahu Kaal — Bengaluru
@@ -494,7 +462,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 13:56 – 15:21 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-22@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Purnima · Punarvasu — Bengaluru Panchang
@@ -502,7 +470,7 @@ DESCRIPTION:Tithi Purnima\, Nakshatra Punarvasu pada 4\, Yoga Vishkambha\, Karan
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-22@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270122T110500
 DTEND;TZID=Asia/Kolkata:20270122T123100
 SUMMARY:Rahu Kaal — Bengaluru
@@ -510,7 +478,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 11:05 – 12:31 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Pratipada · Pushya — Bengaluru Panchang
@@ -518,7 +486,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Pushya pada 4\, Yoga Priti\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270123T094000
 DTEND;TZID=Asia/Kolkata:20270123T110600
 SUMMARY:Rahu Kaal — Bengaluru
@@ -526,7 +494,7 @@ DESCRIPTION:Rahu Kaal in Bengaluru: 09:40 – 11:06 IST. How it is calculated: h
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-bengaluru-2027-01-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Dwitiya · Magha — Bengaluru Panchang
@@ -534,10 +502,42 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Magha pada 1\, Yoga Saubhagya\, Karana Gar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-bengaluru-2027-01-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270124T164700
 DTEND;TZID=Asia/Kolkata:20270124T181300
 SUMMARY:Rahu Kaal — Bengaluru
 DESCRIPTION:Rahu Kaal in Bengaluru: 16:47 – 18:13 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-bengaluru-2027-01-25@kundlived.pages.dev
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Tritiya · Purva Phalguni — Bengaluru Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Purva Phalguni pada 1\, Yoga Shobhana\, Karana Vishti. Sunrise 06:50\, sunset 18:13. Full day: https://kundlived.pages.dev/panchanga/bengaluru/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-bengaluru-2027-01-25@kundlived.pages.dev
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=Asia/Kolkata:20270125T081500
+DTEND;TZID=Asia/Kolkata:20270125T094000
+SUMMARY:Rahu Kaal — Bengaluru
+DESCRIPTION:Rahu Kaal in Bengaluru: 08:15 – 09:40 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-bengaluru-2027-01-26@kundlived.pages.dev
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Panchami · Uttara Phalguni — Bengaluru Panchang
+DESCRIPTION:Tithi Panchami\, Nakshatra Uttara Phalguni pada 2\, Yoga Atiganda\, Karana Kaulava. Sunrise 06:50\, sunset 18:14. Full day: https://kundlived.pages.dev/panchanga/bengaluru/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-bengaluru-2027-01-26@kundlived.pages.dev
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=Asia/Kolkata:20270126T152300
+DTEND;TZID=Asia/Kolkata:20270126T164800
+SUMMARY:Rahu Kaal — Bengaluru
+DESCRIPTION:Rahu Kaal in Bengaluru: 15:23 – 16:48 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
 END:VEVENT
 END:VCALENDAR

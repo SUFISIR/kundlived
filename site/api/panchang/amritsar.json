@@ -2,28 +2,28 @@
  "city": "Amritsar",
  "citySlug": "amritsar",
  "state": "Punjab",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
+ "date": "2026-12-27",
+ "weekday": "Sunday (Ravivara)",
  "sunrise": "07:32",
- "sunset": "17:28",
+ "sunset": "17:29",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Chaturthi",
+  "number": 19
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 2,
-  "lord": "Jupiter"
+  "name": "Ashlesha",
+  "pada": 3,
+  "lord": "Mercury"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:15 – 12:30",
- "yamaganda": "14:59 – 16:14",
- "gulika": "08:46 – 10:01",
+ "yoga": "Vishkambha",
+ "karana": "Balava",
+ "moonSign": "Cancer",
+ "rahuKaal": "16:15 – 17:29",
+ "yamaganda": "12:31 – 13:46",
+ "gulika": "15:00 – 16:15",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.234
+  "valueDeg": 24.2341
  },
  "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

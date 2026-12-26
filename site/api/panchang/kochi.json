@@ -2,28 +2,28 @@
  "city": "Kochi",
  "citySlug": "kochi",
  "state": "Kerala",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "06:42",
- "sunset": "18:07",
+ "date": "2026-12-27",
+ "weekday": "Sunday (Ravivara)",
+ "sunrise": "06:43",
+ "sunset": "18:08",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Chaturthi",
+  "number": 19
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 1,
-  "lord": "Jupiter"
+  "name": "Ashlesha",
+  "pada": 2,
+  "lord": "Mercury"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "10:59 – 12:24",
- "yamaganda": "15:16 – 16:41",
- "gulika": "08:07 – 09:33",
+ "yoga": "Vishkambha",
+ "karana": "Balava",
+ "moonSign": "Cancer",
+ "rahuKaal": "16:42 – 18:08",
+ "yamaganda": "12:25 – 13:51",
+ "gulika": "15:17 – 16:42",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.234
+  "valueDeg": 24.2341
  },
  "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

@@ -13,40 +13,8 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:panchang-madurai-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:Chaturdashi · Rohini — Madurai Panchang
-DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana Vanija. Sunrise 06:33\, sunset 17:59. Full day: https://kundlived.pages.dev/panchanga/madurai/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-madurai-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;TZID=Asia/Kolkata:20261223T121600
-DTEND;TZID=Asia/Kolkata:20261223T134200
-SUMMARY:Rahu Kaal — Madurai
-DESCRIPTION:Rahu Kaal in Madurai: 12:16 – 13:42 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
-UID:panchang-madurai-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Purnima · Ardra — Madurai Panchang
-DESCRIPTION:Tithi Purnima\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Bava. Sunrise 06:34\, sunset 17:59. Full day: https://kundlived.pages.dev/panchanga/madurai/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-madurai-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;TZID=Asia/Kolkata:20261224T134200
-DTEND;TZID=Asia/Kolkata:20261224T150800
-SUMMARY:Rahu Kaal — Madurai
-DESCRIPTION:Rahu Kaal in Madurai: 13:42 – 15:08 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
 UID:panchang-madurai-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Dwitiya · Punarvasu — Madurai Panchang
@@ -54,7 +22,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 1\, Yoga Brahma\, Karana Ta
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261225T105100
 DTEND;TZID=Asia/Kolkata:20261225T121700
 SUMMARY:Rahu Kaal — Madurai
@@ -62,7 +30,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 10:51 – 12:17 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Tritiya · Pushya — Madurai Panchang
@@ -70,7 +38,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T092600
 DTEND;TZID=Asia/Kolkata:20261226T105200
 SUMMARY:Rahu Kaal — Madurai
@@ -78,7 +46,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 09:26 – 10:52 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Chaturthi · Ashlesha — Madurai Panchang
@@ -86,7 +54,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 2\, Yoga Vishkambha\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T163500
 DTEND;TZID=Asia/Kolkata:20261227T180100
 SUMMARY:Rahu Kaal — Madurai
@@ -94,7 +62,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 16:35 – 18:01 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Panchami · Magha — Madurai Panchang
@@ -102,7 +70,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitil
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T080100
 DTEND;TZID=Asia/Kolkata:20261228T092700
 SUMMARY:Rahu Kaal — Madurai
@@ -110,7 +78,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 08:01 – 09:27 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Shashthi · Purva Phalguni — Madurai Panchang
@@ -118,7 +86,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T151000
 DTEND;TZID=Asia/Kolkata:20261229T163600
 SUMMARY:Rahu Kaal — Madurai
@@ -126,7 +94,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 15:10 – 16:36 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Saptami · Uttara Phalguni — Madurai Panchang
@@ -134,7 +102,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T121900
 DTEND;TZID=Asia/Kolkata:20261230T134500
 SUMMARY:Rahu Kaal — Madurai
@@ -142,7 +110,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 12:19 – 13:45 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Ashtami · Hasta — Madurai Panchang
@@ -150,7 +118,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T134600
 DTEND;TZID=Asia/Kolkata:20261231T151100
 SUMMARY:Rahu Kaal — Madurai
@@ -158,7 +126,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 13:46 – 15:11 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Navami · Chitra — Madurai Panchang
@@ -166,7 +134,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T105500
 DTEND;TZID=Asia/Kolkata:20270101T122000
 SUMMARY:Rahu Kaal — Madurai
@@ -174,7 +142,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 10:55 – 12:20 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Dashami · Swati — Madurai Panchang
@@ -182,7 +150,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Visht
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T092900
 DTEND;TZID=Asia/Kolkata:20270102T105500
 SUMMARY:Rahu Kaal — Madurai
@@ -190,7 +158,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 09:29 – 10:55 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Ekadashi · Vishakha — Madurai Panchang
@@ -198,7 +166,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Ba
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T163900
 DTEND;TZID=Asia/Kolkata:20270103T180500
 SUMMARY:Rahu Kaal — Madurai
@@ -206,7 +174,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 16:39 – 18:05 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Dwadashi · Anuradha — Madurai Panchang
@@ -214,7 +182,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Tai
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T080400
 DTEND;TZID=Asia/Kolkata:20270104T093000
 SUMMARY:Rahu Kaal — Madurai
@@ -222,7 +190,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 08:04 – 09:30 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trayodashi · Jyeshtha — Madurai Panchang
@@ -230,7 +198,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 1\, Yoga Ganda\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T151400
 DTEND;TZID=Asia/Kolkata:20270105T164000
 SUMMARY:Rahu Kaal — Madurai
@@ -238,7 +206,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 15:14 – 16:40 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Chaturdashi · Moola — Madurai Panchang
@@ -246,7 +214,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T122300
 DTEND;TZID=Asia/Kolkata:20270106T134900
 SUMMARY:Rahu Kaal — Madurai
@@ -254,7 +222,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 12:23 – 13:49 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Amavasya · Purva Ashadha — Madurai Panchang
@@ -262,7 +230,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270107T134900
 DTEND;TZID=Asia/Kolkata:20270107T151500
 SUMMARY:Rahu Kaal — Madurai
@@ -270,7 +238,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 13:49 – 15:15 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Pratipada · Purva Ashadha — Madurai Panchang
@@ -278,7 +246,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270108T105800
 DTEND;TZID=Asia/Kolkata:20270108T122400
 SUMMARY:Rahu Kaal — Madurai
@@ -286,7 +254,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 10:58 – 12:24 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-09@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Dwitiya · Uttara Ashadha — Madurai Panchang
@@ -294,7 +262,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-09@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270109T093200
 DTEND;TZID=Asia/Kolkata:20270109T105800
 SUMMARY:Rahu Kaal — Madurai
@@ -302,7 +270,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 09:32 – 10:58 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-10@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Dwitiya · Shravana — Madurai Panchang
@@ -310,7 +278,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Shravana pada 3\, Yoga Vajra\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-10@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270110T164200
 DTEND;TZID=Asia/Kolkata:20270110T180800
 SUMMARY:Rahu Kaal — Madurai
@@ -318,7 +286,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 16:42 – 18:08 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-11@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Tritiya · Dhanishta — Madurai Panchang
@@ -326,7 +294,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Dhanishta pada 3\, Yoga Siddhi\, Karana Ga
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-11@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270111T080700
 DTEND;TZID=Asia/Kolkata:20270111T093300
 SUMMARY:Rahu Kaal — Madurai
@@ -334,7 +302,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 08:07 – 09:33 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-12@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Chaturthi · Shatabhisha — Madurai Panchang
@@ -342,7 +310,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Shatabhisha pada 2\, Yoga Vyatipata\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-12@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270112T151700
 DTEND;TZID=Asia/Kolkata:20270112T164300
 SUMMARY:Rahu Kaal — Madurai
@@ -350,7 +318,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 15:17 – 16:43 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-13@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Panchami · Purva Bhadrapada — Madurai Panchang
@@ -358,7 +326,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Purva Bhadrapada pada 2\, Yoga Variyan\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-13@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270113T122600
 DTEND;TZID=Asia/Kolkata:20270113T135200
 SUMMARY:Rahu Kaal — Madurai
@@ -366,7 +334,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 12:26 – 13:52 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-14@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Shashthi · Uttara Bhadrapada — Madurai Panchang
@@ -374,7 +342,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Uttara Bhadrapada pada 2\, Yoga Parigha\,
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-14@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270114T135200
 DTEND;TZID=Asia/Kolkata:20270114T151800
 SUMMARY:Rahu Kaal — Madurai
@@ -382,7 +350,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 13:52 – 15:18 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-15@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Saptami · Revati — Madurai Panchang
@@ -390,7 +358,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Revati pada 2\, Yoga Shiva\, Karana Vanija
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-15@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270115T110000
 DTEND;TZID=Asia/Kolkata:20270115T122600
 SUMMARY:Rahu Kaal — Madurai
@@ -398,7 +366,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 11:00 – 12:26 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-16@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Ashtami · Ashwini — Madurai Panchang
@@ -406,7 +374,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Ashwini pada 2\, Yoga Siddha\, Karana Bava
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-16@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270116T093400
 DTEND;TZID=Asia/Kolkata:20270116T110000
 SUMMARY:Rahu Kaal — Madurai
@@ -414,7 +382,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 09:34 – 11:00 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-17@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Navami · Bharani — Madurai Panchang
@@ -422,7 +390,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Bharani pada 2\, Yoga Sadhya\, Karana Kaula
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-17@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270117T164600
 DTEND;TZID=Asia/Kolkata:20270117T181200
 SUMMARY:Rahu Kaal — Madurai
@@ -430,7 +398,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 16:46 – 18:12 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-18@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Dashami · Krittika — Madurai Panchang
@@ -438,7 +406,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Krittika pada 2\, Yoga Shubha\, Karana Gar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-18@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270118T080900
 DTEND;TZID=Asia/Kolkata:20270118T093500
 SUMMARY:Rahu Kaal — Madurai
@@ -446,7 +414,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 08:09 – 09:35 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-19@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Ekadashi · Rohini — Madurai Panchang
@@ -454,7 +422,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Rohini pada 2\, Yoga Brahma\, Karana Vish
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-19@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270119T152000
 DTEND;TZID=Asia/Kolkata:20270119T164700
 SUMMARY:Rahu Kaal — Madurai
@@ -462,7 +430,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 15:20 – 16:47 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-20@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Trayodashi · Mrigashira — Madurai Panchang
@@ -470,7 +438,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Mrigashira pada 3\, Yoga Indra\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-20@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270120T122800
 DTEND;TZID=Asia/Kolkata:20270120T135400
 SUMMARY:Rahu Kaal — Madurai
@@ -478,7 +446,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 12:28 – 13:54 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-21@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:Chaturdashi · Ardra — Madurai Panchang
@@ -486,7 +454,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Ardra pada 3\, Yoga Vaidhriti\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-21@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270121T135500
 DTEND;TZID=Asia/Kolkata:20270121T152100
 SUMMARY:Rahu Kaal — Madurai
@@ -494,7 +462,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 13:55 – 15:21 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-22@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Purnima · Punarvasu — Madurai Panchang
@@ -502,7 +470,7 @@ DESCRIPTION:Tithi Purnima\, Nakshatra Punarvasu pada 4\, Yoga Vishkambha\, Karan
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-22@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270122T110200
 DTEND;TZID=Asia/Kolkata:20270122T122900
 SUMMARY:Rahu Kaal — Madurai
@@ -510,7 +478,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 11:02 – 12:29 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Pratipada · Pushya — Madurai Panchang
@@ -518,7 +486,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Pushya pada 4\, Yoga Priti\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270123T093600
 DTEND;TZID=Asia/Kolkata:20270123T110200
 SUMMARY:Rahu Kaal — Madurai
@@ -526,7 +494,7 @@ DESCRIPTION:Rahu Kaal in Madurai: 09:36 – 11:02 IST. How it is calculated: htt
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-madurai-2027-01-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Dwitiya · Magha — Madurai Panchang
@@ -534,10 +502,42 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Magha pada 1\, Yoga Saubhagya\, Karana Gar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-madurai-2027-01-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270124T164900
 DTEND;TZID=Asia/Kolkata:20270124T181500
 SUMMARY:Rahu Kaal — Madurai
 DESCRIPTION:Rahu Kaal in Madurai: 16:49 – 18:15 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-madurai-2027-01-25@kundlived.pages.dev
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Tritiya · Purva Phalguni — Madurai Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Purva Phalguni pada 1\, Yoga Shobhana\, Karana Vishti. Sunrise 06:43\, sunset 18:15. Full day: https://kundlived.pages.dev/panchanga/madurai/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-madurai-2027-01-25@kundlived.pages.dev
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=Asia/Kolkata:20270125T081000
+DTEND;TZID=Asia/Kolkata:20270125T093600
+SUMMARY:Rahu Kaal — Madurai
+DESCRIPTION:Rahu Kaal in Madurai: 08:10 – 09:36 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-madurai-2027-01-26@kundlived.pages.dev
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Panchami · Uttara Phalguni — Madurai Panchang
+DESCRIPTION:Tithi Panchami\, Nakshatra Uttara Phalguni pada 1\, Yoga Atiganda\, Karana Kaulava. Sunrise 06:43\, sunset 18:16. Full day: https://kundlived.pages.dev/panchanga/madurai/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-madurai-2027-01-26@kundlived.pages.dev
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=Asia/Kolkata:20270126T152300
+DTEND;TZID=Asia/Kolkata:20270126T164900
+SUMMARY:Rahu Kaal — Madurai
+DESCRIPTION:Rahu Kaal in Madurai: 15:23 – 16:49 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
 END:VEVENT
 END:VCALENDAR

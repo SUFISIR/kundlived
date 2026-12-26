@@ -2,28 +2,28 @@
  "city": "Nashik",
  "citySlug": "nashik",
  "state": "Maharashtra",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:10",
- "sunset": "17:58",
+ "date": "2026-12-27",
+ "weekday": "Sunday (Ravivara)",
+ "sunrise": "07:11",
+ "sunset": "17:59",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Chaturthi",
+  "number": 19
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 2,
-  "lord": "Jupiter"
+  "name": "Ashlesha",
+  "pada": 3,
+  "lord": "Mercury"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:13 – 12:34",
- "yamaganda": "15:16 – 16:37",
- "gulika": "08:31 – 09:52",
+ "yoga": "Vishkambha",
+ "karana": "Balava",
+ "moonSign": "Cancer",
+ "rahuKaal": "16:38 – 17:59",
+ "yamaganda": "12:35 – 13:56",
+ "gulika": "15:17 – 16:38",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.234
+  "valueDeg": 24.2341
  },
  "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

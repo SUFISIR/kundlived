@@ -2,28 +2,28 @@
  "city": "Indore",
  "citySlug": "indore",
  "state": "Madhya Pradesh",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:08",
- "sunset": "17:44",
+ "date": "2026-12-27",
+ "weekday": "Sunday (Ravivara)",
+ "sunrise": "07:09",
+ "sunset": "17:46",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Chaturthi",
+  "number": 19
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 2,
-  "lord": "Jupiter"
+  "name": "Ashlesha",
+  "pada": 3,
+  "lord": "Mercury"
  },
- "yoga": "Brahma",
- "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:06 – 12:26",
- "yamaganda": "15:05 – 16:25",
- "gulika": "08:27 – 09:47",
+ "yoga": "Vishkambha",
+ "karana": "Balava",
+ "moonSign": "Cancer",
+ "rahuKaal": "16:26 – 17:46",
+ "yamaganda": "12:27 – 13:47",
+ "gulika": "15:06 – 16:26",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.234
+  "valueDeg": 24.2341
  },
  "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

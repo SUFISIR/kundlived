@@ -13,40 +13,8 @@ TZNAME:IST
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:panchang-mumbai-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261223
-DTEND;VALUE=DATE:20261224
-SUMMARY:Chaturdashi · Rohini — Mumbai Panchang
-DESCRIPTION:Tithi Chaturdashi\, Nakshatra Rohini pada 4\, Yoga Shubha\, Karana Vanija. Sunrise 07:11\, sunset 18:03. Full day: https://kundlived.pages.dev/panchanga/mumbai/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-mumbai-2026-12-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;TZID=Asia/Kolkata:20261223T123700
-DTEND;TZID=Asia/Kolkata:20261223T135800
-SUMMARY:Rahu Kaal — Mumbai
-DESCRIPTION:Rahu Kaal in Mumbai: 12:37 – 13:58 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
-UID:panchang-mumbai-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;VALUE=DATE:20261224
-DTEND;VALUE=DATE:20261225
-SUMMARY:Pratipada · Ardra — Mumbai Panchang
-DESCRIPTION:Tithi Pratipada\, Nakshatra Ardra pada 1\, Yoga Shukla\, Karana Balava. Sunrise 07:12\, sunset 18:03. Full day: https://kundlived.pages.dev/panchanga/mumbai/
-END:VEVENT
-BEGIN:VEVENT
-UID:rahukaal-mumbai-2026-12-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
-DTSTART;TZID=Asia/Kolkata:20261224T135900
-DTEND;TZID=Asia/Kolkata:20261224T152000
-SUMMARY:Rahu Kaal — Mumbai
-DESCRIPTION:Rahu Kaal in Mumbai: 13:59 – 15:20 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
-END:VEVENT
-BEGIN:VEVENT
 UID:panchang-mumbai-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Dwitiya · Punarvasu — Mumbai Panchang
@@ -54,7 +22,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Punarvasu pada 2\, Yoga Brahma\, Karana Ta
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2026-12-25@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261225T111700
 DTEND;TZID=Asia/Kolkata:20261225T123800
 SUMMARY:Rahu Kaal — Mumbai
@@ -62,7 +30,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 11:17 – 12:38 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261226
 DTEND;VALUE=DATE:20261227
 SUMMARY:Tritiya · Pushya — Mumbai Panchang
@@ -70,7 +38,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Pushya pada 2\, Yoga Vaidhriti\, Karana Va
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2026-12-26@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261226T095600
 DTEND;TZID=Asia/Kolkata:20261226T111700
 SUMMARY:Rahu Kaal — Mumbai
@@ -78,7 +46,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 09:56 – 11:17 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261227
 DTEND;VALUE=DATE:20261228
 SUMMARY:Chaturthi · Ashlesha — Mumbai Panchang
@@ -86,7 +54,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Ashlesha pada 3\, Yoga Vishkambha\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2026-12-27@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261227T164300
 DTEND;TZID=Asia/Kolkata:20261227T180500
 SUMMARY:Rahu Kaal — Mumbai
@@ -94,7 +62,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 16:43 – 18:05 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261228
 DTEND;VALUE=DATE:20261229
 SUMMARY:Panchami · Magha — Mumbai Panchang
@@ -102,7 +70,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Magha pada 3\, Yoga Priti\, Karana Taitil
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2026-12-28@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261228T083500
 DTEND;TZID=Asia/Kolkata:20261228T095600
 SUMMARY:Rahu Kaal — Mumbai
@@ -110,7 +78,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 08:35 – 09:56 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261229
 DTEND;VALUE=DATE:20261230
 SUMMARY:Shashthi · Purva Phalguni — Mumbai Panchang
@@ -118,7 +86,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Purva Phalguni pada 3\, Yoga Ayushman\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2026-12-29@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261229T152300
 DTEND;TZID=Asia/Kolkata:20261229T164400
 SUMMARY:Rahu Kaal — Mumbai
@@ -126,7 +94,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 15:23 – 16:44 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Saptami · Uttara Phalguni — Mumbai Panchang
@@ -134,7 +102,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Uttara Phalguni pada 3\, Yoga Saubhagya\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2026-12-30@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261230T124000
 DTEND;TZID=Asia/Kolkata:20261230T140200
 SUMMARY:Rahu Kaal — Mumbai
@@ -142,7 +110,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 12:40 – 14:02 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:Ashtami · Hasta — Mumbai Panchang
@@ -150,7 +118,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Hasta pada 3\, Yoga Shobhana\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2026-12-31@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20261231T140200
 DTEND;TZID=Asia/Kolkata:20261231T152400
 SUMMARY:Rahu Kaal — Mumbai
@@ -158,7 +126,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 14:02 – 15:24 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:Navami · Chitra — Mumbai Panchang
@@ -166,7 +134,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Chitra pada 3\, Yoga Atiganda\, Karana Gara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-01@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270101T112000
 DTEND;TZID=Asia/Kolkata:20270101T124100
 SUMMARY:Rahu Kaal — Mumbai
@@ -174,7 +142,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 11:20 – 12:41 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Dashami · Swati — Mumbai Panchang
@@ -182,7 +150,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Swati pada 3\, Yoga Sukarma\, Karana Visht
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-02@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270102T095900
 DTEND;TZID=Asia/Kolkata:20270102T112000
 SUMMARY:Rahu Kaal — Mumbai
@@ -190,7 +158,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 09:59 – 11:20 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Ekadashi · Vishakha — Mumbai Panchang
@@ -198,7 +166,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Vishakha pada 2\, Yoga Dhriti\, Karana Ba
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-03@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270103T164700
 DTEND;TZID=Asia/Kolkata:20270103T180900
 SUMMARY:Rahu Kaal — Mumbai
@@ -206,7 +174,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 16:47 – 18:09 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Dwadashi · Anuradha — Mumbai Panchang
@@ -214,7 +182,7 @@ DESCRIPTION:Tithi Dwadashi\, Nakshatra Anuradha pada 2\, Yoga Shula\, Karana Tai
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-04@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270104T083800
 DTEND;TZID=Asia/Kolkata:20270104T095900
 SUMMARY:Rahu Kaal — Mumbai
@@ -222,7 +190,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 08:38 – 09:59 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270105
 DTEND;VALUE=DATE:20270106
 SUMMARY:Trayodashi · Jyeshtha — Mumbai Panchang
@@ -230,7 +198,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Jyeshtha pada 2\, Yoga Ganda\, Karana G
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-05@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270105T152700
 DTEND;TZID=Asia/Kolkata:20270105T164800
 SUMMARY:Rahu Kaal — Mumbai
@@ -238,7 +206,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 15:27 – 16:48 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
 SUMMARY:Chaturdashi · Moola — Mumbai Panchang
@@ -246,7 +214,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Moola pada 1\, Yoga Vriddhi\, Karana V
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-06@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270106T124400
 DTEND;TZID=Asia/Kolkata:20270106T140500
 SUMMARY:Rahu Kaal — Mumbai
@@ -254,7 +222,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 12:44 – 14:05 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Amavasya · Purva Ashadha — Mumbai Panchang
@@ -262,7 +230,7 @@ DESCRIPTION:Tithi Amavasya\, Nakshatra Purva Ashadha pada 1\, Yoga Dhruva\, Kara
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-07@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270107T140600
 DTEND;TZID=Asia/Kolkata:20270107T152800
 SUMMARY:Rahu Kaal — Mumbai
@@ -270,7 +238,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 14:06 – 15:28 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:Pratipada · Purva Ashadha — Mumbai Panchang
@@ -278,7 +246,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Purva Ashadha pada 4\, Yoga Vyaghata\, K
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-08@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270108T112300
 DTEND;TZID=Asia/Kolkata:20270108T124500
 SUMMARY:Rahu Kaal — Mumbai
@@ -286,7 +254,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 11:23 – 12:45 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-09@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Dwitiya · Uttara Ashadha — Mumbai Panchang
@@ -294,7 +262,7 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Uttara Ashadha pada 4\, Yoga Harshana\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-09@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270109T100100
 DTEND;TZID=Asia/Kolkata:20270109T112300
 SUMMARY:Rahu Kaal — Mumbai
@@ -302,7 +270,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 10:01 – 11:23 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-10@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Tritiya · Shravana — Mumbai Panchang
@@ -310,7 +278,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Shravana pada 3\, Yoga Vajra\, Karana Tait
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-10@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270110T165100
 DTEND;TZID=Asia/Kolkata:20270110T181300
 SUMMARY:Rahu Kaal — Mumbai
@@ -318,7 +286,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 16:51 – 18:13 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-11@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
 SUMMARY:Tritiya · Dhanishta — Mumbai Panchang
@@ -326,7 +294,7 @@ DESCRIPTION:Tithi Tritiya\, Nakshatra Dhanishta pada 3\, Yoga Siddhi\, Karana Ga
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-11@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270111T084000
 DTEND;TZID=Asia/Kolkata:20270111T100200
 SUMMARY:Rahu Kaal — Mumbai
@@ -334,7 +302,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 08:40 – 10:02 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-12@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270112
 DTEND;VALUE=DATE:20270113
 SUMMARY:Chaturthi · Shatabhisha — Mumbai Panchang
@@ -342,7 +310,7 @@ DESCRIPTION:Tithi Chaturthi\, Nakshatra Shatabhisha pada 3\, Yoga Vyatipata\, Ka
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-12@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270112T153000
 DTEND;TZID=Asia/Kolkata:20270112T165300
 SUMMARY:Rahu Kaal — Mumbai
@@ -350,7 +318,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 15:30 – 16:53 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-13@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270113
 DTEND;VALUE=DATE:20270114
 SUMMARY:Panchami · Purva Bhadrapada — Mumbai Panchang
@@ -358,7 +326,7 @@ DESCRIPTION:Tithi Panchami\, Nakshatra Purva Bhadrapada pada 2\, Yoga Variyan\, 
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-13@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270113T124700
 DTEND;TZID=Asia/Kolkata:20270113T140900
 SUMMARY:Rahu Kaal — Mumbai
@@ -366,7 +334,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 12:47 – 14:09 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-14@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270114
 DTEND;VALUE=DATE:20270115
 SUMMARY:Shashthi · Uttara Bhadrapada — Mumbai Panchang
@@ -374,7 +342,7 @@ DESCRIPTION:Tithi Shashthi\, Nakshatra Uttara Bhadrapada pada 2\, Yoga Parigha\,
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-14@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270114T140900
 DTEND;TZID=Asia/Kolkata:20270114T153100
 SUMMARY:Rahu Kaal — Mumbai
@@ -382,7 +350,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 14:09 – 15:31 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-15@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Saptami · Revati — Mumbai Panchang
@@ -390,7 +358,7 @@ DESCRIPTION:Tithi Saptami\, Nakshatra Revati pada 2\, Yoga Shiva\, Karana Vanija
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-15@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270115T112500
 DTEND;TZID=Asia/Kolkata:20270115T124700
 SUMMARY:Rahu Kaal — Mumbai
@@ -398,7 +366,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 11:25 – 12:47 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-16@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:Ashtami · Ashwini — Mumbai Panchang
@@ -406,7 +374,7 @@ DESCRIPTION:Tithi Ashtami\, Nakshatra Ashwini pada 2\, Yoga Siddha\, Karana Bava
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-16@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270116T100300
 DTEND;TZID=Asia/Kolkata:20270116T112500
 SUMMARY:Rahu Kaal — Mumbai
@@ -414,7 +382,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 10:03 – 11:25 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-17@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Navami · Bharani — Mumbai Panchang
@@ -422,7 +390,7 @@ DESCRIPTION:Tithi Navami\, Nakshatra Bharani pada 2\, Yoga Sadhya\, Karana Kaula
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-17@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270117T165500
 DTEND;TZID=Asia/Kolkata:20270117T181800
 SUMMARY:Rahu Kaal — Mumbai
@@ -430,7 +398,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 16:55 – 18:18 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-18@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270119
 SUMMARY:Dashami · Krittika — Mumbai Panchang
@@ -438,7 +406,7 @@ DESCRIPTION:Tithi Dashami\, Nakshatra Krittika pada 2\, Yoga Shubha\, Karana Gar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-18@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270118T084100
 DTEND;TZID=Asia/Kolkata:20270118T100300
 SUMMARY:Rahu Kaal — Mumbai
@@ -446,7 +414,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 08:41 – 10:03 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-19@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
 SUMMARY:Ekadashi · Rohini — Mumbai Panchang
@@ -454,7 +422,7 @@ DESCRIPTION:Tithi Ekadashi\, Nakshatra Rohini pada 2\, Yoga Brahma\, Karana Vish
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-19@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270119T153400
 DTEND;TZID=Asia/Kolkata:20270119T165700
 SUMMARY:Rahu Kaal — Mumbai
@@ -462,7 +430,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 15:34 – 16:57 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-20@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270120
 DTEND;VALUE=DATE:20270121
 SUMMARY:Trayodashi · Mrigashira — Mumbai Panchang
@@ -470,7 +438,7 @@ DESCRIPTION:Tithi Trayodashi\, Nakshatra Mrigashira pada 3\, Yoga Indra\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-20@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270120T124900
 DTEND;TZID=Asia/Kolkata:20270120T141200
 SUMMARY:Rahu Kaal — Mumbai
@@ -478,7 +446,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 12:49 – 14:12 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-21@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
 SUMMARY:Chaturdashi · Ardra — Mumbai Panchang
@@ -486,7 +454,7 @@ DESCRIPTION:Tithi Chaturdashi\, Nakshatra Ardra pada 3\, Yoga Vaidhriti\, Karana
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-21@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270121T141200
 DTEND;TZID=Asia/Kolkata:20270121T153500
 SUMMARY:Rahu Kaal — Mumbai
@@ -494,7 +462,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 14:12 – 15:35 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-22@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:Purnima · Punarvasu — Mumbai Panchang
@@ -502,7 +470,7 @@ DESCRIPTION:Tithi Purnima\, Nakshatra Punarvasu pada 4\, Yoga Vishkambha\, Karan
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-22@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270122T112700
 DTEND;TZID=Asia/Kolkata:20270122T125000
 SUMMARY:Rahu Kaal — Mumbai
@@ -510,7 +478,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 11:27 – 12:50 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270123
 DTEND;VALUE=DATE:20270124
 SUMMARY:Pratipada · Pushya — Mumbai Panchang
@@ -518,7 +486,7 @@ DESCRIPTION:Tithi Pratipada\, Nakshatra Pushya pada 4\, Yoga Priti\, Karana Kaul
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-23@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270123T100400
 DTEND;TZID=Asia/Kolkata:20270123T112700
 SUMMARY:Rahu Kaal — Mumbai
@@ -526,7 +494,7 @@ DESCRIPTION:Rahu Kaal in Mumbai: 10:04 – 11:27 IST. How it is calculated: http
 END:VEVENT
 BEGIN:VEVENT
 UID:panchang-mumbai-2027-01-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Dwitiya · Magha — Mumbai Panchang
@@ -534,10 +502,42 @@ DESCRIPTION:Tithi Dwitiya\, Nakshatra Magha pada 1\, Yoga Saubhagya\, Karana Gar
 END:VEVENT
 BEGIN:VEVENT
 UID:rahukaal-mumbai-2027-01-24@kundlived.pages.dev
-DTSTAMP:20261225T000000Z
+DTSTAMP:20261227T000000Z
 DTSTART;TZID=Asia/Kolkata:20270124T165900
 DTEND;TZID=Asia/Kolkata:20270124T182200
 SUMMARY:Rahu Kaal — Mumbai
 DESCRIPTION:Rahu Kaal in Mumbai: 16:59 – 18:22 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-mumbai-2027-01-25@kundlived.pages.dev
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Tritiya · Purva Phalguni — Mumbai Panchang
+DESCRIPTION:Tithi Tritiya\, Nakshatra Purva Phalguni pada 1\, Yoga Shobhana\, Karana Vishti. Sunrise 07:18\, sunset 18:23. Full day: https://kundlived.pages.dev/panchanga/mumbai/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-mumbai-2027-01-25@kundlived.pages.dev
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=Asia/Kolkata:20270125T084100
+DTEND;TZID=Asia/Kolkata:20270125T100400
+SUMMARY:Rahu Kaal — Mumbai
+DESCRIPTION:Rahu Kaal in Mumbai: 08:41 – 10:04 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
+END:VEVENT
+BEGIN:VEVENT
+UID:panchang-mumbai-2027-01-26@kundlived.pages.dev
+DTSTAMP:20261227T000000Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Panchami · Uttara Phalguni — Mumbai Panchang
+DESCRIPTION:Tithi Panchami\, Nakshatra Uttara Phalguni pada 2\, Yoga Atiganda\, Karana Kaulava. Sunrise 07:17\, sunset 18:24. Full day: https://kundlived.pages.dev/panchanga/mumbai/
+END:VEVENT
+BEGIN:VEVENT
+UID:rahukaal-mumbai-2027-01-26@kundlived.pages.dev
+DTSTAMP:20261227T000000Z
+DTSTART;TZID=Asia/Kolkata:20270126T153700
+DTEND;TZID=Asia/Kolkata:20270126T170000
+SUMMARY:Rahu Kaal — Mumbai
+DESCRIPTION:Rahu Kaal in Mumbai: 15:37 – 17:00 IST. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal
 END:VEVENT
 END:VCALENDAR
