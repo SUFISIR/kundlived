@@ -85,3 +85,44 @@ deadlock fix + regeneration to 2026-12-25 (72a142e, 009ee238 — bot PR +
 dispatched verify; ruleset bypass for Actions is rejected on personal
 repos), design polish (665aa584). Full battery 37 suites green at each
 stage; e2e 312.
+
+## 2026-12-27 (weekly cycle)
+
+Safety gate: working tree clean at 99562cfb — cycle ran. (Log/queue
+live in docs/archive/ since the Dec 25 docs reorganisation.)
+
+Sources checked:
+- PyJHora — PyPI latest **5.0.8**, unchanged; site mirrors 5.0.8
+  (oracle fixtures under 5.0.8.5). Local research venv still 5.0.6 +
+  pyswisseph 2.10.3.2 + tzdata 2026.6 (offline tooling only).
+- Swiss Ephemeris — aloistr/swisseph3 README last update 7 Dec 2026,
+  latest release still **3.02.00** (DE441, built-in 1200–2400);
+  swe3wasm status **3.2.0 / SE 3.02.00**, unchanged — browser engine
+  already current. swisseph-wasm (prolaxu) still 1.1.0 / SE 2.10.03,
+  no longer shipped.
+- pyswisseph3 — PyPI latest **3.2.1** (18 Dec 2026), containing Swiss
+  Ephemeris **3.02.00**. This is exactly the catch-up queued
+  2026-12-24 ("when Astrodienst ships SE 3.02+ in pyswisseph3, bump
+  api/requirements.txt and re-run verify_api"); the API was still on
+  0.1.1 / SE 3.00.01.
+- kpastro — PyPI **0.4.0** (27 Dec 2026), up from 0.1.5 at the last
+  scan. Site does not use kpastro (stated on the page; only its
+  published significator tier definitions are cited) and the release
+  carries no changelog on PyPI, so no definition change can be
+  verified — queued, nothing applied.
+- IANA tz database — latest **2026f** (27 Oct 2026), unchanged. Site
+  bundles no tzdata (browser Intl/ICU), nothing in-repo to update.
+- Classical-source errata — no primary/publisher-level errata for a
+  text the site cites surfaced in this scan.
+
+Outcome: **one auto-apply.** pyswisseph3 0.1.1 → **3.2.1** in
+api/requirements.txt + api/requirements.lock (API now SE 3.02.00,
+matching the browser; version skew closed), api/README.md and
+api/VERIFY-API.md updated. Verified before commit: isolated-venv
+install from the lock file, API compatibility probe (version attr
+3.02.00, golden Moon/ayanamsa exact, out-of-range still raises),
+verify_api **41/41** against a locally booted server, then the full
+battery — 45 Node suites green (benchmark 102 pass + 1 explicit
+skip), Skyfield/DE440 oracle ladder PASS, browser e2e **318/318**.
+Ganda Moola and Paapa/Dosha Samsyam remain queued (owner decision);
+kpastro 0.4.0 added to the queue.

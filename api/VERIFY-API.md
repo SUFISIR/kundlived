@@ -1,5 +1,22 @@
 # KundliVed API — Verification Record
 
+## Auto-update: pyswisseph3 0.1.1 → 3.2.1, Swiss Ephemeris 3.00.01 → 3.02.00 (2026-12-27)
+
+Server: FastAPI (api/main.py) run locally with `pyswisseph3==3.2.1`
+installed from `api/requirements.lock` (Swiss Ephemeris 3.02.00 — the
+same SE version as the browser's swe3wasm 3.2.0, closing the
+browser/API version skew queued 2026-12-24). Script:
+`api/verify_api.py`.
+
+### Gate result: PASS — 41/41
+
+`GET /health` → `{"status":"ok","engine":"Swiss Ephemeris (pyswisseph3)","version":"3.02.00","ephemeris":"built-in ephemeris 1200–2400, JPL DE441 basis, no data files, no Moshier fallback","probeRetflag":258}`.
+Golden chart: all D1 positions within 0.01°, SAV exact, Jupiter–Venus
+dates exact, Milan 19.5 / 26.5, out-of-range years → 422, hardening
+(422/413/429) unchanged. Full site battery the same cycle: 45 Node
+suites green (benchmark 102 pass + 1 explicit skip), Skyfield/DE440
+oracle ladder PASS, browser e2e 318/318.
+
 ## Stage 5a: Swiss Ephemeris 3 (2026-12-24)
 
 Server: FastAPI (api/main.py) run locally with `pyswisseph3==0.1.1`

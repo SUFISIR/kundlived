@@ -4,8 +4,8 @@ A stateless FastAPI service that computes the same chart as the site's
 in-browser engine, with the same verified conventions (PyJHora-mirrored,
 Lahiri default, mean node default).
 
-Engine (Stage 5a, Dec 2026): **Swiss Ephemeris 3.00.01** via
-`pyswisseph3` 0.1.1 (Astrodienst's official Python wrapper). The
+Engine (Stage 5a, Dec 2026; bumped 2026-12-27): **Swiss Ephemeris
+3.02.00** via `pyswisseph3` 3.2.1 (Astrodienst's official Python wrapper). The
 ephemeris for 1200–2400 is compiled into the library (JPL DE441 basis,
 Delta T Stephenson/Morrison/Hohenkerk 2016+2020), so no data files are
 needed. This corrects the previous setup: the old `pyswisseph`
@@ -22,7 +22,8 @@ must also lie inside 1200–2400, so very late births (roughly after
 Since Stage 5b the in-browser engine also runs Swiss Ephemeris 3
 (3.02.00 / DE441 via the official swe3wasm build), so the cloud
 cross-check compares two independent implementations of the same
-ephemeris generation at the site's 0.01° tolerance. One range
+Swiss Ephemeris version (3.02.00 on both sides) at the site's 0.01°
+tolerance. One range
 difference remains: the browser computes births to 2399 (dasha
 boundaries beyond 2399 use the mean tropical year), while this API
 answers 422 when the full dasha span leaves 1200–2400.
@@ -68,7 +69,7 @@ Returns the contract fields (`panchang`, `D1`, `D9`, `dashas`,
 `ayanamsaValue`, `sandhiAlert`) plus a full `chart` object in the same
 shape the in-browser engine produces (its `chart.settings.engine`
 names the exact Swiss Ephemeris version). `GET /health` returns
-`{"status": "ok", "engine": ..., "version": "3.00.01", "ephemeris":
+`{"status": "ok", "engine": ..., "version": "3.02.00", "ephemeris":
 ..., "probeRetflag": ...}` — the probe retflag of a real `FLG_SWIEPH`
 computation, so a silent ephemeris downgrade would be visible — and
 no birth data.
