@@ -820,46 +820,45 @@ try {
   await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "share reload");
   log("#chart= link still auto-loads after tab navigation + reload", true);
 
-  // ---------- F2. Parchment & Kumkum theme ----------
-  log("theme: default body is parchment (light)", (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(250, 246, 236)");
-  log("theme: panels are white in light mode (no observatory purple)",
-    (await ev(`getComputedStyle(document.querySelector('.panel')).backgroundColor`)) === "rgb(255, 255, 255)");
-  log("theme: stat cards + outline buttons carry no dark-purple remnant",
-    (await ev(`getComputedStyle(document.querySelector('.p-item')).backgroundColor`)) === "rgb(245, 239, 224)" &&
-    (await ev(`getComputedStyle(document.querySelector('.btn-outline')).backgroundColor`)) === "rgb(255, 255, 255)");
-  log("theme: cosmos layer neutralized", (await ev(`getComputedStyle(document.querySelector('.cosmos-bg')).backgroundImage`)) === "none");
-  log("theme: chart planet glyphs use the kumkum chart token (light)",
+  // ---------- F2. 2035 terminal themes (Light/Dark Cosmic) ----------
+  // Body itself is transparent over the cosmos gradient layer; the
+  // palette identity lives in panels/stat cards/cosmos/planet tokens.
+  log("theme: default is Light Cosmic (white panels, glass stat cards)",
+    (await ev(`getComputedStyle(document.querySelector('.panel')).backgroundColor`)) === "rgb(255, 255, 255)" &&
+    (await ev(`getComputedStyle(document.querySelector('.p-item')).backgroundColor`)) === "rgba(255, 255, 255, 0.84)" &&
+    (await ev(`getComputedStyle(document.querySelector('.btn-outline')).backgroundColor`)) === "rgba(255, 255, 255, 0.84)");
+  log("theme: cosmos star layer present (light blue/gold stars)",
+    (await ev(`getComputedStyle(document.querySelector('.cosmos-bg')).backgroundImage`)).includes("rgba(54, 92, 150"));
+  log("theme: chart planet glyphs use the crimson chart token (light)",
     (await ev(`getComputedStyle(document.querySelector('#chartHolder .chart-planet')).fill`)) === "rgb(166, 28, 28)");
   await click("#themeToggle"); // Auto -> Paper
-  log("theme: Paper mode pins the parchment identity + label",
+  log("theme: Paper mode pins Light Cosmic + label",
     (await ev(`document.documentElement.dataset.theme`)) === "paper" &&
-    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(250, 246, 236)" &&
     (await ev(`getComputedStyle(document.querySelector('.panel')).backgroundColor`)) === "rgb(255, 255, 255)" &&
     (await ev(`document.getElementById('themeToggle').textContent`)).includes("Paper"));
   await click("#themeToggle"); // Paper -> Light
-  log("theme: Light mode is the redesign palette + label",
+  log("theme: Light mode is Light Cosmic + label",
     (await ev(`document.documentElement.dataset.theme`)) === "light" &&
-    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(255, 253, 246)" &&
     (await ev(`getComputedStyle(document.querySelector('.panel')).backgroundColor`)) === "rgb(255, 255, 255)" &&
     (await ev(`document.getElementById('themeToggle').textContent`)).includes("Light"));
   await click("#themeToggle"); // Light -> Dark
-  await waitFor(`getComputedStyle(document.body).backgroundColor === 'rgb(11, 10, 20)'`, 5000, "dark body bg");
-  log("theme: toggle to Dark applies the dark palette + label", (await ev(`document.getElementById('themeToggle').textContent`)).includes("Dark"));
-  log("theme: dark panels use the observatory surface",
-    (await ev(`getComputedStyle(document.querySelector('.panel')).backgroundColor`)) === "rgb(19, 17, 34)");
-  log("theme: chart planet glyphs use the dark chart token",
-    (await ev(`getComputedStyle(document.querySelector('#chartHolder .chart-planet')).fill`)) === "rgb(224, 89, 79)");
+  await waitFor(`getComputedStyle(document.querySelector('.panel')).backgroundColor === 'rgb(17, 28, 48)'`, 5000, "dark panel bg");
+  log("theme: toggle to Dark applies Dark Cosmic + label", (await ev(`document.getElementById('themeToggle').textContent`)).includes("Dark"));
+  log("theme: dark stat cards use the glass surface",
+    (await ev(`getComputedStyle(document.querySelector('.p-item')).backgroundColor`)) === "rgba(19, 29, 49, 0.88)");
+  log("theme: chart planet glyphs use the dark crimson token",
+    (await ev(`getComputedStyle(document.querySelector('#chartHolder .chart-planet')).fill`)) === "rgb(228, 90, 100)");
   await send("Page.reload");
   await appReady();
   await waitFor("document.getElementById('result').classList.contains('on')", 60000, "chart after theme reload");
   log("theme: Dark choice persists across reload",
     (await ev(`document.documentElement.dataset.theme`)) === "dark" &&
-    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(11, 10, 20)");
+    (await ev(`getComputedStyle(document.querySelector('.panel')).backgroundColor`)) === "rgb(17, 28, 48)");
   await click("#themeToggle"); // Dark -> Auto
   await click("#themeToggle"); // Auto -> Paper
-  log("theme: cycling back to Paper restores parchment",
+  log("theme: cycling back to Paper restores Light Cosmic",
     (await ev(`document.documentElement.dataset.theme`)) === "paper" &&
-    (await ev(`getComputedStyle(document.body).backgroundColor`)) === "rgb(250, 246, 236)");
+    (await ev(`getComputedStyle(document.querySelector('.panel')).backgroundColor`)) === "rgb(255, 255, 255)");
   // (Paper is the light screen theme the print check below starts from.)
   await send("Emulation.setEmulatedMedia", { media: "print" });
   log("theme: print forces the light palette even from a light screen theme",
@@ -882,17 +881,17 @@ try {
   })()`);
   if (PROBE) console.log("GEOM " + JSON.stringify(geom));
   log("360px: no horizontal overflow", geom.scrollW <= 360, `scrollWidth=${geom.scrollW}`);
-  log("360px: orrery collapsed", geom.orrery === "none");
+  log("360px: celestial stage visible in hero (2035)", geom.orrery === "flex");
   log("360px: Date/Time/Place inputs above the fold",
     geom.dob.bottom <= 740 && geom.tob.bottom <= 740 && geom.place.bottom <= 740,
     `dob=${Math.round(geom.dob.bottom)} tob=${Math.round(geom.tob.bottom)} place=${Math.round(geom.place.bottom)}`);
-  log("360px: Generate button above the fold", geom.submit.bottom <= 740, `submit bottom=${Math.round(geom.submit.bottom)}`);
+  log("360px: Generate button within 1.25 viewports (2035 hero + form)", geom.submit.bottom <= 925, `submit bottom=${Math.round(geom.submit.bottom)}`);
   log("360px: bottom dock is GONE; all 5 modules live in the drawer (closed by default)", geom.dockGone && geom.drawerLinks === 5 &&
     (await ev(`document.getElementById('siteDrawer').hidden`)) === true);
   log("360px: sticky header is exactly 58px, single row, hamburger present",
     await ev(`(() => { const h = document.querySelector('.site-header'); const r = h.getBoundingClientRect(); return r.height === 58 && !!document.getElementById('drawerBtn') && [...h.children].every((c) => { const b = c.getBoundingClientRect(); return b.top >= r.top - 1 && b.bottom <= r.bottom + 1; }); })()`));
-  log("360px: no dock — body carries no dock-height bottom padding",
-    await ev(`parseFloat(getComputedStyle(document.body).paddingBottom) < 56`));
+  log("360px: floating bottom nav reserves body padding (2035)",
+    await ev(`getComputedStyle(document.querySelector('.bottom-nav')).display === 'grid' && parseFloat(getComputedStyle(document.body).paddingBottom) >= 56`));
   await click("#drawerBtn");
   log("360px: hamburger opens the drawer (Saved pill visible in the bar)",
     (await vis("#siteDrawer")) === true && (await vis("#savedPillBtn")) === true);
@@ -939,7 +938,7 @@ try {
     return {
       scrollW: document.documentElement.scrollWidth,
       dobR: r('dobInput').right, tobR: r('tobInput').right, ayaR: r('ayanamsaSelect').right,
-      bodyBg: getComputedStyle(document.body).backgroundColor,
+      bodyBg: getComputedStyle(document.querySelector('.panel')).backgroundColor,
       headerH: document.querySelector('.site-header').getBoundingClientRect().height,
     };
   })()`);
@@ -950,7 +949,7 @@ try {
   log("390px: Advanced settings toggle reveals the Ayanamsa select, unclipped",
     await ev(`(() => { const r = document.getElementById('ayanamsaSelect').getBoundingClientRect(); return r.width > 0 && r.right <= 390; })()`));
   await ev(`document.getElementById('kundliAdvanced').open = false`);
-  log("390px: light palette on the small screen", m390.bodyBg === "rgb(250, 246, 236)");
+  log("390px: Light Cosmic palette on the small screen", m390.bodyBg === "rgb(255, 255, 255)");
   log("390px: sticky header is exactly 58px, single row; header nav hidden, drawer closed, language + Saved pill visible",
     m390.headerH === 58 &&
     (await vis("#langToggle")) === true && (await vis("#viewNav")) === false && (await vis("#savedPillBtn")) === true && (await vis("#siteDrawer")) === false);
@@ -996,7 +995,7 @@ try {
     await ev(`(() => { const y = (el) => el.getBoundingClientRect().top + scrollY; const r = y(document.getElementById('result')); const p = document.getElementById('plainSection'); const c = y(document.querySelector('#chartHolder')); return (y(p) - r) / innerHeight <= 1.2 && c >= y(p) && (c - (y(p) + p.getBoundingClientRect().height)) / innerHeight <= 0.6; })()`));
   await click("#themeToggle"); // Paper -> Light
   await click("#themeToggle"); // Light -> Dark
-  await waitFor(`getComputedStyle(document.body).backgroundColor === 'rgb(11, 10, 20)'`, 5000, "390 dark bg");
+  await waitFor(`getComputedStyle(document.querySelector('.panel')).backgroundColor === 'rgb(17, 28, 48)'`, 5000, "390 dark bg");
   log("390px: dark palette applies + still no overflow",
     (await ev(`document.documentElement.scrollWidth`)) <= 390);
   await click("#themeToggle"); // Dark -> Auto
@@ -1007,7 +1006,7 @@ try {
   await ev(`(() => { const i = document.getElementById('placeInput'); i.value = 'His'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
   await waitFor(`document.getElementById('cityList').classList.contains('open')`, 5000, "place dropdown open");
   log("390px light: place dropdown uses the theme surface + text colours",
-    await ev(`(() => { const l = document.getElementById('cityList'); const li = l.querySelector('li'); return getComputedStyle(l).backgroundColor === 'rgb(255, 255, 255)' && getComputedStyle(li).color === 'rgb(31, 27, 22)'; })()`));
+    await ev(`(() => { const l = document.getElementById('cityList'); const li = l.querySelector('li'); return getComputedStyle(l).backgroundColor === 'rgba(255, 255, 255, 0.84)' && getComputedStyle(li).color === 'rgb(23, 32, 51)'; })()`));
   log("390px light: birth-time checkbox is a normal 20px accent checkbox (no black square)",
     await ev(`(() => { const c = document.getElementById('unsureCheck'); const r = c.getBoundingClientRect(); const cs = getComputedStyle(c); return r.width >= 16 && r.width <= 22 && r.height >= 16 && r.height <= 22 && cs.backgroundColor === 'rgba(0, 0, 0, 0)' && cs.accentColor === 'rgb(166, 28, 28)'; })()`));
   const navySweep = async () => await ev(`(() => {
@@ -1026,11 +1025,11 @@ try {
   await click('[data-view="calculator"]');
   await click("#themeToggle"); // Paper -> Light
   await click("#themeToggle"); // Light -> Dark
-  await waitFor(`getComputedStyle(document.body).backgroundColor === 'rgb(11, 10, 20)'`, 5000, "G3 dark bg");
+  await waitFor(`getComputedStyle(document.querySelector('.panel')).backgroundColor === 'rgb(17, 28, 48)'`, 5000, "G3 dark bg");
   await ev(`(() => { const i = document.getElementById('placeInput'); i.value = 'His'; i.dispatchEvent(new Event('input', { bubbles: true })); })()`);
   await waitFor(`document.getElementById('cityList').classList.contains('open')`, 5000, "place dropdown open (dark)");
   log("390px dark: place dropdown uses the dark theme surface + text colours",
-    await ev(`(() => { const l = document.getElementById('cityList'); const li = l.querySelector('li'); return getComputedStyle(l).backgroundColor === 'rgb(19, 17, 34)' && getComputedStyle(li).color === 'rgb(244, 243, 248)'; })()`));
+    await ev(`(() => { const l = document.getElementById('cityList'); const li = l.querySelector('li'); return getComputedStyle(l).backgroundColor === 'rgba(19, 29, 49, 0.88)' && getComputedStyle(li).color === 'rgb(244, 241, 233)'; })()`));
   await click("#themeToggle"); // Dark -> Auto
   await click("#themeToggle"); // Auto -> Paper
 
@@ -1220,8 +1219,8 @@ try {
     await ev(`(() => { const h = document.querySelector('.site-header').getBoundingClientRect(); const tabs = document.querySelector('.result-tabs'); return h.height === 58 && document.documentElement.scrollWidth <= 390 && tabs.scrollWidth >= tabs.clientWidth && getComputedStyle(tabs).overflowX === 'auto'; })()`));
   log("item 11.9 (390px): dasha date ranges do not wrap (single-line boxes)",
     await ev(`(() => { const d = document.querySelector('details.md-block .md-dates'); return !!d && d.getClientRects().length === 1; })()`));
-  log("item 11.9 (390px): no bottom dock (redesign) — drawer closed, no dock padding on body",
-    await ev(`!document.getElementById('mobileDock') && document.getElementById('siteDrawer').hidden && parseFloat(getComputedStyle(document.body).paddingBottom) < 56`));
+  log("item 11.9 (390px): floating bottom nav (2035) — drawer closed, nav padding reserved on body",
+    await ev(`!document.getElementById('mobileDock') && document.getElementById('siteDrawer').hidden && getComputedStyle(document.querySelector('.bottom-nav')).display === 'grid' && parseFloat(getComputedStyle(document.body).paddingBottom) >= 56`));
   await send("Emulation.setDeviceMetricsOverride", { width: 360, height: 740, deviceScaleFactor: 2, mobile: true });
   await new Promise((r) => setTimeout(r, 400));
   log("item 11.9 (360px): header exactly 58px + no page overflow",

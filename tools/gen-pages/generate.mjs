@@ -31,7 +31,7 @@ import {
   MUHURTA_CITIES, MUHURTA_PRESETS, computeMuhurta,
 } from "./lib.mjs";
 import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, SIGNS_MR, PLANETS_MR, NAKSHATRAS_MR, TITHI_BY_LANG, YOGA_BY_LANG, KARANA_BY_LANG, VARA_BY_LANG, MONTHS_BY_LANG } from "../../site/js/i18n.js";
-import { pageShell, GA_SNIPPET, esc, fmtDateLong, isoOf, addDays, SITE, MONTHS_LONG } from "./template.mjs";
+import { pageShell, GA_SNIPPET, esc, fmtDateLong, isoOf, addDays, SITE, MONTHS_LONG, PAGE_CSS, HEAD_EXTRAS, footerHtml, bottomNavHtml } from "./template.mjs";
 import { transitRowsAt } from "../../site/js/daily.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -2463,7 +2463,7 @@ seoPage("ta/index.html", {
     advertising. Visits are counted by two analytics tools — Cloudflare's cookieless counts
     and Google Analytics, which uses cookies <strong>only if you opt in</strong> (see
     Counting visits). Place search sends only the typed place text to the Open-Meteo
-    geocoding service, and the calculator loads fonts from Google Fonts; neither receives
+    geocoding service, and KundliVed pages load fonts from Google Fonts; neither receives
     birth details. Generating a chart auto-saves it as a profile in your browser only —
     charts opened from a share link are not auto-saved.</p>
     <h2>How calculation works</h2>
@@ -2494,7 +2494,7 @@ seoPage("ta/index.html", {
     <h2>Place search and fonts</h2>
     <p>Typing in a place field queries the Open-Meteo geocoding API with the typed text
     only (no birth date/time); the built-in place list and GeoNames gazetteer (CC BY 4.0,
-    geonames.org) work without it. The calculator loads fonts from Google Fonts, which
+    geonames.org) work without it. KundliVed pages load fonts from Google Fonts, which
     sees the font request like any web request. Open-Meteo data is CC BY 4.0
     (open-meteo.com).</p>
     <h2>How to verify this yourself</h2>
@@ -2628,10 +2628,10 @@ seoPage("ta/index.html", {
 <title>Today's Panchang — KundliVed Widget</title>
 <meta name="robots" content="noindex, follow">
 <style>
-  :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; --shadow:0 1px 2px rgb(42 27 22 / 0.05), 0 12px 32px -20px rgb(42 27 22 / 0.28); }
-  [data-theme="dark"] { --bg:#0B0A14; --surface:#131122; --ink:#F4F3F8; --muted:#A8A4C4; --accent:#E0594F; --gold:#F5B942; --border:#2A2750; --shadow:0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -20px rgb(0 0 0 / 0.6); }
+  :root { --bg:#FAF8F1; --surface:#FFFFFF; --ink:#172033; --muted:#687184; --accent:#A61C1C; --gold:#B78A32; --border:rgba(90,75,45,.16); --shadow:0 1px 2px rgba(23,32,51,.05),0 14px 34px -22px rgba(23,32,51,.30); }
+  [data-theme="dark"] { --bg:#070B18; --surface:#111C30; --ink:#F4F1E9; --muted:#A0ACC0; --accent:#E45A64; --gold:#D9B35E; --border:rgba(220,190,120,.17); --shadow:0 1px 2px rgba(0,0,0,.40),0 16px 36px -22px rgba(0,0,0,.75); }
   * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
-  .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); padding:14px 16px; margin:8px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:22px; box-shadow:var(--shadow); padding:14px 16px; margin:8px; }
   h1 { font-size:1.05rem; margin:0 0 2px; } .sub { color:var(--muted); font-size:.85rem; margin:0 0 10px; }
   table { width:100%; border-collapse:collapse; font-size:.92rem; }
   td { padding:.28rem 0; border-bottom:1px solid var(--border); } td.k { color:var(--muted); width:42%; }
@@ -3064,30 +3064,16 @@ seoPage("ta/index.html", {
       { "@type": "ListItem", position: 2, name: pair, item: url } ] },
   ] })}</script>
 ${GA_SNIPPET}
-  <style>
-    :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --shadow:0 1px 2px rgb(42 27 22 / 0.05), 0 12px 32px -20px rgb(42 27 22 / 0.28); color-scheme:light; }
-    @media (prefers-color-scheme: dark) { :root { --bg:#0B0A14; --surface:#131122; --surface-2:#1B1830; --ink:#F4F3F8; --muted:#A8A4C4; --accent:#E0594F; --accent-hover:#EC766D; --on-accent:#1B1830; --gold:#F5B942; --border:#2A2750; --focus:#F5B942; --kicker:#E3B04B; --shadow:0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -20px rgb(0 0 0 / 0.6); color-scheme:dark; } }
-    @media print { :root { --bg:#FAF6EC; --surface:#FFFFFF; --surface-2:#F5EFE0; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#C68B17; --border:#E8DECB; --focus:#7D550A; --kicker:#7D550A; --shadow:none; } }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", "Noto Sans Devanagari", "Noto Sans Tamil", system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
-    .wrap { max-width:40rem; margin:0 auto; padding:2rem 1.1rem 3rem; text-align:center; }
-    .logo { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:1.5rem; font-weight:700; color:var(--ink); text-decoration:none; }
-    .logo b { color:var(--accent); }
-    .logo:hover { color:var(--ink); }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:1rem; box-shadow:var(--shadow); padding:2rem 1.4rem; margin-top:1.6rem; }
-    h1 { font-family:"Cormorant Garamond", "Noto Serif Devanagari", "Noto Serif Tamil", Georgia, "Times New Roman", serif; font-size:2.2rem; font-weight:600; margin:.2rem 0 .6rem; }
-    .kicker { color:var(--kicker); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.78rem; }
-    .cta { display:inline-block; background:var(--accent); color:var(--on-accent); padding:10px 18px; border:1px solid var(--accent); border-radius:10px; font-weight:700; text-decoration:none; margin-top:1rem; transition:background-color .15s ease, border-color .15s ease; }
-    .cta:hover { background:var(--accent-hover); border-color:var(--accent-hover); color:var(--on-accent); }
-    .wa { display:inline-block; border:1px solid var(--accent); color:var(--accent); padding:10px 18px; border-radius:10px; font-weight:700; text-decoration:none; margin-top:.6rem; transition:background-color .15s ease; }
-    .wa:hover { background:var(--surface-2); }
-    a { color:var(--accent); text-underline-offset:3px; } a:hover { color:var(--accent-hover); } .muted { color:var(--muted); }
-    :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
-    @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+${HEAD_EXTRAS}
+  <style>${PAGE_CSS}
+    .wrap { max-width:44rem; text-align:center; }
+    .card { text-align:center; padding:2rem 1.4rem; }
+    footer { text-align:left; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <a class="logo" href="/">Kundli<b>Ved</b></a>
+    <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">❖</span> Kundli<b>Ved</b></a>
     <div class="card">
       <p class="kicker">A KundliVed Combination</p>
       <h1>${esc(pair)}</h1>
@@ -3104,7 +3090,9 @@ ${GA_SNIPPET}
       <p class="muted">Computed openly — Swiss Ephemeris, Lahiri ayanamsa, settings printed on
       every chart. For study and guidance only.</p>
     </div>
+    ${footerHtml("en")}
   </div>
+  ${bottomNavHtml("en")}
 </body>
 </html>
 `;

@@ -86,7 +86,7 @@ ok("manifest exists", existsSync(new URL("../manifest.webmanifest", import.meta.
 ok("service worker exists", existsSync(new URL("../sw.js", import.meta.url)));
 ok("PWA icons exist", existsSync(new URL("../icons/icon-192.png", import.meta.url)) && existsSync(new URL("../icons/icon-512.png", import.meta.url)));
 ok("footer carries AGPL site + AGPL-or-later engine line with a clickable Source code link (AGPL \u00a713)",
-  html.includes("open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, AGPL-3.0-or-later)") &&
+  /open source under AGPL-3.0 \(calculation engine: Swiss Ephemeris, AGPL-3.0-or-later\)/i.test(html) && // Phase A+B footer capitalises "Open"
   /<a href="https:\/\/github\.com\/SUFISIR\/kundlived"[^>]*>Source code<\/a>/.test(html) &&
   !/(?<!A)GPL-3\.0/.test(html));
 ok("no death/longevity promises in page copy", !/will die|date of death|longevity prediction/i.test(html));

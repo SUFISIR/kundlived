@@ -53,7 +53,7 @@ check("tz rounding noted",/minute-rounded/.test(app));
  const deep=fs.readFileSync(new URL("../js/deep-panels.js",import.meta.url),"utf8");
  const guide=fs.readFileSync(new URL("../guides/accuracy.html",import.meta.url),"utf8");
  const tmpl=fs.readFileSync(new URL("../../tools/gen-pages/template.mjs",import.meta.url),"utf8");
- check("guide dark accent",guide.includes("--accent:#F0958E"));
+ check("guide dark accent",guide.includes("--accent:#E45A64")); // 2035 Dark Cosmic crimson (Phase C)
  check("guide skip+main",guide.includes("skip-link")&&guide.includes('<main id="main">'));
  check("template skip+main",tmpl.includes("skip-link")&&tmpl.includes('<main id="main">'));
  check("combobox keyboard",app2.includes("aria-activedescendant")&&app2.includes("ArrowDown"));

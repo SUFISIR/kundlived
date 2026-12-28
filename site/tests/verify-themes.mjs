@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
- * verify-themes.mjs — Batch 1 theme suite.
+ * verify-themes.mjs — Batch 1 theme suite, updated for the 2035
+ * terminal palettes (owner-directed Light/Dark Cosmic in
+ * css/terminal.css, loaded last; thresholds unchanged).
  *
- * Parses kundlived-theme.css and proves, for every mode (Auto-light =
+ * Parses css/terminal.css and proves, for every mode (Auto-light =
  * base, Auto-dark = the prefers-color-scheme block, Paper, Light,
  * Dark):
  *  - the text pairs meet WCAG AA (>= 4.5:1): body text on bg/surface/
@@ -29,7 +31,7 @@ function check(name, ok, detail = "") {
   else { fail++; failures.push(`${name}${detail ? " — " + detail : ""}`); }
 }
 
-const css = readFileSync(new URL("../kundlived-theme.css", import.meta.url), "utf8");
+const css = readFileSync(new URL("../css/terminal.css", import.meta.url), "utf8");
 const appJs = readFileSync(new URL("../js/app.js", import.meta.url), "utf8");
 const indexHtml = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
@@ -57,12 +59,12 @@ const paper = varsOf(blockAfter(':root[data-theme="paper"]'));
 const light = varsOf(blockAfter(':root[data-theme="light"]'));
 const dark = varsOf(blockAfter(':root[data-theme="dark"]'));
 
-check("paper block exists with the brand bg", paper.bg === "#FAF6EC", JSON.stringify(paper.bg));
-check("light block exists with the redesign bg", light.bg === "#FFFDF6", JSON.stringify(light.bg));
-check("dark block exists with the observatory bg", dark.bg === "#0B0A14", JSON.stringify(dark.bg));
-check("base (Auto-light) is the paper palette", base.bg === "#FAF6EC" && base.accent === "#A61C1C");
+check("paper block exists with the Light Cosmic bg", paper.bg === "#FAF8F1", JSON.stringify(paper.bg));
+check("light block exists with the Light Cosmic bg", light.bg === "#FAF8F1", JSON.stringify(light.bg));
+check("dark block exists with the Dark Cosmic bg", dark.bg === "#070B18", JSON.stringify(dark.bg));
+check("base (Auto-light) is the Light Cosmic palette", base.bg === "#FAF8F1" && base.accent === "#A61C1C");
 check("system-dark media block exists and matches explicit dark",
-  mediaDark.bg === "#0B0A14" && mediaDark.surface === dark.surface && mediaDark.text === dark.text);
+  mediaDark.bg === "#070B18" && mediaDark.surface === dark.surface && mediaDark.text === dark.text);
 check("system-dark media block is gated on no explicit theme",
   /@media \(prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme\]\)/.test(css));
 check("paper block is complete (same key set as base)",
@@ -80,10 +82,10 @@ const ratio = (a, b) => {
 };
 
 const MODES = [
-  ["auto-light", base, "#7D550A"],
+  ["auto-light", base, "#8A6414"],
   ["auto-dark", { ...base, ...mediaDark }, null], // gold text = var(--gold)
-  ["paper", paper, "#7D550A"],
-  ["light", light, "#7D550A"],
+  ["paper", paper, "#8A6414"],
+  ["light", light, "#8A6414"],
   ["dark", dark, null],
 ];
 const TEXT_PAIRS = [
@@ -97,13 +99,8 @@ const TEXT_PAIRS = [
 const GRAPHIC_PAIRS = [
   ["chart-planet", "chart-house"], ["chart-line", "chart-house"], ["chart-asc", "chart-house"],
 ];
-// Map tokens live in their own blocks; merge the mode-relevant ones in.
-const mapBase = varsOf(blockAfter("--map-bg:"));
-function mapVarsFor(modeName, v) {
-  if (modeName === "dark" || modeName === "auto-dark") return varsOf(blockAfter(':root[data-theme="dark"] {\n  --map-bg'));
-  if (modeName === "light") return varsOf(blockAfter(':root[data-theme="light"] {\n  --map-bg'));
-  return mapBase;
-}
+// Map tokens live inside each mode block in terminal.css.
+function mapVarsFor(modeName, v) { return v; }
 for (const [name, v0, goldText] of MODES) {
   const v = { ...v0, ...mapVarsFor(name, v0) };
   for (const [fg, bg] of TEXT_PAIRS) {
@@ -133,8 +130,15 @@ check("app.js cycle is Auto → Paper → Light → Dark → Auto",
 check("pre-paint script applies the paper mode", indexHtml.includes('kvTheme === "paper"'));
 check("pre-paint migrates a legacy stored light to paper once",
   indexHtml.includes('kv-theme-v2') && indexHtml.includes('kvTheme = "paper"'));
-check("dark theme-color meta matches the observatory bg",
-  indexHtml.includes('<meta name="theme-color" content="#0B0A14" media="(prefers-color-scheme: dark)">'));
+check("dark theme-color meta matches the Dark Cosmic bg",
+  indexHtml.includes('<meta name="theme-color" content="#070B18" media="(prefers-color-scheme: dark)">'));
+check("terminal.css is linked after redesign.css",
+  indexHtml.indexOf("css/terminal.css") > indexHtml.indexOf("css/redesign.css") &&
+  indexHtml.indexOf("css/terminal.css") > 0);
+check("theme choice mirrors to kundlived-theme without dropping kv-theme",
+  indexHtml.includes('localStorage.setItem("kundlived-theme"') &&
+  appJs.includes('localStorage.setItem("kundlived-theme"') &&
+  appJs.includes('localStorage.setItem("kv-theme", next)'));
 
 console.log(`verify-themes: ${pass} passed, ${fail} failed`);
 if (failures.length) { console.log(failures.join("\n")); process.exit(1); }

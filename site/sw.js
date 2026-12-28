@@ -16,13 +16,16 @@
 // the precache — they are large and prefix-sharded; the network-first
 // handler below runtime-caches each shard on first use, so a place
 // searched once stays searchable offline.
+// 2035 terminal Phase D: bumped for chart-3d.js (2D/3D dashboard).
+// 2035 terminal Phase A+B: bumped for terminal.css/celestial.js/
+// zodiac-wheel.js in the precache; Three.js is runtime cache-first.
 // GA round (Dec 2026): cache name bumped for the GA-tagged shell.
 // Stage 6 (Dec 2026): bumped again for the design-polish shell
 // (redesign.css §6, skeleton markup, app.js motion helpers).
 // The Google Analytics script itself is cross-origin: the fetch
 // handler below ignores cross-origin requests entirely, so gtag.js
 // is never precached or runtime-cached by this worker.
-const CACHE = "kundlived-v36-labelrefresh";
+const CACHE = "kundlived-v38-terminal2035";
 const SHELL = [
   "./",
   "./index.html",
@@ -31,6 +34,7 @@ const SHELL = [
   "./css/styles.css",
   "./kundlived-theme.css",
   "./css/redesign.css",
+  "./css/terminal.css",
   "./yogas.json",
   "./js/advanced.js",
   "./js/app.js",
@@ -86,6 +90,10 @@ const SHELL = [
   "./js/phase2b.js",
   "./js/deep-panels.js",
   "./js/analytics-consent.js",
+  "./js/celestial.js",
+  "./js/zodiac-wheel.js",
+  "./js/terminal-ui.js",
+  "./js/chart-3d.js",
   "./guides/accuracy.html",
   "./guides/corrections.html",
   "./guides/how-to-read-your-chart.html",
@@ -123,8 +131,9 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  // Engine files: cache-first, and stored on first successful fetch.
-  if (url.pathname.includes("/lib/swe3-3.2.0/")) {
+  // Engine files + vendored Three.js (2035 hero, lazy): cache-first,
+  // stored on first successful fetch, never precached.
+  if (url.pathname.includes("/lib/swe3-3.2.0/") || url.pathname.includes("/lib/three-0.188.0/")) {
     event.respondWith(
       caches.match(event.request).then((cached) => {
         if (cached) return cached;

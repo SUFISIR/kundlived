@@ -6,8 +6,8 @@
   <meta name="description" content="Free Vedic kundli generator: Swiss Ephemeris accuracy, Lahiri ayanamsa printed on every chart, 103-chart benchmark. No sign-up, no ads.">
   <meta name="google-site-verification" content="XObag2Niu07k5kDrB_0BBfS_C8Be7pEOk-1jG8S1d9M" />
   <!-- Bing Webmaster verification: no code yet — paste the msvalidate.01 meta tag here when one is issued, or verify the property in Bing Webmaster Tools by importing this Google Search Console property (no code needed on that route). -->
-  <meta name="theme-color" content="#FBF5E6">
-  <meta name="theme-color" content="#0B0A14" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FAF8F1">
+  <meta name="theme-color" content="#070B18" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KundliVed">
   <meta property="og:title" content="Free Kundli (Janam Kundli) Online — KundliVed">
@@ -119,7 +119,7 @@
        URL carries exactly the families + weights the theme uses, with
        display=swap and Google's automatic unicode-range subsets. -->
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@500;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Serif+Tamil:wght@500;600&display=swap" rel="stylesheet">
-  <script>try { var kvTheme = localStorage.getItem("kv-theme"); if (kvTheme === "light" && !localStorage.getItem("kv-theme-v2")) { kvTheme = "paper"; try { localStorage.setItem("kv-theme", "paper"); } catch (e) {} } if (kvTheme === "dark" || kvTheme === "light" || kvTheme === "paper") document.documentElement.dataset.theme = kvTheme; try { localStorage.setItem("kv-theme-v2", "1"); } catch (e) {} } catch (e) { /* private mode: follow the device */ }</script>
+  <script>try { var kvTheme = localStorage.getItem("kv-theme"); if (kvTheme === "light" && !localStorage.getItem("kv-theme-v2")) { kvTheme = "paper"; try { localStorage.setItem("kv-theme", "paper"); } catch (e) {} } if (kvTheme === "dark" || kvTheme === "light" || kvTheme === "paper") document.documentElement.dataset.theme = kvTheme; try { localStorage.setItem("kv-theme-v2", "1"); } catch (e) {} try { var kvEff = kvTheme === "dark" ? "dark" : (kvTheme === "paper" || kvTheme === "light") ? "light" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); localStorage.setItem("kundlived-theme", kvEff); } catch (e) {} } catch (e) { /* private mode: follow the device */ }</script>
   <!-- Google Analytics (GA4, Dec 2026): aggregate usage statistics
        alongside the cookieless Cloudflare counts at the foot of the
        page. Birth details are computed on-device and are never part
@@ -130,6 +130,8 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="/kundlived-theme.css">
   <link rel="stylesheet" href="css/redesign.css">
+  <link rel="stylesheet" href="css/terminal.css">
+  <script type="importmap">{"imports":{"three":"/lib/three-0.188.0/three.module.js"}}</script>
   <script defer src="/js/analytics-consent.js"></script>
 </head>
 <body>
@@ -274,15 +276,15 @@
             <span class="dot"></span>
             <span>Swiss Ephemeris · Open Verification</span>
           </div>
-          <h1 data-i18n="pageTitle">Free Kundli (Janam Kundli) Online — calculated with <em>precision.</em></h1>
-          <p class="hero-sub" data-i18n="heroSub">Explore your Vedic birth chart through transparent calculations, detailed planetary data and the wisdom of classical Jyotish.</p>
+          <h1 data-i18n="heroTitle2035">Explore Your <em>Cosmic Blueprint.</em></h1>
+          <p class="hero-sub" data-i18n="heroSub2035">Discover the science, patterns and wisdom of Vedic astrology.</p>
           <p class="lead" data-i18n="privacyNote">
             No sign-up · nothing stored on any server · every setting printed on your chart.<br>
             Optional cloud cross-check is off by default; when enabled, birth details are sent only for that check.
           </p>
           <div class="hero-ctas">
-            <a class="btn-primary hero-cta" href="#nameInput" data-i18n="heroCtaGenerate">Generate Your Kundli</a>
-            <a class="btn-ghost hero-cta" href="#method" data-view="method" data-i18n="heroCtaHow">Explore How It Works</a>
+            <a class="btn-primary hero-cta" href="#nameInput" data-i18n="heroCtaCreate2035">Create Your Kundli</a>
+            <a class="btn-ghost hero-cta" href="#method" data-view="method" data-i18n="heroCtaExplore2035">Explore Astrology</a>
           </div>
 
           <form id="kundliForm" class="intake-card" autocomplete="off" novalidate>
@@ -384,8 +386,18 @@
         </div>
 
         <!-- SIGNATURE CELESTIAL ORRERY -->
-        <div class="orrery-stage" aria-hidden="true">
-          <div class="orrery">
+        <div class="orrery-stage">
+          <div id="celestialStage" aria-hidden="true">
+            <svg class="celestial-fallback hero-mandala" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+              <circle class="hm-ring" cx="100" cy="100" r="96"/>
+              <circle class="hm-ticks" cx="100" cy="100" r="88"/>
+              <circle class="hm-ring" cx="100" cy="100" r="79"/>
+              <circle class="hm-ring" cx="100" cy="100" r="52"/>
+              <circle class="hm-ring hm-ring-accent" cx="100" cy="100" r="34"/>
+              <circle class="hm-core" cx="100" cy="100" r="4"/>
+            </svg>
+          </div>
+          <div class="orrery" aria-hidden="true">
             <div class="zodiac-ring"></div>
             <div class="sun-core"></div>
             <div class="orbit" style="--s:26%;--t:24s;--c:#6F7C9E"><i title="Moon"></i></div>
@@ -397,6 +409,73 @@
           </div>
           <div class="orrery-caption" id="orreryCaption">Sidereal Geocentric Frame · Lahiri Ayanamsa</div>
         </div>
+        <!-- 2035 terminal: interactive zodiac wheel (standard sign facts;
+             dates are the conventional tropical spans — a sidereal kundli
+             uses Lahiri longitudes, not calendar dates). -->
+        <section class="zodiac-section" aria-labelledby="zodiacTitle">
+          <div class="zodiac-head">
+            <h2 id="zodiacTitle" data-i18n="zodiacTitle">The Twelve Rashis</h2>
+            <p class="muted" data-i18n="zodiacSub">Select a sign to see its ruler, element and conventional dates.</p>
+          </div>
+          <div class="zodiac-layout">
+            <div class="zodiac-wheel-wrap">
+              <div class="zodiac-tools">
+                <button type="button" class="btn-outline btn-sm" id="zodiacZoomIn" data-i18n="zodiacZoomIn" disabled>Zoom in</button>
+                <button type="button" class="btn-outline btn-sm" id="zodiacZoomOut" data-i18n="zodiacZoomOut" disabled>Zoom out</button>
+                <button type="button" class="btn-outline btn-sm" id="zodiacZoomReset" data-i18n="zodiacZoomReset" disabled>Reset</button>
+              </div>
+              <svg id="zodiacWheel" viewBox="0 0 400 400" role="listbox" aria-label="Zodiac signs">
+              <path class="zw-seg" data-sign="0" role="option" aria-selected="true" tabindex="0" aria-label="Aries (मेष)" d="M150.8 16.5 A190 190 0 0 1 249.2 16.5 L223.8 111.1 A92 92 0 0 0 176.2 111.1 Z"/>
+              <text class="zw-glyph" x="200.0" y="48.0" aria-hidden="true">♈</text>
+              <text class="zw-name" x="200.0" y="77.0" aria-hidden="true">Aries</text>
+              <path class="zw-seg" data-sign="1" role="option" aria-selected="false" tabindex="-1" aria-label="Taurus (वृषभ)" d="M249.2 16.5 A190 190 0 0 1 334.4 65.6 L265.1 134.9 A92 92 0 0 0 223.8 111.1 Z"/>
+              <text class="zw-glyph" x="279.0" y="69.2" aria-hidden="true">♉</text>
+              <text class="zw-name" x="263.0" y="93.9" aria-hidden="true">Taurus</text>
+              <path class="zw-seg" data-sign="2" role="option" aria-selected="false" tabindex="-1" aria-label="Gemini (मिथुन)" d="M334.4 65.6 A190 190 0 0 1 383.5 150.8 L288.9 176.2 A92 92 0 0 0 265.1 134.9 Z"/>
+              <text class="zw-glyph" x="336.8" y="127.0" aria-hidden="true">♊</text>
+              <text class="zw-name" x="309.1" y="140.0" aria-hidden="true">Gemini</text>
+              <path class="zw-seg" data-sign="3" role="option" aria-selected="false" tabindex="-1" aria-label="Cancer (कर्क)" d="M383.5 150.8 A190 190 0 0 1 383.5 249.2 L288.9 223.8 A92 92 0 0 0 288.9 176.2 Z"/>
+              <text class="zw-glyph" x="358.0" y="206.0" aria-hidden="true">♋</text>
+              <text class="zw-name" x="326.0" y="203.0" aria-hidden="true">Cancer</text>
+              <path class="zw-seg" data-sign="4" role="option" aria-selected="false" tabindex="-1" aria-label="Leo (सिंह)" d="M383.5 249.2 A190 190 0 0 1 334.4 334.4 L265.1 265.1 A92 92 0 0 0 288.9 223.8 Z"/>
+              <text class="zw-glyph" x="336.8" y="285.0" aria-hidden="true">♌</text>
+              <text class="zw-name" x="309.1" y="266.0" aria-hidden="true">Leo</text>
+              <path class="zw-seg" data-sign="5" role="option" aria-selected="false" tabindex="-1" aria-label="Virgo (कन्या)" d="M334.4 334.4 A190 190 0 0 1 249.2 383.5 L223.8 288.9 A92 92 0 0 0 265.1 265.1 Z"/>
+              <text class="zw-glyph" x="279.0" y="342.8" aria-hidden="true">♍</text>
+              <text class="zw-name" x="263.0" y="312.1" aria-hidden="true">Virgo</text>
+              <path class="zw-seg" data-sign="6" role="option" aria-selected="false" tabindex="-1" aria-label="Libra (तुला)" d="M249.2 383.5 A190 190 0 0 1 150.8 383.5 L176.2 288.9 A92 92 0 0 0 223.8 288.9 Z"/>
+              <text class="zw-glyph" x="200.0" y="364.0" aria-hidden="true">♎</text>
+              <text class="zw-name" x="200.0" y="329.0" aria-hidden="true">Libra</text>
+              <path class="zw-seg" data-sign="7" role="option" aria-selected="false" tabindex="-1" aria-label="Scorpio (वृश्चिक)" d="M150.8 383.5 A190 190 0 0 1 65.6 334.4 L134.9 265.1 A92 92 0 0 0 176.2 288.9 Z"/>
+              <text class="zw-glyph" x="121.0" y="342.8" aria-hidden="true">♏</text>
+              <text class="zw-name" x="137.0" y="312.1" aria-hidden="true">Scorpio</text>
+              <path class="zw-seg" data-sign="8" role="option" aria-selected="false" tabindex="-1" aria-label="Sagittarius (धनु)" d="M65.6 334.4 A190 190 0 0 1 16.5 249.2 L111.1 223.8 A92 92 0 0 0 134.9 265.1 Z"/>
+              <text class="zw-glyph" x="63.2" y="285.0" aria-hidden="true">♐</text>
+              <text class="zw-name" x="90.9" y="266.0" aria-hidden="true">Sagittarius</text>
+              <path class="zw-seg" data-sign="9" role="option" aria-selected="false" tabindex="-1" aria-label="Capricorn (मकर)" d="M16.5 249.2 A190 190 0 0 1 16.5 150.8 L111.1 176.2 A92 92 0 0 0 111.1 223.8 Z"/>
+              <text class="zw-glyph" x="42.0" y="206.0" aria-hidden="true">♑</text>
+              <text class="zw-name" x="74.0" y="203.0" aria-hidden="true">Capricorn</text>
+              <path class="zw-seg" data-sign="10" role="option" aria-selected="false" tabindex="-1" aria-label="Aquarius (कुम्भ)" d="M16.5 150.8 A190 190 0 0 1 65.6 65.6 L134.9 134.9 A92 92 0 0 0 111.1 176.2 Z"/>
+              <text class="zw-glyph" x="63.2" y="127.0" aria-hidden="true">♒</text>
+              <text class="zw-name" x="90.9" y="140.0" aria-hidden="true">Aquarius</text>
+              <path class="zw-seg" data-sign="11" role="option" aria-selected="false" tabindex="-1" aria-label="Pisces (मीन)" d="M65.6 65.6 A190 190 0 0 1 150.8 16.5 L176.2 111.1 A92 92 0 0 0 134.9 134.9 Z"/>
+              <text class="zw-glyph" x="121.0" y="69.2" aria-hidden="true">♓</text>
+              <text class="zw-name" x="137.0" y="93.9" aria-hidden="true">Pisces</text>
+              <circle class="zw-hub" cx="200" cy="200" r="88"/>
+              <text class="zw-hub-glyph" id="zodiacHubGlyph" x="200" y="212" aria-hidden="true">♈</text>
+              </svg>
+            </div>
+            <div class="zodiac-details" id="zodiacDetails" aria-live="polite">
+              <h3 id="zodiacSignName">♈ Aries · मेष</h3>
+              <dl>
+                <dt data-i18n="zodiacRuler">Ruler</dt><dd id="zodiacRulerVal">Mars</dd>
+                <dt data-i18n="zodiacElement">Element</dt><dd id="zodiacElementVal">Fire</dd>
+                <dt data-i18n="zodiacDates">Conventional dates</dt><dd id="zodiacDatesVal">21 Mar – 19 Apr</dd>
+              </dl>
+              <p class="zodiac-note" data-i18n="zodiacNote">Dates are the conventional tropical spans. Your sidereal kundli places signs by Lahiri longitude, so a birth near a boundary can fall in the previous rashi.</p>
+            </div>
+          </div>
+        </section>
       </section>
 
       <!-- INTERACTIVE KUNDLI WORKSPACE -->
@@ -561,7 +640,32 @@
               </div>
             </div>
 
+            <div class="toolbar toolbar-bottom no-print">
+              <span class="setting-label" id="chartDimLabel" data-i18n="chartViewLbl">Chart view:</span>
+              <div class="seg seg-sm" role="group" aria-labelledby="chartDimLabel">
+                <button type="button" id="chartDim2d" aria-pressed="true" data-i18n="chartDim2dLbl">2D</button>
+                <button type="button" id="chartDim3d" aria-pressed="false" data-i18n="chartDim3dLbl">3D</button>
+              </div>
+              <span class="note-text" id="chart3dNote" role="status"></span>
+            </div>
+
             <div class="chart-frame" id="chartHolder"></div>
+            <!-- 2035 Phase D: 3D zodiac dashboard (js/chart-3d.js).
+                 Markers sit at the engine's actual sidereal longitudes
+                 (read-only snapshot from app.js); Three.js is lazy-loaded
+                 only when 3D is chosen. Hidden in print — the 2D chart
+                 and the graha table carry the same positions. -->
+            <div class="chart3d-wrap no-print" id="chart3dWrap" hidden>
+              <div class="chart3d-stage" id="chart3dStage" tabindex="0" role="img"
+                   aria-label="3D zodiac ring. Generate a chart, then use the zoom and reset buttons, drag to rotate, or focus here and use arrow keys to rotate."></div>
+              <div class="chart3d-controls">
+                <button type="button" class="btn-outline" id="chart3dZoomIn" aria-label="Zoom in on the 3D chart" data-i18n="chart3dZoomInLbl">Zoom +</button>
+                <button type="button" class="btn-outline" id="chart3dZoomOut" aria-label="Zoom out on the 3D chart" data-i18n="chart3dZoomOutLbl">Zoom −</button>
+                <button type="button" class="btn-outline" id="chart3dReset" data-i18n="chart3dResetLbl">Reset view</button>
+                <span class="note-text" data-i18n="chart3dHint">Drag to rotate · gold marker = Lagna · positions are the calculated sidereal longitudes from the table below.</span>
+              </div>
+              <ul class="chart3d-list" id="chart3dList" aria-label="3D chart marker longitudes"></ul>
+            </div>
             <p class="transit-badges" id="transitBadges" hidden></p>
             <div class="planet-detail" id="planetDetail" hidden></div>
             <p class="print-only" id="printModeLine"></p>
@@ -1777,19 +1881,48 @@
         </div>
       </section>
 
-      <!-- F3 trust strip: the privacy-first positioning pages. -->
       <section class="trust-strip" aria-label="Why KundliVed is different">
-        <p><strong>Private by construction:</strong> your birth details stay on this device —
-        <a href="/private-kundli/">how that works</a> · <a href="/free-kundli-no-signup/">Free kundli, no sign-up</a> ·
-        <a href="/kundli-without-ads/">No ads, ever</a> · <a href="/kundli-alternative/">An alternative that shows its working</a></p>
+        <p><strong>Private by construction:</strong> your birth details stay on this device — <a href="/private-kundli/">how that works</a> · <a href="/kundli-without-ads/">no ads, ever</a>.</p>
       </section>
     </main>
   </div>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>For study and guidance only. KundliVed is open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, AGPL-3.0-or-later) — <a href="https://github.com/SUFISIR/kundlived" target="_blank" rel="noopener">Source code</a> · <a href="#sec-licences" id="footerSourceLink">Licences &amp; Source</a> · <a href="guides/accuracy">Accuracy</a> · <a href="guides/corrections">Corrections log</a> · <a href="/guides/">Guides</a> · <a href="/about/">About</a> · <a href="/privacy/">Privacy</a> · <a href="/contact/">Contact</a> · <a href="/press/">Press</a> · <a href="/free-kundli/">Free Kundli</a> · <a href="/kundli-matching/">Kundli Matching</a> · <a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a> · <a href="/lagna-calculator/">Lagna Calculator</a> · <a href="/moon-sign-calculator/">Moon Sign Calculator</a> · <a href="/nakshatra-calculator/">Nakshatra Calculator</a> · <a href="/navamsa-chart-calculator/">Navamsa Calculator</a> · <a href="/vimshottari-dasha-calculator/">Dasha Calculator</a> · <a href="/daily/">Daily Panchang Post</a> · <a href="/panchang-today/">Panchang Today by City</a> · <a href="/calendar/">Festival Calendar</a> · <a href="/nakshatra/">Nakshatras</a> · <a href="/rashi/">Rashis</a> · <a href="/widget/">Panchang Widget</a> · <a href="/developers/">Developers &amp; API</a> · <a href="/follow/">Follow</a> · <a href="/feed.xml">RSS</a> · <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report a wrong number</a></span>
-      <span>KundliVed · Free, transparent Vedic astrology — every number on this site can be audited.</span>
+      <div class="footer-brand">
+        <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">❖</span> <b>KundliVed</b> <span lang="hi">कुंडली</span></a>
+        <p>Free, transparent Vedic astrology — Swiss Ephemeris calculations in your browser, every setting printed on your chart. For study and guidance only.</p>
+      </div>
+      <nav class="footer-group" aria-label="Explore">
+        <h3 data-i18n="footerExplore">Explore</h3>
+        <a href="#top">Create your kundli</a>
+        <a href="#daily">Daily &amp; Muhurta</a>
+        <a href="#matching">Compatibility</a>
+        <details class="footer-guides">
+          <summary data-i18n="navGuides">Guides</summary>
+          <a href="/guides/">All guides</a>
+          <a href="guides/how-to-read-your-chart">How to read your chart</a>
+          <a href="guides/what-is-sade-sati">What is Sade Sati?</a>
+          <a href="guides/why-numbers-differ">Why numbers differ</a>
+        </details>
+      </nav>
+      <nav class="footer-group" aria-label="Information">
+        <h3 data-i18n="footerInfo">Information</h3>
+        <a href="/about/">About</a>
+        <a href="/contact/">Contact</a>
+        <a href="/developers/">Developers &amp; API</a>
+        <a href="/feed.xml">RSS feed</a>
+      </nav>
+      <nav class="footer-group" aria-label="Methodology and privacy">
+        <h3 data-i18n="footerMethodology">Methodology</h3>
+        <a href="guides/accuracy">Accuracy</a>
+        <a href="guides/corrections">Corrections log</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="https://github.com/SUFISIR/kundlived/issues/new?title=Wrong%20number%20report&amp;body=What%20did%20you%20enter%3F%20(date%2C%20time%2C%20place%20—%20only%20what%20you%20choose%20to%20share)%0A%0AWhat%20did%20KundliVed%20show%3F%0A%0AWhat%20did%20you%20expect%2C%20and%20from%20where%3F" target="_blank" rel="noopener">Report a wrong number</a>
+      </nav>
+      <div class="footer-legal">
+        <p>© KundliVed. Open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, AGPL-3.0-or-later) — <a href="https://github.com/SUFISIR/kundlived" target="_blank" rel="noopener">Source code</a> · <a href="#sec-licences" id="footerSourceLink">Licences &amp; Source</a></p>
+      </div>
     </div>
   </footer>
 
@@ -1846,6 +1979,10 @@
     })();
   </script>
   <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/celestial.js"></script>
+  <script type="module" src="js/zodiac-wheel.js"></script>
+  <script type="module" src="js/terminal-ui.js"></script>
+  <script type="module" src="js/chart-3d.js"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "29b8e523f29647ccbcb18b961b1e46dc"}'></script><!-- End Cloudflare Web Analytics -->
 
   <!-- Redesign round: ONE reusable Saved Profiles modal (opened by the
@@ -1883,5 +2020,27 @@
     </div>
   </div>
   <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+  <!-- 2035 terminal: floating mobile bottom navigation (<=768px).
+       Home/Kundli reuse the view router + form anchor; Tools opens the
+       existing drawer; Profile opens the existing Saved Profiles modal
+       (wired in js/terminal-ui.js, app.js untouched). -->
+  <nav class="bottom-nav" aria-label="Mobile">
+    <a href="#top" data-view="calculator" class="active" aria-label="Home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span data-i18n="bottomHome">Home</span>
+    </a>
+    <a href="#nameInput" id="bottomKundli" aria-label="Kundli">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+      <span data-i18n="navCalculator">Kundli</span>
+    </a>
+    <button type="button" id="bottomTools" aria-label="Tools" aria-haspopup="true" aria-controls="siteDrawer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span data-i18n="bottomTools">Tools</span>
+    </button>
+    <button type="button" id="bottomProfile" aria-label="Profile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+      <span data-i18n="bottomProfile">Profile</span>
+    </button>
+  </nav>
 </body>
 </html>

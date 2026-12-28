@@ -117,7 +117,7 @@ Bug reports, accessibility improvements, documentation fixes and test coverage a
 
 ## ⚖️ Licence
 
-KundliVed's own code is licensed under [GNU AGPL-3.0](LICENSE). The bundled Swiss Ephemeris engine has its own licensing terms; review [LICENCE-NOTES.md](docs/LICENCE-NOTES.md) and the upstream notices before redistributing it. The software is provided without warranty.
+KundliVed's own code is licensed under [GNU AGPL-3.0](LICENSE). The bundled Swiss Ephemeris engine has its own licensing terms, and the vendored Three.js 0.188.0 (3D rendering only, lazy-loaded) is MIT-licensed; review [LICENCE-NOTES.md](docs/LICENCE-NOTES.md) and the upstream notices before redistributing it. The software is provided without warranty.
 
 ---
 

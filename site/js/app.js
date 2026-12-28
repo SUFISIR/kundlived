@@ -465,6 +465,23 @@ function fetchGeoSuggestions(f, q) {
 // ---------- chart state ----------
 const state = { div: "D1", style: "north", node: "mean", ayanamsa: "lahiri", showSav: false, showTransits: false, showAspects: true, selectedAbbr: null };
 let lastInput = null, lastChart = null, lastAdv = null, lastKp = null, lastMeta = null;
+// 2035 Phase D: minimal read-only hook for the 2D/3D dashboard
+// (js/chart-3d.js). Publishes a frozen snapshot of the engine result's
+// sidereal longitudes (lagna + grahas, exactly as computed/shifted for
+// the selected ayanamsa) and notifies listeners. Calculation code and
+// lastChart itself stay private; the snapshot carries no birth input.
+function publishChartSnapshot(chart) {
+  const point = (g) => Object.freeze({
+    name: g.name, abbr: g.abbr, abs: g.abs, sign: g.sign,
+    degree: g.degree, retrograde: !!g.retrograde,
+  });
+  window.__kvChartSnapshot = chart ? Object.freeze({
+    lagna: point(chart.lagna),
+    grahas: Object.freeze(chart.grahas.map(point)),
+    ayanamsaName: chart.settings?.ayanamsaName || "Lahiri",
+  }) : null;
+  window.dispatchEvent(new CustomEvent("kv:chart", { detail: window.__kvChartSnapshot }));
+}
 // Batch 1 worker-job result bundles for the current chart (plain data
 // only; computed by ephemeris-jobs.js in the worker or in-page).
 let lastReceiptMeta = null, lastDashas = null, lastDeep = null, lastPhaseA = null,
@@ -1433,6 +1450,7 @@ async function computeFromForm(fromSample = false, opts = {}) {
     const chart = bundle.chart;
     lastInput = input;
     lastChart = chart;
+    publishChartSnapshot(chart);
     lastAdv = bundle.adv;
     lastKp = bundle.kp;
     lastReceiptMeta = bundle.meta;
@@ -3692,7 +3710,10 @@ try {
   const NAMES_MR = { auto: "ऑटो", paper: "पेपर", light: "लाइट", dark: "डार्क" };
   const NAMES_TA = { auto: "தானியங்கு", paper: "காகிதம்", light: "வெளிச்சம்", dark: "இருள்" };
   const current = () => { try { return localStorage.getItem("kv-theme") || "auto"; } catch { return "auto"; } };
-  const paint = () => { const t = current(); if (btn) btn.textContent = tx(`Theme: ${NAMES[t][0]}`, `थीम: ${NAMES[t][1]}`, `थीम: ${NAMES_MR[t]}`, `தீம்: ${NAMES_TA[t]}`); };
+  const paint = () => { const t = current(); if (btn) btn.textContent = tx(`Theme: ${NAMES[t][0]}`, `थीम: ${NAMES[t][1]}`, `थीम: ${NAMES_MR[t]}`, `தீம்: ${NAMES_TA[t]}`);
+    // 2035 terminal: mirror the effective light/dark choice to the
+    // "kundlived-theme" key (kv-theme above stays the source of truth).
+    try { localStorage.setItem("kundlived-theme", t === "dark" ? "dark" : (t === "paper" || t === "light") ? "light" : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")); } catch { /* private mode */ } };
   themePaintHook = paint;
   btn?.addEventListener("click", () => {
     const next = { auto: "paper", paper: "light", light: "dark", dark: "auto" }[current()];
@@ -3709,10 +3730,12 @@ try {
     if (lastChart) renderAstro();
   });
   paint();
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", paint);
 }
 
 // ---------- sample fallback (only if the engine itself fails) ----------
 function renderSampleFallback() {
+  publishChartSnapshot(null); // sample data is not an engine result for this visitor
   // v3 reference dataset (29 May 1996, 16:59 IST, Hisar), labelled as sample.
   if (!pendingKeepView && currentView !== "calculator") setView("calculator", { scroll: false });
   setResultTab("overview");
@@ -3769,7 +3792,11 @@ function setView(view, { scroll = true, updateHash = true } = {}) {
   document.querySelectorAll("[data-view]").forEach((a) => {
     const on = a.dataset.view === view;
     a.classList.toggle("active", on);
-    a.setAttribute("aria-selected", String(on));
+    // aria-selected is only valid on role=tab (the view tabs); plain
+    // data-view links (hero CTA, bottom nav, drawer) get aria-current.
+    if (a.getAttribute("role") === "tab") a.setAttribute("aria-selected", String(on));
+    else if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
   });
   if (updateHash && !location.hash.startsWith("#chart=")) {
     const target = VIEW_HASH[view];
