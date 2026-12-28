@@ -181,3 +181,9 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
     animation: none !important;
   }
 }
+
+/* This stylesheet loads after redesign.css, so these container widths
+   intentionally win over the older 48rem design-token container. */
+.wrap { max-width: 76rem; }
+@media (max-width: 62rem) { .wrap { max-width: 54rem; } }
+@media (max-width: 38rem) { .wrap { max-width: 100%; } }
