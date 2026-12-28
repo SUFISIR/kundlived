@@ -167,47 +167,43 @@ const LANG_NOTE = {
  *  guides) without reviving the old keyword-link paragraphs. */
 export function footerHtml(lang = "en", note = "") {
   const L = FOOTER_LABELS[lang] || FOOTER_LABELS.en;
-  return `<footer>
+  return `<footer class="kv-footer">
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">❖</span> Kundli<b>Ved</b></a>
-          <p>Free, transparent Vedic astrology — Swiss Ephemeris calculations in your browser, every setting printed on your chart. For study and guidance only.</p>
+          <p>Clear, transparent Vedic astrology. Calculations run in your browser. For study and guidance only.</p>
           ${LANG_NOTE[lang] || ""}
           <p class="footer-langs"><a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a></p>
         </div>
         <nav class="footer-group" aria-label="${L.explore}">
           <h3>${L.explore}</h3>
-          <a href="/free-kundli/">Free Kundli</a>
-          <a href="/kundli-matching/">Kundli Matching</a>
-          <a href="/panchang-today/">Panchang Today</a>
-          <a href="/calendar/">Festival Calendar</a>
-          <a href="/nakshatra/">Nakshatras</a>
-          <a href="/rashi/">Rashis</a>
+          <a href="/">Kundli calculator</a>
+          <a href="/panchang-today/">Today's Panchang</a>
+          <a href="/kundli-matching/">Compatibility</a>
           <a href="/guides/">Guides</a>
         </nav>
         <nav class="footer-group" aria-label="${L.info}">
-          <h3>${L.info}</h3>
-          <a href="/about/">About</a>
+          <h3>About &amp; trust</h3>
+          <a href="/about/">About KundliVed</a>
+          <a href="/method/">Method &amp; benchmark</a>
           <a href="/privacy/">Privacy</a>
           <a href="/contact/">Contact</a>
-          <a href="/press/">Press</a>
-          <a href="/developers/">Developers &amp; API</a>
-          <a href="/follow/">Follow KundliVed</a>
-          <a href="/feed.xml">RSS feed</a>
-        </nav>
-        <nav class="footer-group" aria-label="${L.method}">
-          <h3>${L.method}</h3>
-          <a href="/method/">Method &amp; Benchmark</a>
-          <a href="/guides/accuracy">Accuracy</a>
-          <a href="/guides/corrections">Corrections log</a>
-          <a href="/api/v1/index.json">Static JSON API</a>
-          <a href="/widget/">Panchang Widget</a>
+          <details class="footer-more">
+            <summary>More resources</summary>
+            <a href="/developers/">Developers &amp; API</a>
+            <a href="/press/">Press</a>
+            <a href="/follow/">Follow KundliVed</a>
+            <a href="/feed.xml">RSS feed</a>
+            <a href="/guides/accuracy">Accuracy</a>
+            <a href="/guides/corrections">Corrections log</a>
+            <a href="/api/v1/index.json">Static JSON API</a>
+            <a href="/widget/">Panchang Widget</a>
+          </details>
         </nav>
       </div>
       <div class="footer-legal">
         ${note ? `<p>${note}</p>` : ""}
-        <p>Computed with Swiss Ephemeris, Lahiri ayanamsa, sunrise at the centre of the Sun's disc with no refraction (the PyJHora convention), printed openly on every page. These public pages contain no personal data; the calculator never stores birth data on a server.</p>
-        <p>© KundliVed. Open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, AGPL-3.0-or-later) — <a href="https://github.com/SUFISIR/kundlived">Source code</a> · Place data: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0) · Geocoding: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0)</p>
+        <p>© KundliVed · AGPL-3.0 · <a href="https://github.com/SUFISIR/kundlived" rel="noopener">Source code</a> · <a href="/docs/licences/">Licences</a></p>
       </div>
     </footer>`;
 }
@@ -262,14 +258,14 @@ export function pageShell({ title, description, path, crumbs = [], jsonld = [], 
   const canonical = SITE + path;
   const altTags = alternates.map((a) =>
     `  <link rel="alternate" hreflang="${esc(a.hreflang)}" href="${SITE}${esc(a.href)}">`).join("\n");
-  const rel = (related === undefined ? RELATED_DEFAULT : related).slice(0, 4);
+  const rel = (related === undefined ? RELATED_DEFAULT : related).slice(0, 3);
   const REL_H={hi:"संबंधित उपकरण और मार्गदर्शिकाएँ",mr:"संबंधित साधने आणि मार्गदर्शके",ta:"தொடர்புடைய கருவிகள் மற்றும் வழிகாட்டிகள்"};
   const relatedHtml = rel.length ? `
-    <section class="related">
-      <h2>${REL_H[lang]||"Related Tools &amp; Guides"}</h2>
-      <ul>${rel.map(([label, href, desc]) =>
-        `<li><a href="${esc(href)}">${esc(label)}</a>${desc ? ` — ${esc(desc)}` : ""}</li>`).join("")}</ul>
-    </section>` : "";
+    <details class="related related-collapsible">
+      <summary>${REL_H[lang]||"Related tools &amp; guides"} <span aria-hidden="true">＋</span></summary>
+      <ul>${rel.map(([label, href]) =>
+        `<li><a href="${esc(href)}">${esc(label)}</a></li>`).join("")}</ul>
+    </details>` : "";
   const crumbsHtml = crumbs.length
     ? `<nav class="crumbs">${crumbs.map(([label, href], i) =>
         `${i ? " › " : ""}<a href="${esc(href)}">${esc(label)}</a>`).join("")}</nav>`
