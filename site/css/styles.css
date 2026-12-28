@@ -1869,19 +1869,44 @@ details.md-block.jump-hl { border-color: var(--marigold); box-shadow: 0 0 0 2px 
 @media (max-width: 480px) { .fest-cell { min-height: 52px; } .fest-tag { font-size: 0.55rem; } }
 
 /* ==================================================================
-   Redesign round — centered single column: forms 520px, content
-   760px. The hero loses its two-column split (the form card is the
-   page's single focus, per the owner's reference); the decorative
-   orrery is retired by CSS (markup kept, display:none). The summary
-   rail becomes a top card at every width (its narrow-screen
-   treatment), and the workspace grid keeps its two columns inside
-   the 760px column (chart 20.5rem + scrolling table).
+   KundliVed responsive product layout — restore the designed
+   two-column desktop hero and its celestial visual. The previous
+   one-column override hid the orrery and compressed the entire
+   desktop product into a narrow mobile-width column.
    ================================================================== */
-.wrap { max-width: 49rem; }
-.hero { grid-template-columns: 1fr !important; }
-.orrery-stage { display: none !important; }
-.intake-card { max-width: 520px; margin-inline: auto; width: 100%; }
-.privacy-line { max-width: 520px; margin: 0.9rem auto 0; text-align: center; font-size: 0.88rem; color: var(--muted); }
+.wrap { max-width: 76rem; }
+.hero {
+  grid-template-columns: minmax(0, 1.05fr) minmax(20rem, .95fr) !important;
+  align-items: center;
+  column-gap: clamp(2rem, 4vw, 4.5rem);
+}
+.hero-copy { min-width: 0; max-width: 43rem; }
+.orrery-stage {
+  display: grid !important;
+  width: min(100%, 36rem);
+  min-height: 28rem;
+  place-items: center;
+  justify-self: center;
+  align-self: center;
+}
+.intake-card { max-width: none; margin-inline: 0; width: 100%; }
+.hero .zodiac-section { grid-column: 1 / -1; width: 100%; }
+.privacy-line { max-width: 42rem; margin: 0.9rem 0 0; font-size: 0.88rem; color: var(--muted); }
+@media (max-width: 62rem) {
+  .wrap { max-width: 54rem; }
+  .hero { grid-template-columns: minmax(0, 1fr) !important; }
+  .hero-copy { max-width: 46rem; margin-inline: auto; width: 100%; }
+  .orrery-stage { width: min(100%, 25rem); min-height: 20rem; margin: 0 auto; }
+  .intake-card { max-width: 46rem; margin-inline: auto; }
+  .hero .zodiac-section { grid-column: auto; }
+}
+@media (max-width: 38rem) {
+  .wrap { padding-inline: max(.9rem, env(safe-area-inset-left)); }
+  .hero { gap: var(--s3); padding-top: var(--s2); }
+  .orrery-stage { width: min(100%, 19rem); min-height: 16rem; }
+  .hero-mandala { max-width: 7rem; }
+  .intake-card { padding: clamp(.85rem, 4vw, 1.15rem); }
+}
 @media (min-width: 1240px) {
   #result.on { display: block; }
   #result.on > #summaryRail { position: static; margin: 0 0 var(--pod-gap); }
