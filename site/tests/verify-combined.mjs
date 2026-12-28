@@ -200,7 +200,10 @@ for (const g of GUIDES) {
   check(`guide ${g} exists`, exists(f));
   if (!exists(f)) continue;
   const h = read(f);
-  const wc = wordCount(h);
+  // 2035 Phase C: count the guide's own <main> content, not the shared
+  // shell (header/footer/bottom nav) — band unchanged.
+  const mainHtml = (h.match(/<main id="main">([\s\S]*?)<\/main>/) || [])[1] || h;
+  const wc = wordCount(mainHtml);
   check(`guide ${g} is 700-1000 words`, wc >= 700 && wc <= 1000, `${wc}`);
   let types = [];
   try { types = ldNodes(h).map((n) => n["@type"]); } catch { /* reported below */ }
