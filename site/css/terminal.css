@@ -17,7 +17,7 @@
   --t-surface: #FFFFFF;
   --t-glass: rgba(255, 255, 255, 0.84);
   --t-text: #172033;
-  --t-muted: #687184;
+  --t-muted: #5A6373;
   --t-gold: #B78A32;
   --t-gold-hi: #DFBD72;
   --t-blue: #365C96;
@@ -27,7 +27,7 @@
   --surface: #FFFFFF;
   --surface-2: #F0EEE7;
   --text: #172033;
-  --text-muted: #687184;
+  --text-muted: #5A6373;
   --border: rgba(90, 75, 45, 0.16);
   --accent: #A61C1C;
   --accent-hover: #8C1616;
@@ -67,7 +67,7 @@
   --t-surface: #FFFFFF;
   --t-glass: rgba(255, 255, 255, 0.84);
   --t-text: #172033;
-  --t-muted: #687184;
+  --t-muted: #5A6373;
   --t-gold: #B78A32;
   --t-gold-hi: #DFBD72;
   --t-blue: #365C96;
@@ -77,7 +77,7 @@
   --surface: #FFFFFF;
   --surface-2: #F0EEE7;
   --text: #172033;
-  --text-muted: #687184;
+  --text-muted: #5A6373;
   --border: rgba(90, 75, 45, 0.16);
   --accent: #A61C1C;
   --accent-hover: #8C1616;
@@ -117,7 +117,7 @@
   --t-surface: #FFFFFF;
   --t-glass: rgba(255, 255, 255, 0.84);
   --t-text: #172033;
-  --t-muted: #687184;
+  --t-muted: #5A6373;
   --t-gold: #B78A32;
   --t-gold-hi: #DFBD72;
   --t-blue: #365C96;
@@ -127,7 +127,7 @@
   --surface: #FFFFFF;
   --surface-2: #F0EEE7;
   --text: #172033;
-  --text-muted: #687184;
+  --text-muted: #5A6373;
   --border: rgba(90, 75, 45, 0.16);
   --accent: #A61C1C;
   --accent-hover: #8C1616;
@@ -869,3 +869,20 @@ nav.footer-group a:nth-child(n) { display: inline-flex; }
   font-variant-numeric: tabular-nums;
 }
 @media print { .chart3d-wrap { display: none !important; } }
+
+/* ---------- Phase D axe fixes (serious/critical) ---------- */
+/* Sliding seg thumb must match the terminal pressed state (gold, dark
+   ink) — it previously kept the legacy crimson --tab-active-bg under
+   #172033 text (2.17:1). */
+.kv-seg-thumb { background: linear-gradient(135deg, var(--t-gold-hi), var(--t-gold)); }
+/* Legacy marigold summary text was 2.7:1 on the light surface. */
+details.explain summary { color: var(--gold-text); }
+/* share-note fell back to a light-theme brown on dark surfaces (2.84:1). */
+.share-note { color: var(--text-muted); }
+/* Retrograde tag: accent-hover clears 4.5:1 in both palettes. */
+.tag-ret { color: var(--accent-hover); }
+/* Lo Shu "missing" cells: opacity washed muted text to 2.7:1. */
+.loshu-table td.off { opacity: 1; color: var(--text-muted); }
+.table-scroll:focus-visible, .rail-rows:focus-visible {
+  outline: 3px solid var(--focus); outline-offset: 2px;
+}

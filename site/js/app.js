@@ -3792,7 +3792,11 @@ function setView(view, { scroll = true, updateHash = true } = {}) {
   document.querySelectorAll("[data-view]").forEach((a) => {
     const on = a.dataset.view === view;
     a.classList.toggle("active", on);
-    a.setAttribute("aria-selected", String(on));
+    // aria-selected is only valid on role=tab (the view tabs); plain
+    // data-view links (hero CTA, bottom nav, drawer) get aria-current.
+    if (a.getAttribute("role") === "tab") a.setAttribute("aria-selected", String(on));
+    else if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
   });
   if (updateHash && !location.hash.startsWith("#chart=")) {
     const target = VIEW_HASH[view];

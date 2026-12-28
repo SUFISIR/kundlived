@@ -43,3 +43,22 @@ window.addEventListener("hashchange", paintActive);
 document.querySelectorAll("[data-view]").forEach((a) =>
   a.addEventListener("click", () => window.setTimeout(paintActive, 0)));
 paintActive();
+
+// Phase D axe fix: scrollable regions must be keyboard-focusable
+// (scrollable-region-focusable). Results markup is generated after
+// calculation, so observe and tag new .table-scroll regions too.
+function tagScrollableRegions() {
+  document.querySelectorAll(".table-scroll, .rail-rows").forEach((el) => {
+    if (!el.hasAttribute("tabindex") &&
+        (el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight)) {
+      el.setAttribute("tabindex", "0");
+    }
+  });
+}
+tagScrollableRegions();
+let scrollTagTimer = 0;
+new MutationObserver(() => {
+  window.clearTimeout(scrollTagTimer);
+  scrollTagTimer = window.setTimeout(tagScrollableRegions, 250);
+}).observe(document.body, { childList: true, subtree: true });
+window.addEventListener("resize", tagScrollableRegions);
