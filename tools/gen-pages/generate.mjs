@@ -1158,7 +1158,11 @@ const CORE_ROUTES = [
     (edge cases — polar births, eclipse births, DST gaps, LMT offsets, years 1200 and 2300, plus one year-1000 case listed as skipped, outside the ephemeris range)
     passes at a 0.02° tolerance on every computed case, an independent Skyfield + JPL DE440 oracle ladder fences the
     engine from a second direction, and every confirmed error is entered in the public
-    corrections log with its before/after values.</p>`,
+    corrections log with its before/after values.</p>
+    <h2>Verification and legal information</h2>
+    <p><a href="/guides/accuracy">Accuracy and benchmark details</a> ·
+    <a href="/guides/corrections">Public corrections log</a> ·
+    <a href="https://github.com/SUFISIR/kundlived/blob/main/docs/LICENCE-NOTES.md">Open-source and third-party licence notes</a>.</p>`,
     hiBody: `<p>हर KundliVed कुंडली अपनी सेटिंग्स स्वयं छापती है — अयनांश का मान, नोड परिपाटी,
     भाव पद्धति, इंजन और एफेमेरिस आधार। सत्यापन प्रकाशित है: <strong>103-कुंडली स्वर्ण बेंचमार्क</strong>,
     Skyfield + JPL DE440 की स्वतंत्र जाँच, और सार्वजनिक सुधार-सूची।</p>`,
@@ -2446,7 +2450,10 @@ seoPage("ta/index.html", {
     <a href="/method/">Method page</a> and in the guides that use them.</p>
     <p>Questions and error reports are welcome — see the <a href="/contact/">Contact page</a>.
     The fastest way to check any claim on this page is to read the code or run the benchmark:
-    both are public.</p>`,
+    both are public.</p>
+    <h2>For press and developers</h2>
+    <p><a href="/press/">Press and media resources</a> ·
+    <a href="/developers/">Developer documentation and API</a>.</p>`,
   });
   seoPage("privacy/index.html", {
     title: "Privacy — KundliVed Stores Nothing",
