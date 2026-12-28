@@ -171,26 +171,41 @@ export function footerHtml(lang = "en", note = "") {
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">❖</span> Kundli<b>Ved</b></a>
-          <p>Transparent Vedic astrology, calculated on your device.</p>
+          <p>Free, transparent Vedic astrology — Swiss Ephemeris calculations in your browser. For study and guidance only.</p>
+          ${LANG_NOTE[lang] || ""}
         </div>
         <nav class="footer-group" aria-label="${L.explore}">
           <h3>${L.explore}</h3>
           <a href="/">Kundli calculator</a>
           <a href="/panchang-today/">Today's Panchang</a>
           <a href="/kundli-matching/">Compatibility</a>
-          <a href="/guides/">Guides</a>
+          <details class="footer-more">
+            <summary>Guides</summary>
+            <a href="/guides/">All guides</a>
+          </details>
         </nav>
-        <nav class="footer-group" aria-label="Information">
-          <h3>Information</h3>
+        <nav class="footer-group" aria-label="${L.info}">
+          <h3>${L.info}</h3>
           <a href="/about/">About</a>
-          <a href="/method/">Methodology</a>
-          <a href="/privacy/">Privacy</a>
           <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy</a>
+        </nav>
+        <nav class="footer-group" aria-label="${L.method}">
+          <h3>${L.method}</h3>
+          <a href="/method/">Methodology &amp; benchmark</a>
+          <details class="footer-more">
+            <summary>More trust &amp; resources</summary>
+            <a href="/guides/accuracy">Accuracy</a>
+            <a href="/guides/corrections">Corrections log</a>
+            <a href="/developers/">Developers &amp; API</a>
+            <a href="/press/">Press</a>
+            <a href="/feed.xml">RSS feed</a>
+          </details>
         </nav>
       </div>
       <div class="footer-legal">
         ${note ? `<p>${note}</p>` : ""}
-        <p>For study and guidance only. © KundliVed · Open source under AGPL-3.0 · <a href="https://github.com/SUFISIR/kundlived" rel="noopener">Source code</a> · <a href="https://github.com/SUFISIR/kundlived/blob/main/docs/LICENCE-NOTES.md" rel="noopener">Open-source licences</a></p>
+        <p>© KundliVed. Open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, AGPL-3.0-or-later) — <a href="https://github.com/SUFISIR/kundlived" rel="noopener">Source code</a> · <a href="https://github.com/SUFISIR/kundlived/blob/main/docs/LICENCE-NOTES.md" rel="noopener">Open-source licences</a></p>
       </div>
     </footer>`;
 }
