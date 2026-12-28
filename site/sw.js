@@ -22,7 +22,7 @@
 // The Google Analytics script itself is cross-origin: the fetch
 // handler below ignores cross-origin requests entirely, so gtag.js
 // is never precached or runtime-cached by this worker.
-const CACHE = "kundlived-v35-cycle1";
+const CACHE = "kundlived-v36-labelrefresh";
 const SHELL = [
   "./",
   "./index.html",
