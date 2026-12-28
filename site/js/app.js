@@ -3692,7 +3692,10 @@ try {
   const NAMES_MR = { auto: "ऑटो", paper: "पेपर", light: "लाइट", dark: "डार्क" };
   const NAMES_TA = { auto: "தானியங்கு", paper: "காகிதம்", light: "வெளிச்சம்", dark: "இருள்" };
   const current = () => { try { return localStorage.getItem("kv-theme") || "auto"; } catch { return "auto"; } };
-  const paint = () => { const t = current(); if (btn) btn.textContent = tx(`Theme: ${NAMES[t][0]}`, `थीम: ${NAMES[t][1]}`, `थीम: ${NAMES_MR[t]}`, `தீம்: ${NAMES_TA[t]}`); };
+  const paint = () => { const t = current(); if (btn) btn.textContent = tx(`Theme: ${NAMES[t][0]}`, `थीम: ${NAMES[t][1]}`, `थीम: ${NAMES_MR[t]}`, `தீம்: ${NAMES_TA[t]}`);
+    // 2035 terminal: mirror the effective light/dark choice to the
+    // "kundlived-theme" key (kv-theme above stays the source of truth).
+    try { localStorage.setItem("kundlived-theme", t === "dark" ? "dark" : (t === "paper" || t === "light") ? "light" : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")); } catch { /* private mode */ } };
   themePaintHook = paint;
   btn?.addEventListener("click", () => {
     const next = { auto: "paper", paper: "light", light: "dark", dark: "auto" }[current()];
@@ -3709,6 +3712,7 @@ try {
     if (lastChart) renderAstro();
   });
   paint();
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", paint);
 }
 
 // ---------- sample fallback (only if the engine itself fails) ----------

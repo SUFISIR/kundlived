@@ -1616,3 +1616,59 @@ Object.assign(TA, {
   profEmpty: "இன்னும் சேமித்த சுயவிவரங்கள் இல்லை — பிறப்பு விவரங்களை நிரப்பி, அவற்றை இங்கே வைக்க “+ தற்போதைய விவரங்களைச் சேமி” என்பதைத் தட்டவும்.",
   skipToContent: "முக்கிய உள்ளடக்கத்திற்குச் செல்",
 });
+
+// 2035 terminal (Phase A+B): hero + zodiac wheel strings. Key parity
+// across hi/mr/ta; English lives in index.html. The old pageTitle /
+// heroSub / heroCta* keys stay in the dictionaries (unused by the new
+// hero) so no existing key is removed.
+Object.assign(HI, {
+  heroTitle2035: "अपना <em>ब्रह्मांडीय खाका</em> जानें।",
+  heroSub2035: "वैदिक ज्योतिष के विज्ञान, पैटर्न और ज्ञान को जानें।",
+  heroCtaCreate2035: "अपनी कुंडली बनाएं",
+  heroCtaExplore2035: "ज्योतिष जानें",
+  zodiacTitle: "बारह राशियाँ",
+  zodiacSub: "किसी राशि को चुनें — उसका स्वामी, तत्व और पारंपरिक तिथियाँ देखें।",
+  zodiacZoomIn: "बड़ा करें",
+  zodiacZoomOut: "छोटा करें",
+  zodiacZoomReset: "रीसेट",
+  zodiacRuler: "स्वामी",
+  zodiacElement: "तत्व",
+  zodiacDates: "पारंपरिक तिथियाँ",
+  zodiacNote: "तिथियाँ पारंपरिक (ट्रॉपिकल) अवधि हैं। आपकी सायन कुंडली राशियों को लाहिरी देशांतर से रखती है, इसलिए सीमा के पास का जन्म पिछली राशि में पड़ सकता है।",
+});
+Object.assign(MR, {
+  heroTitle2035: "तुमचा <em>विश्व-आराखडा</em> जाणून घ्या.",
+  heroSub2035: "वैदिक ज्योतिषाचे विज्ञान, नमुने आणि ज्ञान जाणून घ्या.",
+  heroCtaCreate2035: "तुमची कुंडली बनवा",
+  heroCtaExplore2035: "ज्योतिष जाणून घ्या",
+  zodiacTitle: "बारा राशी",
+  zodiacSub: "एखादी राशी निवडा — तिचा स्वामी, तत्त्व आणि पारंपरिक तारखा पहा.",
+  zodiacZoomIn: "मोठे करा",
+  zodiacZoomOut: "लहान करा",
+  zodiacZoomReset: "रीसेट",
+  zodiacRuler: "स्वामी",
+  zodiacElement: "तत्त्व",
+  zodiacDates: "पारंपरिक तारखा",
+  zodiacNote: "तारखा पारंपरिक (ट्रॉपिकल) कालावधी आहेत. तुमची सायन कुंडली राशी लाहिरी रेखांशाने ठरवते, त्यामुळे सीमेजवळचा जन्म मागील राशीत येऊ शकतो.",
+});
+Object.assign(TA, {
+  heroTitle2035: "உங்கள் <em>பிரபஞ்ச வரைபடத்தை</em> ஆராயுங்கள்.",
+  heroSub2035: "வேத ஜோதிடத்தின் அறிவியல், வடிவங்கள் மற்றும் ஞானத்தைக் கண்டறியுங்கள்.",
+  heroCtaCreate2035: "உங்கள் ஜாதகத்தை உருவாக்குங்கள்",
+  heroCtaExplore2035: "ஜோதிடத்தை ஆராயுங்கள்",
+  zodiacTitle: "பன்னிரண்டு ராசிகள்",
+  zodiacSub: "ஒரு ராசியைத் தேர்ந்தெடுக்கவும் — அதன் அதிபதி, தனிமம் மற்றும் வழக்கமான தேதிகளைப் பார்க்கவும்.",
+  zodiacZoomIn: "பெரிதாக்கு",
+  zodiacZoomOut: "சிறிதாக்கு",
+  zodiacZoomReset: "மீட்டமை",
+  zodiacRuler: "அதிபதி",
+  zodiacElement: "தனிமம்",
+  zodiacDates: "வழக்கமான தேதிகள்",
+  zodiacNote: "தேதிகள் வழக்கமான (டிராபிகல்) காலங்கள். உங்கள் சாயன ஜாதகம் ராசிகளை லாஹிரி தீர்க்கரேகையால் வைக்கிறது, எனவே எல்லைக்கு அருகிலான பிறப்பு முந்தைய ராசியில் விழலாம்.",
+});
+Object.assign(HI, { footerExplore: "जानें", footerInfo: "जानकारी", footerMethodology: "पद्धति" });
+Object.assign(MR, { footerExplore: "जाणून घ्या", footerInfo: "माहिती", footerMethodology: "पद्धत" });
+Object.assign(TA, { footerExplore: "ஆராயுங்கள்", footerInfo: "தகவல்", footerMethodology: "முறை" });
+Object.assign(HI, { bottomHome: "होम", bottomTools: "टूल्स", bottomProfile: "प्रोफ़ाइल" });
+Object.assign(MR, { bottomHome: "होम", bottomTools: "टूल्स", bottomProfile: "प्रोफाइल" });
+Object.assign(TA, { bottomHome: "முகப்பு", bottomTools: "கருவிகள்", bottomProfile: "சுயவிவரம்" });
