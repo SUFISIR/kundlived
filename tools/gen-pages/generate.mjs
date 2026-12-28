@@ -2463,7 +2463,7 @@ seoPage("ta/index.html", {
     advertising. Visits are counted by two analytics tools — Cloudflare's cookieless counts
     and Google Analytics, which uses cookies <strong>only if you opt in</strong> (see
     Counting visits). Place search sends only the typed place text to the Open-Meteo
-    geocoding service, and the calculator loads fonts from Google Fonts; neither receives
+    geocoding service, and KundliVed pages load fonts from Google Fonts; neither receives
     birth details. Generating a chart auto-saves it as a profile in your browser only —
     charts opened from a share link are not auto-saved.</p>
     <h2>How calculation works</h2>
@@ -2494,7 +2494,7 @@ seoPage("ta/index.html", {
     <h2>Place search and fonts</h2>
     <p>Typing in a place field queries the Open-Meteo geocoding API with the typed text
     only (no birth date/time); the built-in place list and GeoNames gazetteer (CC BY 4.0,
-    geonames.org) work without it. The calculator loads fonts from Google Fonts, which
+    geonames.org) work without it. KundliVed pages load fonts from Google Fonts, which
     sees the font request like any web request. Open-Meteo data is CC BY 4.0
     (open-meteo.com).</p>
     <h2>How to verify this yourself</h2>
@@ -2628,10 +2628,10 @@ seoPage("ta/index.html", {
 <title>Today's Panchang — KundliVed Widget</title>
 <meta name="robots" content="noindex, follow">
 <style>
-  :root { --bg:#FAF6EC; --surface:#FFFFFF; --ink:#1F1B16; --muted:#6B6257; --accent:#A61C1C; --gold:#C68B17; --border:#E8DECB; --shadow:0 1px 2px rgb(42 27 22 / 0.05), 0 12px 32px -20px rgb(42 27 22 / 0.28); }
-  [data-theme="dark"] { --bg:#0B0A14; --surface:#131122; --ink:#F4F3F8; --muted:#A8A4C4; --accent:#E0594F; --gold:#F5B942; --border:#2A2750; --shadow:0 1px 2px rgb(0 0 0 / 0.35), 0 12px 32px -20px rgb(0 0 0 / 0.6); }
+  :root { --bg:#FAF8F1; --surface:#FFFFFF; --ink:#172033; --muted:#687184; --accent:#A61C1C; --gold:#B78A32; --border:rgba(90,75,45,.16); --shadow:0 1px 2px rgba(23,32,51,.05),0 14px 34px -22px rgba(23,32,51,.30); }
+  [data-theme="dark"] { --bg:#070B18; --surface:#111C30; --ink:#F4F1E9; --muted:#A0ACC0; --accent:#E45A64; --gold:#D9B35E; --border:rgba(220,190,120,.17); --shadow:0 1px 2px rgba(0,0,0,.40),0 16px 36px -22px rgba(0,0,0,.75); }
   * { box-sizing:border-box; } body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter", system-ui, sans-serif; }
-  .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow); padding:14px 16px; margin:8px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:22px; box-shadow:var(--shadow); padding:14px 16px; margin:8px; }
   h1 { font-size:1.05rem; margin:0 0 2px; } .sub { color:var(--muted); font-size:.85rem; margin:0 0 10px; }
   table { width:100%; border-collapse:collapse; font-size:.92rem; }
   td { padding:.28rem 0; border-bottom:1px solid var(--border); } td.k { color:var(--muted); width:42%; }

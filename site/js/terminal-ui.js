@@ -24,6 +24,14 @@ kundli?.addEventListener("click", (e) => {
 tools?.addEventListener("click", () => document.getElementById("drawerBtn")?.click());
 profile?.addEventListener("click", () => document.getElementById("savedPillBtn")?.click());
 
+// Generated/guide pages' bottom nav deep-links Profile to /#profiles:
+// open the Saved Profiles modal on arrival (and on later hash change).
+function openProfilesFromHash() {
+  if (location.hash === "#profiles") document.getElementById("savedPillBtn")?.click();
+}
+window.addEventListener("hashchange", openProfilesFromHash);
+openProfilesFromHash();
+
 // Keep the Home item highlighted only on the calculator view.
 const home = document.querySelector('.bottom-nav a[data-view="calculator"]');
 function paintActive() {
