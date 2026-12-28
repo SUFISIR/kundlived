@@ -108,6 +108,11 @@
   @media (max-width:768px) {
     body { padding-bottom:calc(82px + env(safe-area-inset-bottom,0px)); }
     .wrap { padding:1rem .95rem 2.2rem; }
+    header.site { flex-wrap:nowrap; padding:.5rem .7rem; }
+    .logo { font-size:1.32rem; }
+    header.site nav a { padding:.4rem .7rem; font-size:.9rem; white-space:nowrap; }
+    table.data,table { display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:.88rem; }
+    table.data th,table.data td,th,td { padding:.38rem .42rem; }
     .footer-grid { grid-template-columns:1fr 1fr; }
     .footer-brand { grid-column:1 / -1; }
     .bottom-nav { position:fixed; left:12px; right:12px; bottom:calc(10px + env(safe-area-inset-bottom,0px)); z-index:80; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:6px; background:var(--glass); border:1px solid var(--border); border-radius:30px; box-shadow:var(--shadow-pop); }
@@ -198,7 +203,9 @@
     <p lang="hi">इस सूची में KundliVed की हर पुष्ट गणना-त्रुटि प्रकाशित होती है — पहले क्या था, अब क्या है, कारण क्या था, और कौन-सी स्वचालित जाँच अब उसकी रखवाली करती है। अब तक पाँच सुधार दर्ज हैं: जन्म-सेकंड का छूटना (लग्न में ~0.25° तक की त्रुटि), True Chitra पर गलत चेतावनी, मैन्युअल समय-क्षेत्र की अनदेखी, धीमी cross-check प्रतिक्रिया का पुराने चार्ट पर लिख जाना, और सोलापुर का देशांतर एक डिग्री ग़लत होना (74.9064° के स्थान पर 75.9064°)। कोई संख्या गलत लगे तो ऊपर के लिंक से रिपोर्ट करें।</p>
 
     </main>
-<section class="related-guides">
+
+    
+    <section class="related-guides">
       <h2>Related Tools &amp; Guides</h2>
       <ul>
         <li><a href="/">Free Kundli Calculator</a> — your full birth chart, computed in your browser; nothing stored on any server.</li>

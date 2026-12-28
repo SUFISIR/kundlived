@@ -109,6 +109,11 @@
   @media (max-width:768px) {
     body { padding-bottom:calc(82px + env(safe-area-inset-bottom,0px)); }
     .wrap { padding:1rem .95rem 2.2rem; }
+    header.site { flex-wrap:nowrap; padding:.5rem .7rem; }
+    .logo { font-size:1.32rem; }
+    header.site nav a { padding:.4rem .7rem; font-size:.9rem; white-space:nowrap; }
+    table.data,table { display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; font-size:.88rem; }
+    table.data th,table.data td,th,td { padding:.38rem .42rem; }
     .footer-grid { grid-template-columns:1fr 1fr; }
     .footer-brand { grid-column:1 / -1; }
     .bottom-nav { position:fixed; left:12px; right:12px; bottom:calc(10px + env(safe-area-inset-bottom,0px)); z-index:80; display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:6px; background:var(--glass); border:1px solid var(--border); border-radius:30px; box-shadow:var(--shadow-pop); }
@@ -162,7 +167,9 @@
     </div>
 
     </main>
-<section class="related-guides">
+
+    
+    <section class="related-guides">
       <h2>Related Tools &amp; Guides</h2>
       <ul>
         <li><a href="/">Free Kundli Calculator</a> — your full birth chart, computed in your browser; nothing stored on any server.</li>
