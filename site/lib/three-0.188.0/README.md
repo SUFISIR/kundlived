@@ -1,7 +1,9 @@
 # Three.js 0.188.0 (vendored, unmodified)
 
-Decorative hero 3D only (`site/js/celestial.js`, lazy-loaded). No
-calculation, chart data or planetary positions come from this library.
+Decorative hero 3D (`site/js/celestial.js`, lazy-loaded) and the results
+dashboard 3D zodiac ring (`site/js/chart-3d.js`, lazy-loaded on the 2D/3D
+toggle). No calculation comes from this library: dashboard marker angles
+are the engine's own sidereal longitudes, passed read-only from app.js.
 
 - **Version:** 0.188.0 (npm package `three@0.188.0`)
 - **Source:** `npm pack three@0.188.0` tarball, files copied byte-for-byte

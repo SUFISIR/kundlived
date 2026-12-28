@@ -640,7 +640,32 @@
               </div>
             </div>
 
+            <div class="toolbar toolbar-bottom no-print">
+              <span class="setting-label" id="chartDimLabel">Chart view:</span>
+              <div class="seg seg-sm" role="group" aria-labelledby="chartDimLabel">
+                <button type="button" id="chartDim2d" aria-pressed="true">2D</button>
+                <button type="button" id="chartDim3d" aria-pressed="false">3D</button>
+              </div>
+              <span class="note-text" id="chart3dNote" role="status"></span>
+            </div>
+
             <div class="chart-frame" id="chartHolder"></div>
+            <!-- 2035 Phase D: 3D zodiac dashboard (js/chart-3d.js).
+                 Markers sit at the engine's actual sidereal longitudes
+                 (read-only snapshot from app.js); Three.js is lazy-loaded
+                 only when 3D is chosen. Hidden in print — the 2D chart
+                 and the graha table carry the same positions. -->
+            <div class="chart3d-wrap no-print" id="chart3dWrap" hidden>
+              <div class="chart3d-stage" id="chart3dStage" tabindex="0" role="img"
+                   aria-label="3D zodiac ring. Generate a chart, then use the zoom and reset buttons, drag to rotate, or focus here and use arrow keys to rotate."></div>
+              <div class="chart3d-controls">
+                <button type="button" class="btn-outline" id="chart3dZoomIn" aria-label="Zoom in on the 3D chart">Zoom +</button>
+                <button type="button" class="btn-outline" id="chart3dZoomOut" aria-label="Zoom out on the 3D chart">Zoom −</button>
+                <button type="button" class="btn-outline" id="chart3dReset">Reset view</button>
+                <span class="note-text">Drag to rotate · gold marker = Lagna · positions are the calculated sidereal longitudes from the table below.</span>
+              </div>
+              <ul class="chart3d-list" id="chart3dList" aria-label="3D chart marker longitudes"></ul>
+            </div>
             <p class="transit-badges" id="transitBadges" hidden></p>
             <div class="planet-detail" id="planetDetail" hidden></div>
             <p class="print-only" id="printModeLine"></p>
@@ -1957,6 +1982,7 @@
   <script type="module" src="js/celestial.js"></script>
   <script type="module" src="js/zodiac-wheel.js"></script>
   <script type="module" src="js/terminal-ui.js"></script>
+  <script type="module" src="js/chart-3d.js"></script>
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "29b8e523f29647ccbcb18b961b1e46dc"}'></script><!-- End Cloudflare Web Analytics -->
 
   <!-- Redesign round: ONE reusable Saved Profiles modal (opened by the

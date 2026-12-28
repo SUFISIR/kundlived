@@ -120,6 +120,20 @@ over a network, AGPL §13 applies as well. In plain terms:
   part of the website and none of its code is shipped or planned to be
   shipped.
 
+## 5. Three.js — 3D rendering only, MIT (2035 redesign)
+
+- **Three.js 0.188.0** (vendored unmodified in `site/lib/three-0.188.0/`,
+  MIT licence text shipped beside it) renders the decorative hero scene
+  (`site/js/celestial.js`) and the results-dashboard 3D zodiac ring
+  (`site/js/chart-3d.js`). It is lazy-loaded only when those views are
+  shown and performs no calculation: dashboard marker angles are the
+  engine's own sidereal longitudes, passed read-only from `app.js`.
+- It is the **only new runtime dependency** of the 2035 redesign. No
+  other library, framework or external origin was added (Google Fonts
+  was already in use). MIT is compatible with the site's AGPL-3.0; the
+  copyright/licence notice ships in `site/lib/three-0.188.0/LICENSE`
+  and provenance/hashes in that directory's `README.md`.
+
 ## Summary
 
 | Component | Licence | Shipped to visitors? | Source duty |
@@ -128,6 +142,7 @@ over a network, AGPL §13 applies as well. In plain terms:
 | swe3wasm 3.2.0 / Swiss Ephemeris 3.02.00 | AGPL-3.0-or-later (or Astrodienst Professional Licence for closed-source use); files in `site/lib/swe3-3.2.0/` | Yes (WASM binary) | Same public repo; licence texts + NOTICE.md beside the shipped files; upstream source linked |
 | PyJHora 5.0.8.5 | Offline reference implementation | No | None for the website (not distributed) |
 | vedaksha | BSL | No — local benchmark only | Not used in the site |
+| Three.js 0.188.0 | MIT; files in `site/lib/three-0.188.0/` | Yes (lazy-loaded 3D rendering) | Licence text + provenance README beside the shipped files |
 
 *Working understanding only. If KundliVed ever ships a closed-source
 product containing the engine, or any other licence question becomes

@@ -465,6 +465,23 @@ function fetchGeoSuggestions(f, q) {
 // ---------- chart state ----------
 const state = { div: "D1", style: "north", node: "mean", ayanamsa: "lahiri", showSav: false, showTransits: false, showAspects: true, selectedAbbr: null };
 let lastInput = null, lastChart = null, lastAdv = null, lastKp = null, lastMeta = null;
+// 2035 Phase D: minimal read-only hook for the 2D/3D dashboard
+// (js/chart-3d.js). Publishes a frozen snapshot of the engine result's
+// sidereal longitudes (lagna + grahas, exactly as computed/shifted for
+// the selected ayanamsa) and notifies listeners. Calculation code and
+// lastChart itself stay private; the snapshot carries no birth input.
+function publishChartSnapshot(chart) {
+  const point = (g) => Object.freeze({
+    name: g.name, abbr: g.abbr, abs: g.abs, sign: g.sign,
+    degree: g.degree, retrograde: !!g.retrograde,
+  });
+  window.__kvChartSnapshot = chart ? Object.freeze({
+    lagna: point(chart.lagna),
+    grahas: Object.freeze(chart.grahas.map(point)),
+    ayanamsaName: chart.settings?.ayanamsaName || "Lahiri",
+  }) : null;
+  window.dispatchEvent(new CustomEvent("kv:chart", { detail: window.__kvChartSnapshot }));
+}
 // Batch 1 worker-job result bundles for the current chart (plain data
 // only; computed by ephemeris-jobs.js in the worker or in-page).
 let lastReceiptMeta = null, lastDashas = null, lastDeep = null, lastPhaseA = null,
@@ -1433,6 +1450,7 @@ async function computeFromForm(fromSample = false, opts = {}) {
     const chart = bundle.chart;
     lastInput = input;
     lastChart = chart;
+    publishChartSnapshot(chart);
     lastAdv = bundle.adv;
     lastKp = bundle.kp;
     lastReceiptMeta = bundle.meta;
@@ -3717,6 +3735,7 @@ try {
 
 // ---------- sample fallback (only if the engine itself fails) ----------
 function renderSampleFallback() {
+  publishChartSnapshot(null); // sample data is not an engine result for this visitor
   // v3 reference dataset (29 May 1996, 16:59 IST, Hisar), labelled as sample.
   if (!pendingKeepView && currentView !== "calculator") setView("calculator", { scroll: false });
   setResultTab("overview");

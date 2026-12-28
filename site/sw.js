@@ -16,6 +16,7 @@
 // the precache — they are large and prefix-sharded; the network-first
 // handler below runtime-caches each shard on first use, so a place
 // searched once stays searchable offline.
+// 2035 terminal Phase D: bumped for chart-3d.js (2D/3D dashboard).
 // 2035 terminal Phase A+B: bumped for terminal.css/celestial.js/
 // zodiac-wheel.js in the precache; Three.js is runtime cache-first.
 // GA round (Dec 2026): cache name bumped for the GA-tagged shell.
@@ -24,7 +25,7 @@
 // The Google Analytics script itself is cross-origin: the fetch
 // handler below ignores cross-origin requests entirely, so gtag.js
 // is never precached or runtime-cached by this worker.
-const CACHE = "kundlived-v37-terminal2035";
+const CACHE = "kundlived-v38-terminal2035";
 const SHELL = [
   "./",
   "./index.html",
@@ -92,6 +93,7 @@ const SHELL = [
   "./js/celestial.js",
   "./js/zodiac-wheel.js",
   "./js/terminal-ui.js",
+  "./js/chart-3d.js",
   "./guides/accuracy.html",
   "./guides/corrections.html",
   "./guides/how-to-read-your-chart.html",
