@@ -1,0 +1,115 @@
+/* KundliVed compact UX polish — layered over existing design tokens.
+   This file changes presentation only. It does not alter calculator,
+   ephemeris, chart, API, storage, or analytics behaviour. */
+
+/* The drawer already exposes the five primary views. Keep the long
+   secondary tool index available, but collapsed until requested. */
+.tools-index-disclosure {
+  border-top: 1px solid var(--color-border, var(--border));
+  padding-top: .35rem;
+}
+.tools-index-disclosure > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 650;
+}
+.tools-index-disclosure > summary::-webkit-details-marker { display: none; }
+.tools-index-disclosure > summary::after {
+  content: "+";
+  color: var(--gold-text, var(--gold));
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.tools-index-disclosure[open] > summary::after { content: "−"; }
+.tools-index-disclosure .tools-index {
+  padding: .35rem 0 .6rem;
+}
+
+/* Phone header: the drawer is the navigation surface, so don't show
+   a second wrapped copy of the same five destinations above it. */
+@media (max-width: 46rem) {
+  .site-header {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: .55rem;
+    min-width: 0;
+  }
+  .site-header nav#viewNav { display: none; }
+  .site-header .logo {
+    min-width: 0;
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+  .header-right {
+    flex: 0 0 auto;
+    gap: .25rem;
+  }
+  .header-right > button {
+    min-height: 42px;
+    min-width: 42px;
+    padding-inline: .55rem;
+  }
+  .menu-btn {
+    flex: 0 0 42px;
+    min-width: 42px;
+    min-height: 42px;
+  }
+}
+
+/* Tighten the first screen without removing the birth form or privacy
+   disclosure. Keep the mandala decorative and out of the text flow. */
+.hero {
+  gap: clamp(.85rem, 2.2vw, 1.5rem);
+  padding-top: clamp(.75rem, 2vw, 1.35rem);
+  padding-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+.hero-copy { min-width: 0; }
+.hero h1 {
+  max-width: 13ch;
+  text-wrap: balance;
+}
+.hero-sub, .lead { max-width: 58ch; }
+.hero-ctas { margin-bottom: clamp(.75rem, 2vw, 1.25rem); }
+.intake-card {
+  gap: clamp(.7rem, 1.6vw, 1rem);
+  padding: clamp(.9rem, 2.5vw, 1.35rem);
+}
+.form-row { min-width: 0; }
+.field, .field input, .field select { min-width: 0; }
+
+/* More consistent rhythm through result areas and fewer oversized gaps. */
+.section-block { margin-top: clamp(1.25rem, 3vw, 2.1rem); }
+.section-block > h2 { text-wrap: balance; }
+.panel, .card, .folio { min-width: 0; }
+.table-scroll, .table-wrap, .matrix-scroll {
+  max-width: 100%;
+  overscroll-behavior-inline: contain;
+}
+button, a, summary { -webkit-tap-highlight-color: transparent; }
+:focus-visible { scroll-margin-block: 5rem; }
+
+/* Avoid expensive decorative motion and blur on low-power devices. */
+@media (max-width: 46rem) {
+  .site-header,
+  .intake-card,
+  .panel,
+  .modal-card {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .hero-mandala { width: min(14rem, 54vw); opacity: .24; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
