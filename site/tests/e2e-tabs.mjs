@@ -750,47 +750,47 @@ try {
     (await ev(`document.querySelector('[data-i18n="hDashaSandhi"]').textContent`)).includes("दशा-संधि"));
   await click("#langToggle");
 
-  // ---------- D2. Phase D: Marathi + Tamil via the Export-menu language list ----------
+  // ---------- D2. EN+HI only (2026-12-28: Marathi/Tamil removed) ----------
   const openLangMenu = async () => {
     // Redesign: the language list + Export menu live in the drawer.
     if (await ev(`document.getElementById('siteDrawer').hidden`)) await click("#drawerBtn");
     if (await ev(`document.getElementById('exportMenu').hidden`)) await click("#exportBtn");
   };
   await openLangMenu();
-  await click('[data-lang="mr"]');
-  log("Marathi: html lang + nav/sub-tab labels + note in the menu",
-    (await ev(`document.documentElement.lang`)) === "mr" &&
+  log("Language menu: only English and Hindi choices exist",
+    (await ev(`[...document.querySelectorAll('.lang-choice')].map(b=>b.dataset.lang).join(',')`)) === "en,hi");
+  await click('[data-lang="hi"]');
+  log("Hindi via menu: html lang + nav/sub-tab labels + note in the menu",
+    (await ev(`document.documentElement.lang`)) === "hi" &&
     (await ev(`document.querySelector('[data-view="daily"]').textContent`)).includes("दैनिक") &&
     (await ev(`document.querySelector('[data-rtab="yogas"]').textContent`)).includes("योग व बल") &&
     (await ev(`!document.getElementById('langNote').hidden && document.getElementById('langNote').textContent.length > 10`)));
-  log("Marathi: computed panchanga terms come from the term dictionary (Dwadashi)",
-    (await ev(`document.getElementById('statTithi').textContent`)).includes("द्वादशी"));
-  await openLangMenu();
-  await click('[data-lang="ta"]');
-  log("Tamil: html lang + nav label + dictionary tithi (Thuvathasi)",
-    (await ev(`document.documentElement.lang`)) === "ta" &&
-    (await ev(`document.querySelector('[data-view="daily"]').textContent`)).includes("தினசரி") &&
-    (await ev(`document.getElementById('statTithi').textContent`)).includes("துவாதசி"));
-  log("Tamil: Noto Tamil fonts are in the applied body/heading stacks, header still 58px, no overflow",
-    (await ev(`getComputedStyle(document.body).fontFamily`)).includes("Noto Sans Tamil") &&
+  log("Hindi: computed panchanga terms come from the term dictionary (Devanagari tithi)",
+    /[\u0900-\u097F]/.test(await ev(`document.getElementById('statTithi').textContent`)));
+  log("Hindi: Devanagari fonts in the applied stacks, header still 58px, no overflow",
+    (await ev(`getComputedStyle(document.body).fontFamily`)).includes("Noto Sans Devanagari") &&
+    !(await ev(`getComputedStyle(document.body).fontFamily`)).includes("Noto Sans Tamil") &&
     (await ev(`document.querySelector('.site-header, header').getBoundingClientRect().height`)) === 58 &&
     (await ev(`document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1`)));
-  // Persistence: the choice is restored on the next visit (on-device only).
+  // Persistence: the Hindi choice is restored on the next visit (on-device only).
   await nav(base + "/");
   await appReady();
-  // Same restore wait the fix-1 checks use (result on + graha rows),
-  // then the language assertions read the finished render.
   await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "chart restored after reload");
-  // NB: the restored chart is the ACTIVE PROFILE, which is not
-  // necessarily the chart on screen before the reload (earlier sections
-  // generate several) — so this asserts the language state, not a
-  // specific tithi: html lang + stored choice + the restored chart's
-  // panchanga line rendered in Tamil script with no user action.
-  log("Tamil: language persists across a reload (kv-lang, on-device)",
-    (await ev(`document.documentElement.lang`)) === "ta" &&
-    (await ev(`localStorage.getItem('kv-lang')`)) === "ta" &&
-    /[\u0B80-\u0BFF]/.test(await ev(`document.getElementById('statTithi').textContent`)),
+  log("Hindi: language persists across a reload (kv-lang, on-device)",
+    (await ev(`document.documentElement.lang`)) === "hi" &&
+    (await ev(`localStorage.getItem('kv-lang')`)) === "hi" &&
+    /[\u0900-\u097F]/.test(await ev(`document.getElementById('statTithi').textContent`)),
     `statTithi after reload: ${await ev(`document.getElementById('statTithi').textContent`)}`);
+  // A retired Marathi/Tamil choice from before the removal must fall
+  // back to English and be cleared, never applied.
+  await ev(`localStorage.setItem('kv-lang','mr')`);
+  await nav(base + "/");
+  await appReady();
+  await waitFor("document.getElementById('result').classList.contains('on') && document.querySelectorAll('#grahaRows tr').length >= 10", 60000, "chart restored after retired-lang reload");
+  log("Retired kv-lang=mr falls back to English and is cleared",
+    (await ev(`document.documentElement.lang`)) === "en" &&
+    (await ev(`localStorage.getItem('kv-lang')`)) === null &&
+    (await ev(`document.querySelector('[data-view="daily"]').textContent`)).includes("Daily"));
   await openLangMenu();
   await click('[data-lang="en"]');
   log("Language menu: back to English restores the canonical strings",

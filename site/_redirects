@@ -1,1 +1,13 @@
 /sitemap.xml /sitemap-index.xml 301
+# Retired Marathi/Tamil routes (EN+HI round): send old links to the
+# English equivalents instead of 404ing.
+/mr/rashifal/daily/:sign/ /rashifal/daily/:sign/ 301
+/mr/rashifal/daily/:sign /rashifal/daily/:sign/ 301
+/mr/rashifal/daily/ /rashifal/daily/ 301
+/mr/rashifal/daily /rashifal/daily/ 301
+/mr/ / 301
+/mr / 301
+/mr/* / 301
+/ta/ / 301
+/ta / 301
+/ta/* / 301

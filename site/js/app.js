@@ -137,10 +137,10 @@ const signName = (i) => {
 };
 const planetName = (n) => ((PLANETS_BY_LANG[lang] || {})[n] || n);
 const nakName = (i) => ((NAKSHATRAS_BY_LANG[lang] || NAKSHATRAS)[i] ?? NAKSHATRAS[i]);
-// Phase D: four-way UI string picker. en stays the canonical authoring
-// language; hi/mr/ta come from the curated dictionaries in i18n.js.
-const tx = (en, hi, mr, ta) => (lang === "hi" ? hi : lang === "mr" ? mr : lang === "ta" ? ta : en);
-const explainLink = (href, en, hi, mr, ta) => `<p class="note-text"><a href="${href}">${tx("Explain this", "इसे समझें", "हे समजून घ्या", "இதைப் புரிந்துகொள்ளுங்கள்")}: ${tx(en, hi, mr, ta)}</a></p>`;
+// Two-way UI string picker. en stays the canonical authoring
+// language; hi comes from the curated dictionary in i18n.js.
+const tx = (en, hi) => (lang === "hi" ? hi : en);
+const explainLink = (href, en, hi) => `<p class="note-text"><a href="${href}">${tx("Explain this","इसे समझें")}: ${tx(en,hi)}</a></p>`;
 // Dictionary-first panchanga terms (tithi/yoga/karana/vara/paksha names
 // come from the per-language term tables, never from sentence MT).
 const tithiName = (idx0) => ((TITHI_BY_LANG[lang] || TITHI_NAMES)[idx0] ?? TITHI_NAMES[idx0]);
@@ -588,15 +588,15 @@ function renderMainChart() {
     if (badgeEl) {
       const moonSign = lastChart.grahas.find((x) => x.name === "Moon").sign;
       const rel = ((satSign - moonSign) % 12 + 12) % 12;
-      const phase = rel === 11 ? (tx("Sade Sati — first phase (Saturn in the sign before your Moon sign)", "साढ़े साती — पहला चरण (शनि चंद्र राशि से पहले भाव में)", "साडेसाती — पहिला टप्पा (शनि चंद्र राशीच्या आधीच्या भावात)", "ஏழரைச் சனி — முதல் கட்டம் (சனி சந்திர ராசிக்கு முந்தைய பாவத்தில்)"))
-        : rel === 0 ? (tx("Sade Sati — second (peak) phase (Saturn over your Moon sign)", "साढ़े साती — दूसरा (चरम) चरण (शनि चंद्र राशि पर)", "साडेसाती — दुसरा (शिखर) टप्पा (शनि चंद्र राशीवर)", "ஏழரைச் சனி — இரண்டாம் (உச்ச) கட்டம் (சனி சந்திர ராசியின் மீது)"))
-        : rel === 1 ? (tx("Sade Sati — third phase (Saturn in the sign after your Moon sign)", "साढ़े साती — तीसरा चरण (शनि चंद्र राशि के बाद के भाव में)", "साडेसाती — तिसरा टप्पा (शनि चंद्र राशीनंतरच्या भावात)", "ஏழரைச் சனி — மூன்றாம் கட்டம் (சனி சந்திர ராசிக்கு அடுத்த பாவத்தில்)"))
-        : rel === 3 ? (tx("Dhaiya — Saturn 4th from your Moon sign (Kantaka Shani)", "ढैया — शनि चंद्र राशि से चौथे भाव में (कंटक शनि)", "ढैय्या — शनि चंद्र राशीपासून चौथ्या भावात (कंटक शनि)", "டையா — சனி சந்திர ராசியிலிருந்து நான்காம் பாவத்தில் (கண்டக சனி)"))
-        : rel === 7 ? (tx("Dhaiya — Saturn 8th from your Moon sign (Ashtama Shani)", "ढैया — शनि चंद्र राशि से आठवें भाव में (अष्टम शनि)", "ढैय्या — शनि चंद्र राशीपासून आठव्या भावात (अष्टम शनि)", "டையா — சனி சந்திர ராசியிலிருந்து எட்டாம் பாவத்தில் (அஷ்டம சனி)"))
+      const phase = rel === 11 ? (tx("Sade Sati — first phase (Saturn in the sign before your Moon sign)","साढ़े साती — पहला चरण (शनि चंद्र राशि से पहले भाव में)"))
+        : rel === 0 ? (tx("Sade Sati — second (peak) phase (Saturn over your Moon sign)","साढ़े साती — दूसरा (चरम) चरण (शनि चंद्र राशि पर)"))
+        : rel === 1 ? (tx("Sade Sati — third phase (Saturn in the sign after your Moon sign)","साढ़े साती — तीसरा चरण (शनि चंद्र राशि के बाद के भाव में)"))
+        : rel === 3 ? (tx("Dhaiya — Saturn 4th from your Moon sign (Kantaka Shani)","ढैया — शनि चंद्र राशि से चौथे भाव में (कंटक शनि)"))
+        : rel === 7 ? (tx("Dhaiya — Saturn 8th from your Moon sign (Ashtama Shani)","ढैया — शनि चंद्र राशि से आठवें भाव में (अष्टम शनि)"))
         : null;
       badgeEl.hidden = false;
-      badgeEl.innerHTML = `<span class="tag tag-transit">${tx("Live transits", "आज के गोचर", "आजचे गोचर", "நேரடி கோசாரம்")} · ${esc(g.dateISO)}</span>` +
-        (phase ? ` <span class="tag tag-edge">${esc(phase)}</span>` : ` <span class="note-text">${tx("Saturn is not in a Sade Sati / Dhaiya position today.", "आज शनि साढ़े साती / ढैया स्थिति में नहीं है।", "आज शनि साडेसाती / ढैय्या स्थितीत नाही.", "இன்று சனி ஏழரைச் சனி / டையா நிலையில் இல்லை.")}</span>`);
+      badgeEl.innerHTML = `<span class="tag tag-transit">${tx("Live transits","आज के गोचर")} · ${esc(g.dateISO)}</span>` +
+        (phase ? ` <span class="tag tag-edge">${esc(phase)}</span>` : ` <span class="note-text">${tx("Saturn is not in a Sade Sati / Dhaiya position today.","आज शनि साढ़े साती / ढैया स्थिति में नहीं है।")}</span>`);
     }
     const pm = $("printModeLine"); if (pm) pm.textContent = `Printed WITH the live transit overlay on (${g.dateISO}).`;
     }
@@ -655,7 +655,7 @@ function openPlanetCard(abbr) {
   const dig = dignityOf(chart);
   let name, sign, degree, nak, pada, house;
   if (abbr === "As") {
-    name = tx("Lagna (Ascendant)", "लग्न", "लग्न", "லக்னம்");
+    name = tx("Lagna (Ascendant)","लग्न");
     const pos = d9 ? navamsaPos(chart.lagna.abs) : chart.lagna;
     sign = pos.sign;
     degree = pos.degree; nak = pos.nakshatra.index; pada = pos.nakshatra.pada; house = 1;
@@ -675,23 +675,23 @@ function openPlanetCard(abbr) {
   if (gName) {
     const houses = aspectedHouses(gName, house);
     const ords = aspectOrdinals(gName);
-    const parts = houses.map((h, i) => tx(`${ordinalEn(ords[i])} → house ${h}`, `${ords[i]}वाँ भाव`, `${ords[i]}वा भाव`, `${ordinalEn(ords[i])} → house ${h}`));
-    aspHtml = `<p class="pc-asp"><strong>${tx("Drishti (aspects)", "दृष्टि", "दृष्टी", "பார்வை")}:</strong> ${parts.join(" · ")}</p>` +
+    const parts = houses.map((h, i) => tx(`${ordinalEn(ords[i])} → house ${h}`,`${ords[i]}वाँ भाव`));
+    aspHtml = `<p class="pc-asp"><strong>${tx("Drishti (aspects)","दृष्टि")}:</strong> ${parts.join(" · ")}</p>` +
       ((gName === "Rahu" || gName === "Ketu")
-        ? `<p class="note-text">${tx("Rahu and Ketu are drawn with the 7th aspect only — some traditions also give Rahu the 5th and 9th; the convention used is this one, printed rather than mixed silently.", "राहु–केतु यहाँ केवल 7वीं दृष्टि से दिखाए गए हैं — कुछ परम्पराएँ राहु को 5वीं और 9वीं दृष्टि भी देती हैं; उपयोग किया गया नियम यही है, मिलावट नहीं की गई।", "राहू–केतू इथे फक्त 7व्या दृष्टीने दाखवले आहेत — काही परंपरा राहूला 5वी आणि 9वी दृष्टीही देतात; वापरलेला नियम हाच आहे, गुपचूप न मिसळता छापून दिला आहे.", "ராகுவும் கேதுவும் இங்கே 7ஆம் பார்வையுடன் மட்டுமே வரையப்பட்டுள்ளனர் — சில மரபுகள் ராகுவுக்கு 5ஆம் மற்றும் 9ஆம் பார்வைகளையும் தருகின்றன; பயன்படுத்தப்படும் விதி இதுவே, அமைதியாகக் கலக்காமல் அச்சிடப்பட்டுள்ளது.")}</p>`
+        ? `<p class="note-text">${tx("Rahu and Ketu are drawn with the 7th aspect only — some traditions also give Rahu the 5th and 9th; the convention used is this one, printed rather than mixed silently.","राहु–केतु यहाँ केवल 7वीं दृष्टि से दिखाए गए हैं — कुछ परम्पराएँ राहु को 5वीं और 9वीं दृष्टि भी देती हैं; उपयोग किया गया नियम यही है, मिलावट नहीं की गई।")}</p>`
         : "");
   }
   let lordHtml = "";
   if (gName && OWN_SIGNS_TAP[gName]) {
-    const parts = OWN_SIGNS_TAP[gName].map((s) => `${signName(s)} (${tx("house", "भाव", "भाव", "பாவம்")} ${((s - chart.lagna.sign + 12) % 12) + 1})`);
-    lordHtml = `<p class="pc-lord">${tx("Rules for this Lagna", "इस लग्न के लिए स्वामी", "या लग्नासाठी स्वामी", "இந்த லக்னத்திற்கான அதிபதிகள்")}: ${parts.join(tx(" and ", " और ", " आणि ", " மற்றும் "))}</p>`;
+    const parts = OWN_SIGNS_TAP[gName].map((s) => `${signName(s)} (${tx("house","भाव")} ${((s - chart.lagna.sign + 12) % 12) + 1})`);
+    lordHtml = `<p class="pc-lord">${tx("Rules for this Lagna","इस लग्न के लिए स्वामी")}: ${parts.join(tx(" and "," और "))}</p>`;
   } else if (gName) {
-    lordHtml = `<p class="pc-lord">${tx("Rahu and Ketu rule no sign in the classical scheme.", "राहु–केतु शास्त्रीय योजना में किसी राशि के स्वामी नहीं हैं।", "राहू–केतू शास्त्रीय योजनेत कोणत्याही राशीचे स्वामी नाहीत.", "ராகுவும் கேதுவும் சாஸ்திர முறையில் எந்த ராசியையும் ஆள்வதில்லை.")}</p>`;
+    lordHtml = `<p class="pc-lord">${tx("Rahu and Ketu rule no sign in the classical scheme.","राहु–केतु शास्त्रीय योजना में किसी राशि के स्वामी नहीं हैं।")}</p>`;
   }
   el.innerHTML = `<div class="pd-head"><strong>${esc(name)}</strong><button type="button" class="btn-ghost pd-close" aria-label="Close">✕</button></div>` +
-    `<p class="pc-pos">${signName(sign)} ${fmtDMS(degree)}${d9 ? " · D9" : ""} · ${tx("House", "भाव", "भाव", "பாவம்")} ${house}</p>` +
+    `<p class="pc-pos">${signName(sign)} ${fmtDMS(degree)}${d9 ? " · D9" : ""} · ${tx("House","भाव")} ${house}</p>` +
     `<p class="pc-nak">${nakName(nak)} · Pada ${pada}</p>` +
-    (gName ? `<p class="pc-dig"><strong>${esc(dig[gName].label)}</strong> — ${esc(dig[gName].detail)}</p>` : `<p class="pc-dig">${tx("The rising point — not a graha, so no dignity applies.", "लग्न एक बिंदु है — गरिमा लागू नहीं।", "लग्न हा एक बिंदू आहे — गरिमा लागू नाही.", "லக்னம் ஒரு புள்ளி — கௌரவம் பொருந்தாது.")}</p>`) +
+    (gName ? `<p class="pc-dig"><strong>${esc(dig[gName].label)}</strong> — ${esc(dig[gName].detail)}</p>` : `<p class="pc-dig">${tx("The rising point — not a graha, so no dignity applies.","लग्न एक बिंदु है — गरिमा लागू नहीं।")}</p>`) +
     aspHtml +
     lordHtml;
   el.hidden = false;
@@ -739,7 +739,7 @@ function renderTable(chart) {
     ? "Navamsa (D9) planetary longitudes, signs, nakshatras and padas, and house placements counted from the D9 Lagna"
     : "Sidereal planetary longitudes, signs, nakshatras and padas, and house placements";
   const lagPos = d9 ? navamsaPos(L.abs) : L;
-  rows.push(`<tr data-house="1"><th scope="row">${tx("Lagna (Ascendant)", "लग्न", "लग्न", "லக்னம்")}</th><td>${signName(lagPos.sign)}</td><td class="num">${fmtDMS(lagPos.degree)}</td><td>${nakName(lagPos.nakshatra.index)} · Pada ${lagPos.nakshatra.pada}</td><td class="num">1</td></tr>`);
+  rows.push(`<tr data-house="1"><th scope="row">${tx("Lagna (Ascendant)","लग्न")}</th><td>${signName(lagPos.sign)}</td><td class="num">${fmtDMS(lagPos.degree)}</td><td>${nakName(lagPos.nakshatra.index)} · Pada ${lagPos.nakshatra.pada}</td><td class="num">1</td></tr>`);
   const combust = combustInfo(chart);
   const yuddha = yuddhaPairs(chart);
   const vargottama = vargottamaGrahas(chart);
@@ -820,7 +820,7 @@ function renderPlainReading(chart) {
       <h4><button type="button" class="rc-trigger" aria-expanded="${open}">${esc(b.title)}</button></h4>
       <div class="rc-body"><div class="rc-body-inner">
       ${b.paras.map((p) => `<p>${esc(p)}</p>`).join("")}
-      <p class="plain-why"><strong>${tx("Why does it say this?", "यह क्यों कहता है?", "हे का म्हणते?", "இது ஏன் சொல்கிறது?")}</strong> ${esc(b.why)}</p>
+      <p class="plain-why"><strong>${tx("Why does it say this?","यह क्यों कहता है?")}</strong> ${esc(b.why)}</p>
       </div></div>
     </article>`;
   // Collapsible cards (owner order): only the first Plain Words block
@@ -832,7 +832,7 @@ function renderPlainReading(chart) {
   $("loShuGrid").innerHTML = `<table class="loshu-table" aria-label="Lo Shu grid"><tbody>`
     + LO_SHU_LAYOUT.map((row) => `<tr>${row.map((n) => {
         const c = facts.num.grid[n] || 0;
-        return `<td class="${c ? "on" : "off"}"><strong>${n}</strong><span>${c ? `×${c}` : (tx("missing", "ग़ायब", "गहाळ", "இல்லை"))}</span></td>`;
+        return `<td class="${c ? "on" : "off"}"><strong>${n}</strong><span>${c ? `×${c}` : (tx("missing","ग़ायब"))}</span></td>`;
       }).join("")}</tr>`).join("") + `</tbody></table>`;
   const sg = buildSangam(chart, lastAdv, lang, facts);
   $("sangamBlocks").innerHTML = sg.cards.map((c) => `
@@ -840,10 +840,10 @@ function renderPlainReading(chart) {
       <h4><button type="button" class="rc-trigger" aria-expanded="false">${esc(c.title)}</button></h4>
       <div class="rc-body"><div class="rc-body-inner">
       ${c.paras.map((p) => `<p>${esc(p)}</p>`).join("")}
-      <div class="plain-why"><strong>${tx("Facts (Show Math):", "तथ्य (Show Math):", "तथ्ये (Show Math):", "உண்மைகள் (Show Math):")}</strong><ul>${c.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>
+      <div class="plain-why"><strong>${tx("Facts (Show Math):","तथ्य (Show Math):")}</strong><ul>${c.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>
       </div></div>
     </article>`).join("")
-    + (sg.fewNote ? `<p class="note-text">${tx("In this kundli the systems mostly say different things — only the convergences that actually computed are shown above.", "इस कुंडली में पद्धतियाँ ज़्यादातर अलग-अलग बातें कहती हैं — ऊपर जितने संगम सच में बने, केवल वही दिखाए गए हैं।", "या कुंडलीत पद्धती बहुतेक वेगवेगळ्या गोष्टी सांगतात — वर फक्त खरोखर गणले गेलेले संगमच दाखवले आहेत.", "இந்த ஜாதகத்தில் முறைகள் பெரும்பாலும் வெவ்வேறு விஷயங்களைச் சொல்கின்றன — உண்மையில் கணக்கிடப்பட்ட ஒத்திசைவுகள் மட்டுமே மேலே காட்டப்பட்டுள்ளன.")}</p>` : "");
+    + (sg.fewNote ? `<p class="note-text">${tx("In this kundli the systems mostly say different things — only the convergences that actually computed are shown above.","इस कुंडली में पद्धतियाँ ज़्यादातर अलग-अलग बातें कहती हैं — ऊपर जितने संगम सच में बने, केवल वही दिखाए गए हैं।")}</p>` : "");
 }
 
 // Collapsible reading cards (.rc-item): one delegated listener, so
@@ -884,7 +884,7 @@ function pdTableHtml(rows, mdLord, adLord, highlightJd = null) {
 async function fillPdRow(chart, md, ad, slotEl, highlightJd = null) {
   const rows = await pdRowsFor(chart, md, ad);
   if (!rows || !slotEl.isConnected || lastChart !== chart) return null;
-  slotEl.innerHTML = `<p class="note-text">${tx("Pratyantardasha (third level):", "प्रत्यन्तर्दशा (तीसरा स्तर):", "प्रत्यंतर्दशा (तिसरा स्तर):", "பிரத்யந்தர தசை (மூன்றாம் நிலை):")}</p>` +
+  slotEl.innerHTML = `<p class="note-text">${tx("Pratyantardasha (third level):","प्रत्यन्तर्दशा (तीसरा स्तर):")}</p>` +
     pdTableHtml(rows, md.lord, ad.lord, highlightJd);
   return rows;
 }
@@ -907,15 +907,15 @@ function fillTodayChain(chart, md, ad, pdRows) {
   if (!el) return;
   const pd = pdRows ? pdRows.find((p) => p.isCurrent) : null;
   const todayIso = new Date().toISOString().slice(0, 10);
-  el.innerHTML = `<strong>${tx("Today", "आज", "आज", "இன்று")} (${fmtDate(todayIso)}):</strong> ` +
+  el.innerHTML = `<strong>${tx("Today","आज")} (${fmtDate(todayIso)}):</strong> ` +
     `${planetName(md.lord)} → ${planetName(ad.lord)}${pd ? ` → ${planetName(pd.lord)}` : ""}` +
-    (pd ? ` <span class="note-text">(${tx("Pratyantar ends", "प्रत्यन्तर समाप्ति", "प्रत्यंतर समाप्ती", "பிரத்யந்தரம் முடிகிறது")} ${fmtDate(pd.endDate)})</span>` : "");
+    (pd ? ` <span class="note-text">(${tx("Pratyantar ends","प्रत्यन्तर समाप्ति")} ${fmtDate(pd.endDate)})</span>` : "");
 }
 
 function renderDasha(chart) {
   const curMd = chart.vimshottari.mahadashas.find((m) => m.isCurrent);
   const curAd = curMd?.antardashas.find((a) => a.isCurrent);
-  $("dashaCurrent").textContent = curMd ? (tx(`Running now: ${curMd.lord} – ${curAd ? curAd.lord : ""} (till ${fmtDate(curMd.endDate)})`, `अभी चल रही है: ${planetName(curMd.lord)} – ${curAd ? planetName(curAd.lord) : ""} (${fmtDate(curMd.endDate)} तक)`, `सध्या सुरू आहे: ${planetName(curMd.lord)} – ${curAd ? planetName(curAd.lord) : ""} (${fmtDate(curMd.endDate)} पर्यंत)`, `இப்போது நடக்கிறது: ${planetName(curMd.lord)} – ${curAd ? planetName(curAd.lord) : ""} (${fmtDate(curMd.endDate)} வரை)`)) : "";
+  $("dashaCurrent").textContent = curMd ? (tx(`Running now: ${curMd.lord} – ${curAd ? curAd.lord : ""} (till ${fmtDate(curMd.endDate)})`,`अभी चल रही है: ${planetName(curMd.lord)} – ${curAd ? planetName(curAd.lord) : ""} (${fmtDate(curMd.endDate)} तक)`)) : "";
   $("dashaNote").textContent = curMd ? (dashaNotes[curMd.lord] || "") : "";
   $("dashaList").innerHTML = chart.vimshottari.mahadashas.map((md, mi) => {
     const ads = md.antardashas.map((ad, ai) =>
@@ -962,11 +962,11 @@ $("jumpBtn")?.addEventListener("click", async () => {
   const res = $("jumpResult");
   if (!lastChart || !res) return;
   const v = $("jumpDate").value;
-  if (!v) { res.textContent = tx("Pick a date first.", "पहले तारीख़ चुनें।", "आधी तारीख निवडा.", "முதலில் தேதியைத் தேர்ந்தெடுக்கவும்."); return; }
+  if (!v) { res.textContent = tx("Pick a date first.","पहले तारीख़ चुनें।"); return; }
   const jd = localMidnightJd(v, lastChart.input.tzOffsetMinutes);
   const chain = findActiveChain(lastChart.vimshottari.mahadashas, jd);
   if (!chain) {
-    res.textContent = tx("That date is outside the computed Vimshottari span (120 years from the dasha start).", "यह तारीख़ गणना की गई विम्शोत्तरी अवधि (120 वर्ष) से बाहर है।", "ही तारीख गणलेल्या विंशोत्तरी कालावधीच्या (दशा सुरुवातीपासून 120 वर्षे) बाहेर आहे.", "அந்த தேதி கணக்கிடப்பட்ட விம்சோத்தரி காலத்திற்கு (தசை தொடக்கத்திலிருந்து 120 ஆண்டுகள்) வெளியே உள்ளது.");
+    res.textContent = tx("That date is outside the computed Vimshottari span (120 years from the dasha start).","यह तारीख़ गणना की गई विम्शोत्तरी अवधि (120 वर्ष) से बाहर है।");
     return;
   }
   document.querySelectorAll("#dashaList .jump-hl").forEach((el) => el.classList.remove("jump-hl"));
@@ -1001,7 +1001,7 @@ loadYogaRules();
 function renderYogas(chart, adv) {
   const host = $("yogaBlock");
   const legacyOnly = (items) => items.map((y) => `<p><strong>${esc(y.name)}</strong> — ${esc(y.detail)}</p>`).join("");
-  const checkedNote = `<p class="note-text">${tx("Checked", "जाँचे गए", "तपासले", "சோதித்தவை")}: ${adv.yogas.checked.map(esc).join(", ")}. ${tx("Only the named classical checks listed here are run — absence of a yoga in this list means it was not found by these checks, not that no text anywhere names one.", "केवल नामित शास्त्रीय जाँचें चलती हैं — किसी योग का न मिलना इन्हीं जाँचों का परिणाम है।", "फक्त इथे नाव दिलेल्या शास्त्रीय तपासण्याच चालतात — एखादा योग न मिळणे म्हणजे तो या तपासण्यांना मिळाला नाही, जगात कोणताही ग्रंथ त्याला नाव देत नाही असे नाही.", "இங்கே பட்டியலிடப்பட்ட பெயரிடப்பட்ட சாஸ்திர சோதனைகள் மட்டுமே இயக்கப்படுகின்றன — ஒரு யோகம் இந்தப் பட்டியலில் இல்லாதது என்றால் அது இந்த சோதனைகளால் கண்டறியப்படவில்லை என்று பொருள், எந்த நூலும் அதற்குப் பெயரிடவில்லை என்று அல்ல.")}</p>`;
+  const checkedNote = `<p class="note-text">${tx("Checked","जाँचे गए")}: ${adv.yogas.checked.map(esc).join(", ")}. ${tx("Only the named classical checks listed here are run — absence of a yoga in this list means it was not found by these checks, not that no text anywhere names one.","केवल नामित शास्त्रीय जाँचें चलती हैं — किसी योग का न मिलना इन्हीं जाँचों का परिणाम है।")}</p>`;
   loadYogaRules().then((rules) => {
     if (!rules) { host.innerHTML = legacyOnly(adv.yogas.found) + checkedNote; return; }
     const verdicts = evaluateYogas(rules, factsFromChart(chart, adv, dignityOf(chart)));
@@ -1009,14 +1009,14 @@ function renderYogas(chart, adv) {
     const covered = (name) => rules.some((r) => name === r.name) || name.startsWith("Kemadruma");
     const rest = adv.yogas.found.filter((y) => !covered(y.name));
     const L = {
-      rule: tx("Rule (from yogas.json)", "नियम (yogas.json से)", "नियम (yogas.json वरून)", "விதி (yogas.json இலிருந்து)"),
-      facts: tx("Chart facts", "कुंडली के तथ्य", "कुंडलीतील तथ्ये", "ஜாதக உண்மைகள்"),
-      cancel: tx("Cancellation (bhanga)", "भंग (cancellation)", "भंग (रद्दीकरण)", "பங்கம் (ரத்து)"),
-      source: tx("Source", "स्रोत", "स्रोत", "மூலம்"),
-      stands: tx("Stands", "बनता है", "बनतो", "நிற்கிறது"),
-      cancelled: tx("Formed but cancelled", "बना पर भंग", "बनला पण भंग झाला", "உருவானது ஆனால் ரத்தானது"),
-      none: tx("No yogas from the checked list were found.", "जाँची गई सूची से कोई योग नहीं मिला।", "तपासलेल्या यादीतून कोणताही योग मिळाला नाही.", "சோதித்த பட்டியலிலிருந்து எந்த யோகமும் கிடைக்கவில்லை."),
-      legacyHead: tx("Also found by the extended checks (formulations not in the auditable rule file)", "विस्तारित जाँचों से भी मिले (ये सूत्र नियम-फ़ाइल में नहीं हैं)", "विस्तारित तपासण्यांनीही मिळाले (ही सूत्रे नियम-फाइलमध्ये नाहीत)", "விரிவான சோதனைகளாலும் கிடைத்தவை (இந்த சூத்திரங்கள் தணிக்கை விதி கோப்பில் இல்லை)"),
+      rule: tx("Rule (from yogas.json)","नियम (yogas.json से)"),
+      facts: tx("Chart facts","कुंडली के तथ्य"),
+      cancel: tx("Cancellation (bhanga)","भंग (cancellation)"),
+      source: tx("Source","स्रोत"),
+      stands: tx("Stands","बनता है"),
+      cancelled: tx("Formed but cancelled","बना पर भंग"),
+      none: tx("No yogas from the checked list were found.","जाँची गई सूची से कोई योग नहीं मिला।"),
+      legacyHead: tx("Also found by the extended checks (formulations not in the auditable rule file)","विस्तारित जाँचों से भी मिले (ये सूत्र नियम-फ़ाइल में नहीं हैं)"),
     };
     let html = shown.length ? shown.map((v) => {
       const r = v.rule;
@@ -1068,7 +1068,7 @@ function renderAdvanced(chart, adv) {
   const mxTable = $("vargaMatrix");
   if (mxTable) {
     const rows = buildMatrix(chart, adv);
-    const head = `<thead><tr><th>Graha</th>${MATRIX_FACTORS.map((f) => `<th>D${f}<span class="mx-sub">${VARGA_NAMES[f]}</span></th>`).join("")}<th>${tx("Flags", "विशेष", "विशेष", "குறிகள்")}</th></tr></thead>`;
+    const head = `<thead><tr><th>Graha</th>${MATRIX_FACTORS.map((f) => `<th>D${f}<span class="mx-sub">${VARGA_NAMES[f]}</span></th>`).join("")}<th>${tx("Flags","विशेष")}</th></tr></thead>`;
     const body = rows.map((r) => {
       const cells = MATRIX_FACTORS.map((f) => {
         const cls = ["mx-cell"];
@@ -1082,7 +1082,7 @@ function renderAdvanced(chart, adv) {
         r.pushkaraNavamsa ? `<span class="tag">Pushkara</span>` : "",
         r.pushkaraBhaga ? `<span class="tag">Pushkara Bhaga</span>` : "",
       ].filter(Boolean).join(" ");
-      return `<tr data-mx="${esc(r.name)}"><th scope="row">${r.name === "Lagna" ? (tx("Lagna", "लग्न", "लग्न", "லக்னம்")) : planetName(r.name)}</th>${cells}<td class="mx-flags">${flags || "—"}</td></tr>`;
+      return `<tr data-mx="${esc(r.name)}"><th scope="row">${r.name === "Lagna" ? (tx("Lagna","लग्न")) : planetName(r.name)}</th>${cells}<td class="mx-flags">${flags || "—"}</td></tr>`;
     }).join("");
     mxTable.innerHTML = head + `<tbody>${body}</tbody>`;
   }
@@ -1165,21 +1165,21 @@ function renderDoshas(chart) {
   const dz = doshaChecks(chart);
   const m = dz.manglik;
   const manglikHtml = m.present
-    ? `<p><strong>${tx("Manglik Dosha: present by placement", "मांगलिक दोष: स्थिति से उपस्थित", "मांगलिक दोष: स्थितीवरून उपस्थित", "செவ்வாய் தோஷம்: நிலையால் உள்ளது")}</strong> (${esc(m.hits.join("; "))}).</p>` +
+    ? `<p><strong>${tx("Manglik Dosha: present by placement","मांगलिक दोष: स्थिति से उपस्थित")}</strong> (${esc(m.hits.join("; "))}).</p>` +
       (m.cancellations.length
-        ? `<p><strong>${tx("Cancellations that apply:", "लागू भंग (रद्दीकरण):", "लागू भंग (रद्दीकरण):", "பொருந்தும் ரத்துகள்:")}</strong></p><ul>${m.cancellations.map((c) => `<li>${esc(c)}</li>`).join("")}</ul><p>${tx("With these classical cancellations, the dosha is read as <strong>cancelled / not effective</strong>.", "इन शास्त्रीय भंगों के साथ दोष <strong>रद्द / अप्रभावी</strong> माना जाता है।", "या शास्त्रीय भंगांसह दोष <strong>रद्द / अप्रभावी</strong> मानला जातो.", "இந்த சாஸ்திர ரத்துகளுடன் தோஷம் <strong>ரத்தானது / பலனற்றது</strong> என்று கொள்ளப்படுகிறது.")}</p>`
-        : `<p>${tx("No classical cancellation from the checked list applies.", "जाँची गई सूची से कोई शास्त्रीय भंग लागू नहीं होता।", "तपासलेल्या यादीतील कोणताही शास्त्रीय भंग लागू होत नाही.", "சோதித்த பட்டியலிலிருந்து எந்த சாஸ்திர ரத்தும் பொருந்தவில்லை.")}</p>`) +
+        ? `<p><strong>${tx("Cancellations that apply:","लागू भंग (रद्दीकरण):")}</strong></p><ul>${m.cancellations.map((c) => `<li>${esc(c)}</li>`).join("")}</ul><p>${tx("With these classical cancellations, the dosha is read as <strong>cancelled / not effective</strong>.","इन शास्त्रीय भंगों के साथ दोष <strong>रद्द / अप्रभावी</strong> माना जाता है।")}</p>`
+        : `<p>${tx("No classical cancellation from the checked list applies.","जाँची गई सूची से कोई शास्त्रीय भंग लागू नहीं होता।")}</p>`) +
       `<p class="note-text">${esc(m.reason)}</p>`
-    : `<p><strong>${tx("Manglik Dosha: not present.", "मांगलिक दोष: उपस्थित नहीं।", "मांगलिक दोष: उपस्थित नाही.", "செவ்வாய் தோஷம்: இல்லை.")}</strong></p><p class="note-text">${esc(m.reason)}</p>`;
+    : `<p><strong>${tx("Manglik Dosha: not present.","मांगलिक दोष: उपस्थित नहीं।")}</strong></p><p class="note-text">${esc(m.reason)}</p>`;
   const ks = dz.kaalSarp;
   const ksHtml = ks.present
-    ? `<p><strong>${tx("Kaal Sarp Dosha: present", "काल सर्प दोष: उपस्थित", "काल सर्प दोष: उपस्थित", "கால சர்ப்ப தோஷம்: உள்ளது")} — ${esc(ks.type)}.</strong></p><p class="note-text">${esc(ks.reason)}</p>`
-    : `<p><strong>${tx("Kaal Sarp Dosha: not present.", "काल सर्प दोष: उपस्थित नहीं।", "काल सर्प दोष: उपस्थित नाही.", "கால சர்ப்ப தோஷம்: இல்லை.")}</strong></p><p class="note-text">${esc(ks.reason)}</p>`;
+    ? `<p><strong>${tx("Kaal Sarp Dosha: present","काल सर्प दोष: उपस्थित")} — ${esc(ks.type)}.</strong></p><p class="note-text">${esc(ks.reason)}</p>`
+    : `<p><strong>${tx("Kaal Sarp Dosha: not present.","काल सर्प दोष: उपस्थित नहीं।")}</strong></p><p class="note-text">${esc(ks.reason)}</p>`;
   const pd = dz.pitra;
-  const pdHtml = `<p><strong>${tx("Pitra Dosha", "पितृ दोष", "पितृ दोष", "பித்ரு தோஷம்")}: ${pd.present ? (tx("present by the definition below", "नीचे दी परिभाषा से उपस्थित", "खाली दिलेल्या व्याख्येने उपस्थित", "கீழுள்ள வரையறையால் உள்ளது")) : (tx("not present by the definition below", "नीचे दी परिभाषा से उपस्थित नहीं", "खाली दिलेल्या व्याख्येने उपस्थित नाही", "கீழுள்ள வரையறையால் இல்லை"))}.</strong></p>` +
+  const pdHtml = `<p><strong>${tx("Pitra Dosha","पितृ दोष")}: ${pd.present ? (tx("present by the definition below","नीचे दी परिभाषा से उपस्थित")) : (tx("not present by the definition below","नीचे दी परिभाषा से उपस्थित नहीं"))}.</strong></p>` +
     (pd.reasons.length ? `<ul>${pd.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : "") +
     `<p class="note-text">${esc(pd.definition)}</p>`;
-  $("doshaBlock").innerHTML = `<h3>${tx("Manglik (Mangal Dosha)", "मांगलिक (मंगल दोष)", "मांगलिक (मंगळ दोष)", "செவ்வாய் தோஷம் (மங்கள் தோஷம்)")}</h3>${manglikHtml}<h3>${tx("Kaal Sarp", "काल सर्प", "काल सर्प", "கால சர்ப்பம்")}</h3>${ksHtml}<h3>${tx("Pitra Dosha", "पितृ दोष", "पितृ दोष", "பித்ரு தோஷம்")}</h3>${pdHtml}`;
+  $("doshaBlock").innerHTML = `<h3>${tx("Manglik (Mangal Dosha)","मांगलिक (मंगल दोष)")}</h3>${manglikHtml}<h3>${tx("Kaal Sarp","काल सर्प")}</h3>${ksHtml}<h3>${tx("Pitra Dosha","पितृ दोष")}</h3>${pdHtml}`;
   // Bhanga & exceptions audit: every finding with its evaluated conditions.
   const bRows = bhangaChecks(chart);
   $("bhangaBlock").innerHTML = bRows.length
@@ -1200,27 +1200,13 @@ const PHASE_NAMES_I18N = {
     "Dhaiya — Saturn 4th from your Moon sign (Kantaka Shani)": "ढैया — शनि आपकी चंद्र राशि से चौथे भाव में (कंटक शनि)",
     "Dhaiya — Saturn 8th from your Moon sign (Ashtama Shani)": "ढैया — शनि आपकी चंद्र राशि से आठवें भाव में (अष्टम शनि)",
     },
-    mr: {
-    "Sade Sati — first phase (Saturn in the sign before your Moon sign)": "साडेसाती — पहिला टप्पा (शनि तुमच्या चंद्र राशीच्या आधीच्या राशीत)",
-    "Sade Sati — second (peak) phase (Saturn over your Moon sign)": "साडेसाती — दुसरा (शिखर) टप्पा (शनि तुमच्या चंद्र राशीवर)",
-    "Sade Sati — third phase (Saturn in the sign after your Moon sign)": "साडेसाती — तिसरा टप्पा (शनि तुमच्या चंद्र राशीनंतरच्या राशीत)",
-    "Dhaiya — Saturn 4th from your Moon sign (Kantaka Shani)": "ढैय्या — शनि तुमच्या चंद्र राशीपासून चौथ्या भावात (कंटक शनि)",
-    "Dhaiya — Saturn 8th from your Moon sign (Ashtama Shani)": "ढैय्या — शनि तुमच्या चंद्र राशीपासून आठव्या भावात (अष्टम शनि)",
-    },
-    ta: {
-    "Sade Sati — first phase (Saturn in the sign before your Moon sign)": "ஏழரைச் சனி — முதல் கட்டம் (சனி உங்கள் சந்திர ராசிக்கு முந்தைய ராசியில்)",
-    "Sade Sati — second (peak) phase (Saturn over your Moon sign)": "ஏழரைச் சனி — இரண்டாம் (உச்ச) கட்டம் (சனி உங்கள் சந்திர ராசியின் மீது)",
-    "Sade Sati — third phase (Saturn in the sign after your Moon sign)": "ஏழரைச் சனி — மூன்றாம் கட்டம் (சனி உங்கள் சந்திர ராசிக்கு அடுத்த ராசியில்)",
-    "Dhaiya — Saturn 4th from your Moon sign (Kantaka Shani)": "டையா — சனி உங்கள் சந்திர ராசியிலிருந்து நான்காம் பாவத்தில் (கண்டக சனி)",
-    "Dhaiya — Saturn 8th from your Moon sign (Ashtama Shani)": "டையா — சனி உங்கள் சந்திர ராசியிலிருந்து எட்டாம் பாவத்தில் (அஷ்டம சனி)",
-    },
   };
   const phaseHi = (ph) => (PHASE_NAMES_I18N[lang] || {})[ph] || ph;
   $("sadesatiBlock").innerHTML =
-    `<p>${tx("Moon sign", "चंद्र राशि", "चंद्र राशी", "சந்திர ராசி")}: <strong>${signName(moon.sign)}</strong>. ${ss.current ? `${tx("Running now", "अभी चल रही है", "सध्या सुरू आहे", "இப்போது நடக்கிறது")}: <strong>${esc(phaseHi(ss.current.phase))}</strong>, ${fmtDate(ss.current.from)} – ${fmtDate(ss.current.to)}.` : (tx("No Sade Sati or Dhaiya period is running right now for this Moon sign.", "इस चंद्र राशि के लिए अभी कोई साढ़े साती या ढैया अवधि नहीं चल रही।", "या चंद्र राशीसाठी सध्या कोणताही साडेसाती किंवा ढैय्या कालावधी सुरू नाही.", "இந்த சந்திர ராசிக்கு இப்போது எந்த ஏழரைச் சனி அல்லது டையா காலமும் நடக்கவில்லை."))}</p>` +
-    (rows.length ? `<table class="kv-table"><thead><tr><th>${tx("Period", "अवधि", "कालावधी", "காலம்")}</th><th>${tx("From", "से", "पासून", "முதல்")}</th><th>${tx("To", "तक", "पर्यंत", "வரை")}</th></tr></thead><tbody>` +
+    `<p>${tx("Moon sign","चंद्र राशि")}: <strong>${signName(moon.sign)}</strong>. ${ss.current ? `${tx("Running now","अभी चल रही है")}: <strong>${esc(phaseHi(ss.current.phase))}</strong>, ${fmtDate(ss.current.from)} – ${fmtDate(ss.current.to)}.` : (tx("No Sade Sati or Dhaiya period is running right now for this Moon sign.","इस चंद्र राशि के लिए अभी कोई साढ़े साती या ढैया अवधि नहीं चल रही।"))}</p>` +
+    (rows.length ? `<table class="kv-table"><thead><tr><th>${tx("Period","अवधि")}</th><th>${tx("From","से")}</th><th>${tx("To","तक")}</th></tr></thead><tbody>` +
       rows.map((p) => `<tr${p.active ? ' class="current"' : ""}><td>${esc(phaseHi(p.phase))}${p.active ? " ●" : ""}</td><td>${fmtDate(p.from)}</td><td>${fmtDate(p.to)}</td></tr>`).join("") + `</tbody></table>` : "") +
-    `<p class="note-text">${tx("Dates are computed from Saturn's actual sign changes (Lahiri) and can shift by a few days around retrograde crossings. Classical texts treat these as periods for patience and steady work — not as predictions of specific events.", "तिथियाँ शनि के वास्तविक राशि परिवर्तनों (लाहिरी) से गणना की गई हैं और वक्री पारगमन के आसपास कुछ दिन इधर-उधर हो सकती हैं। शास्त्रीय ग्रंथ इन्हें धैर्य और स्थिर कार्य की अवधि मानते हैं — किसी विशिष्ट घटना की भविष्यवाणी नहीं।", "तारखा शनिच्या वास्तविक राशी बदलांवरून (लाहिरी) गणल्या आहेत आणि वक्री पारगमनांभोवती काही दिवस इकडे-तिकडे होऊ शकतात. शास्त्रीय ग्रंथ हे धैर्य आणि स्थिर कामाचे कालावधी मानतात — कोणत्याही विशिष्ट घटनेचे भाकीत नाही.", "தேதிகள் சனியின் உண்மையான ராசி மாற்றங்களிலிருந்து (லாஹிரி) கணக்கிடப்படுகின்றன, வக்ர கடப்புகளைச் சுற்றி சில நாட்கள் மாறலாம். சாஸ்திர நூல்கள் இவற்றை பொறுமை மற்றும் நிலையான வேலைக்கான காலங்களாகக் கருதுகின்றன — குறிப்பிட்ட நிகழ்வுகளின் கணிப்புகள் அல்ல.")}</p>`;
+    `<p class="note-text">${tx("Dates are computed from Saturn's actual sign changes (Lahiri) and can shift by a few days around retrograde crossings. Classical texts treat these as periods for patience and steady work — not as predictions of specific events.","तिथियाँ शनि के वास्तविक राशि परिवर्तनों (लाहिरी) से गणना की गई हैं और वक्री पारगमन के आसपास कुछ दिन इधर-उधर हो सकती हैं। शास्त्रीय ग्रंथ इन्हें धैर्य और स्थिर कार्य की अवधि मानते हैं — किसी विशिष्ट घटना की भविष्यवाणी नहीं।")}</p>`;
 }
 
 function renderRemedies(adv) {
@@ -1300,14 +1286,14 @@ function paintSensPreview(c, off) {
   $("ovSensLagna").textContent = `${signName(c.lagna.sign)} ${fmtDMS(c.lagna.degree)}`;
   $("ovSensMoon").textContent = `${signName(moon.sign)} ${fmtDMS(moon.degree)}`;
   const warns = [];
-  if (c.lagna.boundaryDist < 1) warns.push(tx("Lagna is in Sandhi (within 1° of a sign edge)", "लग्न संधि पर है", "लग्न संधीवर आहे", "லக்னம் சந்தியில் உள்ளது (ராசி விளிம்பிலிருந்து 1° க்குள்)"));
-  if (moon.boundaryDist < 1) warns.push(tx("Moon is in Sandhi (within 1° of a sign edge)", "चंद्र संधि पर है", "चंद्र संधीवर आहे", "சந்திரன் சந்தியில் உள்ளார் (ராசி விளிம்பிலிருந்து 1° க்குள்)"));
-  if (c.lagna.sign !== lastChart.lagna.sign) warns.push(tx("Lagna sign changes at this offset", "लग्न राशि बदल जाती है", "लग्न राशी या ऑफसेटवर बदलते", "இந்த ஆஃப்செட்டில் லக்ன ராசி மாறுகிறது"));
-  if (moon.sign !== lastChart.grahas.find((g) => g.name === "Moon").sign) warns.push(tx("Moon sign changes at this offset — the dasha sequence changes", "चंद्र राशि बदल जाती है — दशा बदल जाएगी", "चंद्र राशी बदलते — दशा क्रम बदलेल", "சந்திர ராசி மாறுகிறது — தசை வரிசை மாறும்"));
-  $("ovSensWarn").innerHTML = warns.length ? warns.map((w) => `<span class="tag tag-edge">${esc(w)}</span>`).join(" ") : (tx("No Sandhi warning at this offset.", "इस ऑफ़सेट पर कोई संधि चेतावनी नहीं।", "या ऑफसेटवर कोणताही संधी इशारा नाही.", "இந்த ஆஃப்செட்டில் சந்தி எச்சரிக்கை இல்லை."));
+  if (c.lagna.boundaryDist < 1) warns.push(tx("Lagna is in Sandhi (within 1° of a sign edge)","लग्न संधि पर है"));
+  if (moon.boundaryDist < 1) warns.push(tx("Moon is in Sandhi (within 1° of a sign edge)","चंद्र संधि पर है"));
+  if (c.lagna.sign !== lastChart.lagna.sign) warns.push(tx("Lagna sign changes at this offset","लग्न राशि बदल जाती है"));
+  if (moon.sign !== lastChart.grahas.find((g) => g.name === "Moon").sign) warns.push(tx("Moon sign changes at this offset — the dasha sequence changes","चंद्र राशि बदल जाती है — दशा बदल जाएगी"));
+  $("ovSensWarn").innerHTML = warns.length ? warns.map((w) => `<span class="tag tag-edge">${esc(w)}</span>`).join(" ") : (tx("No Sandhi warning at this offset.","इस ऑफ़सेट पर कोई संधि चेतावनी नहीं।"));
   $("ovSensState").textContent = off === 0
-    ? (tx("Showing the entered birth time.", "दर्ज किया गया समय दिख रहा है।", "नोंदवलेली जन्मवेळ दिसत आहे.", "உள்ளிட்ட பிறந்த நேரம் காட்டப்படுகிறது."))
-    : (tx("Preview only — not applied. The main chart still shows the entered birth time.", "पूर्वावलोकन — लागू नहीं हुआ। मुख्य कुंडली अभी भी दर्ज समय की है।", "फक्त पूर्वावलोकन — लागू झालेले नाही. मुख्य कुंडली अजूनही नोंदवलेल्या वेळेचीच आहे.", "முன்னோட்டம் மட்டுமே — பயன்படுத்தப்படவில்லை. முக்கிய ஜாதகம் இன்னும் உள்ளிட்ட நேரத்தையே காட்டுகிறது."));
+    ? (tx("Showing the entered birth time.","दर्ज किया गया समय दिख रहा है।"))
+    : (tx("Preview only — not applied. The main chart still shows the entered birth time.","पूर्वावलोकन — लागू नहीं हुआ। मुख्य कुंडली अभी भी दर्ज समय की है।"));
   $("ovSensApply").disabled = off === 0;
 }
 $("ovSensSlider")?.addEventListener("input", renderSensPreview);
@@ -1560,14 +1546,14 @@ function renderAcgNearby() {
   const where = acgTap.name ? esc(acgTap.name)
     : `${Math.abs(acgTap.lat).toFixed(2)}°${acgTap.lat >= 0 ? "N" : "S"}, ${Math.abs(acgTap.lon).toFixed(2)}°${acgTap.lon >= 0 ? "E" : "W"}`;
   if (!rows.length) {
-    box.innerHTML = `<p class="note-text">${tx(`No planetary line passes within 300 km of ${where}.`, `${where} के 300 km के भीतर कोई ग्रह-रेखा नहीं है।`, `${where} च्या 300 km च्या आत कोणतीही ग्रह-रेषा नाही.`, `${where} இலிருந்து 300 km க்குள் எந்த கிரகக் கோடும் செல்லவில்லை.`)}</p>`;
+    box.innerHTML = `<p class="note-text">${tx(`No planetary line passes within 300 km of ${where}.`,`${where} के 300 km के भीतर कोई ग्रह-रेखा नहीं है।`)}</p>`;
     return;
   }
-  box.innerHTML = `<p>${tx(`Lines within 300 km of ${where}:`, `${where} के 300 km के भीतर की रेखाएँ:`, `${where} च्या 300 km च्या आतील रेषा:`, `${where} இலிருந்து 300 km க்குள் உள்ள கோடுகள்:`)}</p>` +
+  box.innerHTML = `<p>${tx(`Lines within 300 km of ${where}:`,`${where} के 300 km के भीतर की रेखाएँ:`)}</p>` +
     `<div class="table-scroll"><table class="kv-table"><tbody>` +
-    rows.map((r) => `<tr><td>${planetName(r.name)} ${r.kind}</td><td class="note-text">${esc(ACG_KIND_GLOSS[r.kind])} · ${tx("traditional theme", "पारंपरिक विषय", "पारंपरिक विषय", "பாரம்பரிய கருப்பொருள்")}: ${esc(ACG_THEMES[r.name])}</td><td class="num">${r.distanceKm} km</td></tr>`).join("") +
+    rows.map((r) => `<tr><td>${planetName(r.name)} ${r.kind}</td><td class="note-text">${esc(ACG_KIND_GLOSS[r.kind])} · ${tx("traditional theme","पारंपरिक विषय")}: ${esc(ACG_THEMES[r.name])}</td><td class="num">${r.distanceKm} km</td></tr>`).join("") +
     `</tbody></table></div>` +
-    `<p class="note-text">${tx("The themes are the tradition's attributions, printed as such — this site makes no claim that any place is lucky or unlucky for anyone.", "ये विषय परंपरा के आरोपण हैं, वैसे ही छपे हैं — यह साइट किसी स्थान को किसी के लिए शुभ या अशुभ नहीं कहती।", "हे विषय परंपरेचे आरोपण आहेत, तसेच छापले आहेत — ही साइट कोणतेही ठिकाण कोणासाठीही शुभ किंवा अशुभ असल्याचा दावा करत नाही.", "இந்தக் கருப்பொருள்கள் மரபின் கூற்றுகள், அப்படியே அச்சிடப்பட்டுள்ளன — எந்த இடமும் யாருக்கும் நல்லது அல்லது கெட்டது என்று இந்த தளம் சொல்லவில்லை.")}</p>`;
+    `<p class="note-text">${tx("The themes are the tradition's attributions, printed as such — this site makes no claim that any place is lucky or unlucky for anyone.","ये विषय परंपरा के आरोपण हैं, वैसे ही छपे हैं — यह साइट किसी स्थान को किसी के लिए शुभ या अशुभ नहीं कहती।")}</p>`;
 }
 // Batch 1: ACG line data comes from the COMPUTE_ACG job, cached per
 // chart; paintAstro draws from the cached plain data.
@@ -1816,11 +1802,11 @@ function paintTriggers(rows) {
   for (const r of rows) { if (!byTransit.has(r.transit)) byTransit.set(r.transit, []); byTransit.get(r.transit).push(r); }
   $("triggerBlocks").innerHTML = [...byTransit.entries()].map(([t, rs]) => `
     <details class="trig-group"${t === "Saturn" || t === "Jupiter" ? " open" : ""}>
-      <summary>${planetName(t)} — ${rs.length} ${tx("crossings", "पारगमन", "पारगमने", "கடப்புகள்")}</summary>
+      <summary>${planetName(t)} — ${rs.length} ${tx("crossings","पारगमन")}</summary>
       <div class="table-scroll"><table class="kv-table"><thead><tr>
-        <th>${tx("Date &amp; time (local)", "तिथि व समय (स्थानीय)", "तारीख व वेळ (स्थानिक)", "தேதி & நேரம் (உள்ளூர்)")}</th><th>${tx("Natal point", "जन्म बिंदु", "जन्म बिंदू", "பிறப்புப் புள்ளி")}</th><th>${tx("Natal degree", "जन्म डिग्री", "जन्म अंश", "பிறப்பு பாகை")}</th><th>${tx("Motion", "गति", "गती", "இயக்கம்")}</th>
+        <th>${tx("Date &amp; time (local)","तिथि व समय (स्थानीय)")}</th><th>${tx("Natal point","जन्म बिंदु")}</th><th>${tx("Natal degree","जन्म डिग्री")}</th><th>${tx("Motion","गति")}</th>
       </tr></thead><tbody>
-      ${rs.map((r) => `<tr><td>${fmtJdLocal(r.jd)}</td><td>${planetName(r.point)}</td><td>${posStr(r.pointAbs)}</td><td>${r.retrograde ? (tx("Retrograde (R)", "वक्री (R)", "वक्री (R)", "வக்ரம் (R)")) : (tx("Direct", "मार्गी", "मार्गी", "நேர்கதி"))}</td></tr>`).join("")}
+      ${rs.map((r) => `<tr><td>${fmtJdLocal(r.jd)}</td><td>${planetName(r.point)}</td><td>${posStr(r.pointAbs)}</td><td>${r.retrograde ? (tx("Retrograde (R)","वक्री (R)")) : (tx("Direct","मार्गी"))}</td></tr>`).join("")}
       </tbody></table></div>
     </details>`).join("");
 }
@@ -1831,26 +1817,26 @@ function renderPhaseA(chart) {
   renderTriggers();
   // Eclipse hits (lifetime)
   const hits = PA.eclipseHits;
-  $("eclipseHitsTable").innerHTML = `<thead><tr><th>${tx("Date", "तिथि", "तारीख", "தேதி")}</th><th>${tx("Kind", "प्रकार", "प्रकार", "வகை")}</th><th>${tx("Type", "रूप", "रूप", "வகை")}</th><th>Saros</th><th>${tx("Natal point", "जन्म बिंदु", "जन्म बिंदू", "பிறப்புப் புள்ளி")}</th><th>${tx("House", "भाव", "भाव", "பாவம்")}</th><th>${tx("Orb", "कोण", "कोण", "கோணம்")}</th></tr></thead><tbody>`
-    + (hits.length ? hits.map((h) => `<tr><td>${fmtJdLocal(h.jd, false)}</td><td>${h.kind === "Solar" ? (tx("Solar", "सूर्य", "सौर", "சூரிய")) : (tx("Lunar", "चंद्र", "चंद्र", "சந்திர"))}</td><td>${esc(h.type)}</td><td>${h.saros ?? "—"}${h.member ? ` #${h.member}` : ""}</td><td>${planetName(h.natalPoint)}</td><td>${h.house}</td><td>${h.orb.toFixed(2)}°</td></tr>`).join("")
-      : `<tr><td colspan="7">${tx("No eclipse hits within the declared 3° orb.", "घोषित 3° कोण के भीतर कोई ग्रहण हिट नहीं।", "घोषित 3° कोणात कोणतेही ग्रहण हिट नाही.", "அறிவிக்கப்பட்ட 3° கோணத்திற்குள் கிரகண தாக்கம் இல்லை.")}</td></tr>`) + "</tbody>";
+  $("eclipseHitsTable").innerHTML = `<thead><tr><th>${tx("Date","तिथि")}</th><th>${tx("Kind","प्रकार")}</th><th>${tx("Type","रूप")}</th><th>Saros</th><th>${tx("Natal point","जन्म बिंदु")}</th><th>${tx("House","भाव")}</th><th>${tx("Orb","कोण")}</th></tr></thead><tbody>`
+    + (hits.length ? hits.map((h) => `<tr><td>${fmtJdLocal(h.jd, false)}</td><td>${h.kind === "Solar" ? (tx("Solar","सूर्य")) : (tx("Lunar","चंद्र"))}</td><td>${esc(h.type)}</td><td>${h.saros ?? "—"}${h.member ? ` #${h.member}` : ""}</td><td>${planetName(h.natalPoint)}</td><td>${h.house}</td><td>${h.orb.toFixed(2)}°</td></tr>`).join("")
+      : `<tr><td colspan="7">${tx("No eclipse hits within the declared 3° orb.","घोषित 3° कोण के भीतर कोई ग्रहण हिट नहीं।")}</td></tr>`) + "</tbody>";
   // Ayanamsa explorer
   const expl = PA.ayanamsaExplorer;
   const cell = (row, name) => { const p = row.points.find((x) => x.name === name); return `${signName(p.sign)} ${fmtDMS(p.abs % 30)}`; };
-  $("ayanamsaTable").innerHTML = `<thead><tr><th>${tx("Ayanamsa", "अयनांश", "अयनांश", "அயனாம்சம்")}</th><th>${tx("Value", "मान", "मूल्य", "மதிப்பு")}</th><th>${tx("Lagna", "लग्न", "लग्न", "லக்னம்")}</th><th>${tx("Moon", "चंद्र", "चंद्र", "சந்திரன்")}</th><th>${tx("Sun", "सूर्य", "सूर्य", "சூரியன்")}</th><th>${tx("What flips", "क्या बदलता है", "काय बदलते", "என்ன மாறுகிறது")}</th></tr></thead><tbody>`
-    + expl.map((r) => `<tr><td>${esc(r.name)}</td><td>${fmtDMS(r.value)}</td><td>${cell(r, "Lagna")}</td><td>${cell(r, "Moon")}</td><td>${cell(r, "Sun")}</td><td>${[r.signFlips.length ? `${tx("sign", "राशि", "राशी", "ராசி")}: ${r.signFlips.map(planetName).join(", ")}` : "", r.nakFlips.length ? `${tx("nakshatra", "नक्षत्र", "नक्षत्र", "நட்சத்திரம்")}: ${r.nakFlips.map(planetName).join(", ")}` : "", r.subFlips.length ? `${tx("KP sub", "KP उप-स्वामी", "KP उप-स्वामी", "KP உப அதிபதி")}: ${r.subFlips.map(planetName).join(", ")}` : ""].filter(Boolean).join("; ") || "—"}</td></tr>`).join("") + "</tbody>";
+  $("ayanamsaTable").innerHTML = `<thead><tr><th>${tx("Ayanamsa","अयनांश")}</th><th>${tx("Value","मान")}</th><th>${tx("Lagna","लग्न")}</th><th>${tx("Moon","चंद्र")}</th><th>${tx("Sun","सूर्य")}</th><th>${tx("What flips","क्या बदलता है")}</th></tr></thead><tbody>`
+    + expl.map((r) => `<tr><td>${esc(r.name)}</td><td>${fmtDMS(r.value)}</td><td>${cell(r, "Lagna")}</td><td>${cell(r, "Moon")}</td><td>${cell(r, "Sun")}</td><td>${[r.signFlips.length ? `${tx("sign","राशि")}: ${r.signFlips.map(planetName).join(", ")}` : "", r.nakFlips.length ? `${tx("nakshatra","नक्षत्र")}: ${r.nakFlips.map(planetName).join(", ")}` : "", r.subFlips.length ? `${tx("KP sub","KP उप-स्वामी")}: ${r.subFlips.map(planetName).join(", ")}` : ""].filter(Boolean).join("; ") || "—"}</td></tr>`).join("") + "</tbody>";
   $("ayanamsaFlips").innerHTML = expl.filter((r) => r.dashaLordFlip || Math.abs(r.dashaShiftDays) >= 1).map((r) => `<p class="note-text"><strong>${esc(r.name)}:</strong> ${r.dashaLordFlip
-    ? (tx(`Vimshottari starts with ${planetName(r.dashaLord)} instead of ${planetName(chart.vimshottari.startLord)}.`, `विम्शोत्तरी ${planetName(r.dashaLord)} से शुरू होती है (${planetName(chart.vimshottari.startLord)} के स्थान पर)।`, `विंशोत्तरी ${planetName(r.dashaLord)} पासून सुरू होते (${planetName(chart.vimshottari.starLord)} ऐवजी)`, `விம்சோத்தரி ${planetName(r.dashaLord)} இலிருந்து தொடங்குகிறது (${planetName(chart.vimshottari.starLord)} க்குப் பதிலாக)`))
-    : (tx(`Vimshottari start shifts by ${Math.abs(Math.round(r.dashaShiftDays))} days ${r.dashaShiftDays > 0 ? "later" : "earlier"}.`, `विम्शोत्तरी की शुरुआत ${Math.abs(Math.round(r.dashaShiftDays))} दिन ${r.dashaShiftDays > 0 ? "आगे" : "पीछे"} खिसकती है।`, `विंशोत्तरीची सुरुवात ${Math.abs(Math.round(r.dashaShiftDays))} दिवसांनी ${r.dashaShiftDays > 0 ? "मागे" : "पुढे"} सरकते`, `விம்சோத்தரி தொடக்கம் ${Math.abs(Math.round(r.dashaShiftDays))} நாட்கள் ${r.dashaShiftDays > 0 ? "பின்னால்" : "முன்னால்"} நகர்கிறது`))}</p>`).join("");
-  $("ayanamsaFlips").innerHTML += explainLink("/guides/ayanamsa-why-lahiri", "Ayanamsa — why Lahiri? Lahiri, KP and Raman compared", "अयनांश — लाहिड़ी क्यों? लाहिड़ी, KP और रमन की तुलना", "अयनांश — लाहिरी का? लाहिरी, KP आणि रमण यांची तुलना", "அயனாம்சம் — ஏன் லாஹிரி? லாஹிரி, KP மற்றும் ரமணன் ஒப்பீடு")
-    + explainLink("/guides/mean-node-vs-true-node", "Mean node vs true node for Rahu and Ketu", "राहु-केतु के लिए माध्य नोड बनाम सत्य नोड", "राहू-केतूसाठी मध्य नोड विरुद्ध सत्य नोड", "ராகு-கேதுவுக்கான சராசரி முனை மற்றும் உண்மை முனை");
+    ? (tx(`Vimshottari starts with ${planetName(r.dashaLord)} instead of ${planetName(chart.vimshottari.startLord)}.`,`विम्शोत्तरी ${planetName(r.dashaLord)} से शुरू होती है (${planetName(chart.vimshottari.startLord)} के स्थान पर)।`))
+    : (tx(`Vimshottari start shifts by ${Math.abs(Math.round(r.dashaShiftDays))} days ${r.dashaShiftDays > 0 ? "later" : "earlier"}.`,`विम्शोत्तरी की शुरुआत ${Math.abs(Math.round(r.dashaShiftDays))} दिन ${r.dashaShiftDays > 0 ? "आगे" : "पीछे"} खिसकती है।`))}</p>`).join("");
+  $("ayanamsaFlips").innerHTML += explainLink("/guides/ayanamsa-why-lahiri","Ayanamsa — why Lahiri? Lahiri, KP and Raman compared","अयनांश — लाहिड़ी क्यों? लाहिड़ी, KP और रमन की तुलना")
+    + explainLink("/guides/mean-node-vs-true-node","Mean node vs true node for Rahu and Ketu","राहु-केतु के लिए माध्य नोड बनाम सत्य नोड");
   // Fixed stars
   const fstars = PA.fixedStars;
   $("starsBlock").innerHTML = (fstars.hits.length
-    ? `<div class="table-scroll"><table class="kv-table"><thead><tr><th>${tx("Star", "तारा", "तारा", "நட்சத்திரம்")}</th><th>${tx("Mag", "परिमाण", "परिमाण", "அளவு")}</th><th>${tx("Natal point", "जन्म बिंदु", "जन्म बिंदू", "பிறப்புப் புள்ளி")}</th><th>${tx("Orb used", "प्रयुक्त कोण", "वापरलेला कोण", "பயன்படுத்திய கோணம்")}</th><th>${tx("Exact separation", "सटीक दूरी", "अचूक अंतर", "சரியான இடைவெளி")}</th></tr></thead><tbody>`
+    ? `<div class="table-scroll"><table class="kv-table"><thead><tr><th>${tx("Star","तारा")}</th><th>${tx("Mag","परिमाण")}</th><th>${tx("Natal point","जन्म बिंदु")}</th><th>${tx("Orb used","प्रयुक्त कोण")}</th><th>${tx("Exact separation","सटीक दूरी")}</th></tr></thead><tbody>`
       + fstars.hits.map((h) => `<tr><td>${esc(h.star)}</td><td>${h.mag.toFixed(2)}</td><td>${planetName(h.point)}</td><td>${h.orb}°</td><td>${h.sep.toFixed(2)}°</td></tr>`).join("") + "</tbody></table></div>"
-    : `<p class="muted">${tx("No conjunction within the declared orbs.", "घोषित कोणों के भीतर कोई युति नहीं।", "घोषित कोणांत कोणतीही युती नाही.", "அறிவிக்கப்பட்ட கோணங்களுக்குள் எந்த இணைவும் இல்லை.")}</p>`)
-    + `<details class="trig-group"><summary>${tx("All 15 star positions", "सभी 15 तारों की स्थितियाँ", "सर्व 15 ताऱ्यांच्या स्थिती", "அனைத்து 15 நட்சத்திரங்களின் நிலைகள்")}</summary><div class="table-scroll"><table class="kv-table"><thead><tr><th>${tx("Star", "तारा", "तारा", "நட்சத்திரம்")}</th><th>${tx("Position (sidereal)", "स्थिति (राशिचक्र)", "स्थिती (राशिचक्र)", "நிலை (ராசிச் சக்கரம்)")}</th><th>${tx("Mag", "परिमाण", "परिमाण", "அளவு")}</th></tr></thead><tbody>`
+    : `<p class="muted">${tx("No conjunction within the declared orbs.","घोषित कोणों के भीतर कोई युति नहीं।")}</p>`)
+    + `<details class="trig-group"><summary>${tx("All 15 star positions","सभी 15 तारों की स्थितियाँ")}</summary><div class="table-scroll"><table class="kv-table"><thead><tr><th>${tx("Star","तारा")}</th><th>${tx("Position (sidereal)","स्थिति (राशिचक्र)")}</th><th>${tx("Mag","परिमाण")}</th></tr></thead><tbody>`
     + fstars.stars.map((s) => `<tr><td>${esc(s.label)}</td><td>${posStr(s.abs)}</td><td>${s.mag.toFixed(2)}</td></tr>`).join("") + "</tbody></table></div></details>";
   // Life map
   const map = PA.lifeMap;
@@ -1862,25 +1848,23 @@ function renderPhaseA(chart) {
         return `<span class="life-seg" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%" title="${esc(p.label)}: ${fmtJdLocal(p.startJd, false)} → ${fmtJdLocal(p.endJd, false)}">${width > 5 ? esc(p.label) : ""}</span>`;
       }).join("")}</div>
     </div>`).join("");
-  $("lifeBandsTable").innerHTML = `<thead><tr><th>${tx("Band", "बैंड", "पट्टा", "பட்டை")}</th><th>${tx("Systems changing together", "एक साथ बदलने वाली पद्धतियाँ", "एकत्र बदलणाऱ्या पद्धती", "ஒன்றாக மாறும் முறைகள்")}</th></tr></thead><tbody>`
+  $("lifeBandsTable").innerHTML = `<thead><tr><th>${tx("Band","बैंड")}</th><th>${tx("Systems changing together","एक साथ बदलने वाली पद्धतियाँ")}</th></tr></thead><tbody>`
     + (map.bands.length ? map.bands.map((b) => `<tr><td>${fmtJdLocal(b.fromJd, false)}${b.toJd > b.fromJd ? ` → ${fmtJdLocal(b.toJd, false)}` : ""}</td><td>${b.members.map((m) => `${esc(m.system)} → ${esc(m.label)} (${fmtJdLocal(m.jd, false)})`).join("; ")}</td></tr>`).join("")
-      : `<tr><td colspan="2">${tx("No bands within the declared 183-day window.", "घोषित 183-दिन खिड़की में कोई बैंड नहीं।", "घोषित 183-दिवस खिडकीत कोणताही पट्टा नाही.", "அறிவிக்கப்பட்ட 183-நாள் சாளரத்தில் பட்டைகள் இல்லை.")}</td></tr>`) + "</tbody>";
+      : `<tr><td colspan="2">${tx("No bands within the declared 183-day window.","घोषित 183-दिन खिड़की में कोई बैंड नहीं।")}</td></tr>`) + "</tbody>";
   // Declinations
   const decl = PA.declinations;
   const obl = decl.find((d) => d.name === "__obliquity");
   const fmtDec = (d) => `${d >= 0 ? "+" : "−"}${fmtDMS(Math.abs(d))} ${d >= 0 ? "N" : "S"}`;
-  $("declTable").innerHTML = `<thead><tr><th>${tx("Graha", "ग्रह", "ग्रह", "கிரகம்")}</th><th>${tx("Declination", "क्रांति", "क्रांती", "கிராந்தி")}</th><th>${tx("Out of bounds?", "सीमा-बाहर?", "सीमा-बाहेर?", "எல்லைக்கு வெளியே?")}</th></tr></thead><tbody>`
-    + decl.filter((d) => d.name !== "__obliquity").map((d) => `<tr><td>${planetName(d.name)}</td><td>${fmtDec(d.declination)}</td><td>${d.outOfBounds ? (tx("Yes", "हाँ", "होय", "ஆம்")) : "—"}</td></tr>`).join("")
-    + `</tbody><caption class="note-text">${tx("Obliquity of the date", "इस तिथि की तिर्यकता", "या तारखेची तिर्यकता", "இந்த தேதியின் சாய்வு")}: ${fmtDMS(obl.declination)}</caption>`;
+  $("declTable").innerHTML = `<thead><tr><th>${tx("Graha","ग्रह")}</th><th>${tx("Declination","क्रांति")}</th><th>${tx("Out of bounds?","सीमा-बाहर?")}</th></tr></thead><tbody>`
+    + decl.filter((d) => d.name !== "__obliquity").map((d) => `<tr><td>${planetName(d.name)}</td><td>${fmtDec(d.declination)}</td><td>${d.outOfBounds ? (tx("Yes","हाँ")) : "—"}</td></tr>`).join("")
+    + `</tbody><caption class="note-text">${tx("Obliquity of the date","इस तिथि की तिर्यकता")}: ${fmtDMS(obl.declination)}</caption>`;
   // Lifetime Sade Sati
   const ss = PA.sadeSatiLifetime;
   const SS_NAME_MAPS = {
     hi: [["Sade Sati · phase 1", "साढ़े साती · चरण 1"], ["Sade Sati · phase 2 (peak)", "साढ़े साती · चरण 2 (चरम)"], ["Sade Sati · phase 3", "साढ़े साती · चरण 3"], ["Kantaka Shani (4th from Moon)", "कंटक शनि (चंद्र से चतुर्थ)"], ["Ashtama Shani (8th from Moon)", "अष्टम शनि (चंद्र से अष्टम)"]],
-    mr: [["Sade Sati · phase 1", "साडेसाती · टप्पा 1"], ["Sade Sati · phase 2 (peak)", "साडेसाती · टप्पा 2 (शिखर)"], ["Sade Sati · phase 3", "साडेसाती · टप्पा 3"], ["Kantaka Shani (4th from Moon)", "कंटक शनि (चंद्रापासून चौथा)"], ["Ashtama Shani (8th from Moon)", "अष्टम शनि (चंद्रापासून आठवा)"]],
-    ta: [["Sade Sati · phase 1", "ஏழரைச் சனி · கட்டம் 1"], ["Sade Sati · phase 2 (peak)", "ஏழரைச் சனி · கட்டம் 2 (உச்சம்)"], ["Sade Sati · phase 3", "ஏழரைச் சனி · கட்டம் 3"], ["Kantaka Shani (4th from Moon)", "கண்டக சனி (சந்திரனிலிருந்து நான்காம்)"], ["Ashtama Shani (8th from Moon)", "அஷ்டம சனி (சந்திரனிலிருந்து எட்டாம்)"]],
   };
   const ssName = (k) => { let out = k; for (const [a, b] of SS_NAME_MAPS[lang] || []) out = out.split(a).join(b); return out; };
-  $("sadeLifeTable").innerHTML = `<thead><tr><th>${tx("Window", "खिड़की", "खिडकी", "சாளரம்")}</th><th>${tx("From", "से", "पासून", "முதல்")}</th><th>${tx("To", "तक", "पर्यंत", "வரை")}</th></tr></thead><tbody>`
+  $("sadeLifeTable").innerHTML = `<thead><tr><th>${tx("Window","खिड़की")}</th><th>${tx("From","से")}</th><th>${tx("To","तक")}</th></tr></thead><tbody>`
     + ss.map((w) => `<tr><td>${esc(ssName(w.kind))}</td><td>${fmtJdLocal(w.fromJd, false)}</td><td>${fmtJdLocal(w.toJd, false)}</td></tr>`).join("") + "</tbody>";
   // Controls' defaults
   const nowY = new Date().getFullYear();
@@ -1903,12 +1887,12 @@ async function renderSkyCalendar() {
     catch { return; }
     lastSkyCal = cal; lastSkyCalYear = year;
   }
-  $("stationsTable").innerHTML = `<thead><tr><th>${tx("Date &amp; time (UT)", "तिथि व समय (UT)", "तारीख व वेळ (UT)", "தேதி & நேரம் (UT)")}</th><th>${tx("Graha", "ग्रह", "ग्रह", "கிரகம்")}</th><th>${tx("Turns", "मुड़ता है", "वळते", "திரும்புகிறது")}</th></tr></thead><tbody>`
-    + (cal.stations.length ? cal.stations.map((s) => `<tr><td>${fmtJdLocal(s.jd - lastInput.tzOffsetMinutes / 1440)}</td><td>${planetName(s.planet)}</td><td>${s.toRetrograde ? (tx("Retrograde", "वक्री", "वक्री", "வக்ரம்")) : (tx("Direct", "मार्गी", "मार्गी", "நேர்கதி"))}</td></tr>`).join("") : `<tr><td colspan="3">—</td></tr>`) + "</tbody>";
-  $("combustionTable").innerHTML = `<thead><tr><th>${tx("Graha", "ग्रह", "ग्रह", "கிரகம்")}</th><th>${tx("From", "से", "पासून", "முதல்")}</th><th>${tx("To", "तक", "पर्यंत", "வரை")}</th></tr></thead><tbody>`
+  $("stationsTable").innerHTML = `<thead><tr><th>${tx("Date &amp; time (UT)","तिथि व समय (UT)")}</th><th>${tx("Graha","ग्रह")}</th><th>${tx("Turns","मुड़ता है")}</th></tr></thead><tbody>`
+    + (cal.stations.length ? cal.stations.map((s) => `<tr><td>${fmtJdLocal(s.jd - lastInput.tzOffsetMinutes / 1440)}</td><td>${planetName(s.planet)}</td><td>${s.toRetrograde ? (tx("Retrograde","वक्री")) : (tx("Direct","मार्गी"))}</td></tr>`).join("") : `<tr><td colspan="3">—</td></tr>`) + "</tbody>";
+  $("combustionTable").innerHTML = `<thead><tr><th>${tx("Graha","ग्रह")}</th><th>${tx("From","से")}</th><th>${tx("To","तक")}</th></tr></thead><tbody>`
     + (cal.combustion.length ? cal.combustion.map((w) => `<tr><td>${planetName(w.planet)}</td><td>${fmtJdLocal(w.fromJd, false)}</td><td>${fmtJdLocal(w.toJd, false)}</td></tr>`).join("") : `<tr><td colspan="3">—</td></tr>`) + "</tbody>";
-  $("yuddhaTable").innerHTML = `<thead><tr><th>${tx("Pair", "युग्म", "जोडी", "ஜோடி")}</th><th>${tx("From", "से", "पासून", "முதல்")}</th><th>${tx("To", "तक", "पर्यंत", "வரை")}</th><th>${tx("Closest", "न्यूनतम दूरी", "सर्वात जवळ", "மிக அருகில்")}</th><th>${tx("Winner (northern rule)", "विजेता (उत्तर नियम)", "विजेता (उत्तर नियम)", "வெற்றியாளர் (வடக்கு விதி)")}</th></tr></thead><tbody>`
-    + (cal.yuddha.length ? cal.yuddha.map((w) => `<tr><td>${planetName(w.a)} × ${planetName(w.b)}</td><td>${fmtJdLocal(w.fromJd, false)}</td><td>${fmtJdLocal(w.toJd, false)}</td><td>${w.min.toFixed(2)}° (${fmtJdLocal(w.minJd, false)})</td><td>${planetName(w.winner)}</td></tr>`).join("") : `<tr><td colspan="5">${tx("No yuddha window this year.", "इस वर्ष कोई युद्ध खिड़की नहीं।", "या वर्षी कोणतीही युद्ध खिडकी नाही.", "இந்த ஆண்டு யுத்த சாளரம் இல்லை.")}</td></tr>`) + "</tbody>";
+  $("yuddhaTable").innerHTML = `<thead><tr><th>${tx("Pair","युग्म")}</th><th>${tx("From","से")}</th><th>${tx("To","तक")}</th><th>${tx("Closest","न्यूनतम दूरी")}</th><th>${tx("Winner (northern rule)","विजेता (उत्तर नियम)")}</th></tr></thead><tbody>`
+    + (cal.yuddha.length ? cal.yuddha.map((w) => `<tr><td>${planetName(w.a)} × ${planetName(w.b)}</td><td>${fmtJdLocal(w.fromJd, false)}</td><td>${fmtJdLocal(w.toJd, false)}</td><td>${w.min.toFixed(2)}° (${fmtJdLocal(w.minJd, false)})</td><td>${planetName(w.winner)}</td></tr>`).join("") : `<tr><td colspan="5">${tx("No yuddha window this year.","इस वर्ष कोई युद्ध खिड़की नहीं।")}</td></tr>`) + "</tbody>";
 }
 
 let lastMasa = null;
@@ -1922,11 +1906,11 @@ async function renderMasa() {
     ({ rows: lastMasa } = await ephem.call("COMPUTE_MASA", { input: lastInput, chart: chartRef, completedYears: C }));
   } catch { return; }
   if (lastChart !== chartRef) return;
-  $("masaTable").innerHTML = `<thead><tr><th>${tx("Month", "महीना", "महिना", "மாதம்")}</th><th>${tx("Starts (local)", "शुरू (स्थानीय)", "सुरू (स्थानिक)", "தொடங்குகிறது (உள்ளூர்)")}</th><th>${tx("Monthly Lagna", "मास लग्न", "मास लग्न", "மாத லக்னம்")}</th><th>${tx("Muntha", "मुंथा", "मुंथा", "முந்தா")}</th><th>${tx("Masesha (Muntha lord)", "मासेश (मुंथा-स्वामी)", "मासेश (मुंथा-स्वामी)", "மாசேசன் (முந்தா அதிபதி)")}</th></tr></thead><tbody>`
+  $("masaTable").innerHTML = `<thead><tr><th>${tx("Month","महीना")}</th><th>${tx("Starts (local)","शुरू (स्थानीय)")}</th><th>${tx("Monthly Lagna","मास लग्न")}</th><th>${tx("Muntha","मुंथा")}</th><th>${tx("Masesha (Muntha lord)","मासेश (मुंथा-स्वामी)")}</th></tr></thead><tbody>`
     + lastMasa.map((m) => `<tr><td>${m.month}</td><td>${fmtJdLocal(m.jd)}</td><td>${posStr(m.chart.lagna.abs)}</td><td>${signName(m.munthaSign)}</td><td>${planetName(m.munthaLord)}</td></tr>`).join("") + "</tbody>";
   const sel = $("masaMonth");
   const prev = sel.value;
-  sel.innerHTML = lastMasa.map((m) => `<option value="${m.month}">${tx("Month", "महीना", "महिना", "மாதம்")} ${m.month} — ${fmtJdLocal(m.jd, false)}</option>`).join("");
+  sel.innerHTML = lastMasa.map((m) => `<option value="${m.month}">${tx("Month","महीना")} ${m.month} — ${fmtJdLocal(m.jd, false)}</option>`).join("");
   sel.value = prev && lastMasa.some((m) => String(m.month) === prev) ? prev : "1";
   renderMasaChart();
 }
@@ -1934,7 +1918,7 @@ function renderMasaChart() {
   if (!lastMasa) return;
   const m = lastMasa.find((x) => String(x.month) === ($("masaMonth").value || "1")) || lastMasa[0];
   $("masaChartHolder").innerHTML = renderChartSvg(state.style, occupantsFor(m.chart, "D1"));
-  $("masaGrahaTable").innerHTML = `<thead><tr><th>${tx("Graha", "ग्रह", "ग्रह", "கிரகம்")}</th><th>${tx("Position", "स्थिति", "स्थिती", "நிலை")}</th></tr></thead><tbody>`
+  $("masaGrahaTable").innerHTML = `<thead><tr><th>${tx("Graha","ग्रह")}</th><th>${tx("Position","स्थिति")}</th></tr></thead><tbody>`
     + m.chart.grahas.map((g) => `<tr><td>${planetName(g.name)}${g.retrograde ? " (R)" : ""}</td><td>${posStr(g.abs)}</td></tr>`).join("") + "</tbody>";
 }
 $("trigSpan")?.addEventListener("change", () => renderTriggers());
@@ -2174,7 +2158,7 @@ function paintProfileSelects() {
 
 function profileSay(en, hi, mr, ta) {
   const el = $("profileStatus");
-  if (el) el.textContent = tx(en, hi, mr, ta);
+  if (el) el.textContent = tx(en,hi);
 }
 
 // Every successful generation becomes the active profile, so a
@@ -2365,7 +2349,7 @@ function fillRail(chart) {
     const ss = lastSadeSati;
     $("railSade").textContent = ss?.current
       ? ss.current.phase.split(" (")[0]
-      : (tx("Not running now", "अभी नहीं चल रही", "सध्या सुरू नाही", "இப்போது நடக்கவில்லை"));
+      : (tx("Not running now","अभी नहीं चल रही"));
   } catch { $("railSade").textContent = "—"; }
 }
 
@@ -2383,10 +2367,10 @@ function renderAll(chart) {
   kvReveal($("result"));
   const meta = lastMeta;
   const hiR = lang === "hi";
-  $("folioTitle").textContent = meta.name ? `${tx("Birth Chart", "जन्म कुंडली", "जन्म कुंडली", "பிறப்பு ஜாதகம்")} — ${meta.name}` : (tx("Birth Chart", "जन्म कुंडली", "जन्म कुंडली", "பிறப்பு ஜாதகம்"));
+  $("folioTitle").textContent = meta.name ? `${tx("Birth Chart","जन्म कुंडली")} — ${meta.name}` : (tx("Birth Chart","जन्म कुंडली"));
   $("folioMeta").textContent = `${meta.dateStr} · ${meta.timeStr} · ${meta.placeStr} (${meta.lat.toFixed(4)}°, ${meta.lon.toFixed(4)}° · ${fmtTz(meta.tz)})`;
-  $("sourceBadge").textContent = tx("On-device engine", "डिवाइस पर ही गणना", "डिव्हाइसवरच गणना", "சாதனத்திலேயே கணக்கீடு");
-  $("sourceNote").textContent = tx("This chart was calculated live in your browser by the Swiss Ephemeris engine (swe3wasm).", "यह कुंडली आपके ब्राउज़र में ही Swiss Ephemeris इंजन (swe3wasm) से लाइव गणना की गई।", "ही कुंडली तुमच्या ब्राउझरमध्येच Swiss Ephemeris इंजिनने (swe3wasm) थेट गणली गेली.", "இந்த ஜாதகம் உங்கள் உலாவியிலேயே Swiss Ephemeris எஞ்சினால் (swe3wasm) நேரடியாகக் கணக்கிடப்பட்டது.");
+  $("sourceBadge").textContent = tx("On-device engine","डिवाइस पर ही गणना");
+  $("sourceNote").textContent = tx("This chart was calculated live in your browser by the Swiss Ephemeris engine (swe3wasm).","यह कुंडली आपके ब्राउज़र में ही Swiss Ephemeris इंजन (swe3wasm) से लाइव गणना की गई।");
   const moon = chart.grahas.find((g) => g.name === "Moon");
   const lagBd = Math.min(chart.lagna.degree, 30 - chart.lagna.degree);
   $("statLagna").innerHTML = `${signName(chart.lagna.sign)} ${fmtDMS(chart.lagna.degree)}${lagBd < 1 ? ' <em class="warn-dot" title="Lagna within 1° of a sign boundary (Sandhi)">!</em>' : ""}`;
@@ -2401,7 +2385,7 @@ function renderAll(chart) {
     if (sg) {
       sg.hidden = false;
       $("shareWhats").href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
-      $("shareCopy").onclick = () => { if (navigator.clipboard) navigator.clipboard.writeText(shareUrl); showToast(tx("Link copied — it contains only the two sign names.", "लिंक कॉपी हो गया — इसमें केवल दो राशि नाम हैं।", "दुवा कॉपी झाला — त्यात फक्त दोन राशी नावे आहेत.", "இணைப்பு நகலெடுக்கப்பட்டது — அதில் இரண்டு ராசி பெயர்கள் மட்டுமே உள்ளன.")); };
+      $("shareCopy").onclick = () => { if (navigator.clipboard) navigator.clipboard.writeText(shareUrl); showToast(tx("Link copied — it contains only the two sign names.","लिंक कॉपी हो गया — इसमें केवल दो राशि नाम हैं।")); };
       const nat = $("shareNative");
       if (navigator.share) { nat.hidden = false; nat.onclick = () => navigator.share({ title: "KundliVed", text: shareText, url: shareUrl }).catch(() => {}); }
       else nat.hidden = true;
@@ -2409,7 +2393,7 @@ function renderAll(chart) {
   }
   $("colAyanamsa").textContent = `${chart.settings.ayanamsaName} · ${fmtDMS(chart.ayanamsa)}`;
   $("nodeTxt").textContent = chart.settings.nodeConvention;
-  $("colHouse").textContent = tx("Whole Sign (Rashi = Bhava)", "पूर्ण राशि (राशि = भाव)", "पूर्ण राशी (राशी = भाव)", "முழு ராசி (ராசி = பாவம்)");
+  $("colHouse").textContent = tx("Whole Sign (Rashi = Bhava)","पूर्ण राशि (राशि = भाव)");
   fillReceipt(chart, meta);
   fillRail(chart);
   $("orreryCaption").textContent = `Sidereal Geocentric Frame · ${chart.settings.ayanamsaName} Ayanamsa`;
@@ -2418,11 +2402,11 @@ function renderAll(chart) {
   const sandhi = chart.grahas.filter((g) => g.boundaryDist < 1);
   if (chart.moonBoundary || sandhi.length || lagBd < 1) {
     $("boundaryAlert").hidden = false;
-    const parts = sandhi.map((g) => tx(`${g.name} at ${g.signName} ${fmtDMS(g.degree)} (${g.boundaryDist.toFixed(2)}° from the edge)`, `${planetName(g.name)} ${signName(g.sign)} में ${fmtDMS(g.degree)} (किनारे से ${g.boundaryDist.toFixed(2)}°)`, `${planetName(g.name)} ${signName(g.sign)} मध्ये ${fmtDMS(g.degree)} (किनाऱ्यापासून ${g.boundaryDist.toFixed(2)}°)`, `${planetName(g.name)} ${signName(g.sign)} இல் ${fmtDMS(g.degree)} (விளிம்பிலிருந்து ${g.boundaryDist.toFixed(2)}°)`));
-    if (lagBd < 1) parts.unshift(tx(`Lagna at ${chart.lagna.signName} ${fmtDMS(chart.lagna.degree)} (${lagBd.toFixed(2)}° from the edge — a few minutes of birth time would change the Lagna sign)`, `लग्न ${signName(chart.lagna.sign)} में ${fmtDMS(chart.lagna.degree)} (किनारे से ${lagBd.toFixed(2)}° — जन्म समय के कुछ ही मिनटों से लग्न राशि बदल जाएगी)`, `लग्न ${signName(chart.lagna.sign)} मध्ये ${fmtDMS(chart.lagna.degree)} (किनाऱ्यापासून ${lagBd.toFixed(2)}° — जन्मवेळेच्या काही मिनिटांनी लग्न राशी बदलेल)`, `லக்னம் ${signName(chart.lagna.sign)} இல் ${fmtDMS(chart.lagna.degree)} (விளிம்பிலிருந்து ${lagBd.toFixed(2)}° — பிறந்த நேரத்தில் சில நிமிடங்கள் லக்ன ராசியை மாற்றும்)`));
+    const parts = sandhi.map((g) => tx(`${g.name} at ${g.signName} ${fmtDMS(g.degree)} (${g.boundaryDist.toFixed(2)}° from the edge)`,`${planetName(g.name)} ${signName(g.sign)} में ${fmtDMS(g.degree)} (किनारे से ${g.boundaryDist.toFixed(2)}°)`));
+    if (lagBd < 1) parts.unshift(tx(`Lagna at ${chart.lagna.signName} ${fmtDMS(chart.lagna.degree)} (${lagBd.toFixed(2)}° from the edge — a few minutes of birth time would change the Lagna sign)`,`लग्न ${signName(chart.lagna.sign)} में ${fmtDMS(chart.lagna.degree)} (किनारे से ${lagBd.toFixed(2)}° — जन्म समय के कुछ ही मिनटों से लग्न राशि बदल जाएगी)`));
     $("boundaryText").textContent = (chart.moonBoundary
-      ? (tx("The Moon is within a few arc-minutes of a sign border — a birth time off by a couple of minutes could change the Moon sign and the dasha balance. ", "चंद्र किसी राशि सीमा से कुछ ही कला (arc-minutes) दूर है — जन्म समय में दो-चार मिनट का अंतर चंद्र राशि और दशा शेष बदल सकता है। ", "चंद्र एखाद्या राशी सीमेपासून काही कलाच (arc-minutes) दूर आहे — जन्मवेळेत दोन-चार मिनिटांचा फरक चंद्र राशी आणि दशा शेष बदलू शकतो. ", "சந்திரன் ஒரு ராசி எல்லையிலிருந்து சில கலைகள் (arc-minutes) தூரத்தில் உள்ளார் — பிறந்த நேரத்தில் இரண்டு நிமிட வித்தியாசம் சந்திர ராசியையும் தசை மீதியையும் மாற்றலாம். "))
-      : "") + (parts.length ? (tx(`Near a sign edge (Sandhi): ${parts.join("; ")}.`, `राशि किनारे के पास (संधि): ${parts.join("; ")}।`, `राशी किनाऱ्याजवळ (संधी): ${parts.join("; ")}.`, `ராசி விளிம்புக்கு அருகில் (சந்தி): ${parts.join("; ")}.`)) : "");
+      ? (tx("The Moon is within a few arc-minutes of a sign border — a birth time off by a couple of minutes could change the Moon sign and the dasha balance. ","चंद्र किसी राशि सीमा से कुछ ही कला (arc-minutes) दूर है — जन्म समय में दो-चार मिनट का अंतर चंद्र राशि और दशा शेष बदल सकता है। "))
+      : "") + (parts.length ? (tx(`Near a sign edge (Sandhi): ${parts.join("; ")}.`,`राशि किनारे के पास (संधि): ${parts.join("; ")}।`)) : "");
   } else $("boundaryAlert").hidden = true;
 
   renderMainChart();
@@ -2441,7 +2425,7 @@ function renderAll(chart) {
   renderKP(lastKp);
   buildCompareForm(chart);
   renderPhaseA(chart);
-  (async () => { const host0=$("deepPanelsBlock"); if(host0&&!host0.textContent.trim()) host0.innerHTML=`<p class="note-text" role="status">${tx("Loading complete analysis…","पूर्ण विश्लेषण लोड हो रहा है…","संपूर्ण विश्लेषण लोड होत आहे…","முழு பகுப்பாய்வு ஏற்றப்படுகிறது…")}</p>`;
+  (async () => { const host0=$("deepPanelsBlock"); if(host0&&!host0.textContent.trim()) host0.innerHTML=`<p class="note-text" role="status">${tx("Loading complete analysis…","पूर्ण विश्लेषण लोड हो रहा है…")}</p>`;
     try {
     const host = $("deepPanelsBlock");
     if (host) {
@@ -2465,7 +2449,7 @@ function renderAll(chart) {
         vHost.innerHTML = vastuFormHtml(lang); bindVastu(vHost,lang); vHost.dataset.bound="1"; vHost.dataset.lang=lang;
         vHost.querySelectorAll("[data-vastu-room]").forEach(sel=>{if(prev[sel.dataset.vastuRoom])sel.value=prev[sel.dataset.vastuRoom];}); }
     }
-  } catch (e) { const host=$("deepPanelsBlock"); if(host){ host.innerHTML=`<p class="note-text" role="alert">${tx("Complete analysis failed to load.","पूर्ण विश्लेषण लोड नहीं हुआ।","संपूर्ण विश्लेषण लोड झाले नाही.","முழு பகுப்பாய்வு ஏற்றப்படவில்லை.")} ${esc(e.message)}</p><button type="button" class="btn-outline" id="deepRetryBtn">${tx("Retry","फिर कोशिश करें","पुन्हा प्रयत्न करा","மீண்டும் முயற்சிக்கவும்")}</button>`;
+  } catch (e) { const host=$("deepPanelsBlock"); if(host){ host.innerHTML=`<p class="note-text" role="alert">${tx("Complete analysis failed to load.","पूर्ण विश्लेषण लोड नहीं हुआ।")} ${esc(e.message)}</p><button type="button" class="btn-outline" id="deepRetryBtn">${tx("Retry","फिर कोशिश करें")}</button>`;
     $("deepRetryBtn")?.addEventListener("click",()=>renderAll(lastChart)); } } })();
   if (pendingResultScroll) $("result").scrollIntoView({ behavior: kvScrollBehavior(), block: "start" });
   pendingResultScroll = true;
@@ -2514,7 +2498,7 @@ async function cloudCrossCheck(input) {
   }
   if (crossCheckCtl) crossCheckCtl.abort();
   const ctl = (crossCheckCtl = new AbortController());
-  note.textContent = tx(" Drift alarm: checking against Swiss Ephemeris 3 on the server…", " ड्रिफ्ट अलार्म: जाँच हो रही है…", " ड्रिफ्ट अलार्म: तपासणी सुरू आहे…", " டிரிஃப்ட் அலாரம்: சரிபார்க்கப்படுகிறது…");
+  note.textContent = tx(" Drift alarm: checking against Swiss Ephemeris 3 on the server…"," ड्रिफ्ट अलार्म: जाँच हो रही है…");
   note.style.color = "";
   try {
     const ayMap = { lahiri: "Lahiri", kp: "KP", raman: "Raman", truechitra: "True Chitra" };
@@ -2608,10 +2592,7 @@ $("printBtn").addEventListener("click", () => {
   // the generated chart + its key results — never the whole page. With
   // no chart yet, it must not dump the page either: ask first.
   if (!lastChart) {
-    showToast(tx("Generate your chart first — then Print chart has something to print.",
-      "पहले अपनी कुंडली बनाएँ — फिर “कुंडली छापें” के पास छापने को कुछ होगा।",
-      "आधी तुमची कुंडली बनवा — मग “कुंडली छापा” कडे छापण्यासारखे काही असेल.",
-      "முதலில் உங்கள் ஜாதகத்தை உருவாக்கவும் — பிறகு “ஜாதகத்தை அச்சிடு”வுக்கு அச்சிட ஏதாவது இருக்கும்."));
+    showToast(tx("Generate your chart first — then Print chart has something to print.","पहले अपनी कुंडली बनाएँ — फिर “कुंडली छापें” के पास छापने को कुछ होगा।"));
     return;
   }
   document.body.classList.add("printing-chart");
@@ -2704,10 +2685,7 @@ function buildJanmaReport() {
 }
 $("printReportBtn")?.addEventListener("click", () => {
   if (!buildJanmaReport()) {
-    showToast(tx("Generate your chart first — the full report is built from it.",
-      "पहले अपनी कुंडली बनाएँ — पूरी रिपोर्ट उसी से बनती है।",
-      "आधी तुमची कुंडली बनवा — पूर्ण अहवाल त्यावरूनच बनतो.",
-      "முதலில் உங்கள் ஜாதகத்தை உருவாக்கவும் — முழு அறிக்கை அதிலிருந்தே உருவாகிறது."));
+    showToast(tx("Generate your chart first — the full report is built from it.","पहले अपनी कुंडली बनाएँ — पूरी रिपोर्ट उसी से बनती है।"));
     return;
   }
   const sec = $("janmaReport");
@@ -2910,7 +2888,7 @@ $("matchBtn").addEventListener("click", async () => {
         ? `<p><strong>${label} Dosha:</strong> present by the raw koota (0 points), <strong>but classically cancelled</strong> — ${f.reasons.map(esc).join("; ")}. The printed score is unchanged; the cancellation is the classical reading on top of it.</p>`
         : `<p><strong>${label} Dosha:</strong> present by the raw koota (0 points), and none of the classical cancellations checked here applies.</p>`;
     $("matchFlags").innerHTML = flagLine("Nadi", gm.flags.nadi) + flagLine("Bhakoota", gm.flags.bhakoot);
-    $("matchFlags").innerHTML += explainLink("/guides/what-is-gun-milan", "What is Gun Milan (Ashtakoota)? The 36 points explained", "गुण मिलान (अष्टकूट) क्या है? 36 अंक समझें", "गुण मिलन (अष्टकूट) म्हणजे काय? 36 गुण समजून घ्या", "குண மிலன் (அஷ்டகூடம்) என்றால் என்ன? 36 புள்ளிகள் விளக்கம்");
+    $("matchFlags").innerHTML += explainLink("/guides/what-is-gun-milan","What is Gun Milan (Ashtakoota)? The 36 points explained","गुण मिलान (अष्टकूट) क्या है? 36 अंक समझें");
     try { const dkHost = $("dashakootaBlock"); if (dkHost) { dkHost.innerHTML=`<p class="note-text" role="status">Loading Dashakoota…</p>`; const { dashakootaHtml, dashakoota } = await loadDeepPanels(); dkHost.innerHTML = dashakootaHtml(dashakoota(gMoon.abs, bMoon.abs)); } } catch (e) { const dkHost=$("dashakootaBlock"); if(dkHost) dkHost.innerHTML=`<p class="note-text" role="alert">Dashakoota failed to load: ${esc(e.message)}</p><button type="button" class="btn-outline" onclick="document.getElementById('matchBtn').click()">Retry matching</button>`; }
     const notes = deepCompare(gChart, bChart, "Partner A", "Partner B");
     const gm2 = doshaChecks(gChart).manglik, bm2 = doshaChecks(bChart).manglik;
@@ -2998,24 +2976,24 @@ function renderDailyPersonal(gc, dp) {
     const satRow = gc.rows.find((r) => r.name === "Saturn");
     const rel = satRow ? (((satRow.sign - natalMoon.sign) % 12) + 12) % 12 : null;
     const sadeTxt = rel === null ? "—"
-      : rel === 11 ? (tx("Sade Sati — first phase", "साढ़े साती — पहला चरण", "साडेसाती — पहिला टप्पा", "ஏழரைச் சனி — முதல் கட்டம்"))
-      : rel === 0 ? (tx("Sade Sati — second (peak) phase", "साढ़े साती — दूसरा (शिखर) चरण", "साडेसाती — दुसरा (शिखर) टप्पा", "ஏழரைச் சனி — இரண்டாம் (உச்ச) கட்டம்"))
-      : rel === 1 ? (tx("Sade Sati — third phase", "साढ़े साती — तीसरा चरण", "साडेसाती — तिसरा टप्पा", "ஏழரைச் சனி — மூன்றாம் கட்டம்"))
-      : rel === 3 ? (tx("Dhaiya — Kantaka Shani", "ढैया — कंटक शनि", "ढैय्या — कंटक शनि", "டையா — கண்டக சனி"))
-      : rel === 7 ? (tx("Dhaiya — Ashtama Shani", "ढैया — अष्टम शनि", "ढैय्या — अष्टम शनि", "டையா — அஷ்டம சனி"))
-      : (tx("No Sade Sati running", "साढ़े साती नहीं चल रही", "साडेसाती सुरू नाही", "ஏழரைச் சனி நடக்கவில்லை"));
+      : rel === 11 ? (tx("Sade Sati — first phase","साढ़े साती — पहला चरण"))
+      : rel === 0 ? (tx("Sade Sati — second (peak) phase","साढ़े साती — दूसरा (शिखर) चरण"))
+      : rel === 1 ? (tx("Sade Sati — third phase","साढ़े साती — तीसरा चरण"))
+      : rel === 3 ? (tx("Dhaiya — Kantaka Shani","ढैया — कंटक शनि"))
+      : rel === 7 ? (tx("Dhaiya — Ashtama Shani","ढैया — अष्टम शनि"))
+      : (tx("No Sade Sati running","साढ़े साती नहीं चल रही"));
     const dashaTxt = cur
-      ? `${planetName(cur.lord)} ${tx("Mahadasha", "महादशा", "महादशा", "மகா தசை")}${ad ? ` · ${planetName(ad.lord)} ${tx("Antardasha", "अंतर्दशा", "अंतर्दशा", "அந்தர தசை")}` : ""} (${tx("till", "तक", "पर्यंत", "வரை")} ${fmtDate(cur.endDate)})`
+      ? `${planetName(cur.lord)} ${tx("Mahadasha","महादशा")}${ad ? ` · ${planetName(ad.lord)} ${tx("Antardasha","अंतर्दशा")}` : ""} (${tx("till","तक")} ${fmtDate(cur.endDate)})`
       : "—";
     const panchTxt = dp
-      ? `${esc(lang === "en" ? dp.vara : varaShort(VARA_NAMES.indexOf(dp.vara)))} · ${esc(tithiName(dp.tithiNo - 1))} · ${tx("Sunrise", "सूर्योदय", "सूर्योदय", "சூரிய உதயம்")} ${dp.sunrise}`
+      ? `${esc(lang === "en" ? dp.vara : varaShort(VARA_NAMES.indexOf(dp.vara)))} · ${esc(tithiName(dp.tithiNo - 1))} · ${tx("Sunrise","सूर्योदय")} ${dp.sunrise}`
       : "";
     $("mySkySummary").innerHTML =
-      `<p class="mysky-title">${tx("My Sky Today", "मेरा आज का आकाश", "माझे आजचे आकाश", "என் இன்றைய வானம்")}${lastMeta?.name ? ` — ${esc(lastMeta.name)}` : ""}</p>` +
+      `<p class="mysky-title">${tx("My Sky Today","मेरा आज का आकाश")}${lastMeta?.name ? ` — ${esc(lastMeta.name)}` : ""}</p>` +
       `<div class="mysky-grid">` +
-      `<div><span>${tx("Running dasha", "चल रही दशा", "सुरू असलेली दशा", "நடக்கும் தசை")}</span><strong>${dashaTxt}</strong></div>` +
-      `<div><span>${tx("Today's panchanga", "आज का पंचांग", "आजचे पंचांग", "இன்றைய பஞ்சாங்கம்")}</span><strong>${panchTxt}</strong></div>` +
-      `<div><span>${tx("Saturn / Sade Sati", "शनि की स्थिति", "शनिची स्थिती", "சனி / ஏழரைச் சனி")}</span><strong>${sadeTxt}</strong></div>` +
+      `<div><span>${tx("Running dasha","चल रही दशा")}</span><strong>${dashaTxt}</strong></div>` +
+      `<div><span>${tx("Today's panchanga","आज का पंचांग")}</span><strong>${panchTxt}</strong></div>` +
+      `<div><span>${tx("Saturn / Sade Sati","शनि की स्थिति")}</span><strong>${sadeTxt}</strong></div>` +
       `</div>`;
   }
   const fromMoon = (sign) => ((sign - natalMoon.sign + 12) % 12) + 1;
@@ -3026,18 +3004,14 @@ function renderDailyPersonal(gc, dp) {
   const hiP = lang === "hi";
   const focus = ["Moon", "Saturn", "Jupiter", "Rahu", "Ketu", "Sun", "Mars"].map((n) => {
     const r = row(n);
-    return `<tr><td>${planetName(n)}</td><td>${signName(r.sign)}</td><td class="num">${fromMoon(r.sign)}${n === "Moon" && moonHouse === 8 ? tx(" — Chandrashtama (8th from your Moon: classical caution day)", " — चंद्राष्टम (आपके चंद्र से 8वाँ: शास्त्रीय सावधानी का दिन)", " — चंद्राष्टम (तुमच्या चंद्रापासून 8वा: शास्त्रीय सावधानीचा दिवस)", " — சந்திராஷ்டமம் (உங்கள் சந்திரனிலிருந்து 8வது: சாஸ்திர எச்சரிக்கை நாள்)") : ""}</td><td class="num">${fromLagna(r.sign)}</td></tr>`;
+    return `<tr><td>${planetName(n)}</td><td>${signName(r.sign)}</td><td class="num">${fromMoon(r.sign)}${n === "Moon" && moonHouse === 8 ? tx(" — Chandrashtama (8th from your Moon: classical caution day)"," — चंद्राष्टम (आपके चंद्र से 8वाँ: शास्त्रीय सावधानी का दिन)") : ""}</td><td class="num">${fromLagna(r.sign)}</td></tr>`;
   }).join("");
   panel.hidden = false;
   $("dailyPersonalBlock").innerHTML = ({ en: `<p>For the active chart (Moon in <strong>${signName(natalMoon.sign)}</strong>, Lagna <strong>${signName(lastChart.lagna.sign)}</strong>): today's Moon transits <strong>${signName(moonT.sign)}</strong>, the <strong>${ordinalEn(moonHouse)} house from your Moon</strong>. Slow grahas counted from your Moon and Lagna:</p>` +
       `<div class="table-scroll"><table class="kv-table"><thead><tr><th>Graha</th><th>Transiting</th><th>House from your Moon</th><th>House from your Lagna</th></tr></thead><tbody>${focus}</tbody></table></div>` +
       `<p class="note-text">Gochar (transit) houses are counted whole-sign from the natal Moon (Chandra Lagna) and from the Lagna — the two classical reference points (Phaladeepika's gochara chapters use the Moon as the primary one). Positions are today's, from the table beside this strip.</p>`, hi: `<p>सक्रिय कुंडली के लिए (चंद्र <strong>${signName(natalMoon.sign)}</strong> में, लग्न <strong>${signName(lastChart.lagna.sign)}</strong>): आज का चंद्र <strong>${signName(moonT.sign)}</strong> में गोचर कर रहा है — आपके चंद्र से <strong>${moonHouse}वाँ भाव</strong>। मंद ग्रह आपके चंद्र और लग्न से गिने गए हैं:</p>` +
       `<div class="table-scroll"><table class="kv-table"><thead><tr><th>ग्रह</th><th>गोचर राशि</th><th>आपके चंद्र से भाव</th><th>आपके लग्न से भाव</th></tr></thead><tbody>${focus}</tbody></table></div>` +
-      `<p class="note-text">गोचर के भाव जन्म चंद्र (चंद्र लग्न) और लग्न से पूर्ण-राशि गिने जाते हैं — यही दो शास्त्रीय संदर्भ बिंदु हैं (फलदीपिका के गोचर अध्याय चंद्र को मुख्य मानते हैं)। स्थितियाँ आज की हैं, इस पट्टी के साथ वाली तालिका से।</p>`, mr: `<p>सक्रिय कुंडलीसाठी (चंद्र <strong>${signName(natalMoon.sign)}</strong> मध्ये, लग्न <strong>${signName(lastChart.lagna.sign)}</strong>): आजचा चंद्र <strong>${signName(moonT.sign)}</strong> मध्ये गोचर करत आहे — तुमच्या चंद्रापासून <strong>${moonHouse}वा भाव</strong>. मंद ग्रह तुमच्या चंद्र आणि लग्नापासून मोजले आहेत:</p>` +
-      `<div class="table-scroll"><table class="kv-table"><thead><tr><th>ग्रह</th><th>गोचर राशी</th><th>तुमच्या चंद्रापासून भाव</th><th>तुमच्या लग्नापासून भाव</th></tr></thead><tbody>${focus}</tbody></table></div>` +
-      `<p class="note-text">गोचर भाव जन्म चंद्र (चंद्र लग्न) आणि लग्नापासून पूर्ण-राशी मोजले जातात — हीच दोन शास्त्रीय संदर्भ बिंदू आहेत (फलदीपिकेचे गोचर अध्याय चंद्राला मुख्य मानतात). स्थिती आजच्या आहेत, या पट्टीसोबतच्या तक्त्यातून.</p>`, ta: `<p>செயலில் உள்ள ஜாதகத்திற்கு (சந்திரன் <strong>${signName(natalMoon.sign)}</strong> இல், லக்னம் <strong>${signName(lastChart.lagna.sign)}</strong>): இன்றைய சந்திரன் <strong>${signName(moonT.sign)}</strong> இல் கோசாரம் செய்கிறார் — உங்கள் சந்திரனிலிருந்து <strong>${moonHouse}ஆம் பாவம்</strong>. மெதுவான கிரகங்கள் உங்கள் சந்திரன் மற்றும் லக்னத்திலிருந்து எண்ணப்படுகின்றன:</p>` +
-      `<div class="table-scroll"><table class="kv-table"><thead><tr><th>கிரகம்</th><th>கோசார ராசி</th><th>உங்கள் சந்திரனிலிருந்து பாவம்</th><th>உங்கள் லக்னத்திலிருந்து பாவம்</th></tr></thead><tbody>${focus}</tbody></table></div>` +
-      `<p class="note-text">கோசார பாவங்கள் பிறப்பு சந்திரனிலிருந்து (சந்திர லக்னம்) மற்றும் லக்னத்திலிருந்து முழு-ராசியாக எண்ணப்படுகின்றன — இவையே இரண்டு சாஸ்திர குறிப்புப் புள்ளிகள் (பலதீபிகையின் கோசார அத்தியாயங்கள் சந்திரனை முதன்மையாகக் கொள்கின்றன). நிலைகள் இன்றையவை, இந்தப் பட்டையுடன் உள்ள அட்டவணையிலிருந்து.</p>` })[lang];
+      `<p class="note-text">गोचर के भाव जन्म चंद्र (चंद्र लग्न) और लग्न से पूर्ण-राशि गिने जाते हैं — यही दो शास्त्रीय संदर्भ बिंदु हैं (फलदीपिका के गोचर अध्याय चंद्र को मुख्य मानते हैं)। स्थितियाँ आज की हैं, इस पट्टी के साथ वाली तालिका से।</p>`})[lang];
 }
 
 // ---------- daily (5c + 6.4 + 6.7) ----------
@@ -3094,36 +3068,36 @@ async function renderDaily() {
     const hiD = lang === "hi";
     $("dailyPanchangaBlock").innerHTML =
       `<table class="kv-table"><tbody>
-      <tr><td>${tx("Weekday (Vara)", "वार (दिन)", "वार (दिवस)", "வாரம் (நாள்)")}</td><td>${esc(lang === "en" ? dp.vara : varaShort(VARA_NAMES.indexOf(dp.vara)))}</td></tr>
-      <tr><td>${tx("Sunrise / Sunset", "सूर्योदय / सूर्यास्त", "सूर्योदय / सूर्यास्त", "சூரிய உதயம் / அஸ்தமனம்")}</td><td>${dp.sunrise} / ${dp.sunset}</td></tr>
-      <tr><td>${tx("Tithi (at sunrise)", "तिथि (सूर्योदय पर)", "तिथी (सूर्योदयावर)", "திதி (சூரிய உதயத்தில்)")}</td><td>${esc(tithiName(dp.tithiNo - 1))}</td></tr>
-      <tr><td>${tx("Nakshatra (Moon, at sunrise)", "नक्षत्र (चंद्र, सूर्योदय पर)", "नक्षत्र (चंद्र, सूर्योदयावर)", "நட்சத்திரம் (சந்திரன், சூரிய உதயத்தில்)")}</td><td>${nakName(dp.nakshatra.index)} · ${tx("Pada", "पाद", "पाद", "பாதம்")} ${dp.nakshatra.pada}</td></tr>
-      <tr><td>${tx("Yoga", "योग", "योग", "யோகம்")}</td><td>${esc(yogaNameAt(YOGA_NAMES.indexOf(dp.yoga)))}</td></tr>
-      <tr><td>${tx("Karana", "करण", "करण", "கரணம்")}</td><td>${esc(karanaName(dp.karana))}</td></tr>
-      <tr><td>${tx("Moon sign", "चंद्र राशि", "चंद्र राशी", "சந்திர ராசி")}</td><td>${signName(SIGNS_SAFE(dp.moonSign))}</td></tr>
-      <tr><td>${tx("Rahu Kaal", "राहु काल", "राहू काळ", "ராகு காலம்")}</td><td>${esc(dp.rahuKaal)}</td></tr>
-      <tr><td>${tx("Abhijit Muhurta", "अभिजित मुहूर्त", "अभिजित मुहूर्त", "அபிஜித் முகூர்த்தம்")}</td><td>${bundle.abhijit && !bundle.abhijit.polar ? `${fmtHours(bundle.abhijit.start)} – ${fmtHours(bundle.abhijit.end)}` : "—"}</td></tr>
+      <tr><td>${tx("Weekday (Vara)","वार (दिन)")}</td><td>${esc(lang === "en" ? dp.vara : varaShort(VARA_NAMES.indexOf(dp.vara)))}</td></tr>
+      <tr><td>${tx("Sunrise / Sunset","सूर्योदय / सूर्यास्त")}</td><td>${dp.sunrise} / ${dp.sunset}</td></tr>
+      <tr><td>${tx("Tithi (at sunrise)","तिथि (सूर्योदय पर)")}</td><td>${esc(tithiName(dp.tithiNo - 1))}</td></tr>
+      <tr><td>${tx("Nakshatra (Moon, at sunrise)","नक्षत्र (चंद्र, सूर्योदय पर)")}</td><td>${nakName(dp.nakshatra.index)} · ${tx("Pada","पाद")} ${dp.nakshatra.pada}</td></tr>
+      <tr><td>${tx("Yoga","योग")}</td><td>${esc(yogaNameAt(YOGA_NAMES.indexOf(dp.yoga)))}</td></tr>
+      <tr><td>${tx("Karana","करण")}</td><td>${esc(karanaName(dp.karana))}</td></tr>
+      <tr><td>${tx("Moon sign","चंद्र राशि")}</td><td>${signName(SIGNS_SAFE(dp.moonSign))}</td></tr>
+      <tr><td>${tx("Rahu Kaal","राहु काल")}</td><td>${esc(dp.rahuKaal)}</td></tr>
+      <tr><td>${tx("Abhijit Muhurta","अभिजित मुहूर्त")}</td><td>${bundle.abhijit && !bundle.abhijit.polar ? `${fmtHours(bundle.abhijit.start)} – ${fmtHours(bundle.abhijit.end)}` : "—"}</td></tr>
       </tbody></table>
-      <p><button type="button" class="btn-outline" id="calRahuBtn">${tx("Add Rahu Kaal to calendar", "राहु काल कैलेंडर में जोड़ें", "राहू काळ कॅलेंडरमध्ये जोडा", "ராகு காலத்தை காலண்டரில் சேர்")}</button></p>
-      <p class="note-text">${tx("Panchanga values are taken at sunrise, the classical convention. (The birth chart above shows the Panchanga at the exact birth moment.) Abhijit Muhurta is the 8th of the day's 15 muhurtas — one muhurta = day-length ÷ 15 — so it is centred exactly on local midday.", "पंचांग के मान सूर्योदय पर लिए जाते हैं — यही शास्त्रीय परिपाटी है। (ऊपर की जन्म कुंडली में पंचांग ठीक जन्म क्षण का है।) अभिजित मुहूर्त दिन के 15 मुहूर्तों में से 8वाँ है — एक मुहूर्त = दिन की लंबाई ÷ 15 — इसलिए यह ठीक स्थानीय मध्याह्न पर केंद्रित होता है।", "पंचांगाची मूल्ये सूर्योदयावर घेतली जातात, हीच शास्त्रीय परिपाटी आहे. (वरील जन्म कुंडलीत पंचांग अचूक जन्म क्षणाचे आहे.) अभिजित मुहूर्त दिवसाच्या 15 मुहूर्तांपैकी 8वा आहे — एक मुहूर्त = दिवसाची लांबी ÷ 15 — म्हणून तो अचूक स्थानिक मध्यान्हावर केंद्रित असतो.", "பஞ்சாங்க மதிப்புகள் சூரிய உதயத்தில் எடுக்கப்படுகின்றன, அதுவே சாஸ்திர மரபு. (மேலே உள்ள பிறப்பு ஜாதகத்தில் பஞ்சாங்கம் சரியான பிறந்த தருணத்தினுடையது.) அபிஜித் முகூர்த்தம் நாளின் 15 முகூர்த்தங்களில் 8வது — ஒரு முகூர்த்தம் = நாள் நீளம் ÷ 15 — எனவே அது சரியாக உள்ளூர் நண்பகலில் மையப்படுத்தப்படுகிறது.")}</p>
-      <p class="note-text">${tx("Conventions in use", "उपयोग हुई परिपाटियाँ", "वापरलेल्या परंपरा", "பயன்படுத்தப்படும் மரபுகள்")} — ${tx("sunrise", "सूर्योदय", "सूर्योदय", "சூரிய உதயம்")}: ${dailySunMode() === "limb" ? tx("printed panchanga (upper limb, with refraction)", "छपा पंचांग (ऊपरी किनारा, अपवर्तन सहित)", "छापील पंचांग (वरची किनार, अपवर्तनासह)", "அச்சிட்ட பஞ்சாங்கம் (மேல் விளிம்பு, ஒளிவிலகலுடன்)") : tx("PyJHora disc-centre (no refraction)", "PyJHora चक्र-केंद्र (बिना अपवर्तन)", "PyJHora चक्र-केंद्र (अपवर्तनाशिवाय)", "PyJHora வட்ட மையம் (ஒளிவிலகல் இல்லை)")} · ${tx("festival month naming", "त्योहार मास नामकरण", "सण महिना नामकरण", "பண்டிகை மாதப் பெயரிடல்")}: ${dailyMonthSystem() === "purnimanta" ? tx("Purnimanta", "पूर्णिमांत", "पूर्णिमांत", "பூர்ணிமாந்தம்") : tx("Amanta", "अमांत", "अमांत", "அமாந்தம்")}.</p>
-      ${explainLink("/guides/what-is-panchang", "What is Panchang? Tithi, Nakshatra, Yoga, Karana, Vara", "पंचांग क्या है? तिथि, नक्षत्र, योग, करण, वार", "पंचांग म्हणजे काय? तिथी, नक्षत्र, योग, करण, वार", "பஞ்சாங்கம் என்றால் என்ன? திதி, நட்சத்திரம், யோகம், கரணம், வாரம்")}
-      ${explainLink("/guides/what-is-rahu-kaal", "What is Rahu Kaal and how is it calculated?", "राहु काल क्या है और इसकी गणना कैसे होती है?", "राहू काळ म्हणजे काय आणि तो कसा मोजतात?", "ராகு காலம் என்றால் என்ன, அது எப்படி கணக்கிடப்படுகிறது?")}`;
-    const rkBtn=$("calRahuBtn"); if(rkBtn && dp.rahuKaalValid===false){ rkBtn.disabled=true; rkBtn.textContent=tx("Rahu Kaal undefined here — no calendar event","यहाँ राहु काल अपरिभाषित — कोई कैलेंडर घटना नहीं","इथे राहू काळ अपरिभाषित — कॅलेंडर घटना नाही","இங்கு ராகு காலம் வரையறுக்கப்படவில்லை — காலண்டர் நிகழ்வு இல்லை"); }
+      <p><button type="button" class="btn-outline" id="calRahuBtn">${tx("Add Rahu Kaal to calendar","राहु काल कैलेंडर में जोड़ें")}</button></p>
+      <p class="note-text">${tx("Panchanga values are taken at sunrise, the classical convention. (The birth chart above shows the Panchanga at the exact birth moment.) Abhijit Muhurta is the 8th of the day's 15 muhurtas — one muhurta = day-length ÷ 15 — so it is centred exactly on local midday.","पंचांग के मान सूर्योदय पर लिए जाते हैं — यही शास्त्रीय परिपाटी है। (ऊपर की जन्म कुंडली में पंचांग ठीक जन्म क्षण का है।) अभिजित मुहूर्त दिन के 15 मुहूर्तों में से 8वाँ है — एक मुहूर्त = दिन की लंबाई ÷ 15 — इसलिए यह ठीक स्थानीय मध्याह्न पर केंद्रित होता है।")}</p>
+      <p class="note-text">${tx("Conventions in use","उपयोग हुई परिपाटियाँ")} — ${tx("sunrise","सूर्योदय")}: ${dailySunMode() === "limb" ? tx("printed panchanga (upper limb, with refraction)","छपा पंचांग (ऊपरी किनारा, अपवर्तन सहित)") : tx("PyJHora disc-centre (no refraction)","PyJHora चक्र-केंद्र (बिना अपवर्तन)")} · ${tx("festival month naming","त्योहार मास नामकरण")}: ${dailyMonthSystem() === "purnimanta" ? tx("Purnimanta","पूर्णिमांत") : tx("Amanta","अमांत")}.</p>
+      ${explainLink("/guides/what-is-panchang","What is Panchang? Tithi, Nakshatra, Yoga, Karana, Vara","पंचांग क्या है? तिथि, नक्षत्र, योग, करण, वार")}
+      ${explainLink("/guides/what-is-rahu-kaal","What is Rahu Kaal and how is it calculated?","राहु काल क्या है और इसकी गणना कैसे होती है?")}`;
+    const rkBtn=$("calRahuBtn"); if(rkBtn && dp.rahuKaalValid===false){ rkBtn.disabled=true; rkBtn.textContent=tx("Rahu Kaal undefined here — no calendar event","यहाँ राहु काल अपरिभाषित — कोई कैलेंडर घटना नहीं"); }
     $("calRahuBtn")?.addEventListener("click", () => {
       if(dp.rahuKaalValid===false) return;
       const [rkS, rkE] = dp.rahuKaal.split(" – ");
       const toH = (s) => { const [h, m] = s.split(":").map(Number); return h + m / 60; };
       downloadIcs("kundlived-rahu-kaal.ics", [{
-        title: tx("Rahu Kaal", "राहु काल", "राहू काळ", "ராகு காலம்"),
+        title: tx("Rahu Kaal","राहु काल"),
         desc: `Rahu Kaal ${dp.rahuKaal} — KundliVed Daily. How it is calculated: https://kundlived.pages.dev/guides/what-is-rahu-kaal`,
         startUtc: kvLocalToUtc(y, mo, d, toH(rkS), place.tzOffsetMinutes),
         endUtc: kvLocalToUtc(y, mo, d, toH(rkE), place.tzOffsetMinutes),
       }]);
     });
     const gc = bundle.gc;
-    $("gocharTable").innerHTML = `<thead><tr><th>${tx("Graha", "ग्रह", "ग्रह", "கிரகம்")}</th><th>${tx("Sign", "राशि", "राशी", "ராசி")}</th><th>${tx("Degree", "अंश", "अंश", "பாகை")}</th><th>${tx("Nakshatra", "नक्षत्र", "नक्षत्र", "நட்சத்திரம்")}</th><th>${tx("Motion", "गति", "गती", "இயக்கம்")}</th></tr></thead><tbody>` +
-      gc.rows.map((r) => `<tr><td>${planetName(r.name)}</td><td>${signName(r.sign)}</td><td class="num">${fmtDMS(r.degree)}</td><td>${nakName(r.nakshatra.index)} ${r.nakshatra.pada}</td><td>${r.retrograde ? (tx("Retrograde", "वक्री", "वक्री", "வக்ரம்")) : (tx("Direct", "मार्गी", "मार्गी", "நேர்கதி"))}</td></tr>`).join("") + `</tbody>`;
+    $("gocharTable").innerHTML = `<thead><tr><th>${tx("Graha","ग्रह")}</th><th>${tx("Sign","राशि")}</th><th>${tx("Degree","अंश")}</th><th>${tx("Nakshatra","नक्षत्र")}</th><th>${tx("Motion","गति")}</th></tr></thead><tbody>` +
+      gc.rows.map((r) => `<tr><td>${planetName(r.name)}</td><td>${signName(r.sign)}</td><td class="num">${fmtDMS(r.degree)}</td><td>${nakName(r.nakshatra.index)} ${r.nakshatra.pada}</td><td>${r.retrograde ? (tx("Retrograde","वक्री")) : (tx("Direct","मार्गी"))}</td></tr>`).join("") + `</tbody>`;
     $("gocharTheme").textContent = (MOON_TRANSIT_THEMES_BY_LANG[lang] || MOON_TRANSIT_THEMES)[gc.moonSign];
     renderDailyPersonal(gc, dp);
     const rf = bundle.rf;
@@ -3175,7 +3149,7 @@ function paintNowCards() {
   const nowH = nowLocal.getUTCHours() + nowLocal.getUTCMinutes() / 60 + nowLocal.getUTCSeconds() / 3600;
   const segAt = (segs, h) => segs.find((s) => h >= s.start && h < s.end) || null;
   if (t.polar) {
-    const note = `<p class="note-text">${tx("No sunrise or sunset on this date at this latitude (polar day/night) — Hora, Choghadiya and Rahu Kaal are undefined for this day. Panchanga, transits and the Bala/Bhadra/Panchaka checks below still apply.", "इस तिथि को इस अक्षांश पर न सूर्योदय है न सूर्यास्त (ध्रुवीय दिन/रात) — इस दिन के लिए होरा, चौघड़िया और राहु काल अपरिभाषित हैं। नीचे के पंचांग, गोचर और बल/भद्रा/पंचक जांचें फिर भी लागू हैं।", "या तारखेला या अक्षांशावर ना सूर्योदय ना सूर्यास्त (ध्रुवीय दिवस/रात्र) — या दिवसासाठी होरा, चौघडिया आणि राहू काळ अपरिभाषित आहेत. पंचांग, गोचर आणि खालील बाला/भद्रा/पंचक तपासण्या अजूनही लागू आहेत.", "இந்த தேதியில் இந்த அட்சரேகையில் சூரிய உதயமும் இல்லை அஸ்தமனமும் இல்லை (துருவ பகல்/இரவு) — இந்த நாளுக்கு ஹோரை, சோகடியா மற்றும் ராகு காலம் வரையறுக்கப்படவில்லை. பஞ்சாங்கம், கோசாரம் மற்றும் கீழுள்ள பலம்/பத்ரா/பஞ்சக சோதனைகள் இன்னும் பொருந்தும்.")}</p>`;
+    const note = `<p class="note-text">${tx("No sunrise or sunset on this date at this latitude (polar day/night) — Hora, Choghadiya and Rahu Kaal are undefined for this day. Panchanga, transits and the Bala/Bhadra/Panchaka checks below still apply.","इस तिथि को इस अक्षांश पर न सूर्योदय है न सूर्यास्त (ध्रुवीय दिन/रात) — इस दिन के लिए होरा, चौघड़िया और राहु काल अपरिभाषित हैं। नीचे के पंचांग, गोचर और बल/भद्रा/पंचक जांचें फिर भी लागू हैं।")}</p>`;
     $("dailyHoraNow").innerHTML = note; $("dailyChogNow").innerHTML = note; $("dailyRahuCard").innerHTML = note;
     return;
   }
@@ -3187,17 +3161,17 @@ function paintNowCards() {
     const leftMin = Math.max(0, Math.round((seg.end - adjH) * 60));
     const leftTxt = leftMin >= 60 ? `${Math.floor(leftMin / 60)}h ${String(leftMin % 60).padStart(2, "0")}m` : `${leftMin} min`;
     return `<div class="nowbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${pct.toFixed(1)}%"></i></div>` +
-      `<p class="note-text">${tx(`${leftTxt} left · ends ${fmtHours(seg.end)}`, `${leftTxt} शेष · समाप्ति ${fmtHours(seg.end)}`, `${leftTxt} शिल्लक · समाप्ती ${fmtHours(seg.end)}`, `${leftTxt} மீதம் · முடிகிறது ${fmtHours(seg.end)}`)}</p>`;
+      `<p class="note-text">${tx(`${leftTxt} left · ends ${fmtHours(seg.end)}`,`${leftTxt} शेष · समाप्ति ${fmtHours(seg.end)}`)}</p>`;
   };
   $("dailyHoraNow").innerHTML = horaNow
-    ? `<p><strong>${esc(horaNow.lordName)} ${tx("Hora", "होरा", "होरा", "ஹோரை")}</strong> · ${fmtHours(horaNow.start)}–${fmtHours(horaNow.end)}${horaNow.good ? (tx(" · benefic lord", " · शुभ स्वामी", " · शुभ स्वामी", " · சுப அதிபதி")) : ""}</p>${bar(horaNow)}`
-    : `<p class="note-text">${isToday ? "—" : (tx("Pick today's date to see the current hora.", "वर्तमान होरा देखने के लिए आज की तिथि चुनें।", "सध्याची होरा पाहण्यासाठी आजची तारीख निवडा.", "தற்போதைய ஹோரையைப் பார்க்க இன்றைய தேதியைத் தேர்ந்தெடுக்கவும்."))} ${tx(`Day's first hora: ${esc(t.hora[0].lordName)} from ${fmtHours(t.sunrise)}.`, `दिन की पहली होरा: ${esc(t.hora[0].lordName)}, ${fmtHours(t.sunrise)} से।`, `दिवसाची पहिली होरा: ${esc(t.hora[0].lordName)}, ${fmtHours(t.sunrise)} पासून.`, `நாளின் முதல் ஹோரை: ${esc(t.hora[0].lordName)}, ${fmtHours(t.sunrise)} முதல்.`)}</p>`;
+    ? `<p><strong>${esc(horaNow.lordName)} ${tx("Hora","होरा")}</strong> · ${fmtHours(horaNow.start)}–${fmtHours(horaNow.end)}${horaNow.good ? (tx(" · benefic lord"," · शुभ स्वामी")) : ""}</p>${bar(horaNow)}`
+    : `<p class="note-text">${isToday ? "—" : (tx("Pick today's date to see the current hora.","वर्तमान होरा देखने के लिए आज की तिथि चुनें।"))} ${tx(`Day's first hora: ${esc(t.hora[0].lordName)} from ${fmtHours(t.sunrise)}.`,`दिन की पहली होरा: ${esc(t.hora[0].lordName)}, ${fmtHours(t.sunrise)} से।`)}</p>`;
   $("dailyChogNow").innerHTML = chogNow
-    ? `<p><strong>${esc(chogNow.name)}</strong> · ${fmtHours(chogNow.start)}–${fmtHours(chogNow.end)} · ${chogNow.good ? (tx("favourable", "शुभ", "शुभ", "சாதகம்")) : (tx("avoid for new starts", "नए आरंभ के लिए वर्जित", "नवीन सुरुवातीसाठी वर्जित", "புதிய தொடக்கங்களுக்குத் தவிர்க்கவும்"))}</p>${bar(chogNow)}`
-    : `<p class="note-text">${isToday ? "—" : (tx("Pick today's date to see the current choghadiya.", "वर्तमान चौघड़िया देखने के लिए आज की तिथि चुनें।", "सध्याचा चौघडिया पाहण्यासाठी आजची तारीख निवडा.", "தற்போதைய சோகடியாவைப் பார்க்க இன்றைய தேதியைத் தேர்ந்தெடுக்கவும்."))} ${tx(`Day starts with ${esc(t.choghadiya[0].name)} at ${fmtHours(t.sunrise)}.`, `दिन ${esc(t.choghadiya[0].name)} से ${fmtHours(t.sunrise)} पर आरंभ होता है।`, `दिवस ${esc(t.choghadiya[0].name)} ने ${fmtHours(t.sunrise)} वाजता सुरू होतो.`, `நாள் ${esc(t.choghadiya[0].name)} உடன் ${fmtHours(t.sunrise)} இல் தொடங்குகிறது.`)}</p>`;
+    ? `<p><strong>${esc(chogNow.name)}</strong> · ${fmtHours(chogNow.start)}–${fmtHours(chogNow.end)} · ${chogNow.good ? (tx("favourable","शुभ")) : (tx("avoid for new starts","नए आरंभ के लिए वर्जित"))}</p>${bar(chogNow)}`
+    : `<p class="note-text">${isToday ? "—" : (tx("Pick today's date to see the current choghadiya.","वर्तमान चौघड़िया देखने के लिए आज की तिथि चुनें।"))} ${tx(`Day starts with ${esc(t.choghadiya[0].name)} at ${fmtHours(t.sunrise)}.`,`दिन ${esc(t.choghadiya[0].name)} से ${fmtHours(t.sunrise)} पर आरंभ होता है।`)}</p>`;
   const rk = t.trikalam.rahu;
   const inRk = isToday && nowH >= rk.start && nowH < rk.end;
-  $("dailyRahuCard").innerHTML = `<p><strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong>${inRk ? ` · <strong>${tx("running now", "अभी चल रहा है", "सध्या सुरू आहे", "இப்போது நடக்கிறது")}</strong>` : ""}</p><p class="note-text">${tx(`Traditionally avoided for starting new ventures. Yamaganda ${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)} · Gulika ${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}`, `परंपरागत रूप से नए कार्यों के आरंभ के लिए वर्जित। यमगण्ड ${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)} · गुलिक ${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}`, `पारंपरिकपणे नवीन कामांच्या सुरुवातीसाठी वर्जित. यमगंड ${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)} · गुलिका ${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}`, `பாரம்பரியமாக புதிய முயற்சிகளைத் தொடங்கத் தவிர்க்கப்படுகிறது. யமகண்டம் ${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)} · குளிகை ${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}`)}</p>`;
+  $("dailyRahuCard").innerHTML = `<p><strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong>${inRk ? ` · <strong>${tx("running now","अभी चल रहा है")}</strong>` : ""}</p><p class="note-text">${tx(`Traditionally avoided for starting new ventures. Yamaganda ${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)} · Gulika ${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}`,`परंपरागत रूप से नए कार्यों के आरंभ के लिए वर्जित। यमगण्ड ${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)} · गुलिक ${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}`)}</p>`;
 }
 setInterval(() => { if (lastDailyCtx) paintNowCards(); }, 60000);
 
@@ -3220,16 +3194,8 @@ async function renderFestivals(place) {
     sel.innerHTML = MONTHS_EN.map((m, i) => `<option value="${i}">${MONTHS_L()[i]}</option>`).join("");
     if (festState.month == null) festState.month = festState.yearOffset === 0 ? new Date().getMonth() : 0;
     sel.value = String(festState.month);
-    $("festMath").innerHTML = tx(
-      `<p>Every date is computed by this site's own panchanga engine: the tithi at sunrise and, for each named festival, at its classical deciding moment (sunset, midday, midnight, afternoon). Amanta month naming: a lunar month takes the name of the solar ingress (sankranti) inside it; a month with no ingress is Adhika Maas. Ekadashi is read at arunodaya (pre-dawn) or sunrise. Where traditions differ, the difference is printed in the entry's note rather than hidden.</p>`,
-      `<p>हर तिथि इसी साइट के पंचांग इंजन से गिनी गई है: सूर्योदय की तिथि, और हर त्योहार के लिए उसका निर्णय-क्षण (संध्या, मध्याह्न, मध्यरात्रि, अपराह्ण)। अमांत मास-नामकरण: मास उस संक्रांति से नाम पाता है जो उसमें पड़ती है; बिना संक्रांति वाला मास अधिक मास होता है। एकादशी अरोणोदय या सूर्योदय पर देखी जाती है। जहाँ परम्पराएँ भिन्न हैं, अंतर नोट में लिखा है।</p>`,
-      `<p>प्रत्येक तारीख या साइटच्याच पंचांग इंजिनने गणली आहे: सूर्योदयाची तिथी, आणि प्रत्येक नामित सणासाठी त्याचा शास्त्रीय निर्णय-क्षण (संध्याकाळ, मध्यान्ह, मध्यरात्र, अपराह्ण). अमांत महिना-नामकरण: चंद्र महिना त्यात पडणाऱ्या सौर प्रवेशाचे (संक्रांतीचे) नाव घेतो; प्रवेश नसलेला महिना अधिक मास असतो. एकादशी अरोणोदय (पहाटेपूर्व) किंवा सूर्योदयावर वाचली जाते. जिथे परंपरा वेगळ्या आहेत, तिथे फरक नोंदीत छापला आहे, लपवलेला नाही.</p>`,
-      `<p>ஒவ்வொரு தேதியும் இந்த தளத்தின் சொந்த பஞ்சாங்க எஞ்சினால் கணக்கிடப்படுகிறது: சூரிய உதயத்தில் திதி மற்றும், ஒவ்வொரு பெயரிடப்பட்ட பண்டிகைக்கும், அதன் சாஸ்திர தீர்மான தருணம் (மாலை, நண்பகல், நள்ளிரவு, பிற்பகல்). அமாந்த மாதப் பெயரிடல்: ஒரு சந்திர மாதம் அதற்குள் வரும் சூரிய நுழைவின் (சங்கராந்தி) பெயரை எடுக்கிறது; நுழைவு இல்லாத மாதம் அதிக மாதம். ஏகாதசி அருணோதயத்தில் (விடியற்காலைக்கு முன்) அல்லது சூரிய உதயத்தில் படிக்கப்படுகிறது. மரபுகள் வேறுபடும் இடங்களில், வித்தியாசம் மறைக்கப்படாமல் பதிவில் அச்சிடப்படுகிறது.</p>`)
-      + (dailyMonthSystem() === "purnimanta" ? tx(
-        `<p><strong>Purnimanta naming is in use above.</strong> Rule: a purnimanta month runs from the day after one Purnima to the next Purnima, so a day in the bright half keeps its amanta month name, and a day in the dark half takes the following month's name. Festival dates do not move — the deciding rules are amanta-based and only the printed month names follow the purnimanta reckoning.</p>`,
-        `<p><strong>ऊपर पूर्णिमांत नामकरण उपयोग हुआ है।</strong> नियम: पूर्णिमांत मास एक पूर्णिमा के अगले दिन से अगली पूर्णिमा तक चलता है, इसलिए शुक्ल पक्ष के दिन का नाम अमांत जैसा ही रहता है, और कृष्ण पक्ष के दिन को अगले मास का नाम मिलता है। त्योहारों की तिथियाँ नहीं बदलतीं — निर्णय-नियम अमांत आधारित हैं, केवल छपे मास-नाम पूर्णिमांत पद्धति से हैं।</p>`,
-        `<p><strong>वर पूर्णिमांत नामकरण वापरले आहे.</strong> नियम: पूर्णिमांत महिना एका पौर्णिमेच्या दुसऱ्या दिवसापासून पुढच्या पौर्णिमेपर्यंत चालतो, म्हणून शुक्ल पक्षातील दिवसाचे नाव अमांतप्रमाणेच राहते, आणि कृष्ण पक्षातील दिवसाला पुढच्या महिन्याचे नाव मिळते. सणांच्या तारखा बदलत नाहीत — निर्णय-नियम अमांत-आधारित आहेत, फक्त छापलेली महिना-नावे पूर्णिमांत पद्धतीची आहेत.</p>`,
-        `<p><strong>மேலே பூர்ணிமாந்தப் பெயரிடல் பயன்படுத்தப்படுகிறது.</strong> விதி: ஒரு பூர்ணிமாந்த மாதம் ஒரு பௌர்ணமியின் மறுநாளிலிருந்து அடுத்த பௌர்ணமி வரை நீடிக்கிறது, எனவே வளர்பிறை நாள் அதன் அமாந்த மாதப் பெயரையே வைத்திருக்கிறது, தேய்பிறை நாள் அடுத்த மாதத்தின் பெயரை எடுக்கிறது. பண்டிகைத் தேதிகள் நகராது — தீர்மான விதிகள் அமாந்த அடிப்படையிலானவை, அச்சிடப்பட்ட மாதப் பெயர்கள் மட்டுமே பூர்ணிமாந்த முறையைப் பின்பற்றுகின்றன.</p>`) : "");
+    $("festMath").innerHTML = tx(`<p>Every date is computed by this site's own panchanga engine: the tithi at sunrise and, for each named festival, at its classical deciding moment (sunset, midday, midnight, afternoon). Amanta month naming: a lunar month takes the name of the solar ingress (sankranti) inside it; a month with no ingress is Adhika Maas. Ekadashi is read at arunodaya (pre-dawn) or sunrise. Where traditions differ, the difference is printed in the entry's note rather than hidden.</p>`,`<p>हर तिथि इसी साइट के पंचांग इंजन से गिनी गई है: सूर्योदय की तिथि, और हर त्योहार के लिए उसका निर्णय-क्षण (संध्या, मध्याह्न, मध्यरात्रि, अपराह्ण)। अमांत मास-नामकरण: मास उस संक्रांति से नाम पाता है जो उसमें पड़ती है; बिना संक्रांति वाला मास अधिक मास होता है। एकादशी अरोणोदय या सूर्योदय पर देखी जाती है। जहाँ परम्पराएँ भिन्न हैं, अंतर नोट में लिखा है।</p>`)
+      + (dailyMonthSystem() === "purnimanta" ? tx(`<p><strong>Purnimanta naming is in use above.</strong> Rule: a purnimanta month runs from the day after one Purnima to the next Purnima, so a day in the bright half keeps its amanta month name, and a day in the dark half takes the following month's name. Festival dates do not move — the deciding rules are amanta-based and only the printed month names follow the purnimanta reckoning.</p>`,`<p><strong>ऊपर पूर्णिमांत नामकरण उपयोग हुआ है।</strong> नियम: पूर्णिमांत मास एक पूर्णिमा के अगले दिन से अगली पूर्णिमा तक चलता है, इसलिए शुक्ल पक्ष के दिन का नाम अमांत जैसा ही रहता है, और कृष्ण पक्ष के दिन को अगले मास का नाम मिलता है। त्योहारों की तिथियाँ नहीं बदलतीं — निर्णय-नियम अमांत आधारित हैं, केवल छपे मास-नाम पूर्णिमांत पद्धति से हैं।</p>`) : "");
   }
   paintFestivals();
 }
@@ -3261,10 +3227,10 @@ function paintFestivals() {
   $("festList").innerHTML = list.length ? list.map(([d, es]) => es.map((e) => `
     <div class="fest-entry">
       <p><strong>${d} ${MONTHS_L()[month]} ${data.year}</strong> — <strong>${esc((FESTIVAL_BY_LANG[lang] || {})[e.id] || e.name)}</strong>${e.tithiLabel ? ` · ${esc(e.tithiLabel)}` : ""}</p>
-      <p class="note-text">${tx("Rule", "नियम", "नियम", "விதி")}: ${esc(e.rule)}</p>
+      <p class="note-text">${tx("Rule","नियम")}: ${esc(e.rule)}</p>
       ${e.note ? `<p class="note-text">${esc(e.note)}</p>` : ""}
       ${e.katha ? `<p class="note-text">${esc(e.katha)}</p>` : ""}
-    </div>`).join("")).join("") : `<p class="note-text">${tx("No entries this month.", "इस महीने कोई प्रविष्टि नहीं।", "या महिन्यात कोणतीही नोंद नाही.", "இந்த மாதத்தில் பதிவுகள் இல்லை.")}</p>`;
+    </div>`).join("")).join("") : `<p class="note-text">${tx("No entries this month.","इस महीने कोई प्रविष्टि नहीं।")}</p>`;
 }
 
 let rfKind = "daily";
@@ -3273,18 +3239,18 @@ async function renderPeriodRashifal(place) {
   if (!box || rfKind === "daily") return;
   const { y, mo, d } = lastDailyCtx || (() => { const n = new Date(); return { y: n.getFullYear(), mo: n.getMonth() + 1, d: n.getDate() }; })();
   const hi = lang === "hi";
-  box.innerHTML = `<p class="note-text">${tx("Computing transits…", "गोचर गणना हो रही है…", "गोचर गणना होत आहे…", "கோசாரம் கணக்கிடப்படுகிறது…")}</p>`;
+  box.innerHTML = `<p class="note-text">${tx("Computing transits…","गोचर गणना हो रही है…")}</p>`;
   const data = await ephem.call("COMPUTE_RASHIFAL", { kind: rfKind, anchor: { y, m: mo, d }, tzOffsetMinutes: place.tzOffsetMinutes });
-  const ord = (h) => (tx(`${ordinal(h)} house`, `${h}वाँ भाव`, `${h}वा भाव`, `${ordinal(h)} house`));
-  box.innerHTML = `<p class="note-text"><strong>${esc(data.label)}</strong> · ${data.startISO} – ${data.endISO} · ${tx("ingresses in period", "इस अवधि में प्रवेश", "या कालावधीतील प्रवेश", "காலத்தில் நுழைவுகள்")}: ${data.ingressCount}</p><div class="rashifal-grid">` +
+  const ord = (h) => (tx(`${ordinal(h)} house`,`${h}वाँ भाव`));
+  box.innerHTML = `<p class="note-text"><strong>${esc(data.label)}</strong> · ${data.startISO} – ${data.endISO} · ${tx("ingresses in period","इस अवधि में प्रवेश")}: ${data.ingressCount}</p><div class="rashifal-grid">` +
     data.rows.map((r) => {
       const f = r.facts;
       const lines = [
         ...f.slow.map((g) => `${(PLANETS_BY_LANG[lang] || PLANET_NAMES)[g.planet] || g.planet}: ${signName(SIGNS.indexOf(g.signName))} — ${ord(g.house)}`),
-        `${tx("Sun", "सूर्य", "सूर्य", "சூரியன்")}: ${ord(f.sunHouse)}`,
+        `${tx("Sun","सूर्य")}: ${ord(f.sunHouse)}`,
         ...f.ingresses.map((g) => `${(PLANETS_BY_LANG[lang] || PLANET_NAMES)[g.planet] || g.planet} → ${signName(g.toSign)} (${ord(g.house)}) · ${g.dateISO}`),
-        ...(f.moonHouses && f.moonHouses.length ? [`${tx("Moon houses", "चंद्र भाव", "चंद्र भाव", "சந்திர பாவங்கள்")}: ${f.moonHouses.join(", ")}`] : []),
-        ...(f.moonIngressCount ? [`${tx("Moon sign changes this month", "महीने में चंद्र प्रवेश", "या महिन्यातील चंद्र प्रवेश", "இந்த மாதத்தில் சந்திர ராசி மாற்றங்கள்")}: ${f.moonIngressCount}`] : []),
+        ...(f.moonHouses && f.moonHouses.length ? [`${tx("Moon houses","चंद्र भाव")}: ${f.moonHouses.join(", ")}`] : []),
+        ...(f.moonIngressCount ? [`${tx("Moon sign changes this month","महीने में चंद्र प्रवेश")}: ${f.moonIngressCount}`] : []),
       ];
       return `<div class="card rashifal-card"><h4>${signName(SIGNS.indexOf(r.sign))}</h4><p class="note-text">${lines.map(esc).join("<br>")}</p><p>${esc(r.text)}</p></div>`;
     }).join("") + `</div>`;
@@ -3308,14 +3274,14 @@ function paintNamesControls() {
   const hi = lang === "hi";
   const sylSel = $("nameSylSel");
   const keepSyl = sylSel.value;
-  sylSel.innerHTML = `<option value="">${tx("All syllables", "सभी अक्षर", "सर्व अक्षरे", "அனைத்து எழுத்துகள்")}</option>` + NAKSHATRAS.map((nk, i) =>
-    `<optgroup label="${esc(nakName(i))}">${PADA_SYLLABLES[i].map((s, p) => `<option value="${esc(s)}">${esc(s)} — ${esc(nakName(i))} ${tx("pada", "पाद", "पाद", "பாதம்")} ${p + 1}</option>`).join("")}</optgroup>`).join("");
+  sylSel.innerHTML = `<option value="">${tx("All syllables","सभी अक्षर")}</option>` + NAKSHATRAS.map((nk, i) =>
+    `<optgroup label="${esc(nakName(i))}">${PADA_SYLLABLES[i].map((s, p) => `<option value="${esc(s)}">${esc(s)} — ${esc(nakName(i))} ${tx("pada","पाद")} ${p + 1}</option>`).join("")}</optgroup>`).join("");
   sylSel.value = keepSyl;
   const gSel = $("nameGenderSel");
   const keepG = gSel.value;
-  gSel.innerHTML = `<option value="">${tx("All", "सभी", "सर्व", "அனைத்தும்")}</option><option value="m">${tx("Boy", "लड़का", "मुलगा", "ஆண் குழந்தை")}</option><option value="f">${tx("Girl", "लड़की", "मुलगी", "பெண் குழந்தை")}</option><option value="u">${tx("Either", "कोई भी", "कोणतेही", "எதுவும்")}</option>`;
+  gSel.innerHTML = `<option value="">${tx("All","सभी")}</option><option value="m">${tx("Boy","लड़का")}</option><option value="f">${tx("Girl","लड़की")}</option><option value="u">${tx("Either","कोई भी")}</option>`;
   gSel.value = keepG;
-  $("nameSearch").placeholder = tx("Search a name…", "नाम खोजें…", "नाव शोधा…", "பெயரைத் தேடவும்…");
+  $("nameSearch").placeholder = tx("Search a name…","नाम खोजें…");
   $("namesSource").textContent = NAMES_SOURCE_NOTE;
 }
 function paintNames() {
@@ -3325,10 +3291,10 @@ function paintNames() {
   const g = $("nameGenderSel").value;
   const rows = BABY_NAMES.filter((e) => (!q || e.n.toLowerCase().includes(q)) && (!syl || e.syl === syl) && (!g || e.g === g));
   $("namesResults").innerHTML = rows.length
-    ? `<p class="note-text">${rows.length} ${tx("names", "नाम", "नावे", "பெயர்கள்")}</p><div class="table-scroll"><table class="kv-table"><thead><tr><th>${tx("Name", "नाम", "नाव", "பெயர்")}</th><th>${tx("Meaning", "अर्थ", "अर्थ", "பொருள்")}</th><th>${tx("Origin", "मूल", "मूळ", "தோற்றம்")}</th><th>${tx("Syllable", "अक्षर", "अक्षर", "எழுத்து")}</th><th></th></tr></thead><tbody>` +
-      rows.map((e) => `<tr><td><strong>${esc(e.n)}</strong></td><td>${esc(e.meaning)}</td><td>${esc(e.lang)}</td><td>${esc(e.syl)}</td><td>${e.g === "m" ? (tx("Boy", "लड़का", "मुलगा", "ஆண் குழந்தை")) : e.g === "f" ? (tx("Girl", "लड़की", "मुलगी", "பெண் குழந்தை")) : (tx("Either", "कोई भी", "कोणतेही", "எதுவும்"))}</td></tr>`).join("") +
+    ? `<p class="note-text">${rows.length} ${tx("names","नाम")}</p><div class="table-scroll"><table class="kv-table"><thead><tr><th>${tx("Name","नाम")}</th><th>${tx("Meaning","अर्थ")}</th><th>${tx("Origin","मूल")}</th><th>${tx("Syllable","अक्षर")}</th><th></th></tr></thead><tbody>` +
+      rows.map((e) => `<tr><td><strong>${esc(e.n)}</strong></td><td>${esc(e.meaning)}</td><td>${esc(e.lang)}</td><td>${esc(e.syl)}</td><td>${e.g === "m" ? (tx("Boy","लड़का")) : e.g === "f" ? (tx("Girl","लड़की")) : (tx("Either","कोई भी"))}</td></tr>`).join("") +
       `</tbody></table></div>`
-    : `<p class="note-text">${tx("No name in the starter collection for this selection yet — the collection grows by verified additions only.", "इस अक्षर के लिए अभी संग्रह में कोई नाम नहीं है — संग्रह सत्यापित नामों से ही बढ़ता है।", "या निवडीसाठी प्रारंभिक संग्रहात अद्याप कोणतेही नाव नाही — संग्रह फक्त पडताळलेल्या भरांनीच वाढतो.", "இந்தத் தேர்வுக்கு தொடக்கத் தொகுப்பில் இன்னும் பெயர் இல்லை — தொகுப்பு சரிபார்க்கப்பட்ட சேர்க்கைகளால் மட்டுமே வளர்கிறது.")}</p>`;
+    : `<p class="note-text">${tx("No name in the starter collection for this selection yet — the collection grows by verified additions only.","इस अक्षर के लिए अभी संग्रह में कोई नाम नहीं है — संग्रह सत्यापित नामों से ही बढ़ता है।")}</p>`;
 }
 paintNamesControls();
 paintNames();
@@ -3354,20 +3320,20 @@ function renderDailyPlus(bundle, place, y, mo, d, dp) {
 
   if (t.polar) {
     $("horaTable").innerHTML = ""; $("choghadiyaTable").innerHTML = ""; $("trikalamBlock").innerHTML = "";
-    $("shuddhiBlock").innerHTML = `<p class="note-text">${tx("Muhurta Shuddhi needs sunrise-based segments, which do not exist on a polar day/night date.", "मुहूर्त शुद्धि के लिए सूर्योदय-आधारित खंड चाहिए, जो ध्रुवीय दिन/रात वाली तिथि पर नहीं होते।", "मुहूर्त शुद्धीसाठी सूर्योदय-आधारित खंड लागतात, जे ध्रुवीय दिवस/रात्र तारखेला नसतात.", "முகூர்த்த சுத்திக்கு சூரிய உதயம் அடிப்படையிலான பகுதிகள் தேவை, அவை துருவ பகல்/இரவு தேதியில் இருக்காது.")}</p>`;
+    $("shuddhiBlock").innerHTML = `<p class="note-text">${tx("Muhurta Shuddhi needs sunrise-based segments, which do not exist on a polar day/night date.","मुहूर्त शुद्धि के लिए सूर्योदय-आधारित खंड चाहिए, जो ध्रुवीय दिन/रात वाली तिथि पर नहीं होते।")}</p>`;
   } else {
     const horaNow = isToday ? segAt(t.hora, nowH < t.sunrise ? nowH + 24 : nowH) : null;
     const chogNow = isToday ? segAt(t.choghadiya, nowH < t.sunrise ? nowH + 24 : nowH) : null;
     const rk = t.trikalam.rahu;
 
-    let hh = `<thead><tr><th>${tx("Hora", "होरा", "होरा", "ஹோரை")}</th><th>${tx("Lord", "स्वामी", "स्वामी", "அதிபதி")}</th><th>${tx("Start", "आरंभ", "सुरुवात", "தொடக்கம்")}</th><th>${tx("End", "समाप्ति", "समाप्ती", "முடிவு")}</th><th></th></tr></thead><tbody>`;
-    t.hora.forEach((s, i) => { hh += `<tr${horaNow === s ? ' class="row-now"' : ""}><td>${i + 1}${s.night ? (tx(" (night)", " (रात्रि)", " (रात्र)", " (இரவு)")) : ""}</td><td>${esc(s.lordName)}</td><td class="num">${fmtHours(s.start)}</td><td class="num">${fmtHours(s.end)}</td><td>${s.good ? (tx("benefic", "शुभ", "शुभ", "சுபம்")) : ""}</td></tr>`; });
+    let hh = `<thead><tr><th>${tx("Hora","होरा")}</th><th>${tx("Lord","स्वामी")}</th><th>${tx("Start","आरंभ")}</th><th>${tx("End","समाप्ति")}</th><th></th></tr></thead><tbody>`;
+    t.hora.forEach((s, i) => { hh += `<tr${horaNow === s ? ' class="row-now"' : ""}><td>${i + 1}${s.night ? (tx(" (night)"," (रात्रि)")) : ""}</td><td>${esc(s.lordName)}</td><td class="num">${fmtHours(s.start)}</td><td class="num">${fmtHours(s.end)}</td><td>${s.good ? (tx("benefic","शुभ")) : ""}</td></tr>`; });
     $("horaTable").innerHTML = hh + "</tbody>";
-    let ch = `<thead><tr><th>${tx("Choghadiya", "चौघड़िया", "चौघडिया", "சோகடியா")}</th><th>${tx("Type", "प्रकार", "प्रकार", "வகை")}</th><th>${tx("Start", "आरंभ", "सुरुवात", "தொடக்கம்")}</th><th>${tx("End", "समाप्ति", "समाप्ती", "முடிவு")}</th><th></th></tr></thead><tbody>`;
-    t.choghadiya.forEach((s, i) => { ch += `<tr${chogNow === s ? ' class="row-now"' : ""}><td>${i + 1}${s.night ? (tx(" (night)", " (रात्रि)", " (रात्र)", " (இரவு)")) : ""}</td><td>${esc(s.name)}</td><td class="num">${fmtHours(s.start)}</td><td class="num">${fmtHours(s.end)}</td><td>${s.good ? (tx("favourable", "शुभ", "शुभ", "சாதகம்")) : (tx("avoid", "वर्जित", "वर्जित", "தவிர்க்கவும்"))}</td></tr>`; });
+    let ch = `<thead><tr><th>${tx("Choghadiya","चौघड़िया")}</th><th>${tx("Type","प्रकार")}</th><th>${tx("Start","आरंभ")}</th><th>${tx("End","समाप्ति")}</th><th></th></tr></thead><tbody>`;
+    t.choghadiya.forEach((s, i) => { ch += `<tr${chogNow === s ? ' class="row-now"' : ""}><td>${i + 1}${s.night ? (tx(" (night)"," (रात्रि)")) : ""}</td><td>${esc(s.name)}</td><td class="num">${fmtHours(s.start)}</td><td class="num">${fmtHours(s.end)}</td><td>${s.good ? (tx("favourable","शुभ")) : (tx("avoid","वर्जित"))}</td></tr>`; });
     $("choghadiyaTable").innerHTML = ch + "</tbody>";
     document.getElementById("calChogBtn")?.closest("p")?.remove();
-    $("choghadiyaTable").insertAdjacentHTML("afterend", `<p><button type="button" class="btn-outline" id="calChogBtn">${tx("Add today's Choghadiya to calendar", "आज की चौघड़िया कैलेंडर में जोड़ें", "आजची चौघडिया कॅलेंडरमध्ये जोडा", "இன்றைய சோகடியாவை காலண்டரில் சேர்")}</button></p>`);
+    $("choghadiyaTable").insertAdjacentHTML("afterend", `<p><button type="button" class="btn-outline" id="calChogBtn">${tx("Add today's Choghadiya to calendar","आज की चौघड़िया कैलेंडर में जोड़ें")}</button></p>`);
     $("calChogBtn").addEventListener("click", () => {
       downloadIcs("kundlived-choghadiya.ics", t.choghadiya.map((s) => ({
         title: `Choghadiya — ${s.name}`,
@@ -3376,42 +3342,42 @@ function renderDailyPlus(bundle, place, y, mo, d, dp) {
         endUtc: kvLocalToUtc(y, mo, d, s.end, place.tzOffsetMinutes),
       })));
     });
-    $("trikalamBlock").innerHTML = `<p class="note-text">${tx(`Trikalam today — Rahu Kaal <strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong> · Yamaganda <strong>${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)}</strong> · Gulika Kaal <strong>${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</strong>. Each lasts 1/8 of the day length.`, `आज के त्रिकाल — राहु काल <strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong> · यमगण्ड <strong>${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)}</strong> · गुलिक काल <strong>${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</strong>। प्रत्येक दिन की लंबाई का 1/8 होता है।`, `आजचे त्रिकाल — राहू काळ <strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong> · यमगंड <strong>${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)}</strong> · गुलिका काळ <strong>${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</strong>. प्रत्येक दिवसाच्या लांबीच्या 1/8 काळ टिकतो.`, `இன்றைய திரிகாலம் — ராகு காலம் <strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong> · யமகண்டம் <strong>${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)}</strong> · குளிகை காலம் <strong>${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</strong>. ஒவ்வொன்றும் நாள் நீளத்தின் 1/8 காலம் நீடிக்கும்.`)}</p>`;
-    $("trikalamBlock").innerHTML += explainLink("/guides/what-is-choghadiya", "What is Choghadiya? Gauri vs Shubha Hora explained", "चौघड़िया क्या है? गौरी और शुभ होरा का अंतर", "चौघडिया म्हणजे काय? गौरी आणि शुभ होरा यांतील फरक", "சோகடியா என்றால் என்ன? கௌரி மற்றும் சுப ஹோரை வேறுபாடு");
+    $("trikalamBlock").innerHTML = `<p class="note-text">${tx(`Trikalam today — Rahu Kaal <strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong> · Yamaganda <strong>${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)}</strong> · Gulika Kaal <strong>${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</strong>. Each lasts 1/8 of the day length.`,`आज के त्रिकाल — राहु काल <strong>${fmtHours(rk.start)}–${fmtHours(rk.end)}</strong> · यमगण्ड <strong>${fmtHours(t.trikalam.yamaganda.start)}–${fmtHours(t.trikalam.yamaganda.end)}</strong> · गुलिक काल <strong>${fmtHours(t.trikalam.gulika.start)}–${fmtHours(t.trikalam.gulika.end)}</strong>। प्रत्येक दिन की लंबाई का 1/8 होता है।`)}</p>`;
+    $("trikalamBlock").innerHTML += explainLink("/guides/what-is-choghadiya","What is Choghadiya? Gauri vs Shubha Hora explained","चौघड़िया क्या है? गौरी और शुभ होरा का अंतर");
   }
 
   // Tara / Chandra Bala from the profile (or manual) birth star + sign.
   const birthNak = parseInt($("tbBirthNak").value || "0", 10);
   const birthSign = parseInt($("tbBirthSign").value || "0", 10);
   const tb = taraBala(birthNak, dp.nakshatra.index);
-  $("taraBlock").innerHTML = `<div class="panel-head"><h3>${tx("Tara Bala", "तारा बल", "तारा बल", "தாரா பலம்")}</h3></div>
-    <p>${tx(`From your birth star <strong>${nakName(birthNak)}</strong> to today's <strong>${nakName(dp.nakshatra.index)}</strong>: count ${tb.count} → <strong>${esc(tb.name)}</strong> (${esc(tb.quality)}) — ${tb.good ? "favourable" : "not favourable"} today.`, `आपके जन्म नक्षत्र <strong>${nakName(birthNak)}</strong> से आज के <strong>${nakName(dp.nakshatra.index)}</strong> तक: गिनती ${tb.count} → <strong>${esc(tb.name)}</strong> (${esc(tb.quality)}) — आज ${tb.good ? "शुभ" : "शुभ नहीं"}।`, `तुमच्या जन्म नक्षत्र <strong>${nakName(birthNak)}</strong> पासून आजच्या <strong>${nakName(dp.nakshatra.index)}</strong> पर्यंत: मोजणी ${tb.count} → <strong>${esc(tb.name)}</strong> (${esc(tb.quality)}) — आज ${tb.good ? "शुभ" : "शुभ नाही"}.`, `உங்கள் பிறப்பு நட்சத்திரம் <strong>${nakName(birthNak)}</strong> இலிருந்து இன்றைய <strong>${nakName(dp.nakshatra.index)}</strong> வரை: எண்ணிக்கை ${tb.count} → <strong>${esc(tb.name)}</strong> (${esc(tb.quality)}) — இன்று ${tb.good ? "சாதகம்" : "சாதகமல்ல"}.`)}</p>`;
-  $("taraBlock").innerHTML += explainLink("/guides/tara-bala-chandra-bala", "Tara Bala and Chandra Bala explained simply", "तारा बल और चंद्र बल सरल भाषा में", "तारा बल आणि चंद्र बल सोप्या भाषेत", "தாரா பலம் மற்றும் சந்திர பலம் எளிய விளக்கம்");
+  $("taraBlock").innerHTML = `<div class="panel-head"><h3>${tx("Tara Bala","तारा बल")}</h3></div>
+    <p>${tx(`From your birth star <strong>${nakName(birthNak)}</strong> to today's <strong>${nakName(dp.nakshatra.index)}</strong>: count ${tb.count} → <strong>${esc(tb.name)}</strong> (${esc(tb.quality)}) — ${tb.good ? "favourable" : "not favourable"} today.`,`आपके जन्म नक्षत्र <strong>${nakName(birthNak)}</strong> से आज के <strong>${nakName(dp.nakshatra.index)}</strong> तक: गिनती ${tb.count} → <strong>${esc(tb.name)}</strong> (${esc(tb.quality)}) — आज ${tb.good ? "शुभ" : "शुभ नहीं"}।`)}</p>`;
+  $("taraBlock").innerHTML += explainLink("/guides/tara-bala-chandra-bala","Tara Bala and Chandra Bala explained simply","तारा बल और चंद्र बल सरल भाषा में");
   const cb = chandraBala(birthSign, SIGNS_SAFE(dp.moonSign)); // dp.moonSign is a sign NAME (daily.js); chandraBala expects an index
-  $("chandraBlock").innerHTML = `<div class="panel-head"><h3>${tx("Chandra Bala", "चंद्र बल", "चंद्र बल", "சந்திர பலம்")}</h3></div>
-    <p>${tx(`Transit Moon is in the <strong>${cb.house}${["st", "nd", "rd"][cb.house - 1] || "th"}</strong> house from your birth Moon sign (${signName(birthSign)}) — ${cb.favourable ? "favourable (houses 1, 3, 6, 7, 10, 11)" : "not in the favourable set (1, 3, 6, 7, 10, 11)"} today.`, `गोचर चंद्र आपकी जन्म चंद्र राशि (${signName(birthSign)}) से <strong>${cb.house}वें</strong> भाव में है — आज ${cb.favourable ? "शुभ (भाव 1, 3, 6, 7, 10, 11)" : "शुभ समूह (1, 3, 6, 7, 10, 11) में नहीं"}।`, `गोचर चंद्र तुमच्या जन्म चंद्र राशी (${signName(birthSign)}) पासून <strong>${cb.house}व्या</strong> भावात आहे — आज ${cb.favourable ? "शुभ (भाव 1, 3, 6, 7, 10, 11)" : "शुभ संचात नाही (1, 3, 6, 7, 10, 11)"}.`, `கோசார சந்திரன் உங்கள் பிறப்பு சந்திர ராசியிலிருந்து (${signName(birthSign)}) <strong>${cb.house}</strong> ஆம் பாவத்தில் உள்ளார் — இன்று ${cb.favourable ? "சாதகம் (பாவங்கள் 1, 3, 6, 7, 10, 11)" : "சாதக தொகுப்பில் இல்லை (1, 3, 6, 7, 10, 11)"}.`)}</p>`;
+  $("chandraBlock").innerHTML = `<div class="panel-head"><h3>${tx("Chandra Bala","चंद्र बल")}</h3></div>
+    <p>${tx(`Transit Moon is in the <strong>${cb.house}${["st", "nd", "rd"][cb.house - 1] || "th"}</strong> house from your birth Moon sign (${signName(birthSign)}) — ${cb.favourable ? "favourable (houses 1, 3, 6, 7, 10, 11)" : "not in the favourable set (1, 3, 6, 7, 10, 11)"} today.`,`गोचर चंद्र आपकी जन्म चंद्र राशि (${signName(birthSign)}) से <strong>${cb.house}वें</strong> भाव में है — आज ${cb.favourable ? "शुभ (भाव 1, 3, 6, 7, 10, 11)" : "शुभ समूह (1, 3, 6, 7, 10, 11) में नहीं"}।`)}</p>`;
 
   // Bhadra
-  $("bhadraBlock").innerHTML = `<div class="panel-head"><h3>${tx("Bhadra (Vishti Karana)", "भद्रा (विष्टि करण)", "भद्रा (विष्टी करण)", "பத்ரா (விஷ்டி கரணம்)")}</h3></div>` +
+  $("bhadraBlock").innerHTML = `<div class="panel-head"><h3>${tx("Bhadra (Vishti Karana)","भद्रा (विष्टि करण)")}</h3></div>` +
     (bwHours.length
-      ? bwHours.map((w) => `<p><strong>${fmtHours(w.start)}</strong> (${esc(w.startDate)}) → <strong>${fmtHours(w.end)}</strong> (${esc(w.endDate)}) — ${tx("traditionally avoided for auspicious starts.", "परंपरागत रूप से शुभ आरंभों के लिए वर्जित।", "पारंपरिकपणे शुभ सुरुवातींसाठी वर्जित.", "பாரம்பரியமாக சுப தொடக்கங்களுக்குத் தவிர்க்கப்படுகிறது.")}</p>`).join("")
-      : `<p>${tx("No Bhadra (Vishti) period on this date.", "इस तिथि को कोई भद्रा (विष्टि) अवधि नहीं है।", "या तारखेला कोणताही भद्रा (विष्टी) कालावधी नाही.", "இந்த தேதியில் பத்ரா (விஷ்டி) காலம் இல்லை.")}</p>`);
+      ? bwHours.map((w) => `<p><strong>${fmtHours(w.start)}</strong> (${esc(w.startDate)}) → <strong>${fmtHours(w.end)}</strong> (${esc(w.endDate)}) — ${tx("traditionally avoided for auspicious starts.","परंपरागत रूप से शुभ आरंभों के लिए वर्जित।")}</p>`).join("")
+      : `<p>${tx("No Bhadra (Vishti) period on this date.","इस तिथि को कोई भद्रा (विष्टि) अवधि नहीं है।")}</p>`);
 
   // Panchaka period
   const pk = bundle.panchaka;
-  $("panchakaBlock").innerHTML = `<div class="panel-head"><h3>${tx("Panchaka", "पंचक", "पंचक", "பஞ்சகம்")}</h3></div>` +
+  $("panchakaBlock").innerHTML = `<div class="panel-head"><h3>${tx("Panchaka","पंचक")}</h3></div>` +
     (pk.active
-      ? `<p>${tx(`<strong>Panchaka is running</strong> (Moon in Aquarius–Pisces). Started ${esc(pk.start.dateISO)} ${fmtHours(pk.start.hours)} · ends ${esc(pk.end.dateISO)} ${fmtHours(pk.end.hours)}.`, `<strong>पंचक चल रहा है</strong> (चंद्र कुम्भ–मीन में)। आरंभ ${esc(pk.start.dateISO)} ${fmtHours(pk.start.hours)} · समाप्ति ${esc(pk.end.dateISO)} ${fmtHours(pk.end.hours)}।`, `<strong>पंचक सुरू आहे</strong> (चंद्र कुंभ–मीन मध्ये). सुरुवात ${esc(pk.start.dateISO)} ${fmtHours(pk.start.hours)} · समाप्ती ${esc(pk.end.dateISO)} ${fmtHours(pk.end.hours)}.`, `<strong>பஞ்சகம் நடக்கிறது</strong> (சந்திரன் கும்பம்–மீனத்தில்). தொடங்கியது ${esc(pk.start.dateISO)} ${fmtHours(pk.start.hours)} · முடிகிறது ${esc(pk.end.dateISO)} ${fmtHours(pk.end.hours)}.`)}</p>`
-      : `<p>${tx(`Not in Panchaka. Next period: ${esc(pk.start.dateISO)} ${fmtHours(pk.start.hours)} → ${esc(pk.end.dateISO)} ${fmtHours(pk.end.hours)}.`, `पंचक नहीं चल रहा। अगली अवधि: ${esc(pk.start.dateISO)} ${fmtHours(pk.start.hours)} → ${esc(pk.end.dateISO)} ${fmtHours(pk.end.hours)}।`, `पंचक सुरू नाही. पुढील कालावधी: ${esc(pk.start.dateISO)} ${fmtHours(pk.start.hours)} → ${esc(pk.end.dateISO)} ${fmtHours(pk.end.hours)}.`, `பஞ்சகத்தில் இல்லை. அடுத்த காலம்: ${esc(pk.start.dateISO)} ${fmtHours(pk.start.hours)} → ${esc(pk.end.dateISO)} ${fmtHours(pk.end.hours)}.`)}</p>`);
+      ? `<p>${tx(`<strong>Panchaka is running</strong> (Moon in Aquarius–Pisces). Started ${esc(pk.start.dateISO)} ${fmtHours(pk.start.hours)} · ends ${esc(pk.end.dateISO)} ${fmtHours(pk.end.hours)}.`,`<strong>पंचक चल रहा है</strong> (चंद्र कुम्भ–मीन में)। आरंभ ${esc(pk.start.dateISO)} ${fmtHours(pk.start.hours)} · समाप्ति ${esc(pk.end.dateISO)} ${fmtHours(pk.end.hours)}।`)}</p>`
+      : `<p>${tx(`Not in Panchaka. Next period: ${esc(pk.start.dateISO)} ${fmtHours(pk.start.hours)} → ${esc(pk.end.dateISO)} ${fmtHours(pk.end.hours)}.`,`पंचक नहीं चल रहा। अगली अवधि: ${esc(pk.start.dateISO)} ${fmtHours(pk.start.hours)} → ${esc(pk.end.dateISO)} ${fmtHours(pk.end.hours)}।`)}</p>`);
 
   // Panchaka Rahitha windows
   const pr = bundle.rahitha;
   if (pr.polar) {
-    $("rahithaBlock").innerHTML = `<div class="panel-head"><h3>${tx("Panchaka Rahitha (rising-sign windows)", "पंचक रहित (उदय-राशि अवधियाँ)", "पंचक रहित (उदय-राशी खिडक्या)", "பஞ்சக ரஹிதம் (உதய-ராசி சாளரங்கள்)")}</h3></div><p class="note-text">${tx("Needs a sunrise — undefined on this polar date.", "सूर्योदय चाहिए — इस ध्रुवीय तिथि पर अपरिभाषित।", "सूर्योदय लागतो — या ध्रुवीय तारखेला अपरिभाषित.", "சூரிய உதயம் தேவை — இந்த துருவ தேதியில் வரையறுக்கப்படவில்லை.")}</p>`;
+    $("rahithaBlock").innerHTML = `<div class="panel-head"><h3>${tx("Panchaka Rahitha (rising-sign windows)","पंचक रहित (उदय-राशि अवधियाँ)")}</h3></div><p class="note-text">${tx("Needs a sunrise — undefined on this polar date.","सूर्योदय चाहिए — इस ध्रुवीय तिथि पर अपरिभाषित।")}</p>`;
   } else {
-    let rh = `<div class="panel-head"><h3>${tx("Panchaka Rahitha (rising-sign windows)", "पंचक रहित (उदय-राशि अवधियाँ)", "पंचक रहित (उदय-राशी खिडक्या)", "பஞ்சக ரஹிதம் (உதய-ராசி சாளரங்கள்)")}</h3></div><div class="table-scroll"><table class="kv-table"><thead><tr><th>${tx("Lagna", "लग्न", "लग्न", "லக்னம்")}</th><th>${tx("Start", "आरंभ", "सुरुवात", "தொடக்கம்")}</th><th>${tx("End", "समाप्ति", "समाप्ती", "முடிவு")}</th><th>${tx("Remainder", "शेष", "शेष", "மீதம்")}</th></tr></thead><tbody>`;
+    let rh = `<div class="panel-head"><h3>${tx("Panchaka Rahitha (rising-sign windows)","पंचक रहित (उदय-राशि अवधियाँ)")}</h3></div><div class="table-scroll"><table class="kv-table"><thead><tr><th>${tx("Lagna","लग्न")}</th><th>${tx("Start","आरंभ")}</th><th>${tx("End","समाप्ति")}</th><th>${tx("Remainder","शेष")}</th></tr></thead><tbody>`;
     for (const w of pr.windows) {
-      rh += `<tr><td>${signName(w.sign)}</td><td class="num">${fmtHours(w.start)}</td><td class="num">${fmtHours(w.end)}</td><td>${w.bad ? `<strong>${w.remainder} — ${esc(w.bad)} ${tx("Panchaka", "पंचक", "पंचक", "பஞ்சகம்")}</strong>` : `${w.remainder} — ${tx("rahitha (clear)", "रहित (स्पष्ट)", "रहित (स्पष्ट)", "ரஹிதம் (தெளிவு)")}`}</td></tr>`;
+      rh += `<tr><td>${signName(w.sign)}</td><td class="num">${fmtHours(w.start)}</td><td class="num">${fmtHours(w.end)}</td><td>${w.bad ? `<strong>${w.remainder} — ${esc(w.bad)} ${tx("Panchaka","पंचक")}</strong>` : `${w.remainder} — ${tx("rahitha (clear)","रहित (स्पष्ट)")}`}</td></tr>`;
     }
     $("rahithaBlock").innerHTML = rh + "</tbody></table></div>";
   }
@@ -3421,7 +3387,7 @@ function renderDailyPlus(bundle, place, y, mo, d, dp) {
     const overlaps = (a, b, c, d2) => a < d2 && c < b;
     const clean = (c) => c.good && !overlaps(c.start, c.end, t.trikalam.rahu.start, t.trikalam.rahu.end) && !bwHours.some((w) => overlaps(c.start, c.end, w.start, w.end));
     const daySegs = t.choghadiya.filter((c) => !c.night);
-    const winList = (segs) => segs.length ? segs.slice(0, 4).map((c) => `${esc(c.name)} ${fmtHours(c.start)}–${fmtHours(c.end)}`).join(" · ") : (tx("No qualifying window today", "आज कोई योग्य अवधि नहीं", "आज कोणताही पात्र कालावधी नाही", "இன்று தகுதியான சாளரம் இல்லை"));
+    const winList = (segs) => segs.length ? segs.slice(0, 4).map((c) => `${esc(c.name)} ${fmtHours(c.start)}–${fmtHours(c.end)}`).join(" · ") : (tx("No qualifying window today","आज कोई योग्य अवधि नहीं"));
     const travel = daySegs.filter(clean);
     const business = daySegs.filter((c) => clean(c) && ["Labha", "Amrit", "Shubha"].includes(c.name));
     const griha = daySegs.filter(clean);
@@ -3435,17 +3401,7 @@ function renderDailyPlus(bundle, place, y, mo, d, dp) {
         <div><h4>यात्रा आरंभ</h4><p class="note-text">फ़िल्टर: शुभ चौघड़िया, राहु काल और भद्रा से बाहर${tb.good ? "; तारा बल शुभ ✓" : "; तारा बल आज शुभ नहीं — अतिरिक्त सावधानी"}${pk.active ? "; पंचक चल रहा है — शास्त्रीय ग्रंथ लंबी यात्राएँ संभव हो तो टालने की सलाह देते हैं" : ""}।</p><p>${winList(travel)}</p></div>
         <div><h4>व्यापार / नया कार्य आरंभ</h4><p class="note-text">फ़िल्टर: लाभ, अमृत या शुभ चौघड़िया, राहु काल और भद्रा से बाहर।</p><p>${winList(business)}</p></div>
         <div><h4>गृह प्रवेश</h4><p class="note-text">फ़िल्टर: शुभ चौघड़िया, राहु काल और भद्रा से बाहर${cb.favourable ? "; चंद्र बल शुभ ✓" : "; चंद्र बल आज शुभ नहीं"}${pk.active ? "; पंचक चल रहा है — परंपरागत रूप से गृह प्रवेश के लिए वर्जित" : ""}।</p><p>${winList(griha)}</p></div>
-      </div>`, mr: `
-      <div class="grid-3">
-        <div><h4>प्रवास आरंभ</h4><p class="note-text">गाळण: शुभ चौघडिया, राहू काळ आणि भद्रेच्या बाहेर${tb.good ? "; तारा बल शुभ ✓" : "; तारा बल आज शुभ नाही — अतिरिक्त सावधानी"}${pk.active ? "; पंचक सुरू आहे — शास्त्रीय ग्रंथ लांब प्रवास शक्य असल्यास टाळण्याचा सल्ला देतात" : ""}.</p><p>${winList(travel)}</p></div>
-        <div><h4>व्यवसाय / नवीन कामाचा आरंभ</h4><p class="note-text">गाळण: लाभ, अमृत किंवा शुभ चौघडिया, राहू काळ आणि भद्रेच्या बाहेर.</p><p>${winList(business)}</p></div>
-        <div><h4>गृह प्रवेश</h4><p class="note-text">गाळण: शुभ चौघडिया, राहू काळ आणि भद्रेच्या बाहेर${cb.favourable ? "; चंद्र बल शुभ ✓" : "; चंद्र बल आज शुभ नाही"}${pk.active ? "; पंचक सुरू आहे — पारंपरिकपणे गृह प्रवेशासाठी वर्जित" : ""}.</p><p>${winList(griha)}</p></div>
-      </div>`, ta: `
-      <div class="grid-3">
-        <div><h4>பயணத் தொடக்கம்</h4><p class="note-text">வடிகட்டி: சாதகமான சோகடியா, ராகு காலம் மற்றும் பத்ராவுக்கு வெளியே${tb.good ? "; தாரா பலம் சாதகம் ✓" : "; தாரா பலம் இன்று சாதகமல்ல — கூடுதல் எச்சரிக்கை"}${pk.active ? "; பஞ்சகம் நடக்கிறது — சாஸ்திர நூல்கள் முடிந்தால் நீண்ட பயணங்களை ஒத்திவைக்க அறிவுறுத்துகின்றன" : ""}.</p><p>${winList(travel)}</p></div>
-        <div><h4>வணிகம் / புதிய முயற்சி தொடக்கம்</h4><p class="note-text">வடிகட்டி: லாபம், அமிர்தம் அல்லது சுப சோகடியா, ராகு காலம் மற்றும் பத்ராவுக்கு வெளியே.</p><p>${winList(business)}</p></div>
-        <div><h4>கிரகப் பிரவேசம்</h4><p class="note-text">வடிகட்டி: சாதகமான சோகடியா, ராகு காலம் மற்றும் பத்ராவுக்கு வெளியே${cb.favourable ? "; சந்திர பலம் சாதகம் ✓" : "; சந்திர பலம் இன்று சாதகமல்ல"}${pk.active ? "; பஞ்சகம் நடக்கிறது — பாரம்பரியமாக வீட்டு நுழைவுக்குத் தவிர்க்கப்படுகிறது" : ""}.</p><p>${winList(griha)}</p></div>
-      </div>` })[lang];
+      </div>`})[lang];
   }
 
   renderMonthlySankranti(bundle.monthly, bundle.sankranti, y, mo, bundle);
@@ -3453,7 +3409,7 @@ function renderDailyPlus(bundle, place, y, mo, d, dp) {
 
 function renderMonthlySankranti(rows, cal, y, mo, eclBundle) {
   const hi = lang === "hi";
-  let mt = `<thead><tr><th>${tx("Day", "दिन", "दिवस", "நாள்")}</th><th>${tx("Sunrise", "सूर्योदय", "सूर्योदय", "சூரிய உதயம்")}</th><th>${tx("Sunset", "सूर्यास्त", "सूर्यास्त", "சூரிய அஸ்தமனம்")}</th><th>${tx("Moonrise", "चंद्रोदय", "चंद्रोदय", "சந்திர உதயம்")}</th><th>${tx("Moonset", "चंद्रास्त", "चंद्रास्त", "சந்திர அஸ்தமனம்")}</th></tr></thead><tbody>`;
+  let mt = `<thead><tr><th>${tx("Day","दिन")}</th><th>${tx("Sunrise","सूर्योदय")}</th><th>${tx("Sunset","सूर्यास्त")}</th><th>${tx("Moonrise","चंद्रोदय")}</th><th>${tx("Moonset","चंद्रास्त")}</th></tr></thead><tbody>`;
   for (const r of rows) {
     mt += `<tr><td>${r.day}</td><td class="num">${fmtHours(r.sunrise)}</td><td class="num">${fmtHours(r.sunset)}</td><td class="num">${fmtHours(r.moonrise)}</td><td class="num">${fmtHours(r.moonset)}</td></tr>`;
   }
@@ -3461,7 +3417,7 @@ function renderMonthlySankranti(rows, cal, y, mo, eclBundle) {
   $("monthInput").value = `${y}-${pad2(mo)}`;
   $("sankrantiYear").textContent = String(y);
   $("sankrantiHead").hidden = false; // heading only appears once a real year fills it
-  let st = `<thead><tr><th>${tx("Ingress into", "प्रवेश राशि", "प्रवेश राशी", "நுழையும் ராசி")}</th><th>${tx("Date", "तिथि", "तारीख", "தேதி")}</th><th>${tx("Time (local)", "समय (स्थानीय)", "वेळ (स्थानिक)", "நேரம் (உள்ளூர்)")}</th></tr></thead><tbody>`;
+  let st = `<thead><tr><th>${tx("Ingress into","प्रवेश राशि")}</th><th>${tx("Date","तिथि")}</th><th>${tx("Time (local)","समय (स्थानीय)")}</th></tr></thead><tbody>`;
   for (const c of cal) st += `<tr><td>${signName(c.sign)}</td><td>${esc(c.dateISO)}</td><td class="num">${fmtHours(c.hours)}</td></tr>`;
   $("sankrantiTable").innerHTML = st + "</tbody>";
   renderGrahanPrasna(eclBundle);
@@ -3473,18 +3429,14 @@ function renderGrahanPrasna(bundle) {
   // Prasna chart of the moment travels in the same bundle.
   if (!bundle) return;
   const hi = lang === "hi";
-  let gt = `<div class="table-scroll"><table class="kv-table"><thead><tr><th></th><th>${tx("Type", "प्रकार", "प्रकार", "வகை")}</th><th>${tx("Maximum (local)", "चरम (स्थानीय)", "शिखर (स्थानिक)", "உச்சம் (உள்ளூர்)")}</th></tr></thead><tbody>`;
-  for (const e of bundle.eclipses) gt += `<tr><td>${e.kind}</td><td>${e.type}${e.kind === "Solar" && e.central ? (tx(" · central", " · केंद्रीय", " · मध्यवर्ती", " · மையம்")) : ""}</td><td class="num">${esc(e.local)}</td></tr>`;
+  let gt = `<div class="table-scroll"><table class="kv-table"><thead><tr><th></th><th>${tx("Type","प्रकार")}</th><th>${tx("Maximum (local)","चरम (स्थानीय)")}</th></tr></thead><tbody>`;
+  for (const e of bundle.eclipses) gt += `<tr><td>${e.kind}</td><td>${e.type}${e.kind === "Solar" && e.central ? (tx(" · central"," · केंद्रीय")) : ""}</td><td class="num">${esc(e.local)}</td></tr>`;
   $("grahanBlock").innerHTML = gt + "</tbody></table></div>";
   const pc = bundle.prasnaChart;
   const now = new Date();
-  $("prasnaBlock").innerHTML = tx(
-    `<p class="note-text"><strong>Chart only — no automatic judgement is given.</strong> Prasna (horary) interpretation is a judgement call for a human astrologer; this site shows the exact chart of the moment at the daily location and nothing more.</p>`,
-    `<p class="note-text"><strong>केवल कुंडली — कोई स्वतः निर्णय नहीं दिया जाता।</strong> प्रश्न (होरेरी) व्याख्या मानव ज्योतिषी के विवेक का विषय है; यह साइट दैनिक स्थान पर उस क्षण की ठीक कुंडली दिखाती है, इससे अधिक कुछ नहीं।</p>`,
-    `<p class="note-text"><strong>फक्त कुंडली — कोणताही आपोआप निर्णय दिला जात नाही.</strong> प्रश्न (होरेरी) व्याख्या मानवी ज्योतिषाच्या विवेकाचा विषय आहे; ही साइट दैनिक ठिकाणी त्या क्षणाची अचूक कुंडली दाखवते, यापेक्षा अधिक काही नाही.</p>`,
-    `<p class="note-text"><strong>ஜாதகம் மட்டுமே — தானியங்கு தீர்ப்பு எதுவும் தரப்படவில்லை.</strong> பிரசன்ன (ஹோரரி) விளக்கம் மனித ஜோதிடரின் முடிவுக்குரியது; இந்த தளம் தினசரி இடத்தில் அந்தத் தருணத்தின் சரியான ஜாதகத்தைக் காட்டுகிறது, அதற்கு மேல் எதுவும் இல்லை.</p>`)
+  $("prasnaBlock").innerHTML = tx(`<p class="note-text"><strong>Chart only — no automatic judgement is given.</strong> Prasna (horary) interpretation is a judgement call for a human astrologer; this site shows the exact chart of the moment at the daily location and nothing more.</p>`,`<p class="note-text"><strong>केवल कुंडली — कोई स्वतः निर्णय नहीं दिया जाता।</strong> प्रश्न (होरेरी) व्याख्या मानव ज्योतिषी के विवेक का विषय है; यह साइट दैनिक स्थान पर उस क्षण की ठीक कुंडली दिखाती है, इससे अधिक कुछ नहीं।</p>`)
     + renderChartSvg(state.style, occupantsFor(pc, "D1"))
-    + `<p class="muted">${tx("Lagna", "लग्न", "लग्न", "லக்னம்")} ${signName(pc.lagna.sign)} ${fmtDMS(pc.lagna.degree)} · ${tx("Moon", "चंद्र", "चंद्र", "சந்திரன்")} ${signName(pc.grahas[1].sign)} ${fmtDMS(pc.grahas[1].degree)} · ${esc(now.toLocaleString())} ${tx("local", "स्थानीय", "स्थानिक", "உள்ளூர்")}</p>`;
+    + `<p class="muted">${tx("Lagna","लग्न")} ${signName(pc.lagna.sign)} ${fmtDMS(pc.lagna.degree)} · ${tx("Moon","चंद्र")} ${signName(pc.grahas[1].sign)} ${fmtDMS(pc.grahas[1].degree)} · ${esc(now.toLocaleString())} ${tx("local","स्थानीय")}</p>`;
 }
 
 $("dailyForm").addEventListener("submit", (e) => { e.preventDefault(); renderDaily(); });
@@ -3500,7 +3452,7 @@ $("d-monthSystem")?.addEventListener("change", () => renderDaily());
 // and the ACTIVE chart's birth Moon, and renders the filter windows
 // that come back. No chart → no scan: the Moon is never invented.
 const SCAN_LABELS_HI = { travel: "यात्रा", business: "व्यापार / नया कार्य", study: "अध्ययन / परीक्षा", marriage: "विवाह" };
-const SCAN_LABELS_BY_LANG = { hi: SCAN_LABELS_HI, mr: { travel: "प्रवास", business: "व्यवसाय / नवीन काम", study: "अभ्यास / परीक्षा", marriage: "विवाह" }, ta: { travel: "பயணம்", business: "வணிகம் / புதிய முயற்சி", study: "படிப்பு / தேர்வு", marriage: "திருமணம்" } };
+const SCAN_LABELS_BY_LANG = { hi: SCAN_LABELS_HI};
 function fillScanActivities() {
   const sel = $("scanActivity");
   if (!sel) return;
@@ -3525,21 +3477,17 @@ function fillScanActivities() {
 function renderScanResult(res, moon) {
   const hi = lang === "hi";
   const passing = res.days.filter((r) => r.pass);
-  const head = `<p>${tx(
-    `<strong>${res.passedCount} of 30 days</strong> pass every filter in this preset — for a birth Moon in ${nakName(moon.nakshatra.index)} (${signName(moon.sign)}). These are filter windows only; no day is ranked or called best.`,
-    `30 दिनों में से <strong>${res.passedCount}</strong> दिन इस फ़िल्टर-समूह से गुज़रे — जन्म चंद्र: ${nakName(moon.nakshatra.index)}, ${signName(moon.sign)} राशि। ये केवल फ़िल्टर अवधियाँ हैं; कोई दिन क्रमबद्ध या “सर्वश्रेष्ठ” नहीं है।`,
-    `30 दिवसांपैकी <strong>${res.passedCount}</strong> दिवस या गाळण-समूहातून उत्तीर्ण झाले — जन्म चंद्र: ${nakName(moon.nakshatra.index)}, ${signName(moon.sign)} राशी. हे फक्त गाळण कालावधी आहेत; कोणताही दिवस क्रमबद्ध किंवा "सर्वश्रेष्ठ" नाही.`,
-    `30 நாட்களில் <strong>${res.passedCount}</strong> நாட்கள் இந்த வடிகட்டி தொகுப்பைக் கடந்தன — பிறப்பு சந்திரன்: ${nakName(moon.nakshatra.index)}, ${signName(moon.sign)} ராசி. இவை வடிகட்டி சாளரங்கள் மட்டுமே; எந்த நாளும் தரவரிசைப்படுத்தப்படவோ "சிறந்தது" என்று சொல்லப்படவோ இல்லை.`)}</p>`;
+  const head = `<p>${tx(`<strong>${res.passedCount} of 30 days</strong> pass every filter in this preset — for a birth Moon in ${nakName(moon.nakshatra.index)} (${signName(moon.sign)}). These are filter windows only; no day is ranked or called best.`,`30 दिनों में से <strong>${res.passedCount}</strong> दिन इस फ़िल्टर-समूह से गुज़रे — जन्म चंद्र: ${nakName(moon.nakshatra.index)}, ${signName(moon.sign)} राशि। ये केवल फ़िल्टर अवधियाँ हैं; कोई दिन क्रमबद्ध या “सर्वश्रेष्ठ” नहीं है।`)}</p>`;
   if (!passing.length) {
-    $("scanBlock").innerHTML = head + `<p class="note-text">${tx("No day in this span passes all the filters.", "इस अवधि में कोई दिन सभी फ़िल्टरों से नहीं गुज़रा।", "या कालावधीत कोणताही दिवस सर्व गाळणांतून उत्तीर्ण झाला नाही.", "இந்த காலத்தில் எந்த நாளும் அனைத்து வடிகட்டிகளையும் கடக்கவில்லை.")}</p>`;
+    $("scanBlock").innerHTML = head + `<p class="note-text">${tx("No day in this span passes all the filters.","इस अवधि में कोई दिन सभी फ़िल्टरों से नहीं गुज़रा।")}</p>`;
     return;
   }
   const yn = (b) => b ? "✓" : "✗";
-  let th = `<div class="table-scroll"><table class="kv-table"><thead><tr><th>${tx("Date", "तिथि", "तारीख", "தேதி")}</th><th>${tx("Windows (Choghadiya)", "अवधियाँ (चौघड़िया)", "कालावधी (चौघडिया)", "சாளரங்கள் (சோகடியா)")}</th><th>${tx("Filters", "फ़िल्टर", "गाळण", "வடிகட்டிகள்")}</th><th></th></tr></thead><tbody>`;
+  let th = `<div class="table-scroll"><table class="kv-table"><thead><tr><th>${tx("Date","तिथि")}</th><th>${tx("Windows (Choghadiya)","अवधियाँ (चौघड़िया)")}</th><th>${tx("Filters","फ़िल्टर")}</th><th></th></tr></thead><tbody>`;
   for (const r of passing) {
     const wins = r.windows.map((w) => `${esc(w.name)} ${fmtHours(w.start)}–${fmtHours(w.end)}`).join(" · ");
-    const filters = `${tx("Tara", "तारा", "तारा", "தாரா")} ${yn(r.tara.good)} (${esc(r.tara.name)}) · ${tx("Chandra", "चंद्र", "चंद्र", "சந்திரன்")} ${yn(r.chandra.favourable)} (${tx(`${ordinal(r.chandra.house)} house`, `${r.chandra.house}वाँ भाव`, `${r.chandra.house}वा भाव`, `${ordinal(r.chandra.house)} house`)}) · ${tx("Panchaka", "पंचक", "पंचक", "பஞ்சகம்")} ${r.panchakaActive ? (tx("running", "चल रहा है", "सुरू आहे", "நடக்கிறது")) : (tx("clear", "नहीं", "नाही", "தெளிவு"))}`;
-    th += `<tr><td class="num">${esc(r.dateISO)}</td><td>${wins}</td><td class="note-text">${filters}</td><td>${r.windows.length ? `<button type="button" class="btn-outline cal-muh" data-date="${esc(r.dateISO)}" data-start="${r.windows[0].start}" data-end="${r.windows[0].end}" data-name="${esc(r.windows[0].name)}">${tx("Add first window", "पहली अवधि जोड़ें", "पहिली कालावधी जोडा", "முதல் சாளரத்தைச் சேர்")}</button>` : ""}</td></tr>`;
+    const filters = `${tx("Tara","तारा")} ${yn(r.tara.good)} (${esc(r.tara.name)}) · ${tx("Chandra","चंद्र")} ${yn(r.chandra.favourable)} (${tx(`${ordinal(r.chandra.house)} house`,`${r.chandra.house}वाँ भाव`)}) · ${tx("Panchaka","पंचक")} ${r.panchakaActive ? (tx("running","चल रहा है")) : (tx("clear","नहीं"))}`;
+    th += `<tr><td class="num">${esc(r.dateISO)}</td><td>${wins}</td><td class="note-text">${filters}</td><td>${r.windows.length ? `<button type="button" class="btn-outline cal-muh" data-date="${esc(r.dateISO)}" data-start="${r.windows[0].start}" data-end="${r.windows[0].end}" data-name="${esc(r.windows[0].name)}">${tx("Add first window","पहली अवधि जोड़ें")}</button>` : ""}</td></tr>`;
   }
   $("scanBlock").innerHTML = head + th + "</tbody></table></div>";
 }
@@ -3549,14 +3497,14 @@ $("scanForm")?.addEventListener("submit", async (e) => {
   const hi = lang === "hi";
   if (!lastChart) {
     status.textContent = "";
-    $("scanBlock").innerHTML = `<p class="note-text">${tx("Generate a chart above first (or restore a saved profile) — the scan needs your birth Moon's nakshatra and sign, and it never invents them.", "पहले ऊपर कुंडली बनाएँ (या सहेजी हुई प्रोफ़ाइल खोलें) — स्कैन के लिए आपके जन्म चंद्र का नक्षत्र व राशि चाहिए, और यह उन्हें कभी गढ़ता नहीं है।", "आधी वर कुंडली बनवा (किंवा जतन केलेली प्रोफ़ाइल उघडा) — स्कॅनला तुमच्या जन्म चंद्राचे नक्षत्र व राशी लागते, आणि ते ती कधीही गढत नाही.", "முதலில் மேலே ஒரு ஜாதகத்தை உருவாக்கவும் (அல்லது சேமித்த சுயவிவரத்தை மீட்கவும்) — ஸ்கேனுக்கு உங்கள் பிறப்பு சந்திரனின் நட்சத்திரமும் ராசியும் தேவை, அது அவற்றை ஒருபோதும் கற்பனை செய்வதில்லை.")}</p>`;
+    $("scanBlock").innerHTML = `<p class="note-text">${tx("Generate a chart above first (or restore a saved profile) — the scan needs your birth Moon's nakshatra and sign, and it never invents them.","पहले ऊपर कुंडली बनाएँ (या सहेजी हुई प्रोफ़ाइल खोलें) — स्कैन के लिए आपके जन्म चंद्र का नक्षत्र व राशि चाहिए, और यह उन्हें कभी गढ़ता नहीं है।")}</p>`;
     return;
   }
   const moon = lastChart.grahas.find((g) => g.name === "Moon");
   const dv = $("d-date").value;
   const [y, mo, d] = dv ? dv.split("-").map(Number) : (() => { const n = new Date(); return [n.getFullYear(), n.getMonth() + 1, n.getDate()]; })();
   const place = { lat: parseFloat($("d-lat").value), lon: parseFloat($("d-lon").value), tzOffsetMinutes: offsetForForm("d", "d-tz", y, mo, d, 12, 0) };
-  status.textContent = tx("Scanning 30 days in the worker…", "वर्कर में 30 दिन स्कैन हो रहे हैं…", "वर्करमध्ये 30 दिवस स्कॅन होत आहेत…", "வேர்க்கரில் 30 நாட்கள் ஸ்கேன் செய்யப்படுகின்றன…");
+  status.textContent = tx("Scanning 30 days in the worker…","वर्कर में 30 दिन स्कैन हो रहे हैं…");
   try {
     const res = await ephem.call("SCAN_MUHURTA", {
       place, year: y, month: mo, day: d, days: 30,
@@ -3620,10 +3568,10 @@ fetch("data/benchmark-results.json").then((r) => r.json()).then((b) => {
     + b.cases.map((c) => `<tr><td>${esc(c.name)}</td><td>${esc(c.category)}</td><td class="num">${c.maxDiffDeg}</td><td>${esc(c.result)}${c.note ? ` — ${esc(c.note)}` : ""}</td><td>${esc((c.source || "").split("—")[0].trim())}</td></tr>`).join("") + "</tbody></table></div>";
 }).catch(() => { $("benchmarkBlock").innerHTML = `<p class="muted">The benchmark table could not be loaded here; it is published in the repository at site/data/benchmark-results.json.</p>`; });
 
-// ---------- Language system (Phase 4 Hindi; Phase D adds Marathi + Tamil) ----------
-// One registry (LANGS/STRINGS in i18n.js) drives every language. The
-// header button stays a quick English <-> Hindi toggle; the Export menu
-// carries the full four-language menu. The choice persists on-device
+// ---------- Language system (English + Hindi) ----------
+// One registry (LANGS/STRINGS in i18n.js) drives both languages. The
+// header button is a quick English <-> Hindi toggle; the drawer menu
+// carries the English/Hindi choice. The choice persists on-device
 // only ("kv-lang" in localStorage — nothing is sent anywhere).
 const enCache = new Map();
 function applyLang() {
@@ -3638,17 +3586,17 @@ function applyLang() {
   document.documentElement.lang = (LANGS[lang] || LANGS.en).html;
   document.querySelectorAll(".lang-choice").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false"));
   // Finding 51: placeholders + aria-labels follow the language too.
-  const PH={nameInput:tx("e.g., Aarav Sharma","उदा., आरव शर्मा","उदा., आरव शर्मा","எ.கா., ஆரவ் சர்மா"),
-    placeInput:tx("Search your birth place (e.g., Hisar, Jaipur, Mumbai, Calgary)...","अपना जन्म स्थान खोजें (उदा., हिसार, जयपुर, मुंबई)...","तुमचे जन्मस्थान शोधा (उदा., हिसार, जयपूर, मुंबई)...","உங்கள் பிறந்த இடத்தைத் தேடுங்கள் (எ.கா., ஹிசார், ஜெய்ப்பூர்)..."),
-    accSearch:tx("Search topics…","विषय खोजें…","विषय शोधा…","தலைப்புகளைத் தேடவும்…"),
-    nameSearch:tx("Search a name…","नाम खोजें…","नाव शोधा…","பெயரைத் தேடவும்…")};
+  const PH={nameInput:tx("e.g., Aarav Sharma","उदा., आरव शर्मा"),
+    placeInput:tx("Search your birth place (e.g., Hisar, Jaipur, Mumbai, Calgary)...","अपना जन्म स्थान खोजें (उदा., हिसार, जयपुर, मुंबई)..."),
+    accSearch:tx("Search topics…","विषय खोजें…"),
+    nameSearch:tx("Search a name…","नाम खोजें…")};
   for(const [id,v] of Object.entries(PH)){const el=$(id); if(el)el.placeholder=v;}
-  const AR={drawerBtn:tx("Open menu","मेनू खोलें","मेनू उघडा","மெனுவைத் திறக்கவும்"),
-    drawerCloseBtn:tx("Close menu","मेनू बंद करें","मेनू बंद करा","மெனுவை மூடவும்"),
-    langToggle:tx("Switch language","भाषा बदलें","भाषा बदला","மொழியை மாற்றவும்"),
-    nameSearch:tx("Search names","नाम खोजें","नावे शोधा","பெயர்களைத் தேடவும்")};
+  const AR={drawerBtn:tx("Open menu","मेनू खोलें"),
+    drawerCloseBtn:tx("Close menu","मेनू बंद करें"),
+    langToggle:tx("Switch language","भाषा बदलें"),
+    nameSearch:tx("Search names","नाम खोजें")};
   for(const [id,v] of Object.entries(AR)){const el=$(id); if(el)el.setAttribute("aria-label",v);}
-  document.querySelectorAll(".ac-list").forEach(el=>el.setAttribute("aria-label",tx("Suggested cities","सुझाए गए शहर","सुचवलेली शहरे","பரிந்துரைக்கப்பட்ட நகரங்கள்")));
+  document.querySelectorAll(".ac-list").forEach(el=>el.setAttribute("aria-label",tx("Suggested cities","सुझाए गए शहर")));
   const note = $("langNote");
   if (note) {
     if (lang !== "en" && dict && dict.langNote) { note.textContent = dict.langNote; note.hidden = false; }
@@ -3695,6 +3643,7 @@ try {
   if (qLang && LANGS[qLang]) { lang=qLang; localStorage.setItem("kv-lang",qLang); applyLang(); }
   const saved = localStorage.getItem("kv-lang");
   if (saved && LANGS[saved] && saved !== "en") { lang = saved; applyLang(); }
+  else if (saved && !LANGS[saved]) localStorage.removeItem("kv-lang"); // retired language choice
 } catch { /* private mode */ }
 
 // ---------- theme toggle: Auto → Paper → Light → Dark (Batch 1) ----------
@@ -3707,10 +3656,8 @@ try {
 {
   const btn = $("themeToggle");
   const NAMES = { auto: ["Auto", "ऑटो"], paper: ["Paper", "पेपर"], light: ["Light", "लाइट"], dark: ["Dark", "डार्क"] };
-  const NAMES_MR = { auto: "ऑटो", paper: "पेपर", light: "लाइट", dark: "डार्क" };
-  const NAMES_TA = { auto: "தானியங்கு", paper: "காகிதம்", light: "வெளிச்சம்", dark: "இருள்" };
   const current = () => { try { return localStorage.getItem("kv-theme") || "auto"; } catch { return "auto"; } };
-  const paint = () => { const t = current(); if (btn) btn.textContent = tx(`Theme: ${NAMES[t][0]}`, `थीम: ${NAMES[t][1]}`, `थीम: ${NAMES_MR[t]}`, `தீம்: ${NAMES_TA[t]}`);
+  const paint = () => { const t = current(); if (btn) btn.textContent = tx(`Theme: ${NAMES[t][0]}`,`थीम: ${NAMES[t][1]}`);
     // 2035 terminal: mirror the effective light/dark choice to the
     // "kundlived-theme" key (kv-theme above stays the source of truth).
     try { localStorage.setItem("kundlived-theme", t === "dark" ? "dark" : (t === "paper" || t === "light") ? "light" : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")); } catch { /* private mode */ } };
@@ -3963,7 +3910,7 @@ ephem.ready.then(async (m) => {
     try {
       await ephem.call("COMPUTE_CHART_CORE", { input: { year: 2000, month: 1, day: 1, hour: 12, minute: 0, tzOffsetMinutes: 0, lat: 0, lon: 0 } });
     } catch {
-      es.innerHTML = tx("The ephemeris could not be loaded — check the connection and reload the page.", "एफेमेरिस लोड नहीं हो सकी — कनेक्शन जांचकर पेज फिर से लोड करें।", "एफेमेरिस लोड होऊ शकले नाही — कनेक्शन तपासून पेज पुन्हा लोड करा.", "எபிமெரிஸை ஏற்ற முடியவில்லை — இணைப்பைச் சரிபார்த்து பக்கத்தை மீண்டும் ஏற்றவும்.");
+      es.innerHTML = tx("The ephemeris could not be loaded — check the connection and reload the page.","एफेमेरिस लोड नहीं हो सकी — कनेक्शन जांचकर पेज फिर से लोड करें।");
       return;
     }
   }
@@ -4040,9 +3987,9 @@ function accVisibleItems() { return accItems().filter((i) => !i.classList.contai
 function accPaint() {
   const vis = accVisibleItems().length, total = accItems().length;
   const count = $("accCount");
-  if (count) count.textContent = tx(`Showing ${vis} of ${total} topics`, `${total} विषयों में से ${vis} दिख रहे हैं`, `${total} विषयांपैकी ${vis} दिसत आहेत`, `${total} தலைப்புகளில் ${vis} தெரிகின்றன`);
+  if (count) count.textContent = tx(`Showing ${vis} of ${total} topics`,`${total} विषयों में से ${vis} दिख रहे हैं`);
   const search = $("accSearch");
-  if (search) search.placeholder = tx("Search topics…", "विषय खोजें…", "विषय शोधा…", "தலைப்புகளைத் தேடவும்…");
+  if (search) search.placeholder = tx("Search topics…","विषय खोजें…");
   accPaintToggle();
 }
 function accPaintToggle() {
@@ -4050,7 +3997,7 @@ function accPaintToggle() {
   if (!btn) return;
   const vis = accVisibleItems();
   const allOpen = vis.length > 0 && vis.every((i) => i.classList.contains("open"));
-  btn.textContent = allOpen ? (tx("Collapse all", "सभी बंद करें", "सर्व बंद करा", "அனைத்தையும் மடிக்கவும்")) : (tx("Expand all", "सभी खोलें", "सर्व उघडा", "அனைத்தையும் விரிக்கவும்"));
+  btn.textContent = allOpen ? (tx("Collapse all","सभी बंद करें")) : (tx("Expand all","सभी खोलें"));
   btn.dataset.state = allOpen ? "open" : "closed";
 }
 let accCat = "all";

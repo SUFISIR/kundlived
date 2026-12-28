@@ -73,10 +73,10 @@ check("tz rounding noted",/minute-rounded/.test(app));
  const hdr=fs.readFileSync(new URL("../_headers",import.meta.url),"utf8");
  const sw=fs.readFileSync(new URL("../sw.js",import.meta.url),"utf8");
  check("no wasm prefetch",!idx3.includes('rel="prefetch"'));
- check("hreflang cluster home",idx3.includes('hreflang="mr"')&&idx3.includes('hreflang="ta"'));
- check("mr/ta alternates gen",gen.includes('path: "/mr/"')&&gen.includes('hreflang:"ta",href:"/ta/"'));
- check("lang CTA",gen.includes("/?lang=mr")&&gen.includes("/?lang=ta"));
- check("ta no marathi rashifal link",!gen.includes('<li><a href="/mr/rashifal/daily/">தினசரி'));
+ // EN+HI spec (2026-12-28): Marathi/Tamil removed, Hindi kept.
+ check("hreflang cluster home en/hi only",idx3.includes('hreflang="en"')&&idx3.includes('hreflang="hi"')&&!idx3.includes('hreflang="mr"')&&!idx3.includes('hreflang="ta"'));
+ check("no mr/ta routes generated",!gen.includes('path: "/mr/"')&&!gen.includes('path: "/ta/"')&&!gen.includes('hreflang:"ta"'));
+ check("lang CTA hi only",gen.includes("/?lang=hi")&&!gen.includes("/?lang=mr")&&!gen.includes("/?lang=ta"));
  check("daily archive links+image",gen.includes("Daily archive (past 29 days)")&&gen.includes("no image card is kept"));
  check("tithi title paksha",gen.includes("${info.paksha} ${info.name} Tithi"));
  check("hindi meta desc",gen.includes("किसी भी स्थान व तिथि का पंचांग"));

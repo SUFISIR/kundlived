@@ -30,7 +30,7 @@ import {
   ayanamsaValues, tithiWindow, saturnRuns, eclipsesOfYears, dayTimings, fmtDeg,
   MUHURTA_CITIES, MUHURTA_PRESETS, computeMuhurta,
 } from "./lib.mjs";
-import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, SIGNS_MR, PLANETS_MR, NAKSHATRAS_MR, TITHI_BY_LANG, YOGA_BY_LANG, KARANA_BY_LANG, VARA_BY_LANG, MONTHS_BY_LANG } from "../../site/js/i18n.js";
+import { SIGNS_HI, PLANETS_HI, NAKSHATRAS_HI, TITHI_BY_LANG, YOGA_BY_LANG, KARANA_BY_LANG, VARA_BY_LANG, MONTHS_BY_LANG } from "../../site/js/i18n.js";
 import { pageShell, GA_SNIPPET, esc, fmtDateLong, isoOf, addDays, SITE, MONTHS_LONG, PAGE_CSS, HEAD_EXTRAS, footerHtml, bottomNavHtml } from "./template.mjs";
 import { transitRowsAt } from "../../site/js/daily.js";
 
@@ -589,7 +589,6 @@ page("rashifal/index.html", {
       alternates: [
         { hreflang: "en", href: `/rashifal/daily/${slug}/` },
         { hreflang: "hi", href: `/hi/rashifal/daily/${slug}/` },
-        { hreflang: "mr", href: `/mr/rashifal/daily/${slug}/` },
         { hreflang: "x-default", href: `/rashifal/daily/${slug}/` },
       ],
       related: [
@@ -637,7 +636,6 @@ page("rashifal/index.html", {
       alternates: [
         { hreflang: "en", href: `/rashifal/daily/${slug}/` },
         { hreflang: "hi", href: `/hi/rashifal/daily/${slug}/` },
-        { hreflang: "mr", href: `/mr/rashifal/daily/${slug}/` },
         { hreflang: "x-default", href: `/rashifal/daily/${slug}/` },
       ],
       related: [
@@ -680,7 +678,6 @@ page("rashifal/index.html", {
     alternates: [
       { hreflang: "en", href: "/rashifal/daily/" },
       { hreflang: "hi", href: "/hi/rashifal/daily/" },
-      { hreflang: "mr", href: "/mr/rashifal/daily/" },
       { hreflang: "x-default", href: "/rashifal/daily/" },
     ],
     body: `
@@ -704,7 +701,6 @@ page("rashifal/index.html", {
     alternates: [
       { hreflang: "en", href: "/rashifal/daily/" },
       { hreflang: "hi", href: "/hi/rashifal/daily/" },
-      { hreflang: "mr", href: "/mr/rashifal/daily/" },
       { hreflang: "x-default", href: "/rashifal/daily/" },
     ],
     body: `
@@ -1225,7 +1221,7 @@ for (const r of CORE_ROUTES) {
     ${r.hiBody}
     <p><a class="cta" href="${r.cta[0]}">${esc(r.cta[1])}</a></p>
     <p class="muted">टिप्पणी: इंटरफ़ेस हिंदी में है; लंबी व्याख्याएँ अभी अंग्रेज़ी में हैं —
-    <a href="${enPath}">English version</a>। मराठी और தமிழ் इंटरफ़ेस ऐप के अंदर उपलब्ध हैं।</p>`,
+    <a href="${enPath}">English version</a>।</p>`,
   });
 }
 /* Hindi home route */
@@ -1234,7 +1230,7 @@ seoPage("hi/index.html", {
   description: "KundliVed — हर सेटिंग चार्ट पर छपी हुई मुफ़्त वैदिक जन्म कुंडली: लाहिड़ी अयनांश, Swiss Ephemeris, आपके ब्राउज़र में गणना; जन्म-डेटा कभी संग्रहीत नहीं होता।",
   path: "/hi/", lang: "hi",
   crumbs: [["मुख्य पृष्ठ", "/hi/"]],
-  alternates: [{hreflang:"en",href:"/"},{hreflang:"hi",href:"/hi/"},{hreflang:"mr",href:"/mr/"},{hreflang:"ta",href:"/ta/"},{hreflang:"x-default",href:"/"}],
+  alternates: [{hreflang:"en",href:"/"},{hreflang:"hi",href:"/hi/"},{hreflang:"x-default",href:"/"}],
   jsonld: [{ ...WA_TOOL, name: "KundliVed — वैदिक जन्म कुंडली", url: SITE + "/hi/", inLanguage: "hi" }],
   body: `
     <p class="kicker">KundliVed</p>
@@ -1250,58 +1246,9 @@ seoPage("hi/index.html", {
       <li><a href="/hi/hast-rekha">हस्त रेखा — सामुद्रिक मार्गदर्शिका</a></li>
       <li><a href="/hi/rashifal/daily/">दैनिक राशिफल — सभी १२ चंद्र राशियाँ, तथ्यों सहित</a></li>
       <li><a href="/guides/kundli-kaise-dekhe">कुंडली कैसे देखें — अपनी कुंडली पढ़ने की सरल विधि</a></li>
-      <li><a href="/mr/rashifal/daily/">दैनिक राशीभविष्य (मराठी) — मराठी पायलट</a></li>
     </ul>
     <p><a class="cta" href="/?lang=hi">कुंडली कैलकुलेटर खोलें</a></p>
-    <p class="muted">English: <a href="/">KundliVed home</a>। मराठी और தமிழ் इंटरफ़ेस ऐप के अंदर उपलब्ध हैं।</p>`,
-});
-
-/* Marathi + Tamil home routes (audit 2026-12-24 m3): indexable
-   landing pages; the app interface itself is fully MR/TA in-app. */
-seoPage("mr/index.html", {
-  title: "मोफत कुंडली (जन्म कुंडली) ऑनलाइन — KundliVed",
-  description: "KundliVed — प्रत्येक सेटिंग चार्टवर छापलेली मोफत वैदिक जन्म कुंडली: लाहिरी अयनांश, Swiss Ephemeris, तुमच्या ब्राउझरमध्ये गणना; जन्म-डेटा कधीही साठवला जात नाही.",
-  path: "/mr/", lang: "mr",
-  alternates: [{hreflang:"en",href:"/"},{hreflang:"hi",href:"/hi/"},{hreflang:"mr",href:"/mr/"},{hreflang:"ta",href:"/ta/"},{hreflang:"x-default",href:"/"}],
-  crumbs: [["मुख्य पृष्ठ", "/mr/"]],
-  jsonld: [{ ...WA_TOOL, name: "KundliVed — वैदिक जन्म कुंडली", url: SITE + "/mr/", inLanguage: "mr" }],
-  body: `
-    <p class="kicker">KundliVed</p>
-    <h1 lang="mr">मोफत कुंडली (जन्म कुंडली) ऑनलाइन — प्रत्येक आकड्याची तपासणी सह</h1>
-    <p>KundliVed तुमच्या ब्राउझरमध्येच Swiss Ephemeris ने कुंडली बनवते — वर्ग चार्ट, दशा,
-    षड्बल, मिलान आणि दैनिक पंचांग यासह. अयनांश आणि प्रत्येक पद्धत चार्टवर छापलेली असते;
-    जन्म-डेटा कधीही सर्व्हरवर जात नाही.</p>
-    <ul class="tight">
-      <li><a href="/mr/rashifal/daily/">दैनिक राशीभविष्य — सर्व १२ चंद्र राशी, तथ्यांसह</a></li>
-      <li><a href="/hi/panchang">दैनिक पंचांग आणि मुहूर्त (हिंदी)</a></li>
-      <li><a href="/hi/compatibility">कुंडली मिलान (हिंदी)</a></li>
-    </ul>
-    <p><a class="cta" href="/?lang=mr">कुंडली कॅल्क्युलेटर उघडा</a></p>
-    <p class="muted">मराठी इंटरफेस अॅपमध्ये उपलब्ध आहे — भाषा निवडीत मराठी निवडा.
-    English: <a href="/">KundliVed home</a> · हिंदी: <a href="/hi/">हिंदी मुख्य पृष्ठ</a></p>`,
-});
-seoPage("ta/index.html", {
-  title: "இலவச ஜாதகம் (ஜனன ஜாதகம்) ஆன்லைன் — KundliVed",
-  description: "KundliVed — ஒவ்வொரு அமைப்பும் வரைபடத்தில் அச்சிடப்பட்ட இலவச வேத ஜனன ஜாதகம்: லாஹிரி அயனாம்சம், Swiss Ephemeris, உங்கள் உலாவியிலேயே கணக்கீடு; பிறப்பு தரவு ஒருபோதும் சேமிக்கப்படாது.",
-  path: "/ta/", lang: "ta",
-  alternates: [{hreflang:"en",href:"/"},{hreflang:"hi",href:"/hi/"},{hreflang:"mr",href:"/mr/"},{hreflang:"ta",href:"/ta/"},{hreflang:"x-default",href:"/"}],
-  crumbs: [["முகப்பு", "/ta/"]],
-  jsonld: [{ ...WA_TOOL, name: "KundliVed — வேத ஜனன ஜாதகம்", url: SITE + "/ta/", inLanguage: "ta" }],
-  body: `
-    <p class="kicker">KundliVed</p>
-    <h1 lang="ta">இலவச ஜாதகம் (ஜனன ஜாதகம்) ஆன்லைன் — ஒவ்வொரு எண்ணும் சரிபார்ப்புடன்</h1>
-    <p>KundliVed உங்கள் உலாவியிலேயே Swiss Ephemeris கொண்டு ஜாதகம் உருவாக்குகிறது —
-    வர்க்க வரைபடங்கள், தசைகள், ஷட்பலம், பொருத்தம் மற்றும் தினசரி பஞ்சாங்கம் உட்பட.
-    அயனாம்சமும் ஒவ்வொரு முறையும் வரைபடத்தில் அச்சிடப்படும்; பிறப்பு தரவு ஒருபோதும்
-    சேவையகத்திற்குச் செல்லாது.</p>
-    <ul class="tight">
-      <li><a href="/hi/panchang">தினசரி பஞ்சாங்கம் மற்றும் முகூர்த்தம் (இந்தி)</a></li>
-      <li><a href="/hi/compatibility">ஜாதகப் பொருத்தம் (இந்தி)</a></li>
-      <li>தினசரி ராசிபலன் தமிழில் விரைவில் — இப்போது செயலியில் தமிழ் தினசரி பார்வை உள்ளது.</li>
-    </ul>
-    <p><a class="cta" href="/?lang=ta">ஜாதக கால்குலேட்டரைத் திறக்கவும்</a></p>
-    <p class="muted">தமிழ் இடைமுகம் செயலியில் உள்ளது — மொழித் தேர்வில் தமிழைத் தேர்ந்தெடுக்கவும்.
-    English: <a href="/">KundliVed home</a> · हिंदी: <a href="/hi/">हिंदी मुख्य पृष्ठ</a></p>`,
+    <p class="muted">English: <a href="/">KundliVed home</a>।</p>`,
 });
 
 /* ---- Ayanamsa comparison ---- */
@@ -3351,8 +3298,8 @@ write("api/v1/index.json", JSON.stringify({
 /* 6g. SEO Round 3 (Dec 9, owner-approved "Do all" — sections B–E;    */
 /* A1 custom domain explicitly excluded). Benchmark flagship, the     */
 /* why-does-my-kundli-differ magnet, single-purpose calculators, the  */
-/* 2027 calendar cluster, houses reference, the Marathi rashifal      */
-/* pilot, the Show-Your-Math privacy page and the ayanamsa dataset.   */
+/* 2027 calendar cluster, houses reference, the Show-Your-Math       */
+/* privacy page and the ayanamsa dataset.                             */
 /* Everything computes from the site's own engine and published       */
 /* fixtures; no calculation code changes.                             */
 /* ------------------------------------------------------------------ */
@@ -4091,94 +4038,6 @@ write("api/v1/index.json", JSON.stringify({
     }
   }
 
-  /* ---------- C3: Marathi rashifal pilot ---------------------------- */
-  {
-    const anchor = { y: GY, m: GM, d: GD };
-    const resMr = computeDailyRashifal(engine, anchor, "en");
-    const delhiMr = computeDayFull(engine, DELHI, GY, GM, GD);
-    const wdMr = new Date(Date.UTC(GY, GM - 1, GD)).getUTCDay();
-    const dateMr = `${VARA_BY_LANG.mr[wdMr]}, ${GD} ${MONTHS_BY_LANG.mr[GM - 1]} ${GY}`;
-    const tithiMr = `${delhiMr.tithiNo <= 15 ? "शुक्ल पक्ष" : "कृष्ण पक्ष"} ${TITHI_BY_LANG.mr ? TITHI_BY_LANG.mr[delhiMr.tithiNo - 1] : delhiMr.tithi}`;
-    const FAQ_MR = [
-      { q: "दैनिक राशीभविष्य कशावर आधारित असते?", a: "चंद्र राशीवर. दिवसाचे वाचन चंद्रानुसार चालते — आजची त्याची राशी व नक्षत्र, आणि दिवसात राशीबदल होत असल्यास त्याची अचूक वेळ — तसेच शनि, गुरू, राहू व केतू यांच्या मंद गोचरांसह, तुमच्या चंद्र राशीपासून मोजलेले. प्रत्येक स्थिती स्विस एफेमेरिसने (निरयन, लाहिरी अयनांश) गणना करून तथ्य-तक्त्यात छापलेली आहे." },
-      { q: "हे पान कधी अद्ययावत होते?", a: "दररोज. हा URL नेहमी आजच्या गोचरांसह दिसतो — पान जागीच पुन्हा गणना होते, त्यामुळे दिनांकित संग्रह प्रती बनत नाहीत." },
-      { q: "आजचे शुभ व वर्जित वेळाखंड कोणते?", a: `पंचांगाचे वेळाखंड या पानावर दिल्लीसाठी छापलेले आहेत: राहू काळ (आज ${delhiMr.rahuKaal}) हा नवीन सुरुवातीसाठी परंपरेने वर्जित मानला जाणारा खंड आहे, आणि अभिजित मध्यान्ह मुहूर्त (${delhiMr.abhijitMuhurta || "आज परिभाषित नाही"}) हा शुभ मानला जाणारा खंड आहे.` },
-    ];
-    for (let s = 0; s < 12; s++) {
-      const row = resMr.rows[s];
-      const slug = slugify(row.sign);
-      const f = row.facts;
-      const signMr = SIGNS_MR[s];
-      const moonMr = SIGNS_MR[SIGNS.indexOf(f.moon.signName)];
-      const nakMr = NAKSHATRAS_MR[NAKSHATRAS.indexOf(f.moon.nakshatra)] || f.moon.nakshatra;
-      const slowRows = f.slow.map((x) => `<tr><td>${esc(PLANETS_MR[x.planet] || x.planet)}</td><td>${esc(SIGNS_MR[x.sign])}</td><td>${x.house}</td></tr>`).join("");
-      seoPage(`mr/rashifal/daily/${slug}/index.html`, {
-        title: `${signMr} दैनिक राशीभविष्य — ${dateMr}`,
-        description: `${signMr} दैनिक राशीभविष्य, ${dateMr}: चंद्र ${moonMr} राशीत (${nakMr}), शनि, गुरू, राहू, केतूचे भाव तुमच्या चंद्र राशीपासून — तथ्यांसह.`,
-        path: `/mr/rashifal/daily/${slug}`,
-        lang: "mr",
-        crumbs: [["मुख्य पृष्ठ", "/"], ["राशीभविष्य", "/rashifal/"], ["दैनिक", "/mr/rashifal/daily/"], [signMr, `/mr/rashifal/daily/${slug}`]],
-        jsonld: [faqLd(FAQ_MR)],
-        alternates: [
-          { hreflang: "en", href: `/rashifal/daily/${slug}/` },
-          { hreflang: "hi", href: `/hi/rashifal/daily/${slug}/` },
-          { hreflang: "mr", href: `/mr/rashifal/daily/${slug}/` },
-          { hreflang: "x-default", href: `/rashifal/daily/${slug}/` },
-        ],
-        related: [
-          [`${row.sign} daily rashifal (English)`, `/rashifal/daily/${slug}/`, "The same transits, in English."],
-          [`${row.sign} दैनिक राशिफल (हिन्दी)`, `/hi/rashifal/daily/${slug}/`, "तीच गोचरं, हिन्दीत."],
-          ["Daily Panchanga & Muhurta", "/panchang/", "Today's tithi, nakshatra and Rahu Kaal for your city."],
-        ],
-        body: `
-      <p class="kicker">दैनिक राशीभविष्य · चंद्र राशी</p>
-      <h1>${esc(signMr)} — दैनिक राशीभविष्य, ${dateMr}</h1>
-      <p>आज चंद्र <strong>${esc(moonMr)}</strong> राशीत आहे, ${esc(nakMr)} नक्षत्रात, पाद ${f.moon.pada}${f.moon.ingress ? `, आणि ${f.moon.ingress.time} IST वाजता <strong>${esc(SIGNS_MR[f.moon.ingress.toSign])}</strong> राशीत प्रवेश करतो` : ""}।
-      तुमच्या चंद्र राशीपासून (${esc(signMr)}) चंद्र आज ${f.moon.house} व्या भावात आहे${f.moon.ingress ? `, प्रवेशानंतर ${f.moon.ingress.house} व्या भावात` : ""}।
-      खालील तक्त्यातील प्रत्येक स्थिती आज 00:00 IST वाजता गणना केलेली आहे (निरयन, लाहिरी अयनांश) — हे पान केवळ शब्द नाही, तथ्ये छापते.</p>
-      <h2>आजच्या वाचनामागील गोचर तथ्ये</h2>
-      <table class="data"><thead><tr><th>ग्रह</th><th>आजची स्थिती</th><th>${esc(signMr)} पासून भाव</th></tr></thead>
-      <tbody>
-      <tr><td>चंद्र</td><td>${esc(moonMr)} — ${esc(nakMr)}, पाद ${f.moon.pada}${f.moon.ingress ? ` → ${f.moon.ingress.time} IST वाजता ${esc(SIGNS_MR[f.moon.ingress.toSign])} मध्ये प्रवेश` : ""}</td><td>${f.moon.house}${f.moon.ingress ? ` → ${f.moon.ingress.house}` : ""}</td></tr>
-      ${slowRows}
-      </tbody></table>
-      ${f.ingresses.length ? `<p>आजच: ${f.ingresses.map((g) => `${esc(PLANETS_MR[g.planet] || g.planet)} ${g.time} IST वाजता ${esc(SIGNS_MR[g.toSign])} राशीत प्रवेश करतो`).join("; ")}.</p>` : ""}
-      <h2>आजचे पंचांग तथ्य (दिल्ली, IST)</h2>
-      <div class="facts">
-        <div class="fact"><div class="k">तिथी</div><div class="v">${tithiMr}</div></div>
-        <div class="fact"><div class="k">नक्षत्र</div><div class="v">${esc(NAKSHATRAS_MR[NAKSHATRAS.indexOf(delhiMr.nakshatra.name)] || delhiMr.nakshatra.name)} · पाद ${delhiMr.nakshatra.pada}</div></div>
-        <div class="fact"><div class="k">सूर्योदय · सूर्यास्त</div><div class="v">${delhiMr.sunrise} · ${delhiMr.sunset}</div></div>
-        <div class="fact"><div class="k">राहू काळ</div><div class="v">${delhiMr.rahuKaal}</div></div>
-        <div class="fact"><div class="k">अभिजित मुहूर्त</div><div class="v">${delhiMr.abhijitMuhurta || "—"}</div></div>
-      </div>
-      <h2>सर्व १२ चंद्र राशी — आज</h2>
-      <ul class="tight">${resMr.rows.map((r2, i2) => `<li><a href="/mr/rashifal/daily/${slugify(r2.sign)}.html">${esc(SIGNS_MR[i2])} दैनिक राशीभविष्य</a></li>`).join("")}</ul>
-      <h2>लोक विचारतात</h2>
-      ${FAQ_MR.map((x) => `<h3>${esc(x.q)}</h3><p>${esc(x.a)}</p>`).join("")}
-      <p><a class="cta" href="/">तुमची कुंडली, दशा आणि गोचर — मोफत</a></p>`,
-      });
-    }
-    seoPage("mr/rashifal/daily/index.html", {
-      title: `दैनिक राशीभविष्य — सर्व १२ चंद्र राशी, ${dateMr}`,
-      description: `दैनिक राशीभविष्य, ${dateMr}: चंद्र ${esc(SIGNS_MR[SIGNS.indexOf(resMr.moon.signName)])} राशीत (${esc(NAKSHATRAS_MR[NAKSHATRAS.indexOf(resMr.moon.nakshatra)] || resMr.moon.nakshatra)}) — सर्व १२ चंद्र राशींसाठी आजची गोचर तथ्ये, दररोज अद्ययावत.`,
-      path: "/mr/rashifal/daily/",
-      lang: "mr",
-      crumbs: [["मुख्य पृष्ठ", "/"], ["राशीभविष्य", "/rashifal/"], ["दैनिक", "/mr/rashifal/daily/"]],
-      alternates: [
-        { hreflang: "en", href: "/rashifal/daily/" },
-        { hreflang: "hi", href: "/hi/rashifal/daily/" },
-        { hreflang: "mr", href: "/mr/rashifal/daily/" },
-        { hreflang: "x-default", href: "/rashifal/daily/" },
-      ],
-      body: `
-    <p class="kicker">दैनिक राशीभविष्य · चंद्र राशी</p>
-    <h1>दैनिक राशीभविष्य — ${dateMr}</h1>
-    <p>चंद्र आज <strong>${esc(SIGNS_MR[SIGNS.indexOf(resMr.moon.signName)])}</strong> राशीत आहे, ${esc(NAKSHATRAS_MR[NAKSHATRAS.indexOf(resMr.moon.nakshatra)] || resMr.moon.nakshatra)} नक्षत्रात${resMr.moon.ingress ? `, आणि ${resMr.moon.ingress.time} IST वाजता <strong>${esc(SIGNS_MR[resMr.moon.ingress.toSign])}</strong> राशीत प्रवेश करतो` : ""}।
-    खाली प्रत्येक राशीचे पान याच स्थितीवर व दिवसाच्या मंद गोचरांवर आधारित आहे — तथ्ये पानावर छापलेली आहेत. हे पान दररोज पुन्हा गणना होते; दिनांकित संग्रह प्रती बनत नाहीत.</p>
-    <div class="card"><ul class="tight">${resMr.rows.map((r, i2) => `<li><a href="/mr/rashifal/daily/${slugify(r.sign)}.html">${esc(SIGNS_MR[i2])}</a></li>`).join("")}</ul></div>
-    <p>इतर भाषा: <a href="/rashifal/daily/index.html">Daily rashifal in English</a> · <a href="/hi/rashifal/daily/index.html">दैनिक राशिफल हिन्दी में</a></p>`,
-    });
-  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -4202,6 +4061,7 @@ write("api/v1/index.json", JSON.stringify({
        via directory-derived guideUrls below (they were previously
        listed in BOTH sitemap-app.xml and sitemap-learn.xml). */
     if (p.startsWith("/guides/")) return false;
+    if (p.startsWith("/mr/") || p.startsWith("/ta/")) return false; // retired Marathi/Tamil routes
     return !genPrefixes.some((pre) => p.startsWith(pre));
   }).map((u) => {
     // Extensionless canonicals everywhere (audit finding 1): old locs
@@ -4226,11 +4086,11 @@ write("api/v1/index.json", JSON.stringify({
         alts = `\n    <xhtml:link rel="alternate" hreflang="en" href="${en}"/>`
           + `\n    <xhtml:link rel="alternate" hreflang="hi" href="${hi}"/>`
           + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${en}"/>`;
-      } else if (["/","/hi/","/mr/","/ta/"].includes(p)) {
-        alts = ["en:/","hi:/hi/","mr:/mr/","ta:/ta/","x-default:/"].map(x=>{const [h,href]=x.split(":");return `\n    <xhtml:link rel="alternate" hreflang="${h}" href="${SITE}${href}"/>`;}).join("");
-      } else if (/^\/(hi\/|mr\/)?rashifal\/daily\//.test(p)) {
-        const tail=p.replace(/^\/(hi\/|mr\/)?rashifal\/daily\//,"");
-        alts = [["en","/rashifal/daily/"],["hi","/hi/rashifal/daily/"],["mr","/mr/rashifal/daily/"]].map(([h,pre])=>`\n    <xhtml:link rel="alternate" hreflang="${h}" href="${SITE}${pre}${tail}"/>`).join("")
+      } else if (["/","/hi/"].includes(p)) {
+        alts = ["en:/","hi:/hi/","x-default:/"].map(x=>{const [h,href]=x.split(":");return `\n    <xhtml:link rel="alternate" hreflang="${h}" href="${SITE}${href}"/>`;}).join("");
+      } else if (/^\/(hi\/)?rashifal\/daily\//.test(p)) {
+        const tail=p.replace(/^\/(hi\/)?rashifal\/daily\//,"");
+        alts = [["en","/rashifal/daily/"],["hi","/hi/rashifal/daily/"]].map(([h,pre])=>`\n    <xhtml:link rel="alternate" hreflang="${h}" href="${SITE}${pre}${tail}"/>`).join("")
           + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/rashifal/daily/${tail}"/>`;
       }
       const lm = lastmods[u] ? `<lastmod>${lastmods[u]}</lastmod>` : "";
@@ -4260,13 +4120,13 @@ write("api/v1/index.json", JSON.stringify({
      is swept into sitemap-seo.xml and logged — retiring the flat
      sitemap must not silently drop coverage. */
   const dedupe = (urls) => [...new Set(urls)];
-  const rashifalUrls = dedupe([...fam("/rashifal/"), ...fam("/hi/rashifal/"), ...fam("/mr/rashifal/")]);
+  const rashifalUrls = dedupe([...fam("/rashifal/"), ...fam("/hi/rashifal/")]);
   const fams = {
     "sitemap-panchanga.xml": dedupe(fam("/panchanga/")),
     "sitemap-calendar.xml": dedupe(fam("/calendar/")),
     "sitemap-rashifal.xml": rashifalUrls,
     "sitemap-learn.xml": dedupe([...fam("/nakshatra/"), ...fam("/tithi/"), ...fam("/guides/"), ...guideUrls.filter((u) => !fam("/guides/").includes(u))]),
-    "sitemap-seo.xml": dedupe(seoUrls.map((p) => SITE + p).filter((u) => !dailyUrls.includes(u) && !u.replace(SITE, "").startsWith("/mr/rashifal/"))),
+    "sitemap-seo.xml": dedupe(seoUrls.map((p) => SITE + p).filter((u) => !dailyUrls.includes(u))),
     "sitemap-muhurta.xml": dedupe(fam("/muhurta/")),
     "sitemap-daily.xml": dedupe(dailyUrls),
     "sitemap-app.xml": dedupe(kept),
@@ -4288,7 +4148,7 @@ write("api/v1/index.json", JSON.stringify({
      their content genuinely changes every day (Round 2 rule — never
      bump a page whose content did not change). */
   const dailyLastmods = {};
-  const DATED_FAMS=["/rashifal/","/hi/rashifal/","/mr/rashifal/","/daily/","/panchanga/","/calendar/","/muhurta/","/rahu-kaal-today/","/choghadiya-today/","/panchang-today/","/tithi/","/nakshatra/"];
+  const DATED_FAMS=["/rashifal/","/hi/rashifal/","/daily/","/panchanga/","/calendar/","/muhurta/","/rahu-kaal-today/","/choghadiya-today/","/panchang-today/","/tithi/","/nakshatra/"];
   for (const u of generatedUrls) if (DATED_FAMS.some(pre=>u.startsWith(pre))) dailyLastmods[SITE+u]=GEN_DATE;
   for (const [file, urls] of Object.entries(fams)) {
     write(file, urlset(urls, dailyLastmods));
