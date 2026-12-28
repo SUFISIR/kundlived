@@ -108,7 +108,7 @@ export const PAGE_CSS = `
   .related li:first-child,.related-guides li:first-child { border-top:0; }
   .related li a,.related-guides li a { font-weight:650; }
   footer { background:var(--glass); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-card); margin-top:2.2rem; padding:1.4rem 1.35rem 1.1rem; color:var(--muted); font-size:.92rem; }
-  .footer-grid { display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:1.4rem; }
+  .footer-grid { display:grid; grid-template-columns:minmax(0,1.25fr) repeat(2,minmax(8rem,.8fr)); gap:1.4rem; }
   .footer-brand .logo { font-size:1.4rem; min-height:0; }
   .footer-brand p { margin:.45rem 0; }
   .footer-langs a { color:var(--navy); font-weight:600; text-decoration:none; display:inline-block; padding:.3rem .15rem; }
