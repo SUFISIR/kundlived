@@ -203,7 +203,7 @@ export function footerHtml(lang = "en", note = "") {
       </div>
       <div class="footer-legal">
         ${note ? `<p>${note}</p>` : ""}
-        <p>© KundliVed · AGPL-3.0 · <a href="https://github.com/SUFISIR/kundlived" rel="noopener">Source code</a> · <a href="/docs/licences/">Licences</a></p>
+        <p>© KundliVed · AGPL-3.0 · <a href="https://github.com/SUFISIR/kundlived" rel="noopener">Source code</a> · <a href="https://github.com/SUFISIR/kundlived/blob/main/docs/LICENCE-NOTES.md" rel="noopener">Licences</a></p>
       </div>
     </footer>`;
 }
