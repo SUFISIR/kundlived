@@ -641,10 +641,10 @@
             </div>
 
             <div class="toolbar toolbar-bottom no-print">
-              <span class="setting-label" id="chartDimLabel">Chart view:</span>
+              <span class="setting-label" id="chartDimLabel" data-i18n="chartViewLbl">Chart view:</span>
               <div class="seg seg-sm" role="group" aria-labelledby="chartDimLabel">
-                <button type="button" id="chartDim2d" aria-pressed="true">2D</button>
-                <button type="button" id="chartDim3d" aria-pressed="false">3D</button>
+                <button type="button" id="chartDim2d" aria-pressed="true" data-i18n="chartDim2dLbl">2D</button>
+                <button type="button" id="chartDim3d" aria-pressed="false" data-i18n="chartDim3dLbl">3D</button>
               </div>
               <span class="note-text" id="chart3dNote" role="status"></span>
             </div>
@@ -659,10 +659,10 @@
               <div class="chart3d-stage" id="chart3dStage" tabindex="0" role="img"
                    aria-label="3D zodiac ring. Generate a chart, then use the zoom and reset buttons, drag to rotate, or focus here and use arrow keys to rotate."></div>
               <div class="chart3d-controls">
-                <button type="button" class="btn-outline" id="chart3dZoomIn" aria-label="Zoom in on the 3D chart">Zoom +</button>
-                <button type="button" class="btn-outline" id="chart3dZoomOut" aria-label="Zoom out on the 3D chart">Zoom −</button>
-                <button type="button" class="btn-outline" id="chart3dReset">Reset view</button>
-                <span class="note-text">Drag to rotate · gold marker = Lagna · positions are the calculated sidereal longitudes from the table below.</span>
+                <button type="button" class="btn-outline" id="chart3dZoomIn" aria-label="Zoom in on the 3D chart" data-i18n="chart3dZoomInLbl">Zoom +</button>
+                <button type="button" class="btn-outline" id="chart3dZoomOut" aria-label="Zoom out on the 3D chart" data-i18n="chart3dZoomOutLbl">Zoom −</button>
+                <button type="button" class="btn-outline" id="chart3dReset" data-i18n="chart3dResetLbl">Reset view</button>
+                <span class="note-text" data-i18n="chart3dHint">Drag to rotate · gold marker = Lagna · positions are the calculated sidereal longitudes from the table below.</span>
               </div>
               <ul class="chart3d-list" id="chart3dList" aria-label="3D chart marker longitudes"></ul>
             </div>
