@@ -1884,24 +1884,41 @@
     <div class="wrap footer-inner">
       <div class="footer-brand">
         <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">❖</span> <b>KundliVed</b> <span lang="hi">कुंडली</span></a>
-        <p>Transparent Vedic astrology, calculated on your device.</p>
+        <p>Free, transparent Vedic astrology — Swiss Ephemeris calculations in your browser. For study and guidance only.</p>
       </div>
       <nav class="footer-group" aria-label="Explore">
-        <h3>Explore</h3>
-        <a href="#top">Kundli</a>
+        <h3 data-i18n="footerExplore">Explore</h3>
+        <a href="#top">Create your kundli</a>
         <a href="#daily">Daily &amp; Muhurta</a>
         <a href="#matching">Compatibility</a>
-        <a href="/guides/">Guides</a>
+        <details class="footer-guides">
+          <summary data-i18n="navGuides">Guides</summary>
+          <a href="/guides/">All guides</a>
+          <a href="/guides/how-to-read-your-chart">How to read your chart</a>
+          <a href="/guides/what-is-sade-sati">What is Sade Sati?</a>
+        </details>
       </nav>
       <nav class="footer-group" aria-label="Information">
-        <h3>Information</h3>
+        <h3 data-i18n="footerInfo">Information</h3>
         <a href="/about/">About</a>
-        <a href="/method/">Methodology</a>
-        <a href="/privacy/">Privacy</a>
         <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+      <nav class="footer-group" aria-label="Methodology and sources">
+        <h3 data-i18n="footerMethodology">Methodology</h3>
+        <a href="/method/">Methodology &amp; benchmark</a>
+        <details class="footer-guides">
+          <summary>More trust &amp; resources</summary>
+          <a href="/guides/accuracy">Accuracy</a>
+          <a href="/guides/corrections">Corrections log</a>
+          <a href="#sec-licences">Open-source licences</a>
+          <a href="/developers/">Developers &amp; API</a>
+          <a href="/press/">Press</a>
+          <a href="/feed.xml">RSS feed</a>
+        </details>
       </nav>
       <div class="footer-legal">
-        <p>For study and guidance only. © KundliVed · Open source under AGPL-3.0 · <a href="https://github.com/SUFISIR/kundlived" target="_blank" rel="noopener">Source code</a> · <a href="https://github.com/SUFISIR/kundlived/blob/main/docs/LICENCE-NOTES.md" target="_blank" rel="noopener">Open-source licences</a></p>
+        <p>© KundliVed. Open source under AGPL-3.0 (calculation engine: Swiss Ephemeris, AGPL-3.0-or-later) — <a href="https://github.com/SUFISIR/kundlived" target="_blank" rel="noopener">Source code</a> · <a href="#sec-licences" id="footerSourceLink">Licences &amp; Source</a></p>
       </div>
     </div>
   </footer>
