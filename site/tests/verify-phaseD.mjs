@@ -1,17 +1,18 @@
-// Phase D — Languages (Marathi + Tamil, dictionary-first).
-// Guards: (1) full key parity of the mr/ta UI dictionaries against the
-// Hindi dictionary (the reference set), (2) every data-i18n key used in
-// index.html exists in mr and ta, (3) the term dictionaries (grahas,
-// rashis, nakshatras, tithis, yogas, karanas, varas, months, festivals,
-// traditional months) are complete and in the right scripts, (4) the
-// audit-note strings exist for mr/ta, (5) the Moon-transit themes exist
-// for mr/ta, (6) the language menu + Tamil fonts are wired in the page.
-import { readFileSync } from "node:fs";
+// Languages — English + Hindi only (owner spec change 2026-12-28:
+// Marathi and Tamil removed; this suite previously guarded MR/TA
+// parity and now guards the EN/HI spec with the same rigour).
+// Guards: (1) the registry offers exactly en/hi, (2) every data-i18n
+// key used in index.html exists in the Hindi dictionary, (3) the Hindi
+// term dictionaries are complete and in Devanagari, (4) audit-note
+// strings exist for hi, (5) Moon-transit themes exist for hi,
+// (6) the language menu offers only English/Hindi, no Tamil fonts
+// remain, and retired MR/TA routes redirect to English.
+import { readFileSync, existsSync } from "node:fs";
 import {
-  HI, MR, TA, LANGS, STRINGS,
+  HI, LANGS, STRINGS,
   SIGNS_BY_LANG, PLANETS_BY_LANG, NAKSHATRAS_BY_LANG,
   TITHI_BY_LANG, PAKSHA_BY_LANG, YOGA_BY_LANG, KARANA_BY_LANG,
-  VARA_BY_LANG, MONTHS_BY_LANG, TRAD_MONTHS, FESTIVAL_BY_LANG,
+  VARA_BY_LANG, MONTHS_BY_LANG, FESTIVAL_BY_LANG,
 } from "../js/i18n.js";
 import { auditNoteText } from "../js/reconcile.js";
 import { MOON_TRANSIT_THEMES_BY_LANG } from "../js/daily.js";
@@ -20,90 +21,85 @@ let pass = 0, fail = 0;
 const bad = [];
 const ok = (name, cond, detail = "") => { if (cond) pass++; else { fail++; bad.push(name + (detail ? ` — ${detail}` : "")); } };
 
-// ---- registry ----
-ok("LANGS registers en/hi/mr/ta", ["en", "hi", "mr", "ta"].every((l) => LANGS[l] && LANGS[l].html));
-ok("STRINGS maps hi/mr/ta dictionaries", STRINGS.hi === HI && STRINGS.mr === MR && STRINGS.ta === TA);
-
-// ---- key parity: mr/ta cover every Hindi key, non-empty ----
-const hiKeys = Object.keys(HI);
-for (const [name, dict] of [["MR", MR], ["TA", TA]]) {
-  const missing = hiKeys.filter((k) => typeof dict[k] !== "string" || dict[k].trim() === "");
-  ok(`${name} covers all ${hiKeys.length} HI keys`, missing.length === 0, missing.slice(0, 8).join(","));
-}
+ok("LANGS registers exactly en/hi",
+  Object.keys(LANGS).sort().join(",") === "en,hi" && LANGS.en.html === "en" && LANGS.hi.html === "hi");
+ok("STRINGS maps only the Hindi dictionary", STRINGS.hi === HI && Object.keys(STRINGS).length === 1);
 for (const k of ["langNote", "methodLangNote"]) {
-  ok(`honesty keys present in hi/mr/ta (${k})`, [HI, MR, TA].every((d) => typeof d[k] === "string" && d[k].length > 20));
+  ok(`honesty key present in hi (${k})`, typeof HI[k] === "string" && HI[k].length > 20);
 }
-ok("langMenuLbl present in hi/mr/ta", [HI, MR, TA].every((d) => typeof d.langMenuLbl === "string" && d.langMenuLbl.length > 0));
+ok("langMenuLbl present in hi", typeof HI.langMenuLbl === "string" && HI.langMenuLbl.length > 0);
 
-// ---- static sweep: every data-i18n key in index.html exists in mr/ta ----
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const htmlKeys = [...new Set([...html.matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]))];
-for (const [name, dict] of [["MR", MR], ["TA", TA]]) {
-  const missing = htmlKeys.filter((k) => typeof dict[k] !== "string" || dict[k].trim() === "");
-  ok(`${name} covers all ${htmlKeys.length} data-i18n keys in index.html`, missing.length === 0, missing.slice(0, 8).join(","));
+{
+  const missing = htmlKeys.filter((k) => typeof HI[k] !== "string" || HI[k].trim() === "");
+  ok(`HI covers all ${htmlKeys.length} data-i18n keys in index.html`, missing.length === 0, missing.slice(0, 8).join(","));
 }
 
-// ---- script guards: TA values carry Tamil script, MR values Devanagari ----
-const TAMIL = /[\u0B80-\u0BFF]/, DEVA = /[\u0900-\u097F]/;
+const DEVA = /[\u0900-\u097F]/;
 const hasLetters = (v) => /[\p{L}]/u.test(v);
-for (const [name, dict, re] of [["TA", TA, TAMIL], ["MR", MR, DEVA]]) {
-  const wrong = Object.entries(dict).filter(([, v]) => hasLetters(v) && !re.test(v)).map(([k]) => k);
-  ok(`${name} values are in the right script`, wrong.length === 0, wrong.slice(0, 8).join(","));
+{
+  const wrong = Object.entries(HI).filter(([, v]) => hasLetters(v) && !DEVA.test(v)).map(([k]) => k);
+  ok("HI values are in Devanagari", wrong.length === 0, wrong.slice(0, 8).join(","));
 }
 
-// ---- term dictionaries ----
-for (const l of ["mr", "ta"]) {
-  ok(`${l} signs = 12`, SIGNS_BY_LANG[l].length === 12);
-  ok(`${l} planets = 10 name-keyed entries`,
-    Object.keys(PLANETS_BY_LANG[l]).length === 10 &&
-    ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu", "Lagna"].every((p) => PLANETS_BY_LANG[l][p]));
-  ok(`${l} nakshatras = 27`, NAKSHATRAS_BY_LANG[l].length === 27);
-  ok(`${l} tithis = 30`, TITHI_BY_LANG[l].length === 30);
-  ok(`${l} yogas = 27`, YOGA_BY_LANG[l].length === 27);
-  ok(`${l} karanas = 11`, Object.keys(KARANA_BY_LANG[l]).length === 11);
-  ok(`${l} varas = 7`, VARA_BY_LANG[l].length === 7);
-  ok(`${l} months = 12`, MONTHS_BY_LANG[l].length === 12);
-  ok(`${l} paksha pair`, PAKSHA_BY_LANG[l].Shukla && PAKSHA_BY_LANG[l].Krishna);
-  const festIds = Object.keys(FESTIVAL_BY_LANG.hi);
-  ok(`${l} festival names cover all ${festIds.length} festival ids`,
-    festIds.every((id) => typeof FESTIVAL_BY_LANG[l][id] === "string" && FESTIVAL_BY_LANG[l][id].length > 0),
-    festIds.filter((id) => !FESTIVAL_BY_LANG[l][id]).join(","));
-}
-ok("traditional months: mr 12 + ta 12", TRAD_MONTHS.mr.length === 12 && TRAD_MONTHS.ta.length === 12);
+ok("hi signs = 12", SIGNS_BY_LANG.hi.length === 12);
+ok("hi planets = 10 name-keyed entries",
+  Object.keys(PLANETS_BY_LANG.hi).length === 10 &&
+  ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu", "Lagna"].every((p) => PLANETS_BY_LANG.hi[p]));
+ok("hi nakshatras = 27", NAKSHATRAS_BY_LANG.hi.length === 27);
+ok("hi tithis = 30", TITHI_BY_LANG.hi.length === 30);
+ok("hi yogas = 27", YOGA_BY_LANG.hi.length === 27);
+ok("hi karanas = 11", Object.keys(KARANA_BY_LANG.hi).length === 11);
+ok("hi varas = 7", VARA_BY_LANG.hi.length === 7);
+ok("hi months = 12", MONTHS_BY_LANG.hi.length === 12);
+ok("hi paksha pair", PAKSHA_BY_LANG.hi.Shukla && PAKSHA_BY_LANG.hi.Krishna);
+ok("no mr/ta term dictionaries remain",
+  [SIGNS_BY_LANG, PLANETS_BY_LANG, NAKSHATRAS_BY_LANG, TITHI_BY_LANG, YOGA_BY_LANG,
+   KARANA_BY_LANG, VARA_BY_LANG, MONTHS_BY_LANG, FESTIVAL_BY_LANG]
+    .every((d) => !("mr" in d) && !("ta" in d)));
 const festSrc = readFileSync(new URL("../js/festivals.js", import.meta.url), "utf8");
 ok("festival dictionary ids all exist in festivals.js",
   Object.keys(FESTIVAL_BY_LANG.hi).every((id) => festSrc.includes(`id: "${id}"`)) &&
   Object.keys(FESTIVAL_BY_LANG.hi).length === 15);
-ok("anchors: TA Aries/Aswini/Chithirai", SIGNS_BY_LANG.ta[0] === "மேஷம்" && NAKSHATRAS_BY_LANG.ta[0] === "அஸ்வினி" && TRAD_MONTHS.ta[0] === "சித்திரை");
-ok("anchors: MR Tula/Mars/Chaitra", SIGNS_BY_LANG.mr[6] === "तूळ" && PLANETS_BY_LANG.mr.Mars === "मंगळ" && TRAD_MONTHS.mr[0] === "चैत्र");
-ok("anchors: TA tithi Purnima/Amavasya", TITHI_BY_LANG.ta[14] === "பௌர்ணமி" && TITHI_BY_LANG.ta[29] === "அமாவாசை");
-ok("anchors: MR Sunday/Monday vara", VARA_BY_LANG.mr[0] === "रविवार" && VARA_BY_LANG.ta[1] === "திங்கள்");
+ok("anchors: HI Aries/Ashwini", SIGNS_BY_LANG.hi[0] === "मेष" && NAKSHATRAS_BY_LANG.hi[0] === "अश्विनी");
+ok("anchors: HI tithi Purnima/Amavasya", TITHI_BY_LANG.hi[14] === "पूर्णिमा" && TITHI_BY_LANG.hi[29] === "अमावस्या");
+ok("anchors: HI Sunday/Monday vara", VARA_BY_LANG.hi[0] === "रविवार" && VARA_BY_LANG.hi[1] === "सोमवार");
 
-// ---- audit notes in mr/ta ----
-ok("audit note mr (off state) is Marathi", DEVA.test(auditNoteText(null, false, "mr").text));
-ok("audit note ta (asleep state) is Tamil", TAMIL.test(auditNoteText(null, true, "ta").text));
-ok("audit note mr matched keeps the locked marker", auditNoteText({ state: "matched" }, true, "mr").text.includes("matched ✓"));
-ok("audit note ta delta renders parts", auditNoteText({ state: "delta", diffs: [{ name: "Moon", diff: 0.5 }] }, true, "ta").text.includes("Moon"));
+ok("audit note hi (off state) is Hindi", DEVA.test(auditNoteText(null, false, "hi").text));
+ok("audit note hi matched keeps the locked marker", auditNoteText({ state: "matched" }, true, "hi").text.includes("matched ✓"));
+ok("audit note hi delta renders parts", auditNoteText({ state: "delta", diffs: [{ name: "Moon", diff: 0.5 }] }, true, "hi").text.includes("Moon"));
 
-// ---- daily themes in mr/ta ----
-ok("Moon transit themes: mr/ta 12 each",
-  MOON_TRANSIT_THEMES_BY_LANG.mr.length === 12 && MOON_TRANSIT_THEMES_BY_LANG.ta.length === 12 &&
-  TAMIL.test(MOON_TRANSIT_THEMES_BY_LANG.ta[0]) && DEVA.test(MOON_TRANSIT_THEMES_BY_LANG.mr[0]));
+ok("Moon transit themes: hi 12, no mr/ta",
+  MOON_TRANSIT_THEMES_BY_LANG.hi.length === 12 && DEVA.test(MOON_TRANSIT_THEMES_BY_LANG.hi[0]) &&
+  !("mr" in MOON_TRANSIT_THEMES_BY_LANG) && !("ta" in MOON_TRANSIT_THEMES_BY_LANG));
 
-// ---- page wiring ----
-ok("index.html: four language choices in the menu",
-  ["en", "hi", "mr", "ta"].every((l) => html.includes(`data-lang="${l}"`)));
-ok("index.html: Tamil fonts in the font pipeline",
-  html.includes("Noto+Sans+Tamil") && html.includes("Noto+Serif+Tamil"));
+ok("index.html: language menu offers only en/hi",
+  html.includes('data-lang="en"') && html.includes('data-lang="hi"') &&
+  !html.includes('data-lang="mr"') && !html.includes('data-lang="ta"'));
+ok("index.html: hreflang en/hi/x-default only",
+  html.includes('hreflang="en"') && html.includes('hreflang="hi"') && html.includes('hreflang="x-default"') &&
+  !html.includes('hreflang="mr"') && !html.includes('hreflang="ta"'));
+ok("index.html: no Tamil fonts in the font pipeline",
+  !html.includes("Noto+Sans+Tamil") && !html.includes("Noto+Serif+Tamil") && html.includes("Noto+Sans+Devanagari"));
 ok("index.html: Method language note present", html.includes('data-i18n="methodLangNote"'));
 const app = readFileSync(new URL("../js/app.js", import.meta.url), "utf8");
 ok("app.js: setLang + STRINGS-driven applyLang + kv-lang persistence",
   app.includes("function setLang(") && app.includes("STRINGS[lang]") && app.includes('"kv-lang"'));
-ok("app.js: tx() four-way picker defined", app.includes("const tx = (en, hi, mr, ta)"));
+ok("app.js: tx() two-way EN/HI picker defined", app.includes("const tx = (en, hi)"));
+ok("app.js: retired language choice is cleared, not applied",
+  app.includes('localStorage.removeItem("kv-lang")'));
 ok("app.js: no leftover binary lang ternaries on string literals",
   !/lang === "hi" \? "/.test(app.replace(/const hi\w? = lang === "hi";/g, "")));
 ok("app.js: no references to the retired HI-only name arrays",
   !/\b(NAKSHATRAS_HI|SIGNS_HI|PLANETS_HI|MONTHS_HI)\b/.test(app));
+
+ok("site/mr and site/ta trees are removed",
+  !existsSync(new URL("../mr/", import.meta.url)) && !existsSync(new URL("../ta/", import.meta.url)));
+const redirects = readFileSync(new URL("../_redirects", import.meta.url), "utf8");
+ok("_redirects sends /mr/ and /ta/ to English equivalents",
+  redirects.includes("/mr/rashifal/daily/:sign/ /rashifal/daily/:sign/ 301") &&
+  redirects.includes("/mr/ / 301") && redirects.includes("/ta/ / 301"));
 
 console.log(`verify-phaseD: ${pass} passed, ${fail} failed`);
 for (const b of bad) console.log("  FAIL:", b);

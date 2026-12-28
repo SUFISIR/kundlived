@@ -26,8 +26,6 @@ const SIGNS = [
 ];
 const ELEMENTS = {
   hi: { Fire: "अग्नि", Earth: "पृथ्वी", Air: "वायु", Water: "जल" },
-  mr: { Fire: "अग्नी", Earth: "पृथ्वी", Air: "वायू", Water: "जल" },
-  ta: { Fire: "நெருப்பு", Earth: "நிலம்", Air: "காற்று", Water: "நீர்" },
 };
 
 const wheel = document.getElementById("zodiacWheel");

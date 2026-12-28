@@ -16,7 +16,7 @@
  * the explicit choice and followed the OS only.
  *
  * Fonts: the same Google Fonts stylesheet URL as site/index.html
- * (Cormorant Garamond + Inter + Noto Devanagari/Tamil, display=swap),
+ * (Cormorant Garamond + Inter + Noto Devanagari, display=swap),
  * so the families named in the CSS actually load and the stylesheet
  * is cache-shared with the homepage. CSP already allows the origins;
  * the privacy page wording was updated in the same change.
@@ -42,7 +42,7 @@ export const HEAD_EXTRAS = `  <meta name="theme-color" content="#FAF8F1">
   <script>try{var t=localStorage.getItem("kv-theme");if(t!=="dark"&&t!=="light"&&t!=="paper"){var m=localStorage.getItem("kundlived-theme");t=(m==="dark"||m==="light")?m:null;}if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@500;600&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Serif+Tamil:wght@500;600&display=swap" rel="stylesheet">`;
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@500;600&display=swap" rel="stylesheet">`;
 
 const LIGHT_VARS = `--bg:#FAF8F1; --bg2:#F0EEE7; --surface:#FFFFFF; --glass:rgba(255,255,255,.84); --surface-2:#F0EEE7; --ink:#172033; --muted:#687184; --accent:#A61C1C; --accent-hover:#8C1616; --on-accent:#FFFFFF; --gold:#B78A32; --gold-hi:#DFBD72; --gold-text:#8A6414; --gold-soft:#F7ECD2; --navy:#365C96; --border:rgba(90,75,45,.16); --focus:#365C96; --kicker:#8A6414; --star:rgba(54,92,150,.20); --star-2:rgba(183,138,50,.26); --shadow-card:0 1px 2px rgba(23,32,51,.05),0 14px 34px -22px rgba(23,32,51,.30); --shadow-pop:0 28px 60px -28px rgba(23,32,51,.38); color-scheme:light;`;
 const DARK_VARS = `--bg:#070B18; --bg2:#0D1426; --surface:#111C30; --glass:rgba(19,29,49,.88); --surface-2:#0D1426; --ink:#F4F1E9; --muted:#A0ACC0; --accent:#E45A64; --accent-hover:#F0808A; --on-accent:#070B18; --gold:#D9B35E; --gold-hi:#F0D48C; --gold-text:#D9B35E; --gold-soft:#2A2118; --navy:#72A9F7; --border:rgba(220,190,120,.17); --focus:#72A9F7; --kicker:#D9B35E; --star:rgba(244,241,233,.55); --star-2:rgba(114,169,247,.45); --shadow-card:0 1px 2px rgba(0,0,0,.40),0 16px 36px -22px rgba(0,0,0,.75); --shadow-pop:0 30px 64px -28px rgba(0,0,0,.80); color-scheme:dark;`;
@@ -54,7 +54,7 @@ export const PAGE_CSS = `
   @media print { :root { ${LIGHT_VARS} --shadow-card:none; --shadow-pop:none; } }
   * { box-sizing: border-box; }
   html { overflow-x: clip; }
-  body { margin:0; color:var(--ink); font-family:"Inter","Noto Sans Devanagari","Noto Sans Tamil",system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:clip;
+  body { margin:0; color:var(--ink); font-family:"Inter","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; overflow-x:clip;
     background:radial-gradient(60rem 34rem at 85% -10%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 62%),radial-gradient(52rem 30rem at -10% 22%,color-mix(in srgb,var(--navy) 13%,transparent),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2) 55%,var(--bg)); }
   body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background-size:720px 720px;
     background-image:radial-gradient(1.5px 1.5px at 12% 18%,var(--star),transparent 60%),radial-gradient(1px 1px at 28% 64%,var(--star-2),transparent 60%),radial-gradient(1.5px 1.5px at 44% 10%,var(--star),transparent 60%),radial-gradient(1px 1px at 61% 38%,var(--star),transparent 60%),radial-gradient(2px 2px at 76% 14%,var(--star-2),transparent 60%),radial-gradient(1px 1px at 88% 52%,var(--star),transparent 60%),radial-gradient(1.5px 1.5px at 8% 82%,var(--star-2),transparent 60%),radial-gradient(1px 1px at 36% 90%,var(--star),transparent 60%),radial-gradient(1.5px 1.5px at 68% 78%,var(--star),transparent 60%),radial-gradient(1px 1px at 94% 86%,var(--star-2),transparent 60%); }
@@ -62,7 +62,7 @@ export const PAGE_CSS = `
   .wrap { position:relative; z-index:1; max-width:48rem; margin:0 auto; padding:1.25rem 1.1rem 3rem; }
   header.site { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; padding:.65rem .9rem; margin-bottom:1.6rem; background:var(--glass); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-card); }
   @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { header.site,.card,.fact,.related,.related-guides,footer,.bottom-nav { backdrop-filter:blur(14px) saturate(1.12); -webkit-backdrop-filter:blur(14px) saturate(1.12); } }
-  .logo { font-family:"Cormorant Garamond","Noto Serif Devanagari","Noto Serif Tamil",Georgia,"Times New Roman",serif; font-size:1.55rem; font-weight:700; color:var(--ink); text-decoration:none; display:inline-flex; align-items:center; gap:.45rem; min-height:46px; }
+  .logo { font-family:"Cormorant Garamond","Noto Serif Devanagari",Georgia,"Times New Roman",serif; font-size:1.55rem; font-weight:700; color:var(--ink); text-decoration:none; display:inline-flex; align-items:center; gap:.45rem; min-height:46px; }
   .logo-mark { color:var(--gold-text); font-size:1.15rem; }
   .logo b { color:var(--accent); }
   .logo:hover { color:var(--ink); }
@@ -70,9 +70,9 @@ export const PAGE_CSS = `
   header.site nav a:hover { color:var(--ink); border-color:var(--gold); }
   nav.crumbs { font-size:.92rem; color:var(--muted); margin-bottom:1rem; }
   nav.crumbs a { color:var(--navy); font-weight:600; text-decoration:none; display:inline-block; padding:.35rem .1rem; }
-  h1 { font-family:"Cormorant Garamond","Noto Serif Devanagari","Noto Serif Tamil",Georgia,"Times New Roman",serif; font-size:clamp(2rem,6vw,2.9rem); font-weight:600; line-height:1.12; letter-spacing:-.01em; margin:.2rem 0 .6rem; overflow-wrap:break-word; }
-  h2 { font-family:"Cormorant Garamond","Noto Serif Devanagari","Noto Serif Tamil",Georgia,"Times New Roman",serif; font-size:clamp(1.45rem,4vw,1.9rem); font-weight:600; line-height:1.18; margin:1.9rem 0 .45rem; }
-  h3 { font-family:"Cormorant Garamond","Noto Serif Devanagari","Noto Serif Tamil",Georgia,"Times New Roman",serif; font-size:1.3rem; font-weight:600; line-height:1.25; }
+  h1 { font-family:"Cormorant Garamond","Noto Serif Devanagari",Georgia,"Times New Roman",serif; font-size:clamp(2rem,6vw,2.9rem); font-weight:600; line-height:1.12; letter-spacing:-.01em; margin:.2rem 0 .6rem; overflow-wrap:break-word; }
+  h2 { font-family:"Cormorant Garamond","Noto Serif Devanagari",Georgia,"Times New Roman",serif; font-size:clamp(1.45rem,4vw,1.9rem); font-weight:600; line-height:1.18; margin:1.9rem 0 .45rem; }
+  h3 { font-family:"Cormorant Garamond","Noto Serif Devanagari",Georgia,"Times New Roman",serif; font-size:1.3rem; font-weight:600; line-height:1.25; }
   .kicker { color:var(--kicker); font-weight:700; letter-spacing:.1em; text-transform:uppercase; font-size:.78rem; }
   .muted { color:var(--muted); }
   a { text-underline-offset:3px; }
@@ -112,7 +112,7 @@ export const PAGE_CSS = `
   .footer-brand .logo { font-size:1.4rem; min-height:0; }
   .footer-brand p { margin:.45rem 0; }
   .footer-langs a { color:var(--navy); font-weight:600; text-decoration:none; display:inline-block; padding:.3rem .15rem; }
-  .footer-group h3 { font-family:"Inter","Noto Sans Devanagari","Noto Sans Tamil",system-ui,sans-serif; font-size:.8rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--gold-text); margin:.2rem 0 .55rem; }
+  .footer-group h3 { font-family:"Inter","Noto Sans Devanagari",system-ui,sans-serif; font-size:.8rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--gold-text); margin:.2rem 0 .55rem; }
   .footer-group a { display:flex; align-items:center; min-height:34px; color:var(--muted); text-decoration:none; padding:.18rem 0; }
   .footer-group a:hover { color:var(--ink); text-decoration:underline; }
   .footer-legal { border-top:1px solid var(--border); margin-top:1.1rem; padding-top:.85rem; font-size:.85rem; }
@@ -152,13 +152,9 @@ export const PAGE_CSS = `
 const FOOTER_LABELS = {
   en: { explore: "Explore", info: "Information", method: "Methodology" },
   hi: { explore: "जानें", info: "जानकारी", method: "पद्धति" },
-  mr: { explore: "जाणून घ्या", info: "माहिती", method: "पद्धत" },
-  ta: { explore: "ஆராயுங்கள்", info: "தகவல்", method: "முறை" },
 };
 const LANG_NOTE = {
   hi: "<p>नोट: शीर्षक और लेबल हिन्दी में हैं; लंबा विवरण अभी अंग्रेज़ी में है।</p>",
-  mr: "<p>टीप: शीर्षके आणि लेबल मराठीत आहेत; तपशीलवार मजकूर सध्या इंग्रजीत आहे.</p>",
-  ta: "<p>குறிப்பு: தலைப்புகள் மற்றும் லேபிள்கள் தமிழில் உள்ளன; விரிவான உரை இப்போது ஆங்கிலத்தில் உள்ளது.</p>",
 };
 
 /** Compact premium footer, matching the app shell: brand + one-line
@@ -173,7 +169,7 @@ export function footerHtml(lang = "en", note = "") {
           <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">❖</span> Kundli<b>Ved</b></a>
           <p>Free, transparent Vedic astrology — Swiss Ephemeris calculations in your browser, every setting printed on your chart. For study and guidance only.</p>
           ${LANG_NOTE[lang] || ""}
-          <p class="footer-langs"><a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a></p>
+          <p class="footer-langs"><a href="/hi/">हिन्दी</a></p>
         </div>
         <nav class="footer-group" aria-label="${L.explore}">
           <h3>${L.explore}</h3>
@@ -215,8 +211,6 @@ export function footerHtml(lang = "en", note = "") {
 const NAV_LABELS = {
   en: ["Home", "Kundli", "Tools", "Profile"],
   hi: ["होम", "कुंडली", "टूल्स", "प्रोफ़ाइल"],
-  mr: ["होम", "कुंडली", "टूल्स", "प्रोफाइल"],
-  ta: ["முகப்பு", "ஜாதகம்", "கருவிகள்", "சுயவிவரம்"],
 };
 const NAV_ICONS = [
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
@@ -263,7 +257,7 @@ export function pageShell({ title, description, path, crumbs = [], jsonld = [], 
   const altTags = alternates.map((a) =>
     `  <link rel="alternate" hreflang="${esc(a.hreflang)}" href="${SITE}${esc(a.href)}">`).join("\n");
   const rel = (related === undefined ? RELATED_DEFAULT : related).slice(0, 4);
-  const REL_H={hi:"संबंधित उपकरण और मार्गदर्शिकाएँ",mr:"संबंधित साधने आणि मार्गदर्शके",ta:"தொடர்புடைய கருவிகள் மற்றும் வழிகாட்டிகள்"};
+  const REL_H={hi:"संबंधित उपकरण और मार्गदर्शिकाएँ"};
   const relatedHtml = rel.length ? `
     <section class="related">
       <h2>${REL_H[lang]||"Related Tools &amp; Guides"}</h2>

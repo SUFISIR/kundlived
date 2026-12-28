@@ -23,12 +23,10 @@ let panelSeq=0;
 const panel = (title, body) => { const id="deep-panel-"+(++panelSeq); return `<details class="deep-panel" id="${id}" open><summary class="panel-head" style="margin-top:1.2rem"><h3 style="display:inline">${esc(title)}</h3></summary>${body}</details>`; };
 // In-sign degree display: never round up to an impossible 30.0°.
 const deg = (d) => Math.min(Math.max(d, 0), 29.99).toFixed(2) + "°";
-// Panel-title i18n (HI/MR/TA); body notes remain English and are
+// Panel-title i18n (HI); body notes remain English and are
 // labelled as such in the section intro by app.js.
 const TITLES = {
   hi: { nadi: "नाड़ी — भृगु नंदी गहन पठन + चंद्र कला अंश", axis: "राहु–केतु अक्ष", nakshatra: "नक्षत्र गहन — पद, तारा बल, गंडांत", s16: "षोडशवर्ग — सभी 16 चार्ट एक स्थान पर", functional: "कार्यात्मक प्रकृति", conditional: "सशर्त दशाएँ", yoga: "विस्तारित योग जाँच", profession: "व्यवसाय पैनल", vedha: "गोचर वेध आज", doubleTransit: "द्वि-गोचर खिड़कियाँ — गुरु + शनि", muhurta: "मुहूर्त गतिविधि जाँच", kakshya: "कक्ष्या बिंदु — गोचर समर्थन", remedies: "उपाय — तार्किक, व्यावहारिक, आधुनिक", combined: "सम्पूर्ण विश्लेषण — संयुक्त पूर्ण विश्लेषण" },
-  mr: { nadi: "नाडी — भृगु नंदी सखोल वाचन + चंद्र कला अंश", axis: "राहू–केतू अक्ष", nakshatra: "नक्षत्र सखोल — पद, तारा बल, गंडांत", s16: "षोडशवर्ग — सर्व 16 चार्ट एकाच ठिकाणी", functional: "कार्यात्मक स्वभाव", conditional: "अटींसह दशा", yoga: "विस्तारित योग तपासणी", profession: "व्यवसाय पॅनेल", vedha: "गोचर वेध आज", doubleTransit: "द्वि-गोचर खिडक्या — गुरु + शनी", muhurta: "मुहूर्त क्रिया तपासणी", kakshya: "कक्ष्या बिंदू — गोचर आधार", remedies: "उपाय — तार्किक, व्यावहारिक, आधुनिक", combined: "संपूर्ण विश्लेषण — एकत्रित पूर्ण विश्लेषण" },
-  ta: { nadi: "நாடி — பிருகு நந்தி ஆழ் வாசிப்பு + சந்திர கலா அம்சம்", axis: "ராகு–கேது அச்சு", nakshatra: "நட்சத்திர ஆழம் — பாதம், தாரா பலம், கண்டாந்தம்", s16: "ஷோடசவர்க்கம் — 16 வரைபடங்களும் ஒரே இடத்தில்", functional: "செயல்பாட்டு இயல்பு", conditional: "நிபந்தனை தசைகள்", yoga: "விரிவாக்கப்பட்ட யோக சோதனை", profession: "தொழில் பலகை", vedha: "கோசார வேதை இன்று", doubleTransit: "இரட்டை கோசார சாளரங்கள் — குரு + சனி", muhurta: "முகூர்த்த செயல் சோதனை", kakshya: "கக்ஷ்யா பிந்து — கோசார ஆதரவு", remedies: "பரிகாரம் — தர்க்கரீதியான, நடைமுறை, நவீன", combined: "சம்பூர்ண விச்லேஷணம் — ஒருங்கிணைந்த முழு பகுப்பாய்வு" },
 };
 
 const SIGN_LORDS = ["Mars","Venus","Mercury","Moon","Sun","Mercury","Venus","Mars","Jupiter","Saturn","Saturn","Jupiter"];
@@ -216,7 +214,7 @@ export function renderDeepPanels(chart, adv, opts = {}) {
       secs + conv + note(comb.disclaimer || "Methods are shown side by side with their labels; convergence is noted only where two or more methods point to the same graha. No accuracy percentage is claimed.")));
   } catch (e) { out.push(panel("Combined analysis", note("Unavailable: " + e.message))); }
 
-  const DISC={hi:"नोट: पैनल शीर्षक हिन्दी में हैं; विस्तृत विवरण अभी अंग्रेज़ी में है।",mr:"टीप: पॅनेल शीर्षके मराठीत आहेत; तपशीलवार मजकूर सध्या इंग्रजीत आहे.",ta:"குறிப்பு: பலகைத் தலைப்புகள் தமிழில் உள்ளன; விரிவான உரை இப்போது ஆங்கிலத்தில் உள்ளது."};
+  const DISC={hi:"नोट: पैनल शीर्षक हिन्दी में हैं; विस्तृत विवरण अभी अंग्रेज़ी में है।"};
   const disc = DISC[opts.lang] ? `<p class="note-text" lang="${opts.lang}">${DISC[opts.lang]}</p>` : "";
   const titles=[...out.join("").matchAll(/id="(deep-panel-\d+)"[^>]*><summary[^>]*><h3[^>]*>([^<]+)</g)];
   const index = titles.length?`<nav class="deep-index" aria-label="Complete analysis index"><strong>Index:</strong> ${titles.map(m=>`<a href="#${m[1]}">${esc(m[2].split(" (")[0])}</a>`).join(" · ")}</nav>`:"";
@@ -225,9 +223,7 @@ export function renderDeepPanels(chart, adv, opts = {}) {
 
 /* Vastu interactive block: selects per room, evaluated on-device. */
 const VASTU_L={en:{intro:"Optional: tell us where each room sits (direction from the centre of the home). Checked on this device only; no score, no demolition or product advice — usage rearrangement suggestions only, each rule labelled classical-theme or modern convention.",notset:"— not set —",btn:"Check Vastu",empty:"Please choose the direction of at least one room first.",fail:"Vastu check failed: "},
-hi:{intro:"वैकल्पिक: बताएं प्रत्येक कमरा कहाँ है (घर के केंद्र से दिशा)। केवल इस डिवाइस पर जाँच; कोई स्कोर या तोड़-फोड़ सलाह नहीं।",notset:"— नहीं चुना —",btn:"वास्तु जाँचें",empty:"पहले कम से कम एक कमरे की दिशा चुनें।",fail:"वास्तु जाँच विफल: "},
-mr:{intro:"ऐच्छिक: प्रत्येक खोली कुठे आहे ते सांगा (घराच्या केंद्रापासून दिशा). फक्त या डिव्हाइसवर तपासणी; गुण किंवा पाडापाडीचा सल्ला नाही.",notset:"— निवडले नाही —",btn:"वास्तू तपासा",empty:"आधी किमान एका खोलीची दिशा निवडा.",fail:"वास्तू तपासणी अयशस्वी: "},
-ta:{intro:"விருப்பம்: ஒவ்வொரு அறையும் எங்குள்ளது என்று கூறுங்கள் (வீட்டின் மையத்திலிருந்து திசை). இந்த சாதனத்தில் மட்டும் சோதனை; மதிப்பெண் அல்லது இடிப்பு ஆலோசனை இல்லை.",notset:"— தேர்வு செய்யவில்லை —",btn:"வாஸ்து சோதிக்கவும்",empty:"முதலில் குறைந்தது ஒரு அறையின் திசையைத் தேர்ந்தெடுக்கவும்.",fail:"வாஸ்து சோதனை தோல்வி: "}};
+hi:{intro:"वैकल्पिक: बताएं प्रत्येक कमरा कहाँ है (घर के केंद्र से दिशा)। केवल इस डिवाइस पर जाँच; कोई स्कोर या तोड़-फोड़ सलाह नहीं।",notset:"— नहीं चुना —",btn:"वास्तु जाँचें",empty:"पहले कम से कम एक कमरे की दिशा चुनें।",fail:"वास्तु जाँच विफल: "}};
 export function vastuFormHtml(lang="en") { const L=VASTU_L[lang]||VASTU_L.en;
   const dirs = DIRECTIONS.map((d) => `<option value="${esc(d.code || d)}">${esc(d.name || d.code || d)}</option>`).join("");
   const rooms = VASTU_RULES.map((r) =>
