@@ -2,28 +2,28 @@
  "city": "Surat",
  "citySlug": "surat",
  "state": "Gujarat",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:17",
- "sunset": "18:00",
+ "date": "2026-12-28",
+ "weekday": "Monday (Somavara)",
+ "sunrise": "07:18",
+ "sunset": "18:01",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Panchami",
+  "number": 20
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 2,
-  "lord": "Jupiter"
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
  },
- "yoga": "Brahma",
+ "yoga": "Priti",
  "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:18 – 12:38",
- "yamaganda": "15:19 – 16:39",
- "gulika": "08:37 – 09:57",
+ "moonSign": "Leo",
+ "rahuKaal": "08:38 – 09:59",
+ "yamaganda": "11:19 – 12:40",
+ "gulika": "14:00 – 15:20",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.234
+  "valueDeg": 24.2341
  },
  "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

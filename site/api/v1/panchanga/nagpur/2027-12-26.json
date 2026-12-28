@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-26",
+ "city": "Nagpur",
+ "citySlug": "nagpur",
+ "place": {
+  "lat": 21.1458,
+  "lon": 79.0882,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "06:52",
+ "sunset": "17:35",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Shula",
+ "karana": "Vishti",
+ "moonSign": "Scorpio",
+ "rahuKaal": "16:15 – 17:35",
+ "abhijitMuhurta": "11:52 – 12:35"
+}
