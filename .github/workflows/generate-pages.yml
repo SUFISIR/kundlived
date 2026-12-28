@@ -29,7 +29,12 @@ name: generate-pages
 #      declare a workflow_dispatch trigger) and waits for the run
 #      whose headSha is the bot commit — run conclusion success
 #      means both required jobs (verify + verify-api) passed on
-#      exactly the PR head commit;
+#      exactly the PR head commit. Dispatched-run check runs are
+#      not associated with the PR, so branch protection cannot see
+#      them (merge BLOCKED, proven 2026-12-28); on success the
+#      workflow therefore mirrors the result as commit statuses
+#      verify/verify-api on the head SHA, which the required-check
+#      contexts accept;
 #   5. merges the PR (merge commit, branch deleted). The branch
 #      starts up to date (created from main HEAD); if main moved
 #      meanwhile and strict protection reports the PR BEHIND, the
@@ -73,6 +78,7 @@ permissions:
   pull-requests: write
   actions: write
   issues: write
+  statuses: write
 
 # A manual dispatch must not race the scheduled run's push.
 concurrency:
@@ -208,6 +214,19 @@ jobs:
                 echo "verify run $run_id: status=$status conclusion=${conclusion:-pending} $run_url"
                 if [ "$status" = "completed" ]; then
                   if [ "$conclusion" = "success" ]; then
+                    # Check runs from a workflow_dispatch run are not
+                    # associated with the PR, so branch protection
+                    # never sees them and the merge stays BLOCKED
+                    # (proven 2026-12-28, run 52233140929 / PR #9).
+                    # Mirror the genuinely-passed result as commit
+                    # statuses on the exact head SHA; required-check
+                    # contexts verify/verify-api accept these.
+                    for ctx in verify verify-api; do
+                      gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$sha" \
+                        -f state=success -f context="$ctx" \
+                        -f description="Passed in dispatched verify run $run_id on this commit" \
+                        -f target_url="$run_url" --jq '.context + " " + .state'
+                    done
                     return 0
                   fi
                   echo "::error::Dispatched verify run $run_id concluded '$conclusion': $run_url"
