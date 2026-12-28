@@ -45,8 +45,8 @@ Headless Chromium (Playwright shell) against the served site:
   kundli.js + advanced.js + charts.js: **12/12 PASS, zero console
   errors** — engine loads, golden values reproduce in-browser, all
   three chart styles render.
-- Integrated page loads with no uncaught JS errors; hero screenshot
-  (`tests/screenshot-hero.png`) confirms the v3 design live.
+- Integrated page loads with no uncaught JS errors; hero screenshot confirmed the v3 design live (duplicate file removed
+  2026-12-28; identical copy kept at `images/press-homepage.png`).
 
 ## Bugs found by the gate and fixed (reported, not hidden)
 1. **Abda/Masa bala for pre-1951 births** — JS `%` is a remainder, not
