@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-27",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Monday (Somavara)",
+ "sunrise": "07:16",
+ "sunset": "17:27",
+ "tithi": "Amavasya",
+ "tithiNo": 30,
+ "nakshatra": {
+  "name": "Moola",
+  "pada": 1,
+  "lord": "Ketu"
+ },
+ "yoga": "Ganda",
+ "karana": "Chatushpada",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "08:32 – 09:49",
+ "abhijitMuhurta": "12:01 – 12:42"
+}

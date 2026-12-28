@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-26",
+ "city": "Bhopal",
+ "citySlug": "bhopal",
+ "place": {
+  "lat": 23.2599,
+  "lon": 77.4126,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Sunday (Ravivara)",
+ "sunrise": "07:03",
+ "sunset": "17:37",
+ "tithi": "Chaturdashi",
+ "tithiNo": 29,
+ "nakshatra": {
+  "name": "Jyeshtha",
+  "pada": 1,
+  "lord": "Mercury"
+ },
+ "yoga": "Shula",
+ "karana": "Vishti",
+ "moonSign": "Scorpio",
+ "rahuKaal": "16:18 – 17:37",
+ "abhijitMuhurta": "11:59 – 12:41"
+}

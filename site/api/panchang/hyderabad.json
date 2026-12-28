@@ -2,28 +2,28 @@
  "city": "Hyderabad",
  "citySlug": "hyderabad",
  "state": "Telangana",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "06:47",
- "sunset": "17:44",
+ "date": "2026-12-28",
+ "weekday": "Monday (Somavara)",
+ "sunrise": "06:48",
+ "sunset": "17:46",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Panchami",
+  "number": 20
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 1,
-  "lord": "Jupiter"
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
  },
- "yoga": "Brahma",
+ "yoga": "Priti",
  "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "10:53 – 12:16",
- "yamaganda": "15:00 – 16:22",
- "gulika": "08:09 – 09:31",
+ "moonSign": "Leo",
+ "rahuKaal": "08:10 – 09:32",
+ "yamaganda": "10:55 – 12:17",
+ "gulika": "13:39 – 15:02",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.234
+  "valueDeg": 24.2341
  },
  "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

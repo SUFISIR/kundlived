@@ -2,28 +2,28 @@
  "city": "Ludhiana",
  "citySlug": "ludhiana",
  "state": "Punjab",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:26",
- "sunset": "17:26",
+ "date": "2026-12-28",
+ "weekday": "Monday (Somavara)",
+ "sunrise": "07:27",
+ "sunset": "17:28",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Panchami",
+  "number": 20
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 2,
-  "lord": "Jupiter"
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
  },
- "yoga": "Brahma",
+ "yoga": "Priti",
  "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "11:11 – 12:26",
- "yamaganda": "14:56 – 16:11",
- "gulika": "08:41 – 09:56",
+ "moonSign": "Leo",
+ "rahuKaal": "08:42 – 09:57",
+ "yamaganda": "11:12 – 12:28",
+ "gulika": "13:43 – 14:58",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.234
+  "valueDeg": 24.2341
  },
  "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

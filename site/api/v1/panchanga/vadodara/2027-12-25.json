@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-25",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "07:17",
+ "sunset": "17:56",
+ "tithi": "Trayodashi",
+ "tithiNo": 28,
+ "nakshatra": {
+  "name": "Anuradha",
+  "pada": 2,
+  "lord": "Saturn"
+ },
+ "yoga": "Dhriti",
+ "karana": "Gara",
+ "moonSign": "Scorpio",
+ "rahuKaal": "09:57 – 11:17",
+ "abhijitMuhurta": "12:15 – 12:58"
+}

@@ -2,28 +2,28 @@
  "city": "Ranchi",
  "citySlug": "ranchi",
  "state": "Jharkhand",
- "date": "2026-12-25",
- "weekday": "Friday (Shukravara)",
- "sunrise": "06:31",
- "sunset": "17:05",
+ "date": "2026-12-28",
+ "weekday": "Monday (Somavara)",
+ "sunrise": "06:32",
+ "sunset": "17:07",
  "tithi": {
-  "name": "Dwitiya",
-  "number": 17
+  "name": "Panchami",
+  "number": 20
  },
  "nakshatra": {
-  "name": "Punarvasu",
-  "pada": 1,
-  "lord": "Jupiter"
+  "name": "Magha",
+  "pada": 3,
+  "lord": "Ketu"
  },
- "yoga": "Brahma",
+ "yoga": "Priti",
  "karana": "Taitila",
- "moonSign": "Gemini",
- "rahuKaal": "10:29 – 11:48",
- "yamaganda": "14:27 – 15:46",
- "gulika": "07:50 – 09:10",
+ "moonSign": "Leo",
+ "rahuKaal": "07:52 – 09:11",
+ "yamaganda": "10:30 – 11:50",
+ "gulika": "13:09 – 14:28",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.234
+  "valueDeg": 24.2341
  },
  "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",
