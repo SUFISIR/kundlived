@@ -1066,3 +1066,25 @@ button,a.btn-primary,a.btn-outline,.seg button,.result-tabs button{min-height:44
 @media (prefers-color-scheme:dark){:root:not([data-theme]){--border-strong:#7A74A8}}
 :root[data-theme="dark"]{--border-strong:#7A74A8}
 input,select,textarea{border-color:var(--border-strong)}
+
+
+/* Compact footer and related-link declutter (Dec 2026). */
+.kv-footer .footer-grid { grid-template-columns: minmax(0,1.5fr) repeat(2,minmax(0,1fr)); gap:1.5rem; }
+.kv-footer .footer-brand { max-width:28rem; }
+.kv-footer .footer-group a { min-height:30px; }
+.footer-more { margin-top:.35rem; }
+.footer-more > summary { cursor:pointer; color:var(--accent); font-weight:650; padding:.35rem 0; }
+.footer-more[open] { padding-bottom:.35rem; }
+.footer-more > a { padding-left:.65rem; font-size:.92em; }
+.related-collapsible { padding:.8rem 1rem; }
+.related-collapsible > summary { cursor:pointer; display:flex; align-items:center; justify-content:space-between; font-weight:650; color:var(--ink); list-style:none; }
+.related-collapsible > summary::-webkit-details-marker { display:none; }
+.related-collapsible[open] > summary { margin-bottom:.45rem; }
+.related-collapsible ul { margin-top:.25rem; }
+@media (max-width:768px) {
+  .kv-footer .footer-grid { grid-template-columns:1fr 1fr; gap:1rem; }
+  .kv-footer .footer-brand { grid-column:1/-1; }
+}
+@media (max-width:420px) {
+  .kv-footer .footer-grid { grid-template-columns:1fr; }
+}
