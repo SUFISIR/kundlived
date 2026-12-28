@@ -234,6 +234,10 @@ check("crawl: zero broken internal links in the deployed tree", broken.length ==
       check(`hreflang cluster /${r}/ has ${l}`, h.includes(`hreflang="${l}"`));
   }
   check("app hreflang mr/ta", app.includes('hreflang="mr"') && app.includes('hreflang="ta"'));
+  // Regression (audit 2026-12-27): homepage carried a second, partial
+  // hreflang block (en/hi/x-default duplicated) below the JSON-LD.
+  const appLangs = hreflangsOf(app).map(([l]) => l);
+  check("app: no duplicate hreflang values", new Set(appLangs).size === appLangs.length);
 }
 
 /* ---- 5. visible-text guard: no raw repo address, no placeholder -- */
