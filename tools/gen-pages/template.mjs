@@ -108,13 +108,16 @@ export const PAGE_CSS = `
   .related li:first-child,.related-guides li:first-child { border-top:0; }
   .related li a,.related-guides li a { font-weight:650; }
   footer { background:var(--glass); border:1px solid var(--border); border-radius:var(--radius-lg); box-shadow:var(--shadow-card); margin-top:2.2rem; padding:1.4rem 1.35rem 1.1rem; color:var(--muted); font-size:.92rem; }
-  .footer-grid { display:grid; grid-template-columns:minmax(0,1.25fr) repeat(2,minmax(8rem,.8fr)); gap:1.4rem; }
+  .footer-grid { display:grid; grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(8rem,.8fr)); gap:1.4rem; }
   .footer-brand .logo { font-size:1.4rem; min-height:0; }
   .footer-brand p { margin:.45rem 0; }
   .footer-langs a { color:var(--navy); font-weight:600; text-decoration:none; display:inline-block; padding:.3rem .15rem; }
   .footer-group h3 { font-family:"Inter","Noto Sans Devanagari","Noto Sans Tamil",system-ui,sans-serif; font-size:.8rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--gold-text); margin:.2rem 0 .55rem; }
-  .footer-group a { display:flex; align-items:center; min-height:34px; color:var(--muted); text-decoration:none; padding:.18rem 0; }
+  .footer-group a { display:flex; align-items:center; min-height:44px; color:var(--muted); text-decoration:none; padding:.35rem 0; }
   .footer-group a:hover { color:var(--ink); text-decoration:underline; }
+  .footer-more > summary { display:flex; align-items:center; min-height:44px; cursor:pointer; color:var(--muted); padding:.35rem 0; list-style:none; }
+  .footer-more > summary::-webkit-details-marker { display:none; }
+  .footer-more[open] > summary { color:var(--ink); }
   .footer-legal { border-top:1px solid var(--border); margin-top:1.1rem; padding-top:.85rem; font-size:.85rem; }
   .footer-legal p { margin:.3rem 0; }
   .footer-legal a { color:var(--navy); }
