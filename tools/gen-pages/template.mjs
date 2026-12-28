@@ -171,9 +171,7 @@ export function footerHtml(lang = "en", note = "") {
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">❖</span> Kundli<b>Ved</b></a>
-          <p>Clear, transparent Vedic astrology. Calculations run in your browser. For study and guidance only.</p>
-          ${LANG_NOTE[lang] || ""}
-          <p class="footer-langs"><a href="/hi/">हिन्दी</a> · <a href="/mr/">मराठी</a> · <a href="/ta/">தமிழ்</a></p>
+          <p>Transparent Vedic astrology, calculated on your device.</p>
         </div>
         <nav class="footer-group" aria-label="${L.explore}">
           <h3>${L.explore}</h3>
@@ -182,28 +180,17 @@ export function footerHtml(lang = "en", note = "") {
           <a href="/kundli-matching/">Compatibility</a>
           <a href="/guides/">Guides</a>
         </nav>
-        <nav class="footer-group" aria-label="${L.info}">
-          <h3>About &amp; trust</h3>
-          <a href="/about/">About KundliVed</a>
-          <a href="/method/">Method &amp; benchmark</a>
+        <nav class="footer-group" aria-label="Information">
+          <h3>Information</h3>
+          <a href="/about/">About</a>
+          <a href="/method/">Methodology</a>
           <a href="/privacy/">Privacy</a>
           <a href="/contact/">Contact</a>
-          <details class="footer-more">
-            <summary>More resources</summary>
-            <a href="/developers/">Developers &amp; API</a>
-            <a href="/press/">Press</a>
-            <a href="/follow/">Follow KundliVed</a>
-            <a href="/feed.xml">RSS feed</a>
-            <a href="/guides/accuracy">Accuracy</a>
-            <a href="/guides/corrections">Corrections log</a>
-            <a href="/api/v1/index.json">Static JSON API</a>
-            <a href="/widget/">Panchang Widget</a>
-          </details>
         </nav>
       </div>
       <div class="footer-legal">
         ${note ? `<p>${note}</p>` : ""}
-        <p>© KundliVed · AGPL-3.0 · <a href="https://github.com/SUFISIR/kundlived" rel="noopener">Source code</a> · <a href="https://github.com/SUFISIR/kundlived/blob/main/docs/LICENCE-NOTES.md" rel="noopener">Licences</a></p>
+        <p>For study and guidance only. © KundliVed · Open source under AGPL-3.0 · <a href="https://github.com/SUFISIR/kundlived" rel="noopener">Source code</a> · <a href="https://github.com/SUFISIR/kundlived/blob/main/docs/LICENCE-NOTES.md" rel="noopener">Open-source licences</a></p>
       </div>
     </footer>`;
 }
