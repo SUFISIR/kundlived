@@ -2,28 +2,28 @@
  "city": "Agra",
  "citySlug": "agra",
  "state": "Uttar Pradesh",
- "date": "2026-12-28",
- "weekday": "Monday (Somavara)",
- "sunrise": "07:10",
- "sunset": "17:28",
+ "date": "2026-12-30",
+ "weekday": "Wednesday (Budhavara)",
+ "sunrise": "07:11",
+ "sunset": "17:29",
  "tithi": {
-  "name": "Panchami",
-  "number": 20
+  "name": "Saptami",
+  "number": 22
  },
  "nakshatra": {
-  "name": "Magha",
+  "name": "Uttara Phalguni",
   "pada": 3,
-  "lord": "Ketu"
+  "lord": "Sun"
  },
- "yoga": "Priti",
- "karana": "Taitila",
- "moonSign": "Leo",
- "rahuKaal": "08:27 – 09:44",
- "yamaganda": "11:02 – 12:19",
- "gulika": "13:36 – 14:53",
+ "yoga": "Saubhagya",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:20 – 13:37",
+ "yamaganda": "08:28 – 09:45",
+ "gulika": "11:03 – 12:20",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2341
+  "valueDeg": 24.2342
  },
  "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

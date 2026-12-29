@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-28",
+ "city": "Vadodara",
+ "citySlug": "vadodara",
+ "place": {
+  "lat": 22.3072,
+  "lon": 73.1812,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:19",
+ "sunset": "17:58",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Kimstughna",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "15:18 – 16:38",
+ "abhijitMuhurta": "12:17 – 12:59"
+}

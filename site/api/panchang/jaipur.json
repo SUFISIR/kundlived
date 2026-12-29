@@ -2,28 +2,28 @@
  "city": "Jaipur",
  "citySlug": "jaipur",
  "state": "Rajasthan",
- "date": "2026-12-28",
- "weekday": "Monday (Somavara)",
- "sunrise": "07:18",
- "sunset": "17:37",
+ "date": "2026-12-30",
+ "weekday": "Wednesday (Budhavara)",
+ "sunrise": "07:19",
+ "sunset": "17:39",
  "tithi": {
-  "name": "Panchami",
-  "number": 20
+  "name": "Saptami",
+  "number": 22
  },
  "nakshatra": {
-  "name": "Magha",
+  "name": "Uttara Phalguni",
   "pada": 3,
-  "lord": "Ketu"
+  "lord": "Sun"
  },
- "yoga": "Priti",
- "karana": "Taitila",
- "moonSign": "Leo",
- "rahuKaal": "08:36 – 09:53",
- "yamaganda": "11:10 – 12:28",
- "gulika": "13:45 – 15:03",
+ "yoga": "Saubhagya",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:29 – 13:46",
+ "yamaganda": "08:36 – 09:54",
+ "gulika": "11:11 – 12:29",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2341
+  "valueDeg": 24.2342
  },
  "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",
