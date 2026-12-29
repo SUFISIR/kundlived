@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-28",
+ "city": "Jaipur",
+ "citySlug": "jaipur",
+ "place": {
+  "lat": 26.9124,
+  "lon": 75.7873,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Tuesday (Mangalavara)",
+ "sunrise": "07:18",
+ "sunset": "17:37",
+ "tithi": "Pratipada",
+ "tithiNo": 1,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 1,
+  "lord": "Venus"
+ },
+ "yoga": "Vriddhi",
+ "karana": "Kimstughna",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "15:02 – 16:20",
+ "abhijitMuhurta": "12:07 – 12:48"
+}

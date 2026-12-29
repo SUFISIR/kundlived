@@ -2,28 +2,28 @@
  "city": "Ahmedabad",
  "citySlug": "ahmedabad",
  "state": "Gujarat",
- "date": "2026-12-28",
- "weekday": "Monday (Somavara)",
+ "date": "2026-12-29",
+ "weekday": "Tuesday (Mangalavara)",
  "sunrise": "07:23",
  "sunset": "17:59",
  "tithi": {
-  "name": "Panchami",
-  "number": 20
+  "name": "Shashthi",
+  "number": 21
  },
  "nakshatra": {
-  "name": "Magha",
+  "name": "Purva Phalguni",
   "pada": 3,
-  "lord": "Ketu"
+  "lord": "Venus"
  },
- "yoga": "Priti",
- "karana": "Taitila",
+ "yoga": "Ayushman",
+ "karana": "Vanija",
  "moonSign": "Leo",
- "rahuKaal": "08:42 – 10:02",
- "yamaganda": "11:21 – 12:41",
- "gulika": "14:00 – 15:20",
+ "rahuKaal": "15:20 – 16:40",
+ "yamaganda": "10:02 – 11:22",
+ "gulika": "12:41 – 14:01",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2341
+  "valueDeg": 24.2342
  },
  "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",
