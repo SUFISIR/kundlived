@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-29",
+ "city": "Rajkot",
+ "citySlug": "rajkot",
+ "place": {
+  "lat": 22.3039,
+  "lon": 70.8022,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "07:29",
+ "sunset": "18:08",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 1,
+  "lord": "Sun"
+ },
+ "yoga": "Dhruva",
+ "karana": "Balava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "12:48 – 14:08",
+ "abhijitMuhurta": "12:27 – 13:09"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-29",
+ "city": "Lucknow",
+ "citySlug": "lucknow",
+ "place": {
+  "lat": 26.8467,
+  "lon": 80.9462,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Wednesday (Budhavara)",
+ "sunrise": "06:58",
+ "sunset": "17:17",
+ "tithi": "Dwitiya",
+ "tithiNo": 2,
+ "nakshatra": {
+  "name": "Purva Ashadha",
+  "pada": 4,
+  "lord": "Venus"
+ },
+ "yoga": "Dhruva",
+ "karana": "Balava",
+ "moonSign": "Sagittarius",
+ "rahuKaal": "12:08 – 13:25",
+ "abhijitMuhurta": "11:47 – 12:28"
+}

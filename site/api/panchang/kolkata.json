@@ -2,28 +2,28 @@
  "city": "Kolkata",
  "citySlug": "kolkata",
  "state": "West Bengal",
- "date": "2026-12-28",
- "weekday": "Monday (Somavara)",
+ "date": "2026-12-30",
+ "weekday": "Wednesday (Budhavara)",
  "sunrise": "06:19",
- "sunset": "16:56",
+ "sunset": "16:58",
  "tithi": {
-  "name": "Panchami",
-  "number": 20
+  "name": "Saptami",
+  "number": 22
  },
  "nakshatra": {
-  "name": "Magha",
+  "name": "Uttara Phalguni",
   "pada": 3,
-  "lord": "Ketu"
+  "lord": "Sun"
  },
- "yoga": "Priti",
- "karana": "Taitila",
- "moonSign": "Leo",
- "rahuKaal": "07:38 – 08:58",
- "yamaganda": "10:18 – 11:37",
- "gulika": "12:57 – 14:17",
+ "yoga": "Saubhagya",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "11:38 – 12:58",
+ "yamaganda": "07:39 – 08:59",
+ "gulika": "10:19 – 11:38",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2341
+  "valueDeg": 24.2342
  },
  "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",

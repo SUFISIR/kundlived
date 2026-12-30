@@ -2,28 +2,28 @@
  "city": "Prayagraj",
  "citySlug": "prayagraj",
  "state": "Uttar Pradesh",
- "date": "2026-12-28",
- "weekday": "Monday (Somavara)",
+ "date": "2026-12-30",
+ "weekday": "Wednesday (Budhavara)",
  "sunrise": "06:51",
- "sunset": "17:16",
+ "sunset": "17:18",
  "tithi": {
-  "name": "Panchami",
-  "number": 20
+  "name": "Saptami",
+  "number": 22
  },
  "nakshatra": {
-  "name": "Magha",
+  "name": "Uttara Phalguni",
   "pada": 3,
-  "lord": "Ketu"
+  "lord": "Sun"
  },
- "yoga": "Priti",
- "karana": "Taitila",
- "moonSign": "Leo",
- "rahuKaal": "08:09 – 09:27",
- "yamaganda": "10:45 – 12:04",
- "gulika": "13:22 – 14:40",
+ "yoga": "Saubhagya",
+ "karana": "Bava",
+ "moonSign": "Virgo",
+ "rahuKaal": "12:05 – 13:23",
+ "yamaganda": "08:10 – 09:28",
+ "gulika": "10:46 – 12:05",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
-  "valueDeg": 24.2341
+  "valueDeg": 24.2342
  },
  "ephemeris": "Swiss Ephemeris 3.02.00 (JPL DE441)",
  "conventions": "Tithi, nakshatra, yoga and karana at sunrise; sunrise = centre of the Sun's disc, no refraction (PyJHora convention); all times IST (UTC+05:30).",
