@@ -2,25 +2,25 @@
  "city": "Guwahati",
  "citySlug": "guwahati",
  "state": "Assam",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "06:13",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "06:14",
  "sunset": "16:37",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "11:25 – 12:43",
- "yamaganda": "07:31 – 08:49",
- "gulika": "10:07 – 11:25",
+ "rahuKaal": "12:43 – 14:01",
+ "yamaganda": "06:14 – 07:32",
+ "gulika": "08:50 – 10:07",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

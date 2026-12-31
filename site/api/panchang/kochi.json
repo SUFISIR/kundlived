@@ -2,25 +2,25 @@
  "city": "Kochi",
  "citySlug": "kochi",
  "state": "Kerala",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "06:44",
  "sunset": "18:10",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:27 – 13:53",
- "yamaganda": "08:10 – 09:35",
- "gulika": "11:01 – 12:27",
+ "rahuKaal": "13:53 – 15:19",
+ "yamaganda": "06:44 – 08:10",
+ "gulika": "09:36 – 11:02",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

@@ -2,25 +2,25 @@
  "city": "Nagpur",
  "citySlug": "nagpur",
  "state": "Maharashtra",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "06:54",
  "sunset": "17:38",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:16 – 13:36",
- "yamaganda": "08:14 – 09:35",
- "gulika": "10:55 – 12:16",
+ "rahuKaal": "13:37 – 14:57",
+ "yamaganda": "06:54 – 08:14",
+ "gulika": "09:35 – 10:56",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

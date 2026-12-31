@@ -2,25 +2,25 @@
  "city": "Ludhiana",
  "citySlug": "ludhiana",
  "state": "Punjab",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "07:28",
- "sunset": "17:29",
+ "sunset": "17:30",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:29 – 13:44",
- "yamaganda": "08:43 – 09:58",
- "gulika": "11:13 – 12:28",
+ "rahuKaal": "13:44 – 14:59",
+ "yamaganda": "07:28 – 08:43",
+ "gulika": "09:58 – 11:14",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

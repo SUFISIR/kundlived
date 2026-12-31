@@ -2,25 +2,25 @@
  "city": "Indore",
  "citySlug": "indore",
  "state": "Madhya Pradesh",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "07:10",
- "sunset": "17:47",
+ "sunset": "17:48",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:28 – 13:48",
- "yamaganda": "08:29 – 09:49",
- "gulika": "11:09 – 12:28",
+ "rahuKaal": "13:49 – 15:08",
+ "yamaganda": "07:10 – 08:30",
+ "gulika": "09:49 – 11:09",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

@@ -2,25 +2,25 @@
  "city": "Jaipur",
  "citySlug": "jaipur",
  "state": "Rajasthan",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "07:19",
  "sunset": "17:39",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:29 – 13:46",
- "yamaganda": "08:36 – 09:54",
- "gulika": "11:11 – 12:29",
+ "rahuKaal": "13:47 – 15:04",
+ "yamaganda": "07:19 – 08:37",
+ "gulika": "09:54 – 11:12",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

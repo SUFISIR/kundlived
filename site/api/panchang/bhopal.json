@@ -2,25 +2,25 @@
  "city": "Bhopal",
  "citySlug": "bhopal",
  "state": "Madhya Pradesh",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "07:05",
- "sunset": "17:40",
+ "sunset": "17:41",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:22 – 13:42",
- "yamaganda": "08:24 – 09:43",
- "gulika": "11:03 – 12:22",
+ "rahuKaal": "13:42 – 15:02",
+ "yamaganda": "07:05 – 08:24",
+ "gulika": "09:44 – 11:03",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

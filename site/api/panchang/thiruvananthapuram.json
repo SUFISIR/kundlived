@@ -2,25 +2,25 @@
  "city": "Thiruvananthapuram",
  "citySlug": "thiruvananthapuram",
  "state": "Kerala",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "06:39",
  "sunset": "18:10",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:24 – 13:51",
- "yamaganda": "08:05 – 09:31",
- "gulika": "10:58 – 12:24",
+ "rahuKaal": "13:51 – 15:17",
+ "yamaganda": "06:39 – 08:06",
+ "gulika": "09:32 – 10:58",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

@@ -2,25 +2,25 @@
  "city": "Vadodara",
  "citySlug": "vadodara",
  "state": "Gujarat",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "07:20",
  "sunset": "17:59",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:39 – 13:59",
- "yamaganda": "08:39 – 09:59",
- "gulika": "11:19 – 12:39",
+ "rahuKaal": "14:00 – 15:20",
+ "yamaganda": "07:20 – 08:40",
+ "gulika": "10:00 – 11:20",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

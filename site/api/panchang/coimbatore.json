@@ -2,25 +2,25 @@
  "city": "Coimbatore",
  "citySlug": "coimbatore",
  "state": "Tamil Nadu",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "06:43",
- "sunset": "18:05",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "06:44",
+ "sunset": "18:06",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:24 – 13:49",
- "yamaganda": "08:08 – 09:34",
- "gulika": "10:59 – 12:24",
+ "rahuKaal": "13:50 – 15:15",
+ "yamaganda": "06:43 – 08:09",
+ "gulika": "09:34 – 10:59",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342
