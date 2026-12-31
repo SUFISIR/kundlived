@@ -2,25 +2,25 @@
  "city": "Kolkata",
  "citySlug": "kolkata",
  "state": "West Bengal",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "06:19",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "06:20",
  "sunset": "16:58",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "11:38 – 12:58",
- "yamaganda": "07:39 – 08:59",
- "gulika": "10:19 – 11:38",
+ "rahuKaal": "12:59 – 14:19",
+ "yamaganda": "06:20 – 07:39",
+ "gulika": "08:59 – 10:19",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

@@ -2,25 +2,25 @@
  "city": "Hisar",
  "citySlug": "hisar",
  "state": "Haryana",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "07:24",
- "sunset": "17:34",
+ "sunset": "17:35",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:29 – 13:45",
- "yamaganda": "08:40 – 09:57",
- "gulika": "11:13 – 12:29",
+ "rahuKaal": "13:46 – 15:02",
+ "yamaganda": "07:24 – 08:41",
+ "gulika": "09:57 – 11:13",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

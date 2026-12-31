@@ -2,25 +2,25 @@
  "city": "Pune",
  "citySlug": "pune",
  "state": "Maharashtra",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "07:09",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "07:10",
  "sunset": "18:04",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:36 – 13:58",
- "yamaganda": "08:31 – 09:53",
- "gulika": "11:15 – 12:36",
+ "rahuKaal": "13:59 – 15:21",
+ "yamaganda": "07:10 – 08:32",
+ "gulika": "09:53 – 11:15",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

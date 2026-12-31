@@ -2,25 +2,25 @@
  "city": "Madurai",
  "citySlug": "madurai",
  "state": "Tamil Nadu",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "06:36",
- "sunset": "18:02",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "06:37",
+ "sunset": "18:03",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:19 – 13:45",
- "yamaganda": "08:02 – 09:28",
- "gulika": "10:54 – 12:19",
+ "rahuKaal": "13:46 – 15:11",
+ "yamaganda": "06:37 – 08:03",
+ "gulika": "09:28 – 10:54",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

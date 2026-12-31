@@ -2,25 +2,25 @@
  "city": "Chandigarh",
  "citySlug": "chandigarh",
  "state": "Chandigarh",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "07:24",
- "sunset": "17:26",
+ "sunset": "17:27",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:25 – 13:40",
- "yamaganda": "08:39 – 09:54",
- "gulika": "11:10 – 12:25",
+ "rahuKaal": "13:41 – 14:56",
+ "yamaganda": "07:24 – 08:39",
+ "gulika": "09:55 – 11:10",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

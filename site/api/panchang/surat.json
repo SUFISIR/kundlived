@@ -2,25 +2,25 @@
  "city": "Surat",
  "citySlug": "surat",
  "state": "Gujarat",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "07:19",
  "sunset": "18:03",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:41 – 14:01",
- "yamaganda": "08:39 – 10:00",
- "gulika": "11:20 – 12:41",
+ "rahuKaal": "14:02 – 15:22",
+ "yamaganda": "07:19 – 08:40",
+ "gulika": "10:00 – 11:21",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

@@ -2,25 +2,25 @@
  "city": "Ranchi",
  "citySlug": "ranchi",
  "state": "Jharkhand",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "06:33",
- "sunset": "17:08",
+ "sunset": "17:09",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "11:51 – 13:10",
- "yamaganda": "07:53 – 09:12",
- "gulika": "10:31 – 11:51",
+ "rahuKaal": "13:11 – 14:30",
+ "yamaganda": "06:33 – 07:53",
+ "gulika": "09:12 – 10:32",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

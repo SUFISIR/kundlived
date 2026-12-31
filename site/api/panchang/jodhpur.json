@@ -2,25 +2,25 @@
  "city": "Jodhpur",
  "citySlug": "jodhpur",
  "state": "Rajasthan",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "07:28",
- "sunset": "17:51",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "07:29",
+ "sunset": "17:52",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:40 – 13:58",
- "yamaganda": "08:46 – 10:04",
- "gulika": "11:22 – 12:40",
+ "rahuKaal": "13:58 – 15:16",
+ "yamaganda": "07:29 – 08:47",
+ "gulika": "10:05 – 11:22",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

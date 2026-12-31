@@ -2,25 +2,25 @@
  "city": "Raipur",
  "citySlug": "raipur",
  "state": "Chhattisgarh",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "06:44",
- "sunset": "17:27",
+ "sunset": "17:28",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:05 – 13:26",
- "yamaganda": "08:04 – 09:24",
- "gulika": "10:45 – 12:05",
+ "rahuKaal": "13:26 – 14:47",
+ "yamaganda": "06:44 – 08:04",
+ "gulika": "09:25 – 10:45",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

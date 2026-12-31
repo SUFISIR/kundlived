@@ -2,25 +2,25 @@
  "city": "Amritsar",
  "citySlug": "amritsar",
  "state": "Punjab",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "07:33",
- "sunset": "17:31",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "07:34",
+ "sunset": "17:32",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:32 – 13:47",
- "yamaganda": "08:48 – 10:03",
- "gulika": "11:18 – 12:32",
+ "rahuKaal": "13:48 – 15:03",
+ "yamaganda": "07:34 – 08:49",
+ "gulika": "10:03 – 11:18",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

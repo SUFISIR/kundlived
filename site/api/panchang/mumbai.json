@@ -2,25 +2,25 @@
  "city": "Mumbai",
  "citySlug": "mumbai",
  "state": "Maharashtra",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "07:14",
- "sunset": "18:06",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "07:15",
+ "sunset": "18:07",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:40 – 14:02",
- "yamaganda": "08:36 – 09:57",
- "gulika": "11:19 – 12:40",
+ "rahuKaal": "14:02 – 15:24",
+ "yamaganda": "07:15 – 08:36",
+ "gulika": "09:58 – 11:19",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

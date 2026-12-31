@@ -2,25 +2,25 @@
  "city": "Faridabad",
  "citySlug": "faridabad",
  "state": "Haryana",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
  "sunrise": "07:16",
- "sunset": "17:29",
+ "sunset": "17:30",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:23 – 13:39",
- "yamaganda": "08:33 – 09:49",
- "gulika": "11:06 – 12:23",
+ "rahuKaal": "13:40 – 14:57",
+ "yamaganda": "07:16 – 08:33",
+ "gulika": "09:50 – 11:06",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342

@@ -2,25 +2,25 @@
  "city": "Ahmedabad",
  "citySlug": "ahmedabad",
  "state": "Gujarat",
- "date": "2026-12-30",
- "weekday": "Wednesday (Budhavara)",
- "sunrise": "07:23",
+ "date": "2026-12-31",
+ "weekday": "Thursday (Guruvara)",
+ "sunrise": "07:24",
  "sunset": "18:00",
  "tithi": {
-  "name": "Saptami",
-  "number": 22
+  "name": "Ashtami",
+  "number": 23
  },
  "nakshatra": {
-  "name": "Uttara Phalguni",
+  "name": "Hasta",
   "pada": 3,
-  "lord": "Sun"
+  "lord": "Moon"
  },
- "yoga": "Saubhagya",
- "karana": "Bava",
+ "yoga": "Shobhana",
+ "karana": "Kaulava",
  "moonSign": "Virgo",
- "rahuKaal": "12:42 – 14:01",
- "yamaganda": "08:43 – 10:03",
- "gulika": "11:22 – 12:42",
+ "rahuKaal": "14:02 – 15:21",
+ "yamaganda": "07:24 – 08:43",
+ "gulika": "10:03 – 11:23",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2342
