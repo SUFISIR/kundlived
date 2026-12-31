@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-31",
+ "city": "Ahmedabad",
+ "citySlug": "ahmedabad",
+ "place": {
+  "lat": 23.0225,
+  "lon": 72.5714,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "07:24",
+ "sunset": "18:00",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Harshana",
+ "karana": "Gara",
+ "moonSign": "Capricorn",
+ "rahuKaal": "11:22 – 12:42",
+ "abhijitMuhurta": "12:21 – 13:03"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-30",
+ "city": "Agra",
+ "citySlug": "agra",
+ "place": {
+  "lat": 27.1767,
+  "lon": 78.0081,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Thursday (Guruvara)",
+ "sunrise": "07:10",
+ "sunset": "17:29",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Uttara Ashadha",
+  "pada": 4,
+  "lord": "Sun"
+ },
+ "yoga": "Vyaghata",
+ "karana": "Taitila",
+ "moonSign": "Capricorn",
+ "rahuKaal": "13:37 – 14:54",
+ "abhijitMuhurta": "11:59 – 12:40"
+}

@@ -1,0 +1,26 @@
+{
+ "date": "2027-12-31",
+ "city": "Kanpur",
+ "citySlug": "kanpur",
+ "place": {
+  "lat": 26.4499,
+  "lon": 80.3319,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Friday (Shukravara)",
+ "sunrise": "07:00",
+ "sunset": "17:22",
+ "tithi": "Tritiya",
+ "tithiNo": 3,
+ "nakshatra": {
+  "name": "Shravana",
+  "pada": 4,
+  "lord": "Moon"
+ },
+ "yoga": "Harshana",
+ "karana": "Gara",
+ "moonSign": "Capricorn",
+ "rahuKaal": "10:53 – 12:11",
+ "abhijitMuhurta": "11:50 – 12:32"
+}
