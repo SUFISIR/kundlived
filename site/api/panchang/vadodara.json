@@ -2,25 +2,25 @@
  "city": "Vadodara",
  "citySlug": "vadodara",
  "state": "Gujarat",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:20",
- "sunset": "18:00",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "07:21",
+ "sunset": "18:01",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:20 – 12:40",
- "yamaganda": "15:20 – 16:40",
- "gulika": "08:40 – 10:00",
+ "rahuKaal": "10:01 – 11:21",
+ "yamaganda": "14:01 – 15:21",
+ "gulika": "07:21 – 08:41",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

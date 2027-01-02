@@ -2,25 +2,25 @@
  "city": "Gwalior",
  "citySlug": "gwalior",
  "state": "Madhya Pradesh",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:08",
- "sunset": "17:32",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "07:09",
+ "sunset": "17:33",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:02 – 12:20",
- "yamaganda": "14:56 – 16:14",
- "gulika": "08:26 – 09:44",
+ "rahuKaal": "09:45 – 11:03",
+ "yamaganda": "13:39 – 14:57",
+ "gulika": "07:09 – 08:27",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

@@ -2,25 +2,25 @@
  "city": "Guwahati",
  "citySlug": "guwahati",
  "state": "Assam",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "06:14",
- "sunset": "16:38",
+ "sunset": "16:39",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
-  "pada": 3,
-  "lord": "Mars"
+  "name": "Swati",
+  "pada": 2,
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "10:08 – 11:26",
- "yamaganda": "14:02 – 15:20",
- "gulika": "07:32 – 08:50",
+ "rahuKaal": "08:50 – 10:08",
+ "yamaganda": "12:44 – 14:02",
+ "gulika": "06:14 – 07:32",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

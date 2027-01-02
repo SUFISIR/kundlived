@@ -2,25 +2,25 @@
  "city": "Lucknow",
  "citySlug": "lucknow",
  "state": "Uttar Pradesh",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "06:59",
  "sunset": "17:20",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "10:51 – 12:09",
- "yamaganda": "14:44 – 16:02",
- "gulika": "08:16 – 09:34",
+ "rahuKaal": "09:34 – 10:52",
+ "yamaganda": "13:27 – 14:45",
+ "gulika": "06:59 – 08:17",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

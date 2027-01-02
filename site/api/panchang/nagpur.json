@@ -2,25 +2,25 @@
  "city": "Nagpur",
  "citySlug": "nagpur",
  "state": "Maharashtra",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
- "sunrise": "06:54",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "06:55",
  "sunset": "17:39",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "10:56 – 12:17",
- "yamaganda": "14:58 – 16:18",
- "gulika": "08:15 – 09:35",
+ "rahuKaal": "09:36 – 10:56",
+ "yamaganda": "13:38 – 14:58",
+ "gulika": "06:55 – 08:15",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

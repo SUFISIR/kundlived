@@ -2,25 +2,25 @@
  "city": "Surat",
  "citySlug": "surat",
  "state": "Gujarat",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:19",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "07:20",
  "sunset": "18:04",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:21 – 12:42",
- "yamaganda": "15:23 – 16:43",
- "gulika": "08:40 – 10:00",
+ "rahuKaal": "10:01 – 11:21",
+ "yamaganda": "14:03 – 15:23",
+ "gulika": "07:20 – 08:40",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

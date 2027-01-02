@@ -2,25 +2,25 @@
  "city": "Bhopal",
  "citySlug": "bhopal",
  "state": "Madhya Pradesh",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:05",
- "sunset": "17:41",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "07:06",
+ "sunset": "17:42",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:04 – 12:23",
- "yamaganda": "15:02 – 16:22",
- "gulika": "08:25 – 09:44",
+ "rahuKaal": "09:45 – 11:04",
+ "yamaganda": "13:43 – 15:03",
+ "gulika": "07:06 – 08:25",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

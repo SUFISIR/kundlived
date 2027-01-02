@@ -2,25 +2,25 @@
  "city": "Indore",
  "citySlug": "indore",
  "state": "Madhya Pradesh",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:10",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "07:11",
  "sunset": "17:49",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:10 – 12:29",
- "yamaganda": "15:09 – 16:29",
- "gulika": "08:30 – 09:50",
+ "rahuKaal": "09:50 – 11:10",
+ "yamaganda": "13:50 – 15:10",
+ "gulika": "07:11 – 08:30",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

@@ -2,25 +2,25 @@
  "city": "Prayagraj",
  "citySlug": "prayagraj",
  "state": "Uttar Pradesh",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "06:52",
- "sunset": "17:19",
+ "sunset": "17:20",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "10:47 – 12:06",
- "yamaganda": "14:42 – 16:01",
- "gulika": "08:10 – 09:29",
+ "rahuKaal": "09:29 – 10:48",
+ "yamaganda": "13:24 – 14:43",
+ "gulika": "06:52 – 08:11",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

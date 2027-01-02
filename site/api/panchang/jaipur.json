@@ -2,25 +2,25 @@
  "city": "Jaipur",
  "citySlug": "jaipur",
  "state": "Rajasthan",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:19",
- "sunset": "17:40",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "07:20",
+ "sunset": "17:41",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:12 – 12:30",
- "yamaganda": "15:05 – 16:22",
- "gulika": "08:37 – 09:55",
+ "rahuKaal": "09:55 – 11:13",
+ "yamaganda": "13:48 – 15:05",
+ "gulika": "07:20 – 08:37",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

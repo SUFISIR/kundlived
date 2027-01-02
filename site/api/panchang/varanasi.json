@@ -2,25 +2,25 @@
  "city": "Varanasi",
  "citySlug": "varanasi",
  "state": "Uttar Pradesh",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
- "sunrise": "06:47",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "06:48",
  "sunset": "17:15",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "10:43 – 12:01",
- "yamaganda": "14:38 – 15:56",
- "gulika": "08:06 – 09:24",
+ "rahuKaal": "09:25 – 10:43",
+ "yamaganda": "13:20 – 14:38",
+ "gulika": "06:48 – 08:06",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

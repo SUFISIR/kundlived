@@ -2,25 +2,25 @@
  "city": "Delhi",
  "citySlug": "delhi",
  "state": "Delhi",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "07:18",
  "sunset": "17:31",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:07 – 12:24",
- "yamaganda": "14:57 – 16:14",
- "gulika": "08:34 – 09:51",
+ "rahuKaal": "09:51 – 11:08",
+ "yamaganda": "13:41 – 14:58",
+ "gulika": "07:18 – 08:34",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

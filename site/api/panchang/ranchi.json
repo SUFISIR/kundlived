@@ -2,25 +2,25 @@
  "city": "Ranchi",
  "citySlug": "ranchi",
  "state": "Jharkhand",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "06:34",
- "sunset": "17:09",
+ "sunset": "17:10",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "10:32 – 11:52",
- "yamaganda": "14:31 – 15:50",
- "gulika": "07:53 – 09:13",
+ "rahuKaal": "09:13 – 10:33",
+ "yamaganda": "13:12 – 14:31",
+ "gulika": "06:34 – 07:54",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

@@ -2,25 +2,25 @@
  "city": "Hisar",
  "citySlug": "hisar",
  "state": "Haryana",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "07:25",
- "sunset": "17:35",
+ "sunset": "17:36",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:14 – 12:30",
- "yamaganda": "15:03 – 16:19",
- "gulika": "08:41 – 09:57",
+ "rahuKaal": "09:58 – 11:14",
+ "yamaganda": "13:47 – 15:03",
+ "gulika": "07:25 – 08:41",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

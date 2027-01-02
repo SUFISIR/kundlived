@@ -2,25 +2,25 @@
  "city": "Ahmedabad",
  "citySlug": "ahmedabad",
  "state": "Gujarat",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "07:24",
- "sunset": "18:01",
+ "sunset": "18:02",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:23 – 12:43",
- "yamaganda": "15:22 – 16:41",
- "gulika": "08:44 – 10:03",
+ "rahuKaal": "10:04 – 11:23",
+ "yamaganda": "14:03 – 15:22",
+ "gulika": "07:24 – 08:44",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

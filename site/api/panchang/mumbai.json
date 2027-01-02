@@ -2,25 +2,25 @@
  "city": "Mumbai",
  "citySlug": "mumbai",
  "state": "Maharashtra",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "07:15",
  "sunset": "18:08",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:20 – 12:41",
- "yamaganda": "15:25 – 16:46",
- "gulika": "08:37 – 09:58",
+ "rahuKaal": "09:59 – 11:20",
+ "yamaganda": "14:03 – 15:25",
+ "gulika": "07:15 – 08:37",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

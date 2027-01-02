@@ -2,25 +2,25 @@
  "city": "Gorakhpur",
  "citySlug": "gorakhpur",
  "state": "Uttar Pradesh",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "06:49",
- "sunset": "17:10",
+ "sunset": "17:11",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "10:42 – 11:59",
- "yamaganda": "14:35 – 15:52",
- "gulika": "08:06 – 09:24",
+ "rahuKaal": "09:24 – 10:42",
+ "yamaganda": "13:18 – 14:35",
+ "gulika": "06:49 – 08:07",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

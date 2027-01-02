@@ -2,25 +2,25 @@
  "city": "Nashik",
  "citySlug": "nashik",
  "state": "Maharashtra",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:13",
- "sunset": "18:02",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "07:14",
+ "sunset": "18:03",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:17 – 12:38",
- "yamaganda": "15:20 – 16:41",
- "gulika": "08:34 – 09:55",
+ "rahuKaal": "09:56 – 11:17",
+ "yamaganda": "13:59 – 15:21",
+ "gulika": "07:14 – 08:35",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

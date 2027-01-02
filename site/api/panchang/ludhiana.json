@@ -2,25 +2,25 @@
  "city": "Ludhiana",
  "citySlug": "ludhiana",
  "state": "Punjab",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:28",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "07:29",
  "sunset": "17:31",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:14 – 12:29",
- "yamaganda": "15:00 – 16:15",
- "gulika": "08:44 – 09:59",
+ "rahuKaal": "09:59 – 11:15",
+ "yamaganda": "13:45 – 15:01",
+ "gulika": "07:28 – 08:44",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

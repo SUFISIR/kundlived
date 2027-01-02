@@ -2,25 +2,25 @@
  "city": "Patna",
  "citySlug": "patna",
  "state": "Bihar",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "06:39",
- "sunset": "17:05",
+ "sunset": "17:06",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "10:34 – 11:52",
- "yamaganda": "14:29 – 15:47",
- "gulika": "07:57 – 09:16",
+ "rahuKaal": "09:16 – 10:34",
+ "yamaganda": "13:11 – 14:29",
+ "gulika": "06:39 – 07:58",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343
