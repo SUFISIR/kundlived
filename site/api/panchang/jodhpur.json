@@ -2,25 +2,25 @@
  "city": "Jodhpur",
  "citySlug": "jodhpur",
  "state": "Rajasthan",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "07:29",
  "sunset": "17:53",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:23 – 12:41",
- "yamaganda": "15:17 – 16:35",
- "gulika": "08:47 – 10:05",
+ "rahuKaal": "10:05 – 11:23",
+ "yamaganda": "13:59 – 15:17",
+ "gulika": "07:29 – 08:47",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

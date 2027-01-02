@@ -2,25 +2,25 @@
  "city": "Agra",
  "citySlug": "agra",
  "state": "Uttar Pradesh",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "07:11",
  "sunset": "17:31",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:03 – 12:21",
- "yamaganda": "14:56 – 16:13",
- "gulika": "08:29 – 09:46",
+ "rahuKaal": "09:46 – 11:04",
+ "yamaganda": "13:39 – 14:56",
+ "gulika": "07:11 – 08:29",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

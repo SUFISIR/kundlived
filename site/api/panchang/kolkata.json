@@ -2,25 +2,25 @@
  "city": "Kolkata",
  "citySlug": "kolkata",
  "state": "West Bengal",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "06:20",
  "sunset": "16:59",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "10:20 – 11:39",
- "yamaganda": "14:19 – 15:39",
- "gulika": "07:40 – 09:00",
+ "rahuKaal": "09:00 – 10:20",
+ "yamaganda": "13:00 – 14:20",
+ "gulika": "06:20 – 07:40",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

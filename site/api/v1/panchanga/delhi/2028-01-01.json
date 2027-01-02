@@ -1,0 +1,26 @@
+{
+ "date": "2028-01-01",
+ "city": "Delhi",
+ "citySlug": "delhi",
+ "place": {
+  "lat": 28.6139,
+  "lon": 77.209,
+  "timezone": "Asia/Kolkata",
+  "utcOffsetMinutes": 330
+ },
+ "vara": "Saturday (Shanivara)",
+ "sunrise": "07:18",
+ "sunset": "17:30",
+ "tithi": "Chaturthi",
+ "tithiNo": 4,
+ "nakshatra": {
+  "name": "Dhanishta",
+  "pada": 3,
+  "lord": "Mars"
+ },
+ "yoga": "Vajra",
+ "karana": "Vishti",
+ "moonSign": "Aquarius",
+ "rahuKaal": "09:51 – 11:07",
+ "abhijitMuhurta": "12:04 – 12:44"
+}

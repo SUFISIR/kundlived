@@ -2,25 +2,25 @@
  "city": "Rajkot",
  "citySlug": "rajkot",
  "state": "Gujarat",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "07:30",
  "sunset": "18:10",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:30 – 12:50",
- "yamaganda": "15:30 – 16:50",
- "gulika": "08:50 – 10:10",
+ "rahuKaal": "10:10 – 11:30",
+ "yamaganda": "14:10 – 15:30",
+ "gulika": "07:30 – 08:50",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

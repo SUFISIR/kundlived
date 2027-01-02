@@ -2,25 +2,25 @@
  "city": "Ghaziabad",
  "citySlug": "ghaziabad",
  "state": "Uttar Pradesh",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "07:17",
- "sunset": "17:29",
+ "sunset": "17:30",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:06 – 12:23",
- "yamaganda": "14:56 – 16:13",
- "gulika": "08:33 – 09:50",
+ "rahuKaal": "09:50 – 11:07",
+ "yamaganda": "13:40 – 14:57",
+ "gulika": "07:17 – 08:34",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

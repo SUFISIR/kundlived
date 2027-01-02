@@ -2,25 +2,25 @@
  "city": "Thiruvananthapuram",
  "citySlug": "thiruvananthapuram",
  "state": "Kerala",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "06:40",
  "sunset": "18:11",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "10:59 – 12:25",
- "yamaganda": "15:18 – 16:44",
- "gulika": "08:06 – 09:32",
+ "rahuKaal": "09:33 – 10:59",
+ "yamaganda": "13:52 – 15:18",
+ "gulika": "06:40 – 08:06",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

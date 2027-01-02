@@ -2,25 +2,25 @@
  "city": "Hyderabad",
  "citySlug": "hyderabad",
  "state": "Telangana",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
- "sunrise": "06:49",
- "sunset": "17:48",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "06:50",
+ "sunset": "17:49",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "10:57 – 12:19",
- "yamaganda": "15:04 – 16:26",
- "gulika": "08:12 – 09:34",
+ "rahuKaal": "09:35 – 10:57",
+ "yamaganda": "13:42 – 15:04",
+ "gulika": "06:50 – 08:12",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

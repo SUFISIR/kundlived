@@ -2,25 +2,25 @@
  "city": "Chennai",
  "citySlug": "chennai",
  "state": "Tamil Nadu",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
- "sunrise": "06:34",
- "sunset": "17:49",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "06:35",
+ "sunset": "17:50",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "10:47 – 12:12",
- "yamaganda": "15:00 – 16:25",
- "gulika": "07:59 – 09:23",
+ "rahuKaal": "09:23 – 10:48",
+ "yamaganda": "13:37 – 15:01",
+ "gulika": "06:35 – 07:59",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

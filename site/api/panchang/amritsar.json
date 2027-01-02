@@ -2,25 +2,25 @@
  "city": "Amritsar",
  "citySlug": "amritsar",
  "state": "Punjab",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "07:34",
- "sunset": "17:33",
+ "sunset": "17:34",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:19 – 12:33",
- "yamaganda": "15:03 – 16:18",
- "gulika": "08:49 – 10:04",
+ "rahuKaal": "10:04 – 11:19",
+ "yamaganda": "13:49 – 15:04",
+ "gulika": "07:34 – 08:49",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

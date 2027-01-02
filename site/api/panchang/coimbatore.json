@@ -2,25 +2,25 @@
  "city": "Coimbatore",
  "citySlug": "coimbatore",
  "state": "Tamil Nadu",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "06:44",
- "sunset": "18:06",
+ "sunset": "18:07",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:00 – 12:25",
- "yamaganda": "15:16 – 16:41",
- "gulika": "08:09 – 09:34",
+ "rahuKaal": "09:35 – 11:00",
+ "yamaganda": "13:51 – 15:16",
+ "gulika": "06:44 – 08:10",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

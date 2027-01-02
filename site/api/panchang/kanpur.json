@@ -2,25 +2,25 @@
  "city": "Kanpur",
  "citySlug": "kanpur",
  "state": "Uttar Pradesh",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:00",
- "sunset": "17:23",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "07:01",
+ "sunset": "17:24",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "10:54 – 12:12",
- "yamaganda": "14:47 – 16:05",
- "gulika": "08:18 – 09:36",
+ "rahuKaal": "09:36 – 10:54",
+ "yamaganda": "13:30 – 14:48",
+ "gulika": "07:01 – 08:18",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

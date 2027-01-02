@@ -2,25 +2,25 @@
  "city": "Raipur",
  "citySlug": "raipur",
  "state": "Chhattisgarh",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
- "sunrise": "06:44",
- "sunset": "17:28",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "06:45",
+ "sunset": "17:29",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "10:46 – 12:06",
- "yamaganda": "14:47 – 16:08",
- "gulika": "08:05 – 09:25",
+ "rahuKaal": "09:26 – 10:46",
+ "yamaganda": "13:27 – 14:48",
+ "gulika": "06:45 – 08:05",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

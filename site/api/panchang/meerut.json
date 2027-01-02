@@ -2,25 +2,25 @@
  "city": "Meerut",
  "citySlug": "meerut",
  "state": "Uttar Pradesh",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
- "sunrise": "07:16",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "07:17",
  "sunset": "17:28",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:06 – 12:22",
- "yamaganda": "14:55 – 16:11",
- "gulika": "08:33 – 09:49",
+ "rahuKaal": "09:50 – 11:06",
+ "yamaganda": "13:39 – 14:55",
+ "gulika": "07:17 – 08:33",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

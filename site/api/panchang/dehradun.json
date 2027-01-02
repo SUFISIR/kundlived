@@ -2,25 +2,25 @@
  "city": "Dehradun",
  "citySlug": "dehradun",
  "state": "Uttarakhand",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "07:18",
- "sunset": "17:23",
+ "sunset": "17:24",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:05 – 12:21",
- "yamaganda": "14:52 – 16:08",
- "gulika": "08:34 – 09:49",
+ "rahuKaal": "09:50 – 11:06",
+ "yamaganda": "13:37 – 14:53",
+ "gulika": "07:18 – 08:34",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

@@ -2,25 +2,25 @@
  "city": "Madurai",
  "citySlug": "madurai",
  "state": "Tamil Nadu",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
- "sunrise": "06:37",
- "sunset": "18:03",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
+ "sunrise": "06:38",
+ "sunset": "18:04",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "10:55 – 12:20",
- "yamaganda": "15:12 – 16:38",
- "gulika": "08:03 – 09:29",
+ "rahuKaal": "09:29 – 10:55",
+ "yamaganda": "13:47 – 15:12",
+ "gulika": "06:38 – 08:03",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343

@@ -2,25 +2,25 @@
  "city": "Kochi",
  "citySlug": "kochi",
  "state": "Kerala",
- "date": "2027-01-01",
- "weekday": "Friday (Shukravara)",
+ "date": "2027-01-02",
+ "weekday": "Saturday (Shanivara)",
  "sunrise": "06:45",
  "sunset": "18:11",
  "tithi": {
-  "name": "Navami",
-  "number": 24
+  "name": "Dashami",
+  "number": 25
  },
  "nakshatra": {
-  "name": "Chitra",
+  "name": "Swati",
   "pada": 3,
-  "lord": "Mars"
+  "lord": "Rahu"
  },
- "yoga": "Atiganda",
- "karana": "Gara",
+ "yoga": "Sukarma",
+ "karana": "Vishti",
  "moonSign": "Libra",
- "rahuKaal": "11:02 – 12:28",
- "yamaganda": "15:19 – 16:45",
- "gulika": "08:10 – 09:36",
+ "rahuKaal": "09:37 – 11:02",
+ "yamaganda": "13:54 – 15:20",
+ "gulika": "06:45 – 08:11",
  "ayanamsa": {
   "name": "Lahiri (Chitrapaksha)",
   "valueDeg": 24.2343
